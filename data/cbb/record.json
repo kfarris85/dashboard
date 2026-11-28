@@ -1,0 +1,110 @@
+{
+ "season": "2026-27",
+ "dates": [
+  "2026-11-07",
+  "2026-11-08",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27"
+ ],
+ "all": [
+  846,
+  242
+ ],
+ "best": [
+  432,
+  53
+ ],
+ "ats": [
+  480,
+  421
+ ],
+ "bands": {
+  "50-59": [
+   130,
+   103
+  ],
+  "60-69": [
+   107,
+   62
+  ],
+  "70-79": [
+   115,
+   50
+  ],
+  "80-89": [
+   120,
+   23
+  ],
+  "90+": [
+   374,
+   4
+  ]
+ },
+ "last": {
+  "label": "Nov 27",
+  "all": [
+   42,
+   13
+  ],
+  "best": [
+   20,
+   2
+  ]
+ },
+ "clv": {
+  "files": [
+   "NCAAB CLV Results (2026-11-11) data.csv",
+   "NCAAB CLV Results (2026-11-12) data.csv",
+   "NCAAB CLV Results (2026-11-13) data.csv",
+   "NCAAB CLV Results (2026-11-14) data.csv",
+   "NCAAB CLV Results (2026-11-15) data.csv",
+   "NCAAB CLV Results (2026-11-17) data.csv",
+   "NCAAB CLV Results (2026-11-18) data.csv",
+   "NCAAB CLV Results (2026-11-19) data.csv",
+   "NCAAB CLV Results (2026-11-20) data.csv",
+   "NCAAB CLV Results (2026-11-21) data.csv",
+   "NCAAB CLV Results (2026-11-22) data.csv",
+   "NCAAB CLV Results (2026-11-23) data.csv",
+   "NCAAB CLV Results (2026-11-24) data.csv",
+   "NCAAB CLV Results (2026-11-25) data.csv",
+   "NCAAB CLV Results (2026-11-26) data.csv",
+   "NCAAB CLV Results (2026-11-27) data.csv"
+  ],
+  "n": 736,
+  "beat": 242,
+  "lost": 158,
+  "flat": 336,
+  "sum_clv_pts": 158.0,
+  "side": [
+   392,
+   344
+  ],
+  "edge3": {
+   "n": 349,
+   "beat": 150,
+   "lost": 60,
+   "flat": 139,
+   "sum_clv_pts": 156.0,
+   "side": [
+    183,
+    166
+   ]
+  }
+ }
+}
