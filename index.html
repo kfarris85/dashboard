@@ -498,7 +498,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-noev1';
+const BUILD='2026-11-29-inj2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -887,10 +887,6 @@ function wxWarn(g){
   if(w.temp>=100) return {lab:'🥵 Extreme heat',det:`${w.temp}°F`};
   return null;
 }
-function wxWarnBadge(g){
-  const x=wxWarn(g); if(!x) return '';
-  return `<span class="mv bad" title="${esc(x.det)}">${x.lab}</span>`;
-}
 // Key-offensive-player injury warning — football only (nfl/cfb). Flags
 // QB/RB/WR/TE designations of Out/IR, Doubtful, or Questionable so a hurt
 // starter shows up the same way a weather warning does.
@@ -902,18 +898,6 @@ function keyInjAll(g){
   const out=[];
   for(const t of s.inj){ for(const i of t.list){ const pos=(i.pos||'').toUpperCase(); if(!KEY_OFF_POS.includes(pos)) continue; const sev=sevOf(i.status); if(!sev) continue; out.push({abbr:t.abbr,name:i.name,pos,status:i.status,what:i.what,sev}); } }
   return out.sort((a,b)=>b.sev-a.sev||(a.pos==='QB'?-1:b.pos==='QB'?1:0));
-}
-function keyInjWarn(g){
-  const list=keyInjAll(g); if(!list.length) return null;
-  const top=list[0];
-  const icon=top.sev===3?'🚑':top.sev===2?'⚠️':'❓';
-  const sevTxt=top.sev===3?'out':top.sev===2?'doubtful':'Q';
-  const more=list.length>1?` (+${list.length-1} more)`:'';
-  return {lab:`${icon} ${top.pos} ${sevTxt}`,det:`${top.abbr} ${top.name} (${top.pos}) — ${top.status}${more}`};
-}
-function keyInjBadge(g){
-  const x=keyInjWarn(g); if(!x) return '';
-  return `<span class="mv bad" title="${esc(x.det)}">${esc(x.lab)}</span>`;
 }
 function injCount(g){
   const s=S.sum[g.id]; if(!s||!s.inj||!s.inj.length) return '';
@@ -1010,9 +994,7 @@ function injAlertRow(x){
   return `<div class="al-row ${x.sev>=2?'bad':''}"><span>${x.sev===3?'\u{1F691}':x.sev===2?'⚠️':'❓'}</span><b>${esc(`${x.abbr} ${x.pos} ${x.sev===3?'out':x.sev===2?'doubtful':'questionable'}`)}</b><span class="al-d">${esc(x.name+(x.what?` · ${x.what}`:''))}</span></div>`;
 }
 function injDetailHTML(g,s){
-  const ki=keyInjAll(g);
-  const keyRows=ki.length?`<div class="alerts-c" style="margin:0 0 10px">${ki.map(injAlertRow).join('')}</div>`:'';
-  if(!s.inj||!s.inj.some(t=>t.list.length)) return `<div><h4>Injuries</h4>${keyRows}<p class="muted">None posted yet.</p></div>`;
+  if(!s.inj||!s.inj.some(t=>t.list.length)) return `<div><h4>Injuries</h4><p class="muted">None posted yet.</p></div>`;
   const grp=st=>/out|reserve/i.test(st)?'out':/doubt/i.test(st)?'doubtful':/quest|day/i.test(st)?'questionable':'other';
   const li=(i,st)=>`<li>${esc(i.name)} <span>${esc(i.pos)}${st?` · ${esc(i.status)}`:''}${i.what?` · ${esc(i.what)}`:''}</span></li>`;
   const cols=s.inj.map(t=>{
@@ -1021,7 +1003,7 @@ function injDetailHTML(g,s){
     const top=[...c.out,...c.doubtful], rest=[...c.questionable,...c.other];
     return `<div><b>${esc(t.abbr)}</b><div class="ipills">${pills||'<span class="muted" style="font-size:12.5px">None listed</span>'}</div>${top.length?`<ul>${top.slice(0,8).map(i=>li(i,c.doubtful.includes(i))).join('')}${top.length>8?`<li><span>+${top.length-8} more</span></li>`:''}</ul>`:''}${rest.length?`<details class="inj-more"><summary>Questionable &amp; other (${rest.length})</summary><ul>${rest.map(i=>li(i,true)).join('')}</ul></details>`:''}</div>`;
   }).join('');
-  return `<div><h4>Injuries</h4>${keyRows}<div class="injcols">${cols}</div></div>`;
+  return `<div><h4>Injuries</h4><div class="injcols">${cols}</div></div>`;
 }
 function detail(g,p){
   const L=LEAGUES[S.league]; const s=S.sum[g.id]; const out=[];
@@ -1947,8 +1929,7 @@ function buildAlerts(evs,lg){
   for(const g of evs){
     if(g.state!=='post'){ const ww=wxWarn(g);
       if(ww) out.push({sev:1.5,cls:'al-bad',id:g.id,txt:`${ww.lab} — ${nm(g.away)} @ ${nm(g.home)} · ${esc(ww.det)}`});
-      const ki=keyInjWarn(g);
-      if(ki) out.push({sev:1.3,cls:'al-bad',id:g.id,txt:`${ki.lab} — ${nm(g.away)} @ ${nm(g.home)} · ${esc(ki.det)}`}); }
+      }
     if(g.state!=='in') continue;
     const hs=parseFloat(g.home.score), as=parseFloat(g.away.score); if(isNaN(hs)||isNaN(as)) continue;
     const late=isLate(g), p=findPick(g,lg);
