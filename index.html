@@ -69,6 +69,17 @@ a{color:var(--home)}
 .tab{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:7px 12px;font:700 15px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+/* hamburger menu for the sport/tool tabs */
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+#menubtn{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:7px 12px 7px 10px;font:700 15px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+#menubtn[aria-expanded="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#menubtn #curlbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menubtn .hb{display:grid;gap:3px;flex:none}
+#menubtn .hb i{display:block;width:16px;height:2px;border-radius:1px;background:currentColor}
+.bar #tabs{position:absolute;left:0;right:0;top:100%;z-index:20;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0!important;padding:10px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))!important;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.18);overflow-x:visible!important;overflow-y:auto!important;max-height:calc(100dvh - 140px)}
+.bar #tabs[hidden]{display:none!important}
+#tabs .mgrp{grid-column:1/-1;font:700 11px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 2px 0}
+#tabs .tab{text-align:left;padding:12px;width:100%}
 .nav{display:flex;align-items:center;gap:6px}
 .nav button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;width:34px;height:30px;font-weight:700}
 .nav .lbl{font:700 17px/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;min-width:120px;text-align:center}
@@ -402,9 +413,12 @@ details.panel>.dbody{padding:0 14px 12px}
 </div>
 <header class="bar">
   <div class="wrap">
-    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="mrow">
+      <button id="menubtn" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Open menu"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span><span id="curlbl">—</span></button>
+      <div class="nav" id="navbox"><button id="prev" type="button" aria-label="Previous">‹</button><span class="lbl" id="navlbl">—</span><button id="next" type="button" aria-label="Next">›</button><button id="today" type="button" style="width:auto;padding:0 10px;font-size:12px">Now</button></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs" hidden></div>
     <div class="row2" id="row2">
-      <div class="nav"><button id="prev" type="button" aria-label="Previous">‹</button><span class="lbl" id="navlbl">—</span><button id="next" type="button" aria-label="Next">›</button><button id="today" type="button" style="width:auto;padding:0 10px;font-size:12px">Now</button></div>
       <div class="filters" id="filters">
         <button class="fchip" data-f="all" aria-pressed="true" type="button">All</button>
         <button class="fchip" data-f="live" aria-pressed="false" type="button">Live</button>
@@ -433,7 +447,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-hist2';
+const BUILD='2026-11-29-menu1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -741,11 +755,11 @@ function matchGame(g,q){
 function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g);
   switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
 function render(){
-  const _tb=$('tabs'), _sl=_tb.scrollLeft;
-  $('tabs').innerHTML=Object.entries(LEAGUES).map(([k,v])=>`<button class="tab" role="tab" type="button" data-l="${k}" aria-selected="${k===S.league}">${v.label}${heatIcon(k)}</button>`).join('')+`<button class="tab" role="tab" type="button" data-l="ufc" aria-selected="${S.league==='ufc'}">UFC</button><button class="tab hist-tab" role="tab" type="button" data-l="mv" aria-selected="${S.league==='mv'}">▦ Multiview${S.mv.length?` <span class="mvn">${S.mv.length}</span>`:''}</button><button class="tab hist-tab" role="tab" type="button" data-l="stars" aria-selected="${S.league==='stars'}">★ Today</button><button class="tab hist-tab" role="tab" type="button" data-l="slip" aria-selected="${S.league==='slip'}">${slipTabLabel()}</button><button class="tab hist-tab" role="tab" type="button" data-l="props" aria-selected="${S.league==='props'}">◎ Props</button><button class="tab hist-tab" role="tab" type="button" data-l="hist" aria-selected="${S.league==='hist'}">History</button>`;
-  _tb.scrollLeft=_sl; { const sel=_tb.querySelector('[aria-selected="true"]'); if(sel&&S._tabShown!==S.league){ S._tabShown=S.league; const r=sel.getBoundingClientRect(), R=_tb.getBoundingClientRect(); if(r.left<R.left+12||r.right>R.right-12) _tb.scrollLeft+=r.left-R.left-40; } }
+  const _tb=$('tabs');
+  $('tabs').innerHTML='<div class="mgrp">Sports</div>'+Object.entries(LEAGUES).map(([k,v])=>`<button class="tab" role="tab" type="button" data-l="${k}" aria-selected="${k===S.league}">${v.label}${heatIcon(k)}</button>`).join('')+`<button class="tab" role="tab" type="button" data-l="ufc" aria-selected="${S.league==='ufc'}">UFC</button><div class="mgrp">Tools</div><button class="tab hist-tab" role="tab" type="button" data-l="mv" aria-selected="${S.league==='mv'}">▦ Multiview${S.mv.length?` <span class="mvn">${S.mv.length}</span>`:''}</button><button class="tab hist-tab" role="tab" type="button" data-l="stars" aria-selected="${S.league==='stars'}">★ Today</button><button class="tab hist-tab" role="tab" type="button" data-l="slip" aria-selected="${S.league==='slip'}">${slipTabLabel()}</button><button class="tab hist-tab" role="tab" type="button" data-l="props" aria-selected="${S.league==='props'}">◎ Props</button><button class="tab hist-tab" role="tab" type="button" data-l="hist" aria-selected="${S.league==='hist'}">History</button>`;
+  setCurLbl();
   const isH=S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props';
-  ['row2','summary','note','err','games','alerts','edgebar'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
+  ['row2','navbox','summary','note','err','games','alerts','edgebar'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
   if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
@@ -907,11 +921,24 @@ function detail(g,p){
   return `<div class="detail">${out.join('')}</div>`;
 }
 
+/* ---------- hamburger menu (sport + tool tabs) ---------- */
+function curLabel(){
+  const L=LEAGUES[S.league]; if(L) return L.label;
+  return {ufc:'UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',hist:'History'}[S.league]||'Menu';
+}
+function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
+function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
+document.addEventListener('click',e=>{
+  if(e.target.closest('#menubtn')){ setMenu($('tabs').hidden); return; }
+  if(!$('tabs').hidden&&!e.target.closest('#tabs')) setMenu(false);
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('tabs').hidden){ setMenu(false); $('menubtn').focus(); } });
+
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-l],[data-f],[data-more],[data-hl]'); if(!t) return;
   if(t.dataset.hl){ S.hLg=t.dataset.hl; renderHistory(); return; }
-  if(t.dataset.l){ if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
   else if(t.dataset.f){ S.filter=t.dataset.f; render(); }
   else if(t.dataset.more){ const id=t.dataset.more; if(S.open.has(id)) S.open.delete(id); else S.open.add(id);
     const g=S.events.find(x=>x.id===id); repaint(id);
@@ -1561,7 +1588,7 @@ document.addEventListener('click',e=>{
   if(mvHas(lg,id)) S.mv=S.mv.filter(x=>!(x.lg===lg&&x.id===id)); else S.mv.push({lg,id,d:d||ymd(new Date())});
   mvSave();
   if(S.league==='mv') renderMV(); else { const g=S.events.find(x=>x.id===id); if(g) repaint(id); }
-  $('tabs').querySelector('[data-l="mv"]').innerHTML='▦ Multiview'+(S.mv.length?` <span class="mvn">${S.mv.length}</span>`:'');
+  $('tabs').querySelector('[data-l="mv"]').innerHTML='▦ Multiview'+(S.mv.length?` <span class="mvn">${S.mv.length}</span>`:''); setCurLbl();
 });
 async function loadMV(force){
   if(S.mvFlight&&!force) return; S.mvFlight=true; clearTimeout(S.mvTimer);
@@ -2147,7 +2174,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.slip){ const [lg,id,side]=t.dataset.slip.split('|');
     const g=(S.events||[]).find(x=>x.id===id)||S.mvEv[lg+'|'+id]||S.stEv[lg+'|'+id];
     if(g){ slipToggle(lg,g,side||'away'); if(S.league==='mv') renderMV(); else if(S.league==='stars') renderStars(); else repaint(id);
-      const tb=$('tabs').querySelector('[data-l="slip"]'); if(tb) tb.innerHTML=slipTabLabel(); } return; }
+      const tb=$('tabs').querySelector('[data-l="slip"]'); if(tb) tb.innerHTML=slipTabLabel(); setCurLbl(); } return; }
   if(t.dataset.slipx){ const [lg,id,side]=t.dataset.slipx.split('|');
     S.slip.legs=S.slip.legs.filter(l=>!(l.lg===lg&&l.id===id&&(side==null||side===''||l.side===side||l.kind==='prop'))); slipSave(); renderSlip(); render(); return; }
   if(t.dataset.slipgo){ const si=document.getElementById('stake'); slipPlace(si?si.value:50); S.slipStake=null; renderSlip(); loadSlip(); render(); return; }
@@ -2159,7 +2186,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.ppstat){ S.props.stat=+t.dataset.ppstat; S.props.odds=''; renderProps(); return; }
   if(t.dataset.ppdir){ S.props.dir=t.dataset.ppdir; propPaint(); return; }
   if(t.dataset.ppslip){ propSlipToggle(); propPaint();
-    const tb=$('tabs').querySelector('[data-l="slip"]'); if(tb) tb.innerHTML=slipTabLabel(); return; }
+    const tb=$('tabs').querySelector('[data-l="slip"]'); if(tb) tb.innerHTML=slipTabLabel(); setCurLbl(); return; }
   if(t.dataset.ppgo){ const v=($('ppq')&&$('ppq').value||'').trim(); if(v.length>=2) propFind(v); return; }
   if(t.dataset.jump){ const id=t.dataset.jump; if(!S.open.has(id)){ S.open.add(id); const g=S.events.find(x=>x.id===id); repaint(id);
       if(g){ const tok=S.token; Promise.all([loadSummary(g),loadWx(g)]).then(()=>{ if(tok===S.token){ repaint(id); renderAlerts(); } }); } }
