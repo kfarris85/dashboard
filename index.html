@@ -12,7 +12,7 @@
 :root{
   --bg:#e9edf1; --panel:#ffffff; --panel2:#f4f6f8; --ink:#16212b; --muted:#5d6c79; --line:#d3dbe2;
   --accent:#b36b00; --accent-soft:#fff1d6;
-  --good:#2b8a3e; --good-soft:#e3f4e6; --bad:#c62828; --bad-soft:#fbe5e5; --warn:#b35c00; --live:#d6262f;
+  --good:#2b8a3e; --good-soft:#e3f4e6; --bad:#c62828; --bad-soft:#fbe5e5; --warn:#b35c00; --warn-soft:#fff1e0; --live:#d6262f;
   --home:#2f5d9e; --away:#8a5a2b;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -23,14 +23,14 @@
   :root:not([data-theme="light"]){
     --bg:#0f151b; --panel:#17202a; --panel2:#1d2833; --ink:#e7edf2; --muted:#93a3b1; --line:#2a3744;
     --accent:#f2a93b; --accent-soft:#3a2a10;
-    --good:#5cc97a; --good-soft:#143022; --bad:#ff6b6b; --bad-soft:#3a1818; --warn:#f0a050; --live:#ff4d55;
+    --good:#5cc97a; --good-soft:#143022; --bad:#ff6b6b; --bad-soft:#3a1818; --warn:#f0a050; --warn-soft:#33240f; --live:#ff4d55;
     --home:#7fa8e6; --away:#d6a673; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f151b; --panel:#17202a; --panel2:#1d2833; --ink:#e7edf2; --muted:#93a3b1; --line:#2a3744;
   --accent:#f2a93b; --accent-soft:#3a2a10;
-  --good:#5cc97a; --good-soft:#143022; --bad:#ff6b6b; --bad-soft:#3a1818; --warn:#f0a050; --live:#ff4d55;
+  --good:#5cc97a; --good-soft:#143022; --bad:#ff6b6b; --bad-soft:#3a1818; --warn:#f0a050; --warn-soft:#33240f; --live:#ff4d55;
   --home:#7fa8e6; --away:#d6a673; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -135,7 +135,24 @@ a{color:var(--home)}
 .chip.push{border-color:var(--muted)}
 .meta{padding:6px 12px 10px;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .meta .wx-flag{color:var(--warn);font-weight:700}
-.meta .inj{color:var(--bad)}
+.meta .inj{color:var(--muted)}
+/* card zones: alerts / model grid / muted info */
+.alerts-c{margin:8px 12px 0;display:grid;gap:4px}
+.al-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;gap:7px;font-size:12.5px;line-height:1.3;padding:6px 9px;border-radius:6px;border-left:3px solid var(--warn);background:var(--warn-soft)}
+.al-row b{white-space:nowrap;color:var(--warn)}
+.al-row.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.al-row.bad b{color:var(--bad)}
+.al-d{color:var(--ink);opacity:.8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-more{font-size:12px;color:var(--muted);padding-left:4px}
+.mgrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:13.5px}
+.mgrid .mk{font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);white-space:nowrap}
+.mgrid .mval{min-width:0}
+.mgrid .mval .muted{font-size:12.5px}
+.mgrid .mval.big .delta{color:var(--accent);font-weight:600}
+.mres{font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;border-radius:4px;padding:4px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.mres.win{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.mres.loss{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.m-head .m-sw{margin-left:auto}
 .more{width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:8px;font:700 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .more:hover{background:var(--panel2);color:var(--ink)}
 .detail{border-top:1px solid var(--line);padding:10px 12px 14px;display:grid;gap:14px;background:var(--panel2)}
@@ -447,7 +464,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-menu1';
+const BUILD='2026-11-29-cards1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -806,16 +823,36 @@ function sitHTML(g){
 }
 function modelHTML(g,p){
   if(!p) return ''; const r=grade(g,p);
-  const chip=(t,res)=>`<span class="chip ${res||''}">${esc(t)}${res?`<b>${resText(res,g.state)}</b>`:''}</span>`;
-  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">★ Best pick</span>':''}${p.agrees===false?'<span class="dis">Disagrees with Vegas</span>':''}${p.vegas!=null?`<span class="muted">Vegas ${p.vegas}% on pick</span>`:''}${sweatChip(g,p)}</div>
-  <div class="chips">${chip(`${p.pick} ${p.win}% · ${p.conf}`,r.su)}${p.spreadPick?chip('ATS '+p.spreadPick,r.ats):''}${lineChip(g,p)}${p.lean&&p.total?chip(`${p.lean} ${p.total}${r.totNow!=null&&g.state==='in'?` (${r.totNow} now)`:''}`,r.tot):''}</div>${moveHTML(g,p)}</div>`;
+  const res=x=>x?`<span class="mres ${x}">${resText(x,g.state)}</span>`:'';
+  const rows=[];
+  rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}`,res(r.su)]);
+  if(p.spreadPick) rows.push(['Spread',`<b>${esc(p.spreadPick)}</b>`,res(r.ats)]);
+  if(p.lean&&p.total) rows.push(['Total',`<b>${esc(p.lean)} ${p.total}</b>${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}`,res(r.tot)]);
+  const L=modelLine(g,p);
+  if(L){ let delta='', big=false;
+    if(L.diff!=null){ const d=Math.abs(L.diff); delta=d<0.05?'same as market':`${d.toFixed(1)} pt${d<0.95||d>=1.05?'s':''} toward ${esc(L.diff>0?L.home:L.away)}`; big=L.M*L.market<0; }
+    rows.push(['Model line',`<b>${L.txt}</b>${delta?` <span class="muted delta">· ${delta}</span>`:''}`,'',big?'big':'']); }
+  if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']);
+  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Best pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
+  <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${moveHTML(g,p)}</div>`;
+}
+// One place for anything that should change how you read the game:
+// bad weather and hurt key offensive players. Hidden once the game is final.
+function alertsHTML(g){
+  if(g.state==='post') return '';
+  const a=[];
+  const ww=wxWarn(g);
+  if(ww){ const sp=ww.lab.indexOf(' '); a.push({ic:ww.lab.slice(0,sp),t:ww.lab.slice(sp+1),d:ww.det,cls:''}); }
+  const ki=keyInjAll(g);
+  ki.slice(0,3).forEach(x=>a.push({ic:x.sev===3?'\u{1F691}':x.sev===2?'\u26A0\uFE0F':'\u2753',t:`${x.abbr} ${x.pos} ${x.sev===3?'out':x.sev===2?'doubtful':'questionable'}`,d:x.name+(x.what?` · ${x.what}`:''),cls:x.sev>=2?'bad':''}));
+  if(!a.length) return '';
+  return `<div class="alerts-c">${a.map(x=>`<div class="al-row ${x.cls}"><span>${x.ic}</span><b>${esc(x.t)}</b><span class="al-d">${esc(x.d)}</span></div>`).join('')}${ki.length>3?`<div class="al-more">+${ki.length-3} more key players listed in details</div>`:''}</div>`;
 }
 function wxText(g){
   if(LEAGUES[S.league].wx===false) return '';
   if(g.indoor) return '<span>Indoors</span>';
   const w=S.wx[g.id]; if(!w) return '';
-  const flag=(w.wind>=15||w.gust>=25)?' <span class="wx-flag">Windy</span>':(w.rain>=50?' <span class="wx-flag">Rain likely</span>':'');
-  return `<span>${w.temp}°F ${esc(w.sky)} · Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''} · Rain ${w.rain}%${flag}</span>`;
+  return `<span>${w.temp}°F ${esc(w.sky)} · Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''} · Rain ${w.rain}%</span>`;
 }
 // Bad-weather warning for outdoor games — picks the single most relevant
 // condition to flag (storms/snow/ice beat wind/rain/temp) so the badge stays
@@ -846,7 +883,7 @@ function keyInjAll(g){
   const s=S.sum[g.id]; if(!s||!s.inj) return [];
   const sevOf=st=>/out|injured reserve|\bir\b/i.test(st)?3:/doubtful/i.test(st)?2:/quest/i.test(st)?1:0;
   const out=[];
-  for(const t of s.inj){ for(const i of t.list){ const pos=(i.pos||'').toUpperCase(); if(!KEY_OFF_POS.includes(pos)) continue; const sev=sevOf(i.status); if(!sev) continue; out.push({abbr:t.abbr,name:i.name,pos,status:i.status,sev}); } }
+  for(const t of s.inj){ for(const i of t.list){ const pos=(i.pos||'').toUpperCase(); if(!KEY_OFF_POS.includes(pos)) continue; const sev=sevOf(i.status); if(!sev) continue; out.push({abbr:t.abbr,name:i.name,pos,status:i.status,what:i.what,sev}); } }
   return out.sort((a,b)=>b.sev-a.sev||(a.pos==='QB'?-1:b.pos==='QB'?1:0));
 }
 function keyInjWarn(g){
@@ -864,7 +901,7 @@ function keyInjBadge(g){
 function injCount(g){
   const s=S.sum[g.id]; if(!s||!s.inj||!s.inj.length) return '';
   const parts=s.inj.map(t=>{const n=t.list.filter(i=>/out|injured reserve|doubtful/i.test(i.status)).length; return n?`${esc(t.abbr)} ${n}`:''}).filter(Boolean);
-  return parts.length?`<span class="inj">Out/Doubtful: ${parts.join(' · ')}</span>`:'';
+  return parts.length?`<span class="inj">Out/doubtful: ${parts.join(' · ')}</span>`:'';
 }
 function card(g){
   const p=findPick(g); const open=S.open.has(g.id); const o=g.odds||{};
@@ -873,8 +910,8 @@ function card(g){
   return `<article class="game s-${g.state}" data-id="${g.id}">
   <div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${g.state!=='post'?mvBtn(S.league,g):''}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-  ${sitHTML(g)}${wpHTML(g)}${modelHTML(g,p)}
-  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${wxWarnBadge(g)}${keyInjBadge(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+  ${sitHTML(g)}${wpHTML(g)}${alertsHTML(g)}${modelHTML(g,p)}
+  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
   ${(()=>{const sb=slipBtn(S.league,g);return sb?`<div class="g-acts">${sb}</div>`:'';})()}
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details · stats · injuries'}</button>
   ${open?detail(g,p):''}
@@ -1622,8 +1659,8 @@ function mvTile(x){
   const html=`<article class="game mv-tile s-${g.state}" data-mvid="${x.id}">
     ${head}
     <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-    ${sitHTML(g)}${wpHTML(g)}${modelHTML(g,p)}
-    <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${wxWarnBadge(g)}${keyInjBadge(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+    ${sitHTML(g)}${wpHTML(g)}${alertsHTML(g)}${modelHTML(g,p)}
+    <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
     ${(()=>{const sb=slipBtn(x.lg,g);return sb?`<div class="g-acts">${sb}</div>`:'';})()}
   </article>`;
   S.league=savedLg;
