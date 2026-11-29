@@ -409,7 +409,7 @@ a{color:var(--home)}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-27-ufc2';
+const BUILD='2026-11-29-qbinj1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -799,6 +799,30 @@ function wxWarnBadge(g){
   const x=wxWarn(g); if(!x) return '';
   return `<span class="mv bad" title="${esc(x.det)}">${x.lab}</span>`;
 }
+// Key-offensive-player injury warning — football only (nfl/cfb). Flags
+// QB/RB/WR/TE designations of Out/IR, Doubtful, or Questionable so a hurt
+// starter shows up the same way a weather warning does.
+const KEY_OFF_POS=['QB','RB','WR','TE'];
+function keyInjAll(g){
+  if(S.league!=='nfl'&&S.league!=='cfb') return [];
+  const s=S.sum[g.id]; if(!s||!s.inj) return [];
+  const sevOf=st=>/out|injured reserve|\bir\b/i.test(st)?3:/doubtful/i.test(st)?2:/quest/i.test(st)?1:0;
+  const out=[];
+  for(const t of s.inj){ for(const i of t.list){ const pos=(i.pos||'').toUpperCase(); if(!KEY_OFF_POS.includes(pos)) continue; const sev=sevOf(i.status); if(!sev) continue; out.push({abbr:t.abbr,name:i.name,pos,status:i.status,sev}); } }
+  return out.sort((a,b)=>b.sev-a.sev||(a.pos==='QB'?-1:b.pos==='QB'?1:0));
+}
+function keyInjWarn(g){
+  const list=keyInjAll(g); if(!list.length) return null;
+  const top=list[0];
+  const icon=top.sev===3?'🚑':top.sev===2?'⚠️':'❓';
+  const sevTxt=top.sev===3?'out':top.sev===2?'doubtful':'Q';
+  const more=list.length>1?` (+${list.length-1} more)`:'';
+  return {lab:`${icon} ${top.pos} ${sevTxt}`,det:`${top.abbr} ${top.name} (${top.pos}) — ${top.status}${more}`};
+}
+function keyInjBadge(g){
+  const x=keyInjWarn(g); if(!x) return '';
+  return `<span class="mv bad" title="${esc(x.det)}">${esc(x.lab)}</span>`;
+}
 function injCount(g){
   const s=S.sum[g.id]; if(!s||!s.inj||!s.inj.length) return '';
   const parts=s.inj.map(t=>{const n=t.list.filter(i=>/out|injured reserve|doubtful/i.test(i.status)).length; return n?`${esc(t.abbr)} ${n}`:''}).filter(Boolean);
@@ -812,7 +836,7 @@ function card(g){
   <div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${g.state!=='post'?mvBtn(S.league,g):''}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${sitHTML(g)}${wpHTML(g)}${modelHTML(g,p)}
-  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${wxWarnBadge(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${wxWarnBadge(g)}${keyInjBadge(g)}${injCount(g)}${p?mlBadge(p):''}</div>
   ${(()=>{const sb=slipBtn(S.league,g);return sb?`<div class="g-acts">${sb}</div>`:'';})()}
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details · stats · injuries'}</button>
   ${open?detail(g,p):''}
@@ -843,6 +867,12 @@ function detail(g,p){
   }
   out.push(rankHTML(g));
   out.push(h2hHTML(g));
+  const ki=keyInjAll(g);
+  if(ki.length){
+    const kcls=sev=>sev===3?'st-out':sev===2?'st-out':'st-q';
+    const ksev=sev=>sev===3?'Out':sev===2?'Doubtful':'Questionable';
+    out.push(`<div><h4>⚠️ Key offensive player${ki.length>1?'s':''} banged up</h4><div class="injcols"><div><ul>${ki.map(x=>`<li><b>${esc(x.abbr)}</b> ${esc(x.name)} <span>${esc(x.pos)}</span> · <span class="${kcls(x.sev)}">${esc(x.status)||ksev(x.sev)}</span></li>`).join('')}</ul></div></div></div>`);
+  }
   if(s.inj&&s.inj.some(t=>t.list.length)){
     const cls=st=>/out|reserve/i.test(st)?'st-out':/doubt|quest|day/i.test(st)?'st-q':'';
     out.push(`<div><h4>Injury report</h4><div class="injcols">${s.inj.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.list.slice(0,12).map(i=>`<li>${esc(i.name)} <span>${esc(i.pos)}</span> · <span class="${cls(i.status)}">${esc(i.status)}</span>${i.what?` <span>(${esc(i.what)})</span>`:''}</li>`).join('')||'<li><span>None listed</span></li>'}${t.list.length>12?`<li><span>+${t.list.length-12} more</span></li>`:''}</ul></div>`).join('')}</div></div>`);
@@ -1472,7 +1502,7 @@ function mvTile(x){
     ${head}
     <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
     ${sitHTML(g)}${wpHTML(g)}${modelHTML(g,p)}
-    <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${wxWarnBadge(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+    <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${wxWarnBadge(g)}${keyInjBadge(g)}${injCount(g)}${p?mlBadge(p):''}</div>
     ${(()=>{const sb=slipBtn(x.lg,g);return sb?`<div class="g-acts">${sb}</div>`:'';})()}
   </article>`;
   S.league=savedLg;
@@ -1678,7 +1708,9 @@ function buildAlerts(evs,lg){
   const out=[]; const nm=t=>esc(t.abbr||t.short||t.name||'');
   for(const g of evs){
     if(g.state!=='post'){ const ww=wxWarn(g);
-      if(ww) out.push({sev:1.5,cls:'al-bad',id:g.id,txt:`${ww.lab} — ${nm(g.away)} @ ${nm(g.home)} · ${esc(ww.det)}`}); }
+      if(ww) out.push({sev:1.5,cls:'al-bad',id:g.id,txt:`${ww.lab} — ${nm(g.away)} @ ${nm(g.home)} · ${esc(ww.det)}`});
+      const ki=keyInjWarn(g);
+      if(ki) out.push({sev:1.3,cls:'al-bad',id:g.id,txt:`${ki.lab} — ${nm(g.away)} @ ${nm(g.home)} · ${esc(ki.det)}`}); }
     if(g.state!=='in') continue;
     const hs=parseFloat(g.home.score), as=parseFloat(g.away.score); if(isNaN(hs)||isNaN(as)) continue;
     const late=isLate(g), p=findPick(g,lg);
