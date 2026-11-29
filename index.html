@@ -153,6 +153,41 @@ a{color:var(--home)}
 .mres.win{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .mres.loss{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .m-head .m-sw{margin-left:auto}
+/* details panel: visual team comparisons */
+.vs{display:grid;gap:9px}
+.vs-head{display:flex;justify-content:space-between;font:700 12px/1 var(--f-display);letter-spacing:.06em}
+.vs-ta{color:var(--away)} .vs-th{color:var(--home)}
+.vs-lab{text-align:center;font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:4px}
+.vs-line{display:grid;grid-template-columns:minmax(54px,auto) minmax(0,1fr) minmax(0,1fr) minmax(54px,auto);align-items:center;gap:6px}
+.vs-v{font:600 13px/1.1 var(--f-mono);white-space:nowrap;color:var(--muted)}
+.vs-line .vs-v:last-child{text-align:right}
+.vs-v.win{color:var(--ink);font-weight:800}
+.vs-v small{font:500 10.5px var(--f-body);color:var(--muted);margin-left:3px}
+.vs-bar{height:9px;background:var(--line);border-radius:5px;display:flex;overflow:hidden}
+.vs-bar.a{justify-content:flex-end}
+.vs-bar i{display:block;height:100%;border-radius:5px;background:var(--muted);opacity:.4}
+.vs-bar.a i.win{background:var(--away);opacity:1} .vs-bar.h i.win{background:var(--home);opacity:1}
+.vs-note{font-size:12px;color:var(--muted);margin-top:8px}
+.vs-say{font-size:13.5px;margin-top:8px}
+.trk-wrap{display:grid;gap:10px;margin-top:12px}
+.trk-leg{display:flex;gap:14px;font-size:11.5px;color:var(--muted)}
+.trk-leg .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.dot.m{background:var(--accent)} .dot.k{background:var(--muted)}
+.trk-row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:10px}
+.trk-lab{font:700 10.5px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.trk{position:relative;height:8px;border-radius:4px;background:var(--line);margin-inline:6px}
+.trk-gap{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.3;border-radius:4px}
+.trk b{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--panel2)}
+.trk .trk-m{background:var(--accent)} .trk .trk-k{background:var(--muted)}
+.trk-txt{font:600 12.5px var(--f-mono);white-space:nowrap}
+.why-d summary,.inj-more summary{cursor:pointer;font-size:12.5px;color:var(--accent);font-weight:700}
+.why-d{margin-top:12px} .why-d .why{margin-top:6px}
+.ipills{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}
+.ipill{font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;padding:4px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.ipill.out,.ipill.doubtful{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.ipill.questionable{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.inj-more{margin-top:4px} .inj-more ul{margin-top:4px!important}
+.venue-l{font-size:13px;color:var(--muted)} .venue-l b{color:var(--ink);font-weight:600}
 .more{width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:8px;font:700 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .more:hover{background:var(--panel2);color:var(--ink)}
 .detail{border-top:1px solid var(--line);padding:10px 12px 14px;display:grid;gap:14px;background:var(--panel2)}
@@ -464,7 +499,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-cards1';
+const BUILD='2026-11-29-detail1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -584,7 +619,7 @@ function mlLineHTML(g,p){
     if(h&&a) bits.push(`<span class="chip">ML ${esc(g.away.abbr||away)} ${fmt(a.price)} / ${esc(g.home.abbr||home)} ${fmt(h.price)}</span>`); }
   if(!bits.length) return '';
   const books=new Set(o.bookmakers.map(b=>b.bookmakerName)).size;
-  return `<div><h4>Live sportsbook line <span class="mv good" style="margin-left:6px">via MoneyLine</span></h4><div class="chips">${bits.join('')}</div><p class="muted" style="margin-top:4px;font-size:12.5px">Consensus across ${books} book${books===1?'':'s'}. The model's own line/total above is its own estimate — this is a real line you could actually bet.</p></div>`;
+  return `<div><h4>Live sportsbook line <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· ${books} book${books===1?'':'s'}</span></h4><div class="chips">${bits.join('')}</div></div>`;
 }
 function mlBadge(p){ return mlRec(p)&&mlRec(p).odds?'<span class="mv good" title="Real sportsbook line available in details">📡 Live line</span>':''; }
 function edgeItems(){
@@ -844,9 +879,8 @@ function alertsHTML(g){
   const ww=wxWarn(g);
   if(ww){ const sp=ww.lab.indexOf(' '); a.push({ic:ww.lab.slice(0,sp),t:ww.lab.slice(sp+1),d:ww.det,cls:''}); }
   const ki=keyInjAll(g);
-  ki.slice(0,3).forEach(x=>a.push({ic:x.sev===3?'\u{1F691}':x.sev===2?'\u26A0\uFE0F':'\u2753',t:`${x.abbr} ${x.pos} ${x.sev===3?'out':x.sev===2?'doubtful':'questionable'}`,d:x.name+(x.what?` · ${x.what}`:''),cls:x.sev>=2?'bad':''}));
-  if(!a.length) return '';
-  return `<div class="alerts-c">${a.map(x=>`<div class="al-row ${x.cls}"><span>${x.ic}</span><b>${esc(x.t)}</b><span class="al-d">${esc(x.d)}</span></div>`).join('')}${ki.length>3?`<div class="al-more">+${ki.length-3} more key players listed in details</div>`:''}</div>`;
+  if(!a.length&&!ki.length) return '';
+  return `<div class="alerts-c">${a.map(x=>`<div class="al-row ${x.cls}"><span>${x.ic}</span><b>${esc(x.t)}</b><span class="al-d">${esc(x.d)}</span></div>`).join('')}${ki.slice(0,3).map(injAlertRow).join('')}${ki.length>3?`<div class="al-more">+${ki.length-3} more key players listed in details</div>`:''}</div>`;
 }
 function wxText(g){
   if(LEAGUES[S.league].wx===false) return '';
@@ -922,42 +956,113 @@ function spark(arr){
   const pts=arr.map((v,i)=>`${(i/(n-1)*W).toFixed(1)},${(H-v*H).toFixed(1)}`).join(' ');
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Home win probability over the game"><line class="mid" x1="0" y1="${H/2}" x2="${W}" y2="${H/2}"/><polygon class="ar" points="0,${H} ${pts} ${W},${H}"/><polyline class="ln" points="${pts}"/></svg>`;
 }
+/* ---------- visual comparisons for the details panel ---------- */
+// Mirrored bars, away on the left and home on the right. The better side is
+// drawn in its team color; the other side stays grey. rows: {lab, a, h (text),
+// av, hv (numbers), lower (lower is better), pct (av/hv are already 0-1),
+// signed (values can be negative), nob (no "better" side)}.
+function vsHTML(g,rows,head){
+  rows=(rows||[]).filter(r=>r&&(r.av!=null||r.hv!=null)); if(!rows.length) return '';
+  const body=rows.map(r=>{
+    let fa,fh;
+    if(r.pct){ fa=r.av||0; fh=r.hv||0; }
+    else if(r.signed){ const m=Math.max(Math.abs(r.av||0),Math.abs(r.hv||0))||1; fa=.5+(r.av||0)/(2*m); fh=.5+(r.hv||0)/(2*m); }
+    else { const m=Math.max(Math.abs(r.av||0),Math.abs(r.hv||0))||1; fa=Math.abs(r.av||0)/m; fh=Math.abs(r.hv||0)/m; }
+    const better=(r.nob||r.av==null||r.hv==null||r.av===r.hv)?'':((r.av>r.hv)!==!!r.lower?'a':'h');
+    const w=f=>Math.max(3,Math.min(100,f*100)).toFixed(0);
+    return `<div><div class="vs-lab">${esc(r.lab)}</div><div class="vs-line"><span class="vs-v ${better==='a'?'win':''}">${r.a==null?'—':r.a}</span><span class="vs-bar a"><i class="${better==='a'?'win':''}" style="width:${r.av==null?0:w(fa)}%"></i></span><span class="vs-bar h"><i class="${better==='h'?'win':''}" style="width:${r.hv==null?0:w(fh)}%"></i></span><span class="vs-v ${better==='h'?'win':''}">${r.h==null?'—':r.h}</span></div></div>`;
+  }).join('');
+  return `<div class="vs">${head===false?'':`<div class="vs-head"><span class="vs-ta">${esc(g.away.abbr)}</span><span class="vs-th">${esc(g.home.abbr)}</span></div>`}${body}</div>`;
+}
+// Rank row: bar length = how high the team ranks (longer = better).
+function rankRow(lab,A,H,key,n,sub){
+  const t=x=>x&&x[key]?`#${x[key]}${sub&&sub(x)!==''?`<small>${sub(x)}</small>`:''}`:null;
+  const f=x=>x&&x[key]?1-(x[key]-1)/n:null;
+  return {lab,a:t(A),h:t(H),av:f(A),hv:f(H),pct:true};
+}
+// Model vs market: two markers on one track, the gap between them shaded.
+function trackHTML(rows){
+  rows=rows.filter(Boolean); if(!rows.length) return '';
+  return `<div class="trk-wrap"><div class="trk-leg"><span><b class="dot m"></b>Model</span><span><b class="dot k"></b>Market</span></div>${rows.map(r=>{
+    const lo0=Math.min(r.m,r.k), hi0=Math.max(r.m,r.k), pad=Math.max((hi0-lo0)*.6,r.pad||3);
+    const lo=r.min!=null?Math.max(r.min,lo0-pad):lo0-pad, hi=r.max!=null?Math.min(r.max,hi0+pad):hi0+pad;
+    const pos=v=>Math.max(0,Math.min(100,(v-lo)/((hi-lo)||1)*100));
+    const x=pos(r.m), y=pos(r.k);
+    return `<div class="trk-row"><span class="trk-lab">${r.lab}</span><div class="trk"><i class="trk-gap" style="left:${Math.min(x,y)}%;width:${Math.abs(x-y)}%"></i><b class="trk-k" style="left:${y}%"></b><b class="trk-m" style="left:${x}%"></b></div><span class="trk-txt"><b>${r.mt}</b> <span class="muted">vs ${r.kt}</span></span></div>`;
+  }).join('')}</div>`;
+}
+function modelDetailHTML(g,p){
+  const parts=[];
+  if(p.proj&&p.proj.length===2) parts.push(vsHTML(g,[{lab:'Projected score',a:esc(p.proj[0]),h:esc(p.proj[1]),av:+p.proj[0],hv:+p.proj[1]}]));
+  const t=[];
+  if(p.win!=null&&p.vegas!=null) t.push({lab:`${esc(p.pick)} win`,m:+p.win,k:+p.vegas,min:0,max:100,pad:8,mt:`${p.win}%`,kt:`${p.vegas}%`});
+  if(p.kalshi!=null) t.push({lab:'Kalshi',m:+p.win,k:+p.kalshi,min:0,max:100,pad:8,mt:`${p.win}%`,kt:`${p.kalshi}%`});
+  if(p.cover!=null) t.push({lab:'Cover',m:+p.cover,k:50,min:0,max:100,pad:8,mt:`${p.cover}%`,kt:'50%'});
+  const L=modelLine(g,p);
+  if(L&&L.market!=null) t.push({lab:'Spread',m:L.M,k:L.market,pad:3,mt:L.txt,kt:L.mtxt});
+  if(p.fTotal!=null&&p.total!=null) t.push({lab:'Total',m:+p.fTotal,k:+p.total,pad:3,mt:`${p.fTotal}`,kt:`${p.total}`});
+  if(!parts.length&&!t.length&&!p.why) return '';
+  return `<div><h4>Model vs market</h4>${parts.join('')}${trackHTML(t)}${p.why?`<details class="why-d"><summary>Model's reasoning</summary><p class="why">${esc(p.why)}</p></details>`:''}</div>`;
+}
+// Team box-score stats as numbers we can draw: "5-12" efficiency -> %, "40-85" -> made, "32:15" -> minutes.
+const STAT_LOWER=/turnover|penalt|errors|fouls|interception|fumble|sacked/i;
+const STAT_NOB=/strikeouts|possession/i;
+function statNum(k,v){
+  v=String(v==null?'':v).trim(); if(!v) return null;
+  let m=/^(\d+)-(\d+)$/.exec(v); if(m) return /eff/i.test(k)?(+m[2]?+m[1]/+m[2]:0):+m[1];
+  m=/^(\d+):(\d+)$/.exec(v); if(m) return +m[1]+(+m[2])/60;
+  const n=parseFloat(v.replace(/,/g,'')); return isNaN(n)?null:n;
+}
+function statsVisHTML(g,s,L){
+  if(!(s.stats&&s.stats.length===2&&s.stats[0].stats.length)) return '';
+  const byK=t=>Object.fromEntries(t.stats.map(x=>[x.k,x]));
+  const [a,b]=s.stats; const awayFirst=String(a.id)===String(g.away.id)||a.abbr===g.away.abbr;
+  const A=byK(awayFirst?a:b), H=byK(awayFirst?b:a);
+  let keys=L.stats.filter(k=>A[k]||H[k]); if(keys.length<3) keys=a.stats.slice(0,8).map(x=>x.k);
+  const rows=keys.map(k=>{ const x=A[k], y=H[k];
+    return {lab:(x||y).label,a:x?esc(x.v):null,h:y?esc(y.v):null,av:x?statNum(k,x.v):null,hv:y?statNum(k,y.v):null,lower:STAT_LOWER.test(k),nob:STAT_NOB.test(k)}; });
+  const html=vsHTML(g,rows); return html?`<div><h4>Team stats</h4>${html}</div>`:'';
+}
+function injAlertRow(x){
+  return `<div class="al-row ${x.sev>=2?'bad':''}"><span>${x.sev===3?'\u{1F691}':x.sev===2?'⚠️':'❓'}</span><b>${esc(`${x.abbr} ${x.pos} ${x.sev===3?'out':x.sev===2?'doubtful':'questionable'}`)}</b><span class="al-d">${esc(x.name+(x.what?` · ${x.what}`:''))}</span></div>`;
+}
+function injDetailHTML(g,s){
+  const ki=keyInjAll(g);
+  const keyRows=ki.length?`<div class="alerts-c" style="margin:0 0 10px">${ki.map(injAlertRow).join('')}</div>`:'';
+  if(!s.inj||!s.inj.some(t=>t.list.length)) return `<div><h4>Injuries</h4>${keyRows}<p class="muted">None posted yet.</p></div>`;
+  const grp=st=>/out|reserve/i.test(st)?'out':/doubt/i.test(st)?'doubtful':/quest|day/i.test(st)?'questionable':'other';
+  const li=(i,st)=>`<li>${esc(i.name)} <span>${esc(i.pos)}${st?` · ${esc(i.status)}`:''}${i.what?` · ${esc(i.what)}`:''}</span></li>`;
+  const cols=s.inj.map(t=>{
+    const c={out:[],doubtful:[],questionable:[],other:[]}; t.list.forEach(i=>c[grp(i.status)].push(i));
+    const pills=['out','doubtful','questionable','other'].filter(k=>c[k].length).map(k=>`<span class="ipill ${k}">${c[k].length} ${k}</span>`).join('');
+    const top=[...c.out,...c.doubtful], rest=[...c.questionable,...c.other];
+    return `<div><b>${esc(t.abbr)}</b><div class="ipills">${pills||'<span class="muted" style="font-size:12.5px">None listed</span>'}</div>${top.length?`<ul>${top.slice(0,8).map(i=>li(i,c.doubtful.includes(i))).join('')}${top.length>8?`<li><span>+${top.length-8} more</span></li>`:''}</ul>`:''}${rest.length?`<details class="inj-more"><summary>Questionable &amp; other (${rest.length})</summary><ul>${rest.map(i=>li(i,true)).join('')}</ul></details>`:''}</div>`;
+  }).join('');
+  return `<div><h4>Injuries</h4>${keyRows}<div class="injcols">${cols}</div></div>`;
+}
 function detail(g,p){
   const L=LEAGUES[S.league]; const s=S.sum[g.id]; const out=[];
-  if(p){ out.push(`<div><h4>Why the model likes it</h4><p class="why">${esc(p.why)}</p>${p.proj?`<p class="muted" style="margin-top:4px">Projected ${esc(g.away.abbr)} ${p.proj[0]} – ${esc(g.home.abbr)} ${p.proj[1]}${p.fTotal?` · Formula total ${p.fTotal} vs market ${p.total}`:''}${p.cover?` · Cover ${p.cover}%`:''}${p.kalshi?` · Kalshi ${p.kalshi}%`:''}</p>`:''}${lineDetail(g,p)}${p.proj?'':p.margin!=null?`<p class="muted" style="margin-top:4px">Model margin ${p.margin} · Line ${esc(p.line)} · Formula total ${p.fTotal} vs market ${p.total}</p>`:''}</div>`); out.push(mlLineHTML(g,p)); }
+  if(p){ out.push(modelDetailHTML(g,p)); out.push(mlLineHTML(g,p)); }
   if(!s){ out.push('<div class="sk">Loading game detail…</div>'); return `<div class="detail">${out.join('')}</div>`; }
   if(s.wp&&s.wp.length>1) out.push(`<div><h4>Win probability · ${esc(g.home.abbr)} (home)</h4>${spark(s.wp)}</div>`);
-  if(s.stats&&s.stats.length===2&&s.stats[0].stats.length){
-    const [a,b]=s.stats; const byK=t=>Object.fromEntries(t.stats.map(x=>[x.k,x]));
-    const A=byK(a),B=byK(b); let keys=L.stats.filter(k=>A[k]||B[k]); if(keys.length<3) keys=a.stats.slice(0,8).map(x=>x.k);
-    out.push(`<div><h4>Team stats</h4><div class="tbl"><table><thead><tr><th></th><th>${esc(a.abbr)}</th><th>${esc(b.abbr)}</th></tr></thead><tbody>${keys.map(k=>`<tr><td>${esc((A[k]||B[k]).label)}</td><td>${esc(A[k]?A[k].v:'')}</td><td>${esc(B[k]?B[k].v:'')}</td></tr>`).join('')}</tbody></table></div></div>`);
-  }
+  out.push(statsVisHTML(g,s,L));
+  out.push(rankHTML(g));
+  out.push(h2hHTML(g));
   const plink=n=>`<button class="plink" type="button" data-pname="${esc(n)}">${esc(n)}</button>`;
   const topTitle=(lg=>lg==='nfl'||lg==='cfb'?'Starting QB · RB · WR · TE':lg==='nba'||lg==='cbb'?'2 offense · 2 defense':lg==='mlb'?'Starting pitcher · top 4 hitters':'Top players')(S.league);
   const posTag=p=>{ const r=String(p.role||'').toUpperCase(), pos=String(p.pos||'').toUpperCase(); if(!pos||pos===r) return esc(p.pos||p.role||''); return `${esc(p.pos)} · ${esc(p.role)}`; };
   if(s.top&&s.top.length){
     out.push(`<div><h4>${esc(topTitle)} · ${g.state==='in'?'live':'this game'}</h4><div class="injcols">${s.top.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.players.map(p=>`<li>${plink(p.name)} <span>${posTag(p)}</span><br><span class="sl">${p.line.map(x=>`${esc(x.k)} <b>${esc(x.v)}</b>`).join(' · ')||'—'}</span>${wavHTML(p.id,p.role)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
   } else if(s.leaders&&s.leaders.some(t=>t.cats.length)){
-    out.push(`<div><h4>${esc(topTitle)} · season leaders</h4><div class="injcols">${s.leaders.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.cats.map(c=>`<li>${plink(c.who)}<br><span class="sl">${esc(c.cat)}: <b>${esc(c.val)}</b></span>${wavHTML(c.id,c.role)}</li>`).join('')}</ul></div>`).join('')}</div><p class="muted" style="margin-top:6px;font-size:12.5px">Game stats replace these at kickoff. “Opp-weighted” lines are this season’s per-game averages, weighted by opponent defense.</p></div>`);
+    out.push(`<div><h4>${esc(topTitle)} · season leaders</h4><div class="injcols">${s.leaders.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.cats.map(c=>`<li>${plink(c.who)}<br><span class="sl">${esc(c.cat)}: <b>${esc(c.val)}</b></span>${wavHTML(c.id,c.role)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
   }
-  out.push(rankHTML(g));
-  out.push(h2hHTML(g));
-  const ki=keyInjAll(g);
-  if(ki.length){
-    const kcls=sev=>sev===3?'st-out':sev===2?'st-out':'st-q';
-    const ksev=sev=>sev===3?'Out':sev===2?'Doubtful':'Questionable';
-    out.push(`<div><h4>⚠️ Key offensive player${ki.length>1?'s':''} banged up</h4><div class="injcols"><div><ul>${ki.map(x=>`<li><b>${esc(x.abbr)}</b> ${esc(x.name)} <span>${esc(x.pos)}</span> · <span class="${kcls(x.sev)}">${esc(x.status)||ksev(x.sev)}</span></li>`).join('')}</ul></div></div></div>`);
-  }
-  if(s.inj&&s.inj.some(t=>t.list.length)){
-    const cls=st=>/out|reserve/i.test(st)?'st-out':/doubt|quest|day/i.test(st)?'st-q':'';
-    out.push(`<div><h4>Injury report</h4><div class="injcols">${s.inj.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.list.slice(0,12).map(i=>`<li>${esc(i.name)} <span>${esc(i.pos)}</span> · <span class="${cls(i.status)}">${esc(i.status)}</span>${i.what?` <span>(${esc(i.what)})</span>`:''}</li>`).join('')||'<li><span>None listed</span></li>'}${t.list.length>12?`<li><span>+${t.list.length-12} more</span></li>`:''}</ul></div>`).join('')}</div></div>`);
-  } else out.push('<div><h4>Injury report</h4><p class="muted">None posted yet.</p></div>');
+  out.push(injDetailHTML(g,s));
   const v=g.venue; const w=S.wx[g.id];
-  const ww=wxWarn(g);
-  out.push(`<div><h4>Venue</h4><p>${esc(v&&v.fullName||'')}${v&&v.address?` · ${esc(v.address.city||'')}${v.address.state?', '+esc(v.address.state):''}`:''}${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}</p>${w&&!g.indoor?`<p class="muted">${g.state==='in'?'Now':'At kickoff'}: ${w.temp}°F, ${esc(w.sky)}, wind ${w.wind} mph, gusts ${w.gust} mph, rain chance ${w.rain}%</p>`:''}${ww?`<p class="wx-flag" style="font-weight:700">${ww.lab} — ${esc(ww.det)}</p>`:''}<p style="margin-top:6px"><a href="https://www.espn.com/${L.web}/game/_/gameId/${g.id}" target="_blank" rel="noopener">Open on ESPN</a></p></div>`);
-  return `<div class="detail">${out.join('')}</div>`;
+  const place=[v&&v.fullName,v&&v.address&&[v.address.city,v.address.state].filter(Boolean).join(', ')].filter(Boolean).map(esc).join(' · ');
+  const wxl=w&&!g.indoor?`${w.temp}°F ${esc(w.sky)}, wind ${w.wind}${w.gust>w.wind+5?` (gusts ${w.gust})`:''} mph, rain ${w.rain}%`:'';
+  out.push(`<div class="venue-l">\u{1F4CD} <b>${place||'Venue TBA'}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/game/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`);
+  return `<div class="detail">${out.filter(Boolean).join('')}</div>`;
 }
-
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return L.label;
@@ -1140,44 +1245,34 @@ const NFLV={LAR:'LA',WSH:'WAS'};
 function modelRankHTML(g){
   const R=S.nflRanks; if(S.league!=='nfl'||!R||!R.teams) return '';
   const get=t=>R.teams[NFLV[t.abbr]||t.abbr]; const A=get(g.away), H=get(g.home); if(!A&&!H) return '';
-  const n=R.n||32;
-  const pill=r=>{ if(!r) return '—'; const p=(r-1)/n; return `<span class="rk-pill ${p<.2?'good':p>=.8?'bad':''}">#${r}</span>`; };
-  const ep=x=>x==null?'':`<span class="muted" style="font-size:11.5px"> ${(x>=0?'+':'')+x.toFixed(3)}</span>`;
-  const row=(t,tm)=>t?`<tr><td><b>${esc(tm.abbr)}</b></td><td>${pill(t.power)} <span class="muted" style="font-size:11.5px">${(t.rating>=0?'+':'')+t.rating}</span></td><td>${pill(t.off)}${ep(t.offEpa)}</td><td>${pill(t.def)}${ep(t.defEpa)}</td></tr>`:`<tr><td><b>${esc(tm.abbr)}</b></td><td colspan="3" class="muted">Not rated</td></tr>`;
+  const n=R.n||32; const sg=x=>x==null?'':(x>=0?'+':'')+x;
   const edge=(o,d)=>{ const x=(o-d)/n; return Math.abs(x)<0.15?'even matchup':x<0?'edge to the offense':'edge to the defense'; };
   const ml=(o,on,dn,d)=>o&&d?`<li><b>${esc(on.abbr)}</b> offense <b>#${o.off}</b> vs <b>${esc(dn.abbr)}</b> defense <b>#${d.def}</b> <span class="muted">· ${edge(o.off,d.def)}</span></li>`:'';
   const thru=R.through?new Date(R.through+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):'';
-  return `<div><h4>Model rankings · your NFL model</h4><div class="tbl"><table class="btable rk-tbl"><thead><tr><th>Team</th><th>Power</th><th>Offense</th><th>Defense</th></tr></thead><tbody>${row(A,g.away)}${row(H,g.home)}</tbody></table></div>
-    <ul class="rk-m">${ml(A,g.away,g.home,H)}${ml(H,g.home,g.away,A)}</ul>
-    <p class="muted" style="margin:4px 0 0;font-size:12.5px">From your NFL Weekly Model: recency-weighted, schedule-adjusted EPA per play (offense higher = better, defense lower = better). Power = rating in points vs an average team${thru?`, games through ${thru}`:''}.</p></div>`;
+  return `<div><h4>Your NFL model · rank of ${n}</h4>${vsHTML(g,[rankRow('Power',A,H,'power',n,t=>sg(t.rating)),rankRow('Offense',A,H,'off',n,()=>''),rankRow('Defense',A,H,'def',n,()=>'')])}
+    <ul class="rk-m" style="margin-top:8px">${ml(A,g.away,g.home,H)}${ml(H,g.home,g.away,A)}</ul>${thru?`<p class="vs-note">EPA per play, games through ${thru}. Longer bar = better rank.</p>`:''}</div>`;
 }
 function powerOnlyHTML(g){
   const lg=S.league; const R=lg==='nba'?S.nbaRanks:lg==='cfb'?S.cfbRanks:lg==='cbb'?S.cbbRanks:null; if(!R||!R.teams) return '';
   const get=t=>(lg==='cfb'||lg==='cbb')?R.teams[String(t.id)]:R.teams[t.abbr]; const A=get(g.away), H=get(g.home); if(!A&&!H) return '';
   const n=R.n||Object.keys(R.teams).length;
-  const pill=r=>{ if(!r) return '—'; const p=(r-1)/n; return `<span class="rk-pill ${p<.2?'good':p>=.8?'bad':''}">#${r}</span>`; };
   const sg=x=>x==null?'':(x>=0?'+':'')+x;
-  const mut=s=>`<span class="muted" style="font-size:11.5px">${s}</span>`;
-  let head, row, note;
+  const asof=R.asof?new Date(R.asof+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):R.through?new Date(String(R.through).slice(0,10)+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):'';
+  let rows, name;
   if(lg==='nba'){
-    head='<th>Team</th><th>Power</th><th>Tonight</th><th>Form</th>';
-    row=(t,tm)=>t?`<tr><td><b>${esc(tm.abbr)}</b></td><td>${pill(t.rank)} ${mut(sg(t.power))}${t.rankChg?` ${mut(t.rankChg>0?'▲'+t.rankChg:'▼'+(-t.rankChg))}`:''}</td><td>${pill(t.nowRank)} ${mut(sg(t.powerNow))}</td><td>${mut(sg(t.form))}</td></tr>`:`<tr><td><b>${esc(tm.abbr)}</b></td><td colspan="3" class="muted">Not rated</td></tr>`;
-    const asof=R.asof?new Date(R.asof+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):'';
-    note=`From your NBA Daily Model${asof?` (${asof} run)`:''}. Power = points better than an average team at full health; Tonight = with the current injury report; Form = recent results beyond what the lineup explains. ▲▼ = rank change over 7 days.`;
+    name='NBA';
+    rows=[rankRow('Power (full health)',A,H,'rank',n,t=>sg(t.power)),rankRow('Tonight (with injuries)',A,H,'nowRank',n,t=>sg(t.powerNow)),
+      {lab:'Recent form',a:A&&A.form!=null?sg(A.form):null,h:H&&H.form!=null?sg(H.form):null,av:A?A.form:null,hv:H?H.form:null,signed:true}];
   } else if(lg==='cbb'){
-    head='<th>Team</th><th>Power</th><th>Offense</th><th>Defense</th><th>Record</th>';
-    row=(t,tm)=>t?`<tr><td><b>${esc(tm.abbr)}</b></td><td>${pill(t.rank)} ${mut(sg(t.rating))}</td><td>${pill(t.offRank)} ${mut(sg(t.off))}</td><td>${pill(t.defRank)} ${mut(sg(t.def))}</td><td>${esc(t.rec||'')}</td></tr>`:`<tr><td><b>${esc(tm.abbr)}</b></td><td colspan="4" class="muted">Not rated (non-D-I)</td></tr>`;
-    const asof=R.asof?new Date(R.asof+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):'';
-    note=`From your NCAA Basketball Daily Model${asof?` (${asof} run)`:''}: points per game vs an average D-I team on a neutral floor, ranked among ${n} D-I teams. Offense = points scored above average; Defense = points allowed vs average (negative is good). Early in the season these lean on last year's ratings.`;
+    name='college hoops';
+    rows=[rankRow('Power',A,H,'rank',n,t=>sg(t.rating)),rankRow('Offense',A,H,'offRank',n,t=>sg(t.off)),rankRow('Defense',A,H,'defRank',n,t=>sg(t.def))];
   } else {
-    head='<th>Team</th><th>Power</th><th>Rating</th><th>Record</th>';
-    row=(t,tm)=>t?`<tr><td><b>${esc(tm.abbr)}</b></td><td>${pill(t.rank)}</td><td>${sg(t.rating)}</td><td>${esc(t.rec||'')}</td></tr>`:`<tr><td><b>${esc(tm.abbr)}</b></td><td colspan="3" class="muted">Not an FBS team in the model</td></tr>`;
-    const thru=R.through?new Date(R.through.slice(0,10)+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):'';
-    note=`From your NCAA Football Weekly Model: one power rating per team (points vs an average FBS team on a neutral field), ranked among ${n} FBS teams${thru?`, games through ${thru}`:''}. The model doesn't split offense and defense; the scoring ranks below cover that.`;
+    name='college football';
+    rows=[rankRow('Power',A,H,'rank',n,t=>sg(t.rating))];
   }
   let gap='';
-  if(A&&H){ const a=lg==='nba'?A.powerNow:A.rating, h=lg==='nba'?H.powerNow:H.rating; if(a!=null&&h!=null){ const d=h-a; gap=`<p style="margin:6px 0 0;font-size:13.5px"><b>${esc(d>=0?g.home.abbr:g.away.abbr)}</b> rates <b>${Math.abs(d).toFixed(1)} pts</b> better${lg==='nba'?' tonight':''}, before home field.</p>`; } }
-  return `<div><h4>Model rankings · your ${lg==='nba'?'NBA':lg==='cbb'?'college basketball':'college football'} model</h4><div class="tbl"><table class="btable rk-tbl"><thead><tr>${head}</tr></thead><tbody>${row(A,g.away)}${row(H,g.home)}</tbody></table></div>${gap}<p class="muted" style="margin:4px 0 0;font-size:12.5px">${note}</p></div>`;
+  if(A&&H){ const a=lg==='nba'?A.powerNow:A.rating, h=lg==='nba'?H.powerNow:H.rating; if(a!=null&&h!=null){ const d=h-a; gap=`<p class="vs-say"><b>${esc(d>=0?g.home.abbr:g.away.abbr)}</b> rates <b>${Math.abs(d).toFixed(1)} pts</b> better${lg==='nba'?' tonight':''}, before home field.</p>`; } }
+  return `<div><h4>Your ${name} model · rank of ${n}</h4>${vsHTML(g,rows)}${gap}<p class="vs-note">${asof?`${asof} run. `:''}Longer bar = better. Small number = points vs an average team.</p></div>`;
 }
 function rankHTML(g){
   return modelRankHTML(g)+powerOnlyHTML(g)+scoreRankHTML(g);
@@ -1185,17 +1280,17 @@ function rankHTML(g){
 function scoreRankHTML(g){
   const lg=S.league; const d=S.def&&S.def[lg];
   if(!d||d.v!==3){ if(!S.defLoading){ S.defLoading=true; defense(lg).then(()=>{ S.defLoading=false; S.open.forEach(id=>repaint(id)); }).catch(()=>{ S.defLoading=false; S.defFail=lg; }); }
-    return S.defFail===lg?'':'<div><h4>Team rankings</h4><p class="muted">Loading…</p></div>'; }
+    return S.defFail===lg?'':'<div><h4>Scoring ranks</h4><p class="muted">Loading…</p></div>'; }
   const A=d.teams[g.away.id], H=d.teams[g.home.id];
   if(!A&&!H) return '';
-  const unit=lg==='mlb'?'R':'PTS';
-  const rk=(r,n)=>{ if(!r) return ''; const p=(r-1)/n; const cls=p<.2?'good':p>=.8?'bad':''; return `<span class="rk-pill ${cls}">#${r}</span>`; };
-  const row=(t,tm)=>t?`<tr><td><b>${esc(tm.abbr||tm.short)}</b>${t.gp?` <span class="muted">${t.gp} G</span>`:''}</td><td>${t.pf!=null?t.pf.toFixed(1):'—'} ${rk(t.oRank,d.nO)}</td><td>${t.pa.toFixed(1)} ${rk(t.rank,d.n)}</td><td>${t.pf!=null?((t.pf-t.pa>=0?'+':'')+(t.pf-t.pa).toFixed(1)):'—'} ${rk(t.nRank,d.nO)}</td></tr>`:`<tr><td><b>${esc(tm.abbr)}</b></td><td colspan="3" class="muted">Not in ESPN standings</td></tr>`;
+  const unit=lg==='mlb'?'runs':'pts';
+  const f1=x=>x==null?'':x.toFixed(1);
+  const net=t=>t&&t.pf!=null?t.pf-t.pa:null;
   const mline=(o,od,dn,dd)=>o&&dd&&o.oRank?`<li><b>${esc(od.abbr)}</b> offense <b>#${o.oRank}</b> vs <b>${esc(dn.abbr)}</b> defense <b>#${dd.rank}</b> <span class="muted">· ${edge(o.oRank,dd.rank,d.nO,d.n)}</span></li>`:'';
   const edge=(or,dr,nO,nD)=>{ const x=or/nO-dr/nD; return Math.abs(x)<0.15?'even matchup':x<0?'edge to the offense':'edge to the defense'; };
-  return `<div><h4>Team rankings · scoring per game</h4><div class="tbl"><table class="btable rk-tbl"><thead><tr><th>Team</th><th>Off ${unit}/G</th><th>Def ${unit}/G</th><th>Net</th></tr></thead><tbody>${row(A,g.away)}${row(H,g.home)}</tbody></table></div>
-    <ul class="rk-m">${mline(A,g.away,g.home,H)}${mline(H,g.home,g.away,A)}</ul>
-    <p class="muted" style="margin:4px 0 0;font-size:12.5px">Ranks out of ${d.n} ${lg==='cfb'?'FBS teams':lg==='cbb'?'Division I teams':'teams'} this season from ESPN standings. #1 offense scores the most; #1 defense allows the fewest. Green = top 20%, red = bottom 20%.</p></div>`;
+  const rows=[rankRow(`Scored per game`,A,H,'oRank',d.nO,t=>f1(t.pf)),rankRow(`Allowed per game`,A,H,'rank',d.n,t=>f1(t.pa)),rankRow('Net',A,H,'nRank',d.nO,t=>{const x=net(t); return x==null?'':(x>=0?'+':'')+x.toFixed(1);})];
+  return `<div><h4>Scoring ranks · ${unit} per game</h4>${vsHTML(g,rows)}
+    <ul class="rk-m" style="margin-top:8px">${mline(A,g.away,g.home,H)}${mline(H,g.home,g.away,A)}</ul><p class="vs-note">ESPN standings, rank of ${d.n}. Longer bar = better.</p></div>`;
 }
 function wavHTML(id,role){
   if(!id) return ''; const c=S.wav[S.league+'|'+id];
@@ -1260,7 +1355,9 @@ function h2hHTML(g){
   if(L.line&&L.line!=='EVEN'&&lg!=='mlb'){ const ats=h2hATS(L.line,lm); extra.push(`<li>Last meeting line: ${esc(L.line)}${ats?` · <b>${esc(ats)}</b>`:''}</li>`); }
   if(L.sp&&L.sp.length) extra.push(`<li>Last meeting starters: ${L.sp.map(p=>`${esc(p.abbr)} ${esc(p.name)} <span class="muted">(${esc(p.line)})</span>`).join(' · ')}</li>`);
   if(L.dnp&&L.dnp.length) extra.push(`<li>Sat out last meeting: ${L.dnp.map(t=>`${esc(t.abbr)} ${t.list.map(esc).join(', ')}`).join(' · ')}</li>`);
-  return `<div><h4>${esc(r.label)} · ${lead}</h4><ul class="rk-m">${shown.map(row).join('')}${n>5?`<li class="muted">+${n-5} earlier meeting${n-5>1?'s':''}</li>`:''}${avg}${extra.join('')}</ul></div>`;
+  const vrows=[{lab:'Wins',a:String(w[A]),h:String(w[H]),av:w[A],hv:w[H]}];
+  if(n>1) vrows.push({lab:`Avg ${unit}`,a:(pts[A]/n).toFixed(1),h:(pts[H]/n).toFixed(1),av:pts[A]/n,hv:pts[H]/n});
+  return `<div><h4>${esc(r.label)} · ${lead}</h4>${vsHTML(g,vrows)}<ul class="rk-m" style="margin-top:8px">${shown.map(row).join('')}${n>5?`<li class="muted">+${n-5} earlier meeting${n-5>1?'s':''}</li>`:''}${extra.join('')}</ul></div>`;
 }
 async function loadWavs(gid){
   const s=S.sum[gid]; if(!s) return; const lg=S.league; if(!LEAGUES[lg]) return;
