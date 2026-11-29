@@ -498,7 +498,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-inj2';
+const BUILD='2026-11-29-wx2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -1927,9 +1927,6 @@ function isLate(g){
 function buildAlerts(evs,lg){
   const out=[]; const nm=t=>esc(t.abbr||t.short||t.name||'');
   for(const g of evs){
-    if(g.state!=='post'){ const ww=wxWarn(g);
-      if(ww) out.push({sev:1.5,cls:'al-bad',id:g.id,txt:`${ww.lab} — ${nm(g.away)} @ ${nm(g.home)} · ${esc(ww.det)}`});
-      }
     if(g.state!=='in') continue;
     const hs=parseFloat(g.home.score), as=parseFloat(g.away.score); if(isNaN(hs)||isNaN(as)) continue;
     const late=isLate(g), p=findPick(g,lg);
