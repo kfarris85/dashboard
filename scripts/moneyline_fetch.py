@@ -2,12 +2,13 @@
 
 Free tier = 1,000 credits/month =~ 33/day. This script is hard-capped well
 under that so a bad day (lots of close games) can't blow the monthly budget:
-  - /v1/edge/ev + /v1/edge/value, no league filter (1 credit each)   = 2 credits
   - up to MAX_GAMES of today's best model picks get real odds + real
     player props: 1 events-lookup call per (league,date) touched (1 credit,
     shared across every game in that league/day) + /v1/events/{id}/odds (3)
     + /v1/events/{id}/player-props (4) per game
-On a typical day (3 games spread across 2-3 leagues) that's ~23-26 credits.
+On a typical day (3 games spread across 2-3 leagues) that's ~21-24 credits.
+(The +EV / value-bet feeds were dropped Nov 2026 when the dashboard stopped
+showing them.)
 A BUDGET ceiling stops paid calls outright if something runs away.
 
 Everything else on the dashboard keeps using the model's own numbers — this
@@ -176,13 +177,6 @@ def main():
     out = {'updated': datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds'),
            'games': [], 'edge': {}, 'budget': BUDGET}
 
-    for key, path in (('ev', '/v1/edge/ev'), ('value', '/v1/edge/value')):
-        try:
-            d = call(path, 1, limit=25)
-            out['edge'][key] = d.get('data') or []
-        except Exception as e:
-            print(f'{path} failed: {e}', file=sys.stderr)
-
     for best, edge, lg, mlg, g in pick_games():
         date = g.get('date')
         rec = {'lg': lg, 'away': g.get('away'), 'home': g.get('home'), 'date': date, 'matched': False}
@@ -213,8 +207,7 @@ def main():
     out['creditsSpent'] = credits_spent
     json.dump(out, open(OUT, 'w'), ensure_ascii=False)
     matched = sum(1 for g in out['games'] if g['matched'])
-    print(f"done: ~{credits_spent} credits, {matched}/{len(out['games'])} picks matched, "
-          f"edge.ev={len(out['edge'].get('ev', []))} edge.value={len(out['edge'].get('value', []))}")
+    print(f"done: ~{credits_spent} credits, {matched}/{len(out['games'])} picks matched")
 
 
 if __name__ == '__main__':

@@ -485,7 +485,6 @@ details.panel>.dbody{padding:0 14px 12px}
 <main class="wrap">
   <section class="sres" id="sres" hidden></section>
   <section id="alerts"></section>
-  <section id="edgebar"></section>
   <section class="summary" id="summary"></section>
   <div class="note" id="note"></div>
   <div id="err"></div>
@@ -499,7 +498,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-detail1';
+const BUILD='2026-11-29-noev1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -622,21 +621,6 @@ function mlLineHTML(g,p){
   return `<div><h4>Live sportsbook line <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· ${books} book${books===1?'':'s'}</span></h4><div class="chips">${bits.join('')}</div></div>`;
 }
 function mlBadge(p){ return mlRec(p)&&mlRec(p).odds?'<span class="mv good" title="Real sportsbook line available in details">📡 Live line</span>':''; }
-function edgeItems(){
-  const ml=S.moneyline; const want=ML_LG[S.league]; if(!ml||!ml.edge||!want) return [];
-  const all=[...(ml.edge.ev||[]),...(ml.edge.value||[])].filter(x=>x.leagueId===want);
-  const seen=new Set(); const out=[];
-  for(const it of all){ const k=it.edgeId||(it.eventId+'|'+it.outcome); if(seen.has(k)) continue; seen.add(k); out.push(it); }
-  out.sort((a,b)=>((b.evBet&&b.evBet.edgePct)||0)-((a.evBet&&a.evBet.edgePct)||0));
-  return out.slice(0,6);
-}
-function edgebarHTML(){
-  const items=edgeItems(); if(!items.length) return '';
-  const row=it=>{ const eb=it.evBet||{}; const pct=eb.edgePct!=null?(eb.edgePct>0?'+':'')+eb.edgePct.toFixed(1)+'%':'';
-    return `<div class="trow"><span></span><div class="tname"><b>${esc(it.description||it.outcome||'')}</b><span class="rec">${esc(it.market||'')}</span></div><div class="score">${esc(pct)}</div></div>`; };
-  return `<section class="panel"><h3>+EV / value bets today</h3><p class="sub">Real sportsbook mispricings vs. MoneyLine's fair-odds model — separate from the picks above. Via MoneyLine, free tier.</p>${items.map(row).join('')}</section>`;
-}
-
 /* ---------- data loads ---------- */
 async function loadBoard(){
   if(!LEAGUES[S.league]) return;
@@ -811,7 +795,7 @@ function render(){
   $('tabs').innerHTML='<div class="mgrp">Sports</div>'+Object.entries(LEAGUES).map(([k,v])=>`<button class="tab" role="tab" type="button" data-l="${k}" aria-selected="${k===S.league}">${v.label}${heatIcon(k)}</button>`).join('')+`<button class="tab" role="tab" type="button" data-l="ufc" aria-selected="${S.league==='ufc'}">UFC</button><div class="mgrp">Tools</div><button class="tab hist-tab" role="tab" type="button" data-l="mv" aria-selected="${S.league==='mv'}">▦ Multiview${S.mv.length?` <span class="mvn">${S.mv.length}</span>`:''}</button><button class="tab hist-tab" role="tab" type="button" data-l="stars" aria-selected="${S.league==='stars'}">★ Today</button><button class="tab hist-tab" role="tab" type="button" data-l="slip" aria-selected="${S.league==='slip'}">${slipTabLabel()}</button><button class="tab hist-tab" role="tab" type="button" data-l="props" aria-selected="${S.league==='props'}">◎ Props</button><button class="tab hist-tab" role="tab" type="button" data-l="hist" aria-selected="${S.league==='hist'}">History</button>`;
   setCurLbl();
   const isH=S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props';
-  ['row2','navbox','summary','note','err','games','alerts','edgebar'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
+  ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
   if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
@@ -828,7 +812,6 @@ function render(){
   $('note').innerHTML=P&&P.games&&P.games.length?`<span>Model sheet: <a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a></span><span>Scores &amp; odds: ESPN · Weather: Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)}.</span><span>Scores &amp; odds: ESPN · Weather: Open-Meteo</span>`;
   const shown=evs.filter(visible);
   renderAlerts();
-  $('edgebar').innerHTML=edgebarHTML();
   $('games').innerHTML=shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`;
 }
 function trow(t,g,p){
