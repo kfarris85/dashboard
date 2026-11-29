@@ -355,6 +355,30 @@ a{color:var(--home)}
 .res{font:700 12px/1 var(--f-body);border-radius:4px;padding:4px 7px;min-width:26px;text-align:center}
 .res.W{background:var(--good-soft);color:var(--good)} .res.L{background:var(--bad-soft);color:var(--bad)}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+/* collapsible history panels */
+details.panel{padding:0}
+details.panel>summary{cursor:pointer;list-style:none;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary h3{margin:0}
+details.panel>summary .sub{margin:2px 0 0}
+details.panel>summary::after{content:'+';flex:0 0 auto;font:700 18px/1 var(--f-display);color:var(--muted)}
+details.panel[open]>summary::after{content:'\2212'}
+details.panel[open]>summary{padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+details.panel>.dbody{padding:0 14px 12px}
+.panel h4.sh{margin:0 0 4px;font:700 13px/1 var(--f-display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.showmore>summary{cursor:pointer;list-style:none;color:var(--accent);font:700 13px var(--f-body);padding:8px 0;text-align:center}
+.showmore>summary::-webkit-details-marker{display:none}
+.showmore[open]>summary{display:none}
+/* trend chart */
+.trendsvg{width:100%;height:110px;display:block}
+.trendsvg .act{fill:none;stroke:var(--home);stroke-width:2.5}
+.trendsvg .exp{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
+.trendsvg .tpt{font:700 12px var(--f-mono);fill:var(--ink)}
+.trend-lbl{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:2px;flex-wrap:wrap}
+.trend-lbl .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.trend-lbl .dot.act{background:var(--home)}
+.trend-lbl .dot.exp{background:var(--accent)}
+.trend-foot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:600}
 /* UFC */
 .uf-fight .chip.pick{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
 .uf-fight .chip.dis{border-color:var(--warn)}
@@ -409,7 +433,7 @@ a{color:var(--home)}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-qbinj1';
+const BUILD='2026-11-29-hist2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -1277,6 +1301,15 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- pick history ---------- */
+// Remember which collapsible history panels are open across re-renders
+// (renderHistory() fully rebuilds the tab's innerHTML on every refresh
+// or league-filter change, so the <details> open state wouldn't survive
+// without tracking it ourselves). 'toggle' doesn't bubble, so listen on
+// the capture phase.
+document.addEventListener('toggle',e=>{
+  const d=e.target; if(!d.matches||!d.matches('[data-hs]')) return;
+  S.histOpen=S.histOpen||{}; S.histOpen[d.dataset.hs]=d.open;
+},true);
 const HLG={nfl:'NFL',cfb:'CFB',nba:'NBA',cbb:'CBB',mlb:'MLB',ufc:'UFC'};
 const hkey=(lg,d,a,h)=>lg+'|'+d+'|'+nrm(a)+'|'+nrm(h);
 const ynMap=v=>{v=String(v==null?'':v).trim(); return v==='✓'?'W':v==='✗'?'L':v==='P'?'P':v==='T'?'T':v==='='?'E':null;};
@@ -1331,6 +1364,57 @@ function clvTable(rows,clvStat){
   const row=(lab,x)=>{const c=clvStat(x); if(!c.n) return ''; return `<tr><td>${lab}</td><td>${c.n}</td><td class="pct ${c.avg>0?'good':c.avg<0?'bad':''}">${(c.avg>=0?'+':'')+c.avg.toFixed(2)}</td><td>${c.b}–${c.e}–${c.w}</td><td class="pct">${pctTxt(c.beat)}</td></tr>`;};
   return `<div class="tbl"><table class="btable"><thead><tr><th></th><th>Games</th><th>Avg CLV</th><th>B–E–W</th><th>Beat %</th></tr></thead><tbody>${lgs.map(k=>row(HLG[k],rows.filter(r=>r.lg===k))).join('')}${row('★ Best picks',rows.filter(r=>r.best))}${row('Other picks',rows.filter(r=>!r.best))}</tbody></table></div><p class="sub" style="margin:6px 0 0">B–E–W = beat, even, worse than the close. Beat % leaves out games where the line didn't move.</p>`;
 }
+// Rolling trend: actual hit rate vs the model's own predicted win % over
+// the last N graded dates, so you can see if the model is heating up or
+// cooling off rather than just a season-long average.
+function trendPoints(rows,win){
+  if(!rows.length) return [];
+  const byDate={};
+  for(const r of rows){ const d=r.date; const b=byDate[d]||(byDate[d]={w:0,n:0,ws:0}); b.n++; if(r.res==='W') b.w++; b.ws+=(+r.win||0); }
+  const dates=Object.keys(byDate).sort();
+  const pts=[];
+  for(let i=0;i<dates.length;i++){
+    const lo=Math.max(0,i-win+1); let w=0,n=0,ws=0;
+    for(let j=lo;j<=i;j++){ const b=byDate[dates[j]]; w+=b.w; n+=b.n; ws+=b.ws; }
+    pts.push({date:dates[i],actual:n?w/n:null,expected:n?ws/n/100:null,n});
+  }
+  return pts;
+}
+function trendHTML(rows){
+  const sorted=[...rows].sort((a,b)=>a.date.localeCompare(b.date));
+  const win=sorted.length>300?20:10;
+  let pts=trendPoints(sorted,win);
+  // drop the noisy leading edge where the rolling window hasn't filled with
+  // enough games yet (a day or two of games can swing 0-100% on its own)
+  const minN=Math.min(15,Math.max(5,Math.round((sorted.length||0)/40)));
+  const firstOk=pts.findIndex(p=>p.n>=minN);
+  if(firstOk>0) pts=pts.slice(firstOk);
+  if(pts.length<5) return `<div class="panel"><h3>Trend</h3><p class="sub">Not enough graded dates yet to chart a trend — it fills in as more games are graded.</p></div>`;
+  const W=600,H=120;
+  const vals=pts.flatMap(p=>[p.actual,p.expected]).filter(v=>v!=null);
+  let lo=Math.min(...vals), hi=Math.max(...vals);
+  if(hi-lo<0.12){ const mid=(hi+lo)/2; lo=mid-0.06; hi=mid+0.06; }
+  lo=Math.max(0,lo-0.04); hi=Math.min(1,hi+0.04);
+  const x=i=>pts.length>1?i/(pts.length-1)*W:0;
+  const y=v=>H-18-(v-lo)/(hi-lo)*(H-30);
+  const lineFor=k=>pts.map((p,i)=>p[k]!=null?`${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`:null).filter(Boolean).join(' ');
+  const first=pts[0], last=pts[pts.length-1];
+  const delta=(last.actual!=null&&first.actual!=null)?(last.actual-first.actual)*100:null;
+  const trendTxt=delta==null?'':Math.abs(delta)<1?'holding steady':delta>0?`↑ up ${delta.toFixed(0)} pts over the window`:`↓ down ${Math.abs(delta).toFixed(0)} pts over the window`;
+  const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString([],{month:'numeric',day:'numeric'});
+  const lastTxt=last.actual!=null?`${(last.actual*100).toFixed(0)}%`:'';
+  const firstTxt=first.actual!=null?`${(first.actual*100).toFixed(0)}%`:'';
+  return `<div class="panel"><h3>Trend</h3><p class="sub">Actual hit rate vs the model's own predicted win %, rolled over its last ${win} graded dates. Shows whether the model's running hot or cold lately, not just the season average.</p>
+  <svg class="trendsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <polyline class="exp" points="${lineFor('expected')}"/>
+    <polyline class="act" points="${lineFor('actual')}"/>
+    <text class="tpt" x="2" y="${Math.max(12,y(first.actual)-8)}">${firstTxt}</text>
+    <text class="tpt" x="${W-2}" y="${Math.max(12,y(last.actual)-8)}" text-anchor="end">${lastTxt}</text>
+  </svg>
+  <div class="trend-lbl"><span><i class="dot act"></i>Actual hit rate</span><span><i class="dot exp"></i>Model's expected %</span></div>
+  <div class="trend-foot"><span>${fmtD(first.date)} – ${fmtD(last.date)}</span><span>${trendTxt}</span></div>
+  </div>`;
+}
 function renderHistory(){
   const el=$('hist');
   if(!S.hRows) S.hRows=baseHistory();
@@ -1351,22 +1435,32 @@ function renderHistory(){
     return `<tr><td>${label}</td><td>${recCell(r)}</td><td class="pct ${cls}">${hit.toFixed(0)}%</td><td class="pct">${ex.toFixed(0)}%</td><td class="barcell"><div class="hbar" title="Hit ${hit.toFixed(1)}% vs expected ${ex.toFixed(1)}%"><i class="${cls}" style="width:${hit}%"></i><b style="left:calc(${Math.min(ex,99.5)}% - 1px)"></b></div></td></tr>`; };
   const bucketTable=(rs)=>`<div class="tbl"><table class="btable"><thead><tr><th>Model win %</th><th>Record</th><th>Hit</th><th>Expected</th><th></th></tr></thead><tbody>${BUCKETS.map(([lo,hi,lab])=>bRow(lab,rs.filter(r=>r.win>=lo&&r.win<hi))).join('')}</tbody></table></div><div class="legend"><span>Actual hit rate (green = beating the model's own %, red = below)</span><span class="exp">Expected, from the model's average win %</span></div>`;
   const sportTable=`<div class="tbl"><table class="btable"><thead><tr><th>Sport</th><th>All picks</th><th>Hit</th><th>★ Best</th><th>Hit</th></tr></thead><tbody>${Object.keys(HLG).filter(k=>all.some(r=>r.lg===k)).map(k=>{const a=rec(all.filter(r=>r.lg===k)),b=rec(all.filter(r=>r.lg===k&&r.best));return `<tr><td>${HLG[k]}</td><td>${recCell(a)}</td><td class="pct">${pctTxt(a.pct)}</td><td>${b.n?recCell(b):'—'}</td><td class="pct">${pctTxt(b.pct)}</td></tr>`}).join('')}</tbody></table></div>`;
-  const recent=sorted.slice(0,40).map(r=>{const d=new Date(r.date+'T12:00:00'); return `<div class="rrow"><span class="d">${d.toLocaleDateString([], {month:'numeric',day:'numeric'})}</span><span class="m"><span class="lg">${HLG[r.lg]}</span>${esc(r.away)} @ ${esc(r.home)} · <b>${esc(r.pick)}</b>${r.best?' <span class="star">★</span>':''}</span><span class="w">${Math.round(r.win)}%</span><span class="res ${r.res}">${r.res}</span></div>`}).join('');
+  const rrow=r=>{const d=new Date(r.date+'T12:00:00'); return `<div class="rrow"><span class="d">${d.toLocaleDateString([], {month:'numeric',day:'numeric'})}</span><span class="m"><span class="lg">${HLG[r.lg]}</span>${esc(r.away)} @ ${esc(r.home)} · <b>${esc(r.pick)}</b>${r.best?' <span class="star">★</span>':''}</span><span class="w">${Math.round(r.win)}%</span><span class="res ${r.res}">${r.res}</span></div>`};
+  const recentAll=sorted.slice(0,40);
+  const recentTop=recentAll.slice(0,12).map(rrow).join('');
+  const recentRest=recentAll.slice(12).map(rrow).join('');
   const span=sorted.length?`${new Date(sorted[sorted.length-1].date+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'})} – ${new Date(sorted[0].date+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'})}`:'';
+  S.histOpen=S.histOpen||{};
+  const op=k=>S.histOpen[k]?' open':'';
   el.innerHTML=`<div class="hchips" style="padding-top:14px">${lgs.map(k=>`<button class="fchip" type="button" data-hl="${k}" aria-pressed="${k===S.hLg}">${k==='all'?'All sports':HLG[k]}</button>`).join('')}</div>
   ${streakHTML(rows)}
   <div class="summary" style="padding:0">${tiles}</div>
-  <div class="hgrid">
-    <div class="panel"><h3>Record by model win %</h3><p class="sub">Does a 70% pick actually win about 70% of the time? Small groups swing a lot, so read the record next to the percent.</p>${bucketTable(rows)}</div>
-    <div class="panel"><h3>★ Best picks by win %</h3><p class="sub">Same view, limited to the games flagged ★ Best Pick.</p>${bucketTable(rows.filter(r=>r.best))}</div>
-  </div>
-  <div class="hgrid">
-    <div class="panel"><h3>Model vs Vegas</h3><p class="sub">Agree = the model's pick is also the Vegas favorite. Disagree = the model picked the Vegas underdog.</p>${vegasTable(rows)}</div>
-    <div class="panel"><h3>Closing-line value</h3><p class="sub">${clvR.n?'Points (MLB and UFC: win-probability %) the line moved toward the model from pick time to close. Beating the close over time is the best sign the model has a real edge.':'No CLV graded yet for these picks. It fills in as the Season Tracker grades closing lines.'}</p>${clvR.n?clvTable(rows,clvStat):''}</div>
-  </div>
-  ${S.hLg==='all'?`<div class="panel"><h3>By sport</h3>${sportTable}</div>`:''}
+  ${trendHTML(rows)}
+  <details class="panel hdeet" data-hs="calib"${op('calib')}><summary><div><h3>Win% calibration</h3><p class="sub">Does a 70% pick actually win about 70% of the time?</p></div></summary>
+    <div class="dbody"><div class="hgrid">
+      <div><h4 class="sh">Record by model win %</h4><p class="sub">Small groups swing a lot, so read the record next to the percent.</p>${bucketTable(rows)}</div>
+      <div><h4 class="sh">★ Best picks by win %</h4><p class="sub">Same view, limited to the games flagged ★ Best Pick.</p>${bucketTable(rows.filter(r=>r.best))}</div>
+    </div></div>
+  </details>
+  <details class="panel hdeet" data-hs="vegas"${op('vegas')}><summary><div><h3>Vegas &amp; closing line</h3><p class="sub">How the model stacks up against the market.</p></div></summary>
+    <div class="dbody"><div class="hgrid">
+      <div><h4 class="sh">Model vs Vegas</h4><p class="sub">Agree = the model's pick is also the Vegas favorite. Disagree = the model picked the Vegas underdog.</p>${vegasTable(rows)}</div>
+      <div><h4 class="sh">Closing-line value</h4><p class="sub">${clvR.n?'Points (MLB and UFC: win-probability %) the line moved toward the model from pick time to close. Beating the close over time is the best sign the model has a real edge.':'No CLV graded yet for these picks. It fills in as the Season Tracker grades closing lines.'}</p>${clvR.n?clvTable(rows,clvStat):''}</div>
+    </div></div>
+  </details>
+  ${S.hLg==='all'?`<details class="panel hdeet" data-hs="bysport"${op('bysport')}><summary><div><h3>By sport</h3><p class="sub">Record broken out per league.</p></div></summary><div class="dbody">${sportTable}</div></details>`:''}
   ${myPanelHTML()}
-  <div class="panel"><h3>Recent picks</h3><p class="sub">${span}. Graded from ${S.histJson?'your Season Tracker sheet':'your Results sheets in Drive'}${S.hLive?`, plus ${S.hLive} finished game${S.hLive===1?'':'s'} graded live from ESPN`:''}${S.hBusy?' (checking ESPN for newer finals…)':''}.${S.histJson?' NFL uses the Wednesday picks, the same as the tracker.':' NFL Week 6 is left out because its results were rebuilt, not graded from saved picks.'}</p><div class="rlist">${recent||'<p class="muted">No graded picks yet.</p>'}</div></div>`;
+  <div class="panel"><h3>Recent picks</h3><p class="sub">${span}. Graded from ${S.histJson?'your Season Tracker sheet':'your Results sheets in Drive'}${S.hLive?`, plus ${S.hLive} finished game${S.hLive===1?'':'s'} graded live from ESPN`:''}${S.hBusy?' (checking ESPN for newer finals…)':''}.${S.histJson?' NFL uses the Wednesday picks, the same as the tracker.':' NFL Week 6 is left out because its results were rebuilt, not graded from saved picks.'}</p><div class="rlist">${recentTop||'<p class="muted">No graded picks yet.</p>'}${recentRest?`<details class="showmore"${op('recentmore')} data-hs="recentmore"><summary>Show ${recentAll.length-12} more</summary>${recentRest}</details>`:''}</div></div>`;
 }
 
 /* ---------- published data files (kept current by the scheduled publish task) ---------- */
