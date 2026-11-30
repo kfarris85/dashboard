@@ -543,10 +543,7 @@ details.panel>.dbody{padding:0 14px 12px}
       <div class="filters" id="filters">
         <button class="fchip" data-f="all" aria-pressed="true" type="button">All</button>
         <button class="fchip" data-f="live" aria-pressed="false" type="button">Live</button>
-        <button class="fchip" data-f="top" aria-pressed="false" type="button">Top 25</button>
         <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Best picks</button>
-        <button class="fchip" data-f="dis" aria-pressed="false" type="button">Model vs Vegas</button>
-        <button class="fchip" data-f="picked" aria-pressed="false" type="button">Model games only</button>
       </div>
     </div>
   </div>
@@ -567,7 +564,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-hc1';
+const BUILD='2026-11-29-filt1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -2954,7 +2951,7 @@ function renderUFC(){
   const w=fin.filter(x=>x.r==='win').length, bf=fin.filter(x=>x.b), bw=bf.filter(x=>x.r==='win').length;
   const hr=ufcHistRows(); const hw=hr.filter(r=>r.res==='W').length;
   const tiles=`<div class="strip">${stripHTML([[all.length,'fights'],[live||null,'live','live'],[best||null,'\u2605 best','star'],[fin.length?`${w}\u2013${fin.length-w}`:null,'these cards',fin.length?(w*2>fin.length?'good':w*2<fin.length?'bad':''):''],[bf.length?`${bw}\u2013${bf.length-bw}`:null,'\u2605 these cards'],[hr.length?`${hw}\u2013${hr.length-hw}`:null,'all-time',hr.length?(hw*2>hr.length?'good':hw*2<hr.length?'bad':''):'']])}</div>`;
-  const fl=S.ufFilter||'all'; const chips=[['all','All fights'],['best','★ Best'],['value','Value'],['dis','Model vs Vegas'],['live','Live']].map(([k,v])=>`<button class="fchip" type="button" data-uf="${k}" aria-pressed="${k===fl}">${v}</button>`).join('');
+  const fl=['all','live','best'].includes(S.ufFilter)?S.ufFilter:'all'; const chips=[['all','All'],['live','Live'],['best','★ Best picks']].map(([k,v])=>`<button class="fchip" type="button" data-uf="${k}" aria-pressed="${k===fl}">${v}</button>`).join('');
   let body='';
   for(const e of U.events){ const fs=e.fights.filter(ufVisible); if(!fs.length) continue; const d=new Date(e.date); const lv=fs.filter(f=>ufState(f).state==='in').length;
     body+=`<div class="day-head"><span class="day-name">${esc(e.name)}</span><span class="day-meta">${d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})}${lv?` · ${lv} live`:''}</span></div><p class="sub muted" style="margin:-4px 2px 10px">${[e.venue,e.city,e.tv].filter(Boolean).map(esc).join(' · ')}</p><div class="games">${fs.map(ufCard).join('')}</div>`; }
