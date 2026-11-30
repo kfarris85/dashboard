@@ -161,6 +161,10 @@ a{color:var(--home)}
 .mres.win{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .mres.loss{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .m-head .m-sw{margin-left:auto}
+.game.top{border:2px solid var(--good);box-shadow:0 0 0 3px var(--good-soft)}
+.game.top .g-top{background:var(--good-soft);border-bottom-color:var(--good)}
+.tp-note{font-size:12.5px;color:var(--good);background:var(--good-soft);border:1px solid var(--good);border-radius:6px;padding:6px 9px;margin-top:2px}
+.tp-note b{font-family:var(--f-mono)}
 /* details panel: visual team comparisons */
 .vs{display:grid;gap:9px}
 .vs-head{display:flex;justify-content:space-between;font:700 12px/1 var(--f-display);letter-spacing:.06em}
@@ -564,7 +568,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-filt1';
+const BUILD='2026-11-29-top1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -872,12 +876,12 @@ function render(){
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
       if(p.best&&r.su){bestDone++; if(r.su==='win') bestW++;}}}
-  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[best||null,'\u2605 best','star'],
+  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[best||null,'\u2605 best','star'],
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 picks',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   $('note').innerHTML=P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
-  // live first, then upcoming ★ best picks, then the rest of the slate, finals last; kickoff order within each
-  const grp=g=>{ if(g.state==='in') return 0; if(g.state==='post') return 3; const p=findPick(g); return p&&p.best?1:2; };
+  // live first, then green top plays, then other ★ best picks, then the rest, finals last; kickoff order within each
+  const grp=g=>{ if(g.state==='in') return 0; if(g.state==='post') return 4; const p=findPick(g); return topPlay(p)?1:p&&p.best?2:3; };
   const shown=evs.filter(visible).sort((a,b)=>grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
   $('games').innerHTML=shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`;
@@ -920,7 +924,7 @@ function modelHTML(g,p){
     rows.push(['Model line',`<b>${L.txt}</b>${delta?` <span class="muted delta">· ${delta}</span>`:''}`,'',big?'big':'']); }
   if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']);
   return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Best pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
-  <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${moveHTML(g,p)}</div>`;
+  <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p):''}${moveHTML(g,p)}</div>`;
 }
 // One place for anything that should change how you read the game:
 // bad weather and hurt key offensive players. Hidden once the game is final.
@@ -974,6 +978,21 @@ function injCount(g){
 }
 // One \u22ef menu per card for Multiview and the play-money slip, instead of a row of
 // buttons on every game. Small tags show when the game is already in either.
+// Top play: the tier your graded history says hits most often. Model 80%+ AND
+// Vegas within 10 points of the model (when the model is far more confident
+// than the market, those picks went 1-5). Record shown is computed live from
+// the same history the History tab uses.
+const TOP_WIN=80, TOP_GAP=10;
+function topPlay(p){ return !!(p&&+p.win>=TOP_WIN&&p.vegas!=null&&p.vegas!==''&&+p.vegas>=+p.win-TOP_GAP); }
+function topRec(lg){
+  S._topRec=S._topRec||{}; const k=lg+'|'+heatRows().length; if(S._topRec[k]) return S._topRec[k];
+  const rs=heatRows().filter(r=>r.lg===lg&&topPlay(r)); const w=rs.filter(r=>r.res==='W').length;
+  return (S._topRec[k]={w,l:rs.length-w,n:rs.length});
+}
+function topHTML(lg,p){
+  if(!topPlay(p)) return ''; const r=topRec(lg);
+  return `<div class="tp-note">\u2705 Top play${r.n>=10?` · <b>${Math.round(100*r.w/r.n)}%</b> hit rate (${r.w}\u2013${r.l}) on ${esc(HLG[lg]||lg.toUpperCase())} picks like this`:''}</div>`;
+}
 function actMenu(lg,g){
   if(g.state==='post') return '';
   const sb=slipBtn(lg,g), inMv=mvHas(lg,g.id), inSlip=['away','home'].some(s=>slipHas(lg,g.id,s));
@@ -985,7 +1004,8 @@ function card(g){
   const p=findPick(g); const open=S.open.has(g.id); const o=g.odds||{};
   const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?'Live'+(g.detail?' \u00b7 '+g.detail:''):g.detail;
   const line=[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
-  return `<article class="game s-${g.state}" data-id="${g.id}">
+  const top=g.state!=='post'&&topPlay(p);
+  return `<article class="game s-${g.state}${top?' top':''}" data-id="${g.id}">
   <div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${sitHTML(g)}${wpHTML(g)}${alertsHTML(g)}${modelHTML(g,p)}
@@ -1805,7 +1825,7 @@ function mvTile(x){
   const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?'Live'+(g.detail?' \u00b7 '+g.detail:''):g.detail;
   const line=[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
   const head=`<div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span class="mv-lg">${esc(HLG[x.lg]||x.lg)}</span>${g.tv?`<span class="muted">${esc(g.tv)}</span>`:''}<button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button></span></div>`;
-  const html=`<article class="game mv-tile s-${g.state}" data-mvid="${x.id}">
+  const html=`<article class="game mv-tile s-${g.state}${g.state!=='post'&&topPlay(p)?' top':''}" data-mvid="${x.id}">
     ${head}
     <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
     ${sitHTML(g)}${wpHTML(g)}${alertsHTML(g)}${modelHTML(g,p)}
