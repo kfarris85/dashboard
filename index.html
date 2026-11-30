@@ -94,6 +94,13 @@ a{color:var(--home)}
 .tile .s{font-size:12px;color:var(--muted)}
 @media (max-width:560px){ .summary{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding-block:10px!important} .tile{padding:7px 8px} .tile .k{font-size:9.5px;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tile .v{font-size:20px} .tile .s{font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
 .note{font-size:13px;color:var(--muted);padding-bottom:10px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.note.foot{font-size:11.5px;padding:14px 2px 24px;justify-content:center;text-align:center}
+.strip{display:flex;gap:6px;flex-wrap:wrap;padding-block:12px 10px}
+.sp{display:inline-flex;align-items:baseline;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.sp b{font:700 14px/1 var(--f-mono);color:var(--ink)}
+.sp.live{border-color:var(--live);color:var(--live)} .sp.live b{color:var(--live)}
+.sp.star b{color:var(--accent)}
+.sp.good{border-color:var(--good);background:var(--good-soft)} .sp.bad{border-color:var(--bad);background:var(--bad-soft)}
 .err{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-weight:600}
 
 /* cards */
@@ -450,7 +457,12 @@ details.panel>.dbody{padding:0 14px 12px}
 .uf-fight .tname b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .uf-ml{font:700 15px/1 var(--f-mono);color:var(--muted)}
 .uf-w{font:700 15px/1 var(--f-mono);color:var(--good);border:1px solid var(--good);background:var(--good-soft);border-radius:6px;padding:4px 8px}
-.uf-tape td,.uf-tape th{text-align:center} .uf-tape tbody th{font-weight:600;color:var(--muted);font-size:12px}
+.ut-txt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:12px;font-size:12.5px}
+.ut-l{font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:center}
+.ut-b{text-align:right}
+.l3{display:inline-block;min-width:18px;text-align:center;font:700 10.5px/1 var(--f-body);padding:3px 4px;border-radius:3px;margin-right:2px;background:var(--panel);border:1px solid var(--line)}
+.l3.W{background:var(--good-soft);color:var(--good);border-color:var(--good)} .l3.L{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.uf-fight .model .trk-wrap{margin-top:8px}
 </style>
 </head>
 <body>
@@ -485,10 +497,10 @@ details.panel>.dbody{padding:0 14px 12px}
 <main class="wrap">
   <section class="sres" id="sres" hidden></section>
   <section id="alerts"></section>
-  <section class="summary" id="summary"></section>
-  <div class="note" id="note"></div>
+  <section class="strip" id="summary"></section>
   <div id="err"></div>
   <section class="games" id="games"></section>
+  <div class="note foot" id="note"></div>
   <section class="hist" id="hist" hidden></section>
 </main>
 
@@ -498,7 +510,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-wx2';
+const BUILD='2026-11-29-simp1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -806,10 +818,10 @@ function render(){
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
       if(p.best&&r.su){bestDone++; if(r.su==='win') bestW++;}}}
-  const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
-  $('summary').innerHTML=tile('Live now',live,`${evs.length} games on the slate`)+tile('Model picks',picked,best?`${best} ★ best picks`:'')+tile('Straight up',rec.su.join('–'),'finished games')+tile('Against spread',rec.ats.join('–'),'finished games')+tile('Totals',rec.tot.join('–'),'finished games')+tile('★ Best picks',bestDone?`${bestW}–${bestDone-bestW}`:'—',bestDone?'straight up':'none final yet');
+  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[best||null,'\u2605 best','star'],
+    [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 picks',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
-  $('note').innerHTML=P&&P.games&&P.games.length?`<span>Model sheet: <a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a></span><span>Scores &amp; odds: ESPN · Weather: Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)}.</span><span>Scores &amp; odds: ESPN · Weather: Open-Meteo</span>`;
+  $('note').innerHTML=P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
   const shown=evs.filter(visible);
   renderAlerts();
   $('games').innerHTML=shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`;
@@ -1028,6 +1040,14 @@ function detail(g,p){
   out.push(`<div class="venue-l">\u{1F4CD} <b>${place||'Venue TBA'}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/game/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`);
   return `<div class="detail">${out.filter(Boolean).join('')}</div>`;
 }
+/* ---------- slim stat strip (replaces the big summary tiles) ---------- */
+// items: [value, label, cls]; empty/null values are skipped so pre-game boards stay short.
+function stripHTML(items){
+  return items.filter(x=>x&&x[0]!=null&&x[0]!==''&&x[0]!=='\u2014').map(([v,l,cls])=>`<span class="sp ${cls||''}"><b>${v}</b>${l}</span>`).join('');
+}
+const recTxt=r=>r[0]+r[1]?`${r[0]}\u2013${r[1]}`:null;
+const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
+
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return L.label;
@@ -1730,7 +1750,7 @@ function mvTile(x){
 }
 function renderMV(){
   const el=$('hist');
-  if(!S.mv.length){ el.innerHTML=`<div class="empty" style="margin-top:14px"><b>No games in Multiview yet.</b><br>Tap <b>+ Multiview</b> on any game card in NFL, College FB, NBA, College BB or MLB, then come back here to watch them together. Live games update every 20 seconds.</div>`; return; }
+  if(!S.mv.length){ el.innerHTML=`<div class="empty" style="margin-top:14px"><b>No games in Multiview yet.</b><br>Tap <b>+ Multiview</b> on any game card.</div>`; return; }
   const rank={in:0,pre:1,post:2};
   // live games first, and among those the tightest ones (closest to a coin flip for the model's pick)
   const tight=x=>{const g=S.mvEv[x.lg+'|'+x.id]; if(!g||g.state!=='in') return 9;
@@ -1789,7 +1809,7 @@ function myStats(){
 function myPanelHTML(){
   const st=myStats(); const pct=r=>r.n?Math.round(r.w/r.n*100)+'%':'—';
   const rc=r=>r.n?r.w+'-'+r.l:'—';
-  if(!st.n&&!st.pending) return `<div class="panel"><h3>You vs the model</h3><p class="sub">Tap the <b>+</b> next to a team on any upcoming game to make your own pick. Once the game ends it is graded here against the model and you get a running head-to-head.</p></div>`;
+  if(!st.n&&!st.pending) return `<div class="panel"><h3>You vs the model</h3><p class="sub">Tap <b>+</b> next to a team on an upcoming game to make your own pick.</p></div>`;
   return `<div class="panel"><h3>You vs the model</h3><p class="sub">Your own picks, graded the same way as the model's. ${st.pending?st.pending+' still waiting on a final.':''}</p>
   <div class="tbl"><table class="btable"><thead><tr><th></th><th>You</th><th>Hit</th><th>Model, same games</th><th>Hit</th></tr></thead><tbody>
   <tr><td>All your picks</td><td>${rc(st.you)}</td><td class="pct">${pct(st.you)}</td><td>${rc(st.model)}</td><td class="pct">${pct(st.model)}</td></tr>
@@ -2226,10 +2246,10 @@ function renderSlip(){
   el.innerHTML=`<div class="slip-wrap">
     <div class="panel"><h3>Play-money bankroll</h3>
       <div class="slip-bank"><span class="b">${money(sl.bank)}</span><span class="muted">started at ${money(SLIP_START)}${sl.done.length?` \u00b7 ${sl.done.length} settled \u00b7 ${roi>=0?'+':''}${money(roi)} all time`:''}</span></div>
-      <p class="sub" style="margin-top:8px">Pretend money, for fun. Your models show no edge against the spread, so treat this as a toy. A leg with your book\u2019s odds typed in is priced at that number; the rest fall back to the vig-free Vegas win % with a 2.5% margin added.</p>
+      <p class="sub" style="margin-top:8px">Pretend money. Legs use your typed odds, else Vegas + 2.5%.</p>
     </div>
     <div class="panel"><h3>Current slip${sl.legs.length?` \u00b7 ${sl.legs.length} leg${sl.legs.length>1?'s':''}`:''}</h3>
-      ${sl.legs.length?legHTML:'<p class="sub">Empty. Tap <b>+ Slip</b> on any upcoming game card, or set a line on the <b>Props</b> tab and add a player over or under. Game legs use your own pick when you have made one, otherwise the model\u2019s. Type your book\u2019s odds next to any leg to price it properly.</p>'}
+      ${sl.legs.length?legHTML:'<p class="sub">Empty. Tap <b>+ Slip</b> on a game card or add a prop from <b>Props</b>.</p>'}
       ${sl.legs.length?`<div class="slip-sum">
         <div><div class="k">Payout odds</div><div class="v">${amer(dec)}</div></div>
         <div><div class="k">Market chance</div><div class="v">${mktP!=null?(mktP*100).toFixed(1)+'%':'\u2014'}</div></div>
@@ -2510,7 +2530,7 @@ function renderProps(){
     else if(P.find&&P.find.length) body+=`<h3>Players</h3><div class="plist">${P.find.map(f=>`<button class="pbtn" type="button" data-pp="${f.lg}|${f.id}|${esc(f.name)}|${esc(f.img)}">${f.img?`<img src="${esc(f.img)}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${esc(f.name)}</b><span>${esc(f.sub)}</span></span><em>${esc(HLG[f.lg]||'')}</em></button>`).join('')}</div>`;
     else if(P.find) body+=`<p class="muted">No NFL, college football, NBA, college basketball or MLB players match “${esc(P.q||'')}”.</p>`;
     else if(P.err) body+=`<p class="muted">Player search couldn’t reach ESPN (${esc(P.err)}).</p>`;
-    else body+=`<p class="muted">Search any NFL, college football, NBA, college basketball or MLB player to pull his game-by-game log, hit rates against a line, and how the next opponent’s defense grades out.</p>`;
+    else body+=`<p class="muted">Search any NFL, CFB, NBA, CBB or MLB player.</p>`;
     if(rec.length) body+=`<h4 style="margin:10px 0 6px">Recent</h4><div class="plist">${rec.map(f=>`<button class="pbtn" type="button" data-pp="${f.lg}|${f.id}|${esc(f.name)}|${esc(f.img)}">${f.img?`<img src="${esc(f.img)}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${esc(f.name)}</b><span class="muted">tap to reopen</span></span><em>${esc(HLG[f.lg]||'')}</em></button>`).join('')}</div>`;
     box.innerHTML=`<div class="panel">${body}</div>`;
     return;
@@ -2698,12 +2718,7 @@ function renderStars(){
       if(r.ats==='win'||r.ats==='loss'){atsDone++; if(r.ats==='win') atsWon++;}
     }
   }
-  const tiles=`<div class="summary stars-sum">
-    <div class="tile"><div class="k">★ Best picks</div><div class="v">${rows.length}</div><div class="s">next 3 days</div></div>
-    <div class="tile"><div class="k">Live now</div><div class="v">${liveCount||'—'}</div><div class="s">${liveCount?'tap a card for detail':'nothing live'}</div></div>
-    <div class="tile"><div class="k">Finished · SU</div><div class="v">${bestFinished?bestWon+'–'+(bestFinished-bestWon):'—'}</div><div class="s">★ picks graded</div></div>
-    <div class="tile"><div class="k">Finished · ATS</div><div class="v">${atsDone?atsWon+'–'+(atsDone-atsWon):'—'}</div><div class="s">against the spread</div></div>
-  </div>`;
+  const tiles=`<div class="strip">${stripHTML([[rows.length,'\u2605 picks · next 3 days','star'],[liveCount||null,'live','live'],[bestFinished?`${bestWon}\u2013${bestFinished-bestWon}`:null,'straight up',bestFinished?(bestWon*2>bestFinished?'good':bestWon*2<bestFinished?'bad':''):''],[atsDone?`${atsWon}\u2013${atsDone-atsWon}`:null,'ATS',atsDone?(atsWon*2>atsDone?'good':atsWon*2<atsDone?'bad':''):'']])}</div>`;
 
   // Group by calendar day
   const dayKey=(d)=>ymd(d);
@@ -2730,16 +2745,17 @@ function renderStars(){
             <div class="trow"><span class="logo-ph"></span><div class="tname"><b>${esc(p.away)}</b></div><div class="score"></div></div>
             <div class="trow"><span class="logo-ph"></span><div class="tname"><b>${esc(p.home)}</b></div><div class="score"></div></div>
           </div>
-          <div class="model">
-            <div class="chips">
-              <span class="chip pick">★ ${esc(p.pick)} <b>${p.win}%</b></span>
-              ${p.vegas!=null?`<span class="chip">Vegas ${p.vegas}%</span>`:''}
-              ${p.line?`<span class="chip">Line ${esc(p.line)}</span>`:''}
-              ${p.spreadPick?`<span class="chip">ATS ${esc(p.spreadPick)}</span>`:''}
+          <div class="model"><div class="m-head"><span class="m-tag">Model</span><span class="star">\u2605 Best pick</span></div>
+            <div class="mgrid">
+              <span class="mk">Pick</span><span class="mval"><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}</span><span></span>
+              ${p.spreadPick?`<span class="mk">Spread</span><span class="mval"><b>${esc(p.spreadPick)}</b></span><span></span>`:''}
+              ${p.lean&&p.total?`<span class="mk">Total</span><span class="mval"><b>${esc(p.lean)} ${p.total}</b></span><span></span>`:''}
+              ${p.line?`<span class="mk">Line</span><span class="mval">${esc(p.line)}</span><span></span>`:''}
+              ${p.vegas!=null?`<span class="mk">Vegas</span><span class="mval">${p.vegas}% on pick</span><span></span>`:''}
             </div>
-            ${p.why?`<p class="why">${esc(p.why)}</p>`:''}
+            ${p.why?`<details class="why-d" style="margin-top:4px"><summary>Model's reasoning</summary><p class="why">${esc(p.why)}</p></details>`:''}
           </div>
-          <div class="meta"><span class="muted">Scoreboard + odds load once ESPN posts the game</span></div>
+          <div class="meta"><span>Live score loads once ESPN posts the game</span></div>
         </article>`;
       }
     }
@@ -2747,7 +2763,7 @@ function renderStars(){
   }
   S.league=savedLg;
 
-  const intro=`<div class="stars-intro"><div class="sub">Every ★ Best Pick from today through the next 3 days, across all your sports, grouped by day and ordered by tip. Tap any card for the same detail you see on the league tabs.</div>${S.stBusy?'<div class="sub muted">Loading live scores…</div>':''}</div>`;
+  const intro=S.stBusy?'<div class="stars-intro"><div class="sub muted">Loading live scores…</div></div>':'';
   el.innerHTML=recapHTML()+tiles+intro+(rows.length?body:'<div class="empty">No ★ Best Picks in the next 3 days yet. They appear as soon as a model run publishes them.</div>');
 }
 
@@ -2781,14 +2797,29 @@ function ufVisible(f){ const P=ufPick(f);
   switch(S.ufFilter||'all'){ case 'best': return !!P.best; case 'value': return !!f.value; case 'dis': return P.agrees===false||(P.vegas!=null&&P.vegas<50); case 'live': return ufState(f).state==='in'; default: return true; } }
 const ufNum=(v,d=1,suf='')=>v==null||v===''||isNaN(v)?'—':(+v).toFixed(d)+suf;
 function ufTape(f){
-  const a=f.a,b=f.b; const r=(lab,x,y,better)=>{ let ca='',cb=''; if(better&&x!=null&&y!=null&&x!==y){ const ax=better==='hi'?x>y:x<y; ca=ax?'good':''; cb=ax?'':'good'; }
-    const fmt=v=>typeof v==='number'?v:esc(v??'—'); return `<tr><td class="${ca}">${fmt(x)}</td><th>${lab}</th><td class="${cb}">${fmt(y)}</td></tr>`; };
-  const n=(v,d,s)=>v==null?null:+(+v).toFixed(d)+(s||''), l3=x=>(x.last3&&x.last3.length)?x.last3.join(' '):'—';
-  return `<div class="detail"><div><h4>Tale of the tape</h4><div class="tbl"><table class="btable uf-tape"><thead><tr><th>${esc(a.short||a.name)}</th><th></th><th>${esc(b.short||b.name)}</th></tr></thead><tbody>
-    ${r('Record',a.rec,b.rec)}${r('UFC fights',a.nufc,b.nufc)}${r('Age',a.age,b.age,'lo')}${r('Height',a.hdisp,b.hdisp)}${r('Reach',a.reach!=null?a.reach+'"':null,b.reach!=null?b.reach+'"':null)}${r('Stance',a.stance,b.stance)}
-    ${r('Sig strikes / min',n(a.lpm,2),n(b.lpm,2),'hi')}${r('Strike accuracy',n(a.acc,0,'%'),n(b.acc,0,'%'))}${r('Takedowns / 15',n(a.td,2),n(b.td,2),'hi')}${r('Sub attempts / 15',n(a.sub,2),n(b.sub,2),'hi')}
-    ${r('KO/TKO rate',n(a.ko,0,'%'),n(b.ko,0,'%'))}${r('Decision rate',n(a.dec,0,'%'),n(b.dec,0,'%'))}${r('Last 3 (newest first)',l3(a),l3(b))}${r('Camp',a.camp,b.camp)}
-  </tbody></table></div><p class="sub" style="margin:6px 0 0">Per-minute and rate stats are ESPN's UFC career numbers, pulled toward the UFC average when a fighter has only a few UFC fights (one quick KO can make a debut look like 30 strikes a minute). A dash means no UFC stats yet, so the model leans on record, age and reach.</p></div></div>`;
+  const a=f.a,b=f.b; const g={away:{abbr:a.short||a.name},home:{abbr:b.short||b.name}};
+  const n=v=>v==null||v===''||isNaN(v)?null:+v;
+  const rec=x=>{ const m=/^(\d+)-(\d+)/.exec(String(x.rec||'')); return m&&(+m[1]+ +m[2])?(+m[1])/(+m[1]+ +m[2]):null; };
+  const inch=x=>{ const m=/(\d+)'\s*(\d+)/.exec(String(x.hdisp||'')); return m?(+m[1])*12+(+m[2]):null; };
+  const R=(lab,av,hv,at,ht,o)=>Object.assign({lab,av,hv,a:at!=null?at:(av==null?null:String(av)),h:ht!=null?ht:(hv==null?null:String(hv))},o||{});
+  const f2=(v,d,s)=>v==null?null:(+v).toFixed(d)+(s||'');
+  const rows=[
+    R('Record',rec(a),rec(b),esc(a.rec||'—'),esc(b.rec||'—')),
+    R('UFC fights',n(a.nufc),n(b.nufc)),
+    R('Age',n(a.age),n(b.age),null,null,{lower:true}),
+    R('Height',inch(a),inch(b),esc(a.hdisp||'—'),esc(b.hdisp||'—'),{nob:true}),
+    R('Reach',n(a.reach),n(b.reach),a.reach!=null?a.reach+'"':null,b.reach!=null?b.reach+'"':null),
+    R('Sig strikes / min',n(a.lpm),n(b.lpm),f2(a.lpm,2),f2(b.lpm,2)),
+    R('Strike accuracy',n(a.acc),n(b.acc),f2(a.acc,0,'%'),f2(b.acc,0,'%')),
+    R('Takedowns / 15',n(a.td),n(b.td),f2(a.td,2),f2(b.td,2)),
+    R('Sub attempts / 15',n(a.sub),n(b.sub),f2(a.sub,2),f2(b.sub,2)),
+    R('KO/TKO rate',n(a.ko),n(b.ko),f2(a.ko,0,'%'),f2(b.ko,0,'%'),{nob:true}),
+    R('Decision rate',n(a.dec),n(b.dec),f2(a.dec,0,'%'),f2(b.dec,0,'%'),{nob:true})];
+  const l3=x=>(x.last3&&x.last3.length)?x.last3.map(r=>`<span class="l3 ${/^w/i.test(r)?'W':/^l/i.test(r)?'L':''}">${esc(r)}</span>`).join(''):'—';
+  const txt=(lab,x,y)=>(x||y)?`<span class="ut-a">${x||'—'}</span><span class="ut-l">${lab}</span><span class="ut-b">${y||'—'}</span>`:'';
+  return `<div class="detail"><div><h4>Tale of the tape</h4>${vsHTML(g,rows)}
+    <div class="ut-txt">${txt('Last 3',l3(a),l3(b))}${txt('Stance',esc(a.stance||''),esc(b.stance||''))}${txt('Camp',esc(a.camp||''),esc(b.camp||''))}</div>
+    <p class="vs-note">ESPN career stats, pulled toward the UFC average for fighters with few UFC fights. — = no UFC stats yet.</p></div></div>`;
 }
 function ufRow(t,f,P,L){
   const lost=L.state==='post'&&L.win&&L.win[t.id]===false&&Object.values(L.win).some(v=>v===true);
@@ -2801,20 +2832,24 @@ function ufCard(f){
   const L=ufState(f), P=ufPick(f), open=(S.ufOpen||new Set()).has(f.id), res=ufRes(f);
   const status=L.state==='pre'?fmtKick(new Date(f.date)):L.state==='in'?(L.detail||'Live'):(f.final||L.detail||'Final');
   const tag=[f.main?'Main event':f.co?'Co-main':'',f.wc,f.rounds+' rds'].filter(Boolean).join(' · ');
-  const ou=f.ou; const chips=[];
-  if(P.pick){ chips.push(`<span class="chip pick">${P.best?'★ ':''}${esc(P.pick.split(' ').slice(-1)[0])} <b>${Math.round(P.win)}%</b></span>`);
-    if(P.vegas!=null) chips.push(`<span class="chip">Vegas ${Math.round(P.vegas)}%</span>`);
-    if(f.conf&&L.state==='pre') chips.push(`<span class="chip">${esc(f.conf)}</span>`);
-    if(f.value) chips.push('<span class="chip win" title="Model price is 8–20 pts above the no-vig line">Value</span>');
-    else if(P.vegas!=null&&P.vegas<50) chips.push('<span class="chip dis">Disagrees with Vegas</span>');
-    if(ou&&ou.line) chips.push(`<span class="chip" title="Model ${ou.p}% to go past ${ou.line} rounds vs market ${ou.mkt??'—'}%">${esc(ou.lean)} ${ou.line} rds</span>`);
-    if(f.method&&f.method!=='Any way'&&L.state!=='post') chips.push(`<span class="chip">by ${esc(f.method)}</span>`);
-    if(res) chips.push(`<span class="chip ${res}">Model ${res==='win'?'W':res==='loss'?'L':'push'}</span>`); }
+  const ou=f.ou; let model='';
+  if(P.pick){
+    const last=P.pick.split(' ').slice(-1)[0];
+    const disagree=!f.value&&P.vegas!=null&&P.vegas<50;
+    const head=`<div class="m-head"><span class="m-tag">Model</span>${P.best?'<span class="star">★ Best pick</span>':''}${f.value?'<span class="mres win" title="Model price is 8–20 pts above the no-vig line">Value</span>':''}${disagree?'<span class="dis">Model disagrees</span>':''}${res?`<span class="m-sw"><span class="mres ${res}">Model ${res==='win'?'W':res==='loss'?'L':'push'}</span></span>`:''}</div>`;
+    const rows=[['Pick',`<b>${esc(last)}</b> ${Math.round(P.win)}%${f.conf&&L.state==='pre'?` <span class="muted">· ${esc(f.conf)}</span>`:''}`]];
+    if(f.method&&f.method!=='Any way'&&L.state!=='post') rows.push(['Method',`by ${esc(f.method)}`]);
+    if(ou&&ou.line) rows.push(['Rounds',`<b>${esc(ou.lean)} ${ou.line}</b>`]);
+    const t=[];
+    if(P.vegas!=null) t.push({lab:'Win %',m:+P.win,k:+P.vegas,min:0,max:100,pad:8,mt:`${Math.round(P.win)}%`,kt:`${Math.round(P.vegas)}%`});
+    if(ou&&ou.line&&ou.p!=null&&ou.mkt!=null) t.push({lab:`Past ${ou.line}`,m:+ou.p,k:+ou.mkt,min:0,max:100,pad:8,mt:`${ou.p}%`,kt:`${ou.mkt}%`});
+    model=`<div class="model">${head}<div class="mgrid">${rows.map(([k,v])=>`<span class="mk">${k}</span><span class="mval">${v}</span><span></span>`).join('')}</div>${L.state!=='post'?trackHTML(t):''}${f.why&&L.state==='pre'?`<details class="why-d" style="margin-top:4px"><summary>Model's reasoning</summary><p class="why">${esc(f.why)}</p></details>`:''}</div>`;
+  } else model='<div class="model"><p class="muted" style="margin:0;font-size:13px">No model pick yet (fighter data still loading on ESPN).</p></div>';
   return `<article class="game s-${L.state||'pre'} uf-fight" data-ufid="${esc(f.id)}">
   <div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span>${esc(tag)}</span></span></div>
   <div class="teams">${ufRow(f.a,f,P,L)}${ufRow(f.b,f,P,L)}</div>
-  ${P.pick?`<div class="model"><div class="chips">${chips.join('')}</div>${f.why&&L.state==='pre'?`<p class="why">${esc(f.why)}</p>`:''}</div>`:'<div class="model"><p class="why muted">No model pick yet (fighter data still loading on ESPN).</p></div>'}
-  <div class="meta">${f.ml&&f.ml.a?`<span>${esc(f.book||'Book')} ML ${esc(f.a.short||f.a.name)} ${esc(f.ml.a)} / ${esc(f.b.short||f.b.name)} ${esc(f.ml.b)}</span>`:''}${ou&&ou.line?`<span>O/U ${ou.line} rds (${esc(ou.over||'')}/${esc(ou.under||'')})</span>`:''}</div>
+  ${model}
+  ${ou&&ou.line?`<div class="meta"><span>O/U ${ou.line} rds ${esc(ou.over||'')}/${esc(ou.under||'')}${f.book?` · ${esc(f.book)}`:''}</span></div>`:''}
   <button class="more" type="button" data-ufm="${esc(f.id)}" aria-expanded="${open}">${open?'Hide tale of the tape':'Tale of the tape'}</button>
   ${open?ufTape(f):''}
   </article>`;
@@ -2827,16 +2862,15 @@ function renderUFC(){
   const fin=all.map(f=>({f,r:ufRes(f),b:ufPick(f).best})).filter(x=>x.r==='win'||x.r==='loss');
   const w=fin.filter(x=>x.r==='win').length, bf=fin.filter(x=>x.b), bw=bf.filter(x=>x.r==='win').length;
   const hr=ufcHistRows(); const hw=hr.filter(r=>r.res==='W').length;
-  const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
-  const tiles=`<div class="summary" style="padding-inline:0">${tile('Live now',live||'—',`${all.length} fights listed`)}${tile('★ Best picks',best||'—',best?'on these cards':'none flagged')}${tile('These cards',fin.length?`${w}–${fin.length-w}`:'—',fin.length?'model, straight up':'none final yet')}${tile('★ on these cards',bf.length?`${bw}–${bf.length-bw}`:'—','straight up')}${tile('All-time UFC',hr.length?`${hw}–${hr.length-hw}`:'—',hr.length?'graded picks · see History':'grades after the first card')}</div>`;
+  const tiles=`<div class="strip">${stripHTML([[all.length,'fights'],[live||null,'live','live'],[best||null,'\u2605 best','star'],[fin.length?`${w}\u2013${fin.length-w}`:null,'these cards',fin.length?(w*2>fin.length?'good':w*2<fin.length?'bad':''):''],[bf.length?`${bw}\u2013${bf.length-bw}`:null,'\u2605 these cards'],[hr.length?`${hw}\u2013${hr.length-hw}`:null,'all-time',hr.length?(hw*2>hr.length?'good':hw*2<hr.length?'bad':''):'']])}</div>`;
   const fl=S.ufFilter||'all'; const chips=[['all','All fights'],['best','★ Best'],['value','Value'],['dis','Model vs Vegas'],['live','Live']].map(([k,v])=>`<button class="fchip" type="button" data-uf="${k}" aria-pressed="${k===fl}">${v}</button>`).join('');
   let body='';
   for(const e of U.events){ const fs=e.fights.filter(ufVisible); if(!fs.length) continue; const d=new Date(e.date); const lv=fs.filter(f=>ufState(f).state==='in').length;
     body+=`<div class="day-head"><span class="day-name">${esc(e.name)}</span><span class="day-meta">${d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})}${lv?` · ${lv} live`:''}</span></div><p class="sub muted" style="margin:-4px 2px 10px">${[e.venue,e.city,e.tv].filter(Boolean).map(esc).join(' · ')}</p><div class="games">${fs.map(ufCard).join('')}</div>`; }
   const upd=U.updated?new Date(U.updated).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
   el.innerHTML=`${S.ufErr?`<div class="err" style="margin-top:14px">${esc(S.ufErr)}</div>`:''}${tiles}<div class="hchips">${chips}</div>
-  <div class="note"><span>Model run ${esc(upd)} (GitHub Action, refreshes daily and every 2 hrs on fight night)</span><span>Fights &amp; odds: ESPN / DraftKings</span><span>${esc(U.model||'')}</span></div>
-  ${body||`<div class="empty">${all.length?'No fights match this filter.':'No UFC cards in the next 10 days.'}</div>`}`;
+  ${body||`<div class="empty">${all.length?'No fights match this filter.':'No UFC cards in the next 10 days.'}</div>`}
+  <div class="note foot"><span>Model run ${esc(upd)} · ESPN / DraftKings${U.model?` · ${esc(String(U.model).split(':')[0])}`:''}</span></div>`;
 }
 function ufcHistRows(){ const H=S.ufcHist; if(!H||!Array.isArray(H.rows)) return [];
   return H.rows.filter(r=>r.result==='✓'||r.result==='✗').map(r=>({lg:'ufc',date:r.date,away:r.away,home:r.home,pick:r.pick,win:+r.win,vegas:r.vegas==null||r.vegas===''?null:+r.vegas,best:!!r.best,final:r.final||'',
