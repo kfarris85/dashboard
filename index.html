@@ -567,7 +567,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-props2';
+const BUILD='2026-11-29-hc1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -1041,7 +1041,7 @@ function modelDetailHTML(g,p){
   const parts=[];
   if(p.proj&&p.proj.length===2) parts.push(vsHTML(g,[{lab:'Projected score',a:esc(p.proj[0]),h:esc(p.proj[1]),av:+p.proj[0],hv:+p.proj[1]}]));
   const t=[];
-  if(p.win!=null&&p.vegas!=null) t.push({lab:`${esc(p.pick)} win`,m:+p.win,k:+p.vegas,min:0,max:100,pad:8,mt:`${p.win}%`,kt:`${p.vegas}%`});
+  if(p.win!=null&&p.vegas!=null) t.push({lab:'Win %',m:+p.win,k:+p.vegas,min:0,max:100,pad:8,mt:`${p.win}%`,kt:`${p.vegas}%`});
   if(p.kalshi!=null) t.push({lab:'Kalshi',m:+p.win,k:+p.kalshi,min:0,max:100,pad:8,mt:`${p.win}%`,kt:`${p.kalshi}%`});
   if(p.cover!=null) t.push({lab:'Cover',m:+p.cover,k:50,min:0,max:100,pad:8,mt:`${p.cover}%`,kt:'50%'});
   const L=modelLine(g,p);
@@ -1601,7 +1601,7 @@ function trendHTML(rows){
   let pts=trendPoints(sorted,win);
   // drop the noisy leading edge where the rolling window hasn't filled with
   // enough games yet (a day or two of games can swing 0-100% on its own)
-  const minN=Math.min(15,Math.max(5,Math.round((sorted.length||0)/40)));
+  const minN=Math.min(40,Math.max(5,Math.round((sorted.length||0)/25)));
   const firstOk=pts.findIndex(p=>p.n>=minN);
   if(firstOk>0) pts=pts.slice(firstOk);
   if(pts.length<5) return `<div class="panel"><h3>Trend</h3><p class="sub">Not enough graded dates yet to chart a trend — it fills in as more games are graded.</p></div>`;
@@ -1614,8 +1614,9 @@ function trendHTML(rows){
   const y=v=>H-18-(v-lo)/(hi-lo)*(H-30);
   const lineFor=k=>pts.map((p,i)=>p[k]!=null?`${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`:null).filter(Boolean).join(' ');
   const first=pts[0], last=pts[pts.length-1];
-  const delta=(last.actual!=null&&first.actual!=null)?(last.actual-first.actual)*100:null;
-  const trendTxt=delta==null?'':Math.abs(delta)<1?'holding steady':delta>0?`↑ up ${delta.toFixed(0)} pts over the window`:`↓ down ${Math.abs(delta).toFixed(0)} pts over the window`;
+  const seasonPct=sorted.length?sorted.filter(r=>r.res==='W').length/sorted.length:null;
+  const delta=(last.actual!=null&&seasonPct!=null)?(last.actual-seasonPct)*100:null;
+  const trendTxt=delta==null?'':Math.abs(delta)<1.5?'right at the season average':delta>0?`\u{1F525} running ${delta.toFixed(0)} pts above season avg`:`\u{1F9CA} running ${Math.abs(delta).toFixed(0)} pts below season avg`;
   const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString([],{month:'numeric',day:'numeric'});
   const lastTxt=last.actual!=null?`${(last.actual*100).toFixed(0)}%`:'';
   const firstTxt=first.actual!=null?`${(first.actual*100).toFixed(0)}%`:'';
