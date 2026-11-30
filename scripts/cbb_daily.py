@@ -246,9 +246,12 @@ def check(picks, power, pre, params):
         rule = p['Agrees w/ Vegas'] == 'Yes' and v is not None and v >= 70 and w >= 60
         if rule != (p['Best Pick'] == '★'):
             bad.append(f"{p['Away']}@{p['Home']}: ★ flag doesn't follow the rule")
-    log(f'double-check: {checked} games recomputed from power ratings, {len(picks)} ★ rules checked, {len(bad)} problems')
-    if checked < len(picks) * 0.7:
-        raise RuntimeError(f'could only recompute {checked} of {len(picks)} games')
+    # games vs non-D1 opponents (no power rating) can't be recomputed, so they don't count against the check
+    rated = sum(1 for p in picks if p['Home'] in by_abbr and p['Away'] in by_abbr)
+    log(f'double-check: {checked} of {rated} D1-vs-D1 games recomputed from power ratings '
+        f'({len(picks) - rated} vs non-D1 skipped), {len(picks)} ★ rules checked, {len(bad)} problems')
+    if checked < rated * 0.7:
+        raise RuntimeError(f'could only recompute {checked} of {rated} D1-vs-D1 games')
     if bad:
         raise RuntimeError('model check failed: ' + '; '.join(bad[:4]))
 
