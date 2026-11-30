@@ -106,7 +106,6 @@ a{color:var(--home)}
 /* cards */
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding-bottom:40px;align-items:start}
 .game{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
-.game.s-in{border-color:var(--live);box-shadow:0 0 0 1px var(--live) inset}
 .g-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 .status{font:700 13px/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
 .s-in .status{color:var(--live)}
@@ -156,6 +155,8 @@ a{color:var(--home)}
 .mgrid .mval{min-width:0}
 .mgrid .mval .muted{font-size:12.5px}
 .mgrid .mval.big .delta{color:var(--accent);font-weight:600}
+.mgrid .mval.dim{color:var(--muted);font-size:12.5px}
+.mgrid .ats-n{font-size:11px;opacity:.8}
 .mres{font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;border-radius:4px;padding:4px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .mres.win{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .mres.loss{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
@@ -308,6 +309,15 @@ a{color:var(--home)}
 .lw{color:var(--good);font-weight:700}.ll{color:var(--bad);font-weight:700}
 @media (max-width:560px){ .g-acts{padding:0 10px 10px} }
 
+.g-top{position:relative}
+.act{position:static}
+.act>summary{list-style:none;cursor:pointer;font:700 18px/1 var(--f-body);color:var(--muted);padding:0 6px 4px;border-radius:6px;user-select:none}
+.act>summary::-webkit-details-marker{display:none}
+.act[open]>summary{background:var(--panel);color:var(--ink)}
+.act-pop{position:absolute;right:8px;top:calc(100% + 4px);z-index:6;display:grid;gap:8px;justify-items:start;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.act-sl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.act-h{width:100%;font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.act-tag{font-size:12px;opacity:.85}
 .mvbtn{font:600 11.5px/1 var(--f-body);padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;white-space:nowrap}
 .mvbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
 .mvn{display:inline-block;min-width:1.4em;padding:1px 5px;border-radius:999px;background:var(--accent);color:var(--panel);font-size:11px;line-height:1.3;text-align:center}
@@ -321,7 +331,7 @@ a{color:var(--home)}
 .mv{font-size:12.5px;font-weight:600;border-radius:6px;padding:4px 8px;background:var(--panel2);border:1px solid var(--line)}
 .mv.good{color:var(--good);border-color:var(--good);background:var(--good-soft)} .mv.bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
 .star-row{display:grid;gap:8px}
-.star-row.s-in{border-color:var(--live)}
+
 /* ★ Today redesign (Nov 11, 2026) */
 .stars-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0 6px}
 @media (max-width:560px){ .stars-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px} }
@@ -510,7 +520,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-11-29-simp1';
+const BUILD='2026-11-29-polish1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -822,7 +832,9 @@ function render(){
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 picks',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   $('note').innerHTML=P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
-  const shown=evs.filter(visible);
+  // live first, then upcoming ★ best picks, then the rest of the slate, finals last; kickoff order within each
+  const grp=g=>{ if(g.state==='in') return 0; if(g.state==='post') return 3; const p=findPick(g); return p&&p.best?1:2; };
+  const shown=evs.filter(visible).sort((a,b)=>grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
   $('games').innerHTML=shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`;
 }
@@ -856,7 +868,7 @@ function modelHTML(g,p){
   const res=x=>x?`<span class="mres ${x}">${resText(x,g.state)}</span>`:'';
   const rows=[];
   rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}`,res(r.su)]);
-  if(p.spreadPick) rows.push(['Spread',`<b>${esc(p.spreadPick)}</b>`,res(r.ats)]);
+  if(p.spreadPick) rows.push(['Spread',`${esc(p.spreadPick)} <span class="ats-n">\u00b7 ~50% ATS model</span>`,res(r.ats),'dim']);
   if(p.lean&&p.total) rows.push(['Total',`<b>${esc(p.lean)} ${p.total}</b>${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}`,res(r.tot)]);
   const L=modelLine(g,p);
   if(L){ let delta='', big=false;
@@ -916,17 +928,25 @@ function injCount(g){
   const parts=s.inj.map(t=>{const n=t.list.filter(i=>/out|injured reserve|doubtful/i.test(i.status)).length; return n?`${esc(t.abbr)} ${n}`:''}).filter(Boolean);
   return parts.length?`<span class="inj">Out/doubtful: ${parts.join(' · ')}</span>`:'';
 }
+// One \u22ef menu per card for Multiview and the play-money slip, instead of a row of
+// buttons on every game. Small tags show when the game is already in either.
+function actMenu(lg,g){
+  if(g.state==='post') return '';
+  const sb=slipBtn(lg,g), inMv=mvHas(lg,g.id), inSlip=['away','home'].some(s=>slipHas(lg,g.id,s));
+  const tags=`${inMv?'<span class="act-tag">\u25A6</span>':''}${inSlip?'<span class="act-tag">\u{1F3AB}</span>':''}`;
+  const open=S.actOpen&&S.actOpen.has(lg+'|'+g.id);
+  return `${tags}<details class="act" data-act="${lg}|${g.id}"${open?' open':''}><summary aria-label="More actions">\u22ef</summary><div class="act-pop">${mvBtn(lg,g)}${sb?`<div class="act-sl"><span class="act-h">Add to slip</span>${sb}</div>`:''}</div></details>`;
+}
 function card(g){
   const p=findPick(g); const open=S.open.has(g.id); const o=g.odds||{};
-  const status=g.state==='pre'?fmtKick(g.date):g.detail;
+  const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?'Live'+(g.detail?' \u00b7 '+g.detail:''):g.detail;
   const line=[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
   return `<article class="game s-${g.state}" data-id="${g.id}">
-  <div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${g.state!=='post'?mvBtn(S.league,g):''}</span></div>
+  <div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${sitHTML(g)}${wpHTML(g)}${alertsHTML(g)}${modelHTML(g,p)}
   <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
-  ${(()=>{const sb=slipBtn(S.league,g);return sb?`<div class="g-acts">${sb}</div>`:'';})()}
-  <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details · stats · injuries'}</button>
+  <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
   </article>`;
 }
@@ -1059,7 +1079,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#menubtn')){ setMenu($('tabs').hidden); return; }
   if(!$('tabs').hidden&&!e.target.closest('#tabs')) setMenu(false);
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('tabs').hidden){ setMenu(false); $('menubtn').focus(); } });
+document.addEventListener('click',e=>{ if(!e.target.closest('details[data-act]')) document.querySelectorAll('details[data-act][open]').forEach(x=>x.open=false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('details[data-act][open]').forEach(x=>x.open=false); if(e.key==='Escape'&&!$('tabs').hidden){ setMenu(false); $('menubtn').focus(); } });
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -1453,7 +1474,8 @@ document.addEventListener('click',e=>{
 // without tracking it ourselves). 'toggle' doesn't bubble, so listen on
 // the capture phase.
 document.addEventListener('toggle',e=>{
-  const d=e.target; if(!d.matches||!d.matches('[data-hs]')) return;
+  const d=e.target; if(d.matches&&d.matches('[data-act]')){ S.actOpen=S.actOpen||new Set(); if(d.open){ S.actOpen.clear(); document.querySelectorAll('details[data-act][open]').forEach(x=>{ if(x!==d) x.open=false; }); S.actOpen.add(d.dataset.act); } else S.actOpen.delete(d.dataset.act); return; }
+  if(!d.matches||!d.matches('[data-hs]')) return;
   S.histOpen=S.histOpen||{}; S.histOpen[d.dataset.hs]=d.open;
 },true);
 const HLG={nfl:'NFL',cfb:'CFB',nba:'NBA',cbb:'CBB',mlb:'MLB',ufc:'UFC'};
@@ -1735,7 +1757,7 @@ function mvTile(x){
   // Temporarily swap S.league so findPick/modelHTML read from this pin's league.
   const savedLg=S.league; S.league=x.lg;
   const p=findPick(g,x.lg); const o=g.odds||{};
-  const status=g.state==='pre'?fmtKick(g.date):g.detail;
+  const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?'Live'+(g.detail?' \u00b7 '+g.detail:''):g.detail;
   const line=[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
   const head=`<div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span class="mv-lg">${esc(HLG[x.lg]||x.lg)}</span>${g.tv?`<span class="muted">${esc(g.tv)}</span>`:''}<button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button></span></div>`;
   const html=`<article class="game mv-tile s-${g.state}" data-mvid="${x.id}">

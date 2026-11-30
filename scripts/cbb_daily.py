@@ -45,7 +45,7 @@ DAILY_PICKS, SCRIPTS = '1P8oaadd8DTQcavJ_zEtN8biHso4bDMVZ', '1rdTY7B1p-srAPmahFR
 CLV_FOLDER = '1nNgr2Cusif40YnDW7oR8pHVtMjeJGwC0'
 TRACKER = '1EZUyTMkSO98ZEse6VXqXLCoAlNa8GXXiZ48s-j_aGao'
 DASH = os.environ.get('DASH_URL', 'https://kfarris85.github.io/dashboard/')
-problems, notes = [], []
+problems, notes, warnings = [], [], []   # problems fail the run; warnings only send a phone heads-up
 
 S = AuthorizedSession(service_account.Credentials.from_service_account_info(
     json.loads(os.environ['GOOGLE_SA_JSON']),
@@ -444,6 +444,28 @@ def clv_line(c):
 
 
 # ================= 6: Season Tracker Log upsert =================
+KEY_RE = re.compile(r'^[A-Z]{2,6}\|\S+$')
+
+
+def repair_shifted(log_rows):
+    """Fix rows another writer pushed one column to the right (column A blank,
+    the 'NCAAB|<id>' style key sitting in column B). Moves each one back to
+    A:U, clears the leftover cell in V, and returns the corrected rows."""
+    fixes = []
+    for i, row in enumerate(log_rows):
+        if len(row) > 1 and not str(row[0]).strip() and KEY_RE.match(str(row[1]).strip()):
+            new = (list(row[1:]) + [''] * 22)[:22]
+            log_rows[i] = new
+            fixes.append({'range': f'Log!A{i + 1}:V{i + 1}', 'values': [[str(x) for x in new]]})
+    if fixes:
+        r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values:batchUpdate',
+                   json={'valueInputOption': 'RAW', 'data': fixes})
+        r.raise_for_status()
+        notes.append(f'Season Tracker: repaired {len(fixes)} row(s) shifted one column right (rows '
+                     f"{fixes[0]['range'].split('!A')[1].split(':')[0]}–{fixes[-1]['range'].split('!A')[1].split(':')[0]})")
+    return log_rows
+
+
 def tracker_upsert(results_by_day, clv_by_day):
     rows = {}
     for d, rs in results_by_day.items():
@@ -457,7 +479,12 @@ def tracker_upsert(results_by_day, clv_by_day):
         return 0, 0
     r = S.get(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values/Log!A1:V'); r.raise_for_status()
     log_rows = r.json().get('values', [])
-    where = {row[0]: i + 1 for i, row in enumerate(log_rows) if row}
+    log_rows = repair_shifted(log_rows)
+    keys = [row[0] for row in log_rows if row and str(row[0]).strip()]
+    dupes = sorted({k for k in keys if keys.count(k) > 1})
+    if dupes:
+        raise RuntimeError(f'Season Tracker Log has {len(dupes)} duplicate key(s), e.g. {dupes[0]} — not writing until they are removed')
+    where = {row[0]: i + 1 for i, row in enumerate(log_rows) if row and str(row[0]).strip()}
     appends, updates = [], []
     for k, v in rows.items():
         if k in clv:
@@ -475,8 +502,6 @@ def tracker_upsert(results_by_day, clv_by_day):
             for ci, val in ((19, c), (20, b)):
                 if str(cur[ci]).strip() == '' and str(val).strip() != '':
                     updates.append({'range': f'Log!{chr(65 + ci)}{where[k]}', 'values': [[str(val)]]})
-    if len(set(where)) != len([row for row in log_rows if row and row[0]]):
-        raise RuntimeError('Season Tracker Log already has duplicate keys — not writing')
     if appends:
         r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values/Log!A:V:append',
                    params={'valueInputOption': 'RAW', 'insertDataOption': 'INSERT_ROWS'}, json={'values': appends})
@@ -572,7 +597,8 @@ def main():
         a, u = tracker_upsert(graded, clv_done)
         log(f'Season Tracker: {a} rows added, {u} cells filled')
     except Exception as e:
-        problems.append(f'Season Tracker: {e}')
+        # picks are already published and committed by now, so a tracker hiccup is a heads-up, not a failed run
+        warnings.append(f'Season Tracker not updated: {e}')
     # phone alert only on ★ days
     if best:
         top = sorted(best, key=lambda p: -float(p['Win %']))
@@ -592,7 +618,12 @@ except Exception as e:
     problems.append(str(e))
 for n in notes:
     log(n)
+if warnings:
+    log('WARNINGS:\n  ' + '\n  '.join(warnings))
+    if not problems:
+        ntfy('College hoops model: picks published, one thing to check', '\n'.join(warnings)[:900], prio='high', tags='warning')
 if problems:
+    problems += warnings
     log('PROBLEMS:\n  ' + '\n  '.join(problems))
     ntfy('College hoops model: run failed', '\n'.join(problems)[:900], prio='high', tags='warning')
     sys.exit(1)
