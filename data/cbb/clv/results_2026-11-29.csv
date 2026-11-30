@@ -1,0 +1,5 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NCAAB,2026-27,401929182,2026-11-29,5:00 PM,SDST,FRES,am,2026-11-29 16:42,ESPN scoreboard,FRES,50.1,,SDST,1.5,,,1.4,hoopR-mbb-raw pickcenter,1.5,105,46.8,0.0,,=,SDST 79–FRES 81,✗
+NCAAB,2026-27,401925830,2026-11-29,5:30 PM,UNT,DRKE,am,2026-11-29 16:42,ESPN scoreboard,UNT,55.7,,UNT,-1.5,,,0.1,hoopR-mbb-raw pickcenter,-1.5,-118,51.7,0.0,,=,UNT 62–DRKE 47,✓
+NCAAB,2026-27,401925898,2026-11-29,6:30 PM,NORF,WASH,am,2026-11-29 16:42,ESPN scoreboard,WASH,96.8,★,NORF,21.5,,,1.7,hoopR-mbb-raw pickcenter,21.5,2000,4.6,0.0,,=,NORF 59–WASH 68,✓
+NCAAB,2026-27,401911348,2026-11-29,7:00 PM,UIW,GCU,am,2026-11-29 16:42,ESPN scoreboard,GCU,97.5,★,UIW,30.5,,,9.6,hoopR-mbb-raw pickcenter,30.5,,,0.0,,=,UIW 71–GCU 91,✓
