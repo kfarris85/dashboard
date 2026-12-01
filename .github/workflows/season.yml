@@ -1,7 +1,7 @@
 name: Season Sim & Ratings
 
 # Nightly ~4:41am Central: season odds (NFL/NBA/college BB), projected NCAA bracket odds,
-# daily power-rating history (first run backfills from git history), Monday phone recap.
+# College Football Playoff odds, daily power-rating history (first run backfills from git history), Monday phone recap.
 on:
   schedule:
     - cron: '41 10 * * *'
@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/season_sim.json data/cbb_bracket.json data/ratings_hist.json data/extras_state.json 2>/dev/null || true
+          git add data/season_sim.json data/cbb_bracket.json data/cfp_bracket.json data/ratings_hist.json data/extras_state.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Season sim & ratings ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
