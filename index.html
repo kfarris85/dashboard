@@ -157,6 +157,7 @@ a{color:var(--home)}
 .mgrid .mval.big .delta{color:var(--accent);font-weight:600}
 .mgrid .mval.dim{color:var(--muted);font-size:12.5px}
 .mgrid .ats-n{font-size:11px;opacity:.8}
+.ats-info ul{margin:4px 0 6px;padding-left:18px;font-size:13.5px}.ats-info .sub{font-size:12px;margin:0}
 .mres{font:700 10.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;border-radius:4px;padding:4px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .mres.win{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .mres.loss{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
@@ -363,6 +364,13 @@ a{color:var(--home)}
 .star-stub .meta{padding:6px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .prop{display:grid;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .prop .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lc-list{display:grid;gap:6px}.lc-g{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 10px;cursor:pointer;color:inherit;font:inherit}
+.lc-g b{font-size:14px}.lc-g .muted{font-size:12px}.lc-g em{font-style:normal;font-size:11px;color:var(--muted);align-self:start}
+.lc-in{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.lc-in input,.lc-in select{width:100%;max-width:160px}
+.lc-res{display:grid;gap:10px;margin-top:12px}.lc-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel2)}
+.lc-card h4{margin:0 0 6px}.lc-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}.lc-row b{font-variant-numeric:tabular-nums}
+.lc-bar{height:8px;border-radius:4px;background:var(--line);position:relative;margin:2px 0 6px}.lc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}.lc-bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);text-decoration:none}
+.lc-note{font-size:12px;color:var(--muted);margin:6px 0 0}
 .prop select,.prop input{font:600 15px var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .prop input{width:90px}
 .detail{grid-template-columns:minmax(0,1fr)}
@@ -602,7 +610,7 @@ const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California
 const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
-const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','ufc'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
+const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','ufc'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -867,11 +875,11 @@ function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g
   switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
 function render(){
   const _tb=$('tabs');
-  $('tabs').innerHTML='<div class="mgrp">Sports</div>'+Object.entries(LEAGUES).map(([k,v])=>`<button class="tab" role="tab" type="button" data-l="${k}" aria-selected="${k===S.league}">${v.label}${heatIcon(k)}</button>`).join('')+`<button class="tab" role="tab" type="button" data-l="ufc" aria-selected="${S.league==='ufc'}">UFC</button><div class="mgrp">Tools</div><button class="tab hist-tab" role="tab" type="button" data-l="mv" aria-selected="${S.league==='mv'}">▦ Multiview${S.mv.length?` <span class="mvn">${S.mv.length}</span>`:''}</button><button class="tab hist-tab" role="tab" type="button" data-l="stars" aria-selected="${S.league==='stars'}">★ Today</button><button class="tab hist-tab" role="tab" type="button" data-l="slip" aria-selected="${S.league==='slip'}">${slipTabLabel()}</button><button class="tab hist-tab" role="tab" type="button" data-l="props" aria-selected="${S.league==='props'}">◎ Props</button><button class="tab hist-tab" role="tab" type="button" data-l="hist" aria-selected="${S.league==='hist'}">History</button>`;
+  $('tabs').innerHTML='<div class="mgrp">Sports</div>'+Object.entries(LEAGUES).map(([k,v])=>`<button class="tab" role="tab" type="button" data-l="${k}" aria-selected="${k===S.league}">${v.label}${heatIcon(k)}</button>`).join('')+`<button class="tab" role="tab" type="button" data-l="ufc" aria-selected="${S.league==='ufc'}">UFC</button><div class="mgrp">Tools</div><button class="tab hist-tab" role="tab" type="button" data-l="mv" aria-selected="${S.league==='mv'}">▦ Multiview${S.mv.length?` <span class="mvn">${S.mv.length}</span>`:''}</button><button class="tab hist-tab" role="tab" type="button" data-l="stars" aria-selected="${S.league==='stars'}">★ Today</button><button class="tab hist-tab" role="tab" type="button" data-l="slip" aria-selected="${S.league==='slip'}">${slipTabLabel()}</button><button class="tab hist-tab" role="tab" type="button" data-l="props" aria-selected="${S.league==='props'}">◎ Props</button><button class="tab hist-tab" role="tab" type="button" data-l="lines" aria-selected="${S.league==='lines'}">⚖ Line check</button><button class="tab hist-tab" role="tab" type="button" data-l="hist" aria-selected="${S.league==='hist'}">History</button>`;
   setCurLbl();
-  const isH=S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props';
+  const isH=S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
-  if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else renderHistory(); return; }
+  if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
@@ -921,8 +929,7 @@ function modelHTML(g,p){
   const res=x=>x?`<span class="mres ${x}">${resText(x,g.state)}</span>`:'';
   const rows=[];
   rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}`,res(r.su)]);
-  if(p.spreadPick) rows.push(['Spread',`${esc(p.spreadPick)} <span class="ats-n">\u00b7 ~50% ATS model</span>`,res(r.ats),'dim']);
-  if(p.lean&&p.total) rows.push(['Total',`<b>${esc(p.lean)} ${p.total}</b>${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}`,res(r.tot)]);
+  // Spread & total moved to Details (Dec 2026): ~48-50% ATS and no totals edge in every backtest, so they are info only.
   const L=modelLine(g,p);
   if(L){ let delta='', big=false;
     if(L.diff!=null){ const d=Math.abs(L.diff); delta=d<0.05?'same as market':`${d.toFixed(1)} pt${d<0.95||d>=1.05?'s':''} toward ${esc(L.diff>0?L.home:L.away)}`; big=L.M*L.market<0; }
@@ -1078,6 +1085,15 @@ function trackHTML(rows){
     return `<div class="trk-row"><span class="trk-lab">${r.lab}</span><div class="trk"><i class="trk-gap" style="left:${Math.min(x,y)}%;width:${Math.abs(x-y)}%"></i><b class="trk-k" style="left:${y}%"></b><b class="trk-m" style="left:${x}%"></b></div><span class="trk-txt"><b>${r.mt}</b> <span class="muted">vs ${r.kt}</span></span></div>`;
   }).join('')}</div>`;
 }
+function infoATSHTML(g,p){
+  if(!p||!(p.spreadPick||(p.lean&&p.total))) return '';
+  const r=grade(g,p); const res=x=>x?` <span class="mres ${x}">${resText(x,g.state)}</span>`:'';
+  const rows=[];
+  if(p.spreadPick) rows.push(`<li>Spread side: <b>${esc(p.spreadPick)}</b>${res(r.ats)}</li>`);
+  if(p.lean&&p.total){ const m=lineMove(g,p); const mv=g.state!=='post'&&m.total&&Math.abs(m.total.toward)>=2?` <span class="muted">· total moved ${Math.abs(m.total.toward)} ${m.total.toward>0?'toward':'against'} it (${m.total.then} \u2192 ${m.total.now})</span>`:'';
+    rows.push(`<li>Total lean: <b>${esc(p.lean)} ${p.total}</b>${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}${res(r.tot)}${mv}</li>`); }
+  return `<div class="ats-info"><h4>Spread &amp; total \u00b7 info only</h4><ul>${rows.join('')}</ul><p class="sub">Not a pick: every model ran about 48\u201350% against the spread and showed no totals edge in multi-season backtests (52.4% breaks even). The line-movement note on the card is the better read.</p></div>`;
+}
 function modelDetailHTML(g,p){
   const parts=[];
   if(p.proj&&p.proj.length===2) parts.push(vsHTML(g,[{lab:'Projected score',a:esc(p.proj[0]),h:esc(p.proj[1]),av:+p.proj[0],hv:+p.proj[1]}]));
@@ -1127,7 +1143,7 @@ function injDetailHTML(g,s){
 }
 function detail(g,p){
   const L=LEAGUES[S.league]; const s=S.sum[g.id]; const out=[];
-  if(p){ out.push(modelDetailHTML(g,p)); out.push(mlLineHTML(g,p)); }
+  if(p){ out.push(modelDetailHTML(g,p)); out.push(infoATSHTML(g,p)); out.push(mlLineHTML(g,p)); }
   if(!s){ out.push('<div class="sk">Loading game detail…</div>'); return `<div class="detail">${out.join('')}</div>`; }
   if(s.wp&&s.wp.length>1) out.push(`<div><h4>Win probability · ${esc(g.home.abbr)} (home)</h4>${spark(s.wp)}</div>`);
   out.push(statsVisHTML(g,s,L));
@@ -1159,7 +1175,7 @@ const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return L.label;
-  return {ufc:'UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',hist:'History'}[S.league]||'Menu';
+  return {ufc:'UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',hist:'History'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
@@ -1188,13 +1204,13 @@ function step(dir){
 }
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('today').onclick=()=>{S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
-$('refresh').onclick=()=>{ if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
+$('refresh').onclick=()=>{ if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
 function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); else if(S.league==='slip'&&(!S.slipLast||Date.now()-S.slipLast>30000)) loadSlip(); }
 document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
 setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); else if(S.league==='mv'&&S.mvLast&&Date.now()-S.mvLast>(S.mvHot?45000:200000)) loadMV(); else if(S.league==='slip'&&S.slipLast&&Date.now()-S.slipLast>180000&&(S.slip.open.length||S.slip.legs.length)) loadSlip(); },15000);
-setInterval(()=>{ if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='slip'){ $('upd').textContent='Play-money slip'; return; } if(S.league==='props'){ $('upd').textContent=S.props.busy?'Loading player…':'Player props'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+setInterval(()=>{ if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='slip'){ $('upd').textContent='Play-money slip'; return; } if(S.league==='props'){ $('upd').textContent=S.props.busy?'Loading player…':'Player props'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   $('upd').textContent=`Updated ${S.last.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})} · next in ${s}s`; },1000);
 
 /* ---------- search: games + players ---------- */
@@ -1686,7 +1702,7 @@ function renderHistory(){
   const sorted=[...rows].sort((a,b)=>b.date.localeCompare(a.date));
   const last10=rec(sorted.slice(0,10));
   const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
-  const tiles=tile('Overall',recCell(tot),pctTxt(tot.pct)+' · '+tot.n+' picks')+tile('★ Best picks',recCell(best),pctTxt(best.pct)+' · '+best.n+' picks')+tile('Other picks',recCell(rest),pctTxt(rest.pct))+(atsRows.length?tile('Against spread',`${ats.w}–${ats.l}${atsP?'–'+atsP:''}`,pctTxt(ats.pct)+' · at pick number'):'')+tile('Last 10',recCell(last10),pctTxt(last10.pct))+(ouR.n?tile('Over/under leans',`${ouR.w}–${ouR.l}`,pctTxt(ouR.pct)+' · informational'):'')+(clvR.n?tile('Closing-line value',(clvR.avg>=0?'+':'')+clvR.avg.toFixed(2),`beat close ${pctTxt(clvR.beat)} · ${clvR.n} games`):'');
+  const tiles=tile('Overall',recCell(tot),pctTxt(tot.pct)+' · '+tot.n+' picks')+tile('★ Best picks',recCell(best),pctTxt(best.pct)+' · '+best.n+' picks')+tile('Other picks',recCell(rest),pctTxt(rest.pct))+tile('Last 10',recCell(last10),pctTxt(last10.pct))+(clvR.n?tile('Closing-line value',(clvR.avg>=0?'+':'')+clvR.avg.toFixed(2),`beat close ${pctTxt(clvR.beat)} · ${clvR.n} games`):'');
   const bRow=(label,rs)=>{ const r=rec(rs); if(!r.n) return `<tr><td>${label}</td><td>—</td><td>—</td><td>—</td><td class="barcell"></td></tr>`;
     const hit=r.pct*100, ex=r.exp*100, cls=hit>=ex-0.5?'good':'bad';
     return `<tr><td>${label}</td><td>${recCell(r)}</td><td class="pct ${cls}">${hit.toFixed(0)}%</td><td class="pct">${ex.toFixed(0)}%</td><td class="barcell"><div class="hbar" title="Hit ${hit.toFixed(1)}% vs expected ${ex.toFixed(1)}%"><i class="${cls}" style="width:${hit}%"></i><b style="left:calc(${Math.min(ex,99.5)}% - 1px)"></b></div></td></tr>`; };
@@ -1715,6 +1731,7 @@ function renderHistory(){
       <div><h4 class="sh">Closing-line value</h4><p class="sub">${clvR.n?'Points (MLB and UFC: win-probability %) the line moved toward the model from pick time to close. Beating the close over time is the best sign the model has a real edge.':'No CLV graded yet for these picks. It fills in as the Season Tracker grades closing lines.'}</p>${clvR.n?clvTable(rows,clvStat):''}</div>
     </div></div>
   </details>
+  ${(atsRows.length||ouR.n)?`<details class="panel hdeet" data-hs="atsinfo"${op('atsinfo')}><summary><div><h3>Spread &amp; totals (info only)</h3><p class="sub">Tracked for reference. No model has shown an edge here in backtests.</p></div></summary><div class="dbody"><div class="summary" style="padding:0">${atsRows.length?tile('Against spread',`${ats.w}\u2013${ats.l}${atsP?'\u2013'+atsP:''}`,pctTxt(ats.pct)+' · at pick number'):''}${ouR.n?tile('Over/under leans',`${ouR.w}\u2013${ouR.l}`,pctTxt(ouR.pct)):''}</div><p class="sub" style="margin-top:8px">Break-even at standard odds is 52.4%. Multi-season backtests: NFL 48%, NCAA football 48\u201350%, NBA 49%, NCAA basketball 50% against the spread; totals no better than the closing number. For spread skill, watch closing-line value above.</p></div></details>`:''}
   ${S.hLg==='all'?`<details class="panel hdeet" data-hs="bysport"${op('bysport')}><summary><div><h3>By sport</h3><p class="sub">Record broken out per league.</p></div></summary><div class="dbody">${sportTable}</div></details>`:''}
   ${myPanelHTML()}
   <div class="panel"><h3>Recent picks</h3><p class="sub">${span}. Graded from ${S.histJson?'your Season Tracker sheet':'your Results sheets in Drive'}${S.hLive?`, plus ${S.hLive} finished game${S.hLive===1?'':'s'} graded live from ESPN`:''}${S.hBusy?' (checking ESPN for newer finals…)':''}.${S.histJson?' NFL uses the Wednesday picks, the same as the tracker.':' NFL Week 6 is left out because its results were rebuilt, not graded from saved picks.'}</p><div class="rlist">${recentTop||'<p class="muted">No graded picks yet.</p>'}${recentRest?`<details class="showmore"${op('recentmore')} data-hs="recentmore"><summary>Show ${recentAll.length-12} more</summary>${recentRest}</details>`:''}</div></div>`;
@@ -1732,7 +1749,98 @@ async function loadData(){
   if(hj&&Array.isArray(hj.rows)&&hj.rows.length){ S.histJson=hj; S.hRows=null; S._heatRows=null; }
   const u=(hj&&hj.updated)||(p&&p.updated); if(u){ try{ S.dataUpdated=new Date(u).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){} }
 }
-function openView(){ if(S.league==='ufc') loadUFC(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
+
+/* ---------- line check: type a spread / total for a model game, see model vs market ---------- */
+// Spread SDs match the "cover %" the daily models publish (NFL 15.5, CFB 15.0, NBA 12.1 = 13.44x0.9, CBB 10.7).
+// Total SDs = spread of actual minus model total in your graded history (Dec 2026): NFL 13.6, CFB 16.0, NBA 18.5, CBB 17.2.
+const LC_SD={nfl:{m:15.5,t:13.6},cfb:{m:15.0,t:16.0},nba:{m:12.1,t:18.5},cbb:{m:10.7,t:17.2},mlb:{m:4.4,t:4.4}};
+const LC_ATS={nfl:'48%',cfb:'48–50%',nba:'49%',cbb:'50%',mlb:'n/a'};
+function lcGames(){
+  const out=[]; const MP=window.MODEL_PICKS||{}; const today=ymd(new Date(Date.now()-864e5));
+  for(const lg of Object.keys(LEAGUES)){ const B=MP[lg]; if(!B||!B.games) continue;
+    B.games.forEach((p,i)=>{ if(p.date&&String(p.date).replace(/-/g,'')<today) return; out.push({lg,i,p,key:lg+'|'+(p.id||i)}); }); }
+  return out.sort((a,b)=>String(a.p.date||'').localeCompare(String(b.p.date||''))||a.lg.localeCompare(b.lg));
+}
+function lcFakeG(p){ const t=n=>({abbr:n,name:n,short:n,loc:n,full:n}); return {home:t(p.home),away:t(p.away),odds:{}}; }
+function lcBreak(o){ o=parseFloat(o); if(isNaN(o)||Math.abs(o)<100) return null; return o<0?-o/(-o+100):100/(o+100); }
+function lcPct(x){ return x==null||isNaN(x)?'—':(100*x).toFixed(1)+'%'; }
+function lcBar(x,be){ if(x==null||isNaN(x)) return ''; return `<div class="lc-bar" aria-hidden="true"><i style="width:${(100*x).toFixed(1)}%"></i>${be!=null?`<s style="left:calc(${(100*be).toFixed(1)}% - 1px)"></s>`:''}</div>`; }
+function lcVerdict(x,be){ if(x==null||be==null) return ''; const d=100*(x-be); return `<span class="${d>=0?'good':'bad'}" style="font-size:12px">${d>=0?'+':''}${d.toFixed(1)} pts vs break-even</span>`; }
+function lcCalc(){
+  const L=S.lc, G=lcGames().find(x=>x.key===L.key); if(!G) return '';
+  const p=G.p, g=lcFakeG(p), sd=LC_SD[G.lg]||LC_SD.nfl, be=lcBreak(L.odds);
+  const M=modelMargin(g,p), mk=parseLine(p.line,g); const team=L.side==='home'?p.home:p.away;
+  const out=[];
+  const sp=parseFloat(L.spread);
+  if(!isNaN(sp)&&M!=null){
+    const mT=L.side==='home'?M:-M, kT=mk==null?null:(L.side==='home'?mk:-mk);
+    const pm=normCdf((mT+sp)/sd.m), pk=kT==null?null:normCdf((kT+sp)/sd.m);
+    const push=Number.isInteger(sp)?` <span class="muted">(landing exactly on ${Math.abs(sp)} is a push)</span>`:'';
+    out.push(`<div class="lc-card"><h4>${esc(team)} ${sp>0?'+':''}${sp}${push}</h4>
+      <div class="lc-row"><span>Model projects</span><b>${esc(mT>=0?team:(L.side==='home'?p.away:p.home))} by ${Math.abs(mT).toFixed(1)}</b></div>
+      <div class="lc-row"><span>Model: covers</span><b>${lcPct(pm)}</b></div>${lcBar(pm,be)}${be!=null?`<div class="lc-row"><span></span>${lcVerdict(pm,be)}</div>`:''}
+      ${pk!=null?`<div class="lc-row"><span>Market line (${esc(p.line)}): covers</span><b>${lcPct(pk)}</b></div>${lcBar(pk,be)}${be!=null?`<div class="lc-row"><span></span>${lcVerdict(pk,be)}</div>`:''}`:'<p class="lc-note">No market line saved with this pick.</p>'}
+      <p class="lc-note">The market-line number is the more reliable read. In multi-season backtests this model went ${LC_ATS[G.lg]||'about 50%'} against the spread.</p></div>`);
+  } else if(M==null) out.push('<div class="lc-card"><p class="lc-note" style="margin:0">This pick has no projected margin, so a spread can’t be checked.</p></div>');
+  const tt=parseFloat(L.total);
+  if(!isNaN(tt)&&p.fTotal!=null){
+    const f=+p.fTotal, mt=p.total!=null&&p.total!==''?+p.total:null;
+    const po=normCdf((f-tt)/sd.t), pko=mt==null?null:normCdf((mt-tt)/sd.t);
+    const dir=L.ou==='under'?'Under':'Over', fl=x=>x==null?null:(dir==='Over'?x:1-x);
+    const H=(S.histJson&&S.histJson.rows)||[]; const lk={nfl:'NFL',cfb:'NCAA',nba:'NBA',cbb:'NCAAB',mlb:'MLB'}[G.lg];
+    const gap=mt==null?null:Math.abs(f-mt), bk=gap==null?null:gap<2?[0,2]:gap<4?[2,4]:[4,99];
+    let hist='';
+    if(bk){ const rs=H.filter(r=>String(r.lg).toUpperCase()===lk&&r.fTotal!==''&&r.mTotal!==''&&r.fTotal!=null&&r.mTotal!=null&&(r.ou==='✓'||r.ou==='✗')).filter(r=>{const d=Math.abs(+r.fTotal-+r.mTotal); return d>=bk[0]&&d<bk[1];});
+      const w=rs.filter(r=>r.ou==='✓').length; if(rs.length) hist=`<div class="lc-row"><span>Your graded ${esc(HLG[G.lg]||lk)} leans with a ${bk[0]}–${bk[1]<99?bk[1]:'+'} pt model/market gap</span><b>${w}–${rs.length-w} (${lcPct(w/rs.length)})</b></div>`; }
+    out.push(`<div class="lc-card"><h4>${dir} ${tt}</h4>
+      <div class="lc-row"><span>Model total</span><b>${f.toFixed(1)}</b></div>
+      <div class="lc-row"><span>Model: ${dir.toLowerCase()} hits</span><b>${lcPct(fl(po))}</b></div>${lcBar(fl(po),be)}${be!=null?`<div class="lc-row"><span></span>${lcVerdict(fl(po),be)}</div>`:''}
+      ${pko!=null?`<div class="lc-row"><span>Market total (${mt}): ${dir.toLowerCase()} hits</span><b>${lcPct(fl(pko))}</b></div>${lcBar(fl(pko),be)}${be!=null?`<div class="lc-row"><span></span>${lcVerdict(fl(pko),be)}</div>`:''}`:''}
+      ${hist}<p class="lc-note">Model totals have never beaten the closing total in a backtest, so lean on the market number.</p></div>`);
+  } else if(p.fTotal==null) out.push('<div class="lc-card"><p class="lc-note" style="margin:0">No model total for this game.</p></div>');
+  if(!out.length) return '<p class="lc-note">Type a spread or a total above.</p>';
+  return out.join('')+`<p class="lc-note">Probabilities assume a normal spread of outcomes: ±${sd.m} pts on the margin and ±${sd.t} on the total for ${esc(HLG[G.lg]||G.lg.toUpperCase())}. The bar marker is break-even at ${esc(String(L.odds))}${be!=null?` (${lcPct(be)})`:''}. Statistical estimate only, not betting advice.</p>`;
+}
+function renderLines(){
+  const box=$('hist'); S.lc=S.lc||{lg:'all',key:null,side:'away',spread:'',total:'',ou:'over',odds:'-110'}; const L=S.lc;
+  const all=lcGames();
+  if(!L.key||!all.some(x=>x.key===L.key)){
+    L.key=null; const lgs=['all',...Object.keys(LEAGUES).filter(k=>all.some(x=>x.lg===k))];
+    const rows=(L.lg==='all'?all:all.filter(x=>x.lg===L.lg)).slice(0,150);
+    box.innerHTML=`<div class="panel"><h3 style="margin:0 0 4px">Line check</h3><p class="sub" style="margin:0 0 10px">Pick a game, then type a spread or an over/under to see how the model and the market price it.</p>
+      <div class="hchips" style="margin-bottom:10px">${lgs.map(k=>`<button class="fchip" type="button" data-lclg="${k}" aria-pressed="${k===L.lg}">${k==='all'?'All':esc(HLG[k]||LEAGUES[k].label)}</button>`).join('')}</div>
+      <div class="lc-list">${rows.length?rows.map(x=>{const p=x.p; const d=p.date?new Date(p.date+'T12:00:00').toLocaleDateString([], {weekday:'short',month:'numeric',day:'numeric'}):'';
+        return `<button class="lc-g" type="button" data-lc="${esc(x.key)}"><b>${esc(p.away)} @ ${esc(p.home)}</b><em>${esc(HLG[x.lg]||x.lg.toUpperCase())} · ${esc(d)}</em><span class="muted">Pick ${esc(p.pick)} ${p.win}%${p.line?` · ${esc(p.line)}`:''}${p.total?` · O/U ${p.total}`:''}</span><span></span></button>`;}).join(''):'<p class="muted">No upcoming model games loaded.</p>'}</div></div>`;
+    return;
+  }
+  const G=all.find(x=>x.key===L.key), p=G.p;
+  box.innerHTML=`<div class="panel"><p style="margin:0 0 8px"><button class="linkbtn" type="button" data-lcback="1">← All games</button></p>
+    <h3 style="margin:0">${esc(p.away)} @ ${esc(p.home)}</h3><p class="sub" style="margin:2px 0 10px">${esc(HLG[G.lg]||G.lg.toUpperCase())} · model pick ${esc(p.pick)} ${p.win}%${p.vegas!=null?` (Vegas ${p.vegas}%)`:''}${p.line?` · market ${esc(p.line)}`:''}${p.total?` · O/U ${p.total}`:''}</p>
+    <div class="prop"><div class="lc-in">
+      <label for="lcSide">Spread on</label><span style="display:flex;gap:6px"><select id="lcSide"><option value="away"${L.side==='away'?' selected':''}>${esc(p.away)}</option><option value="home"${L.side==='home'?' selected':''}>${esc(p.home)}</option></select><input id="lcSpread" type="number" step="0.5" inputmode="decimal" placeholder="e.g. +3.5" value="${esc(L.spread)}"></span>
+      <label for="lcTotal">Total</label><span style="display:flex;gap:6px"><select id="lcOU"><option value="over"${L.ou==='over'?' selected':''}>Over</option><option value="under"${L.ou==='under'?' selected':''}>Under</option></select><input id="lcTotal" type="number" step="0.5" inputmode="decimal" placeholder="e.g. 47.5" value="${esc(L.total)}"></span>
+      <label for="lcOdds">Odds</label><input id="lcOdds" type="text" inputmode="numeric" value="${esc(L.odds)}" placeholder="-110">
+    </div></div>
+    <div class="lc-res" id="lcRes">${lcCalc()}</div></div>`;
+}
+document.addEventListener('click',e=>{
+  if(S.league!=='lines') return;
+  const t=e.target.closest('[data-lc],[data-lcback],[data-lclg]'); if(!t) return;
+  S.lc=S.lc||{};
+  if(t.dataset.lclg){ S.lc.lg=t.dataset.lclg; renderLines(); return; }
+  if(t.dataset.lcback){ S.lc.key=null; renderLines(); return; }
+  const key=t.dataset.lc, G=lcGames().find(x=>x.key===key); if(!G) return;
+  const p=G.p, g=lcFakeG(p); let side='away', spread='';
+  const m=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(String(p.line||''));
+  if(m){ const sd=sideOf(m[1],g); if(sd){ side=sd; spread=m[2]; } }
+  Object.assign(S.lc,{key,side,spread,total:p.total!=null?String(p.total):'',ou:'over'}); renderLines(); window.scrollTo(0,0);
+});
+document.addEventListener('input',e=>{
+  if(S.league!=='lines'||!S.lc) return; const id=e.target.id;
+  const map={lcSide:'side',lcSpread:'spread',lcTotal:'total',lcOU:'ou',lcOdds:'odds'}; if(!map[id]) return;
+  S.lc[map[id]]=e.target.value; const r=$('lcRes'); if(r) r.innerHTML=lcCalc();
+});
+function openView(){ if(S.league==='lines'){ renderLines(); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
 
 /* ---------- line movement since the pick ---------- */
 function homeSpreadFrom(txt,g){
@@ -1753,7 +1861,7 @@ function moveHTML(g,p){
   const m=lineMove(g,p); const bits=[];
   const fmt=x=>(x>0?'+':'')+x;
   if(m.spread&&Math.abs(m.spread.toward)>=1.5){ const good=m.spread.toward>0; bits.push(`<span class="mv ${good?'good':'bad'}">Spread moved ${Math.abs(m.spread.toward)} pts ${good?'toward':'against'} the model (home ${fmt(m.spread.then)} → ${fmt(m.spread.now)})</span>`); }
-  if(m.total&&Math.abs(m.total.toward)>=2){ const good=m.total.toward>0; bits.push(`<span class="mv ${good?'good':'bad'}">Total moved ${Math.abs(m.total.toward)} ${good?'toward':'against'} the ${esc(p.lean)} (${m.total.then} → ${m.total.now})</span>`); }
+  if(false&&m.total&&Math.abs(m.total.toward)>=2){ const good=m.total.toward>0; bits.push(`<span class="mv ${good?'good':'bad'}">Total moved ${Math.abs(m.total.toward)} ${good?'toward':'against'} the ${esc(p.lean)} (${m.total.then} → ${m.total.now})</span>`); }
   return bits.length?`<div class="mvs">${bits.join('')}</div>`:'';
 }
 
@@ -2103,7 +2211,7 @@ function recapHTML(){
   const line=(lab,x)=>x?`<li><span class="rc-k">${lab}</span><b>${esc(x.pick)}</b> ${x.win}%${x.vegas!=null?` <span class="muted">(Vegas ${x.vegas}%)</span>`:''} <span class="muted">\u00b7 ${esc(x.away)} @ ${esc(x.home)}${x.final?' \u00b7 '+esc(x.final):''}</span></li>`:'';
   const day=new Date(r.d+'T12:00:00').toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});
   return `<section class="recap"><div class="rc-head"><b>Last time out \u00b7 ${esc(day)}</b><button class="mvx" type="button" data-recap="${r.d}" aria-label="Hide this recap">\u2715</button></div>
-  <div class="rc-row"><span class="rc-big">${r.w}\u2013${r.l}</span><span class="muted">straight up${r.b?` \u00b7 \u2605 ${r.bw}\u2013${r.b-r.bw}`:''}${(r.ats[0]+r.ats[1])?` \u00b7 ATS ${r.ats[0]}\u2013${r.ats[1]}`:''}</span></div>
+  <div class="rc-row"><span class="rc-big">${r.w}\u2013${r.l}</span><span class="muted">straight up${r.b?` \u00b7 \u2605 ${r.bw}\u2013${r.b-r.bw}`:''}</span></div>
   <ul class="rc-list">${line('Best call',r.best)}${line('Worst miss',r.worst)}</ul>
   <div class="rc-lgs">${r.lgs.map(x=>`<span>${esc(HLG[x.lg]||x.lg)} ${x.w}\u2013${x.n-x.w}</span>`).join('')}</div></section>`;
 }
@@ -2850,7 +2958,7 @@ function renderStars(){
       if(r.ats==='win'||r.ats==='loss'){atsDone++; if(r.ats==='win') atsWon++;}
     }
   }
-  const tiles=`<div class="strip">${stripHTML([[rows.length,'\u2605 picks · next 3 days','star'],[liveCount||null,'live','live'],[bestFinished?`${bestWon}\u2013${bestFinished-bestWon}`:null,'straight up',bestFinished?(bestWon*2>bestFinished?'good':bestWon*2<bestFinished?'bad':''):''],[atsDone?`${atsWon}\u2013${atsDone-atsWon}`:null,'ATS',atsDone?(atsWon*2>atsDone?'good':atsWon*2<atsDone?'bad':''):'']])}</div>`;
+  const tiles=`<div class="strip">${stripHTML([[rows.length,'\u2605 picks · next 3 days','star'],[liveCount||null,'live','live'],[bestFinished?`${bestWon}\u2013${bestFinished-bestWon}`:null,'straight up',bestFinished?(bestWon*2>bestFinished?'good':bestWon*2<bestFinished?'bad':''):'']])}</div>`;
 
   // Group by calendar day
   const dayKey=(d)=>ymd(d);
@@ -2880,8 +2988,6 @@ function renderStars(){
           <div class="model"><div class="m-head"><span class="m-tag">Model</span><span class="star">\u2605 Best pick</span></div>
             <div class="mgrid">
               <span class="mk">Pick</span><span class="mval"><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}</span><span></span>
-              ${p.spreadPick?`<span class="mk">Spread</span><span class="mval"><b>${esc(p.spreadPick)}</b></span><span></span>`:''}
-              ${p.lean&&p.total?`<span class="mk">Total</span><span class="mval"><b>${esc(p.lean)} ${p.total}</b></span><span></span>`:''}
               ${p.line?`<span class="mk">Line</span><span class="mval">${esc(p.line)}</span><span></span>`:''}
               ${p.vegas!=null?`<span class="mk">Vegas</span><span class="mval">${p.vegas}% on pick</span><span></span>`:''}
             </div>
