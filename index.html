@@ -1166,13 +1166,13 @@ function detail(g,p){
   out.push(statsVisHTML(g,s,L));
   out.push(rankHTML(g));
   out.push(h2hHTML(g));
-  const plink=n=>`<button class="plink" type="button" data-pname="${esc(n)}">${esc(n)}</button>`;
+  const plink=(n,id)=>`<button class="plink" type="button" data-pname="${esc(n)}"${id?` data-pid="${esc(id)}"`:''} data-plg="${esc(S.league)}" title="Open ${esc(n)} in Props">${esc(n)}</button>`;
   const topTitle=(lg=>lg==='nfl'||lg==='cfb'?'Starting QB · RB · WR · TE':lg==='nba'||lg==='cbb'?'2 offense · 2 defense':lg==='mlb'?'Starting pitcher · top 4 hitters':'Top players')(S.league);
   const posTag=p=>{ const r=String(p.role||'').toUpperCase(), pos=String(p.pos||'').toUpperCase(); if(!pos||pos===r) return esc(p.pos||p.role||''); return `${esc(p.pos)} · ${esc(p.role)}`; };
   if(s.top&&s.top.length){
-    out.push(`<div><h4>${esc(topTitle)} · ${g.state==='in'?'live':'this game'}</h4><div class="injcols">${s.top.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.players.map(p=>`<li>${plink(p.name)} <span>${posTag(p)}</span><br><span class="sl">${p.line.map(x=>`${esc(x.k)} <b>${esc(x.v)}</b>`).join(' · ')||'—'}</span>${wavHTML(p.id,p.role)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
+    out.push(`<div><h4>${esc(topTitle)} · ${g.state==='in'?'live':'this game'}</h4><div class="injcols">${s.top.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.players.map(p=>`<li>${plink(p.name,p.id)} <span>${posTag(p)}</span><br><span class="sl">${p.line.map(x=>`${esc(x.k)} <b>${esc(x.v)}</b>`).join(' · ')||'—'}</span>${wavHTML(p.id,p.role)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
   } else if(s.leaders&&s.leaders.some(t=>t.cats.length)){
-    out.push(`<div><h4>${esc(topTitle)} · season leaders</h4><div class="injcols">${s.leaders.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.cats.map(c=>`<li>${plink(c.who)}<br><span class="sl">${esc(c.cat)}: <b>${esc(c.val)}</b></span>${wavHTML(c.id,c.role)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
+    out.push(`<div><h4>${esc(topTitle)} · season leaders</h4><div class="injcols">${s.leaders.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.cats.map(c=>`<li>${plink(c.who,c.id)}<br><span class="sl">${esc(c.cat)}: <b>${esc(c.val)}</b></span>${wavHTML(c.id,c.role)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
   }
   out.push(injDetailHTML(g,s));
   const v=g.venue; const w=S.wx[g.id];
@@ -1580,7 +1580,11 @@ async function openPlayer(f){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-player],[data-pname],[data-pteam],[data-pclose]'); if(!t) return;
   if(t.dataset.player){ const [lg,id,name,img]=t.dataset.player.split('|'); openPlayer({lg,id,name,img}); }
-  else if(t.dataset.pname){ const n=t.dataset.pname; $('qbox').hidden=false; $('q').value=n; $('qclear').hidden=false; searchPlayers(n,n); }
+  else if(t.dataset.pname){ // open the player in the Props tab (exact ESPN id when Details has it, else a name search in this league)
+    const n=t.dataset.pname, id=t.dataset.pid, lg=t.dataset.plg||S.league;
+    S.league='props'; store.set('league','props'); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear();
+    render(); window.scrollTo(0,0);
+    if(id&&LEAGUES[lg]) propOpen({lg,id:String(id),name:n,img:''}); else propFind(n,LEAGUES[lg]?lg:null); }
   else if(t.dataset.pteam){ const [lg,tm]=t.dataset.pteam.split('|'); $('sres').hidden=true;
     if(S.league!==lg){ S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear(); setQuery(tm); loadBoard(); }
     else setQuery(tm);
@@ -2842,7 +2846,7 @@ function propRemember(f){ const l=propRecent().filter(x=>!(x.lg===f.lg&&String(x
 function propOpen(f){ const P=S.props; P.lg=f.lg; P.id=String(f.id); P.name=f.name; P.img=f.img||''; P.ctx=null; P.ctxKey=null; P.stat=null; P.lines={}; P.top=[]; P.find=null; P.err=null; propRemember(f); loadProps(); }
 function propBack(){ const P=S.props; P.id=null; P.ctx=null; P.ctxKey=null; P.err=null; P.busy=false; renderProps(); }
 
-async function propFind(q){
+async function propFind(q,prefLg){
   const my=++pSeq; const P=S.props; P.q=q; P.busy=true; P.find=null; P.err=null; P.id=null; P.ctx=null; renderProps();
   let found=[],err=null;
   try{
@@ -2857,6 +2861,7 @@ async function propFind(q){
   if(my!==pSeq||S.league!=='props') return;
   P.busy=false; P.find=found; P.err=err;
   if(found.length===1){ propOpen(found[0]); return; }
+  if(prefLg){ const m=found.filter(f=>f.lg===prefLg&&nrm(f.name)===nrm(q)); if(m.length===1){ propOpen(m[0]); return; } }
   renderProps();
 }
 
