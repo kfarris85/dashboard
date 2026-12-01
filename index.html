@@ -397,6 +397,9 @@ a{color:var(--home)}
 .bk-reg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:11.5px;overflow-x:auto}.bk-col{display:grid;gap:4px;align-content:space-around}
 .bk-t{border:1px solid var(--line);border-radius:6px;padding:3px 5px;background:var(--panel2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-t b{color:var(--muted);font-weight:600;margin-right:3px}
 .bk-me{outline:2px solid var(--accent)}
+.st-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9ca3af;flex:0 0 auto}.st-dot.ok{background:#16a34a}.st-dot.warn{background:#d97706}.st-dot.bad{background:#dc2626}
+.st-row{display:grid;grid-template-columns:14px 1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}.st-row .muted{grid-column:2/4;font-size:12px}
+.st-sum{display:flex;gap:10px;align-items:center;font:700 16px/1.2 var(--f-display,system-ui);margin:0 0 8px}
 .tlink{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.tlink:hover b{text-decoration:underline}
 .lpj{font-size:12.5px;margin:4px 0 0;padding:6px 8px;border:1px dashed var(--line);border-radius:8px}.lpj b{font-variant-numeric:tabular-nums}
 .rc-svg{width:100%;height:150px;display:block}.rc-svg text{font:11px system-ui;fill:var(--muted)}.rc-svg .z{stroke:var(--line)}
@@ -646,7 +649,7 @@ const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California
 const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
-const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','ufc'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
+const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -914,9 +917,9 @@ function render(){
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
   setCurLbl();
-  const isH=S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team';
+  const isH=S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
-  if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
+  if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
@@ -1215,7 +1218,7 @@ const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return (MENU_ICON[S.league]||'')+' '+L.label;
-  return {ufc:'\u{1F94A} UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
+  return {ufc:'\u{1F94A} UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
@@ -1244,13 +1247,13 @@ function step(dir){
 }
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('today').onclick=()=>{S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
-$('refresh').onclick=()=>{ if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
+$('refresh').onclick=()=>{ if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
 function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); else if(S.league==='slip'&&(!S.slipLast||Date.now()-S.slipLast>30000)) loadSlip(); }
 document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
 setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); else if(S.league==='mv'&&S.mvLast&&Date.now()-S.mvLast>(S.mvHot?45000:200000)) loadMV(); else if(S.league==='slip'&&S.slipLast&&Date.now()-S.slipLast>180000&&(S.slip.open.length||S.slip.legs.length)) loadSlip(); },15000);
-setInterval(()=>{ if(S.league==='match'||S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; } if(S.league==='gsim'){ $('upd').textContent='Game simulator'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='slip'){ $('upd').textContent='Play-money slip'; return; } if(S.league==='props'){ $('upd').textContent=S.props.busy?'Loading player…':'Player props'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+setInterval(()=>{ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='match'||S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; } if(S.league==='gsim'){ $('upd').textContent='Game simulator'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='slip'){ $('upd').textContent='Play-money slip'; return; } if(S.league==='props'){ $('upd').textContent=S.props.busy?'Loading player…':'Player props'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   $('upd').textContent=`Updated ${S.last.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})} · next in ${s}s`; },1000);
 
 /* ---------- search: games + players ---------- */
@@ -1939,7 +1942,8 @@ function menuHTML(){
     +item('bracket','\u{1F3C6}','Brackets','CFP & March Madness')
     +grp('Track','how the picks are doing')
     +item('hist','\u{1F4CA}','Track record','Results & model vs Vegas')
-    +item('slip','\u{1F3AB}','Play-money slip','Practice parlays',slipN?` <span class="mvn">${slipN}</span>`:'');
+    +item('slip','\u{1F3AB}','Play-money slip','Practice parlays',slipN?` <span class="mvn">${slipN}</span>`:'')
+    +item('status','\u{1F9EA}','System status','Are the models & data running?',S.stWorst?` <span class="st-dot ${S.stWorst}"></span>`:'');
 }
 const XLG={nfl:'NFL',cfb:'College FB',nba:'NBA',cbb:'College BB',mlb:'MLB'};
 function linesFor(lg,id,away,home){
@@ -2350,7 +2354,56 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('change',e=>{ const id=e.target&&e.target.id; if(!S.mx) return; if(id==='mxA') S.mx.a=e.target.value; else if(id==='mxH') S.mx.h=e.target.value; else if(id==='mxSite') S.mx.site=e.target.value; });
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
-function openView(){ if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
+
+/* ---------- System status: GitHub Actions results + data freshness ---------- */
+// Data files and how old they can get before they're worth a look (hours). inSeason() skips leagues that are off.
+const ST_FILES=[
+  ['Model picks (all sports)','data/picks.json',30],['Graded results / history','data/history.json',30],
+  ['Live lines tracker','data/lines.json',1.5],['Injury tracker','data/injuries.json',1.5],
+  ['Season odds','data/season_sim.json',26],['NCAA bracket odds','data/cbb_bracket.json',26],['CFP bracket odds','data/cfp_bracket.json',26,'cfb'],
+  ['Rating history','data/ratings_hist.json',26],
+  ['NFL power ratings','data/nfl_ranks.json',8*24,'nfl'],['College FB ratings','data/cfb_ranks.json',8*24,'cfb'],
+  ['NBA ratings','data/nba_ranks.json',30,'nba'],['College BB ratings','data/cbb_ranks.json',30,'cbb'],
+  ['NFL defensive splits','data/nfl_dsplits.json',30,'nfl'],['NBA defensive splits','data/nba_dsplits.json',30,'nba'],['College BB defensive splits','data/cbb_dsplits.json',30,'cbb'],
+  ['College FB defensive splits','data/cfb_dsplits.json',8*24,'cfb'],['MLB defensive splits','data/mlb_dsplits.json',30,'mlb'],
+  ['Sportsbook odds (MoneyLine)','data/moneyline.json',30],['UFC model','data/ufc.json',8*24],
+];
+function stInSeason(lg){ const mo=new Date().getMonth()+1; return ({nfl:mo>=9||mo<=2,cfb:mo>=8||mo===1,nba:mo>=10||mo<=6,cbb:mo>=11||mo<=4,mlb:mo>=3&&mo<=10})[lg]??true; }
+async function loadStatus(){
+  if(S.stBusy) return; if(S.stAt&&Date.now()-S.stAt<60e3){ renderStatus(); return; }
+  S.stBusy=true; renderStatus();
+  const files=await Promise.all(ST_FILES.map(async([name,path,maxH,lg])=>{
+    try{ const r=await fetch(path,{cache:'no-cache'}); if(!r.ok) return {name,path,maxH,lg,err:r.status===404?'missing':'HTTP '+r.status};
+      const d=await r.json(); const t=Date.parse(d.updated||d.asof||''); return {name,path,maxH,lg,t:isNaN(t)?null:t}; }catch(e){ return {name,path,maxH,lg,err:'unreadable'}; } }));
+  let runs=null, runErr=null;
+  try{ const r=await fetch('https://api.github.com/repos/kfarris85/dashboard/actions/runs?per_page=60',{cache:'no-cache'});
+    if(r.ok){ const d=await r.json(); const seen={}; runs=[];
+      for(const x of d.workflow_runs||[]){ if(seen[x.name]) continue; seen[x.name]=1; runs.push({name:x.name,status:x.status,concl:x.conclusion,t:Date.parse(x.updated_at||x.created_at),url:x.html_url,event:x.event}); } }
+    else runErr=r.status===403?'GitHub rate limit, try again in a bit':'HTTP '+r.status; }catch(e){ runErr='offline'; }
+  S.stData={files,runs,runErr}; S.stAt=Date.now(); S.stBusy=false;
+  const lv=[...files.map(stFileLevel),...(runs||[]).map(stRunLevel)];
+  S.stWorst=lv.includes('bad')?'bad':lv.includes('warn')?'warn':'ok';
+  renderStatus();
+}
+function stAge(t){ if(!t) return 'no timestamp'; const h=(Date.now()-t)/36e5; return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?h.toFixed(h<10?1:0)+' h ago':Math.round(h/24)+' days ago'; }
+function stFileLevel(f){ if(f.lg&&!stInSeason(f.lg)) return 'off'; if(f.err) return f.err==='missing'?'warn':'bad'; if(!f.t) return 'warn'; const h=(Date.now()-f.t)/36e5; return h<=f.maxH?'ok':h<=f.maxH*2?'warn':'bad'; }
+function stRunLevel(r){ if(r.status!=='completed') return 'ok'; return r.concl==='success'?'ok':r.concl==='cancelled'||r.concl==='skipped'?'warn':'bad'; }
+function renderStatus(){
+  const box=$('hist'), X=S.stData;
+  if(!X){ box.innerHTML='<div class="panel"><p class="muted" style="margin:0">Checking…</p></div>'; return; }
+  const lab={ok:'All good',warn:'Worth a look',bad:'Something failed'}[S.stWorst]||'';
+  const runRows=X.runs?X.runs.map(r=>{ const lv=stRunLevel(r); const what=r.status!=='completed'?'running now':r.concl==='success'?'succeeded':r.concl;
+    return `<div class="st-row"><span class="st-dot ${lv}"></span><b>${esc(r.name)}</b><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(what)}</a><span class="muted">Last run ${esc(stAge(r.t))}${r.event==='workflow_dispatch'?' (manual)':''}</span></div>`; }).join(''):`<p class="muted">Couldn’t check GitHub Actions (${esc(X.runErr||'unknown')}).</p>`;
+  const fileRows=X.files.map(f=>{ const lv=stFileLevel(f); return `<div class="st-row"><span class="st-dot ${lv==='off'?'':lv}"></span><span>${esc(f.name)}</span><span>${lv==='off'?'<span class="muted">off-season</span>':esc(f.err||stAge(f.t))}</span></div>`; }).join('');
+  box.innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">System status</h3>
+    <div class="st-sum"><span class="st-dot ${S.stWorst}"></span>${esc(lab)}</div>
+    <p class="sub" style="margin:0 0 6px">Green = fine. Yellow = older than usual (some files only change when there’s something new). Red = a run failed or data is well past due.</p>
+    <h4 style="margin:12px 0 2px">Automatic jobs (GitHub Actions)</h4>${runRows}
+    <h4 style="margin:14px 0 2px">Data the dashboard reads</h4>${fileRows}
+    <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
+  const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
+}
+function openView(){ if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
 
 /* ---------- line movement since the pick ---------- */
 function homeSpreadFrom(txt,g){
