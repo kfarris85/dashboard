@@ -241,6 +241,55 @@ def bracket_cbb(sim):
                       "Replaced by the real bracket once data/cbb_bracket_field.json is added." if projected else "Official field.") +
                      " Neutral courts, game SD 10.7. Statistical estimate, not betting advice.")
 
+# ----------------------------------------------------------------- College Football Playoff (12 teams)
+CFB_SD, CFB_HFA = 15.0, 2.5
+
+def cfp_bracket():
+    """12-team CFP: seeds 1-4 get byes; first round 5v12, 6v11, 7v10, 8v9 at the higher seed (home edge);
+    quarterfinals 1 v 8/9, 2 v 7/10, 3 v 6/11, 4 v 5/12; semis and final neutral.
+    Projected field = top 12 by your rating until data/cfp_bracket_field.json (12 rows: seed, id) is added."""
+    R = jload(os.path.join(D, "cfb_ranks.json"))["teams"]
+    field = jload(os.path.join(D, "cfp_bracket_field.json"))
+    projected = not (field and len(field.get("teams", [])) == 12)
+    if projected:
+        top = sorted(R, key=lambda t: -R[t]["rating"])[:12]
+        seeds = {k + 1: t for k, t in enumerate(top)}
+    else:
+        seeds = {int(x["seed"]): str(x["id"]) for x in field["teams"]}
+    rat = {s_: R.get(t, {"rating": 0.0})["rating"] for s_, t in seeds.items()}
+    def p_win(a, b, home_a=False):
+        mu = rat[a] - rat[b] + (CFB_HFA if home_a else 0.0)
+        return 0.5 * (1 + math.erf(mu / CFB_SD / math.sqrt(2)))
+    reach = {s_: [0, 0, 0, 0] for s_ in seeds}   # QF, SF, final, title
+    for _ in range(N_SIM):
+        fr = {}
+        for hi, lo in ((5, 12), (6, 11), (7, 10), (8, 9)):
+            fr[hi] = hi if RNG.random() < p_win(hi, lo, True) else lo
+        qf = [(1, fr[8]), (2, fr[7]), (3, fr[6]), (4, fr[5])]
+        for a, b in qf: reach[a][0] += 1; reach[b][0] += 1
+        sf = [a if RNG.random() < p_win(a, b) else b for a, b in qf]
+        for x in sf: reach[x][1] += 1
+        f1 = sf[0] if RNG.random() < p_win(sf[0], sf[3]) else sf[3]      # bracket: 1/8/9 side vs 4/5/12 side
+        f2 = sf[1] if RNG.random() < p_win(sf[1], sf[2]) else sf[2]      # 2/7/10 side vs 3/6/11 side
+        reach[f1][2] += 1; reach[f2][2] += 1
+        reach[f1 if RNG.random() < p_win(f1, f2) else f2][3] += 1
+    # model bracket: higher rating advances (first round with home edge)
+    pk = lambda a, b, h=False: a if p_win(a, b, h) >= 0.5 else b
+    fr = {hi: pk(hi, lo, True) for hi, lo in ((5, 12), (6, 11), (7, 10), (8, 9))}
+    qf = [(1, fr[8]), (2, fr[7]), (3, fr[6]), (4, fr[5])]; sf = [pk(a, b) for a, b in qf]
+    fin = [pk(sf[0], sf[3]), pk(sf[1], sf[2])]; champ = pk(*fin)
+    rows = []
+    for s_, t in sorted(seeds.items()):
+        r = R.get(t, {})
+        rows.append(dict(seed=s_, id=t, team=r.get("team", t), abbr=r.get("abbr", ""), rec=r.get("rec", ""), rating=r.get("rating"),
+                         bye=s_ <= 4, qf=round(100 * reach[s_][0] / N_SIM, 1), sf=round(100 * reach[s_][1] / N_SIM, 1),
+                         final=round(100 * reach[s_][2] / N_SIM, 1), champ=round(100 * reach[s_][3] / N_SIM, 1)))
+    ids = lambda xs: [seeds[x] for x in xs]
+    return dict(projected=projected, teams=rows, model=dict(firstRound=ids([fr[5], fr[6], fr[7], fr[8]]), quarterWin=ids(sf), final=ids(fin), champ=seeds[champ]),
+                note=("Projected field: your model's top 12 by rating (the committee also guarantees the top 5 conference champions). "
+                      "Replaced by the real bracket once data/cfp_bracket_field.json is added." if projected else "Official CFP field.") +
+                     " First round at the higher seed (home edge 2.5), later rounds neutral, game SD 15. Statistical estimate, not betting advice.")
+
 # ----------------------------------------------------------------- ratings history
 RANK_FILES = {"nfl": ("nfl_ranks.json", "rating", "power"), "nba": ("nba_ranks.json", "power", "rank"),
               "cfb": ("cfb_ranks.json", "rating", "rank"), "cbb": ("cbb_ranks.json", "rating", "rank")}
@@ -319,6 +368,8 @@ if __name__ == "__main__":
         if "cbb" in sim and "cbb" not in failed: jsave(os.path.join(D, "cbb_bracket.json"), dict(bracket_cbb(sim["cbb"]), updated=sim["updated"]))
         log("bracket ok")
     except Exception as e: failed.append("bracket"); log("bracket FAILED:", repr(e))
+    try: jsave(os.path.join(D, "cfp_bracket.json"), dict(cfp_bracket(), updated=NOW.isoformat(timespec="seconds"))); log("cfp ok")
+    except Exception as e: failed.append("cfp"); log("cfp FAILED:", repr(e))
     try: ratings_history()
     except Exception as e: failed.append("ratings"); log("ratings history FAILED:", repr(e))
     try: monday_recap()

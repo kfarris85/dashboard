@@ -226,7 +226,10 @@ def alerts(P, seen, lines, games, inj):
                     if pw < 0.30: once(f"up|{k}", f"Upset watch: {pk.get('pick')} ★ at {round(100*pw)}%",
                                        f"{tag}: {g['away']} {g['as_']} – {g['home']} {g['hs']}. ESPN live win probability {round(100*pw)}% for the pick.", "rotating_light", "high")
             # final
-            if g["state"] == "post" and g["completed"]:
+            recent = False
+            try: recent = (NOW - dt.datetime.fromisoformat(str(g["date"]).replace("Z", "+00:00"))).total_seconds() < 18 * 3600
+            except Exception: pass
+            if g["state"] == "post" and g["completed"] and recent:
                 try:
                     hs, as_ = float(g["hs"]), float(g["as_"]); side = side_of(pk.get("pick"), g)
                     if side:
@@ -234,8 +237,38 @@ def alerts(P, seen, lines, games, inj):
                         once(f"fin|{k}", f"{'✅' if won else '❌'} {pk.get('pick')} ★ {'won' if won else 'lost'}",
                              f"{tag}: final {g['away']} {g['as_']} – {g['home']} {g['hs']}.", "white_check_mark" if won else "x", "low")
                 except Exception: pass
+    digest(P, lines, games, inj, seen, st)
     st["sent"] = {k: v for k, v in sent.items() if v >= TS - 14 * 86400}
     st["updated"] = NOW.isoformat(timespec="seconds"); jsave(sp, st)
+
+CT = dt.timezone(dt.timedelta(hours=-6))
+def digest(P, lines, games, inj, seen, st):
+    """Morning digest, once a day on the first run between 10:30 and 1pm Central (after the college hoops picks publish)."""
+    now = NOW.astimezone(CT); day = now.strftime("%Y-%m-%d")
+    if st.get("digest") == day or not (now.hour * 60 + now.minute >= 630 and now.hour < 13): return
+    HLG = {"nfl": "NFL", "cfb": "CFB", "nba": "NBA", "cbb": "CBB", "mlb": "MLB"}
+    upto = (now + dt.timedelta(days=3)).strftime("%Y-%m-%d") if now.weekday() in (2, 3) else day   # Wed/Thu: include the weekend's football
+    stars, moves, stale = [], [], []
+    for lg, b in P.items():
+        for pk in (b or {}).get("games", []) or []:
+            if not pk.get("best") or not (day <= str(pk.get("date", "")) <= upto): continue
+            stars.append(f"{HLG.get(lg, lg)} {pk.get('pick')} {pk.get('win')}% ({pk.get('away')} @ {pk.get('home')})")
+            g = match_game(lg, pk, games)
+            if not g: continue
+            rec = lines.get(f"{lg}|{g['id']}"); side = side_of(pk.get("pick"), g)
+            ss = [x for x in (rec or {}).get("s", []) if x[1] is not None]
+            if side and len(ss) >= 2:
+                tw = (ss[0][1] - ss[-1][1]) if side == "home" else (ss[-1][1] - ss[0][1])
+                if abs(tw) >= 1: moves.append(f"{pk.get('pick')} {'+' if tw > 0 else '-'}{abs(tw):.1f} {'toward' if tw > 0 else 'against'}")
+            for v in (inj.get(lg) or {}).get("players", {}).values():
+                if v["team"] in (g["home"], g["away"]) and re.search(r"out|doubtful", v["status"], re.I) and v["since"] > seen.get(pick_key(lg, pk), TS) \
+                   and (lg not in ("nfl", "cfb") or v["pos"].upper() in KEY_POS):
+                    stale.append(f"{v['name']} ({v['team']}) {v['status']}")
+    if not stars: return
+    body = "★ " + "\n★ ".join(stars[:12]) + (f"\n+{len(stars)-12} more" if len(stars) > 12 else "")
+    if moves: body += "\nLines: " + "; ".join(moves[:6])
+    if stale: body += "\n⚠ After the pick: " + "; ".join(stale[:4])
+    if ntfy(f"Today's ★ picks · {now.strftime('%a %b %-d')}", body, "sunrise"): st["digest"] = day
 
 if __name__ == "__main__":
     failed = []
