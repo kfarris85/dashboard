@@ -1,0 +1,56 @@
+name: Season Sim & Ratings
+
+# Nightly ~4:41am Central: season odds (NFL/NBA/college BB), projected NCAA bracket odds,
+# daily power-rating history (first run backfills from git history), Monday phone recap.
+on:
+  schedule:
+    - cron: '41 10 * * *'
+  workflow_dispatch:
+    inputs:
+      recap:
+        description: 'Send the weekly recap now (normally Mondays)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: season
+  cancel-in-progress: false
+
+env:
+  NTFY_TOPIC: kfarris-models-47a9150568a2
+  DASH_URL: https://kfarris85.github.io/dashboard/
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, used once to backfill ratings_hist.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pandas numpy pyarrow
+      - name: Simulate and save
+        env:
+          FORCE_RECAP: ${{ inputs.recap && '1' || '' }}
+        run: python3 -I scripts/season_sim.py . || echo "SIM_FAILED=1" >> "$GITHUB_ENV"
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/season_sim.json data/cbb_bracket.json data/ratings_hist.json data/extras_state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Season sim & ratings ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: Fail the run if a step failed (GitHub emails you)
+        if: env.SIM_FAILED == '1'
+        run: exit 1
