@@ -649,7 +649,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-01-r4';
+const BUILD='2026-12-02-r1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -963,7 +963,8 @@ function render(){
   const P=picksBlock();
   $('note').innerHTML=P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
   // live first, then green top plays, purple best payouts, other ★ picks, the rest, finals last; kickoff order within each
-  const grp=g=>{ if(g.state==='in') return 0; if(g.state==='post') return 5; const p=findPick(g); return topPlay(p)?1:valuePlay(p,S.league)?2:p&&p.best?3:4; };
+  // Dec 2 2026: Kyle wants tip-time order. Live first, then upcoming by start time, finals last; green/purple boxes still mark the standouts.
+  const grp=g=>g.state==='in'?0:g.state==='post'?2:1;
   const shown=evs.filter(visible).sort((a,b)=>grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
   $('games').innerHTML=shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`;
