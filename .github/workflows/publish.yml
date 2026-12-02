@@ -8,8 +8,8 @@ env:
 
 on:
   schedule:
-    # 10:07, 11:07, 16:07, 17:07, 20:07 Central (UTC cron; an hour earlier during daylight saving)
-    - cron: '7 16,17,22,23 * * *'
+    # 9:07, 10:07, 11:07, 16:07, 17:07, 20:07 Central (UTC cron; an hour earlier during daylight saving)
+    - cron: '7 15,16,17,22,23 * * *'
     - cron: '7 2 * * *'
   workflow_dispatch:
     inputs:
