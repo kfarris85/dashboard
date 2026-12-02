@@ -350,6 +350,35 @@ a{color:var(--home)}
 .tab[aria-selected="true"] .mvn{background:var(--panel);color:var(--accent)}
 .mv-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:14px}
 .mv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:12px 0 40px;align-items:start}
+.mvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:6px 14px;padding:12px 0 40px;align-items:start}
+.mvr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;min-width:0;overflow:hidden}
+.mvr.s-in{border-left-color:var(--live)} .mvr.top{border-left-color:var(--good)} .mvr.val{border-left-color:var(--purple)} .mvr.s-post{opacity:.78}
+.mvr-h{display:grid;grid-template-columns:62px minmax(0,1fr) 104px 22px;gap:8px;align-items:center;padding:7px 8px 7px 10px;cursor:pointer;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left}
+.mvr-st{font-size:11.5px;line-height:1.25;color:var(--muted);min-width:0}
+.mvr-st b{display:block;font:700 10px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.mvr.s-in .mvr-st span{color:var(--live);font-weight:700}
+.mvr.s-in .mvr-st span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--live);margin-right:4px;vertical-align:1px;animation:pulse 1.6s infinite}
+.mvr-t{display:grid;gap:2px;min-width:0}
+.mvr-t div{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:13.5px}
+.mvr-t img{width:18px;height:18px;object-fit:contain}
+.mvr-t .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvr-t .sc{font-weight:700;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.mvr-t .lose{color:var(--muted)} .mvr-t .lose .sc{font-weight:500}
+.mvr-t .pk{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;margin-left:5px;vertical-align:1px}
+.mvr-m{font-size:12px;min-width:0;text-align:right}
+.mvr-m b{font-size:13px}
+.mvr-m .bar{height:5px;border-radius:3px;background:var(--panel2);margin-top:4px;overflow:hidden}
+.mvr-m .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.mvr-m .bar i.sw-ok{background:var(--good)} .mvr-m .bar i.sw-warn{background:var(--warn)} .mvr-m .bar i.sw-bad{background:var(--bad)}
+.mvr-m .sub2{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvr-m .res{font-weight:700} .mvr-m .res.win{color:var(--good)} .mvr-m .res.loss{color:var(--bad)}
+.mvr .mvx{justify-self:end}
+.mvr-x{border-top:1px solid var(--line)}
+.mvr-x .game{border:0;border-radius:0}
+.mvr-x .game .g-top{display:none}
+.mvseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.mvseg button{font:600 11.5px/1 var(--f-body);padding:6px 10px;border:0;background:var(--panel);color:var(--muted);cursor:pointer}
+.mvseg button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
 .mv-tile .mvline{padding:6px 12px 10px;font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mv-lg{font:700 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .mvx{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:2px 4px}
@@ -620,7 +649,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-01-r3';
+const BUILD='2026-12-01-r4';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -2530,6 +2559,35 @@ function mvTile(x){
   S.league=savedLg;
   return html;
 }
+S.mvView=(()=>{ try{ return store.get('mvView')||'rows'; }catch(e){ return 'rows'; } })();
+S.mvOpen=new Set();
+function mvRow(x){
+  const k=x.lg+'|'+x.id, g=S.mvEv[k], open=S.mvOpen.has(k);
+  const X=`<button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button>`;
+  if(!g) return `<div class="mvr"><div class="mvr-h"><div class="mvr-st"><b>${esc(HLG[x.lg]||x.lg)}</b>…</div><div class="muted">Loading…</div><div></div>${X}</div></div>`;
+  const savedLg=S.league; S.league=x.lg;
+  const p=findPick(g,x.lg);
+  const st=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.state==='in'?(g.detail||'Live'):(/final/i.test(g.detail)?g.detail.replace(/^Final\/?/i,'Final '):g.detail||'Final');
+  const day=g.state==='pre'&&ymd(g.date)!==ymd(new Date())?g.date.toLocaleDateString([], {weekday:'short'})+' ':'';
+  const tr=t=>{const lose=g.state==='post'&&t.winner===false; const isP=p&&teamIs(p.pick,t);
+    return `<div class="${lose?'lose':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<span></span>'}<span class="nm">${t.rank&&t.rank<=25?`<span class="muted">${t.rank} </span>`:''}${esc(t.abbr||t.short||t.name)}${isP?'<i class="pk" title="Model pick"></i>':''}</span><span class="sc">${g.state==='pre'?'':esc(t.score??'')}</span></div>`;};
+  let m='';
+  if(p){ const pk=esc(p.pick&&(sideOf(p.pick,g)?(g[sideOf(p.pick,g)].abbr):p.pick));
+    if(g.state==='in'){ const sw=sweat(g,p);
+      m=sw?`<b>${pk}</b> ${Math.round(sw.wp*100)}%<div class="bar"><i class="${sw.cls}" style="width:${Math.round(sw.wp*100)}%"></i></div><span class="sub2">${esc(sw.lab)}</span>`:`<b>${pk}</b> ${p.win}%<div class="bar"><i style="width:${p.win}%"></i></div>`; }
+    else if(g.state==='post'){ const r=grade(g,p).su; m=`<b>${pk}</b> ${p.win}%<span class="sub2"><span class="res ${r||''}">${r==='win'?'✓ Hit':r==='loss'?'✗ Miss':r==='push'?'Push':''}</span></span>`; }
+    else { const o=g.odds||{}; m=`<b>${pk}</b> ${p.win}%${p.best?' ★':''}<div class="bar"><i style="width:${p.win}%"></i></div><span class="sub2">${esc((o.details&&o.details!=='EVEN'?'Line '+o.details:'')||(p.vegas!=null?'Vegas '+p.vegas+'%':''))}</span>`; }
+  } else { const o=g.odds||{}; m=`<span class="sub2">${esc(o.details||'No model pick')}</span>`; }
+  const cls=`mvr s-${g.state}${g.state!=='post'&&topPlay(p)?' top':g.state!=='post'&&valuePlay(p,x.lg)?' val':''}`;
+  S.league=savedLg;
+  return `<div class="${cls}"><div class="mvr-h" role="button" tabindex="0" data-mvopen="${k}" aria-expanded="${open}"><div class="mvr-st"><b>${esc(HLG[x.lg]||x.lg)}</b><span>${esc(day+st)}</span></div><div class="mvr-t">${tr(g.away)}${tr(g.home)}</div><div class="mvr-m">${m}</div>${X}</div>${open?`<div class="mvr-x">${mvTile(x)}</div>`:''}</div>`;
+}
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-mvview]'); if(v){ S.mvView=v.dataset.mvview; try{ store.set('mvView',S.mvView); }catch(_){} renderMV(); return; }
+  const h=e.target.closest('[data-mvopen]'); if(!h||e.target.closest('.mvx')) return;
+  const k=h.dataset.mvopen; if(S.mvOpen.has(k)) S.mvOpen.delete(k); else S.mvOpen.add(k); renderMV();
+});
+document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.closest('[data-mvopen]'); if(h&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); h.click(); } });
 function renderMV(){
   const el=$('hist');
   if(!S.mv.length){ el.innerHTML=`<div class="empty" style="margin-top:14px"><b>No games in Multiview yet.</b><br>Tap <b>+ Multiview</b> on any game card.</div>`; return; }
@@ -2542,7 +2600,7 @@ function renderMV(){
   const list=[...S.mv].sort((a,b)=>{const A=S.mvEv[a.lg+'|'+a.id],B=S.mvEv[b.lg+'|'+b.id];
     return ((A?rank[A.state]:1)-(B?rank[B.state]:1))||(tight(a)-tight(b))||((A?A.date:0)-(B?B.date:0));});
   const anyPost=S.mv.some(x=>{const g=S.mvEv[x.lg+'|'+x.id]; return g&&g.state==='post';});
-  el.innerHTML=`<div class="mv-tools"><span class="sub" style="margin:0">${S.mv.length} game${S.mv.length>1?'s':''} · live first, tightest on top</span>${anyPost?'<button class="fchip" type="button" data-mvclear="post">Clear finished</button>':''}<button class="fchip" type="button" data-mvclear="all">Clear all</button></div><div class="mv-grid">${list.map(mvTile).join('')}</div>`;
+  el.innerHTML=`<div class="mv-tools"><span class="sub" style="margin:0">${S.mv.length} game${S.mv.length>1?'s':''} · live first, tightest on top</span>${anyPost?'<button class="fchip" type="button" data-mvclear="post">Clear finished</button>':''}<button class="fchip" type="button" data-mvclear="all">Clear all</button><span class="mvseg" style="margin-left:auto"><button type="button" data-mvview="rows" aria-pressed="${S.mvView!=='cards'}">☰ Rows</button><button type="button" data-mvview="cards" aria-pressed="${S.mvView==='cards'}">▦ Cards</button></span></div>${S.mvView==='cards'?`<div class="mv-grid">${list.map(mvTile).join('')}</div>`:`<div class="mvl">${list.map(mvRow).join('')}</div>`}`;
 }
 
 /* ================= extras: your picks · streaks · sweat · alerts · recap · slip ================ */
