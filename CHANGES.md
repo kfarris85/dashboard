@@ -1,3 +1,12 @@
+# Four new features: Dec 4, 2026 (build 2026-12-04-r4)
+
+Changes `index.html` and `scripts/live_tracker.py`.
+
+1. **Why it missed:** every lost pick gets a one-line verdict on its card (Close finish, Bad bounces, Lost the key stats, or Model misread this one), with the margin it lost by, how far off the model was, and the two stats that swung it. Details has the full breakdown: projected vs final score, which team beat its projection, turnovers or hot shooting, rest, and whether Vegas missed it too. It works for games in the current picks files.
+2. **Rest & travel (NBA, college hoops):** chips on the game card for a back-to-back, 3 games in 4 nights, a 2+ time-zone trip since the last game (West → East or East → West), and a "Rest edge" when a rested team plays one on a back-to-back. Built from the previous 3 days' scoreboards.
+3. **Since your last visit:** a strip at the top of each league's board that shows what changed since you last left the page: picks that went final (and the ★ record), new model picks and ★ picks, line moves of 1+ point on model picks (toward or against), and key injury changes on teams with picks. ✕ hides it until the next visit.
+4. **Upset alerts:** before a game, when the model gives a 7+ point underdog over a 40% chance, the card shows "🐶 Upset pick" (the model's own pick) or "🐶 Upset watch" (the model still picks the favorite, but by less than Vegas). Your phone gets an alert (ntfy, every 15 minutes, any model pick, not just ★) when the line has also moved 1+ point toward the underdog since the pick appeared. Games where ESPN swapped home and away are skipped so they can't trigger a false alert.
+
 # Dashboard fixes: Dec 4, 2026 (build 2026-12-04-r3)
 
 Only `index.html` changed. Already uploaded to kfarris85/dashboard (main).

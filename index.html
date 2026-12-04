@@ -405,6 +405,18 @@ a{color:var(--home)}
 .mv-lg{font:700 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .mvx{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:2px 4px}
 .mvs{display:grid;gap:4px;margin-top:4px}
+/* Dec 4 2026: miss review, rest & travel chips, what moved, upset picks */
+.miss{display:grid;gap:2px;font-size:12.5px;line-height:1.35;border-radius:6px;padding:6px 9px;margin-top:4px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.miss b{color:var(--ink)} .miss.hard{border-color:var(--bad);background:var(--bad-soft)} .miss.hard b{color:var(--bad)} .miss.soft{border-color:var(--warn);background:var(--warn-soft)} .miss.soft b{color:var(--warn)}
+.miss-l{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px;line-height:1.4}
+.rest{display:flex;flex-wrap:wrap;gap:4px 6px;margin:-2px 12px 8px}
+.rs{font:600 11.5px/1 var(--f-body);padding:4px 8px;border-radius:999px;border:1px solid var(--warn);background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+.rs.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)} .rs.good{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.up-note{font-size:12.5px;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn);border-radius:6px;padding:6px 9px;margin-top:2px}
+.moved{grid-column:1/-1;background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:10px 14px}
+.mvd-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px}
+.moved ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:13px;line-height:1.35}
+.moved li{padding-left:12px;border-left:3px solid var(--line)} .moved li.good{border-left-color:var(--good)} .moved li.bad{border-left-color:var(--bad)}
 .mv{font-size:12.5px;font-weight:600;border-radius:6px;padding:4px 8px;background:var(--panel2);border:1px solid var(--line)}
 .mv.good{color:var(--good);border-color:var(--good);background:var(--good-soft)} .mv.bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
 .star-row{display:grid;gap:8px}
@@ -671,7 +683,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r3';
+const BUILD='2026-12-04-r4';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -822,6 +834,7 @@ async function loadBoard(){
     S.weekNum=d.week&&d.week.number!=null?d.week.number:S.weekNum;
     if(!S.seasontype&&d.season) S.seasontype=d.season.type;
     S.err=null; S.last=new Date();
+    snapTake(); loadRest(tok);
   }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now ('+(e.name==='AbortError'?'timed out':e.message)+'). '+(PROXY?'Check your internet connection. Retrying automatically.':'Close this tab and open the dashboard with "Start Dashboard.bat" in the same folder.'); }
   render(); schedule(); enrich(tok);
 }
@@ -970,7 +983,7 @@ async function enrich(tok){
   const jobs=[];
   for(const g of evs){
     const big=evs.length>40, key=!big||S.open.has(g.id)||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25)||!!findPick(g)||(S.filter!=='all'&&visible(g));
-    if((g.state==='in'&&key)||S.open.has(g.id)||small) jobs.push(()=>loadSummary(g).then(ch=>ch&&tok===S.token&&repaint(g.id)));
+    if((g.state==='in'&&key)||S.open.has(g.id)||small||missCand(g)) jobs.push(()=>loadSummary(g).then(ch=>ch&&tok===S.token&&repaint(g.id)));
     if(evs.length<=40||S.open.has(g.id)) jobs.push(()=>loadWx(g).then(ch=>{ if(ch&&tok===S.token){ repaint(g.id); renderAlerts(); } }));
   }
   let i=0; const run=async()=>{while(i<jobs.length&&tok===S.token){const j=jobs[i++]; try{await j()}catch(e){}}};
@@ -1015,7 +1028,7 @@ function render(){
   const grp=g=>g.state==='in'?0:g.state==='post'?2:1;
   const shown=evs.filter(visible).sort((a,b)=>grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
-  $('games').innerHTML=pendingNote(evs)+(shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`);
+  $('games').innerHTML=movedHTML()+pendingNote(evs)+(shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`);
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
@@ -1073,7 +1086,7 @@ function modelHTML(g,p){
     rows.push(['Model line',`<b>${L.txt}</b>${delta?` <span class="muted delta">· ${delta}</span>`:''}`,'',big?'big':'']); }
   if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']);
   return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Best pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
-  <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p)+valueHTML(S.league,p):''}${moveHTML(g,p)}</div>`;
+  <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p)+valueHTML(S.league,p)+upsetPickHTML(g,p):missShortHTML(g,p)}${moveHTML(g,p)}</div>`;
 }
 // One place for anything that should change how you read the game:
 // bad weather and hurt key offensive players. Hidden once the game is final.
@@ -1235,7 +1248,7 @@ function card(g){
   return `<article class="game s-${g.state}${top?' top':''}${val?' val':''}" data-id="${g.id}">
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-  ${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}
+  ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}
   <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
@@ -1339,7 +1352,7 @@ function injDetailHTML(g,s){
 }
 function detail(g,p){
   const L=LEAGUES[S.league]; const s=S.sum[g.id]; const out=[];
-  if(p){ out.push(modelDetailHTML(g,p)); out.push(infoATSHTML(g,p)); out.push(mlLineHTML(g,p)); }
+  if(p){ out.push(missDetailHTML(g,p)); out.push(modelDetailHTML(g,p)); out.push(infoATSHTML(g,p)); out.push(mlLineHTML(g,p)); }
   out.push(linePathHTML(S.league,linesFor(S.league,g.id,g.away,g.home)));
   out.push(ratingTrendHTML(g));
   if(!s){ out.push('<div class="sk">Loading game detail…</div>'); return `<div class="detail">${out.join('')}</div>`; }
@@ -2590,6 +2603,197 @@ function moveHTML(g,p){
   if(m.spread&&Math.abs(m.spread.toward)>=1.5){ const good=m.spread.toward>0; bits.push(`<span class="mv ${good?'good':'bad'}">Spread moved ${Math.abs(m.spread.toward)} pts ${good?'toward':'against'} the model (home ${fmt(m.spread.then)} → ${fmt(m.spread.now)})</span>`); }
   if(false&&m.total&&Math.abs(m.total.toward)>=2){ const good=m.total.toward>0; bits.push(`<span class="mv ${good?'good':'bad'}">Total moved ${Math.abs(m.total.toward)} ${good?'toward':'against'} the ${esc(p.lean)} (${m.total.then} → ${m.total.now})</span>`); }
   return bits.length?`<div class="mvs">${bits.join('')}</div>`:'';
+}
+
+/* ---------- Dec 4 2026: miss review · rest & travel · what moved · upset picks ---------- */
+// 1. Miss review: why a pick lost, from the model's projection and the ESPN box score.
+const pnum=v=>{ const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isNaN(n)?null:n; };
+const effPct=v=>{ const m=/(\d+)\s*[-\/]\s*(\d+)/.exec(String(v||'')); return m&&+m[2]?100*m[1]/m[2]:null; };
+const sndNum=v=>{ const m=/\d+\s*-\s*(\d+)/.exec(String(v||'')); return m?+m[1]:null; };
+function boxOf(s,t){ const x=((s&&s.stats)||[]).find(z=>String(z.id)===String(t.id)||z.abbr===t.abbr); const o={}; if(x) x.stats.forEach(r=>{ o[r.k]=r.v; }); return o; }
+function missCand(g){ if(g.state!=='post') return false; const p=findPick(g); return !!p&&grade(g,p).su==='loss'; }
+function missData(g,p){
+  if(!p||g.state!=='post'||grade(g,p).su!=='loss') return null;
+  const sd=sideOf(p.pick,g); if(!sd) return null;
+  const me=sd==='home'?g.home:g.away, op=sd==='home'?g.away:g.home, oside=sd==='home'?'away':'home';
+  const ms=parseFloat(me.score), os=parseFloat(op.score); if(isNaN(ms)||isNaN(os)) return null;
+  const lg=S.league, bb=lg==='nba'||lg==='cbb', fb=lg==='nfl'||lg==='cfb';
+  const nm=t=>t.abbr||t.short||t.name||'';
+  const d={lostBy:os-ms,me:nm(me),op:nm(op),swings:[],notes:[]};
+  const M=modelMargin(g,p); if(M!=null){ d.projBy=sd==='home'?M:-M; d.offBy=d.projBy+d.lostBy; }
+  if(Array.isArray(p.proj)&&p.proj.length===2){ const pa=+p.proj[0], ph=+p.proj[1];
+    if(!isNaN(pa)&&!isNaN(ph)){ d.proj={me:sd==='home'?ph:pa,op:sd==='home'?pa:ph}; d.meVs=ms-d.proj.me; d.opVs=os-d.proj.op; } }
+  const s=S.sum[g.id]; const A=boxOf(s,me), B=boxOf(s,op); d.hasBox=Object.keys(A).length>0;
+  // each swing: a stat where the other team was better, weighted by how much it usually moves a result
+  const add=(lab,a,b,scale,lower,fmt)=>{ if(a==null||b==null) return; const gap=lower?a-b:b-a; if(gap>0) d.swings.push({lab,w:gap/scale,a,b,txt:`${lab} ${fmt?fmt(a):a}\u2013${fmt?fmt(b):b}`}); };
+  const pc=v=>Math.round(v)+'%';
+  if(bb){
+    add('3-pt %',pnum(A.threePointFieldGoalPct),pnum(B.threePointFieldGoalPct),4,false,pc);
+    add('FG %',pnum(A.fieldGoalPct),pnum(B.fieldGoalPct),3,false,pc);
+    add('turnovers',pnum(A.totalTurnovers??A.turnovers),pnum(B.totalTurnovers??B.turnovers),3,true);
+    add('off. rebounds',pnum(A.offensiveRebounds),pnum(B.offensiveRebounds),3,false);
+    add('free throws made',pnum(String(A['freeThrowsMade-freeThrowsAttempted']||'').split('-')[0]),pnum(String(B['freeThrowsMade-freeThrowsAttempted']||'').split('-')[0]),4,false);
+  } else if(fb){
+    add('turnovers',pnum(A.turnovers),pnum(B.turnovers),1,true);
+    add('total yards',pnum(A.totalYards),pnum(B.totalYards),60,false);
+    add('rushing yards',pnum(A.rushingYards),pnum(B.rushingYards),50,false);
+    add('3rd-down %',effPct(A.thirdDownEff),effPct(B.thirdDownEff),15,false,pc);
+    add('penalty yards',sndNum(A.totalPenaltiesYards),sndNum(B.totalPenaltiesYards),30,true);
+  } else if(lg==='mlb'){
+    add('hits',pnum(A.hits),pnum(B.hits),3,false); add('home runs',pnum(A.homeRuns),pnum(B.homeRuns),1,false); add('errors',pnum(A.errors),pnum(B.errors),1,true);
+  }
+  d.swings.sort((x,y)=>y.w-x.w);
+  const sw=k=>d.swings.find(x=>x.lab===k);
+  // verdict: close finish, bad bounces (turnovers / hot shooting), or the model misread the matchup
+  const close=bb?d.lostBy<=3:fb?d.lostBy<=3:d.lostBy<=1;
+  const to=sw('turnovers'), three=sw('3-pt %'), yards=sw('total yards'), fg=sw('FG %');
+  const luck=(fb&&to&&to.a-to.b>=2)||(bb&&to&&to.a-to.b>=6)||(bb&&three&&three.b-three.a>=12);
+  const misread=(fb&&yards&&yards.b-yards.a>=120)||(bb&&fg&&fg.b-fg.a>=10)||(d.offBy!=null&&d.offBy>=(bb?18:fb?20:5));
+  d.verdict=close?'Close finish':luck&&!misread?'Bad bounces':misread?'Model misread this one':'Lost the key stats';
+  d.cls=close||luck&&!misread?'soft':'hard';
+  if(luck&&fb&&to) d.notes.push(`Turnovers ${to.a}\u2013${to.b}: that alone is usually worth ${Math.round((to.a-to.b)*4)} points.`);
+  if(luck&&bb&&three&&three.b-three.a>=12) d.notes.push(`${d.op} shot ${pc(three.b)} from three to ${pc(three.a)}. Shooting swings like that mostly even out.`);
+  if(bb&&to&&to.a-to.b>=6) d.notes.push(`${d.me} turned it over ${to.a} times to ${to.b}.`);
+  if(misread&&d.offBy!=null) d.notes.push(`The model was off by ${Math.round(d.offBy)} points on the margin, more than normal game-to-game noise.`);
+  if(d.proj&&d.meVs!=null){ const big=Math.abs(d.meVs)>=Math.abs(d.opVs)?'me':'op';
+    d.notes.push(big==='me'?`${d.me} scored ${Math.abs(Math.round(d.meVs))} ${d.meVs<0?'fewer':'more'} than projected.`:`${d.op} scored ${Math.abs(Math.round(d.opVs))} ${d.opVs>0?'more':'fewer'} than projected.`); }
+  const rA=restInfo(g,me), rB=restInfo(g,op);
+  if(rA&&rA.tags.length) d.notes.push(`${d.me} was playing ${rA.tags.join(', ')}.`);
+  if(rB&&rB.rest>=2&&rA&&rA.b2b) d.notes.push(`${d.op} had ${rB.rest} days of rest.`);
+  if(p.vegas!=null&&p.vegas!=='') d.notes.push(+p.vegas>=50?`Vegas also had ${p.pick} (${p.vegas}%), so the market missed it too.`:`Vegas had ${d.op} (${100-p.vegas}%) \u2014 the model went against the market and lost.`);
+  return d;
+}
+function missShortHTML(g,p){
+  const d=missData(g,p); if(!d) return '';
+  const top=d.swings.slice(0,2).map(x=>esc(x.txt)).join(' \u00b7 ');
+  return `<div class="miss ${d.cls}"><b>Why it missed: ${esc(d.verdict)}</b><span>Lost by ${d.lostBy}${d.offBy!=null?` \u00b7 off by ${Math.round(d.offBy)}`:''}${top?` \u00b7 ${top}`:d.hasBox?'':' \u00b7 box score in Details'}</span></div>`;
+}
+function missDetailHTML(g,p){
+  const d=missData(g,p); if(!d) return '';
+  const rows=[];
+  if(d.projBy!=null) rows.push(`Model had <b>${esc(p.pick)}</b> by ${Math.abs(d.projBy).toFixed(1)}${d.proj?` (${Math.round(d.proj.me)}\u2013${Math.round(d.proj.op)})`:''}; they lost by <b>${d.lostBy}</b>.`);
+  d.notes.forEach(n=>rows.push(esc(n)));
+  if(d.swings.length) rows.push(`Stats that went ${esc(d.op)}'s way: ${d.swings.slice(0,4).map(x=>esc(x.txt)).join(' \u00b7 ')} <span class="muted">(${esc(d.me)} first)</span>`);
+  else if(!d.hasBox) rows.push('<span class="muted">Box score still loading.</span>');
+  return `<div><h4>Why it missed \u00b7 ${esc(d.verdict)}</h4><ul class="miss-l">${rows.map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
+}
+
+// 2. Rest & travel (NBA, college hoops): back-to-backs, 3 games in 4 nights, and time-zone jumps,
+// from the 3 previous days' scoreboards.
+const TZ_OF=(()=>{ const z={}; const set=(o,l)=>l.split(' ').forEach(s=>z[s]=o);
+  set(-5,'CT DE DC FL GA IN KY ME MD MA MI NH NJ NY NC OH PA RI SC VT VA WV ON QC PR');
+  set(-6,'AL AR IL IA KS LA MN MS MO NE ND OK SD TN TX WI MB');
+  set(-7,'AZ CO ID MT NM UT WY AB'); set(-8,'CA NV OR WA BC'); set(-9,'AK'); set(-10,'HI'); return z; })();
+const venueTz=v=>{ const a=v&&v.address; if(!a) return null; const st=String(a.state||'').toUpperCase(); if(TZ_OF[st]!=null) return TZ_OF[st]; const full=Object.keys(STATES).find(k=>STATES[k].toUpperCase()===st); return full&&TZ_OF[full]!=null?TZ_OF[full]:(/toronto/i.test(a.city||'')?-5:null); };
+S.restSb=S.restSb||{};
+async function loadRest(tok){
+  const lg=S.league; if(lg!=='nba'&&lg!=='cbb'||!S.date) return;
+  const key=lg+'|'+S.date; if(S.rest&&S.rest[key]) return;
+  const L=LEAGUES[lg], base=parseYmd(S.date), map={};
+  try{
+    await Promise.all([1,2,3].map(async k=>{
+      const day=ymd(new Date(base.getTime()-k*864e5)), ck=lg+'|'+day;
+      if(!S.restSb[ck]){ const q=new URLSearchParams(L.params||{}); q.set('dates',day); const d=await getJSON(API+L.path+'/scoreboard?'+q,15000); S.restSb[ck]=(d.events||[]).map(norm); }
+      for(const e of S.restSb[ck]) for(const t of [e.home,e.away]) if(t.id) (map[t.id]=map[t.id]||[]).push({k,tz:venueTz(e.venue)});
+    }));
+  }catch(e){ return; }
+  S.rest=S.rest||{}; S.rest[key]=map;
+  if(tok===S.token&&S.league===lg) render();
+}
+function restInfo(g,t){
+  const R=S.rest&&S.rest[S.league+'|'+S.date]; if(!R||!t||!t.id) return null;
+  const gs=(R[t.id]||[]).sort((a,b)=>a.k-b.k);
+  const b2b=gs.some(x=>x.k===1), n4=gs.length, rest=gs.length?gs[0].k-1:3;
+  const tags=[]; if(b2b) tags.push('the 2nd night of a back-to-back'); if(n4>=2) tags.push(`its ${n4+1}rd game in 4 nights`.replace('4rd','4th'));
+  let trip=null; const now=venueTz(g.venue), prev=gs.length?gs[0].tz:null;
+  if(now!=null&&prev!=null&&Math.abs(now-prev)>=2&&gs[0].k<=2){ trip=now>prev?'West \u2192 East':'East \u2192 West'; tags.push(`after a ${trip} trip`); }
+  return {b2b,n4,rest,trip,tags};
+}
+function restHTML(g){
+  if(g.state==='post'||(S.league!=='nba'&&S.league!=='cbb')) return '';
+  const chips=[];
+  for(const t of [g.away,g.home]){ const r=restInfo(g,t); if(!r) continue; const nm=esc(t.abbr||t.short||'');
+    if(r.b2b) chips.push(`<span class="rs bad" title="Played yesterday">\u{1F634} ${nm} back-to-back${r.n4>=2?' (3 in 4)':''}</span>`);
+    else if(r.n4>=2) chips.push(`<span class="rs" title="Third game in four nights">\u{1F634} ${nm} 3 in 4 nights</span>`);
+    if(r.trip) chips.push(`<span class="rs" title="Time-zone change since the last game">\u2708\uFE0F ${nm} ${r.trip}</span>`);
+  }
+  const ra=restInfo(g,g.away), rh=restInfo(g,g.home);
+  if(ra&&rh){ const edge=ra.b2b&&rh.rest>=2?g.home:rh.b2b&&ra.rest>=2?g.away:null; const er=edge===g.home?rh:ra;
+    if(edge) chips.push(`<span class="rs good" title="Rested team against a team on a back-to-back">\u{1F4AA} Rest edge ${esc(edge.abbr||edge.short||'')} (${er.rest>=3?'3+':er.rest} days off)</span>`); }
+  return chips.length?`<div class="rest">${chips.join('')}</div>`:'';
+}
+
+// 3. What moved since your last visit: line moves on model picks, new picks, key injuries, finals.
+// The board's state is saved when you leave the page; the next visit compares against it.
+S.prevSnap=S.prevSnap||{}; S.curSnap=S.curSnap||{};
+function snapOf(){
+  const lg=S.league, out={t:Date.now(),g:{},inj:{}}; const teams=new Set();
+  for(const g of S.events){ const p=findPick(g);
+    out.g[g.id]={d:ymd(g.date),m:parseLine((g.odds||{}).details,g),st:g.state,pk:p?p.pick:null,b:p&&p.best?1:0};
+    if(p){ teams.add(g.home.abbr); teams.add(g.away.abbr); } }
+  const I=S.inj&&S.inj[lg]&&S.inj[lg].players;
+  if(I) for(const [k,v] of Object.entries(I)){ if(!teams.has(v.team)) continue; if((lg==='nfl'||lg==='cfb')&&!KEY_OFF_POS.includes(String(v.pos).toUpperCase())) continue; out.inj[k]=v.status; }
+  return out;
+}
+function snapTake(){
+  const lg=S.league; if(!LEAGUES[lg]||!S.events.length) return;
+  if(!(lg in S.prevSnap)){ let v=null; try{ v=JSON.parse(store.get('snap_'+lg)||'null'); }catch(e){} S.prevSnap[lg]=v; }
+  S.curSnap[lg]=snapOf();
+}
+function snapSave(){
+  const cut=ymd(new Date(Date.now()-3*864e5));
+  for(const [lg,cur] of Object.entries(S.curSnap)){ if(!cur) continue;
+    let old=null; try{ old=JSON.parse(store.get('snap_'+lg)||'null'); }catch(e){}
+    const g=Object.assign({},old&&old.g||{},cur.g); for(const k of Object.keys(g)) if(!g[k].d||g[k].d<cut) delete g[k];
+    store.set('snap_'+lg,JSON.stringify({t:cur.t,g,inj:Object.assign({},old&&old.inj||{},cur.inj)})); }
+}
+window.addEventListener('pagehide',snapSave);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) snapSave(); });
+function movedItems(){
+  const lg=S.league, prev=S.prevSnap[lg]; if(!prev||!prev.g||Date.now()-prev.t<10*6e4) return null;
+  const items=[]; let newPicks=0; const newBest=[]; const fin={w:0,l:0,bw:0,bl:0};
+  for(const g of S.events){ const o=prev.g[g.id]; if(!o) continue; const p=findPick(g); if(!p) continue;
+    if(!o.pk){ newPicks++; if(p.best) newBest.push(p.pick); }
+    else if(p.best&&!o.b) newBest.push(p.pick);
+    const m=parseLine((g.odds||{}).details,g); const sd=sideOf(p.pick,g);
+    if(g.state==='pre'&&o.m!=null&&m!=null&&sd&&Math.abs(m-o.m)>=1){ const tw=(m-o.m)*(sd==='home'?1:-1);
+      items.push({cls:tw>0?'good':'bad',w:Math.abs(tw)+(p.best?5:0),h:`${p.best?'\u2605 ':''}${esc(p.pick)}: line moved ${Math.abs(tw).toFixed(1)} ${tw>0?'toward':'against'} the pick <span class="muted">(${fmtSpread(o.m,g.away.abbr,g.home.abbr)} \u2192 ${fmtSpread(m,g.away.abbr,g.home.abbr)})</span>`}); }
+    if(o.st!=='post'&&g.state==='post'){ const r=grade(g,p).su; if(r==='win'){ fin.w++; if(p.best) fin.bw++; } else if(r==='loss'){ fin.l++; if(p.best) fin.bl++; } }
+  }
+  const I=S.inj&&S.inj[lg]&&S.inj[lg].players, cur=S.curSnap[lg];
+  if(I&&cur&&prev.inj) for(const k of Object.keys(cur.inj)){ const now=cur.inj[k], was=prev.inj[k]; if(now===was||!/out|doubtful|questionable|injured reserve/i.test(now)) continue;
+    const v=I[k]; items.push({cls:'bad',w:/out|injured/i.test(now)?4:2,h:`\u26A0\uFE0F ${esc(v.name)} (${esc(v.team)}${v.pos?' '+esc(v.pos):''}) ${was?`${esc(was)} \u2192 `:'now '}<b>${esc(now)}</b>`}); }
+  items.sort((a,b)=>b.w-a.w);
+  const head=[];
+  if(fin.w+fin.l) head.push({cls:fin.w>=fin.l?'good':'bad',h:`Picks that went final: <b>${fin.w}\u2013${fin.l}</b>${fin.bw+fin.bl?` (\u2605 ${fin.bw}\u2013${fin.bl})`:''}`});
+  if(newPicks) head.push({cls:'',h:`${newPicks} new model pick${newPicks===1?'':'s'} posted`});
+  if(newBest.length) head.push({cls:'good',h:`New \u2605 best pick${newBest.length===1?'':'s'}: ${newBest.slice(0,4).map(esc).join(', ')}${newBest.length>4?` +${newBest.length-4}`:''}`});
+  const all=head.concat(items.slice(0,6)); return all.length?{t:prev.t,all,more:Math.max(0,items.length-6)}:null;
+}
+function movedHTML(){
+  const m=movedItems(); if(!m) return '';
+  const d=new Date(m.t), today=ymd(d)===ymd(new Date());
+  const when=(today?'':d.toLocaleDateString([], {weekday:'short'})+' ')+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  return `<section class="moved"><div class="mvd-h"><b>Since your last visit \u00b7 ${esc(when)}</b><button class="mvx" type="button" data-moved="1" aria-label="Hide what moved">\u2715</button></div><ul>${m.all.map(x=>`<li class="${x.cls}">${x.h}</li>`).join('')}${m.more?`<li class="muted">+${m.more} more</li>`:''}</ul></section>`;
+}
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-moved]')) return; S.prevSnap[S.league]=S.curSnap[S.league]||null; render(); });
+
+// 4. Upset picks: the model gives a 7+ point underdog over a 40% chance. Flagged on the card,
+// with any line move toward the underdog since the pick (phone alert comes from live_tracker.py).
+const UPSET_PTS=7, UPSET_WIN=40;
+function upsetPick(g,p){
+  if(!p||g.state!=='pre'||p.win==null) return null; const sd=sideOf(p.pick,g); if(!sd) return null;
+  const now=parseLine((g.odds||{}).details,g), then=parseLine(p.line,g); const mk=now!=null?now:then; if(mk==null) return null;
+  const dog=mk>0?'away':mk<0?'home':null; if(!dog) return null;
+  const pts=Math.max(Math.abs(mk),then!=null&&Math.sign(then)===Math.sign(mk)?Math.abs(then):0); if(pts<UPSET_PTS) return null;
+  const win=dog===sd?+p.win:100-p.win; if(!(win>UPSET_WIN)) return null;
+  const toward=now!=null&&then!=null?(then-now)*(dog==='home'?-1:1):0; // + = market moving toward the underdog
+  const t=dog==='home'?g.home:g.away;
+  return {team:t.abbr||t.short||t.name,pts,win:Math.round(win),toward,isPick:dog===sd};
+}
+function upsetPickHTML(g,p){
+  const u=upsetPick(g,p); if(!u) return '';
+  return `<div class="up-note">\u{1F436} Upset ${u.isPick?'pick':'watch'} \u00b7 model gives <b>${esc(u.team)} +${u.pts}</b> a <b>${u.win}%</b> chance${u.toward>=1?` \u00b7 line moved ${u.toward.toFixed(1)} toward them`:u.toward<=-1?` \u00b7 line moved ${Math.abs(u.toward).toFixed(1)} away from them`:''}</div>`;
 }
 
 /* ---------- prop check ---------- */
