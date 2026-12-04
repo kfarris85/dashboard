@@ -834,7 +834,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r13';
+const BUILD='2026-12-04-r14';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -4710,8 +4710,10 @@ function pbLabel(L){
 }
 function pbStep(L){ return L.kind==='prop'?(L.main>=60?5:L.main>=20?1:0.5):1; }
 /* best value line for one leg: highest expected return with the model at 55%+ */
-function pbBestLine(L,minP){
-  if(L.kind==='ml'||L.m==null) return L.line; minP=minP||0.55; const st=pbStep(L), span=L.kind==='prop'?Math.max(st*6,L.main*0.5):12;
+function pbBestLine(L,minP,near){
+  if(L.kind==='ml'||L.m==null) return L.line; minP=minP||0.55; const st=pbStep(L);
+  // "near" (Best return): stay within 6 points / 25% of the main line - farther out, the estimated prices and the model are least reliable
+  const span=near?(L.kind==='prop'?Math.max(st*2,L.main*0.25):6):(L.kind==='prop'?Math.max(st*6,L.main*0.5):12);
   let best=null;
   for(let x=L.main-span;x<=L.main+span+1e-9;x+=st){ const line=Math.round(x*2)/2; if(L.kind==='prop'&&line<0.5) continue;
     const e=pbEval(Object.assign({},L,{odds:''}),line); if(e.mP==null||e.mP<minP||e.ev==null) continue;
@@ -4777,10 +4779,10 @@ function renderParlay(){
     ${legs.length?`<div class="pb-sum"><div><b>${amTxt(T.am)}</b><span>parlay odds</span></div><div><b>$${pay.toFixed(2)}</b><span>pays on $<input id="pbStake" type="text" inputmode="decimal" value="${esc(String(S.pb.stake))}" aria-label="Stake"></span></div>
       <div><b class="${T.mP!=null&&T.mP>T.q?'good':''}">${T.mP==null?'—':(T.mP*100).toFixed(T.mP<.1?1:0)+'%'}</b><span>model chance<br><small>book implies ${T.q?(T.q*100).toFixed(T.q<.1?1:0):'—'}%</small></span></div>
       <div><b class="${T.ev==null?'':T.ev>0?'good':'bad'}">${T.ev==null?'—':(T.ev>0?'+':'')+Math.round(T.ev*100)+'%'}</b><span>expected return</span></div></div>`:''}
-    <div class="pb-act">${legs.some(L=>L.kind!=='ml')?'<button class="btn" type="button" data-pbbest="1">✨ Best value lines</button>':''}
+    <div class="pb-act">${legs.some(L=>L.kind!=='ml')?'<button class="btn" type="button" data-pbbest="1" title="Each line moved to its best value while the model keeps a 55%+ chance">✨ Best value lines</button><button class="btn" type="button" data-pbroi="1" title="Each line moved to the highest expected return (ROI): the model keeps a 40%+ chance and lines stay within 6 points (props 25%) of the main number">\u{1F4B0} Best return (ROI)</button>':''}
       <span class="pb-qp"><b>Quick pick</b><button class="btn ghost" type="button" data-pbquick="3">3</button><button class="btn ghost" type="button" data-pbquick="5">5</button><button class="btn ghost" type="button" data-pbquick="7">7</button></span>
       ${legs.length?'<button class="linkbtn" type="button" data-pbclear="1">Clear</button>':''}</div>
-    <p class="lc-note">Main lines use DraftKings prices from ESPN; moved lines show an <i>est.</i> price (normal curve, with the extra margin books charge on alternate lines). Quick pick uses main lines only — type your book’s odds in a leg to use them. Model % is your model blended with the market (moneylines 60/40; spreads and totals 50/50, since they’ve graded near break-even), because raw model %s are more confident than results support and that overconfidence multiplies across legs; legs without a model pick show —. Legs are treated as independent. Statistical output, not betting advice.</p></div>`;
+    <p class="lc-note">Main lines use DraftKings prices from ESPN; moved lines show an <i>est.</i> price (normal curve, with the extra margin books charge on alternate lines). Quick pick uses main lines only — type your book’s odds in a leg to use them. Best value keeps every leg at 55%+; Best return goes for the highest expected ROI with each leg at 40%+ and within 6 points (props 25%) of the main line, so it pays more but hits less. (Unlimited, ROI always points to long-shot alt lines, where these price estimates are least trustworthy.) Model % is your model blended with the market (moneylines 60/40; spreads and totals 50/50, since they’ve graded near break-even), because raw model %s are more confident than results support and that overconfidence multiplies across legs; legs without a model pick show —. Legs are treated as independent. Statistical output, not betting advice.</p></div>`;
   // the board: every upcoming game with tap-to-add lines
   const F=S.pb.f||'all', games=pbGames().filter(x=>F==='all'||x.lg===F);
   const has=id=>legs.some(L=>L.id===id);
@@ -4799,14 +4801,19 @@ function renderParlay(){
     ${!S.home.t?'<p class="muted">Loading games…</p>':rows||'<p class="muted">No upcoming games with lines in this sport.</p>'}</div>`;
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-pbadd],[data-pbrm],[data-pbstep],[data-pbmain],[data-pbbest],[data-pbquick],[data-pbclear],[data-pbundo],[data-pbf],[data-ppparlay]'); if(!t) return;
+  const t=e.target.closest('[data-pbadd],[data-pbrm],[data-pbstep],[data-pbmain],[data-pbbest],[data-pbroi],[data-pbquick],[data-pbclear],[data-pbundo],[data-pbf],[data-ppparlay]'); if(!t) return;
   const P=S.pb, d=t.dataset;
   if(d.pbadd){ const [lg,gid,kind,side]=d.pbadd.split('|'); const g=pbFind(lg,gid); if(g){ S.pbMsg=''; pbAdd(pbMakeLeg(lg,g,kind,side)); } return; }
   if(d.pbrm!=null){ P.legs.splice(+d.pbrm,1); S.pbMsg=''; pbSave(); renderParlay(); return; }
   if(d.pbstep){ const [k,dir]=d.pbstep.split('|'); const L=P.legs[+k]; if(L){ L.line=Math.round((L.line+(+dir)*pbStep(L))*2)/2; L.odds=''; pbSave(); renderParlay(); } return; }
   if(d.pbmain!=null){ const L=P.legs[+d.pbmain]; if(L){ L.line=L.main; L.odds=''; pbSave(); renderParlay(); } return; }
-  if(d.pbbest){ let moved=0; P.legs.forEach(L=>{ if(L.kind==='ml') return; const b=pbBestLine(L); if(b!==L.line){ L.line=b; L.odds=''; moved++; } });
-    S.pbMsg=moved?`Moved ${moved} line${moved===1?'':'s'} to the best value with the model at 55%+.`:'Your lines are already at the best value the model sees (or the model has no read on them).'; pbSave(); renderParlay(); return; }
+  if(d.pbbest||d.pbroi){ // Best value: model kept at 55%+.  Best return: highest expected ROI, model 40%+, lines within 6 pts / 25%
+    const roi=!!d.pbroi, before=pbTotals(); S.pbPrev=P.legs.map(L=>Object.assign({},L)); let moved=0;
+    P.legs.forEach(L=>{ if(L.kind==='ml') return; const b=pbBestLine(L,roi?0.40:0.55,roi); if(b!==L.line){ L.line=b; L.odds=''; moved++; } });
+    const after=pbTotals(), pc=x=>x==null?'—':(x*100).toFixed(x<.1?1:0)+'%', rv=x=>x==null?'—':(x>0?'+':'')+Math.round(x*100)+'%';
+    S.pbMsg=!moved?(roi?'Your lines are already at the highest expected return the model sees (or the model has no read on them).':'Your lines are already at the best value the model sees (or the model has no read on them).')
+      :`${roi?'Best return':'Best value'}: moved ${moved} line${moved===1?'':'s'}. Expected return ${rv(before.ev)} → ${rv(after.ev)}, odds ${amTxt(before.am)} → ${amTxt(after.am)}, model chance ${pc(before.mP)} → ${pc(after.mP)}.`;
+    if(!moved) S.pbPrev=null; pbSave(); renderParlay(); return; }
   if(d.pbquick){ pbQuick(+d.pbquick); return; }
   if(d.pbclear){ S.pbPrev=P.legs.slice(); P.legs=[]; S.pbMsg='Cleared.'; pbSave(); renderParlay(); return; }
   if(d.pbundo){ if(S.pbPrev){ P.legs=S.pbPrev; S.pbPrev=null; S.pbMsg=''; pbSave(); renderParlay(); } return; }

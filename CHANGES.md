@@ -1,3 +1,7 @@
+# Parlay builder: Best return (ROI): Dec 4, 2026 (build 2026-12-04-r14)
+
+Only `index.html` changed. New **💰 Best return (ROI)** button next to ✨ Best value lines. It moves each spread, total and prop line to where the parlay's expected return is highest, with guardrails: every leg keeps a 40%+ model chance and stays within 6 points (props: 25%) of the main line. Without those limits ROI always runs to long-shot alternate lines, where the estimated prices are least trustworthy. Moneylines don't move. Both buttons now show before → after for expected return, odds and model chance, with Undo. Example (Quick pick 5): start +2000, 11% chance, +127% expected return; Best value +2397, 9.4%, +135%; Best return +9689, 3.1%, +199%.
+
 # Parlay builder: Dec 4, 2026 (build 2026-12-04-r13)
 
 Only `index.html` changed. New **🧾 Parlay builder** tab (menu → Analyze, and a button on Home).
