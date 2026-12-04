@@ -1,0 +1,77 @@
+name: NBA Model
+
+# Built Dec 4, 2026 to take over from the Claude scheduled task "Daily NBA Model Briefing".
+# SHADOW for now: it builds tonight's picks the same way and compares them with the Claude run's
+# Drive sheet, writing nothing. Switch MODE to live only after the comparisons match for a few days
+# (and grading, the Season Tracker and the publish step have been pointed at data/nba/).
+# Model code is downloaded from Drive and checked against MANIFEST.sha256 every run (never stored here).
+env:
+  MODE: shadow
+  NTFY_TOPIC: kfarris-models-47a9150568a2
+
+on:
+  schedule:
+    # 3:37 PM CT, after the Claude 3:07 run has saved its sheet (UTC cron; an hour earlier in daylight saving)
+    - cron: '37 21 * 1-6,10-12 *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'shadow (build and compare, write nothing) or live (save picks)'
+        type: choice
+        options: [shadow, live]
+        default: shadow
+      run:
+        description: 'pm = games tipping 4 PM CT or later, am = earlier games'
+        type: choice
+        options: [pm, am]
+        default: pm
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba
+  cancel-in-progress: false
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet google-auth requests pandas numpy pyarrow scipy scikit-learn pdfplumber
+      - name: hoopR NBA data (only the folders the model reads)
+        run: |
+          GIT_LFS_SKIP_SMUDGE=1 git clone --quiet --depth 1 --filter=blob:none --sparse \
+            https://github.com/sportsdataverse/hoopr-nba-data "$RUNNER_TEMP/hoopr"
+          cd "$RUNNER_TEMP/hoopr"
+          git sparse-checkout set nba/schedules/parquet nba/team_box/parquet nba/player_box/parquet nba/rosters/parquet nba/betting_lines
+          git log -1 --format='hoopR data: %ci %s'
+      - name: Run model
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: |
+          mode="${{ inputs.mode || env.MODE }}"; flag=""; [ "$mode" = "shadow" ] && flag="--shadow"
+          python3 -I scripts/nba_daily.py . "$RUNNER_TEMP/hoopr" $flag --run "${{ inputs.run || 'pm' }}"
+      - name: Commit and push
+        if: (inputs.mode || env.MODE) == 'live'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/nba
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "NBA model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: Phone alert if this run failed
+        if: failure() && (inputs.mode || env.MODE) == 'live'
+        run: |
+          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
+            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/kfarris-models-47a9150568a2" || true
