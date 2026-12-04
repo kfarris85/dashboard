@@ -747,6 +747,13 @@ function findPick(g,lg){
       if(p.date){const pd=new Date(p.date+'T12:00:00'); if(Math.abs(pd-g.date)>3*864e5) continue;}
       return p;
     }
+    // Dec 4 2026: neutral-site games (conference title games, bowls) - the picks sheet and ESPN can list
+    // home/away the other way round. Match them anyway, with the pick flipped to ESPN's orientation.
+    if(teamIs(p.away,g.home)&&teamIs(p.home,g.away)){
+      if(p.date){const pd=new Date(p.date+'T12:00:00'); if(Math.abs(pd-g.date)>3*864e5) continue;}
+      if(!p._sw) p._sw=Object.assign({},p,{away:p.home,home:p.away,proj:Array.isArray(p.proj)?[p.proj[1],p.proj[0]]:p.proj,_sw:null});
+      return p._sw;
+    }
   }
   return null;
 }
