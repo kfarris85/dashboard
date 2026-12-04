@@ -349,6 +349,8 @@ a{color:var(--home)}
 .mvn{display:inline-block;min-width:1.4em;padding:1px 5px;border-radius:999px;background:var(--accent);color:var(--panel);font-size:11px;line-height:1.3;text-align:center}
 .tab[aria-selected="true"] .mvn{background:var(--panel);color:var(--accent)}
 .mv-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:14px}
+.pnote{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--panel);font-size:13px;color:var(--muted)}
+.pnote b{color:var(--ink);font-size:13.5px} .pnote.late{border-color:var(--warn)} .pnote.late b{color:var(--warn)}
 .mv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:12px 0 40px;align-items:start}
 .mvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:6px 14px;padding:12px 0 40px;align-items:start}
 .mvr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;min-width:0;overflow:hidden}
@@ -649,7 +651,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-02-r1';
+const BUILD='2026-12-04-r1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -967,7 +969,19 @@ function render(){
   const grp=g=>g.state==='in'?0:g.state==='post'?2:1;
   const shown=evs.filter(visible).sort((a,b)=>grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
-  $('games').innerHTML=shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`;
+  $('games').innerHTML=pendingNote(evs)+(shown.length?shown.map(card).join(''):`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`);
+}
+// Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
+const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
+  cbb:{t:11,txt:'around 9:30–10:30 AM'},mlb:{t:11.5,txt:'late morning'},
+  nfl:{t:null,txt:'Wednesday morning, with a Saturday update'},cfb:{t:null,txt:'Thursday morning'}};
+function pendingNote(evs){
+  const e=PICK_ETA[S.league]; if(!e) return '';
+  const up=evs.filter(g=>g.state==='pre'); if(!up.length||evs.some(g=>findPick(g))) return '';
+  if(LEAGUES[S.league]&&LEAGUES[S.league].nav==='day'&&S.date&&S.date!==ymd(new Date())) return '';
+  const ct=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})); const h=ct.getHours()+ct.getMinutes()/60;
+  const late=e.t!=null&&h>e.t+1.25;
+  return `<div class="pnote${late?' late':''}"><b>${late?'Model picks are running late':'Model picks aren’t in yet'}</b><span>${late?'They normally post '+esc(e.txt)+'. Check <i>System status</i> in the menu, or ask Claude to run the model.':'They post '+esc(e.txt)+'. Scores, lines and weather below are live now.'}</span></div>`;
 }
 function trow(t,g,p){
   const won=g.state==='post'&&t.winner===false;
@@ -1819,7 +1833,7 @@ function renderHistory(){
 /* ---------- published data files (kept current by the scheduled publish task) ---------- */
 async function loadData(){
   const get=u=>fetch(u,{cache:'no-cache'}) /* revalidate with ETag: only changed files re-download */.then(r=>r.ok?r.json():null).catch(()=>null);
-  const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh]=await Promise.all([get('data/picks.json'),get('data/history.json'),get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json')]);
+  const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json')]);
   if(uh&&Array.isArray(uh.rows)){ S.ufcHist=uh; S.hRows=null; S._heatRows=null; }
   { const [ln,ij,ps]=await Promise.all([get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json')]);
     if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; }
@@ -1827,7 +1841,12 @@ async function loadData(){
   if(ml&&ml.games) S.moneyline=ml;
   S.dsp=S.dsp||{}; if(nd&&nd.teams) S.dsp.nfl=nd; if(kd&&kd.teams) S.dsp.cbb=kd; if(bd&&bd.teams) S.dsp.nba=bd; if(fd&&fd.teams) S.dsp.cfb=fd; if(md&&md.teams) S.dsp.mlb=md;
   if(p&&p.leagues){ window.MODEL_PICKS=Object.assign({},window.MODEL_PICKS||{},p.leagues); }
-  if(hj&&Array.isArray(hj.rows)&&hj.rows.length){ S.histJson=hj; S.hRows=null; S._heatRows=null; }
+  // Dec 4 2026: history.json (~0.5 MB) no longer blocks the first paint. The board shows right away;
+  // purple "best payout" boxes and the History tab fill in a moment later when it lands.
+  if(!S.histJson&&!S.histLoading){ S.histLoading=true;
+    get('data/history.json').then(h=>{ S.histLoading=false;
+      if(h&&Array.isArray(h.rows)&&h.rows.length){ S.histJson=h; S.hRows=null; S._heatRows=null;
+        if(LEAGUES[S.league]||S.league==='hist'||S.league==='stars'||S.league==='mv') render(); } }); }
   const u=(hj&&hj.updated)||(p&&p.updated); if(u){ try{ S.dataUpdated=new Date(u).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){} }
 }
 
