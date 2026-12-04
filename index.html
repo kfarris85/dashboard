@@ -496,6 +496,8 @@ button.hm-row:hover{background:var(--panel2)}
 .hm-nw:hover{background:var(--panel2)} .hm-nw b{font-weight:600}
 .hm-more{justify-self:start;border:0;background:none;color:var(--home);font:600 13px var(--f-body);padding:4px 6px}
 .home.first .hm-sec{animation:dIn .2s ease-out}
+.hm-sport.tool{border-style:dashed} .hm-sport.tool .hm-si{font-size:20px;color:var(--accent)}
+.hm-row.spot{align-items:start} .spot-p{font-size:13px} .spot-p b.good{color:var(--good)} .spot-w{font-size:11.5px;color:var(--muted);line-height:1.3}
 /* Dec 4 2026 smoother UI: details tabs, calm header, one-row summary, light motion */
 .game{overflow:clip} /* clip (not hidden) so the details tab bar can stick under the header */
 .dpane{display:grid;gap:14px;min-width:0}
@@ -791,7 +793,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r10';
+const BUILD='2026-12-04-r11';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -4435,6 +4437,7 @@ async function loadHome(force){
   await Promise.all(jobs); S.homeFlight=false; S.home.t=Date.now(); S.last=new Date();
   if(tok===S.token&&S.league==='home') renderHome();
   watchRefresh(); // saved props: live numbers and grades
+  loadSpotlight(); // prop spotlight: offense-vs-defense mismatches
   clearTimeout(S.homeTimer); const live=Object.values(S.home.ev).some(a=>a.some(g=>g.state==='in'));
   S.homeTimer=setTimeout(()=>{ if(S.league==='home'&&!document.hidden) loadHome(true); },live?45000:300000);
 }
@@ -4460,7 +4463,10 @@ function renderHome(){
     const st=ev.filter(g=>{ const p=findPick(g,lg); return p&&p.best&&g.state!=='post'; }).length;
     const sub=!on?'Off-season':!S.home.t?'Loading…':scope.length?`${scope.length} game${scope.length===1?'':'s'} ${L.nav==='day'?'today':S.home['wk_'+lg]?`· Wk ${S.home['wk_'+lg]}`:'this week'}`:`No games ${L.nav==='day'?'today':'this week'}`;
     return `<button class="hm-sport${on?'':' off'}" type="button" data-l="${lg}"><span class="hm-si">${MENU_ICON[lg]||''}</span><span class="hm-sn">${esc(L.label)}</span><span class="hm-ss">${esc(sub)}</span>${lv?`<span class="hm-live">${lv} live</span>`:st?`<span class="hm-st">${st} ★</span>`:''}</button>`; };
-  const sports=`<div class="hm-sports">${HOME_LG.map(btn).join('')}<button class="hm-sport" type="button" data-l="ufc"><span class="hm-si">\u{1F94A}</span><span class="hm-sn">UFC</span><span class="hm-ss">Fight cards &amp; picks</span></button></div>`;
+  const sports=`<div class="hm-sports">${HOME_LG.map(btn).join('')}<button class="hm-sport" type="button" data-l="ufc"><span class="hm-si">\u{1F94A}</span><span class="hm-sn">UFC</span><span class="hm-ss">Fight cards &amp; picks</span></button>`
+    // Dec 4 2026: quick links to the two most-used tools
+    +`<button class="hm-sport tool" type="button" data-l="mv"><span class="hm-si">▦</span><span class="hm-sn">Multiview</span><span class="hm-ss">${S.mv&&S.mv.length?`${S.mv.length} game${S.mv.length===1?'':'s'} added`:'Several games at once'}</span></button>`
+    +`<button class="hm-sport tool" type="button" data-l="props"><span class="hm-si">◎</span><span class="hm-sn">Player props</span><span class="hm-ss">Lines, splits &amp; matchups</span>${S.watch&&S.watch.length?`<span class="hm-st">${S.watch.length} saved</span>`:''}</button></div>`;
   // this week: graded record from the history files (last 7 days)
   let wk='';
   const rows=typeof heatRows==='function'?heatRows():[];
@@ -4503,6 +4509,7 @@ function renderHome(){
   ${sports}
   ${live.length?sec('\u{1F534} Live now','',list(live.sort((a,b)=>a.g.date-b.g.date),6,'')):''}
   ${sec('★ Today’s best picks',stars.length?'tap a game to open it':'',stars.length?list(stars,8,`<button class="hm-more" type="button" data-l="stars">See all ★ picks →</button>`):(loading||'<p class="muted">No ★ picks today yet. College hoops picks post around 9:30–10:30 AM.</p>'))}
+  ${spotlightHTML()}
   ${S.watch.length?sec('⭐ Saved props','tracked live, graded at the final',watchRowsHTML()):''}
   ${upsets.length?sec('\u{1F436} Upset watch','model gives a 7+ pt underdog over 40%',list(upsets.map(x=>Object.assign({up:1},x)),5,'')):''}
   ${sec('\u{1F4CA} This week','graded picks',wk||'<p class="muted">No graded picks in the last 7 days.</p>')}
@@ -4515,6 +4522,80 @@ function renderHome(){
   <p class="lc-note" style="text-align:center">Statistical model output, not betting advice. Scores and news from ESPN.</p>
   </div>`;
 }
+/* ---------- Home: Prop spotlight (Dec 4 2026) ----------
+   For today's NBA games and this week's NFL games: where one team's offense rates well above the
+   other team's defense (NFL: your model's offense/defense ranks; NBA: points scored vs points allowed),
+   find that team's regulars at the position the defense handles worst (from the daily Player Splits
+   data), project the stat from his own game log, and show the chance he clears a line near his median. */
+const SPOT_STATS={nba:{G:['PTS','3PM','AST','PRA'],F:['PTS','REB','PRA'],C:['REB','PTS','PRA']},
+  nfl:{QB:['Pass YDS'],RB:['Rush YDS','Rush+Rec YDS'],WR:['Rec YDS','REC'],TE:['Rec YDS','REC']}};
+S.spot=S.spot||{t:0,list:null};
+async function loadSpotlight(force){
+  if(S.spotBusy||(!force&&S.spot.list&&Date.now()-S.spot.t<30*60000)) return;
+  S.spotBusy=true; let list=[];
+  try{
+    const cands=[];
+    for(const lg of ['nba','nfl']){
+      if(!inSeason(lg)) continue;
+      const pd=await propData(lg); if(!pd||!pd.dvp||!pd.played) continue;
+      const evs=(S.home.ev[lg]||[]).filter(g=>g.state==='pre'&&(lg==='nfl'||ymd(g.date)===ymd(new Date())));
+      if(!evs.length) continue;
+      let rk=null, kind='';
+      if(lg==='nfl'&&S.nflRanks&&S.nflRanks.teams){ const T=S.nflRanks.teams, n=S.nflRanks.n||32; kind='model'; rk=t=>{ const x=T[NFLV[t.abbr]||t.abbr]; return x&&x.off&&x.def?{off:x.off,def:x.def,n}:null; }; }
+      else { try{ const d=await defense(lg); const n=Object.keys(d.teams).length; kind='ppg'; rk=t=>{ const x=d.teams[t.id]; return x&&x.oRank&&x.rank?{off:x.oRank,def:x.rank,n}:null; }; }catch(e){} }
+      if(!rk) continue;
+      const outSet=new Set(Object.values((S.inj&&S.inj[lg]&&S.inj[lg].players)||{}).filter(v=>/out|doubtful|injured reserve/i.test(v.status)).map(v=>nrm(v.name)));
+      for(const g of evs) for(const [me,op] of [[g.home,g.away],[g.away,g.home]]){
+        const a=rk(me), b=rk(op); if(!a||!b) continue;
+        const offPct=1-(a.off-1)/(a.n-1), defWeak=(b.def-1)/(b.n-1);   // 1 = best offense / leakiest defense
+        if(offPct<0.5||defWeak<0.6) continue; const mis=(offPct+defWeak)/2; if(mis<0.65) continue; // defense in the bottom 40%
+        let ply=Object.entries(pd.played.players).filter(([aid,e])=>e.t===String(me.id)&&e.g>=3&&!outSet.has(nrm(e.n))&&(lg==='nba'?e.m>=26:(e.p==='QB'||e.m>=6)));
+        const qbs=ply.filter(([,e])=>e.p==='QB').sort((x,y)=>y[1].g-x[1].g); ply=ply.filter(([,e])=>e.p!=='QB').concat(qbs.slice(0,1)); // starting QB only
+        for(const [aid,e] of ply){ const bk=posBucket(lg,e.p,''); if(!bk) continue;
+          for(const lab of ((SPOT_STATS[lg]||{})[bk]||[])){ const r=dvpCalc(pd.dvp,String(op.id),bk,DVP_CATS[lg][lab]); if(!r||!r.lg) continue;
+            const edge=r.v/r.lg-1; if(edge<0.06||r.rank<r.n*0.6) continue;
+            cands.push({lg,g,me,op,aid,e,bk,lab,edge,dRank:r.rank,dN:r.n,mis,offR:a.off,defR:b.def,teamN:a.n,kind,score:mis+edge*2+(lg==='nba'?e.m/48:Math.min(1,e.m/20))*0.3}); } }
+      }
+    }
+    const best=new Map(); cands.sort((x,y)=>y.score-x.score).forEach(c=>{ if(!best.has(c.lg+c.aid)) best.set(c.lg+c.aid,c); });
+    const top=[...best.values()].slice(0,10);
+    await Promise.all(top.map(async c=>{ try{
+      const [sport,league]=LEAGUES[c.lg].path.split('/');
+      const gl=parseGameLog(await getJSON(WEBAPI+'common/v3/sports/'+sport+'/'+league+'/athletes/'+c.aid+'/gamelog',15000));
+      if(!gl||gl.rows.length<4) return; propAugment(c.lg,gl);
+      const i=gl.labels.indexOf(c.lab); if(i<0) return;
+      const v=gl.rows.map(r=>pnum2(r.stats[i])).filter(x=>!isNaN(x)); if(v.length<4) return;
+      const avg=v.reduce((s,x)=>s+x,0)/v.length, l5=v.slice(0,5).reduce((s,x)=>s+x,0)/Math.min(5,v.length);
+      const sd=Math.sqrt(v.reduce((s,x)=>s+(x-avg)*(x-avg),0)/Math.max(1,v.length-1))||1;
+      const proj=(0.65*avg+0.35*l5)*(1+Math.min(0.25,c.edge)*0.6);       // form, nudged by the matchup (shrunk)
+      const line=Math.floor(pctile(v,.5))+0.5;                            // reference line: just above his median
+      if(line<1.5) return;                                                // skip "over 0.5" type lines
+      const hits=v.filter(x=>x>line).length, curve=1-normCdf((line-proj)/sd), w=Math.min(0.6,v.length/20);
+      const p=w*(hits/v.length)+(1-w)*curve;                              // same blend as the props tab: real hit rate + curve
+      list.push(Object.assign(c,{avg,l5,proj,line,p,hits,n:v.length}));
+    }catch(e){} }));
+    const perTeam=new Set();
+    list=list.filter(x=>x.p>=0.53).sort((a,b)=>b.p-a.p).filter(x=>{ const k=x.lg+x.g.id+x.me.id; if(perTeam.has(k)) return false; perTeam.add(k); return true; }).slice(0,6); // one per team
+  }catch(e){ list=[]; }
+  S.spot={t:Date.now(),list}; S.spotBusy=false;
+  if(S.league==='home') renderHome();
+}
+function spotlightHTML(){
+  if(!['nba','nfl'].some(inSeason)) return '';
+  const L=S.spot.list, sec=b=>`<section class="hm-sec"><div class="hm-h"><h3>\u{1F3AF} Prop spotlight</h3><span class="muted">strong offense vs weak defense</span></div>${b}</section>`;
+  if(!L) return sec('<p class="muted">Looking for offense-vs-defense mismatches…</p>');
+  if(!L.length) return sec('<p class="muted">No big offense-vs-defense mismatches on today’s NBA or this week’s NFL slate.</p>');
+  const rows=L.map(x=>{ const when=x.g.date.toLocaleString([], ymd(x.g.date)===ymd(new Date())?{hour:'numeric',minute:'2-digit'}:{weekday:'short',hour:'numeric',minute:'2-digit'});
+    const why=`${esc(x.me.abbr)} ${x.kind==='model'?'offense':'scoring'} #${x.offR} vs ${esc(x.op.abbr)} ${x.kind==='model'?'defense':'points allowed'} #${x.defR} of ${x.teamN} · ${esc(x.op.abbr)} allows ${Math.round(x.edge*100)}% more ${esc(x.lab)} than average to ${BUCKET_NAME[x.bk]||x.bk} (#${x.dRank} of ${x.dN})`;
+    return `<button class="hm-row spot" type="button" data-spot="${x.lg}|${x.aid}|${esc(x.e.n)}|${esc(x.lab)}|${x.line}"><span class="hm-lg">${esc(HLG[x.lg])}</span>
+      <span class="hm-m"><b>${esc(x.e.n)} <span class="muted">${esc(x.me.abbr)} ${x.me===x.g.home?'vs':'@'} ${esc(x.op.abbr)}</span></b>
+      <span class="spot-p">Projects <b>${fmt1(Math.round(x.proj*10)/10)} ${esc(x.lab)}</b> · over ${fmt1(x.line)} <b class="${x.p>=.6?'good':''}">${Math.round(x.p*100)}%</b> <span class="muted">(hit ${x.hits}/${x.n} this season)</span></span>
+      <span class="spot-w">${why}</span></span><span class="hm-r"><span class="hm-t">${esc(when)}</span></span></button>`; }).join('');
+  return sec(`<div class="hm-list">${rows}</div><p class="lc-note">Projection = his season and last-5 average, nudged by how much this defense gives up to his position. The line is a reference just above his median, not a sportsbook line — check your book’s number. Tap one to open it in Player props.</p>`);
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-spot]'); if(!t) return; const [lg,id,name,lab,line]=t.dataset.spot.split('|');
+  S.props.pending={lab,line:parseFloat(line),dir:'over'}; S.league='props'; store.set('league','props'); S.token++; clearTimeout(S.timer); S.events=[]; render(); window.scrollTo(0,0); propOpen({lg,id,name,img:''}); });
+
 // Tap a game on Home: open that sport on the game's day with the card expanded
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-hgo]'); if(!t) return; const [lg,id,d]=t.dataset.hgo.split('|');

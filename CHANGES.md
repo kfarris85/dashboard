@@ -1,3 +1,9 @@
+# Home: tool buttons + Prop spotlight: Dec 4, 2026 (build 2026-12-04-r11)
+
+Only `index.html` changed.
+- **Multiview** and **Player props** buttons sit with the sport buttons on Home (Player props shows how many props you've saved).
+- **🎯 Prop spotlight** on Home. For today's NBA games and this week's NFL games it looks for a strong offense facing a weak defense (NFL: your model's offense and defense ranks; NBA: points scored vs points allowed), then picks that team's regulars at the position the defense handles worst (from the Player Splits data). For each it shows a projection (season and last-5 average, nudged by the matchup), the chance he clears a reference line just above his median (blended with his real hit rate), and why: e.g. "DET offense #2 vs ATL defense #23 · ATL allows 17% more Rush YDS than average to running backs." At most one pick per team, no lines under 1.5, players listed out or doubtful are skipped. Tap one to open it in Player props with the stat and line set. The reference line is not a sportsbook line.
+
 # Player props, rebuilt: Dec 4, 2026 (build 2026-12-04-r10)
 
 Changes `index.html` and `scripts/live_tracker.py`; adds `scripts/player_splits.py`, `.github/workflows/splits.yml` and six files in `data/` (the first run of the new job, so the tab works right away).
