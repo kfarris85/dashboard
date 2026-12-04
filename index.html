@@ -665,13 +665,13 @@ details.panel>.dbody{padding:0 14px 12px}
   <section class="hist" id="hist" hidden></section>
 </main>
 
-<script src="history.js"></script>
-<script src="picks.js"></script>
+<!-- Dec 4 2026: history.js / picks.js (Nov 5 snapshots) no longer load. They blocked first paint and
+     data/picks.json + data/history.json replace them. If picks.json fails the board now says so. -->
 <script>
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r2';
+const BUILD='2026-12-04-r3';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -718,8 +718,12 @@ async function getJSON(url,ms=12000){
 }
 
 /* ---------- normalize ESPN ---------- */
+// Dec 4 2026: ESPN squeezes some small-school names into vowel-less stubs ("Jarvis Chrstn").
+// When that happens, use the school's full location name if it's short enough to fit the card.
+function shortName(t){ const s=t.shortDisplayName||'', l=t.location||'';
+  return s&&l&&l.length<=18&&s.split(/\s+/).some(w=>w.length>=4&&!/[aeiouy]/i.test(w))?l:s; }
 function team(x){ if(!x) return {}; const t=x.team||{};
-  return {ls:(x.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue),color:t.color,id:t.id,abbr:t.abbreviation,name:t.name,loc:t.location,short:t.shortDisplayName,full:t.displayName,logo:t.logo||(t.logos&&t.logos[0]&&t.logos[0].href),score:x.score,record:x.records&&x.records[0]&&x.records[0].summary,rank:x.curatedRank&&x.curatedRank.current,winner:x.winner}; }
+  return {ls:(x.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue),color:t.color,id:t.id,abbr:t.abbreviation,name:t.name,loc:t.location,short:shortName(t),full:t.displayName,logo:t.logo||(t.logos&&t.logos[0]&&t.logos[0].href),score:x.score,record:x.records&&x.records[0]&&x.records[0].summary,rank:x.curatedRank&&x.curatedRank.current,winner:x.winner}; }
 function norm(ev){
   const c=(ev.competitions&&ev.competitions[0])||{}; const cs=c.competitors||[];
   const home=cs.find(x=>x.homeAway==='home')||cs[0], away=cs.find(x=>x.homeAway==='away')||cs[1];
@@ -984,7 +988,7 @@ function render(){
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
   if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
-  $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
+  $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
   $('err').innerHTML=S.err?`<div class="err">${esc(S.err)}</div>`:'';
   // summary
@@ -995,6 +999,9 @@ function render(){
   $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 best','star'],
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 picks',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
+  // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
+  // When this week's games carry picks from a sheet with another number, show both so they line up.
+  if(L.nav==='week'&&S.weekNum!=null&&picked&&P){ const wm=/Week\s*(\d+)/i.exec(P.sheet||''); if(wm&&+wm[1]!==S.weekNum){ $('navlbl').innerHTML=`Week ${S.weekNum}<small style="display:block;font-size:10px;font-weight:500;letter-spacing:0;opacity:.7">sheet: Week ${wm[1]}</small>`; $('navlbl').title=`ESPN calls this Week ${S.weekNum}; the model sheet calls it Week ${wm[1]}`; } }
   $('note').innerHTML=P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
   // live first, then green top plays, purple best payouts, other ★ picks, the rest, finals last; kickoff order within each
   // Dec 2 2026: Kyle wants tip-time order. Live first, then upcoming by start time, finals last; green/purple boxes still mark the standouts.
@@ -1010,6 +1017,7 @@ const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the 
 function pendingNote(evs){
   const e=PICK_ETA[S.league]; if(!e) return '';
   const up=evs.filter(g=>g.state==='pre'); if(!up.length||evs.some(g=>findPick(g))) return '';
+  if(S.dataFail&&S.dataFail.has('data/picks.json')) return `<div class="pnote late"><b>Couldn’t load model picks</b><span>The picks file didn’t download (connection or site problem), so this isn’t the model running late. Retrying every 30 seconds; scores, lines and weather below are still live.</span></div>`;
   if(LEAGUES[S.league]&&LEAGUES[S.league].nav==='day'&&S.date&&S.date!==ymd(new Date())) return '';
   const ct=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})); const h=ct.getHours()+ct.getMinutes()/60;
   const late=e.t!=null&&h>e.t+1.25;
@@ -1928,7 +1936,9 @@ function renderHistory(){
 
 /* ---------- published data files (kept current by the scheduled publish task) ---------- */
 async function loadData(){
-  const get=u=>fetch(u,{cache:'no-cache'}) /* revalidate with ETag: only changed files re-download */.then(r=>r.ok?r.json():null).catch(()=>null);
+  // Dec 4 2026: remember which files failed so the board can say "couldn't load" instead of "not posted yet".
+  S.dataFail=S.dataFail||new Set();
+  const get=u=>fetch(u,{cache:'no-cache'}) /* revalidate with ETag: only changed files re-download */.then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ S.dataFail.delete(u); return j; }).catch(e=>{ S.dataFail.add(u); console.warn('Could not load '+u,e); return null; });
   const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json')]);
   if(uh&&Array.isArray(uh.rows)){ S.ufcHist=uh; S.hRows=null; S._heatRows=null; }
   { const [ln,ij,ps]=await Promise.all([get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json')]);
@@ -1944,6 +1954,8 @@ async function loadData(){
       if(h&&Array.isArray(h.rows)&&h.rows.length){ S.histJson=h; S.hRows=null; S._heatRows=null;
         if(LEAGUES[S.league]||S.league==='hist'||S.league==='stars'||S.league==='mv') render(); } }); }
   const u=(hj&&hj.updated)||(p&&p.updated); if(u){ try{ S.dataUpdated=new Date(u).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){} }
+  // Picks file failed: try again in 30s and redraw once it loads
+  if(S.dataFail.has('data/picks.json')&&!S.picksRetry){ S.picksRetry=setTimeout(()=>{ S.picksRetry=null; loadData().then(()=>{ if(!S.dataFail.has('data/picks.json')&&LEAGUES[S.league]) render(); }); },30000); }
 }
 
 /* ---------- line check: type a spread / total for a model game, see model vs market ---------- */
