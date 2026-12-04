@@ -12,6 +12,8 @@
                     - player on a ★ pick's team turned Out/Doubtful after the pick (NFL/CFB: QB/RB/WR/TE only)
                     - upset watch: a live ★ pick's win probability (ESPN) drops below 30%
                     - ★ pick goes final (win/loss)
+                    - upset alert: any model pick where a 7+ pt underdog gets >40% from the model
+                      and the line moves 1+ pt toward the underdog (Dec 4 2026)
 Every step is independent and never blanks an existing file. Statistical info, not betting advice.
 """
 import sys, os, json, re, time, datetime as dt, urllib.request
@@ -237,6 +239,37 @@ def alerts(P, seen, lines, games, inj):
                         once(f"fin|{k}", f"{'✅' if won else '❌'} {pk.get('pick')} ★ {'won' if won else 'lost'}",
                              f"{tag}: final {g['away']} {g['as_']} – {g['home']} {g['hs']}.", "white_check_mark" if won else "x", "low")
                 except Exception: pass
+    # Dec 4 2026 - upset alert (any model pick, not just ★): before the game, the model gives a
+    # 7+ point underdog over a 40% chance AND the spread has moved 1+ point toward the underdog
+    # since the pick appeared. Same rule as the dashboard's "Upset pick / Upset watch" note.
+    for lg, b in P.items():
+        for pk in (b or {}).get("games", []) or []:
+            try:
+                g = match_game(lg, pk, games)
+                if not g or g["state"] != "pre" or pk.get("win") in (None, ""): continue
+                rec = lines.get(f"{lg}|{g['id']}")
+                if not rec: continue
+                k = pick_key(lg, pk)
+                ss = [s for s in rec["s"] if s[1] is not None and s[0] >= seen.get(k, 0) - 3600] or [s for s in rec["s"] if s[1] is not None]
+                if len(ss) < 2: continue
+                first, now = ss[0][1], ss[-1][1]          # home spread: negative = home favored
+                # the underdog must still be the underdog: a sign flip is ESPN swapping home/away
+                # (neutral sites), not a real 20-point move
+                if first == 0 or now == 0 or (first > 0) != (now > 0): continue
+                dog = "home" if first > 0 else "away"
+                pts = abs(first)
+                if pts < 7: continue
+                toward = (first - now) if dog == "home" else (now - first)   # + = underdog getting fewer points
+                side = side_of(pk.get("pick"), g)
+                if not side: continue
+                win = float(pk["win"]) if side == dog else 100 - float(pk["win"])
+                if win <= 40 or toward < 1: continue
+                team = g[dog]; tag = f"{HLG.get(lg, lg)} {pk.get('away')} @ {pk.get('home')}"
+                once(f"dog|{k}", f"Upset alert: {team} +{pts:g} ({round(win)}%)",
+                     f"{tag}: the model gives {team} a {round(win)}% chance as a {pts:g}-pt underdog, and the line has moved "
+                     f"{toward:.1f} toward them ({first:+g} -> {now:+g} home). " + ("It's the model's pick." if side == dog else f"Model still picks {pk.get('pick')}, but closer than Vegas."),
+                     "dog", "high" if side == dog else "default")
+            except Exception as e: log("upset alert skipped:", repr(e)[:120])
     digest(P, lines, games, inj, seen, st)
     st["sent"] = {k: v for k, v in sent.items() if v >= TS - 14 * 86400}
     st["updated"] = NOW.isoformat(timespec="seconds"); jsave(sp, st)
