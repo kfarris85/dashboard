@@ -454,6 +454,22 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 #ppOut,.pp-pane,.pp-pane>*,.pp-ins{min-width:0;max-width:100%}
 .pp-pane .tbl{overflow-x:auto;max-width:100%}
 @media (max-width:560px){ .pp-rng{grid-template-columns:repeat(2,minmax(0,1fr))} .pp-lad small{display:none} .pp-lad td,.pp-lad th{padding-inline:5px} }
+/* Dec 4 2026: score ticker */
+.tick{position:relative;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);margin-bottom:-8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.tick::-webkit-scrollbar{display:none}
+.tk-track{display:inline-flex;align-items:center;gap:6px;padding-block:6px;white-space:nowrap}
+.tk-dup{display:inline-flex;align-items:center;gap:6px}
+.tk-sep{width:1px;height:14px;background:var(--line);flex:none}
+.tk-i{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:3px 6px;border-radius:6px;font:500 12.5px/1 var(--f-body);color:var(--muted)}
+.tk-i:hover{background:var(--panel2)}
+.tk-i b{font:700 12.5px/1 var(--f-mono);color:var(--ink)}
+.tk-t.pk{color:var(--accent);font-weight:700}
+.tk-lg{font:700 9.5px/1 var(--f-body);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 3px}
+.tk-s{font:600 11px/1 var(--f-mono);color:var(--muted)} .tk-s.live{color:var(--live)}
+.tk-i.in .tk-t{color:var(--ink)}
+.tk-dot{width:7px;height:7px;border-radius:50%;background:var(--muted)} .tk-dot.good{background:var(--good)} .tk-dot.bad{background:var(--bad)}
+.tk-res{font:700 12px/1 var(--f-body)} .tk-res.good{color:var(--good)} .tk-res.bad{color:var(--bad)} .tk-star{color:var(--accent);font-size:11px}
+.tk-i.chg{animation:tkflash 2.4s ease-out 1} @keyframes tkflash{0%,30%{background:var(--good-soft);box-shadow:inset 0 0 0 1px var(--good)}100%{background:transparent}}
 /* Dec 4 2026: Home */
 .brand h1{cursor:pointer}
 .home{display:grid;gap:14px;padding-block:14px 8px}
@@ -775,6 +791,7 @@ details.panel>.dbody{padding:0 14px 12px}
         <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Best picks</button>
       </div>
     </div>
+    <div class="tick" id="ticker" hidden aria-label="Scores"><div class="tk-track" id="tktrack"></div></div>
   </div>
 </header>
 <main class="wrap">
@@ -793,7 +810,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r11';
+const BUILD='2026-12-04-r12';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1148,7 +1165,7 @@ function render(){
   $('tabs').innerHTML=menuHTML();
   setCurLbl();
   const isH=S.league==='home'||S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status';
-  ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; syncBarH(); // header height changes between Home and a sport
+  ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
   if(isH){ if(S.league==='home') renderHome(); else if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
@@ -4451,6 +4468,7 @@ function homeRow(x){
   return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):`Model: ${esc(p.pick)} ${p.win}%`}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
 }
 function renderHome(){
+  renderTicker();
   const el=$('hist'); if(!el) return; const now=new Date(), today=ymd(now);
   const all=homeGames();
   const todays=all.filter(x=>ymd(x.g.date)===today);
@@ -4595,6 +4613,71 @@ function spotlightHTML(){
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-spot]'); if(!t) return; const [lg,id,name,lab,line]=t.dataset.spot.split('|');
   S.props.pending={lab,line:parseFloat(line),dir:'over'}; S.league='props'; store.set('league','props'); S.token++; clearTimeout(S.timer); S.events=[]; render(); window.scrollTo(0,0); propOpen({lg,id,name,img:''}); });
+
+/* ---------- Score ticker (Dec 4 2026) ----------
+   A slim strip in the header. Home: every sport; a sport page: that sport. Live games first, then today's
+   upcoming, then today's finals. College shows only live, ranked or model-pick games. It drifts slowly,
+   stops while you touch or hover it, swipes by hand, and sits still when Reduce Motion is on.
+   Hidden when no game is live or on today. */
+S.tkLast=S.tkLast||{};
+function tickerItems(){
+  const today=ymd(new Date()); let src=[];
+  if(S.league==='home') src=HOME_LG.flatMap(lg=>(S.home.ev[lg]||[]).map(g=>({lg,g})));
+  else if(LEAGUES[S.league]) src=S.events.map(g=>({lg:S.league,g}));
+  else return [];
+  const items=src.filter(({g})=>g.state==='in'||ymd(g.date)===today).map(x=>Object.assign(x,{p:findPick(x.g,x.lg)}))
+    .filter(({lg,g,p})=>!(lg==='cfb'||lg==='cbb')||g.state==='in'||p||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25));
+  const ord=g=>g.state==='in'?0:g.state==='pre'?1:2;
+  return items.sort((a,b)=>ord(a.g)-ord(b.g)||(a.g.state==='post'?b.g.date-a.g.date:a.g.date-b.g.date)).slice(0,40);
+}
+function tickerItemHTML({lg,g,p}){
+  const multi=S.league==='home', sc=`${g.away.score}-${g.home.score}`, key=lg+'|'+g.id;
+  const chg=g.state!=='pre'&&S.tkLast[key]!=null&&S.tkLast[key]!==sc; S.tkLast[key]=sc;
+  const r=p&&g.state!=='pre'?grade(g,p).su:null, pk=p?sideOf(p.pick,g):null;
+  const tm=(t,side)=>`<span class="tk-t${pk===side?' pk':''}">${esc(t.abbr||t.short||'')}${g.state!=='pre'?` <b>${esc(t.score??'')}</b>`:''}</span>`;
+  const st=g.state==='in'?`<span class="tk-s live">${esc(g.state==='in'?liveClock(g):'')}</span>`:g.state==='post'?`<span class="tk-s">F${/OT/.test(g.detail||'')?'/OT':''}</span>`
+    :`<span class="tk-s">${esc((ymd(g.date)===ymd(new Date())?'':g.date.toLocaleDateString([], {weekday:'short'})+' ')+g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</span>`;
+  const mark=g.state==='in'&&r?`<i class="tk-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`
+    :g.state==='post'&&r?`<b class="tk-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:p&&p.best&&g.state==='pre'?'<b class="tk-star">★</b>':'';
+  const attr=multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;
+  return `<button class="tk-i${g.state==='in'?' in':''}${chg?' chg':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
+}
+const tkReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderTicker(){
+  const box=$('ticker'), tr=$('tktrack'); if(!box||!tr) return;
+  const items=tickerItems(); if(!items.length){ if(!box.hidden){ box.hidden=true; syncBarH(); } tr.innerHTML=''; S.tkHtml=''; return; }
+  const one=items.map(tickerItemHTML).join('<span class="tk-sep" aria-hidden="true"></span>');
+  const html=tkReduced()?one:one+`<span class="tk-sep" aria-hidden="true"></span><span class="tk-dup" aria-hidden="true">${one}</span>`; // second copy makes the loop seamless
+  if(box.hidden){ box.hidden=false; syncBarH(); }
+  if(html!==S.tkHtml){ const x=box.scrollLeft; tr.innerHTML=html; S.tkHtml=html;
+    const dup=tr.querySelector('.tk-dup');  // everything fits on screen: no loop copy, no drift
+    if(dup&&dup.offsetLeft-tr.offsetLeft<=box.clientWidth){ dup.previousElementSibling&&dup.previousElementSibling.remove(); dup.remove(); }
+    box.scrollLeft=x; }
+  tickerRun();
+}
+/* gentle drift via scrollLeft, so a finger can still swipe it; pauses on touch/hover and for 5s after */
+function tickerRun(){
+  if(S.tkRaf||tkReduced()) return; let last=performance.now();
+  const step=t=>{ const box=$('ticker'); if(!box||box.hidden){ S.tkRaf=null; return; }
+    const dt=Math.min(64,t-last); last=t;
+    const dup=box.querySelector('.tk-dup');
+    if(dup&&!document.hidden&&!S.tkHold&&Date.now()>(S.tkHoldUntil||0)){ const loop=dup.offsetLeft-$('tktrack').offsetLeft;
+      S.tkPos=(S.tkPos!=null&&Math.abs(S.tkPos-box.scrollLeft)<2?S.tkPos:box.scrollLeft)+dt*0.03; // ~30px per second (kept fractional)
+      if(S.tkPos>=loop) S.tkPos-=loop; box.scrollLeft=S.tkPos; }
+    S.tkRaf=requestAnimationFrame(step); };
+  S.tkRaf=requestAnimationFrame(step);
+}
+(function(){ const box=$('ticker'); if(!box) return;
+  const hold=()=>{ S.tkHold=true; }, release=()=>{ S.tkHold=false; S.tkHoldUntil=Date.now()+5000; };
+  box.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hold(); }); box.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse'){ S.tkHold=false; } });
+  box.addEventListener('touchstart',hold,{passive:true}); box.addEventListener('touchend',release,{passive:true});
+  box.addEventListener('wheel',()=>{ S.tkHoldUntil=Date.now()+5000; },{passive:true});
+  box.addEventListener('focusin',hold); box.addEventListener('focusout',release);
+})();
+// on a sport page, a ticker tap opens that game's card and brings it into view
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-tkjump]'); if(!t) return; const id=t.dataset.tkjump;
+  if(!S.open.has(id)){ S.open.add(id); const g=S.events.find(x=>x.id===id); repaint(id); if(g){ const tok=S.token; Promise.all([loadSummary(g),loadWx(g)]).then(()=>{ if(tok===S.token) repaint(id); }); } }
+  const el=document.querySelector(`[data-id="${id}"]`); if(el) el.scrollIntoView({block:'start'}); });
 
 // Tap a game on Home: open that sport on the game's day with the card expanded
 document.addEventListener('click',e=>{

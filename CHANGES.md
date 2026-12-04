@@ -1,3 +1,7 @@
+# Score ticker: Dec 4, 2026 (build 2026-12-04-r12)
+
+Only `index.html` changed. A slim score strip in the header: every sport on Home, just that sport on a sport page. Live games first (score, clock, and a green/red dot for whether the model's pick is ahead), then today's upcoming games (start time, ★ on best picks, the model's side in gold), then today's finals (✓ or ✗ on the pick). College shows only live, ranked or model-pick games. It drifts slowly (about 30px a second), stops while you touch or hover it and for 5 seconds after, swipes by hand, sits still with Reduce Motion on, and doesn't move at all when everything fits on screen. A score that just changed flashes. Tap a game to open it (on a sport page the card opens in place). Hidden when nothing is live or on today.
+
 # Home: tool buttons + Prop spotlight: Dec 4, 2026 (build 2026-12-04-r11)
 
 Only `index.html` changed.
