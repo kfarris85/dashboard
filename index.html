@@ -751,7 +751,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r7';
+const BUILD='2026-12-04-r8';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1294,7 +1294,7 @@ function valueHTML(lg,p){
 }
 function actMenu(lg,g){
   if(g.state==='post') return '';
-  const sb=slipBtn(lg,g), inMv=mvHas(lg,g.id), inSlip=['away','home'].some(s=>slipHas(lg,g.id,s));
+  const sb=slipBtn(lg,g), inMv=mvHas(lg,g.id), inSlip=!SLIP_OFF&&['away','home'].some(s=>slipHas(lg,g.id,s));
   const tags=`${inMv?'<span class="act-tag">\u25A6</span>':''}${inSlip?'<span class="act-tag">\u{1F3AB}</span>':''}`;
   const open=S.actOpen&&S.actOpen.has(lg+'|'+g.id);
   return `${tags}<details class="act" data-act="${lg}|${g.id}"${open?' open':''}><summary aria-label="More actions">\u22ef</summary><div class="act-pop">${mvBtn(lg,g)}${sb?`<div class="act-sl"><span class="act-h">Add to slip</span>${sb}</div>`:''}</div></details>`;
@@ -2274,7 +2274,7 @@ function menuHTML(){
     +item('bracket','\u{1F3C6}','Brackets','CFP & March Madness')
     +grp('Track','how the picks are doing')
     +item('hist','\u{1F4CA}','Track record','Results & model vs Vegas')
-    +item('slip','\u{1F3AB}','Play-money slip','Practice parlays',slipN?` <span class="mvn">${slipN}</span>`:'')
+    /* Dec 4 2026: Play-money slip tab removed from the menu (SLIP_OFF) */
     +item('status','\u{1F9EA}','System status','Are the models & data running?',S.stWorst?` <span class="st-dot ${S.stWorst}"></span>`:'');
 }
 const XLG={nfl:'NFL',cfb:'College FB',nba:'NBA',cbb:'College BB',mlb:'MLB'};
@@ -3383,8 +3383,11 @@ function slipToggle(lg,g,side){
   S.slip.legs.push({lg,id:g.id,d:ymd(g.date),away:g.away.abbr||'',home:g.home.abbr||'',pick:k.pick,side:k.side,win:k.win,vegas:k.vegas,src:k.src,odds:''});
   slipSave();
 }
+// Dec 4 2026: the Play-money slip is switched off. Its tab is gone, so every "add to slip" button is
+// hidden too. The slip code stays in place; set SLIP_OFF=false (and restore the menu item) to bring it back.
+const SLIP_OFF=true;
 function slipBtn(lg,g){
-  if(g.state!=='pre') return '';
+  if(SLIP_OFF||g.state!=='pre') return '';
   return ['away','home'].map(side=>{
     const k=slipSide(lg,g,side), on=slipHas(lg,g.id,side);
     const d=legDec({win:k.win,vegas:k.vegas});
@@ -3999,7 +4002,7 @@ function propPaint(){
     const on=slipHasLeg(P.lg,propLegId(P,lab,dir));
     out+=`<div class="slipadd"><b>${esc(lab)} ${dir==='over'?'o':'u'}${fmtV(line)}</b>
       <input type="text" inputmode="text" id="ppOdds" data-ppodds placeholder="book odds" value="${esc(odds)}" aria-label="Book odds for this prop">
-      <button class="btn${on?' ghost':''}" type="button" data-ppslip="1">${on?'✓ On slip':'+ Slip'}</button>
+      ${SLIP_OFF?'':`<button class="btn${on?' ghost':''}" type="button" data-ppslip="1">${on?'✓ On slip':'+ Slip'}</button>`}
       ${edge!=null?`<b class="${edge>0?'good':'bad'}">${edge>0?'+':''}${(edge*100).toFixed(1)}% edge</b>`:'<span class="muted">add book odds to see the edge</span>'}</div>`;
     if(pr.n<8) out+=`<p class="vs-note">Only ${pr.n} games in the log, so the model % leans on the curve.</p>`;
   }

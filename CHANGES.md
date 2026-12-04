@@ -1,3 +1,7 @@
+# Slip tab removed: Dec 4, 2026 (build 2026-12-04-r8)
+
+Only `index.html` changed. The Play-money slip is gone from the menu, along with every way to add to it: "Add to slip" in each game card's ⋯ menu and in Multiview, and "+ Slip" on Player props (its book-odds box and edge readout stay). The slip code is still in the file behind `SLIP_OFF = true`; set it to `false` and put the menu item back to restore it.
+
 # Reopening goes Home: Dec 4, 2026 (build 2026-12-04-r7)
 
 Only `index.html` changed. Phones don't reload a page you come back to; they un-pause it on whatever you last viewed. Now, coming back to the dashboard after 30+ minutes away (or on a new day) counts as a first open: if a newer version is out it loads that automatically (no "tap to update" bar), and either way it lands on Home. Quick trips away (under 30 minutes) leave you where you were.
