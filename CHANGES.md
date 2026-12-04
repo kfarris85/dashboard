@@ -1,3 +1,24 @@
+# Player props, rebuilt: Dec 4, 2026 (build 2026-12-04-r10)
+
+Changes `index.html` and `scripts/live_tracker.py`; adds `scripts/player_splits.py`, `.github/workflows/splits.yml` and six files in `data/` (the first run of the new job, so the tab works right away).
+
+**Player props tab**
+- **Combined stats:** PRA, P+R, P+A, R+A, STL+BLK, 3PM and FGA (basketball); Rush+Rec YDS, Pass+Rush YDS, Rush+Rec TD and Touches (football); H+R+RBI and total bases (baseball). Football columns are now named by what they count (Rush YDS, Rec YDS, Pass YDS) instead of several plain "YDS".
+- **Quick read:** the facts worth knowing first: streaks, last-10 record, record vs tonight's opponent, back-to-backs, role changes, how tonight's opponent defends his position, and teammates who are out tonight.
+- **Lines:** an alternate-line ladder (last 5, last 10, season, model % and fair odds for every reasonable line; tap a row to use it) and a range of outcomes (floor, median, ceiling, projection, histogram).
+- **Splits:** season, last 5/10/20, home/away, team won/lost, rest (back-to-back / 1 day / 2+ days; football: short week / normal / off a bye), close games vs blowouts, tough/average/soft defenses, and vs tonight's opponent, each with his hit rate at your line.
+- **Trend & role:** game-by-game chart with a 5-game rolling average, plus his opportunity (minutes, pass attempts, touches or targets) and whether it's growing, steady or shrinking.
+- **Matchup:** what tonight's opponent allows to his position (NBA guards / forwards / centers, NFL QB / RB / WR / TE) with its rank, colored for your over or under; his games vs that opponent; and the team defense chart.
+- **Teammates:** his numbers with and without each regular teammate, with anyone out or questionable tonight flagged.
+- **Live:** during his game, his current number against your line.
+- **☆ Save prop:** saved props show on the Player props page and on Home, update live during the game, and grade themselves at the final (on this device).
+
+**New daily job: Player Splits** (5:40am Central) reads every NBA and NFL box score once and writes `data/nba_dvp.json`, `data/nfl_dvp.json`, `data/nba_played.json` and `data/nfl_played.json` (box scores already read are cached in `data/*_box_cache.json`). College and MLB aren't covered.
+
+**Alerts:** one phone alert when new ★ picks post after the morning digest.
+
+Not included: real sportsbook prop lines (needs a paid odds feed), so lines are still typed in.
+
 # Card buttons: Dec 4, 2026 (build 2026-12-04-r9)
 
 Only `index.html` changed.
