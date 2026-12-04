@@ -452,14 +452,15 @@ KEY_RE = re.compile(r'^[A-Z]{2,6}\|\S+$')
 
 def repair_shifted(log_rows):
     """Fix rows another writer pushed one column to the right (column A blank,
-    the 'NCAAB|<id>' style key sitting in column B). Moves each one back to
-    A:U, clears the leftover cell in V, and returns the corrected rows."""
+    the 'NCAAB|<id>' style key sitting in column B, data running through W).
+    Moves each one back to A:V, clears W, and returns the corrected rows.
+    log_rows must be read through column W or the Source cell is lost."""
     fixes = []
     for i, row in enumerate(log_rows):
         if len(row) > 1 and not str(row[0]).strip() and KEY_RE.match(str(row[1]).strip()):
             new = (list(row[1:]) + [''] * 22)[:22]
             log_rows[i] = new
-            fixes.append({'range': f'Log!A{i + 1}:V{i + 1}', 'values': [[str(x) for x in new]]})
+            fixes.append({'range': f'Log!A{i + 1}:W{i + 1}', 'values': [[str(x) for x in new] + ['']]})
     if fixes:
         r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values:batchUpdate',
                    json={'valueInputOption': 'RAW', 'data': fixes})
@@ -467,6 +468,29 @@ def repair_shifted(log_rows):
         notes.append(f'Season Tracker: repaired {len(fixes)} row(s) shifted one column right (rows '
                      f"{fixes[0]['range'].split('!A')[1].split(':')[0]}–{fixes[-1]['range'].split('!A')[1].split(':')[0]})")
     return log_rows
+
+
+def write_new_rows(first, values):
+    """Write new Log rows to an exact A:V range starting at row `first`.
+    values:append is not used: its table detection can start a row in column B."""
+    base = f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}'
+    last = first + len(values) - 1
+    r = S.get(base, params={'fields': 'sheets.properties'}); r.raise_for_status()
+    tab = next(x['properties'] for x in r.json()['sheets'] if x['properties']['title'] == 'Log')
+    short = last - tab['gridProperties']['rowCount']
+    if short > 0:
+        r = S.post(f'{base}:batchUpdate', json={'requests': [{'appendDimension': {
+            'sheetId': tab['sheetId'], 'dimension': 'ROWS', 'length': short}}]})
+        if r.status_code == 403:
+            raise RuntimeError('Season Tracker is shared as Viewer — share it with the bot as Editor so graded games reach the History tab')
+        r.raise_for_status()
+    r = S.get(f'{base}/values/Log!A{first}:W{last}'); r.raise_for_status()
+    if r.json().get('values'):
+        raise RuntimeError(f'Season Tracker rows {first}–{last} are not empty — not writing over them')
+    r = S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': values})
+    if r.status_code == 403:
+        raise RuntimeError('Season Tracker is shared as Viewer — share it with the bot as Editor so graded games reach the History tab')
+    r.raise_for_status()
 
 
 def tracker_upsert(results_by_day, clv_by_day):
@@ -480,7 +504,7 @@ def tracker_upsert(results_by_day, clv_by_day):
     clv = {('NCAAB|' + str(x['game_key'])): (x.get('clv_pts', ''), x.get('beat_close', '')) for rs in clv_by_day.values() for x in rs}
     if not rows and not clv:
         return 0, 0
-    r = S.get(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values/Log!A1:V'); r.raise_for_status()
+    r = S.get(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values/Log!A1:W'); r.raise_for_status()
     log_rows = r.json().get('values', [])
     log_rows = repair_shifted(log_rows)
     keys = [row[0] for row in log_rows if row and str(row[0]).strip()]
@@ -506,11 +530,7 @@ def tracker_upsert(results_by_day, clv_by_day):
                 if str(cur[ci]).strip() == '' and str(val).strip() != '':
                     updates.append({'range': f'Log!{chr(65 + ci)}{where[k]}', 'values': [[str(val)]]})
     if appends:
-        r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values/Log!A:V:append',
-                   params={'valueInputOption': 'RAW', 'insertDataOption': 'INSERT_ROWS'}, json={'values': appends})
-        if r.status_code == 403:
-            raise RuntimeError('Season Tracker is shared as Viewer — share it with the bot as Editor so graded games reach the History tab')
-        r.raise_for_status()
+        write_new_rows(len(log_rows) + 1, appends)
     if updates:
         r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': updates})
         if r.status_code == 403:
