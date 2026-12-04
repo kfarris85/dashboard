@@ -70,7 +70,8 @@ jobs:
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Publish picks + history ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 10
           done
           exit 1

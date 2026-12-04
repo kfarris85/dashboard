@@ -33,11 +33,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Skip if the Dashboard Clock already ran this slot
+        if: github.event_name == 'schedule'
+        run: |
+          # Dec 4 2026: the Clock starts this job on time; the backup schedule fired the same minute,
+          # both wrote lines.json, and the second push failed on a merge conflict. Skip when fresh.
+          age=$(python3 -c "import json,datetime as d;u=d.datetime.fromisoformat(json.load(open('data/lines.json'))['updated']);print(int((d.datetime.now(d.timezone.utc)-u).total_seconds()))" 2>/dev/null || echo 99999)
+          echo "lines.json is ${age}s old"
+          if [ "$age" -lt 480 ]; then echo "SKIP=1" >> "$GITHUB_ENV"; fi
       - name: Snapshot lines, injuries, alerts
+        if: env.SKIP != '1'
         run: |
           flag=""; [ "${{ inputs.alerts }}" = "false" ] && flag="--no-alerts"
           python3 -I scripts/live_tracker.py . $flag || echo "LIVE_FAILED=1" >> "$GITHUB_ENV"
       - name: Commit and push if changed
+        if: env.SKIP != '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -45,7 +55,8 @@ jobs:
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Live lines & alerts ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 10
           done
           exit 1

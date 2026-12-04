@@ -39,7 +39,8 @@ jobs:
           git commit -m "Update UFC model picks [skip ci]"
           # other publish jobs push to this branch too: rebase and retry
           for i in 1 2 3; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 10
           done
           exit 1
