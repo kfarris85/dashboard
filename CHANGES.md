@@ -1,3 +1,13 @@
+# Parlay builder: Dec 4, 2026 (build 2026-12-04-r13)
+
+Only `index.html` changed. New **🧾 Parlay builder** tab (menu → Analyze, and a button on Home).
+- **Add legs** from every sport's upcoming games: moneyline, spread and total for either side (tap to add, tap again to remove; picking the other side of the same market replaces it). The model's side is outlined in gold. **Player props** come from the Player props tab with its new **+ Parlay** button.
+- **Each leg** shows its odds, the model's chance and its value (expected return). Spreads, totals and props have − / + to move the line; the odds and chance update as you go. Main lines use the real DraftKings prices ESPN carries; moved lines show an *est.* price (normal curve, with the extra margin books charge on alternate lines). Type your book's odds in a leg to use them instead.
+- **The parlay**: combined odds, payout on your stake, the model's chance that every leg hits vs. what the book implies, and expected return. Same-game legs get a warning (they're correlated).
+- **✨ Best value lines** moves each spread/total/prop to the line with the highest expected return while keeping the model at 55%+.
+- **Quick pick 3 / 5 / 7** builds a parlay from the model's strongest legs on today's slate (NFL/CFB: this week), one per game, main lines at real prices only. Undo restores what you had.
+- **Honest numbers**: the model's % is blended with the market (moneylines 60/40, spreads and totals 50/50) because raw model %s are more confident than results support, and that compounds across legs. Legs are treated as independent. Saved on this device. Statistical output, not betting advice.
+
 # Score ticker: Dec 4, 2026 (build 2026-12-04-r12)
 
 Only `index.html` changed. A slim score strip in the header: every sport on Home, just that sport on a sport page. Live games first (score, clock, and a green/red dot for whether the model's pick is ahead), then today's upcoming games (start time, ★ on best picks, the model's side in gold), then today's finals (✓ or ✗ on the pick). College shows only live, ranked or model-pick games. It drifts slowly (about 30px a second), stops while you touch or hover it and for 5 seconds after, swipes by hand, sits still with Reduce Motion on, and doesn't move at all when everything fits on screen. A score that just changed flashes. Tap a game to open it (on a sport page the card opens in place). Hidden when nothing is live or on today.
