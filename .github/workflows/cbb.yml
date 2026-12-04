@@ -4,7 +4,10 @@ name: College Basketball Model
 # Model code is downloaded from Drive and checked against its MANIFEST every run (never stored here).
 on:
   schedule:
-    - cron: '41 15 * 11,12,1,2,3,4 *'   # 9:41am Central standard time (8:41 during daylight saving)
+    # Dec 4 2026: GitHub was starting the 9:41 slot ~2 hours late. Two slots now; the
+    # second skips itself once today's picks are saved (cbb_daily.py, scheduled runs only).
+    - cron: '11 14 * 11,12,1,2,3,4 *'   # 8:11am CT
+    - cron: '41 15 * 11,12,1,2,3,4 *'   # 9:41am CT backup   # 9:41am Central standard time (8:41 during daylight saving)
   workflow_dispatch:
     inputs:
       mode:

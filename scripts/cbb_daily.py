@@ -523,6 +523,8 @@ def tracker_upsert(results_by_day, clv_by_day):
 def main():
     if not (TODAY.month >= 11 or TODAY.month <= 3 or (TODAY.month == 4 and TODAY.day <= 10)):
         return log('offseason')
+    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and os.path.exists(os.path.join(OUT, 'picks', f'{TODAY}.csv')):
+        return log(f'picks for {TODAY} already saved by an earlier run today - nothing to do')
     captured = NOW.strftime('%Y-%m-%d %H:%M')
     sbt, pt = scoreboard(TODAY)
     _, p1 = scoreboard(Y1)

@@ -4,6 +4,8 @@ on:
   schedule:
     # ~7:47am Central (UTC cron; 6:47 during daylight saving). Replaces the Claude task.
     - cron: '47 13 * * *'
+    # 1:47pm CT: hoopR basketball data updates ~noon CT, so the morning run was always a day behind
+    - cron: '47 19 * * *'
   workflow_dispatch:
     inputs:
       force_all:

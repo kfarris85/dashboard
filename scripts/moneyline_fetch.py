@@ -205,7 +205,17 @@ def main():
         out['games'].append(rec)
 
     out['creditsSpent'] = credits_spent
+    # Dec 4 2026 health check: player props were ~4 MB of the ~4 MB file, and the
+    # dashboard never reads them, so every page open downloaded them for nothing.
+    # Keep them, but in a sibling file the page doesn't load.
+    props = {}
+    for g in out['games']:
+        if g.get('props') is not None:
+            props[g.get('eventId') or f"{g['lg']}|{g['away']}|{g['home']}"] = g.pop('props')
+            g['hasProps'] = True
     json.dump(out, open(OUT, 'w'), ensure_ascii=False)
+    json.dump({'updated': out.get('updated'), 'props': props},
+              open(os.path.join(os.path.dirname(OUT) or '.', 'moneyline_props.json'), 'w'), ensure_ascii=False)
     matched = sum(1 for g in out['games'] if g['matched'])
     print(f"done: ~{credits_spent} credits, {matched}/{len(out['games'])} picks matched")
 

@@ -5,7 +5,7 @@ name: Live Lines & Alerts
 # (line moving toward the pick, key player ruled out after the pick, upset watch < 30%, finals).
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '4-59/15 * * * *'   # :04 :19 :34 :49 - off the busiest minutes
   workflow_dispatch:
     inputs:
       alerts:

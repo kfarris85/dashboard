@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/moneyline.json
+          git add data/moneyline.json data/moneyline_props.json
           if ! git diff --cached --quiet; then
             git commit -m "Update MoneyLine odds/props data [skip ci]"
             git push
