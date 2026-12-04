@@ -1,3 +1,15 @@
+# Home page: Dec 4, 2026 (build 2026-12-04-r6)
+
+Only `index.html` changed. The dashboard now opens on **Home**. Get back to it from the menu (top item) or by tapping the "Model Game Center" title.
+
+- **Sport buttons:** NFL, College FB, NBA, College BB, MLB and UFC, each showing today's (or this week's) game count, how many are live, and ★ picks still to play. Off-season sports are dimmed.
+- **Today:** the date, games across all sports, what's live now, and today's ★ best picks with Top play / Best payout / Upset tags. Tap any game to open it on its sport page, already expanded.
+- **Upset watch:** every upcoming game where the model gives a 7+ point underdog over 40%.
+- **This week:** graded record over the last 7 days (all picks and ★), split by sport.
+- **Big games this week:** ranked vs ranked in college, and NFL games between teams at .600 or better.
+- **Big updates:** key injuries from the last 3 days (Out / Doubtful / IR; football skill positions, plus NBA, with teams that have a model pick listed first), the biggest line moves (with whether they moved toward or against the model), and ESPN headlines from each sport (auto-written game previews filtered out).
+- Refreshes every 45 seconds while games are live, otherwise every 5 minutes.
+
 # Smoother UI: Dec 4, 2026 (build 2026-12-04-r5)
 
 Only `index.html` changed. On a phone the NFL board is about 30% shorter (10,350px to 7,100px), and an open game is about half as tall.

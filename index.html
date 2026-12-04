@@ -414,6 +414,48 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 .miss b{color:var(--ink)} .miss.hard{border-color:var(--bad);background:var(--bad-soft)} .miss.hard b{color:var(--bad)} .miss.soft{border-color:var(--warn);background:var(--warn-soft)} .miss.soft b{color:var(--warn)}
 .miss-l{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px;line-height:1.4}
 .rest{display:flex;flex-wrap:wrap;gap:4px 6px;margin:-2px 12px 8px}
+/* Dec 4 2026: Home */
+.brand h1{cursor:pointer}
+.home{display:grid;gap:14px;padding-block:14px 8px}
+.hm-hero{display:flex;justify-content:space-between;gap:12px;align-items:end}
+.hm-date{font:700 26px/1.05 var(--f-display);letter-spacing:.02em;text-transform:uppercase}
+.hm-sum{font-size:14px;color:var(--muted);margin-top:4px} .hm-sum b{color:var(--ink)} .hm-livet{color:var(--live)!important}
+.hm-sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+@media (max-width:560px){.hm-sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hm-sport{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 10px;align-items:center;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.hm-sport:hover{border-color:var(--accent)}
+.hm-sport.off{opacity:.6}
+.hm-si{grid-row:1/span 2;font-size:24px;line-height:1}
+.hm-sn{font:700 17px/1.1 var(--f-display);letter-spacing:.03em;text-transform:uppercase}
+.hm-ss{font-size:12px;line-height:1.3;color:var(--muted)}
+.hm-sport{padding-right:44px}
+.hm-live,.hm-st{position:absolute;top:8px;right:8px;font:700 10.5px/1 var(--f-body);padding:3px 6px;border-radius:999px}
+.hm-live{background:var(--live);color:#fff} .hm-st{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.hm-sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.hm-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hm-h h3{margin:0;font:700 16px/1.1 var(--f-display);letter-spacing:.05em;text-transform:uppercase}
+.hm-h .muted{font-size:12px}
+.hm-sub{margin:6px 0 0;font:700 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hm-list{display:grid;gap:2px}
+.hm-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;padding:8px 6px;border:0;border-radius:8px;background:none;color:inherit}
+button.hm-row:hover{background:var(--panel2)}
+.hm-row.live{box-shadow:inset 3px 0 0 var(--live)}
+.hm-lg{font:700 10.5px/1 var(--f-body);letter-spacing:.06em;color:var(--muted);text-align:center;border:1px solid var(--line);border-radius:4px;padding:4px 2px}
+.hm-m{min-width:0;display:flex;flex-direction:column;gap:2px} .hm-m b{font-weight:600}
+.hm-sc{font:700 13px var(--f-mono)}
+.hm-pk{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-r{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.hm-t{font:600 12px var(--f-mono);color:var(--muted);white-space:nowrap}
+.hm-tag{font:700 10.5px/1 var(--f-body);padding:3px 6px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.hm-tag.star{color:var(--accent);border-color:var(--accent)} .hm-tag.good{color:var(--good);border-color:var(--good);background:var(--good-soft)} .hm-tag.bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.hm-tag.pur{color:var(--purple);border-color:var(--purple);background:var(--purple-soft)} .hm-tag.warn{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.hm-rec{display:flex;gap:20px;flex-wrap:wrap} .hm-rec>div{display:flex;flex-direction:column;gap:2px} .hm-rec .muted{font-size:12px}
+.hm-big{font:700 28px/1 var(--f-mono)} .hm-big.good{color:var(--good)} .hm-big.bad{color:var(--bad)}
+.hm-news{display:grid;gap:2px}
+.hm-nw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:8px 6px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.hm-nw:hover{background:var(--panel2)} .hm-nw b{font-weight:600}
+.hm-more{justify-self:start;border:0;background:none;color:var(--home);font:600 13px var(--f-body);padding:4px 6px}
+.home.first .hm-sec{animation:dIn .2s ease-out}
 /* Dec 4 2026 smoother UI: details tabs, calm header, one-row summary, light motion */
 .game{overflow:clip} /* clip (not hidden) so the details tab bar can stick under the header */
 .dpane{display:grid;gap:14px;min-width:0}
@@ -709,7 +751,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r5';
+const BUILD='2026-12-04-r6';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -740,6 +782,7 @@ const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48
 
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
 const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
+S.league='home'; // Dec 4 2026: the dashboard always opens on Home
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -863,6 +906,8 @@ async function loadBoard(){
     snapTake(); loadRest(tok);
   }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now ('+(e.name==='AbortError'?'timed out':e.message)+'). '+(PROXY?'Check your internet connection. Retrying automatically.':'Close this tab and open the dashboard with "Start Dashboard.bat" in the same folder.'); }
   render(); schedule(); enrich(tok);
+  // arrived from Home: scroll to the game that was tapped (its card opens expanded)
+  if(S.pendingScroll&&tok===S.token){ const el=document.querySelector('[data-id="'+S.pendingScroll+'"]'); if(el){ el.scrollIntoView({block:'start'}); S.pendingScroll=null; } }
 }
 function schedule(){
   clearTimeout(S.timer); const now=Date.now(); const live=S.events.some(g=>g.state==='in');
@@ -1043,9 +1088,9 @@ function render(){
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
   setCurLbl();
-  const isH=S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status';
-  ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH;
-  if(isH){ if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
+  const isH=S.league==='home'||S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status';
+  ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; syncBarH(); // header height changes between Home and a sport
+  if(isH){ if(S.league==='home') renderHome(); else if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
@@ -1470,7 +1515,7 @@ const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return (MENU_ICON[S.league]||'')+' '+L.label;
-  return {ufc:'\u{1F94A} UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
+  return {home:'\u{1F3E0} Home',ufc:'\u{1F94A} UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
@@ -1502,13 +1547,13 @@ function step(dir){
 }
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('today').onclick=()=>{S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
-$('refresh').onclick=()=>{ if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
+$('refresh').onclick=()=>{ if(S.league==='home'){ loadData().then(()=>loadHome(true)); return; } if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
 function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); else if(S.league==='slip'&&(!S.slipLast||Date.now()-S.slipLast>30000)) loadSlip(); }
 document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
 setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); else if(S.league==='mv'&&S.mvLast&&Date.now()-S.mvLast>(S.mvHot?45000:200000)) loadMV(); else if(S.league==='slip'&&S.slipLast&&Date.now()-S.slipLast>180000&&(S.slip.open.length||S.slip.legs.length)) loadSlip(); },15000);
-setInterval(()=>{ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='match'||S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; } if(S.league==='gsim'){ $('upd').textContent='Game simulator'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='slip'){ $('upd').textContent='Play-money slip'; return; } if(S.league==='props'){ $('upd').textContent=S.props.busy?'Loading player…':'Player props'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+setInterval(()=>{ if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='match'||S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; } if(S.league==='gsim'){ $('upd').textContent='Game simulator'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='slip'){ $('upd').textContent='Play-money slip'; return; } if(S.league==='props'){ $('upd').textContent=S.props.busy?'Loading player…':'Player props'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   // Dec 4 2026: calmer header - no per-second countdown. A dot pulses while a refresh is running;
   // otherwise "Updated just now / N min ago". Exact time and next refresh are in the tooltip.
   const u=$('upd'), age=Math.round((Date.now()-S.last)/1000), live=S.events.some(g=>g.state==='in');
@@ -2064,7 +2109,7 @@ async function loadData(){
   if(!S.histJson&&!S.histLoading){ S.histLoading=true;
     get('data/history.json').then(h=>{ S.histLoading=false;
       if(h&&Array.isArray(h.rows)&&h.rows.length){ S.histJson=h; S.hRows=null; S._heatRows=null;
-        if(LEAGUES[S.league]||S.league==='hist'||S.league==='stars'||S.league==='mv') render(); } }); }
+        if(LEAGUES[S.league]||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='home') render(); } }); }
   const u=(hj&&hj.updated)||(p&&p.updated); if(u){ try{ S.dataUpdated=new Date(u).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){} }
   // Picks file failed: try again in 30s and redraw once it loads
   if(S.dataFail.has('data/picks.json')&&!S.picksRetry){ S.picksRetry=setTimeout(()=>{ S.picksRetry=null; loadData().then(()=>{ if(!S.dataFail.has('data/picks.json')&&LEAGUES[S.league]) render(); }); },30000); }
@@ -2196,7 +2241,8 @@ function menuHTML(){
   const item=(l,icon,label,sub,extra)=>`<button class="tab${['nfl','cfb','nba','cbb','mlb','ufc'].includes(l)?'':' hist-tab'}" role="tab" type="button" data-l="${l}" aria-selected="${S.league===l}"><span class="mi">${icon}</span><span class="ml">${label}${extra||''}</span>${sub?`<span class="ms">${sub}</span>`:''}</button>`;
   const grp=(t,sub)=>`<div class="mgrp">${t}${sub?`<em>${sub}</em>`:''}</div>`;
   const slipN=S.slip&&S.slip.legs?S.slip.legs.length:0, mvN=S.mv?S.mv.length:0;
-  return grp('Games','scores, picks & details')
+  return item('home','\u{1F3E0}','Home','Today, this week & big updates')
+    +grp('Games','scores, picks & details')
     +Object.entries(LEAGUES).map(([k,v])=>item(k,MENU_ICON[k]||'',v.label,off[k]?'Off-season':'',heatIcon(k))).join('')
     +item('ufc','\u{1F94A}','UFC','')
     +item('stars','★','Today’s best','Every ★ pick, all sports')
@@ -2672,7 +2718,7 @@ function renderStatus(){
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
 }
-function openView(){ if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
+function openView(){ if(S.league==='home'){ loadHome(); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
 
 /* ---------- line movement since the pick ---------- */
 function homeSpreadFrom(txt,g){
@@ -3974,6 +4020,109 @@ document.addEventListener('input',e=>{ const t=e.target; if(!t) return;
     if(l){ l.odds=t.value; S.slipFocus=+t.dataset.legodds; S.slipFocusAt=t.selectionStart;
       slipSave(); renderSlip(); S.slipFocus=null; S.slipFocusAt=null; } } });
 document.addEventListener('keydown',e=>{ if(e.target&&e.target.id==='ppq'&&e.key==='Enter'){ const v=e.target.value.trim(); if(v.length>=2){ e.preventDefault(); propFind(v); e.target.blur(); } } });
+
+/* ---------- Home (Dec 4 2026): today, this week and the big updates across every sport ---------- */
+const HOME_LG=['nfl','cfb','nba','cbb','mlb'];
+const HOME_NEWS={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',mlb:'baseball/mlb'};
+function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2})[lg]; }
+S.home=S.home||{ev:{},news:{},t:0};
+async function loadHome(force){
+  if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<60000){ renderHome(); return; }
+  S.homeFlight=true; const tok=S.token; if(!S.home.t) renderHome();
+  if(!S.histJson&&!S.histLoading) loadData().then(()=>{ if(S.league==='home') renderHome(); });
+  const jobs=[];
+  for(const lg of HOME_LG){ if(!inSeason(lg)) continue; const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
+    jobs.push(getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>{ S.home.ev[lg]=(d.events||[]).map(norm); if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }).catch(()=>{}));
+    jobs.push(getJSON(API+HOME_NEWS[lg]+'/news?limit=6',12000).then(d=>{ S.home.news[lg]=(d.articles||[]).filter(a=>a.headline&&a.links&&a.links.web&&!/^(preview|recap)$/i.test(a.type||'')).slice(0,6); /* skip auto-written game previews/recaps */ }).catch(()=>{})); }
+  await Promise.all(jobs); S.homeFlight=false; S.home.t=Date.now(); S.last=new Date();
+  if(tok===S.token&&S.league==='home') renderHome();
+  clearTimeout(S.homeTimer); const live=Object.values(S.home.ev).some(a=>a.some(g=>g.state==='in'));
+  S.homeTimer=setTimeout(()=>{ if(S.league==='home'&&!document.hidden) loadHome(true); },live?45000:300000);
+}
+function homeGames(){ const out=[]; for(const lg of HOME_LG) for(const g of (S.home.ev[lg]||[])) out.push({lg,g,p:findPick(g,lg)}); return out; }
+function homeRow(x){
+  const {lg,g,p}=x; const t=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.state==='in'?(g.detail||'Live'):'Final';
+  const day=g.state==='pre'&&ymd(g.date)!==ymd(new Date())?g.date.toLocaleDateString([], {weekday:'short'})+' ':'';
+  const sc=g.state==='pre'?'':` <span class="hm-sc">${esc(g.away.score)}–${esc(g.home.score)}</span>`;
+  const r=p&&g.state==='post'?grade(g,p).su:null;
+  const tags=[p&&p.best?'<span class="hm-tag star">★</span>':'',p&&g.state!=='post'&&topPlay(p)?'<span class="hm-tag good">Top play</span>':'',p&&g.state!=='post'&&valuePlay(p,lg)?'<span class="hm-tag pur">Best payout</span>':'',p&&upsetPick(g,p)?'<span class="hm-tag warn">\u{1F436} Upset</span>':'',r?`<span class="hm-tag ${r==='win'?'good':'bad'}">${r==='win'?'W':'L'}</span>`:''].join('');
+  return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):`Model: ${esc(p.pick)} ${p.win}%`}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
+}
+function renderHome(){
+  const el=$('hist'); if(!el) return; const now=new Date(), today=ymd(now);
+  const all=homeGames();
+  const todays=all.filter(x=>ymd(x.g.date)===today);
+  const live=all.filter(x=>x.g.state==='in');
+  const stars=todays.filter(x=>x.p&&x.p.best).sort((a,b)=>a.g.date-b.g.date);
+  const upsets=all.filter(x=>x.p&&x.g.state==='pre'&&upsetPick(x.g,x.p)).sort((a,b)=>a.g.date-b.g.date);
+  // sport buttons
+  const btn=lg=>{ const on=inSeason(lg), ev=S.home.ev[lg]||[], L=LEAGUES[lg];
+    const scope=L.nav==='day'?ev.filter(g=>ymd(g.date)===today):ev; const lv=ev.filter(g=>g.state==='in').length;
+    const st=ev.filter(g=>{ const p=findPick(g,lg); return p&&p.best&&g.state!=='post'; }).length;
+    const sub=!on?'Off-season':!S.home.t?'Loading…':scope.length?`${scope.length} game${scope.length===1?'':'s'} ${L.nav==='day'?'today':S.home['wk_'+lg]?`· Wk ${S.home['wk_'+lg]}`:'this week'}`:`No games ${L.nav==='day'?'today':'this week'}`;
+    return `<button class="hm-sport${on?'':' off'}" type="button" data-l="${lg}"><span class="hm-si">${MENU_ICON[lg]||''}</span><span class="hm-sn">${esc(L.label)}</span><span class="hm-ss">${esc(sub)}</span>${lv?`<span class="hm-live">${lv} live</span>`:st?`<span class="hm-st">${st} ★</span>`:''}</button>`; };
+  const sports=`<div class="hm-sports">${HOME_LG.map(btn).join('')}<button class="hm-sport" type="button" data-l="ufc"><span class="hm-si">\u{1F94A}</span><span class="hm-sn">UFC</span><span class="hm-ss">Fight cards &amp; picks</span></button></div>`;
+  // this week: graded record from the history files (last 7 days)
+  let wk='';
+  const rows=typeof heatRows==='function'?heatRows():[];
+  if(rows.length){ const {rows:w}=weekRows(rows); if(w.length){ const W=w.filter(r=>r.res==='W').length, b=w.filter(r=>r.best), bw=b.filter(r=>r.res==='W').length;
+    const by=HOME_LG.concat(['ufc']).map(lg=>{ const z=w.filter(r=>r.lg===lg); if(!z.length) return ''; const zw=z.filter(r=>r.res==='W').length; return `<span class="sp ${zw*2>z.length?'good':zw*2<z.length?'bad':''}"><b>${zw}–${z.length-zw}</b>${esc(HLG[lg]||lg)}</span>`; }).join('');
+    wk=`<div class="hm-rec"><div><span class="hm-big ${W*2>=w.length?'good':'bad'}">${W}–${w.length-W}</span><span class="muted">all picks · last 7 days (${Math.round(100*W/w.length)}%)</span></div>${b.length?`<div><span class="hm-big ${bw*2>=b.length?'good':'bad'}">${bw}–${b.length-bw}</span><span class="muted">★ best picks</span></div>`:''}</div><div class="strip" style="padding-block:6px 0">${by}</div>`; } }
+  else if(S.histLoading||!S.histJson) wk='<p class="muted">Loading the track record…</p>';
+  // big games this week: ranked vs ranked (college), winning teams meeting (NFL), and ★ picks still to play
+  const rec=t=>{ const m=/(\d+)-(\d+)/.exec(t.record||''); return m?+m[1]/((+m[1]+ +m[2])||1):0; };
+  const big=all.filter(x=>x.g.state!=='post'&&((x.lg==='cfb'||x.lg==='cbb')?(x.g.away.rank>0&&x.g.away.rank<=25&&x.g.home.rank>0&&x.g.home.rank<=25):(x.lg==='nfl'?(rec(x.g.away)>=.6&&rec(x.g.home)>=.6):false)))
+    .sort((a,b)=>a.g.date-b.g.date).slice(0,8);
+  // big updates: key injuries in the last 3 days, big line moves, headlines
+  const cut=Date.now()/1000-3*86400, inj=[];
+  const teamsWithPicks=new Set(all.filter(x=>x.p&&x.g.state!=='post').flatMap(x=>[x.lg+'|'+x.g.home.abbr,x.lg+'|'+x.g.away.abbr]));
+  for(const lg of ['nfl','cfb','nba','cbb']){ const I=S.inj&&S.inj[lg]&&S.inj[lg].players; if(!I) continue;
+    // the tracker's first run stamped every existing injury with the same time: those are old news, not changes
+    const base=Math.min(...Object.values(I).map(v=>v.since||Infinity));
+    for(const v of Object.values(I)){ if(!(v.since>cut)||v.since<=base+3600||!/out|doubtful|injured reserve/i.test(v.status)) continue;
+      if((lg==='nfl'||lg==='cfb')&&!KEY_OFF_POS.includes(String(v.pos).toUpperCase())) continue;
+      const rel=teamsWithPicks.has(lg+'|'+v.team); if(!rel&&(lg==='cfb'||lg==='cbb')) continue;
+      inj.push({lg,v,rel,w:(rel?10:0)+(String(v.pos).toUpperCase()==='QB'?5:0)+v.since/1e9}); } }
+  inj.sort((a,b)=>b.w-a.w);
+  const moves=[];
+  for(const [k,r] of Object.entries(S.lines||{})){ const [lg,id]=k.split('|'); if(!HLG[lg]||!r.s||r.s.length<2) continue; if(new Date(r.date)<now) continue;
+    const ss=r.s.filter(s=>s[1]!=null); if(ss.length<2) continue; const a=ss[0][1], b=ss[ss.length-1][1]; if(Math.sign(a)!==Math.sign(b)&&Math.abs(a-b)>6) continue; // home/away swap, not a move
+    const d=b-a; if(Math.abs(d)<2) continue;
+    const x=all.find(y=>y.lg===lg&&y.g.id===id); const p=x&&x.p; const tw=d<0?r.home:r.away;
+    let vs=''; if(p&&x){ const sd=sideOf(p.pick,x.g); if(sd){ const good=(sd==='home')===(d<0); vs=`<span class="hm-tag ${good?'good':'bad'}">${good?'toward':'against'} model</span>`; } }
+    moves.push({w:Math.abs(d),h:`<span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(r.away)} @ ${esc(r.home)}</b><span class="hm-pk">moved ${Math.abs(d).toFixed(1)} toward ${esc(tw)} (home ${a>0?'+':''}${a} → ${b>0?'+':''}${b})</span></span><span class="hm-r">${vs}</span>`,go:x?`${lg}|${id}|${ymd(x.g.date)}`:''}); }
+  moves.sort((a,b)=>b.w-a.w);
+  const news=HOME_LG.flatMap(lg=>(S.home.news[lg]||[]).slice(0,2).map(a=>({lg,a}))).sort((x,y)=>new Date(y.a.published)-new Date(x.a.published)).slice(0,8);
+  const ago=t=>{ const m=Math.round((Date.now()-new Date(t))/6e4); return m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' d ago'; };
+  const sec=(title,sub,body)=>body?`<section class="hm-sec"><div class="hm-h"><h3>${title}</h3>${sub?`<span class="muted">${sub}</span>`:''}</div>${body}</section>`:'';
+  const list=(xs,n,more)=>xs.length?`<div class="hm-list">${xs.slice(0,n).map(homeRow).join('')}</div>${xs.length>n&&more?more:''}`:'';
+  const loading=!S.home.t?'<p class="muted">Loading today’s games…</p>':'';
+  const first=!!S.home.t&&!S.homeShown; if(S.home.t) S.homeShown=true; // fade in once, not on every refresh
+  el.innerHTML=`<div class="home${first?' first':''}">
+  <div class="hm-hero"><div><div class="hm-date">${esc(now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))}</div>
+    <div class="hm-sum">${S.home.t?`${todays.length} game${todays.length===1?'':'s'} today across the sports${live.length?` · <b class="hm-livet">${live.length} live now</b>`:''}${stars.length?` · <b>${stars.length} ★ pick${stars.length===1?'':'s'}</b>`:''}`:'Loading…'}</div></div></div>
+  ${sports}
+  ${live.length?sec('\u{1F534} Live now','',list(live.sort((a,b)=>a.g.date-b.g.date),6,'')):''}
+  ${sec('★ Today’s best picks',stars.length?'tap a game to open it':'',stars.length?list(stars,8,`<button class="hm-more" type="button" data-l="stars">See all ★ picks →</button>`):(loading||'<p class="muted">No ★ picks today yet. College hoops picks post around 9:30–10:30 AM.</p>'))}
+  ${upsets.length?sec('\u{1F436} Upset watch','model gives a 7+ pt underdog over 40%',list(upsets.map(x=>Object.assign({up:1},x)),5,'')):''}
+  ${sec('\u{1F4CA} This week','graded picks',wk||'<p class="muted">No graded picks in the last 7 days.</p>')}
+  ${big.length?sec('\u{1F525} Big games this week','ranked vs ranked · winning NFL teams',list(big,8,'')):''}
+  ${sec('\u{1F4E3} Big updates','injuries, line moves & headlines',
+    (inj.length?`<h4 class="hm-sub">Key injuries (last 3 days)</h4><div class="hm-list">${inj.slice(0,6).map(({lg,v,rel})=>`<div class="hm-row static"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(v.name)}</b> <span class="muted">${esc(v.team)}${v.pos?' '+esc(v.pos):''}</span><span class="hm-pk">${esc(v.status)} · ${ago(v.since*1000)}</span></span><span class="hm-r">${rel?'<span class="hm-tag warn">affects a pick</span>':''}</span></div>`).join('')}</div>`:'')
+    +(moves.length?`<h4 class="hm-sub">Biggest line moves</h4><div class="hm-list">${moves.slice(0,5).map(m=>m.go?`<button class="hm-row" type="button" data-hgo="${m.go}">${m.h}</button>`:`<div class="hm-row static">${m.h}</div>`).join('')}</div>`:'')
+    +(news.length?`<h4 class="hm-sub">Headlines</h4><div class="hm-news">${news.map(({lg,a})=>`<a class="hm-nw" href="${esc(a.links.web.href)}" target="_blank" rel="noopener"><span class="hm-lg">${esc(HLG[lg])}</span><span><b>${esc(a.headline)}</b><span class="muted"> · ${ago(a.published)}</span></span></a>`).join('')}</div>`:'')
+    ||'<p class="muted">Nothing big yet.</p>')}
+  <p class="lc-note" style="text-align:center">Statistical model output, not betting advice. Scores and news from ESPN.</p>
+  </div>`;
+}
+// Tap a game on Home: open that sport on the game's day with the card expanded
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-hgo]'); if(!t) return; const [lg,id,d]=t.dataset.hgo.split('|');
+  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.seasontype=null; S.weekNum=null;
+  S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set([id]); S.pendingScroll=id; render(); openView();
+});
+// The title goes Home from anywhere
+document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; setMenu(false); S.league='home'; S.token++; clearTimeout(S.timer); S.events=[]; S.open.clear(); render(); openView(); window.scrollTo(0,0); });
 
 async function loadStars(){
   const MP=window.MODEL_PICKS||{}; const today=new Date(); today.setHours(0,0,0,0);
