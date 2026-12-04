@@ -1,3 +1,15 @@
+# Smoother UI: Dec 4, 2026 (build 2026-12-04-r5)
+
+Only `index.html` changed. On a phone the NFL board is about 30% shorter (10,350px to 7,100px), and an open game is about half as tall.
+
+1. **One row per injury:** a player who's out no longer shows up three times (the "changed after the pick" row, the "out" row and the footer count). Players ruled out after the pick get one row tagged "after the pick", and questionable players fold into one row per team ("ATL: 2 questionable"). Cards show at most 2 flags, and "+N more in Details" opens the Injuries tab.
+2. **Details in tabs:** Model · Game · Players · Injuries, with only the open tab drawn. The tab bar sticks under the header with a ✕, and closing brings the card back into view.
+3. **Refreshes only touch cards that changed,** so the board no longer redraws everything every couple of minutes and a tap mid-refresh isn't lost.
+4. **Summary chips** sit in one swipeable row on phones (123px to 52px).
+5. **Light motion:** details, the menu, search and the "Since your last visit" strip fade in; buttons respond to taps. All of it turns off when your phone's Reduce Motion setting is on.
+6. **Calmer header:** "Updated just now / N min ago" instead of a per-second countdown, with a dot that pulses while refreshing (red when games are live). Hover or long-press for the exact time.
+7. **Alert text wraps** instead of cutting off with "…".
+
 # Four new features: Dec 4, 2026 (build 2026-12-04-r4)
 
 Changes `index.html` and `scripts/live_tracker.py`.
