@@ -125,6 +125,26 @@ a{color:var(--home)}
 .g-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 .status{font:700 13px/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
 .s-in .status{color:var(--live)}
+/* Dec 4 2026 live scorebug */
+.s-in .status{display:flex;align-items:baseline;gap:8px}
+.lv-clk{font:700 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--live)}
+.lv-age{font:500 11px/1 var(--f-mono);color:var(--muted)} .lv-age.stale{color:var(--warn)}
+.s-in .score{display:flex;align-items:center;gap:6px;font-size:30px}
+.s-in .score .trail{color:var(--muted)}
+.score .flash{animation:scflash 1.6s ease-out 1}
+@keyframes scflash{0%{color:var(--good);transform:scale(1.18)}100%{transform:scale(1)}}
+.score .bump{font:700 11px/1 var(--f-mono);color:var(--good);background:var(--good-soft);border-radius:999px;padding:3px 6px}
+.score .poss{width:8px;height:8px;border-radius:50%;background:#8a5a2b;box-shadow:0 0 0 2px var(--panel)}
+.ls-wrap{margin:2px 12px 8px;overflow-x:auto}
+.ls{border-collapse:collapse;width:100%;font:500 12px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.ls th{text-align:left;font-weight:700;color:var(--ink);padding:4px 6px 4px 0;width:1%;white-space:nowrap}
+.ls td{text-align:center;padding:4px 2px;color:var(--muted)}
+.ls thead td{font-size:10.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.ls td.cur{color:var(--ink);font-weight:700;background:var(--panel2)}
+.ls td.tot{color:var(--ink);font-weight:700;border-left:1px solid var(--line);padding-left:6px}
+.lv-strip{margin:0 12px 6px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted)}
+.lv-strip b{color:var(--ink);font-weight:600}
+.lv-run{color:var(--warn);font-weight:700}
 .s-in .status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px;vertical-align:1px;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.s-in .status::before{animation:none}}
@@ -651,7 +671,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r1';
+const BUILD='2026-12-04-r2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
@@ -661,8 +681,9 @@ async function checkBuild(){
     b.onclick=()=>location.replace(location.pathname+'?v='+Date.now()); document.body.appendChild(b);
   }catch(e){}
 }
-setTimeout(checkBuild,4000); setInterval(()=>{ if(!document.hidden) checkBuild(); },300000);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkBuild(); });
+setTimeout(checkBuild,4000);
+setInterval(()=>{ if(document.hidden) return; const t=typeof ageTxt==='function'?ageTxt():''; const st=S.last&&Date.now()-S.last>45000; document.querySelectorAll('[data-age]').forEach(e=>{ e.textContent=t; e.classList.toggle('stale',!!st); }); },1000); setInterval(()=>{ if(!document.hidden) checkBuild(); },300000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ checkBuild(); if(typeof LEAGUES!=='undefined'&&LEAGUES[S.league]&&S.events&&S.events.some(g=>g.state!=='post')&&Date.now()-(S.last||0)>8000) loadBoard(); } });
 const API=PROXY?'/api/espn/':'https://site.api.espn.com/apis/site/v2/sports/';
 const GEO=PROXY?'/api/geo?':'https://geocoding-api.open-meteo.com/v1/search?';
 const WX=PROXY?'/api/wx?':'https://api.open-meteo.com/v1/forecast?';
@@ -698,7 +719,7 @@ async function getJSON(url,ms=12000){
 
 /* ---------- normalize ESPN ---------- */
 function team(x){ if(!x) return {}; const t=x.team||{};
-  return {id:t.id,abbr:t.abbreviation,name:t.name,loc:t.location,short:t.shortDisplayName,full:t.displayName,logo:t.logo||(t.logos&&t.logos[0]&&t.logos[0].href),score:x.score,record:x.records&&x.records[0]&&x.records[0].summary,rank:x.curatedRank&&x.curatedRank.current,winner:x.winner}; }
+  return {ls:(x.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue),color:t.color,id:t.id,abbr:t.abbreviation,name:t.name,loc:t.location,short:t.shortDisplayName,full:t.displayName,logo:t.logo||(t.logos&&t.logos[0]&&t.logos[0].href),score:x.score,record:x.records&&x.records[0]&&x.records[0].summary,rank:x.curatedRank&&x.curatedRank.current,winner:x.winner}; }
 function norm(ev){
   const c=(ev.competitions&&ev.competitions[0])||{}; const cs=c.competitors||[];
   const home=cs.find(x=>x.homeAway==='home')||cs[0], away=cs.find(x=>x.homeAway==='away')||cs[1];
@@ -786,6 +807,7 @@ async function loadBoard(){
     const d=await getJSON(API+L.path+'/scoreboard?'+q);
     if(tok!==S.token) return;
     S.events=(d.events||[]).map(norm).sort((a,b)=>a.date-b.date);
+    S.events.forEach(liveFix);
     S.weekNum=d.week&&d.week.number!=null?d.week.number:S.weekNum;
     if(!S.seasontype&&d.season) S.seasontype=d.season.type;
     S.err=null; S.last=new Date();
@@ -797,10 +819,10 @@ function schedule(){
   // a game at (or past) its start time that ESPN still shows as "pre" is about to go live: check often
   const starting=S.events.some(g=>g.state==='pre'&&g.date-now<90000&&now-g.date<3*36e5);
   const nextStart=Math.min(...S.events.filter(g=>g.state==='pre'&&g.date>now).map(g=>g.date-now),Infinity);
-  const ms=S.err?30000:(live||starting)?20000:Math.max(20000,Math.min(120000,nextStart+5000)); S.next=now+ms;
+  const ms=S.err?30000:(live||starting)?12000:Math.max(20000,Math.min(120000,nextStart+5000)); S.next=now+ms;
   S.timer=setTimeout(loadBoard,ms);
 }
-function sumTTL(g){return g.state==='in'?25000:g.state==='pre'?600000:1800000}
+function sumTTL(g){return g.state==='in'?12000:g.state==='pre'?600000:1800000}
 async function loadSummary(g){
   const c=S.sum[g.id]; if(c&&Date.now()-c.t<sumTTL(g)) return false;
   try{ const d=await getJSON(API+LEAGUES[S.league].path+'/summary?event='+g.id,15000); S.sum[g.id]=await parseSum(d,S.league); return true; }catch(e){ return false; }
@@ -898,6 +920,16 @@ async function parseSum(d,lg){
   }
 
   if(Array.isArray(d.plays)&&d.plays.length) o.last=d.plays[d.plays.length-1].text;
+  // Dec 4 2026 live-score upgrade: the summary's header is often a few seconds ahead of the scoreboard feed
+  { const hc=d.header&&d.header.competitions&&d.header.competitions[0];
+    if(hc){ const st=(hc.status||{}); o.hdr={state:st.type&&st.type.state,detail:(st.type&&(st.type.shortDetail||st.type.detail))||'',period:+st.period||0,clock:st.displayClock||'',
+      sc:Object.fromEntries((hc.competitors||[]).map(c=>[String(c.id||(c.team&&c.team.id)),{score:c.score,ls:(c.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue)}]))}; } }
+  // current scoring run (basketball): points in a row by one team, from the play-by-play
+  if((lg==='nba'||lg==='cbb')&&Array.isArray(d.plays)){
+    const sp=d.plays.filter(x=>x.scoringPlay&&x.team&&x.team.id); let tid=null, pts=0, n=0;
+    for(let i=sp.length-1;i>=0;i--){ const x=sp[i]; if(tid==null) tid=String(x.team.id); if(String(x.team.id)!==tid) break; pts+=+x.scoreValue||0; n++; }
+    if(tid&&pts) o.run={tid,pts,n};
+  }
   if(d.gameInfo&&d.gameInfo.weather) o.espnWx=d.gameInfo.weather;
   o.series=(d.seasonseries||[]).filter(x=>x.type!=='current').map(x=>({type:x.type,ev:(x.events||[]).map(e=>h2hEv(e,e.competitors,(e.statusType&&e.statusType.state)||e.status))}));
   return o;
@@ -933,7 +965,7 @@ async function enrich(tok){
   let i=0; const run=async()=>{while(i<jobs.length&&tok===S.token){const j=jobs[i++]; try{await j()}catch(e){}}};
   await Promise.all([run(),run(),run(),run()]);
 }
-function repaint(id){ const g=S.events.find(x=>x.id===id); const el=document.querySelector('[data-id="'+id+'"]'); if(g&&el&&visible(g)) el.outerHTML=card(g); if(S.open.has(id)){ loadWavs(id); loadH2H(id); } }
+function repaint(id){ const g=S.events.find(x=>x.id===id); if(g) liveFix(g); const el=document.querySelector('[data-id="'+id+'"]'); if(g&&el&&visible(g)) el.outerHTML=card(g); if(S.open.has(id)){ loadWavs(id); loadH2H(id); } }
 
 /* ---------- render ---------- */
 function matchGame(g,q){
@@ -991,7 +1023,13 @@ function trow(t,g,p){
   const m=myCheck(S.league,g); const mine=!!m&&m.side===side;
   const dot=g.state==='pre'?`<button class="pickdot ${mine?'on':''}" type="button" data-my="${S.league}|${g.id}|${side}" aria-pressed="${mine}" title="${mine?'Remove your pick':'Make this your pick'}" aria-label="${mine?'Remove your pick':'Pick '+esc(t.short||t.name||'')}">${mine?'\u2713':'+'}</button>`:'';
   const badge=mine&&g.state!=='pre'?`<span class="mypk ${m.res||''}">Your pick${m.res?' '+m.res:''}</span>`:'';
-  return `<div class="trow ${won?'lose':''} ${mine?'mine':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<span></span>'}<div class="tname">${rk}<button class="tlink" type="button" data-team="${esc(S.league)}|${esc(t.id||'')}|${esc(t.abbr||'')}|${esc(t.short||t.full||t.name||'')}" title="Team page"><b>${esc(t.short||t.full||t.name)}</b></button>${t.record?`<span class="rec">${esc(t.record)}</span>`:''}${isPick?'<span class="pk">Model pick</span>':''}${badge}</div><div class="score">${g.state==='pre'?dot:esc(t.score??'')}</div></div>`;
+  return `<div class="trow ${won?'lose':''} ${mine?'mine':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<span></span>'}<div class="tname">${rk}<button class="tlink" type="button" data-team="${esc(S.league)}|${esc(t.id||'')}|${esc(t.abbr||'')}|${esc(t.short||t.full||t.name||'')}" title="Team page"><b>${esc(t.short||t.full||t.name)}</b></button>${t.record?`<span class="rec">${esc(t.record)}</span>`:''}${isPick?'<span class="pk">Model pick</span>':''}${badge}</div><div class="score">${g.state==='pre'?dot:g.state==='in'?liveScore(t,g,side):esc(t.score??'')}</div></div>`;
+}
+function liveScore(t,g,side){
+  const other=side==='home'?g.away:g.home, trail=(+t.score||0)<(+other.score||0);
+  const poss=g.situation&&g.situation.possession&&String(g.situation.possession)===String(t.id);
+  const c=S.chg[g.id], fresh=c&&c.side===side&&Date.now()-c.t<9000;
+  return `${poss?'<i class="poss" title="Has the ball"></i>':''}${fresh?`<span class="bump">+${c.d}</span>`:''}<span class="${trail?'trail':''}${fresh?' flash':''}">${esc(t.score??'')}</span>`;
 }
 function wpHTML(g){
   const s=S.sum[g.id]; if(!s) return ''; let h=null, lbl='';
@@ -1116,15 +1154,73 @@ function actMenu(lg,g){
   const open=S.actOpen&&S.actOpen.has(lg+'|'+g.id);
   return `${tags}<details class="act" data-act="${lg}|${g.id}"${open?' open':''}><summary aria-label="More actions">\u22ef</summary><div class="act-pop">${mvBtn(lg,g)}${sb?`<div class="act-sl"><span class="act-h">Add to slip</span>${sb}</div>`:''}</div></details>`;
 }
+/* ---------- live score accuracy + change tracking (Dec 4 2026) ---------- */
+const secLeft=c=>{ const m=/(\d+):(\d+(?:\.\d+)?)/.exec(c||''); if(m) return +m[1]*60+ +m[2]; const x=parseFloat(c); return isNaN(x)?null:x; };
+function progress(st,per,clock,pts){ const sl=secLeft(clock); return [st==='post'?2:st==='in'?1:0,per||0,sl==null?0:-sl,pts||0]; }
+const ahead=(a,b)=>{ for(let i=0;i<a.length;i++){ if(a[i]!==b[i]) return a[i]>b[i]; } return false; };
+S.lastSc=S.lastSc||{}; S.chg=S.chg||{};
+function liveFix(g){
+  if(g.state==='pre') return;
+  const h=S.sum[g.id]&&S.sum[g.id].hdr;
+  if(h&&h.state&&g.state!=='post'){
+    const hs=h.sc[String(g.home.id)], as=h.sc[String(g.away.id)];
+    if(hs&&as){ const tot=(+hs.score||0)+(+as.score||0), cur=(+g.home.score||0)+(+g.away.score||0);
+      if(ahead(progress(h.state,h.period,h.clock,tot),progress(g.state,g.period,g.clock,cur))){
+        g.state=h.state; g.period=h.period; g.clock=h.clock; g.detail=h.detail||g.detail;
+        g.home.score=hs.score; g.away.score=as.score; if(hs.ls.length) g.home.ls=hs.ls; if(as.ls.length) g.away.ls=as.ls; g.src='summary'; } } }
+  const prev=S.lastSc[g.id], a=+g.away.score||0, hh=+g.home.score||0;
+  if(prev&&g.state==='in'&&a+hh<prev.a+prev.h&&!prev.held){   // a one-poll dip is usually a stale feed copy: hold the higher score once
+    prev.held=true; g.away.score=String(prev.a); g.home.score=String(prev.h); return; }
+  if(prev&&(a!==prev.a||hh!==prev.h)&&g.state==='in'){
+    if(a>prev.a) S.chg[g.id]={side:'away',d:a-prev.a,t:Date.now()}; else if(hh>prev.h) S.chg[g.id]={side:'home',d:hh-prev.h,t:Date.now()}; }
+  S.lastSc[g.id]={a,h:hh};
+}
+function perLabel(g){
+  const lg=S.league, p=g.period; if(!p) return '';
+  if(lg==='cbb') return p<=2?'H'+p:(p===3?'OT':(p-2)+'OT');
+  if(lg==='nba'||lg==='nfl'||lg==='cfb') return p<=4?'Q'+p:(p===5?'OT':(p-4)+'OT');
+  return '';
+}
+function liveClock(g){
+  if(/half|end|delay|suspend|postpon|top|bot|mid/i.test(g.detail)||!perLabel(g)) return g.detail||'Live';
+  return perLabel(g)+(g.clock&&g.clock!=='0:00'?' '+g.clock:' end');
+}
+function ageTxt(){ const t=S.last?Math.round((Date.now()-S.last)/1000):null; return t==null?'':t<5?'just now':t+'s ago'; }
+// line score: one column per period, totals last; the current period is highlighted
+function lineScoreHTML(g){
+  const A=g.away.ls||[], H=g.home.ls||[]; const n=Math.max(A.length,H.length); if(!n||g.state==='pre') return '';
+  const lg=S.league, reg=lg==='cbb'?2:lg==='mlb'?9:4, cols=g.state==='in'?Math.max(n,reg):n;
+  const lab=i=>lg==='mlb'?String(i+1):i<reg?String(i+1):(i===reg?'OT':(i-reg+1)+'OT');
+  const cur=g.state==='in'?n-1:-1;
+  const cell=(v,i)=>`<td class="${i===cur?'cur':''}">${v==null||v===''?'':esc(v)}</td>`;
+  const row=t=>`<tr><th>${esc(t.abbr||'')}</th>${Array.from({length:cols},(_,i)=>cell((t.ls||[])[i],i)).join('')}<td class="tot">${esc(t.score??'')}</td></tr>`;
+  return `<div class="ls-wrap"><table class="ls"><thead><tr><th></th>${Array.from({length:cols},(_,i)=>`<td class="${i===cur?'cur':''}">${lab(i)}</td>`).join('')}<td class="tot">${lg==='mlb'?'R':'T'}</td></tr></thead><tbody>${row(g.away)}${row(g.home)}</tbody></table></div>`;
+}
+// live strip: scoring run + hot hands (basketball) or QB lines (football)
+function liveStripHTML(g){
+  if(g.state!=='in') return ''; const s=S.sum[g.id]; if(!s) return ''; const bits=[]; const lg=S.league;
+  if(s.run&&s.run.pts>=6){ const t=String(g.home.id)===s.run.tid?g.home:String(g.away.id)===s.run.tid?g.away:null;
+    if(t) bits.push(`<span class="lv-run">\u{1F525} ${esc(t.abbr)} on a ${s.run.pts}–0 run</span>`); }
+  const short=n=>{ const p=String(n||'').split(' '); return p.length>1?p[0][0]+'. '+p.slice(1).join(' '):n; };
+  const v=(pl,k)=>{ const x=(pl.line||[]).find(z=>z.k===k); return x?x.v:null; };
+  for(const t of (s.top||[])){
+    const pl=(t.players||[])[0]; if(!pl) continue;
+    if(lg==='nba'||lg==='cbb'){ const pts=v(pl,'PTS'); if(pts==null) continue; const r=v(pl,'REB'), a=v(pl,'AST');
+      bits.push(`<span><b>${esc(short(pl.name))}</b> ${esc(pts)} pts${r&&+r>=5?' · '+esc(r)+' reb':''}${a&&+a>=5?' · '+esc(a)+' ast':''}</span>`); }
+    else if(lg==='nfl'||lg==='cfb'){ const q=t.players.find(x=>x.role==='QB'||x.pos==='QB'); if(!q) continue;
+      bits.push(`<span><b>${esc(short(q.name))}</b> ${esc((q.line||[]).slice(0,3).map(z=>z.v+' '+z.k.toLowerCase()).join(' · '))}</span>`); }
+  }
+  return bits.length?`<div class="lv-strip">${bits.join('')}</div>`:'';
+}
 function card(g){
   const p=findPick(g); const open=S.open.has(g.id); const o=g.odds||{};
-  const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?'Live'+(g.detail?' \u00b7 '+g.detail:''):g.detail;
+  const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?liveClock(g):g.detail;
   const line=[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
   const top=g.state!=='post'&&topPlay(p), val=g.state!=='post'&&!top&&valuePlay(p,S.league);
   return `<article class="game s-${g.state}${top?' top':''}${val?' val':''}" data-id="${g.id}">
-  <div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
+  <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-  ${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}
+  ${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}
   <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
