@@ -14,6 +14,7 @@
                     - ★ pick goes final (win/loss)
                     - upset alert: any model pick where a 7+ pt underdog gets >40% from the model
                       and the line moves 1+ pt toward the underdog (Dec 4 2026)
+                    - new ★ picks posted after the morning digest, in one alert (Dec 4 2026)
 Every step is independent and never blanks an existing file. Statistical info, not betting advice.
 """
 import sys, os, json, re, time, datetime as dt, urllib.request
@@ -271,6 +272,7 @@ def alerts(P, seen, lines, games, inj):
                      "dog", "high" if side == dog else "default")
             except Exception as e: log("upset alert skipped:", repr(e)[:120])
     digest(P, lines, games, inj, seen, st)
+    new_stars(P, seen, st, sent)
     st["sent"] = {k: v for k, v in sent.items() if v >= TS - 14 * 86400}
     st["updated"] = NOW.isoformat(timespec="seconds"); jsave(sp, st)
 
@@ -301,7 +303,28 @@ def digest(P, lines, games, inj, seen, st):
     body = "★ " + "\n★ ".join(stars[:12]) + (f"\n+{len(stars)-12} more" if len(stars) > 12 else "")
     if moves: body += "\nLines: " + "; ".join(moves[:6])
     if stale: body += "\n⚠ After the pick: " + "; ".join(stale[:4])
-    if ntfy(f"Today's ★ picks · {now.strftime('%a %b %-d')}", body, "sunrise"): st["digest"] = day
+    if ntfy(f"Today's ★ picks · {now.strftime('%a %b %-d')}", body, "sunrise"): st["digest"] = day; st["digest_ts"] = TS
+
+def new_stars(P, seen, st, sent):
+    """Dec 4 2026: one alert when new ★ picks post after the morning digest (the digest already lists
+    everything posted before it). If no digest went out today, picks first seen after 1pm Central count."""
+    now = NOW.astimezone(CT); day = now.strftime("%Y-%m-%d")
+    if st.get("digest") == day: since = st.get("digest_ts", TS)
+    elif now.hour >= 13: since = int(now.replace(hour=13, minute=0, second=0, microsecond=0).timestamp())
+    else: return
+    HLG = {"nfl": "NFL", "cfb": "CFB", "nba": "NBA", "cbb": "CBB", "mlb": "MLB"}
+    fresh = []
+    for lg, b in P.items():
+        for pk in (b or {}).get("games", []) or []:
+            if not pk.get("best") or str(pk.get("date", "")) < day: continue
+            k = pick_key(lg, pk)
+            if seen.get(k, 0) <= since or f"new|{k}" in sent: continue
+            fresh.append((lg, pk, k))
+    if not fresh: return
+    body = "\n".join(f"★ {HLG.get(lg, lg)} {pk.get('pick')} {pk.get('win')}% ({pk.get('away')} @ {pk.get('home')}, {pk.get('date')})" for lg, pk, _ in fresh[:10])
+    if len(fresh) > 10: body += f"\n+{len(fresh) - 10} more"
+    if ntfy(f"{len(fresh)} new ★ pick{'s' if len(fresh) != 1 else ''} posted", body, "star"):
+        for _, _, k in fresh: sent[f"new|{k}"] = TS
 
 if __name__ == "__main__":
     failed = []

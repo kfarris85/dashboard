@@ -1,0 +1,241 @@
+"""Daily data for the Player props tab (GitHub Actions workflow "Player Splits").
+
+    python3 -I scripts/player_splits.py <repo_root> [--league nba|nfl] [--max-new N]
+
+For each league (NBA and NFL) it reads every finished regular-season game's ESPN box score once
+(parsed games are kept in data/<lg>_box_cache.json, so later runs only fetch new games) and writes:
+
+  data/<lg>_dvp.json     Defense vs position: what each team allows per game to each position
+                         (NBA: G / F / C; NFL: QB / RB / WR / TE), with a rank (1 = allows the least).
+  data/<lg>_played.json  Who played each game, per team, plus a small player index (name, position,
+                         team, games, average minutes or touches). The dashboard uses it for
+                         with/without-teammate splits.
+
+College leagues are skipped: hundreds of teams, and ESPN's college box scores are much thinner.
+Every step is independent and never blanks an existing file. Statistical info, not betting advice.
+"""
+import sys, os, json, time, datetime as dt, urllib.request
+
+ROOT = sys.argv[1]; D = os.path.join(ROOT, "data")
+ONLY = sys.argv[sys.argv.index("--league") + 1] if "--league" in sys.argv else None
+MAX_NEW = int(sys.argv[sys.argv.index("--max-new") + 1]) if "--max-new" in sys.argv else 600
+API = "https://site.api.espn.com/apis/site/v2/sports/"
+NOW = dt.datetime.now(dt.timezone.utc)
+CT = dt.timezone(dt.timedelta(hours=-6))
+
+def log(*a): print(*a, flush=True)
+def jload(p, d=None):
+    try: return json.load(open(p, encoding="utf-8"))
+    except Exception: return d
+def jsave(p, o):
+    tmp = p + ".tmp"; json.dump(o, open(tmp, "w", encoding="utf-8"), separators=(",", ":")); os.replace(tmp, p)
+def get(url):
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 kfarris85-dashboard"})
+            return json.loads(urllib.request.urlopen(req, timeout=25).read())
+        except Exception:
+            if i == 2: raise
+            time.sleep(2 + 3 * i)
+def num(v):
+    try: return float(str(v).replace(",", ""))
+    except Exception: return None
+def made(v):  # "8-18" -> 8
+    try: return float(str(v).split("-")[0])
+    except Exception: return None
+
+# ------------------------------------------------------------------ schedules (finished games only)
+def nba_games(cache):
+    """Every finished NBA regular-season game, day by day from the first one we know about."""
+    out = []
+    start = dt.date(NOW.year if NOW.month >= 10 else NOW.year - 1, 10, 15)
+    day, end = start, NOW.astimezone(CT).date()
+    while day <= end:
+        ds = day.strftime("%Y%m%d")
+        try:
+            sb = get(f"{API}basketball/nba/scoreboard?dates={ds}")
+            for e in sb.get("events", []) or []:
+                st = ((e.get("status") or {}).get("type") or {})
+                if st.get("completed") and ((e.get("season") or {}).get("type") in (2, None)):
+                    out.append((str(e["id"]), ds))
+        except Exception as ex: log("nba scoreboard", ds, "failed:", repr(ex)[:100])
+        day += dt.timedelta(days=1)
+    return out
+
+def nfl_games(cache):
+    out = []
+    for wk in range(1, 19):
+        try:
+            sb = get(f"{API}football/nfl/scoreboard?seasontype=2&week={wk}")
+            for e in sb.get("events", []) or []:
+                st = ((e.get("status") or {}).get("type") or {})
+                if st.get("completed"): out.append((str(e["id"]), (e.get("date") or "")[:10].replace("-", "")))
+        except Exception as ex: log("nfl scoreboard week", wk, "failed:", repr(ex)[:100])
+    return out
+
+# ------------------------------------------------------------------ box scores -> compact per-game records
+def parse_nba(js):
+    """{teamId: {"opp": oppId, "p": [[aid, pos, min, pts, reb, ast, 3pm, stl, blk], ...], "dnp": [aid,...]}}"""
+    teams = {}
+    blocks = ((js.get("boxscore") or {}).get("players")) or []
+    for b in blocks:
+        tid = str((b.get("team") or {}).get("id") or "")
+        st = (b.get("statistics") or [{}])[0]; keys = st.get("keys") or []
+        ix = {k: i for i, k in enumerate(keys)}
+        rows, dnp = [], []
+        for a in st.get("athletes") or []:
+            ath = a.get("athlete") or {}; aid = str(ath.get("id") or "")
+            if not aid: continue
+            pos = ((ath.get("position") or {}).get("abbreviation")) or ""
+            s = a.get("stats") or []
+            mins = num(s[ix["minutes"]]) if "minutes" in ix and len(s) > ix["minutes"] else None
+            if a.get("didNotPlay") or not s or not mins:
+                dnp.append(aid); continue
+            g = lambda k, f=num: (f(s[ix[k]]) if k in ix and len(s) > ix[k] else None)
+            rows.append([aid, pos, mins, g("points"), g("rebounds"), g("assists"),
+                         g("threePointFieldGoalsMade-threePointFieldGoalsAttempted", made), g("steals"), g("blocks")])
+        teams[tid] = {"p": rows, "dnp": dnp}
+    ids = list(teams)
+    if len(ids) == 2: teams[ids[0]]["opp"], teams[ids[1]]["opp"] = ids[1], ids[0]
+    return teams
+
+def parse_nfl(js, pos_of):
+    """{teamId: {"opp": oppId, "p": [[aid, pos, cmp, pass_yds, pass_td, car, rush_yds, rush_td, rec, rec_yds, rec_td, tgt], ...]}}"""
+    teams = {}
+    for b in ((js.get("boxscore") or {}).get("players")) or []:
+        tid = str((b.get("team") or {}).get("id") or "")
+        acc = {}
+        for cat in b.get("statistics") or []:
+            name = cat.get("name"); keys = cat.get("keys") or []; ix = {k: i for i, k in enumerate(keys)}
+            if name not in ("passing", "rushing", "receiving"): continue
+            for a in cat.get("athletes") or []:
+                aid = str((a.get("athlete") or {}).get("id") or ""); s = a.get("stats") or []
+                if not aid: continue
+                r = acc.setdefault(aid, [aid, pos_of.get(aid, ""), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+                g = lambda k, f=num: (f(s[ix[k]]) if k in ix and len(s) > ix[k] else None) or 0
+                if name == "passing":
+                    r[2] += g("completions/passingAttempts", lambda v: float(str(v).split("/")[0]) if "/" in str(v) else num(v))
+                    r[3] += g("passingYards"); r[4] += g("passingTouchdowns")
+                elif name == "rushing":
+                    r[5] += g("rushingAttempts"); r[6] += g("rushingYards"); r[7] += g("rushingTouchdowns")
+                else:
+                    r[8] += g("receptions"); r[9] += g("receivingYards"); r[10] += g("receivingTouchdowns"); r[11] += g("receivingTargets")
+        teams[tid] = {"p": list(acc.values()), "dnp": []}
+    ids = list(teams)
+    if len(ids) == 2: teams[ids[0]]["opp"], teams[ids[1]]["opp"] = ids[1], ids[0]
+    return teams
+
+def nfl_positions():
+    pos = {}
+    try:
+        tl = get(f"{API}football/nfl/teams")
+        tids = [t["team"]["id"] for t in tl["sports"][0]["leagues"][0]["teams"]]
+    except Exception as ex:
+        log("nfl teams failed:", repr(ex)[:100]); return pos
+    for tid in tids:
+        try:
+            r = get(f"{API}football/nfl/teams/{tid}/roster")
+            for grp in r.get("athletes") or []:
+                for a in grp.get("items") or []:
+                    p = ((a.get("position") or {}).get("abbreviation")) or ""
+                    if a.get("id"): pos[str(a["id"])] = p
+        except Exception as ex: log("nfl roster", tid, "failed:", repr(ex)[:80])
+    return pos
+
+# ------------------------------------------------------------------ outputs
+NBA_BUCKET = lambda p: "C" if p.upper() in ("C", "FC") else ("G" if p.upper() in ("G", "PG", "SG", "GF") else ("F" if p.upper() in ("F", "SF", "PF") else None))
+NFL_BUCKET = lambda p: p.upper() if p.upper() in ("QB", "RB", "WR", "TE") else ("RB" if p.upper() == "FB" else None)
+NBA_CATS = {"pts": (3, "points"), "reb": (4, "rebounds"), "ast": (5, "assists"), "tpm": (6, "3-pointers made"), "stl": (7, "steals"), "blk": (8, "blocks")}
+NFL_CATS = {"cmp": (2, "completions"), "pass_yds": (3, "pass yards"), "pass_td": (4, "pass TDs"), "car": (5, "carries"), "rush_yds": (6, "rush yards"),
+            "rush_td": (7, "rush TDs"), "rec": (8, "receptions"), "rec_yds": (9, "receiving yards"), "rec_td": (10, "receiving TDs"), "tgt": (11, "targets")}
+
+def build_dvp(lg, games, bucket, cats, buckets):
+    agg = {}  # defending team -> bucket -> cat -> [sum], games
+    for gid, g in games.items():
+        for tid, t in g["t"].items():
+            opp = t.get("opp")
+            if not opp: continue
+            d = agg.setdefault(opp, {"g": 0, "b": {b: {c: 0.0 for c in cats} for b in buckets}})
+            d["g"] += 1
+            for row in t["p"]:
+                b = bucket(row[1] or "")
+                if not b: continue
+                for c, (i, _) in cats.items():
+                    if row[i] is not None: d["b"][b][c] += row[i]
+    teams = {}
+    for tid, d in agg.items():
+        if d["g"] < 3: continue
+        teams[tid] = {"gp": d["g"], **{b: {c: {"v": round(d["b"][b][c] / d["g"], 2)} for c in cats} for b in buckets}}
+    for b in buckets:
+        for c in cats:
+            order = sorted(teams, key=lambda t: teams[t][b][c]["v"])
+            for r, t in enumerate(order, 1): teams[t][b][c]["rank"] = r
+            vals = [teams[t][b][c]["v"] for t in teams]
+            lgavg = round(sum(vals) / len(vals), 2) if vals else None
+            for t in teams: teams[t][b][c]["lg"] = lgavg
+    return {"updated": NOW.isoformat(timespec="seconds"), "league": lg, "n": len(teams), "buckets": buckets,
+            "cats": {c: l for c, (_, l) in cats.items()}, "note": "Allowed per game to players at each position. rank 1 = allows the least.",
+            "teams": teams}
+
+def build_played(lg, games, mincol):
+    """games -> {gid: {d, t: {teamId: [aid,...]}}} plus a player index for names / roles."""
+    out, idx = {}, {}
+    for gid, g in games.items():
+        out[gid] = {"d": g["d"], "t": {tid: [r[0] for r in t["p"]] for tid, t in g["t"].items()}}
+        for tid, t in g["t"].items():
+            for r in t["p"]:
+                e = idx.setdefault(r[0], {"n": "", "p": r[1] or "", "t": tid, "g": 0, "m": 0.0})
+                e["g"] += 1; e["m"] += (r[mincol] or 0); e["t"] = tid
+                if r[1]: e["p"] = r[1]
+    return out, idx
+
+def run(lg):
+    cache_p = os.path.join(D, f"{lg}_box_cache.json"); cache = jload(cache_p, {}) or {}
+    games = cache.get("games", {}); names = cache.get("names", {})
+    sched = nba_games(cache) if lg == "nba" else nfl_games(cache)
+    pos_of = nfl_positions() if lg == "nfl" else {}
+    new = [(gid, d) for gid, d in sched if gid not in games][:MAX_NEW]
+    log(f"{lg}: {len(sched)} finished games, {len(new)} new to read")
+    path = "basketball/nba" if lg == "nba" else "football/nfl"
+    for k, (gid, d) in enumerate(new):
+        try:
+            js = get(f"{API}{path}/summary?event={gid}")
+            t = parse_nba(js) if lg == "nba" else parse_nfl(js, pos_of)
+            if len(t) == 2:
+                games[gid] = {"d": d, "t": t}
+                for b in ((js.get("boxscore") or {}).get("players")) or []:
+                    for st in b.get("statistics") or []:
+                        for a in st.get("athletes") or []:
+                            ath = a.get("athlete") or {}
+                            if ath.get("id") and ath.get("displayName"): names[str(ath["id"])] = ath["displayName"]
+        except Exception as ex: log(lg, "summary", gid, "failed:", repr(ex)[:100])
+        if k % 50 == 49: log(f"  {k+1}/{len(new)}"); jsave(cache_p, {"games": games, "names": names})
+    if lg == "nfl" and pos_of:  # fill positions for players read before the roster was known
+        for g in games.values():
+            for t in g["t"].values():
+                for r in t["p"]:
+                    if not r[1] and r[0] in pos_of: r[1] = pos_of[r[0]]
+    jsave(cache_p, {"games": games, "names": names, "updated": NOW.isoformat(timespec="seconds")})
+    if not games: log(lg, "no games, outputs left as they were"); return
+    if lg == "nba": dvp = build_dvp("nba", games, NBA_BUCKET, NBA_CATS, ["G", "F", "C"]); mincol = 2
+    else: dvp = build_dvp("nfl", games, NFL_BUCKET, NFL_CATS, ["QB", "RB", "WR", "TE"]); mincol = None
+    jsave(os.path.join(D, f"{lg}_dvp.json"), dvp)
+    played, idx = build_played(lg, games, mincol if mincol is not None else 5)
+    if lg == "nfl":  # touches instead of minutes: carries + targets
+        for e in idx.values(): e["m"] = 0.0
+        for g in games.values():
+            for t in g["t"].values():
+                for r in t["p"]: idx[r[0]]["m"] += (r[5] or 0) + (r[11] or 0)  # carries + targets
+    for aid, e in idx.items():
+        e["n"] = names.get(aid, ""); e["m"] = round(e["m"] / max(1, e["g"]), 1)
+    jsave(os.path.join(D, f"{lg}_played.json"), {"updated": NOW.isoformat(timespec="seconds"), "league": lg,
+          "role": "avg minutes" if lg == "nba" else "avg carries + targets", "games": played, "players": idx})
+    log(f"{lg}: dvp for {dvp['n']} teams, {len(played)} games, {len(idx)} players")
+
+if __name__ == "__main__":
+    failed = []
+    for lg in ("nba", "nfl"):
+        if ONLY and lg != ONLY: continue
+        try: run(lg)
+        except Exception as e: failed.append(lg); log(lg, "FAILED", repr(e))
+    if failed: print("FAILED:", failed); sys.exit(1)
