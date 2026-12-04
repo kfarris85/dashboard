@@ -1,0 +1,49 @@
+name: Player Splits
+
+# Daily at 5:40am Central: defense vs position (data/nba_dvp.json, data/nfl_dvp.json) and who played
+# each game (data/nba_played.json, data/nfl_played.json) for the Player props tab. Box scores already
+# read are cached in data/*_box_cache.json, so a normal run only fetches the previous day's games.
+on:
+  schedule:
+    - cron: '40 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: splits
+  cancel-in-progress: false
+
+jobs:
+  splits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build defense-vs-position and who-played files
+        run: python3 -I scripts/player_splits.py . || echo "SPLITS_FAILED=1" >> "$GITHUB_ENV"
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/nba_dvp.json data/nfl_dvp.json data/nba_played.json data/nfl_played.json data/nba_box_cache.json data/nfl_box_cache.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Player splits ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: Fail the run if a step failed (GitHub emails you)
+        if: env.SPLITS_FAILED == '1'
+        run: exit 1
+      - name: Phone alert if this run failed
+        if: failure()
+        run: |
+          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
+            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/kfarris-models-47a9150568a2" || true
