@@ -751,17 +751,34 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r6';
+const BUILD='2026-12-04-r7';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
-async function checkBuild(){
-  try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return;
-    const m=/const BUILD='([^']+)'/.exec(await r.text()); if(!m||m[1]===BUILD||document.getElementById('upbar')) return;
+async function checkBuild(auto){
+  try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
+    const m=/const BUILD='([^']+)'/.exec(await r.text()); if(!m||m[1]===BUILD) return false;
+    // reopened after a while away: just load the new version (it opens on Home) instead of asking
+    if(auto){ location.replace(location.pathname+'?v='+Date.now()); return true; }
+    if(document.getElementById('upbar')) return false;
     const b=document.createElement('button'); b.id='upbar'; b.type='button'; b.textContent='New version of the dashboard is ready — tap to update';
     b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;border:0;padding:14px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--panel);font:700 15px/1.2 var(--f-body);cursor:pointer';
     b.onclick=()=>location.replace(location.pathname+'?v='+Date.now()); document.body.appendChild(b);
   }catch(e){}
 }
 setTimeout(checkBuild,4000);
+// Dec 4 2026: phones don't reload a page you come back to, they un-pause it on whatever you last
+// viewed. Treat coming back after 30+ minutes (or on a new day) like a first open: newest version, Home.
+let hiddenAt=null;
+async function reopenCheck(){
+  if(document.hidden){ hiddenAt=Date.now(); return; }
+  if(hiddenAt==null) return; const away=Date.now()-hiddenAt, newDay=new Date(hiddenAt).toDateString()!==new Date().toDateString(); hiddenAt=null;
+  if(away<30*60000&&!newDay) return;
+  if(await checkBuild(true)) return;
+  if(S.league!=='home') goHome(); else { S.home.t=0; loadHome(true); }
+}
+document.addEventListener('visibilitychange',reopenCheck);
+window.addEventListener('pagehide',()=>{ hiddenAt=Date.now(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted) reopenCheck(); }); // restored from the back/forward cache
+function goHome(){ setMenu(false); S.league='home'; S.token++; clearTimeout(S.timer); S.events=[]; S.open.clear(); render(); openView(); window.scrollTo(0,0); }
 setInterval(()=>{ if(document.hidden) return; const t=typeof ageTxt==='function'?ageTxt():''; const st=S.last&&Date.now()-S.last>45000; document.querySelectorAll('[data-age]').forEach(e=>{ e.textContent=t; e.classList.toggle('stale',!!st); }); },1000); setInterval(()=>{ if(!document.hidden) checkBuild(); },300000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ checkBuild(); if(typeof LEAGUES!=='undefined'&&LEAGUES[S.league]&&S.events&&S.events.some(g=>g.state!=='post')&&Date.now()-(S.last||0)>8000) loadBoard(); } });
 const API=PROXY?'/api/espn/':'https://site.api.espn.com/apis/site/v2/sports/';
@@ -4122,7 +4139,7 @@ document.addEventListener('click',e=>{
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set([id]); S.pendingScroll=id; render(); openView();
 });
 // The title goes Home from anywhere
-document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; setMenu(false); S.league='home'; S.token++; clearTimeout(S.timer); S.events=[]; S.open.clear(); render(); openView(); window.scrollTo(0,0); });
+document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; goHome(); });
 
 async function loadStars(){
   const MP=window.MODEL_PICKS||{}; const today=new Date(); today.setHours(0,0,0,0);
