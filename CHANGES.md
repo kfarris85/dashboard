@@ -1,3 +1,9 @@
+# Card buttons: Dec 4, 2026 (build 2026-12-04-r9)
+
+Only `index.html` changed.
+- The "Make this your pick" (+) buttons are gone from the game cards, along with the "Your pick" badge and highlight for picks made earlier. The code stays in the file behind `MY_PICKS_OFF = true`.
+- **+ Multiview** is now a visible button in each upcoming or live game's header (it turns into ✓ Multiview when added) instead of sitting inside the ⋯ menu, which is gone.
+
 # Slip tab removed: Dec 4, 2026 (build 2026-12-04-r8)
 
 Only `index.html` changed. The Play-money slip is gone from the menu, along with every way to add to it: "Add to slip" in each game card's ⋯ menu and in Multiview, and "+ Slip" on Player props (its book-odds box and edge readout stay). The slip code is still in the file behind `SLIP_OFF = true`; set it to `false` and put the menu item back to restore it.

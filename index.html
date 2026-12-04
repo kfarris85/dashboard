@@ -295,6 +295,7 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 .injcols li{line-height:1.35}
 .tab.hist-tab{border-color:var(--accent)}
 .g-tr{display:flex;align-items:center;gap:8px;min-width:0}
+.g-tr>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .g-tr .mvbtn{flex:none}
 .g-top .status{white-space:nowrap;flex:none}
 .g-top .g-tr>span:first-child:not(.mv-lg){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 /* ---- fun: your picks, sweat, alerts, recap, slip ---- */
@@ -751,7 +752,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r8';
+const BUILD='2026-12-04-r9';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1151,9 +1152,10 @@ function trow(t,g,p){
   const isPick=p&&teamIs(p.pick,t);
   const rk=t.rank&&t.rank<=25?`<span class="rk">#${t.rank}</span>`:'';
   const side=(t.id&&g.home&&g.home.id&&String(t.id)===String(g.home.id))?'home':'away';
-  const m=myCheck(S.league,g); const mine=!!m&&m.side===side;
-  const dot=g.state==='pre'?`<button class="pickdot ${mine?'on':''}" type="button" data-my="${S.league}|${g.id}|${side}" aria-pressed="${mine}" title="${mine?'Remove your pick':'Make this your pick'}" aria-label="${mine?'Remove your pick':'Pick '+esc(t.short||t.name||'')}">${mine?'\u2713':'+'}</button>`:'';
-  const badge=mine&&g.state!=='pre'?`<span class="mypk ${m.res||''}">Your pick${m.res?' '+m.res:''}</span>`:'';
+  const m=myCheck(S.league,g); const mine=!MY_PICKS_OFF&&!!m&&m.side===side;
+  // Dec 4 2026: "Make this your pick" buttons removed from cards (MY_PICKS_OFF); the code stays for an easy restore
+  const dot=MY_PICKS_OFF?'':g.state==='pre'?`<button class="pickdot ${mine?'on':''}" type="button" data-my="${S.league}|${g.id}|${side}" aria-pressed="${mine}" title="${mine?'Remove your pick':'Make this your pick'}" aria-label="${mine?'Remove your pick':'Pick '+esc(t.short||t.name||'')}">${mine?'\u2713':'+'}</button>`:'';
+  const badge=!MY_PICKS_OFF&&mine&&g.state!=='pre'?`<span class="mypk ${m.res||''}">Your pick${m.res?' '+m.res:''}</span>`:'';
   return `<div class="trow ${won?'lose':''} ${mine?'mine':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<span></span>'}<div class="tname">${rk}<button class="tlink" type="button" data-team="${esc(S.league)}|${esc(t.id||'')}|${esc(t.abbr||'')}|${esc(t.short||t.full||t.name||'')}" title="Team page"><b>${esc(t.short||t.full||t.name)}</b></button>${t.record?`<span class="rec">${esc(t.record)}</span>`:''}${isPick?'<span class="pk">Model pick</span>':''}${badge}</div><div class="score">${g.state==='pre'?dot:g.state==='in'?liveScore(t,g,side):esc(t.score??'')}</div></div>`;
 }
 function liveScore(t,g,side){
@@ -1292,8 +1294,11 @@ function valueHTML(lg,p){
   if(!valuePlay(p,lg)) return ''; const r=valueRec(lg), v=+p.vegas/100, odds='+'+Math.round(100*(1-v)/v);
   return `<div class="vp-note">\u{1F4B0} Best payout · <b>${esc(p.pick)} ~${odds}</b>${r.n>=5?` · ${esc(HLG[lg]||lg.toUpperCase())} underdog picks like this: ${r.w}\u2013${r.l}, est. <b>${r.roi>=0?'+':''}${Math.round(r.roi*100)}%</b> return`:''}</div>`;
 }
+const MY_PICKS_OFF=true;
 function actMenu(lg,g){
   if(g.state==='post') return '';
+  // Dec 4 2026: with the slip off, Multiview was the only thing in the ⋯ menu, so show it as a plain button
+  if(SLIP_OFF) return mvBtn(lg,g);
   const sb=slipBtn(lg,g), inMv=mvHas(lg,g.id), inSlip=!SLIP_OFF&&['away','home'].some(s=>slipHas(lg,g.id,s));
   const tags=`${inMv?'<span class="act-tag">\u25A6</span>':''}${inSlip?'<span class="act-tag">\u{1F3AB}</span>':''}`;
   const open=S.actOpen&&S.actOpen.has(lg+'|'+g.id);
