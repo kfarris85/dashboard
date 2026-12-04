@@ -1,3 +1,14 @@
+# Dashboard fixes: Dec 4, 2026 (build 2026-12-04-r3)
+
+Only `index.html` changed. Already uploaded to kfarris85/dashboard (main).
+
+1. **Picks that fail to load now say so.** If `data/picks.json` doesn't download, the board shows "Couldn't load model picks" (not "picks aren't in yet") and retries every 30 seconds.
+2. **Faster first load:** the page no longer loads the old `history.js` and `picks.js` (Nov 5 snapshots) before it appears. `data/picks.json` and `data/history.json` replace them. Both files stay on the site because `sw.js` still lists them.
+3. **Week label:** when ESPN and the picks sheet number the week differently (College FB: ESPN Week 14 = sheet "Week 15"), the header shows both, for example "Week 14 / sheet: Week 15".
+4. **Team names:** names ESPN squeezes into vowel-less stubs ("Jarvis Chrstn") now show the school's full name ("Jarvis Christian").
+
+Local only (not on GitHub): `server.ps1` handles up to 16 requests at once, so one slow ESPN call no longer stalls the dashboard when it runs from `Start Dashboard.bat`.
+
 # Dashboard round 3 + new menu: Dec 1, 2026
 
 Upload everything in this folder to kfarris85/dashboard (main), keeping the folder paths. It replaces `index.html`, both scripts and `season.yml`, and adds `sw.js`, `manifest.webmanifest` and the `icons` folder.
