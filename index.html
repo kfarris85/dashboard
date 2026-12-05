@@ -854,7 +854,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-05-r2';
+const BUILD='2026-12-05-r3';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1291,7 +1291,9 @@ function modelHTML(g,p){
   const rows=[];
   rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}`,res(r.su)]);
   // Spread & total moved to Details (Dec 2026): ~48-50% ATS and no totals edge in every backtest, so they are info only.
-  const L=modelLine(g,p);
+  // Hockey (Dec 5 2026): a points-style model line means nothing; show projected goals and the puck-line lean instead.
+  const L=S.league==='nhl'?null:modelLine(g,p);
+  if(S.league==='nhl'&&Array.isArray(p.proj)&&p.proj[0]!=null) rows.push(['Proj goals',`<b>${esc(g.away.abbr)} ${(+p.proj[0]).toFixed(1)} – ${esc(g.home.abbr)} ${(+p.proj[1]).toFixed(1)}</b>${p.spreadPick?` <span class="muted">· ${esc(p.spreadPick)} ${p.cover?p.cover+'%':''}</span>`:''}`,'']);
   if(L){ let delta='', big=false;
     if(L.diff!=null){ const d=Math.abs(L.diff); delta=d<0.05?'same as market':`${d.toFixed(1)} pt${d<0.95||d>=1.05?'s':''} toward ${esc(L.diff>0?L.home:L.away)}`; big=L.M*L.market<0; }
     rows.push(['Model line',`<b>${L.txt}</b>${delta?` <span class="muted delta">· ${delta}</span>`:''}`,'',big?'big':'']); }
