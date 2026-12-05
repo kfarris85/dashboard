@@ -1,0 +1,19 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NCAAB,2026-27,401924706,2026-12-04,5:00 PM,COLU,NHVN,am,2026-12-04 09:19,ESPN scoreboard,COLU,70.3,★,NHVN,9.5,,,3.8,hoopR-mbb-raw pickcenter,8.5,320,22.8,1.0,,✓,COLU 79–NHVN 64,✗
+NCAAB,2026-27,401911708,2026-12-04,5:00 PM,GRAM,TNST,am,2026-12-04 09:19,ESPN scoreboard,TNST,61.4,★,GRAM,7.5,,,4.4,hoopR-mbb-raw pickcenter,7.5,280,25.2,0.0,,=,GRAM 56–TNST 64,✗
+NCAAB,2026-27,401911314,2026-12-04,5:00 PM,BRWN,BRY,am,2026-12-04 09:19,ESPN scoreboard,BRY,60.8,,BRY,-2.5,,,0.4,hoopR-mbb-raw pickcenter,-1.5,-135,55.1,-1.0,,✗,BRWN 67–BRY 64,✗
+NCAAB,2026-27,401920925,2026-12-04,5:30 PM,MSM,NIA,am,2026-12-04 09:19,ESPN scoreboard,NIA,62.4,,NIA,-1.5,,,1.9,hoopR-mbb-raw pickcenter,-2.5,-135,55.1,1.0,,✓,MSM 64–NIA 71,✓
+NCAAB,2026-27,401909801,2026-12-04,6:00 PM,KSU,HALL,am,2026-12-04 09:19,ESPN scoreboard,HALL,86.4,★,HALL,-7.5,,,4.3,hoopR-mbb-raw pickcenter,-6.5,-340,74.1,-1.0,,✗,KSU 57–HALL 72,✓
+NCAAB,2026-27,401919763,2026-12-04,6:00 PM,LAF,FDU,am,2026-12-04 09:19,ESPN scoreboard,FDU,53.6,,FDU,1.5,,,2.5,hoopR-mbb-raw pickcenter,1.5,100,47.8,0.0,,=,LAF 74–FDU 78,✓
+NCAAB,2026-27,401920281,2026-12-04,6:00 PM,RID,CAN,am,2026-12-04 09:19,ESPN scoreboard,CAN,72.8,,CAN,-3.5,,,3.0,hoopR-mbb-raw pickcenter,-2.5,-148,57.2,-1.0,,✗,RID 70–CAN 59,✗
+NCAAB,2026-27,401920416,2026-12-04,6:00 PM,WAG,HPU,am,2026-12-04 09:19,ESPN scoreboard,HPU,96.9,★,WAG,26.5,,,6.5,hoopR-mbb-raw pickcenter,25.5,2500,3.7,1.0,,✓,WAG 46–HPU 79,✗
+NCAAB,2026-27,401921193,2026-12-04,6:00 PM,QUIN,IONA,am,2026-12-04 09:19,ESPN scoreboard,IONA,59.6,,QUIN,3.5,,,0.9,hoopR-mbb-raw pickcenter,3.5,145,39.1,0.0,,=,QUIN 82–IONA 86,✗
+NCAAB,2026-27,401924797,2026-12-04,6:00 PM,SHU,MRST,am,2026-12-04 09:19,ESPN scoreboard,MRST,70.3,,MRST,-2.5,,,3.3,hoopR-mbb-raw pickcenter,-2.5,-130,54.3,0.0,,=,SHU 63–MRST 54,✗
+NCAAB,2026-27,401924812,2026-12-04,6:00 PM,MRMK,SIE,am,2026-12-04 09:19,ESPN scoreboard,SIE,68.5,,SIE,-4.5,,,0.6,hoopR-mbb-raw pickcenter,-4.5,-192,63.1,0.0,,=,MRMK 75–SIE 78,✗
+NCAAB,2026-27,401909569,2026-12-04,6:00 PM,HARV,DUKE,am,2026-12-04 09:19,ESPN scoreboard,DUKE,99.4,★,HARV,31.5,,,4.5,hoopR-mbb-raw pickcenter,32.5,,,-1.0,,✗,HARV 46–DUKE 78,✗
+NCAAB,2026-27,401913532,2026-12-04,6:00 PM,CONN,ILL,am,2026-12-04 09:19,ESPN scoreboard,ILL,83.5,,ILL,-4.5,,,5.9,hoopR-mbb-raw pickcenter,-4.5,-192,63.1,0.0,,=,CONN 68–ILL 90,✓
+NCAAB,2026-27,401924765,2026-12-04,6:00 PM,MAN,FAIR,am,2026-12-04 09:19,ESPN scoreboard,FAIR,78.3,★,FAIR,-7.5,,,0.9,hoopR-mbb-raw pickcenter,-7.5,-360,75.1,0.0,,=,MAN 70–FAIR 81,✓
+NCAAB,2026-27,401925832,2026-12-04,7:00 PM,BRAD,UNT,am,2026-12-04 09:19,ESPN scoreboard,UNT,77.7,★,BRAD,8.5,,,0.4,hoopR-mbb-raw pickcenter,8.5,320,22.8,0.0,,=,BRAD 49–UNT 76,✗
+NCAAB,2026-27,401921099,2026-12-04,7:00 PM,SHSU,RICE,am,2026-12-04 09:19,ESPN scoreboard,RICE,52.7,,RICE,1.5,,,2.2,hoopR-mbb-raw pickcenter,1.5,-105,48.9,0.0,,=,SHSU 71–RICE 79,✓
+NCAAB,2026-27,401925899,2026-12-04,7:30 PM,FAMU,NORF,am,2026-12-04 09:19,ESPN scoreboard,NORF,65.4,★,FAMU,7.5,,,3.3,hoopR-mbb-raw pickcenter,8.5,270,25.9,-1.0,,✗,FAMU 59–NORF 70,✗
+NCAAB,2026-27,401917557,2026-12-04,9:00 PM,HAW,LMU,am,2026-12-04 09:19,ESPN scoreboard,LMU,69.7,,LMU,-3.5,,,2.0,hoopR-mbb-raw pickcenter,-3.5,-166,60.0,0.0,,=,HAW 61–LMU 56,✗
