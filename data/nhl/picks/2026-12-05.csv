@@ -1,0 +1,13 @@
+Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
+401892859,2026-12-05,12:00 PM,DET,BOS,2.82,3.13,BOS,56,Lean,140,-166,60,,BOS -1.5,DET +1.5,69,5.96,5.5,Over,55,power #13 vs #23; model goals 2.8–3.1; home ice
+401892860,2026-12-05,12:00 PM,FLA,MTL,3.01,2.95,FLA,51,Toss-up,-108,-112,50,,MTL -1.5,FLA +1.5,74,5.96,5.5,Over,55,power #15 vs #8; model goals 3.0–3.0; road team
+401892861,2026-12-05,1:00 PM,CBJ,NSH,2.97,3.17,NSH,54,Toss-up,110,-130,54,,NSH -1.5,CBJ +1.5,70,6.14,6.5,Under,42,power #16 vs #20; model goals 3.0–3.2; home ice
+401892862,2026-12-05,2:00 PM,NJ,PIT,3.61,3.15,NJ,58,Lean,-148,124,57,,NJ -1.5,PIT +1.5,78,6.75,6.5,Over,51,power #18 vs #3; model goals 3.6–3.1; road team
+401892863,2026-12-05,2:30 PM,WSH,CGY,3.45,2.91,WSH,59,Lean,-162,136,59,,WSH -1.5,CGY +1.5,80,6.36,6.5,Under,45,power #29 vs #10; model goals 3.5–2.9; road team
+401892864,2026-12-05,6:00 PM,TB,OTT,2.99,3.0,OTT,50,Toss-up,105,-125,53,,OTT -1.5,TB +1.5,73,5.99,5.5,Over,55,power #7 vs #5; model goals 3.0–3.0; home ice
+401892865,2026-12-05,6:00 PM,COL,NYR,3.56,2.77,COL,64,Solid,-148,124,57,,COL -1.5,NYR +1.5,82,6.32,6.5,Under,45,power #22 vs #2; model goals 3.6–2.8; road team
+401892866,2026-12-05,6:00 PM,TOR,CAR,2.46,4.24,CAR,78,Strong,240,-298,72,★,CAR -1.5,CAR -1.5,54,6.7,6.5,Over,50,power #1 vs #27; model goals 2.5–4.2; home ice
+401892867,2026-12-05,6:00 PM,WPG,VGK,2.84,3.43,VGK,60,Solid,136,-162,59,,VGK -1.5,WPG +1.5,65,6.27,6.5,Under,44,power #6 vs #21; model goals 2.8–3.4; home ice
+401892868,2026-12-05,7:00 PM,PHI,MIN,2.59,3.36,MIN,64,Solid,180,-218,66,★,MIN -1.5,PHI +1.5,62,5.95,6.5,Under,39,power #4 vs #26; model goals 2.6–3.4; home ice
+401892869,2026-12-05,9:00 PM,UTA,LA,3.22,3.09,UTA,52,Toss-up,-105,-115,49,,LA -1.5,UTA +1.5,75,6.32,6.5,Under,44,power #25 vs #12; model goals 3.2–3.1; road team; Vegas favors LA — lower confidence
+401892870,2026-12-05,9:00 PM,DAL,VAN,3.54,2.48,DAL,69,Strong,-375,295,76,★,DAL -1.5,VAN +1.5,86,6.02,6.5,Under,40,power #32 vs #9; model goals 3.5–2.5; road team
