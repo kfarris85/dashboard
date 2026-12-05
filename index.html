@@ -523,6 +523,9 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 .brand h1{cursor:pointer}
 .home{display:grid;gap:14px;padding-block:14px 8px}
 .hm-hero{display:flex;justify-content:space-between;gap:12px;align-items:end}
+.hm-sbtn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:600 13px/1 var(--f-body);text-decoration:none;white-space:nowrap}
+.hm-sbtn:hover{border-color:var(--accent)}
+a.tab{text-decoration:none;color:inherit}
 .hm-date{font:700 26px/1.05 var(--f-display);letter-spacing:.02em;text-transform:uppercase}
 .hm-sum{font-size:14px;color:var(--muted);margin-top:4px} .hm-sum b{color:var(--ink)} .hm-livet{color:var(--live)!important}
 .hm-sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -859,7 +862,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-05-k2';
+const BUILD='2026-12-05-sb1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -2429,6 +2432,7 @@ function menuHTML(){
     +item('match','⚔','Matchup','Any two teams')
     +item('props','◎','Player props','Game logs vs a prop line')
     +item('parlay','\u{1F9FE}','Parlay builder','ML, spreads, totals & props',S.pb&&S.pb.legs.length?` <span class="mvn">${S.pb.legs.length}</span>`:'')
+    +`<a class="tab hist-tab" role="tab" href="https://kfarris85.github.io/streak-board/" target="_blank" rel="noopener"><span class="mi">\u{1F525}</span><span class="ml">Streak board ↗</span><span class="ms">Player prop streaks · opens in a new tab</span></a>`
     +grp('Season','the bigger picture')
     +item('odds','\u{1F4C8}','Season odds','Playoffs, seeds, titles')
     +item('bracket','\u{1F3C6}','Brackets','CFP & March Madness')
@@ -4622,7 +4626,7 @@ function renderHome(){
   const first=!!S.home.t&&!S.homeShown; if(S.home.t) S.homeShown=true; // fade in once, not on every refresh
   el.innerHTML=`<div class="home${first?' first':''}">
   <div class="hm-hero"><div><div class="hm-date">${esc(now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))}</div>
-    <div class="hm-sum">${S.home.t?`${todays.length} game${todays.length===1?'':'s'} today across the sports${live.length?` · <b class="hm-livet">${live.length} live now</b>`:''}${stars.length?` · <b>${stars.length} ★ pick${stars.length===1?'':'s'}</b>`:''}`:'Loading…'}</div></div></div>
+    <div class="hm-sum">${S.home.t?`${todays.length} game${todays.length===1?'':'s'} today across the sports${live.length?` · <b class="hm-livet">${live.length} live now</b>`:''}${stars.length?` · <b>${stars.length} ★ pick${stars.length===1?'':'s'}</b>`:''}`:'Loading…'}</div></div><a class="hm-sbtn" href="https://kfarris85.github.io/streak-board/" target="_blank" rel="noopener">\u{1F525} Streak board ↗</a></div>
   ${sports}
   ${live.length?sec('\u{1F534} Live now','',list(live.sort((a,b)=>a.g.date-b.g.date),6,'')):''}
   ${sec('★ Today’s best picks',stars.length?'tap a game to open it':'',stars.length?list(stars,8,`<button class="hm-more" type="button" data-l="stars">See all ★ picks →</button>`):(loading||'<p class="muted">No ★ picks today yet. College hoops picks post around 9:30–10:30 AM.</p>'))}
