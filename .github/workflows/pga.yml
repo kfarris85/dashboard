@@ -1,0 +1,61 @@
+name: PGA Model
+
+# Built Dec 5, 2026. Runs entirely on GitHub (no Claude, no Drive files).
+# Player skills from golfastr's hole-by-hole release files (full fields, refreshed daily from ESPN), this week's
+# field and live scores from ESPN -> simulated win / top-5 / top-10 / top-20 / make-cut odds in data/pga/odds.json.
+# Backtest (walk-forward, holdout 2025 + 2026 events): data/pga/backtest.json.
+on:
+  schedule:
+    - cron: '23 0 * * 4'                 # Wed 6:23 PM CT: pre-tournament odds (field set)
+    - cron: '23 14,16,18,20,22 * * 0,4,5,6'   # Thu-Sun 8 AM - 4 PM CT, every 2 hours (live)
+    - cron: '23 0,2 * * 1,5,6,0'         # Thu-Sun evenings 6 and 8 PM CT
+    - cron: '23 15 * * 1,2'              # Mon/Tue morning: Monday finishes + grading
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pga
+  cancel-in-progress: false
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pandas numpy pyarrow pyreadr
+      - name: golfastr data (hole-by-hole + schedules, this year and the two before)
+        run: |
+          mkdir -p "$RUNNER_TEMP/golf"; y=$(date -u +%Y)
+          for yr in $((y-2)) $((y-1)) $y; do
+            curl -sfL -o "$RUNNER_TEMP/golf/holes_$yr.rds" "https://github.com/array-carpenter/golfastr/releases/download/holes/holes_$yr.rds" || echo "no holes $yr"
+            curl -sfL -o "$RUNNER_TEMP/golf/sched_$yr.rds" "https://github.com/array-carpenter/golfastr/releases/download/schedules/schedule_$yr.rds" || echo "no schedule $yr"
+          done
+          ls -la "$RUNNER_TEMP/golf"
+      - name: Run model
+        run: python3 -I scripts/pga_daily.py . "$RUNNER_TEMP/golf"
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pga
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "PGA model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
+      - name: Phone alert if this run failed
+        if: failure()
+        run: |
+          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
+            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

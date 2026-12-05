@@ -127,6 +127,11 @@ a{color:var(--home)}
 .s-in .status{color:var(--live)}
 /* Dec 5 2026 PGA leaderboard */
 .pg-board{display:grid;gap:4px}
+.pg-board.odds .pg-row{grid-template-columns:40px minmax(0,1fr) 52px 58px 64px auto}
+.pg-od{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:700 13px/1 var(--f-mono)} .pg-od small{font:500 10px/1 var(--f-body);color:var(--muted);white-space:nowrap}
+.pg-head .pg-od{font:inherit}
+.pg-fav{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--panel)}
+.pg-favs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px} .pg-favs b{font-weight:700}
 .pg-row{display:grid;grid-template-columns:40px minmax(0,1fr) 52px 62px auto;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 10px;font:inherit;color:inherit;cursor:pointer}
 .pg-row.lead{border-color:var(--good)} .pg-row.open{border-color:var(--accent)}
 .pg-head{background:none;border:0;cursor:default;padding-block:2px;font:700 10.5px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -144,7 +149,7 @@ a{color:var(--home)}
 .pg-h.bir{border-color:var(--bad);border-radius:50%} .pg-h.eag{border:2px solid var(--bad);border-radius:50%}
 .pg-h.bog{border-color:var(--ink);border-radius:2px} .pg-h.dbl{border:2px solid var(--ink);border-radius:2px}
 .pg-live{color:var(--live);font-weight:700}
-@media (max-width:520px){ .pg-rd{display:none} .pg-row{grid-template-columns:36px minmax(0,1fr) 48px 58px} }
+@media (max-width:520px){ .pg-rd{display:none} .pg-row{grid-template-columns:36px minmax(0,1fr) 48px 58px} .pg-board.odds .pg-row{grid-template-columns:32px minmax(0,1fr) 44px 50px 60px} }
 /* Dec 4 2026 live scorebug */
 .s-in .status{display:flex;align-items:baseline;gap:8px}
 .lv-clk{font:700 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--live)}
@@ -854,7 +859,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-05-r3';
+const BUILD='2026-12-05-r4';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -5028,6 +5033,7 @@ function renderStars(){
 const PGA_SB=API+'golf/pga/scoreboard';
 async function loadPGA(){
   if(S.pgFlight) return; S.pgFlight=true; const tok=S.token; S.pgBusy=!S.pga; if(S.league==='pga') renderPGA();
+  fetch('data/pga/odds.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(o=>{ if(o){ S.pgOdds=o; if(S.league==='pga') renderPGA(); } }).catch(()=>{});
   try{ S.pga=await getJSON(PGA_SB,15000); S.pgErr=null; }catch(e){ S.pgErr=S.pga?'Couldn’t refresh from ESPN — showing the last update.':'Can’t reach ESPN for the leaderboard right now.'; }
   finally{ S.pgFlight=false; S.pgBusy=false; S.pgLast=Date.now(); }
   if(tok!==S.token||S.league!=='pga') return; renderPGA();
@@ -5050,7 +5056,8 @@ function pgaRows(ev){
   return {rows,per,status:c.status||{}};
 }
 function pgaCard(r,i){
-  const open=S.pgOpen===r.id;
+  const open=S.pgOpen===r.id; const O=S.pgOdds&&S.pgOdds._ok&&S.pgOdds.players[r.id];
+  const pc=v=>v==null?'—':v>=99.5?'>99%':v<0.5&&v>0?'<1%':Math.round(v)+'%';
   let card='';
   if(open&&r.holes.length){ let prev=0;
     card=`<div class="pg-card"><div class="pg-hd">Round ${r.per} · hole by hole</div><div class="pg-holes">${r.holes.map((h,k)=>{ const cum=toPar(h.scoreType&&h.scoreType.displayValue); const d=cum==null?null:cum-prev; if(cum!=null) prev=cum;
@@ -5058,9 +5065,10 @@ function pgaCard(r,i){
       <p class="sub muted" style="margin:6px 0 0">Circle = birdie or better · square = bogey or worse</p></div>`; }
   else if(open) card=`<div class="pg-card muted">No holes played yet this round.</div>`;
   return `<button class="pg-row${i===0?' lead':''}${open?' open':''}" type="button" data-pg="${esc(r.id)}"><span class="pg-pos">${esc(r.pos)}</span>
-    <span class="pg-nm">${r.flag?`<img src="${esc(r.flag)}" alt="" loading="lazy">`:''}<b>${esc(r.name)}</b></span>
+    <span class="pg-nm">${r.flag?`<img src="${esc(r.flag)}" alt="" loading="lazy">`:''}<b>${esc(S.pgOdds&&S.pgOdds._ok&&innerWidth<520&&r.short?r.short:r.name)}</b></span>
     <span class="pg-tot ${r.tot<0?'under':r.tot>0?'over':''}">${parTxt(r.tot)}</span>
     <span class="pg-td">${r.thru?`${parTxt(r.today)}<small>${r.thru==='F'?'F':'thru '+r.thru}</small>`:'<small>—</small>'}</span>
+    ${S.pgOdds&&S.pgOdds._ok?`<span class="pg-od">${O?`<b>${pc(O.win)}</b><small>${pc(O.top10)} top 10</small>`:'<small>—</small>'}</span>`:''}
     <span class="pg-rd">${r.rounds.map(v=>`<i>${v??''}</i>`).join('')}</span></button>${card}`;
 }
 function renderPGA(){
@@ -5070,13 +5078,17 @@ function renderPGA(){
   if(!ev){ const cal=((D.leagues||[])[0]||{}).calendar||[]; const nx=cal.find(c=>new Date(c.endDate)>new Date());
     el.innerHTML=`<div class="empty" style="margin-top:14px">No PGA Tour event this week.${nx?` Next: <b>${esc(nx.label)}</b>, ${new Date(nx.startDate).toLocaleDateString([], {month:'short',day:'numeric'})}.`:''}</div>`; return; }
   const {rows,status}=pgaRows(ev); const t=status.type||{}; const live=t.state==='in';
+  const OD=S.pgOdds; if(OD) OD._ok=String(OD.event_id)===String(ev.id);
+  const favs=OD&&OD._ok?Object.entries(OD.players).sort((a,b)=>b[1].win-a[1].win).slice(0,5):[];
+  const oddsBox=favs.length?`<div class="pg-fav"><div class="pg-hd">Model odds to win${OD.live?' · live':' · before round 1'}</div><div class="pg-favs">${favs.map(([id,v])=>`<span><b>${esc(v.name.split(' ').slice(-1)[0])}</b> ${v.win>=1?Math.round(v.win):'<1'}%</span>`).join('')}</div>
+    <p class="sub muted" style="margin:6px 0 0">10,000+ simulations of the rest of the tournament from each player's strokes-vs-field rating${OD.updated?` · run ${new Date(OD.updated).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:''}.</p></div>`:'';
   const tv=((ev.competitions||[])[0]||{}).broadcasts||[]; const nets=[...new Set(tv.flatMap(b=>b.names||[]))].join(', ');
   const d1=new Date(ev.date), d2=new Date(ev.endDate||ev.date);
   el.innerHTML=`<div class="day-head"><span class="day-name">${esc(ev.name)}</span><span class="day-meta">${d1.toLocaleDateString([], {month:'short',day:'numeric'})}–${d2.toLocaleDateString([], {month:'short',day:'numeric'})}</span></div>
   <p class="sub" style="margin:-4px 2px 10px">${live?'<span class="pg-live">Live</span> ':''}${esc(t.detail||t.description||'')}${nets?` · ${esc(nets)}`:''} · ${rows.length} players${S.pgErr?` · <span class="muted">${esc(S.pgErr)}</span>`:''}</p>
-  <div class="pg-board"><div class="pg-row pg-head"><span class="pg-pos">Pos</span><span class="pg-nm">Player</span><span class="pg-tot">Total</span><span class="pg-td">Today</span><span class="pg-rd"><i>R1</i><i>R2</i><i>R3</i><i>R4</i></span></div>
+  ${oddsBox}<div class="pg-board${OD&&OD._ok?' odds':''}"><div class="pg-row pg-head"><span class="pg-pos">Pos</span><span class="pg-nm">Player</span><span class="pg-tot">Total</span><span class="pg-td">Today</span>${OD&&OD._ok?'<span class="pg-od">Win</span>':''}<span class="pg-rd"><i>R1</i><i>R2</i><i>R3</i><i>R4</i></span></div>
   ${rows.map(pgaCard).join('')}</div>
-  <p class="sub muted" style="margin:10px 2px 24px">Tap a player for the hole-by-hole card. Updates every 45 seconds during play. No golf model yet — scores only.</p>`;
+  <p class="sub muted" style="margin:10px 2px 24px">Tap a player for the hole-by-hole card. Scores update every 45 seconds; model odds every 2 hours during play. Backtest on 93 events (2025–26): calibrated for top-10 and win odds, but not yet compared with sportsbook odds — informational, not betting advice.</p>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(!b) return; S.pgOpen=S.pgOpen===b.dataset.pg?null:b.dataset.pg; renderPGA(); });
 const UFC_SB=API+'mma/ufc/scoreboard';

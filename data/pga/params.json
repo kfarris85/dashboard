@@ -1,0 +1,9 @@
+{
+ "half_life": 180.0,
+ "k": 4.0,
+ "prior": -1.0,
+ "sigma": 3.0,
+ "week_sd": 0.5,
+ "iters": 3,
+ "stretch": 1.0
+}
