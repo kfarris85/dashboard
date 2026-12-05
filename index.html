@@ -859,7 +859,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-05-r4';
+const BUILD='2026-12-05-k2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1019,6 +1019,7 @@ function mlLineHTML(g,p){
 function mlBadge(p){ return mlRec(p)&&mlRec(p).odds?'<span class="mv good" title="Real sportsbook line available in details">📡 Live line</span>':''; }
 /* ---------- data loads ---------- */
 async function loadBoard(){
+  loadKalshi();   // refreshes at most every 3 min
   if(!LEAGUES[S.league]) return;
   const tok=++S.token; const L=LEAGUES[S.league]; const q=new URLSearchParams(L.params||{});
   if(L.nav==='day'){ if(!S.date) S.date=ymd(new Date()); q.set('dates',S.date); }
@@ -1302,7 +1303,9 @@ function modelHTML(g,p){
   if(L){ let delta='', big=false;
     if(L.diff!=null){ const d=Math.abs(L.diff); delta=d<0.05?'same as market':`${d.toFixed(1)} pt${d<0.95||d>=1.05?'s':''} toward ${esc(L.diff>0?L.home:L.away)}`; big=L.M*L.market<0; }
     rows.push(['Model line',`<b>${L.txt}</b>${delta?` <span class="muted delta">· ${delta}</span>`:''}`,'',big?'big':'']); }
-  if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']);
+  { const kp=kalshiPickPct(g,p);   // Kalshi replaces the Vegas number on the card when Kalshi lists the game
+    if(kp!=null) rows.push(['Kalshi',`${kp}% on pick${p.agrees===false?' · <span class="dis">Model disagrees with Vegas</span>':''}`,'']);
+    else if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']); }
   return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Best pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
   <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p)+valueHTML(S.league,p)+upsetPickHTML(g,p):missShortHTML(g,p)}${moveHTML(g,p)}</div>`;
 }
@@ -1476,10 +1479,42 @@ function liveStripHTML(g){
   }
   return bits.length?`<div class="lv-strip">${bits.join('')}</div>`:'';
 }
+/* ---------- Kalshi prices on the cards (Dec 5 2026; display only - picks and ★ still use Vegas) ----------
+   data/kalshi.json is refreshed every 15 min by the Live Lines & Alerts job (scripts/kalshi_feed.py). */
+async function loadKalshi(force){
+  if(!force&&S.kalAt&&Date.now()-S.kalAt<180000) return; S.kalAt=Date.now();
+  try{ const r=await fetch('data/kalshi.json',{cache:'no-cache'}); if(r.ok){ const j=await r.json(); if(j&&j.games){ const ch=!S.kal||S.kal.updated!==j.updated; S.kal=j; S.kalIx={}; if(ch&&LEAGUES[S.league]&&S.events&&S.events.length) render(); } } }catch(e){}
+}
+const K2E={GSW:'GS',SAS:'SA',NOP:'NO',NYK:'NY',UTA:'UTAH',WAS:'WSH',LAK:'LA',NJD:'NJ',SJS:'SJ',TBL:'TB',KCC:'KC',NOS:'NO',NEP:'NE',GBP:'GB',SFO:'SF',TBB:'TB',LVR:'LV',JAC:'JAX'};
+const K_ALIAS={'University at Albany':'UAlbany','USC Upstate':'South Carolina Upstate','Miami (FL)':'Miami','Miami (OH)':'Miami (OH)'};
+function kTeamIs(k,t){
+  if(!k||!t) return false; const c=k.c||'';
+  if(t.abbr&&(nrm(c)===nrm(t.abbr)||nrm(K2E[c]||'')===nrm(t.abbr))&&c.length>=2) return true;
+  const n=K_ALIAS[k.n]||String(k.n||''); if(teamIs(n,t)||teamIs(n.replace(/\bSt\.$/,'State'),t)||teamIs(n.replace(/\bSt\.\s*$/,'State').trim(),t)) return true;
+  const m=/^(.*\S)\s+([A-Z])$/.exec(n);   // "Los Angeles L", "New York R"
+  return !!(m&&nrm(m[1])===nrm(t.loc)&&String(t.name||'').toUpperCase().startsWith(m[2]));
+}
+function kalshiFor(g,lg){
+  lg=lg||S.league; const L=S.kal&&S.kal.games&&S.kal.games[lg]; if(!L||!L.length||!g||!g.date) return null;
+  const ck=lg+'|'+g.id; S.kalIx=S.kalIx||{}; if(ck in S.kalIx) return S.kalIx[ck];
+  const d=etYmd(g.date), ds=[d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)];
+  let hit=null;
+  for(const k of L){ if(!ds.includes(k.d)) continue;
+    if(kTeamIs(k.a,g.away)&&kTeamIs(k.h,g.home)){ hit={pa:k.pa,ph:k.ph,pd:k.pd,sp:k.sp,tot:k.tot}; break; }
+    if(kTeamIs(k.a,g.home)&&kTeamIs(k.h,g.away)){ hit={pa:k.ph,ph:k.pa,pd:k.pd,sp:k.sp,tot:k.tot}; break; } }
+  if(hit&&hit.sp){ const t=kTeamIs(hit.sp,g.home)?g.home:kTeamIs(hit.sp,g.away)?g.away:null; hit.spTeam=t?t.abbr:(hit.sp.c||hit.sp.n); }
+  S.kalIx[ck]=hit; return hit;
+}
+function kalshiPickPct(g,p,lg){ const k=kalshiFor(g,lg); if(!k||!p) return null; const s=sideOf(p.pick,g); const v=s==='home'?k.ph:s==='away'?k.pa:null; return v==null?null:Math.round(v); }
+function kalshiLine(g,lg){
+  const k=kalshiFor(g,lg); if(!k) return '';
+  const fav=k.ph!=null&&k.pa!=null?(k.ph>=k.pa?g.home:g.away):null, fp=fav?Math.round(Math.max(k.ph,k.pa)):null;
+  return ['Kalshi '+(fav?`${fav.abbr} ${fp}%`:'')+(k.pd!=null?` · draw ${Math.round(k.pd)}%`:''),k.sp?`${k.spTeam} -${k.sp.x}`:'',k.tot?`O/U ${k.tot.x}`:''].filter(Boolean).join(' · ');
+}
 function card(g){
   const p=findPick(g); const open=S.open.has(g.id); const o=g.odds||{};
   const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?liveClock(g):g.detail;
-  const line=[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
+  const line=kalshiLine(g)||[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
   const top=g.state!=='post'&&topPlay(p), val=g.state!=='post'&&!top&&valuePlay(p,S.league);
   return `<article class="game s-${g.state}${top?' top':''}${val?' val':''}" data-id="${g.id}">
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
@@ -2237,6 +2272,7 @@ async function loadData(){
   const get=u=>fetch(u,{cache:'no-cache'}) /* revalidate with ETag: only changed files re-download */.then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ S.dataFail.delete(u); return j; }).catch(e=>{ S.dataFail.add(u); console.warn('Could not load '+u,e); return null; });
   const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json')]);
   if(uh&&Array.isArray(uh.rows)){ S.ufcHist=uh; S.hRows=null; S._heatRows=null; }
+  loadKalshi();
   { const [ln,ij,ps]=await Promise.all([get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json')]);
     if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; }
   if(nr&&nr.teams) S.nflRanks=nr; if(br&&br.teams) S.nbaRanks=br; if(cr&&cr.teams) S.cfbRanks=cr; if(kr&&kr.teams) S.cbbRanks=kr;
@@ -2865,7 +2901,9 @@ function openView(){ if(S.league==='home'){ loadHome(); return; } if(S.league===
 function homeSpreadFrom(txt,g){
   txt=String(txt||'').trim(); if(!txt) return null; if(/^(even|pk|pick)/i.test(txt)) return 0;
   const m=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(txt); if(!m) return null;
-  const s=sideOf(m[1],g); if(!s) return null; const n=parseFloat(m[2]); return s==='home'?n:-n;
+  const s=sideOf(m[1],g); if(!s) return null; const n=parseFloat(m[2]);
+  if(Math.abs(n)>=60) return null;   // hockey/soccer: ESPN's "details" is a moneyline (BOS -166), not a spread
+  return s==='home'?n:-n;
 }
 function lineMove(g,p){
   const o=g.odds||{}; const out={};
@@ -3166,7 +3204,7 @@ function mvTile(x){
   const savedLg=S.league; S.league=x.lg;
   const p=findPick(g,x.lg); const o=g.odds||{};
   const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?'Live'+(g.detail?' \u00b7 '+g.detail:''):g.detail;
-  const line=[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
+  const line=kalshiLine(g,x.lg)||[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
   const head=`<div class="g-top"><span class="status">${esc(status)}</span><span class="g-tr"><span class="mv-lg">${esc(HLG[x.lg]||x.lg)}</span>${g.tv?`<span class="muted">${esc(g.tv)}</span>`:''}<button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button></span></div>`;
   const html=`<article class="game mv-tile s-${g.state}${g.state!=='post'&&topPlay(p)?' top':g.state!=='post'&&valuePlay(p,x.lg)?' val':''}" data-mvid="${x.id}">
     ${head}
@@ -3195,7 +3233,7 @@ function mvRow(x){
     if(g.state==='in'){ const sw=sweat(g,p);
       m=sw?`<b>${pk}</b> ${Math.round(sw.wp*100)}%<div class="bar"><i class="${sw.cls}" style="width:${Math.round(sw.wp*100)}%"></i></div><span class="sub2">${esc(sw.lab)}</span>`:`<b>${pk}</b> ${p.win}%<div class="bar"><i style="width:${p.win}%"></i></div>`; }
     else if(g.state==='post'){ const r=grade(g,p).su; m=`<b>${pk}</b> ${p.win}%<span class="sub2"><span class="res ${r||''}">${r==='win'?'✓ Hit':r==='loss'?'✗ Miss':r==='push'?'Push':''}</span></span>`; }
-    else { const o=g.odds||{}; m=`<b>${pk}</b> ${p.win}%${p.best?' ★':''}<div class="bar"><i style="width:${p.win}%"></i></div><span class="sub2">${esc((o.details&&o.details!=='EVEN'?'Line '+o.details:'')||(p.vegas!=null?'Vegas '+p.vegas+'%':''))}</span>`; }
+    else { const o=g.odds||{}; m=`<b>${pk}</b> ${p.win}%${p.best?' ★':''}<div class="bar"><i style="width:${p.win}%"></i></div><span class="sub2">${esc(kalshiLine(g,x.lg).split(' · ').slice(1).join(' · ')||(o.details&&o.details!=='EVEN'?'Line '+o.details:'')||(p.vegas!=null?'Vegas '+p.vegas+'%':''))}</span>`; }
   } else { const o=g.odds||{}; m=`<span class="sub2">${esc(o.details||'No model pick')}</span>`; }
   const cls=`mvr s-${g.state}${g.state!=='post'&&topPlay(p)?' top':g.state!=='post'&&valuePlay(p,x.lg)?' val':''}`;
   S.league=savedLg;
@@ -3336,7 +3374,7 @@ function parseLine(txt,g){
   const t=String(txt||'').trim(); if(!t) return null;
   if(/^(pk|pick|even)$/i.test(t)) return 0;
   const m=t.match(/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/); if(!m) return null;
-  const n=parseFloat(m[2]); if(isNaN(n)) return null;
+  const n=parseFloat(m[2]); if(isNaN(n)||Math.abs(n)>=60) return null;   // a moneyline (hockey/soccer "BOS -166"), not a spread
   const sd=sideOf(m[1],g); if(!sd) return null;
   return sd==='home'?-n:n;
 }
