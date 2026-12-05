@@ -571,6 +571,7 @@ def grade_all():
             write_csv(os.path.join(OUT, 'clv', f'results_{tag}.csv'), res, CLV_RES)
             clv_done += res
             log(f'CLV graded {tag}: {len(res)} rows')
+    os.makedirs(OUT, exist_ok=True)
     json.dump(L, open(os.path.join(OUT, 'record.json'), 'w'), ensure_ascii=False, indent=1)
     try:
         a, u = tracker_upsert(graded, clv_done)
