@@ -7,6 +7,15 @@ on:
   schedule:
     - cron: '40 11 * * *'
   workflow_dispatch:
+    inputs:
+      league:
+        description: 'Only this league (nba, nfl, cfb, cbb); blank = all'
+        required: false
+        default: ''
+      max_new:
+        description: 'Most new box scores to read per league'
+        required: false
+        default: '600'
 
 permissions:
   contents: write
@@ -18,19 +27,22 @@ concurrency:
 jobs:
   splits:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Build defense-vs-position and who-played files
-        run: python3 -I scripts/player_splits.py . || echo "SPLITS_FAILED=1" >> "$GITHUB_ENV"
+        env:
+          LG: ${{ github.event.inputs.league }}
+          MAXN: ${{ github.event.inputs.max_new }}
+        run: python3 -I scripts/player_splits.py . ${LG:+--league $LG} --max-new ${MAXN:-600} || echo "SPLITS_FAILED=1" >> "$GITHUB_ENV"
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/nba_dvp.json data/nfl_dvp.json data/nba_played.json data/nfl_played.json data/nba_box_cache.json data/nfl_box_cache.json 2>/dev/null || true
+          git add data/*_dvp.json data/*_played.json data/*_box_cache.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Player splits ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
