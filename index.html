@@ -125,6 +125,26 @@ a{color:var(--home)}
 .g-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 .status{font:700 13px/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
 .s-in .status{color:var(--live)}
+/* Dec 5 2026 PGA leaderboard */
+.pg-board{display:grid;gap:4px}
+.pg-row{display:grid;grid-template-columns:40px minmax(0,1fr) 52px 62px auto;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 10px;font:inherit;color:inherit;cursor:pointer}
+.pg-row.lead{border-color:var(--good)} .pg-row.open{border-color:var(--accent)}
+.pg-head{background:none;border:0;cursor:default;padding-block:2px;font:700 10.5px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pg-pos{font:700 13px/1 var(--f-mono);color:var(--muted)}
+.pg-nm{display:flex;align-items:center;gap:7px;min-width:0} .pg-nm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-nm img{width:18px;height:12px;object-fit:cover;border-radius:2px;flex:none}
+.pg-tot{font:700 17px/1 var(--f-mono);text-align:right} .pg-tot.under{color:var(--bad)} .pg-head .pg-tot{font:inherit}
+.pg-td{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:600 13px/1 var(--f-mono)} .pg-td small{font:500 10.5px/1 var(--f-body);color:var(--muted)}
+.pg-rd{display:flex;gap:2px} .pg-rd i{font:500 12px/1 var(--f-mono);font-style:normal;color:var(--muted);width:22px;text-align:center}
+.pg-card{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin-top:-6px;padding:10px;background:var(--panel)}
+.pg-hd{font:700 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pg-holes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.pg-h{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 13px/1 var(--f-mono);padding:4px 0;border:1px solid transparent}
+.pg-h i{font:500 9.5px/1 var(--f-body);font-style:normal;color:var(--muted)}
+.pg-h.bir{border-color:var(--bad);border-radius:50%} .pg-h.eag{border:2px solid var(--bad);border-radius:50%}
+.pg-h.bog{border-color:var(--ink);border-radius:2px} .pg-h.dbl{border:2px solid var(--ink);border-radius:2px}
+.pg-live{color:var(--live);font-weight:700}
+@media (max-width:520px){ .pg-rd{display:none} .pg-row{grid-template-columns:36px minmax(0,1fr) 48px 58px} }
 /* Dec 4 2026 live scorebug */
 .s-in .status{display:flex;align-items:baseline;gap:8px}
 .lv-clk{font:700 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--live)}
@@ -834,7 +854,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-tk1';
+const BUILD='2026-12-05-r1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -875,13 +895,17 @@ const LEAGUES={
   cfb:{label:'College FB',path:'football/college-football',web:'college-football',nav:'week',wx:true,params:{groups:'80',limit:'400'},stats:['totalYards','netPassingYards','rushingYards','firstDowns','thirdDownEff','turnovers','totalPenaltiesYards','possessionTime']},
   nba:{label:'NBA',path:'basketball/nba',web:'nba',nav:'day',wx:false,stats:['fieldGoalsMade-fieldGoalsAttempted','fieldGoalPct','threePointFieldGoalsMade-threePointFieldGoalsAttempted','threePointFieldGoalPct','totalRebounds','assists','turnovers','steals','blocks']},
   cbb:{label:'College BB',path:'basketball/mens-college-basketball',web:'mens-college-basketball',nav:'day',wx:false,params:{groups:'50',limit:'400'},stats:['fieldGoalsMade-fieldGoalsAttempted','fieldGoalPct','threePointFieldGoalsMade-threePointFieldGoalsAttempted','threePointFieldGoalPct','totalRebounds','assists','turnovers','steals','blocks']},
-  mlb:{label:'MLB',path:'baseball/mlb',web:'mlb',nav:'day',wx:true,stats:['hits','runs','errors','homeRuns','strikeouts','walks']}
+  mlb:{label:'MLB',path:'baseball/mlb',web:'mlb',nav:'day',wx:true,stats:['hits','runs','errors','homeRuns','strikeouts','walks']},
+  // Dec 5 2026: scores-only tabs (no model yet). Everything comes straight from ESPN in the browser.
+  nhl:{label:'NHL',path:'hockey/nhl',web:'nhl',nav:'day',wx:false,reg:3,stats:['shotsTotal','powerPlayGoals','powerPlayOpportunities','powerPlayPct','faceoffPercent','hits','blockedShots','takeaways','giveaways','penaltyMinutes']},
+  epl:{label:'Premier League',path:'soccer/eng.1',web:'soccer',gp:'match',nav:'day',wx:false,reg:2,soccer:true,stats:['possessionPct','totalShots','shotsOnTarget','wonCorners','foulsCommitted','yellowCards','redCards','offsides','saves']},
+  mls:{label:'MLS',path:'soccer/usa.1',web:'soccer',gp:'match',nav:'day',wx:false,reg:2,soccer:true,stats:['possessionPct','totalShots','shotsOnTarget','wonCorners','foulsCommitted','yellowCards','redCards','offsides','saves']}
 };
 const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
 const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
-const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
+const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 S.league='home'; // Dec 4 2026: the dashboard always opens on Home
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1188,9 +1212,9 @@ function render(){
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
   setCurLbl();
-  const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status';
+  const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
-  if(isH){ if(S.league==='home') renderHome(); else if(S.league==='parlay') renderParlay(); else if(S.league==='ufc') renderUFC(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
+  if(isH){ if(S.league==='home') renderHome(); else if(S.league==='parlay') renderParlay(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
@@ -1230,7 +1254,7 @@ function pendingNote(evs){
   return `<div class="pnote${late?' late':''}"><b>${late?'Model picks are running late':'Model picks aren’t in yet'}</b><span>${late?'They normally post '+esc(e.txt)+'. Check <i>System status</i> in the menu, or ask Claude to run the model.':'They post '+esc(e.txt)+'. Scores, lines and weather below are live now.'}</span></div>`;
 }
 function trow(t,g,p){
-  const won=g.state==='post'&&t.winner===false;
+  const won=g.state==='post'&&t.winner===false&&(g.home.winner===true||g.away.winner===true); // a draw greys out neither side
   const isPick=p&&teamIs(p.pick,t);
   const rk=t.rank&&t.rank<=25?`<span class="rk">#${t.rank}</span>`:'';
   const side=(t.id&&g.home&&g.home.id&&String(t.id)===String(g.home.id))?'home':'away';
@@ -1411,18 +1435,19 @@ function perLabel(g){
   const lg=S.league, p=g.period; if(!p) return '';
   if(lg==='cbb') return p<=2?'H'+p:(p===3?'OT':(p-2)+'OT');
   if(lg==='nba'||lg==='nfl'||lg==='cfb') return p<=4?'Q'+p:(p===5?'OT':(p-4)+'OT');
+  if(lg==='nhl') return p<=3?'P'+p:(p===4?'OT':'SO');
   return '';
 }
 function liveClock(g){
-  if(/half|end|delay|suspend|postpon|top|bot|mid/i.test(g.detail)||!perLabel(g)) return g.detail||'Live';
+  if(/half|end|delay|suspend|postpon|top|bot|mid|int/i.test(g.detail)||!perLabel(g)) return g.detail||'Live';
   return perLabel(g)+(g.clock&&g.clock!=='0:00'?' '+g.clock:' end');
 }
 function ageTxt(){ const t=S.last?Math.round((Date.now()-S.last)/1000):null; return t==null?'':t<5?'just now':t+'s ago'; }
 // line score: one column per period, totals last; the current period is highlighted
 function lineScoreHTML(g){
   const A=g.away.ls||[], H=g.home.ls||[]; const n=Math.max(A.length,H.length); if(!n||g.state==='pre') return '';
-  const lg=S.league, reg=lg==='cbb'?2:lg==='mlb'?9:4, cols=g.state==='in'?Math.max(n,reg):n;
-  const lab=i=>lg==='mlb'?String(i+1):i<reg?String(i+1):(i===reg?'OT':(i-reg+1)+'OT');
+  const lg=S.league, reg=(LEAGUES[lg]&&LEAGUES[lg].reg)||(lg==='cbb'?2:lg==='mlb'?9:4), cols=g.state==='in'?Math.max(n,reg):n;
+  const lab=i=>lg==='mlb'?String(i+1):(LEAGUES[lg]&&LEAGUES[lg].soccer)?(i<2?(i?'2H':'1H'):(i<4?'ET':'PK')):lg==='nhl'&&i>=3?(i===3?'OT':'SO'):i<reg?String(i+1):(i===reg?'OT':(i-reg+1)+'OT');
   const cur=g.state==='in'?n-1:-1;
   const cell=(v,i)=>`<td class="${i===cur?'cur':''}">${v==null||v===''?'':esc(v)}</td>`;
   const row=t=>`<tr><th>${esc(t.abbr||'')}</th>${Array.from({length:cols},(_,i)=>cell((t.ls||[])[i],i)).join('')}<td class="tot">${esc(t.score??'')}</td></tr>`;
@@ -1569,7 +1594,7 @@ function detail(g,p){
   const v=g.venue; const w=S.wx[g.id];
   const place=[v&&v.fullName,v&&v.address&&[v.address.city,v.address.state].filter(Boolean).join(', ')].filter(Boolean).map(esc).join(' · ');
   const wxl=w&&!g.indoor?`${w.temp}°F ${esc(w.sky)}, wind ${w.wind}${w.gust>w.wind+5?` (gusts ${w.gust})`:''} mph, rain ${w.rain}%`:'';
-  const venue=`<div class="venue-l">\u{1F4CD} <b>${place||'Venue TBA'}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/game/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
+  const venue=`<div class="venue-l">\u{1F4CD} <b>${place||'Venue TBA'}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
   return `<div class="detail${S.justOpen===g.id?' d-in':''}">${bar}<div class="dpane">${out.filter(Boolean).join('')||'<p class="muted">Nothing here for this game yet.</p>'}</div>${venue}</div>`;
 }
 function detailTab(g,p,s,L,cur){
@@ -1619,7 +1644,7 @@ const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return (MENU_ICON[S.league]||'')+' '+L.label;
-  return {home:'\u{1F3E0} Home',parlay:'\u{1F9FE} Parlay',ufc:'\u{1F94A} UFC',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
+  return {home:'\u{1F3E0} Home',parlay:'\u{1F9FE} Parlay',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
@@ -1652,7 +1677,7 @@ function step(dir){
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('today').onclick=()=>{S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
 $('refresh').onclick=()=>{ if(S.league==='home'){ loadData().then(()=>loadHome(true)); return; } if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
-function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); else if(S.league==='slip'&&(!S.slipLast||Date.now()-S.slipLast>30000)) loadSlip(); }
+function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='pga'&&(!S.pgLast||Date.now()-S.pgLast>20000)) loadPGA(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); else if(S.league==='slip'&&(!S.slipLast||Date.now()-S.slipLast>30000)) loadSlip(); }
 document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
@@ -2041,7 +2066,7 @@ document.addEventListener('toggle',e=>{
   if(!d.matches||!d.matches('[data-hs]')) return;
   S.histOpen=S.histOpen||{}; S.histOpen[d.dataset.hs]=d.open;
 },true);
-const HLG={nfl:'NFL',cfb:'CFB',nba:'NBA',cbb:'CBB',mlb:'MLB',ufc:'UFC'};
+const HLG={nfl:'NFL',cfb:'CFB',nba:'NBA',cbb:'CBB',mlb:'MLB',nhl:'NHL',epl:'EPL',mls:'MLS',ufc:'UFC'};
 const hkey=(lg,d,a,h)=>lg+'|'+d+'|'+nrm(a)+'|'+nrm(h);
 const ynMap=v=>{v=String(v==null?'':v).trim(); return v==='✓'?'W':v==='✗'?'L':v==='P'?'P':v==='T'?'T':v==='='?'E':null;};
 function baseHistory(){ return baseHistory0().filter(r=>r.lg!=='ufc').concat(ufcHistRows()); }
@@ -2341,17 +2366,18 @@ document.addEventListener('input',e=>{
 /* ================= dashboard extras (Dec 2026): data from the "Live Lines & Alerts" and "Season Sim & Ratings" Actions ================= */
 
 /* ---------- menu: four groups, icon + label + one-line purpose ---------- */
-const MENU_ICON={nfl:'\u{1F3C8}',cfb:'\u{1F3C8}',nba:'\u{1F3C0}',cbb:'\u{1F3C0}',mlb:'⚾'};
+const MENU_ICON={nfl:'\u{1F3C8}',cfb:'\u{1F3C8}',nba:'\u{1F3C0}',cbb:'\u{1F3C0}',mlb:'⚾',nhl:'\u{1F3D2}',epl:'⚽',mls:'⚽'};
 function menuHTML(){
   const mo=new Date().getMonth()+1;
-  const off={nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2};
-  const item=(l,icon,label,sub,extra)=>`<button class="tab${['nfl','cfb','nba','cbb','mlb','ufc'].includes(l)?'':' hist-tab'}" role="tab" type="button" data-l="${l}" aria-selected="${S.league===l}"><span class="mi">${icon}</span><span class="ml">${label}${extra||''}</span>${sub?`<span class="ms">${sub}</span>`:''}</button>`;
+  const off={nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2,nhl:mo>=7&&mo<=9,epl:mo>=6&&mo<=7,mls:mo<=2};
+  const item=(l,icon,label,sub,extra)=>`<button class="tab${['nfl','cfb','nba','cbb','mlb','nhl','epl','mls','ufc','pga'].includes(l)?'':' hist-tab'}" role="tab" type="button" data-l="${l}" aria-selected="${S.league===l}"><span class="mi">${icon}</span><span class="ml">${label}${extra||''}</span>${sub?`<span class="ms">${sub}</span>`:''}</button>`;
   const grp=(t,sub)=>`<div class="mgrp">${t}${sub?`<em>${sub}</em>`:''}</div>`;
   const slipN=S.slip&&S.slip.legs?S.slip.legs.length:0, mvN=S.mv?S.mv.length:0;
   return item('home','\u{1F3E0}','Home','Today, this week & big updates')
     +grp('Games','scores, picks & details')
     +Object.entries(LEAGUES).map(([k,v])=>item(k,MENU_ICON[k]||'',v.label,off[k]?'Off-season':'',heatIcon(k))).join('')
     +item('ufc','\u{1F94A}','UFC','')
+    +item('pga','⛳','PGA Tour','Live leaderboard')
     +item('stars','★','Today’s best','Every ★ pick, all sports')
     +item('mv','▦','Multiview','Several games at once',mvN?` <span class="mvn">${mvN}</span>`:'')
     +grp('Analyze','check a number before a game')
@@ -2826,7 +2852,7 @@ function renderStatus(){
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
 }
-function openView(){ if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
+function openView(){ if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='pga') loadPGA(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
 
 /* ---------- line movement since the pick ---------- */
 function homeSpreadFrom(txt,g){
@@ -3155,7 +3181,7 @@ function mvRow(x){
   const p=findPick(g,x.lg);
   const st=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.state==='in'?(g.detail||'Live'):(/final/i.test(g.detail)?g.detail.replace(/^Final\/?/i,'Final '):g.detail||'Final');
   const day=g.state==='pre'&&ymd(g.date)!==ymd(new Date())?g.date.toLocaleDateString([], {weekday:'short'})+' ':'';
-  const tr=t=>{const lose=g.state==='post'&&t.winner===false; const isP=p&&teamIs(p.pick,t);
+  const tr=t=>{const lose=g.state==='post'&&t.winner===false&&(g.home.winner===true||g.away.winner===true); const isP=p&&teamIs(p.pick,t);
     return `<div class="${lose?'lose':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<span></span>'}<span class="nm">${t.rank&&t.rank<=25?`<span class="muted">${t.rank} </span>`:''}${esc(t.abbr||t.short||t.name)}${isP?'<i class="pk" title="Model pick"></i>':''}</span><span class="sc">${g.state==='pre'?'':esc(t.score??'')}</span></div>`;};
   let m='';
   if(p){ const pk=esc(p.pick&&(sideOf(p.pick,g)?(g[sideOf(p.pick,g)].abbr):p.pick));
@@ -4465,7 +4491,7 @@ document.addEventListener('input',e=>{ const t=e.target; if(!t) return;
 document.addEventListener('keydown',e=>{ if(e.target&&e.target.id==='ppq'&&e.key==='Enter'){ const v=e.target.value.trim(); if(v.length>=2){ e.preventDefault(); propFind(v); e.target.blur(); } } });
 
 /* ---------- Home (Dec 4 2026): today, this week and the big updates across every sport ---------- */
-const HOME_LG=['nfl','cfb','nba','cbb','mlb'];
+const HOME_LG=['nfl','cfb','nba','cbb','mlb','nhl','epl','mls'];
 const HOME_NEWS={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',mlb:'baseball/mlb'};
 function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2})[lg]; }
 S.home=S.home||{ev:{},news:{},t:0};
@@ -4995,6 +5021,62 @@ function renderStars(){
 }
 
 /* ---------- UFC (fight cards + model from data/ufc.json, live status from ESPN) ---------- */
+/* ---------- PGA Tour leaderboard (Dec 5 2026, scores only) ----------
+   ESPN's golf scoreboard: one event, every player with total to par, round scores and hole-by-hole for each round. */
+const PGA_SB=API+'golf/pga/scoreboard';
+async function loadPGA(){
+  if(S.pgFlight) return; S.pgFlight=true; const tok=S.token; S.pgBusy=!S.pga; if(S.league==='pga') renderPGA();
+  try{ S.pga=await getJSON(PGA_SB,15000); S.pgErr=null; }catch(e){ S.pgErr=S.pga?'Couldn’t refresh from ESPN — showing the last update.':'Can’t reach ESPN for the leaderboard right now.'; }
+  finally{ S.pgFlight=false; S.pgBusy=false; S.pgLast=Date.now(); }
+  if(tok!==S.token||S.league!=='pga') return; renderPGA();
+  const ev=S.pga&&S.pga.events&&S.pga.events[0], st=ev&&((ev.competitions||[])[0]||{}).status, live=st&&st.type&&st.type.state==='in';
+  clearTimeout(S.pgTimer); S.pgTimer=setTimeout(()=>{ if(S.league==='pga') loadPGA(); }, live?45000:300000);
+}
+const toPar=v=>{ if(v==null||v==='') return null; if(/^E$/i.test(v)) return 0; const n=parseFloat(String(v).replace('+','')); return isNaN(n)?null:n; };
+const parTxt=n=>n==null?'—':n===0?'E':(n>0?'+'+n:String(n));
+function pgaRows(ev){
+  const c=(ev.competitions||[])[0]||{}; const per=+((c.status||{}).period)||1;
+  const rows=(c.competitors||[]).map(x=>{
+    const ls=x.linescores||[]; const cur=ls.find(l=>+l.period===per)||{}; const holes=cur.linescores||[];
+    const today=holes.length?toPar(holes[holes.length-1].scoreType&&holes[holes.length-1].scoreType.displayValue):toPar(cur.displayValue);
+    return {id:x.id,name:(x.athlete||{}).displayName||'',short:(x.athlete||{}).shortName||'',flag:((x.athlete||{}).flag||{}).href||'',
+      tot:toPar(x.score),order:+x.order||999,rounds:[1,2,3,4].map(r=>{ const l=ls.find(z=>+z.period===r); return l&&l.value!=null?Math.round(l.value):null; }),
+      today, thru:holes.length>=18?'F':holes.length?String(holes.length):'', holes, per};
+  });
+  rows.sort((a,b)=>(a.tot??999)-(b.tot??999)||a.order-b.order);
+  rows.forEach((r,i)=>{ const tie=rows.filter(z=>z.tot===r.tot).length>1; const first=rows.findIndex(z=>z.tot===r.tot); r.pos=r.tot==null?'—':(tie?'T':'')+(first+1); });
+  return {rows,per,status:c.status||{}};
+}
+function pgaCard(r,i){
+  const open=S.pgOpen===r.id;
+  let card='';
+  if(open&&r.holes.length){ let prev=0;
+    card=`<div class="pg-card"><div class="pg-hd">Round ${r.per} · hole by hole</div><div class="pg-holes">${r.holes.map((h,k)=>{ const cum=toPar(h.scoreType&&h.scoreType.displayValue); const d=cum==null?null:cum-prev; if(cum!=null) prev=cum;
+      return `<span class="pg-h ${d==null?'':d<=-2?'eag':d===-1?'bir':d===1?'bog':d>=2?'dbl':''}"><i>${k+1}</i>${esc(h.displayValue||'')}</span>`; }).join('')}</div>
+      <p class="sub muted" style="margin:6px 0 0">Circle = birdie or better · square = bogey or worse</p></div>`; }
+  else if(open) card=`<div class="pg-card muted">No holes played yet this round.</div>`;
+  return `<button class="pg-row${i===0?' lead':''}${open?' open':''}" type="button" data-pg="${esc(r.id)}"><span class="pg-pos">${esc(r.pos)}</span>
+    <span class="pg-nm">${r.flag?`<img src="${esc(r.flag)}" alt="" loading="lazy">`:''}<b>${esc(r.name)}</b></span>
+    <span class="pg-tot ${r.tot<0?'under':r.tot>0?'over':''}">${parTxt(r.tot)}</span>
+    <span class="pg-td">${r.thru?`${parTxt(r.today)}<small>${r.thru==='F'?'F':'thru '+r.thru}</small>`:'<small>—</small>'}</span>
+    <span class="pg-rd">${r.rounds.map(v=>`<i>${v??''}</i>`).join('')}</span></button>${card}`;
+}
+function renderPGA(){
+  const el=$('hist'); const D=S.pga;
+  if(!D){ el.innerHTML=`<div class="empty" style="margin-top:14px">${S.pgErr?esc(S.pgErr):'Loading the PGA Tour leaderboard…'}</div>`; return; }
+  const ev=(D.events||[])[0];
+  if(!ev){ const cal=((D.leagues||[])[0]||{}).calendar||[]; const nx=cal.find(c=>new Date(c.endDate)>new Date());
+    el.innerHTML=`<div class="empty" style="margin-top:14px">No PGA Tour event this week.${nx?` Next: <b>${esc(nx.label)}</b>, ${new Date(nx.startDate).toLocaleDateString([], {month:'short',day:'numeric'})}.`:''}</div>`; return; }
+  const {rows,status}=pgaRows(ev); const t=status.type||{}; const live=t.state==='in';
+  const tv=((ev.competitions||[])[0]||{}).broadcasts||[]; const nets=[...new Set(tv.flatMap(b=>b.names||[]))].join(', ');
+  const d1=new Date(ev.date), d2=new Date(ev.endDate||ev.date);
+  el.innerHTML=`<div class="day-head"><span class="day-name">${esc(ev.name)}</span><span class="day-meta">${d1.toLocaleDateString([], {month:'short',day:'numeric'})}–${d2.toLocaleDateString([], {month:'short',day:'numeric'})}</span></div>
+  <p class="sub" style="margin:-4px 2px 10px">${live?'<span class="pg-live">Live</span> ':''}${esc(t.detail||t.description||'')}${nets?` · ${esc(nets)}`:''} · ${rows.length} players${S.pgErr?` · <span class="muted">${esc(S.pgErr)}</span>`:''}</p>
+  <div class="pg-board"><div class="pg-row pg-head"><span class="pg-pos">Pos</span><span class="pg-nm">Player</span><span class="pg-tot">Total</span><span class="pg-td">Today</span><span class="pg-rd"><i>R1</i><i>R2</i><i>R3</i><i>R4</i></span></div>
+  ${rows.map(pgaCard).join('')}</div>
+  <p class="sub muted" style="margin:10px 2px 24px">Tap a player for the hole-by-hole card. Updates every 45 seconds during play. No golf model yet — scores only.</p>`;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(!b) return; S.pgOpen=S.pgOpen===b.dataset.pg?null:b.dataset.pg; renderPGA(); });
 const UFC_SB=API+'mma/ufc/scoreboard';
 const etYmd=d=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d); const g=t=>p.find(x=>x.type===t).value; return g('year')+g('month')+g('day'); };
 async function loadUFC(){
