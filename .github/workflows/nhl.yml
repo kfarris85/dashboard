@@ -1,0 +1,61 @@
+name: NHL Model
+
+# Built Dec 5, 2026. Runs entirely on GitHub (no Claude, no Drive files):
+# ratings from the sportsdataverse fastRhockey NHL data + ESPN odds -> data/nhl/ (picks, results, block.json).
+# Backtest (walk-forward, holdout 2024-25 and 2025-26): data/nhl/backtest.json. The Dashboard Data Publish
+# workflow starts right after this one and puts data/nhl/block.json into picks.json.
+env:
+  NTFY_TOPIC: kfarris-models-47a9150568a2
+
+on:
+  schedule:
+    - cron: '47 19 * 1-6,10-12 *'   # 1:47 PM CT (fastRhockey data updates ~7 AM CT; most games start 6 PM CT+)
+    - cron: '17 22 * 1-6,10-12 *'   # 4:17 PM CT backup / late-line refresh for games not started yet
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl
+  cancel-in-progress: false
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pandas numpy pyarrow scipy google-auth requests
+      - name: fastRhockey NHL data (schedules + line scores only)
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/sportsdataverse/fastRhockey-nhl-data "$RUNNER_TEMP/nhl"
+          cd "$RUNNER_TEMP/nhl" && git sparse-checkout set nhl/schedules/parquet nhl/linescore/parquet
+          git log -1 --format='NHL data: %ci %s'
+      - name: Run model
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: python3 -I scripts/nhl_daily.py . "$RUNNER_TEMP/nhl"
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/nhl
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "NHL model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
+      - name: Phone alert if this run failed
+        if: failure()
+        run: |
+          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
+            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

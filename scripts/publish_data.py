@@ -626,6 +626,12 @@ for lg in ('nfl', 'cfb', 'nba', 'cbb', 'mlb'):  # a failed league keeps what's p
             picks[lg] = existing['leagues'].get(lg, picks[lg])
             break
 new_picks = {'updated': stamp(), 'leagues': {k: picks[k] for k in ('nfl', 'cfb', 'nba', 'cbb', 'mlb')}}
+# NHL (Dec 5 2026): built entirely on GitHub by the "NHL Model" workflow -> data/nhl/block.json
+nhl = read_json(os.path.join('nhl', 'block.json'))
+if nhl and isinstance(nhl.get('games'), list):
+    new_picks['leagues']['nhl'] = {k: nhl[k] for k in ('sheet', 'url', 'games')}
+elif existing['leagues'].get('nhl'):
+    new_picks['leagues']['nhl'] = existing['leagues']['nhl']
 
 if SHADOW:  # side-by-side report against what the Claude task published
     for lg in new_picks['leagues']:

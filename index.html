@@ -854,7 +854,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-05-r1';
+const BUILD='2026-12-05-r2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1242,7 +1242,7 @@ function render(){
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
-  cbb:{t:11,txt:'around 9:30–10:30 AM'},mlb:{t:11.5,txt:'late morning'},
+  cbb:{t:11,txt:'around 9:30–10:30 AM'},nhl:{t:15,txt:'around 2–3 PM'},mlb:{t:11.5,txt:'late morning'},
   nfl:{t:null,txt:'Wednesday morning, with a Saturday update'},cfb:{t:null,txt:'Thursday morning'}};
 function pendingNote(evs){
   const e=PICK_ETA[S.league]; if(!e) return '';
