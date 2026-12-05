@@ -1,0 +1,232 @@
+{
+"event_id": "401850982",
+"event": "Hero World Challenge",
+"start": "2026-12-03",
+"updated": "2026-12-05T09:42:47-06:00",
+"live": true,
+"round": 2,
+"cut": null,
+"through": "2026-11-22",
+"players": {
+"9478": {
+"name": "Scottie Scheffler",
+"win": 46.8,
+"top5": 89.6,
+"top10": 98.6,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 4.33,
+"rounds": 241,
+"rank": 1
+},
+"10140": {
+"name": "Xander Schauffele",
+"win": 16.0,
+"top5": 68.1,
+"top10": 92.5,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 3.1,
+"rounds": 227,
+"rank": 4
+},
+"10166": {
+"name": "J.J. Spaun",
+"win": 7.8,
+"top5": 50.9,
+"top10": 84.2,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.68,
+"rounds": 253,
+"rank": 23
+},
+"9037": {
+"name": "Matt Fitzpatrick",
+"win": 7.2,
+"top5": 48.9,
+"top10": 83.2,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 3.05,
+"rounds": 223,
+"rank": 7
+},
+"7081": {
+"name": "Si Woo Kim",
+"win": 4.7,
+"top5": 38.5,
+"top10": 75.9,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 3.0,
+"rounds": 285,
+"rank": 10
+},
+"5860": {
+"name": "Hideki Matsuyama",
+"win": 4.0,
+"top5": 36.5,
+"top10": 73.8,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.86,
+"rounds": 260,
+"rank": 15
+},
+"9938": {
+"name": "Sam Burns",
+"win": 4.9,
+"top5": 39.9,
+"top10": 77.3,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 3.07,
+"rounds": 253,
+"rank": 5
+},
+"5054388": {
+"name": "Jacob Bridgeman",
+"win": 2.4,
+"top5": 27.2,
+"top10": 65.3,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.83,
+"rounds": 276,
+"rank": 16
+},
+"8961": {
+"name": "Sepp Straka",
+"win": 0.8,
+"top5": 14.7,
+"top10": 48.1,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 1.85,
+"rounds": 232,
+"rank": 109
+},
+"4425906": {
+"name": "Cameron Young",
+"win": 2.7,
+"top5": 29.2,
+"top10": 67.4,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.93,
+"rounds": 256,
+"rank": 13
+},
+"4513": {
+"name": "Keegan Bradley",
+"win": 0.5,
+"top5": 10.4,
+"top10": 39.2,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.39,
+"rounds": 247,
+"rank": 43
+},
+"5076021": {
+"name": "Ryan Gerard",
+"win": 0.8,
+"top5": 13.5,
+"top10": 44.5,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.73,
+"rounds": 206,
+"rank": 21
+},
+"4921329": {
+"name": "Michael Brennan",
+"win": 0.7,
+"top5": 12.7,
+"top10": 43.2,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.62,
+"rounds": 112,
+"rank": 26
+},
+"3702": {
+"name": "Rickie Fowler",
+"win": 0.2,
+"top5": 5.8,
+"top10": 27.2,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.19,
+"rounds": 235,
+"rank": 66
+},
+"4419142": {
+"name": "Akshay Bhatia",
+"win": 0.2,
+"top5": 4.3,
+"top10": 22.9,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.38,
+"rounds": 255,
+"rank": 45
+},
+"4690755": {
+"name": "Chris Gotterup",
+"win": 0.3,
+"top5": 6.5,
+"top10": 29.3,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.86,
+"rounds": 257,
+"rank": 14
+},
+"4602673": {
+"name": "Tom Kim",
+"win": 0.0,
+"top5": 1.3,
+"top10": 9.3,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.59,
+"rounds": 260,
+"rank": 30
+},
+"11378": {
+"name": "Robert MacIntyre",
+"win": 0.0,
+"top5": 1.1,
+"top10": 8.6,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.55,
+"rounds": 242,
+"rank": 33
+},
+"462": {
+"name": "Tiger Woods",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 100.0,
+"cut": 100.0,
+"skill": -0.49,
+"rounds": 11,
+"rank": 946
+},
+"4848": {
+"name": "Justin Thomas",
+"win": 0.0,
+"top5": 1.1,
+"top10": 9.3,
+"top20": 100.0,
+"cut": 100.0,
+"skill": 2.62,
+"rounds": 225,
+"rank": 27
+}
+}
+}
