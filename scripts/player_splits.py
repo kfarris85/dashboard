@@ -264,14 +264,18 @@ def run(lg):
         except Exception as ex: log(lg, "summary", gid, "failed:", repr(ex)[:100])
         if k % 50 == 49: log(f"  {k+1}/{len(new)}"); jsave(cache_p, {"games": games, "names": names, "pos": pos_of if lg == "cfb" else {}})
     if lg == "cfb":  # rosters only for teams that still have players without a position
-        need = {tid for g in games.values() for tid, t in g["t"].items() for r in t["p"] if not (r[1] or pos_of.get(r[0]))}
+        tried = set(cache.get("rt") or [])  # each team's roster is read once a week at most (FCS rosters often have no positions)
+        if cache.get("rtd") != NOW.strftime("%G%V"): tried = set()
+        need = {tid for g in games.values() for tid, t in g["t"].items() for r in t["p"] if not (r[1] or pos_of.get(r[0]))} - tried
         if need: log(f"cfb: reading {len(need)} rosters for positions"); pos_of.update(team_positions(path, sorted(need)))
+        cache["rt"] = sorted(tried | need); cache["rtd"] = NOW.strftime("%G%V")
     if lg in ("nfl", "cfb") and pos_of:  # fill positions for players read before the roster was known
         for g in games.values():
             for t in g["t"].values():
                 for r in t["p"]:
                     if not r[1] and r[0] in pos_of: r[1] = pos_of[r[0]]
-    jsave(cache_p, {"games": games, "names": names, "pos": pos_of if lg == "cfb" else {}, "updated": NOW.isoformat(timespec="seconds")})
+    extra = {"pos": pos_of, "rt": cache.get("rt", []), "rtd": cache.get("rtd", "")} if lg == "cfb" else {}
+    jsave(cache_p, {"games": games, "names": names, **extra, "updated": NOW.isoformat(timespec="seconds")})
     if not games: log(lg, "no games, outputs left as they were"); return
     if lg in BB: dvp = build_dvp(lg, games, NBA_BUCKET, NBA_CATS, ["G", "F", "C"]); mincol = 2
     else: dvp = build_dvp(lg, games, NFL_BUCKET, NFL_CATS, ["QB", "RB", "WR", "TE"]); mincol = None
