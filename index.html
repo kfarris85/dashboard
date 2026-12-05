@@ -834,7 +834,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-04-r14';
+const BUILD='2026-12-04-tk1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -4863,7 +4863,7 @@ function tickerItemHTML({lg,g,p}){
   const attr=multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;
   return `<button class="tk-i${g.state==='in'?' in':''}${chg?' chg':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
 }
-const tkReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tkReduced=()=>false; // Dec 4 2026: drift even with Reduce Motion / Remove animations on (Android battery saver turns it on); it is slow and stops on touch
 function renderTicker(){
   const box=$('ticker'), tr=$('tktrack'); if(!box||!tr) return;
   const items=tickerItems(); if(!items.length){ if(!box.hidden){ box.hidden=true; syncBarH(); } tr.innerHTML=''; S.tkHtml=''; return; }
@@ -4882,6 +4882,7 @@ function tickerRun(){
   const step=t=>{ const box=$('ticker'); if(!box||box.hidden){ S.tkRaf=null; return; }
     const dt=Math.min(64,t-last); last=t;
     const dup=box.querySelector('.tk-dup');
+    if(S.tkHold&&Date.now()-(S.tkHoldAt||0)>8000) S.tkHold=false; // a lost touchend must not freeze it
     if(dup&&!document.hidden&&!S.tkHold&&Date.now()>(S.tkHoldUntil||0)){ const loop=dup.offsetLeft-$('tktrack').offsetLeft;
       S.tkPos=(S.tkPos!=null&&Math.abs(S.tkPos-box.scrollLeft)<2?S.tkPos:box.scrollLeft)+dt*0.03; // ~30px per second (kept fractional)
       if(S.tkPos>=loop) S.tkPos-=loop; box.scrollLeft=S.tkPos; }
@@ -4889,9 +4890,9 @@ function tickerRun(){
   S.tkRaf=requestAnimationFrame(step);
 }
 (function(){ const box=$('ticker'); if(!box) return;
-  const hold=()=>{ S.tkHold=true; }, release=()=>{ S.tkHold=false; S.tkHoldUntil=Date.now()+5000; };
+  const hold=()=>{ S.tkHold=true; S.tkHoldAt=Date.now(); }, release=()=>{ S.tkHold=false; S.tkHoldUntil=Date.now()+5000; };
   box.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hold(); }); box.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse'){ S.tkHold=false; } });
-  box.addEventListener('touchstart',hold,{passive:true}); box.addEventListener('touchend',release,{passive:true});
+  box.addEventListener('touchstart',hold,{passive:true}); box.addEventListener('touchend',release,{passive:true}); box.addEventListener('touchcancel',release,{passive:true}); box.addEventListener('pointercancel',release);
   box.addEventListener('wheel',()=>{ S.tkHoldUntil=Date.now()+5000; },{passive:true});
   box.addEventListener('focusin',hold); box.addEventListener('focusout',release);
 })();
