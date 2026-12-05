@@ -1,30 +1,31 @@
 name: NBA Model
 
-# Built Dec 4, 2026 to take over from the Claude scheduled task "Daily NBA Model Briefing".
-# SHADOW for now: it builds tonight's picks the same way and compares them with the Claude run's
-# Drive sheet, writing nothing. Switch MODE to live only after the comparisons match for a few days
-# (and grading, the Season Tracker and the publish step have been pointed at data/nba/).
+# Took over from the Claude scheduled task "Daily NBA Model Briefing" on Dec 5, 2026 (shadow runs
+# Dec 2-5 matched its picks). Live: saves picks/power/CLV log to data/nba/, grades past slates and
+# line movement, keeps data/nba/record.json, fills the Season Tracker, and sends a phone summary.
 # Model code is downloaded from Drive and checked against MANIFEST.sha256 every run (never stored here).
 env:
-  MODE: shadow
+  MODE: live
   NTFY_TOPIC: kfarris-models-47a9150568a2
 
 on:
   schedule:
-    # 3:37 PM CT, after the Claude 3:07 run has saved its sheet (UTC cron; an hour earlier in daylight saving)
-    - cron: '37 21 * 1-6,10-12 *'
+    # same times the Claude task used: 10:07 AM CT (games tipping before 4 PM, plus grading) and
+    # 3:07 PM CT (the main slate, after every team's injury report). UTC crons: an hour later in daylight saving.
+    - cron: '7 16 * 1-6,10-12 *'
+    - cron: '7 21 * 1-6,10-12 *'
   workflow_dispatch:
     inputs:
       mode:
         description: 'shadow (build and compare, write nothing) or live (save picks)'
         type: choice
         options: [shadow, live]
-        default: shadow
+        default: live
       run:
         description: 'pm = games tipping 4 PM CT or later, am = earlier games'
         type: choice
-        options: [pm, am]
-        default: pm
+        options: [auto, pm, am]
+        default: auto
 
 permissions:
   contents: write
@@ -55,9 +56,10 @@ jobs:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
           mode="${{ inputs.mode || env.MODE }}"; flag=""; [ "$mode" = "shadow" ] && flag="--shadow"
-          python3 -I scripts/nba_daily.py . "$RUNNER_TEMP/hoopr" $flag --run "${{ inputs.run || 'pm' }}"
+          run="${{ inputs.run }}"; rflag=""; [ -n "$run" ] && [ "$run" != "auto" ] && rflag="--run $run"
+          python3 -I scripts/nba_daily.py . "$RUNNER_TEMP/hoopr" $flag $rflag
       - name: Commit and push
-        if: (inputs.mode || env.MODE) == 'live'
+        if: always() && (inputs.mode || env.MODE) == 'live'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

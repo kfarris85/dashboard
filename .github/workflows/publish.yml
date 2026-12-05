@@ -16,7 +16,7 @@ on:
   # Also publish right after the college hoops model finishes (GitHub often starts it late,
   # so its picks would otherwise wait for the next scheduled publish).
   workflow_run:
-    workflows: ["College Basketball Model", "NHL Model"]
+    workflows: ["College Basketball Model", "NHL Model", "NBA Model"]
     types: [completed]
   workflow_dispatch:
     inputs:

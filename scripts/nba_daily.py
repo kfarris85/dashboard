@@ -10,7 +10,13 @@ usage: python3 -I scripts/nba_daily.py <repo dir> <hoopr-nba-data dir> [--shadow
   4. predict.py, exactly as the Claude task runs it
   5. formula total (the Nov 11, 2026 league-average formula, Step 4b of the Claude task)
   6. shadow: compare with the Claude run's "<SEASON> NBA Picks (<Mon DD>)" sheet and write nothing
-     live:   write data/nba/picks/<date>.csv, power/<date>.csv, clv/picks_<date>.csv
+     live:   write data/nba/picks/<date>[_early].csv, power/<date>[_early].csv, clv/picks_<date>[_early].csv
+  7. live, every run (went live Dec 5, 2026, replacing the Claude task): grade every past slate in the
+     last 5 days with no Results yet (repo picks, or the Claude task's Drive sheets for Dec 5 and earlier)
+     -> data/nba/results/<date>.csv; grade line-movement logs against hoopR-nba-raw closing lines
+     -> data/nba/clv/results_<tag>.csv; season ledger data/nba/record.json (seeded from the Claude
+     task's last "NBA Record" ledger in Drive); upsert graded games into the Season Tracker Log;
+     phone summary via ntfy on slate runs
 Statistical model only - not betting advice.
 """
 import sys, os, io, csv, json, math, time, hashlib, subprocess, tempfile, urllib.request
@@ -34,11 +40,12 @@ OUT = os.path.join(REPO, 'data', 'nba')
 TMP = tempfile.mkdtemp(prefix='nba_')
 SB = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
 SCRIPTS_FOLDER, DAILY_PICKS = '1HYvK2owChhx_1RRxmdKQy1dLAnM58Tod', '1Y8OVacj2Le5uI5PbAOWrpRFp-BiEF5-V'
-problems, notes = [], []
+CLV_FOLDER, TRACKER = '1nNgr2Cusif40YnDW7oR8pHVtMjeJGwC0', '1EZUyTMkSO98ZEse6VXqXLCoAlNa8GXXiZ48s-j_aGao'
+problems, notes, warnings = [], [], []   # problems fail the run; warnings only go in the phone summary
 
 S = AuthorizedSession(service_account.Credentials.from_service_account_info(
     json.loads(os.environ['GOOGLE_SA_JSON']), scopes=['https://www.googleapis.com/auth/drive.readonly',
-                                                      'https://www.googleapis.com/auth/spreadsheets.readonly']))
+                                                      'https://www.googleapis.com/auth/spreadsheets']))
 DRIVE = 'https://www.googleapis.com/drive/v3/files'
 
 
@@ -230,6 +237,371 @@ def formula_totals(games, yday_csv):
     return out
 
 
+# ---------- 7. grading, CLV, ledger, Season Tracker (live only) ----------
+import re
+from datetime import date
+RES_COLS = ['Game ID', 'Date', 'Away', 'Home', 'Pick', 'Win %', 'Vegas %', 'Best Pick', 'Final', 'Result', 'Spread Pick', 'ATS',
+            'Formula Total', 'Market Total', 'Actual Total', 'Total Lean', 'O/U Result']
+CLV_COLS = ['league', 'season', 'game_key', 'game_date', 'kickoff_ct', 'away', 'home', 'run', 'captured_at_ct', 'line_source', 'model_pick',
+            'model_win_pct', 'best_pick', 'side', 'side_spread_at_pick', 'side_ml_at_pick', 'side_novig_at_pick', 'model_edge']
+CLV_RES = CLV_COLS + ['close_source', 'side_spread_close', 'side_ml_close', 'side_novig_close', 'clv_pts', 'clv_prob', 'beat_close', 'final', 'side_result']
+BANDS = [('50-59', 50, 60), ('60-69', 60, 70), ('70-79', 70, 80), ('80+', 80, 101)]
+mdd = lambda d: f"{d:%b} {d.day:02d}"
+_drive = {}
+
+
+def drive(folder):
+    if folder not in _drive:
+        _drive[folder] = ls(folder)
+    return _drive[folder]
+
+
+def write_csv(path, rows_, cols_):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=cols_, extrasaction='ignore'); w.writeheader(); w.writerows(rows_)
+
+
+def novig(a, b):
+    a, b = num(a), num(b)
+    if a is None or b is None:
+        return None
+    p = lambda o: -o / (-o + 100) if o < 0 else 100 / (o + 100)
+    return p(a) / (p(a) + p(b))
+
+
+def picks_for(d):
+    """All saved picks for slate date d: repo files first, else the Claude task's Drive sheets (Dec 5 and earlier).
+    Later files win per Game ID (the afternoon sheet over the early one)."""
+    by = {}
+    srcs = [os.path.join(OUT, 'picks', f'{d}_early.csv'), os.path.join(OUT, 'picks', f'{d}.csv')]
+    if any(os.path.exists(x) for x in srcs):
+        for x in srcs:
+            if os.path.exists(x):
+                for r in csv.DictReader(open(x)):
+                    by[r['Game ID']] = r
+        return list(by.values())
+    names = {f'{LABEL} NBA Picks ({mdd(d)} early)', f'{LABEL} NBA Picks ({mdd(d)})'}
+    for f in sorted([f for f in drive(DAILY_PICKS) if f['name'] in names], key=lambda f: f['createdTime']):
+        for r in sheet_rows(f['id']):
+            if str(r.get('Game ID', '')).strip():
+                by[str(r['Game ID']).strip()] = r
+    return list(by.values())
+
+
+def graded_already(d):
+    return os.path.exists(os.path.join(OUT, 'results', f'{d}.csv')) or \
+        any(f['name'] == f'{LABEL} NBA Results ({mdd(d)})' for f in drive(DAILY_PICKS))
+
+
+def finals_for(d):
+    j = get(f'{SB}/scoreboard?dates={d:%Y%m%d}') or {}
+    out, done = {}, True
+    for e in j.get('events', []):
+        st = (e.get('status') or {}).get('type') or {}
+        if (e.get('season') or {}).get('type') == 1:
+            continue
+        if not st.get('completed'):
+            if st.get('name') not in ('STATUS_POSTPONED', 'STATUS_CANCELED'):
+                done = False
+            continue
+        c = (e.get('competitions') or [{}])[0]
+        cs = {x.get('homeAway'): x for x in c.get('competitors', [])}
+        out[str(e['id'])] = (float(cs['away'].get('score') or 0), float(cs['home'].get('score') or 0))
+    return out, done
+
+
+def grade(picks, F):
+    rows = []
+    for p in picks:
+        f = F.get(str(p['Game ID']))
+        if not f:
+            continue
+        as_, hs = f
+        win = p['Home'] if hs > as_ else p['Away']
+        r = {'Game ID': p['Game ID'], 'Date': p['Date'], 'Away': p['Away'], 'Home': p['Home'], 'Pick': p['Probable Winner'],
+             'Win %': p['Win %'], 'Vegas %': p.get('Vegas Win % (pick)', ''), 'Best Pick': p.get('Best Pick', ''),
+             'Final': f"{p['Away']} {int(as_)}–{p['Home']} {int(hs)}", 'Result': '✓' if p['Probable Winner'] == win else '✗',
+             'Spread Pick': p.get('Spread Pick', ''), 'ATS': '', 'Formula Total': p.get('Formula Total', ''),
+             'Market Total': p.get('Market Total', ''), 'Actual Total': int(as_ + hs), 'Total Lean': p.get('Total Lean', ''), 'O/U Result': ''}
+        m = re.match(r'^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$', (p.get('Spread Pick') or '').strip())
+        if m and m.group(1) in (p['Home'], p['Away']):
+            my, op = (hs, as_) if m.group(1) == p['Home'] else (as_, hs)
+            dd = my + float(m.group(2)) - op
+            r['ATS'] = '✓' if dd > 0 else '✗' if dd < 0 else 'P'
+        mt, lean = num(p.get('Market Total')), (p.get('Total Lean') or '')
+        if mt is not None and lean in ('Over', 'Under'):
+            t = as_ + hs
+            r['O/U Result'] = 'P' if t == mt else ('✓' if (t > mt) == (lean == 'Over') else '✗')
+        rows.append(r)
+    return rows
+
+
+def empty_ledger():
+    z = lambda: {'n': 0, 'beat': 0, 'lost': 0, 'flat': 0, 'sum_clv_pts': 0, 'side': [0, 0]}
+    c = z(); c['files'] = []; c['edge2'] = z()
+    return {'season': LABEL, 'dates': [], 'all': [0, 0], 'best': [0, 0], 'bands': {b[0]: [0, 0, 0] for b in BANDS}, 'last': {}, 'clv': c}
+
+
+def load_ledger():
+    p = os.path.join(OUT, 'record.json')
+    if os.path.exists(p):
+        return json.load(open(p))
+    c = [f for f in drive(DAILY_PICKS) if f['name'].startswith(f'{LABEL} NBA Record (') and f['name'].endswith(' data.json')]
+    if c:
+        f = max(c, key=lambda f: f['createdTime'])
+        notes.append(f'ledger seeded from Drive "{f["name"]}"')
+        return json.loads(dl(f))
+    return empty_ledger()
+
+
+def add_results(L, rows, d):
+    if d.isoformat() in L['dates']:
+        return
+    i = lambda ok: 0 if ok else 1
+    la, lb, lbands = [0, 0], [0, 0], {b[0]: [0, 0] for b in BANDS}
+    for r in rows:
+        ok = r['Result'] == '✓'
+        L['all'][i(ok)] += 1; la[i(ok)] += 1
+        if r['Best Pick'] == '★':
+            L['best'][i(ok)] += 1; lb[i(ok)] += 1
+        w = num(r['Win %']) or 0
+        for b, lo, hi in BANDS:
+            if lo <= w < hi:
+                L['bands'][b][i(ok)] += 1; L['bands'][b][2] = round(L['bands'][b][2] + w, 1); lbands[b][i(ok)] += 1
+    L['dates'].append(d.isoformat()); L['dates'].sort()
+    if d.isoformat() == L['dates'][-1]:
+        L['last'] = {'label': mdd(d), 'all': la, 'best': lb, 'bands': lbands}
+
+
+def close_line(gid):
+    j = get(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-raw/main/nba/json/final/{gid}.json')
+    src = 'hoopR-nba-raw pickcenter'
+    if not j or not j.get('pickcenter'):
+        j = get(f'{SB}/summary?event={gid}'); src = 'ESPN summary pickcenter'
+    pc = ((j or {}).get('pickcenter') or [None])[0]
+    if not pc:
+        return None
+    hdr = (((j.get('header') or {}).get('competitions') or [{}])[0].get('competitors') or [])
+    home = next((c['team']['abbreviation'] for c in hdr if c.get('homeAway') == 'home'), None)
+    away = next((c['team']['abbreviation'] for c in hdr if c.get('homeAway') == 'away'), None)
+    det, hs = str(pc.get('details') or ''), None
+    if re.match(r'^(EVEN|PK|PICK)', det, re.I):
+        hs = 0.0
+    else:
+        m = re.match(r'^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$', det)
+        if m:
+            hs = float(m.group(2)) if m.group(1) == home else (-float(m.group(2)) if m.group(1) == away else None)
+    if hs is None and pc.get('spread') is not None:
+        hs = float(pc['spread'])
+    prov = ((pc.get('provider') or {}).get('name')) or 'DraftKings'
+    return {'src': f'{src} ({prov})', 'hs': hs, 'hml': (pc.get('homeTeamOdds') or {}).get('moneyLine'),
+            'aml': (pc.get('awayTeamOdds') or {}).get('moneyLine')}
+
+
+def clv_rows(sheet, captured, run_tag):
+    out = []
+    for p in sheet:
+        m = re.match(r'^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$', (p.get('Spread Pick') or '').strip())
+        if not m or m.group(1) not in (p['Home'], p['Away']):
+            continue
+        home = m.group(1) == p['Home']
+        hsp = num(p['Home Spread'])
+        if hsp is None:
+            continue
+        n = hsp if home else -hsp
+        ml_s, ml_o = (p['Home ML'], p['Away ML']) if home else (p['Away ML'], p['Home ML'])
+        nv = novig(ml_s, ml_o)
+        ps, po = (float(p['Proj Home']), float(p['Proj Away'])) if home else (float(p['Proj Away']), float(p['Proj Home']))
+        out.append({'league': 'NBA', 'season': LABEL, 'game_key': p['Game ID'], 'game_date': p['Date'], 'kickoff_ct': p['Tip (CT)'],
+                    'away': p['Away'], 'home': p['Home'], 'run': run_tag, 'captured_at_ct': captured, 'line_source': 'ESPN scoreboard',
+                    'model_pick': p['Probable Winner'], 'model_win_pct': p['Win %'], 'best_pick': p['Best Pick'], 'side': m.group(1),
+                    'side_spread_at_pick': f'{n:g}', 'side_ml_at_pick': ml_s, 'side_novig_at_pick': '' if nv is None else round(nv * 100, 1),
+                    'model_edge': round(ps - po + n, 1)})
+    return out
+
+
+def grade_clv(L, tag, rows, F):
+    res = []
+    for r in rows:
+        a_sc, h_sc = F[str(r['game_key'])]
+        x = dict(r)
+        home_side = r['side'] == r['home']
+        my, op = (h_sc, a_sc) if home_side else (a_sc, h_sc)
+        pick_n = float(r['side_spread_at_pick'])
+        dd = my + pick_n - op
+        x['side_result'] = '✓' if dd > 0 else '✗' if dd < 0 else 'P'
+        x['final'] = f"{r['away']} {int(a_sc)}–{r['home']} {int(h_sc)}"
+        cl = close_line(r['game_key'])
+        if cl and cl['hs'] is not None:
+            sc = cl['hs'] if home_side else -cl['hs']
+            ml_s, ml_o = (cl['hml'], cl['aml']) if home_side else (cl['aml'], cl['hml'])
+            nvc = novig(ml_s, ml_o)
+            clv = round(pick_n - sc, 1)
+            x.update({'close_source': cl['src'], 'side_spread_close': f'{sc:g}', 'side_ml_close': ml_s or '',
+                      'side_novig_close': '' if nvc is None else round(nvc * 100, 1), 'clv_pts': clv,
+                      'clv_prob': '' if nvc is None or r.get('side_novig_at_pick') in ('', None) else round(nvc * 100 - float(r['side_novig_at_pick']), 1),
+                      'beat_close': '✓' if clv > 0 else '=' if clv == 0 else '✗'})
+        res.append(x)
+    title = f'NBA CLV Results ({tag.replace("_", " ")}) data.csv'
+    if title not in L['clv']['files']:
+        for x in res:
+            if x.get('clv_pts') in (None, ''):
+                continue
+            for bucket in [L['clv']] + ([L['clv']['edge2']] if float(x['model_edge']) >= 2 else []):
+                bucket['n'] += 1
+                bucket['beat' if x['beat_close'] == '✓' else 'lost' if x['beat_close'] == '✗' else 'flat'] += 1
+                bucket['sum_clv_pts'] = round(bucket['sum_clv_pts'] + float(x['clv_pts']), 1)
+                if x['side_result'] in ('✓', '✗'):
+                    bucket['side'][0 if x['side_result'] == '✓' else 1] += 1
+        L['clv']['files'].append(title)
+    return res
+
+
+def clv_line(c):
+    bl = c['beat'] + c['lost']
+    if not c.get('n') or not bl:
+        return 'CLV tracker: nothing graded yet'
+    v = 'too early to read' if c['n'] < 300 else ('possible edge — worth a closer look' if c['sum_clv_pts'] / c['n'] > 0.5 and c['beat'] / bl >= .55 else 'no edge showing')
+    return f"CLV: {c['n']} graded · beat close {100 * c['beat'] / bl:.0f}% · avg {c['sum_clv_pts'] / c['n']:+.2f} pts · at our number {c['side'][0]}–{c['side'][1]} · {v}"
+
+
+KEY_RE = re.compile(r'^[A-Z]{2,6}\|\S+$')
+
+
+def tracker_upsert(results_by_day, clv_rows_):
+    """Same rules as the Season Tracker Sync task: new key -> new row written to an exact A:V range,
+    existing key -> fill blank cells only, never overwrite."""
+    base = f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}'
+    rows = {}
+    for d, rs in results_by_day.items():
+        src = f'{LABEL} NBA Results ({mdd(d)})'
+        for r in rs:
+            k = 'NBA|' + str(r['Game ID'])
+            rows[k] = [k, 'NBA', LABEL, r['Date'], r['Away'], r['Home'], r['Pick'], r['Win %'], r['Vegas %'], r['Best Pick'], r['Final'],
+                       r['Result'], r['Spread Pick'], r['ATS'], r['Formula Total'], r['Market Total'], r['Actual Total'], r['Total Lean'],
+                       r['O/U Result'], '', '', src]
+    clv = {'NBA|' + str(x['game_key']): (x.get('clv_pts', ''), x.get('beat_close', '')) for x in clv_rows_}
+    if not rows and not clv:
+        return 0, 0
+    r = S.get(f'{base}/values/Log!A1:W'); r.raise_for_status()
+    log_rows = r.json().get('values', [])
+    keys = [row[0] for row in log_rows if row and str(row[0]).strip()]
+    dupes = sorted({k for k in keys if keys.count(k) > 1})
+    if dupes:
+        raise RuntimeError(f'Season Tracker Log has {len(dupes)} duplicate key(s), e.g. {dupes[0]} — not writing')
+    if any(len(row) > 1 and not str(row[0]).strip() and KEY_RE.match(str(row[1]).strip()) for row in log_rows):
+        raise RuntimeError('Season Tracker Log has rows shifted one column right — the Sync task repairs those; not writing until then')
+    where = {row[0]: i + 1 for i, row in enumerate(log_rows) if row and str(row[0]).strip()}
+    appends, updates = [], []
+    for k, v in rows.items():
+        if k in clv:
+            v[19], v[20] = clv[k]
+        if k not in where:
+            appends.append([str(x) for x in v]); continue
+        cur = log_rows[where[k] - 1] + [''] * 22
+        for ci, val in enumerate(v):
+            if str(cur[ci]).strip() == '' and str(val).strip() != '':
+                updates.append({'range': f'Log!{chr(65 + ci)}{where[k]}', 'values': [[str(val)]]})
+    for k, (c, b) in clv.items():
+        if k in where and k not in rows:
+            cur = log_rows[where[k] - 1] + [''] * 22
+            for ci, val in ((19, c), (20, b)):
+                if str(cur[ci]).strip() == '' and str(val).strip() != '':
+                    updates.append({'range': f'Log!{chr(65 + ci)}{where[k]}', 'values': [[str(val)]]})
+    if appends:
+        first = len(log_rows) + 1; last = first + len(appends) - 1
+        r = S.get(base, params={'fields': 'sheets.properties'}); r.raise_for_status()
+        tab = next(x['properties'] for x in r.json()['sheets'] if x['properties']['title'] == 'Log')
+        short = last - tab['gridProperties']['rowCount']
+        if short > 0:
+            S.post(f'{base}:batchUpdate', json={'requests': [{'appendDimension': {'sheetId': tab['sheetId'], 'dimension': 'ROWS', 'length': short}}]}).raise_for_status()
+        r = S.get(f'{base}/values/Log!A{first}:W{last}'); r.raise_for_status()
+        if r.json().get('values'):
+            raise RuntimeError(f'Season Tracker rows {first}–{last} are not empty — not writing over them')
+        S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': appends}).raise_for_status()
+    if updates:
+        S.post(f'{base}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': updates}).raise_for_status()
+    return len(appends), len(updates)
+
+
+def grade_all():
+    """Every live run: grade finished slates (last 5 days), grade CLV logs, update ledger + Season Tracker."""
+    L = load_ledger()
+    graded, clv_done = {}, []
+    finals = {}
+    for k in range(1, 6):
+        d = TODAY - timedelta(days=k)
+        if d.isoformat() in L['dates'] or graded_already(d):
+            continue
+        picks = picks_for(d)
+        if not picks:
+            continue
+        F, done = finals_for(d); finals[d] = F
+        g = grade(picks, F)
+        if not g or not done:
+            notes.append(f'{d}: not all games final yet — grading later'); continue
+        write_csv(os.path.join(OUT, 'results', f'{d}.csv'), g, RES_COLS)
+        add_results(L, g, d); graded[d] = g
+        log(f'graded {d}: {sum(r["Result"] == "✓" for r in g)}-{sum(r["Result"] == "✗" for r in g)}')
+    # CLV logs: repo first, then the Claude task's Drive files (Dec 5 and earlier)
+    for k in range(1, 6):
+        d = TODAY - timedelta(days=k)
+        for tag in (f'{d}_early', f'{d}'):
+            if os.path.exists(os.path.join(OUT, 'clv', f'results_{tag}.csv')):
+                continue
+            title = tag.replace('_', ' ')
+            if any(f['name'] == f'NBA CLV Results ({title}) data.csv' for f in drive(CLV_FOLDER)):
+                continue
+            p = os.path.join(OUT, 'clv', f'picks_{tag}.csv')
+            if os.path.exists(p):
+                rows = list(csv.DictReader(open(p)))
+            else:
+                f = newest(drive(CLV_FOLDER), f'NBA CLV Picks ({title}) data.csv')
+                if not f:
+                    continue
+                rows = list(csv.DictReader(io.StringIO(dl(f).decode('utf-8-sig'))))
+            if not rows:
+                continue
+            if d not in finals:
+                finals[d] = finals_for(d)[0]
+            if not all(str(r['game_key']) in finals[d] for r in rows):
+                continue
+            res = grade_clv(L, tag, rows, finals[d])
+            write_csv(os.path.join(OUT, 'clv', f'results_{tag}.csv'), res, CLV_RES)
+            clv_done += res
+            log(f'CLV graded {tag}: {len(res)} rows')
+    json.dump(L, open(os.path.join(OUT, 'record.json'), 'w'), ensure_ascii=False, indent=1)
+    try:
+        a, u = tracker_upsert(graded, clv_done)
+        log(f'Season Tracker: {a} rows added, {u} cells filled')
+    except Exception as e:
+        warnings.append(f'Season Tracker not updated: {e}')
+    return L
+
+
+def phone_summary(sheet, L):
+    topic = os.environ.get('NTFY_TOPIC')
+    if not topic:
+        return
+    W = lambda x: f'{x[0]}–{x[1]}'
+    lines = [f"{s['Tip (CT)']} {s['Away']} @ {s['Home']} → {s['Probable Winner']} {s['Win %']}%"
+             f"{' ★' if s['Best Pick'] else ''} · {s['Home']} {s['Home Spread'] or '—'} · tot {s['Formula Total'] or '—'}/{s['Market Total'] or '—'}" for s in sheet]
+    last = L.get('last') or {}
+    rec = (f"Last slate ({last.get('label', '—')}): {W(last.get('all', [0, 0]))}, ★ {W(last.get('best', [0, 0]))} · "
+           f"Season {W(L['all'])}, ★ {W(L['best'])}")
+    bands = ' · '.join(f"{b} {W(v)}" for b, v in L['bands'].items() if v[0] + v[1])
+    body = '\n'.join(lines + ['', rec, 'By win %: ' + (bands or '—'), clv_line(L['clv'])] + ([''] + ['⚠ ' + w for w in warnings] if warnings else []) +
+                     ['', 'Dashboard: https://kfarris85.github.io/dashboard/ · stats only, not betting advice'])
+    nb = sum(1 for s in sheet if s['Best Pick'])
+    title = f"NBA {'early games' if RUN == 'am' else 'picks'} {TODAY:%b} {TODAY.day}: {len(sheet)} games, {nb} best pick{'s' if nb != 1 else ''}"
+    try:
+        urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode(),
+                               headers={'Title': title, 'Tags': 'basketball_and_hoop'}), timeout=20)
+    except Exception as e:
+        log('ntfy failed:', e)
+
+
 def main():
     log(f'NBA model {LABEL} {TODAY} run={RUN} mode={"shadow" if SHADOW else "live"}')
     if not (TODAY.month >= 10 or TODAY.month <= 6):
@@ -239,6 +611,12 @@ def main():
         return log('picks for this run already saved - nothing to do')
     data, out = os.path.join(TMP, 'data'), os.path.join(TMP, 'out')
     os.makedirs(data); os.makedirs(out)
+    L = None
+    if not SHADOW:
+        try:
+            L = grade_all()
+        except Exception as e:
+            problems.append(f'grading failed: {e}')
 
     # ESPN first: no slate, no work
     for d, name in ((TODAY, 'sb_today.json'), (Y1, 'sb_yday.json')):
@@ -259,7 +637,7 @@ def main():
     slate = [r for r in rows if in_slate(r)]
     log(f'slate ({RUN}): {len(slate)} of {len(rows)} games today')
     if not slate:
-        return log('no games for this run - nothing to do')
+        return log('no games for this run - nothing more to do')
     with open(os.path.join(data, 'upcoming.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(slate)
 
@@ -340,15 +718,15 @@ def main():
         return
 
     cols = list(sheet[0].keys())
-    def write(path, rows_, cols_):
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, 'w', newline='') as f:
-            w = csv.DictWriter(f, fieldnames=cols_); w.writeheader(); w.writerows(rows_)
     tag = f'{TODAY}{SUFFIX.replace(" ", "_")}'
-    write(os.path.join(OUT, 'picks', f'{tag}.csv'), sheet, cols)
+    write_csv(os.path.join(OUT, 'picks', f'{tag}.csv'), sheet, cols)
     pw = list(csv.DictReader(open(os.path.join(out, 'power.csv'))))
-    write(os.path.join(OUT, 'power', f'{tag}.csv'), pw, list(pw[0].keys()))
-    log(f'saved data/nba/picks/{tag}.csv and power; notes: ' + ' | '.join(notes))
+    write_csv(os.path.join(OUT, 'power', f'{tag}.csv'), pw, list(pw[0].keys()))
+    captured = datetime.fromtimestamp(os.path.getmtime(os.path.join(data, 'sb_today.json')), CT).strftime('%Y-%m-%d %H:%M')
+    cr = clv_rows(sheet, captured, 'early' if RUN == 'am' else 'pm')
+    write_csv(os.path.join(OUT, 'clv', f'picks_{tag}.csv'), cr, CLV_COLS)
+    log(f'saved data/nba/picks/{tag}.csv, power, CLV log ({len(cr)} rows); notes: ' + ' | '.join(notes))
+    phone_summary(sheet, L or load_ledger())
 
 
 if __name__ == '__main__':

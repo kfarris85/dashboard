@@ -301,15 +301,31 @@ def pk_nfl():
     picks['nfl'] = {'sheet': base['name'], 'url': base['webViewLink'], 'games': [g for g in games.values() if keep_date(g)]}
 
 
+def LBL_NBA():
+    y = TODAY.year + 1 if TODAY.month >= 8 else TODAY.year
+    return f'{y - 1}-{str(y)[2:]}'
+
+
 def pk_nba():
     if not (NOW.month >= 10 or NOW.month <= 6):
         picks['nba'] = {'sheet': '', 'url': '', 'games': []}; return
+    # Since Dec 5, 2026 the NBA model runs on GitHub ("NBA Model") and saves picks to data/nba/picks/
+    # (<date>_early.csv, then <date>.csv). Older days fall back to the Claude task's Drive sheets.
+    pdir = os.path.join(DATA, 'nba', 'picks')
+    repo = []
+    for d in (YDAY, TODAY):
+        for suf in ('_early', ''):
+            p = os.path.join(pdir, f'{d}{suf}.csv')
+            if os.path.exists(p):
+                repo.append((p, f"{LBL_NBA()} NBA Picks ({d:%b} {d.day:02d}{' early' if suf else ''})"))
     files = [f for f in ls('1Y8OVacj2Le5uI5PbAOWrpRFp-BiEF5-V') if f['mimeType'].endswith('spreadsheet') and re.search(r' NBA Picks \(', f['name'])]
-    want = [f for f in files if title_date(f['name'], TODAY.year) in (TODAY, YDAY)]
+    have = {title_date(t, TODAY.year) for _, t in repo}
+    want = [f for f in files if title_date(f['name'], TODAY.year) in (TODAY, YDAY) and title_date(f['name'], TODAY.year) not in have]
     want.sort(key=lambda f: f['createdTime'])
+    srcs = [(lambda f=f: sheet_rows(f['id'])) for f in want] + [(lambda p=p: list(csv.DictReader(open(p)))) for p, _ in repo]
     byid = {}
-    for f in want:  # oldest first, newest sheet's row wins
-        for r in sheet_rows(f['id']):
+    for rows_of in srcs:  # oldest first, newest file's row wins
+        for r in rows_of():
             gid = str(r.get('Game ID', '')).strip()
             if not gid:
                 continue
@@ -332,9 +348,12 @@ def pk_nba():
             put(g, 'fTotal', num(r.get('Formula Total'))); put(g, 'total', num(r.get('Market Total'))); put(g, 'lean', txt(r.get('Total Lean')))
             put(g, 'why', txt(r.get('Why')))
             byid[gid] = g
-    latest = want[-1] if want else (max(files, key=lambda f: f['createdTime']) if files else None)  # task kept the newest sheet's title even with no games
-    picks['nba'] = {'sheet': latest['name'] if latest else '', 'url': latest['webViewLink'] if latest else '',
-                    'games': [g for g in byid.values() if keep_date(g)]}
+    if repo:
+        name = repo[-1][1]; url = 'https://github.com/kfarris85/dashboard/tree/main/data/nba/picks'
+    else:
+        latest = want[-1] if want else (max(files, key=lambda f: f['createdTime']) if files else None)  # task kept the newest sheet's title even with no games
+        name, url = (latest['name'], latest['webViewLink']) if latest else ('', '')
+    picks['nba'] = {'sheet': name, 'url': url, 'games': [g for g in byid.values() if keep_date(g)]}
 
 
 def pk_cfb():
@@ -536,15 +555,21 @@ def nfl_power_check(teams):
 def nba_ranks():
     if not (NOW.month >= 10 or NOW.month <= 6):
         return log('nba_ranks: offseason')
-    files = ls('1Y8OVacj2Le5uI5PbAOWrpRFp-BiEF5-V')
-    f = newest(files, lambda n: ' NBA Power (' in n and n.endswith(' data.csv'))
-    if not f:
-        return log('nba_ranks: no power file yet')
-    asof = title_date(f['name'], TODAY.year)
+    pdir = os.path.join(DATA, 'nba', 'power')
+    local = sorted(x for x in os.listdir(pdir) if x.endswith('.csv')) if os.path.isdir(pdir) else []
+    if local:   # GitHub NBA Model (Dec 5, 2026 on); "<date>.csv" sorts after "<date>_early.csv"
+        lf = local[-1]; asof = date.fromisoformat(lf[:10])
+        f = {'name': f'data/nba/power/{lf}', '_local': os.path.join(pdir, lf)}
+    else:
+        files = ls('1Y8OVacj2Le5uI5PbAOWrpRFp-BiEF5-V')
+        f = newest(files, lambda n: ' NBA Power (' in n and n.endswith(' data.csv'))
+        if not f:
+            return log('nba_ranks: no power file yet')
+        asof = title_date(f['name'], TODAY.year)
     old = read_json('nba_ranks.json')
     if old and old.get('asof', '') >= asof.isoformat() and not FORCE:
         return log('nba_ranks: power file not newer, skip')
-    rows = list(csv.DictReader(io.StringIO(download(f).decode('utf-8-sig'))))
+    rows = list(csv.DictReader(open(f['_local']) if '_local' in f else io.StringIO(download(f).decode('utf-8-sig'))))
     fl = lambda v, d=1: None if v in ('', None, 'nan') else round(float(v), d)
     iv = lambda v: None if v in ('', None, 'nan') else int(float(v))
     now_rank = {r['team']: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: float(r['power_now']), reverse=True))}
