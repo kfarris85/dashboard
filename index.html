@@ -523,18 +523,18 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 /* Dec 4 2026: score ticker */
 .tick{position:relative;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);margin-bottom:-8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
 .tick::-webkit-scrollbar{display:none}
-.tk-track{display:inline-flex;align-items:center;gap:6px;padding-block:6px;white-space:nowrap}
+.tk-track{display:inline-flex;align-items:center;gap:8px;padding-block:9px;white-space:nowrap}
 .tk-dup{display:inline-flex;align-items:center;gap:6px}
-.tk-sep{width:1px;height:14px;background:var(--line);flex:none}
-.tk-i{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:3px 6px;border-radius:6px;font:500 12.5px/1 var(--f-body);color:var(--muted)}
+.tk-sep{width:1px;height:20px;background:var(--line);flex:none}
+.tk-i{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:5px 8px;border-radius:7px;font:500 15.5px/1 var(--f-body);color:var(--muted)}
 .tk-i:hover{background:var(--panel2)}
-.tk-i b{font:700 12.5px/1 var(--f-mono);color:var(--ink)}
+.tk-i b{font:700 16px/1 var(--f-mono);color:var(--ink)}
 .tk-t.pk{color:var(--accent);font-weight:700}
-.tk-lg{font:700 9.5px/1 var(--f-body);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 3px}
-.tk-s{font:600 11px/1 var(--f-mono);color:var(--muted)} .tk-s.live{color:var(--live)}
+.tk-lg{font:700 11.5px/1 var(--f-body);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 4px}
+.tk-s{font:600 13.5px/1 var(--f-mono);color:var(--muted)} .tk-s.live{color:var(--live)}
 .tk-i.in .tk-t{color:var(--ink)}
-.tk-dot{width:7px;height:7px;border-radius:50%;background:var(--muted)} .tk-dot.good{background:var(--good)} .tk-dot.bad{background:var(--bad)}
-.tk-res{font:700 12px/1 var(--f-body)} .tk-res.good{color:var(--good)} .tk-res.bad{color:var(--bad)} .tk-star{color:var(--accent);font-size:11px}
+.tk-dot{width:9px;height:9px;border-radius:50%;background:var(--muted)} .tk-dot.good{background:var(--good)} .tk-dot.bad{background:var(--bad)}
+.tk-res{font:700 14.5px/1 var(--f-body)} .tk-res.good{color:var(--good)} .tk-res.bad{color:var(--bad)} .tk-star{color:var(--accent);font-size:13.5px}
 .tk-i.chg{animation:tkflash 2.4s ease-out 1} @keyframes tkflash{0%,30%{background:var(--good-soft);box-shadow:inset 0 0 0 1px var(--good)}100%{background:transparent}}
 /* Dec 4 2026: Home */
 .brand h1{cursor:pointer}
@@ -882,7 +882,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-06-sm1';
+const BUILD='2026-12-06-tk2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
