@@ -866,7 +866,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-05-sp1';
+const BUILD='2026-12-06-wx1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -956,7 +956,29 @@ const nrm=s=>String(s||'').toLowerCase().replace(/\*/g,'').replace(/\((fl|oh)\)/
 const teamIs=(n,t)=>{const k=nrm(n); return !!k&&!!t&&[t.abbr,t.name,t.loc,t.short,t.full].some(v=>nrm(v)===k)};
 const sideOf=(n,g)=>teamIs(n,g.home)?'home':teamIs(n,g.away)?'away':null;
 function picksBlock(lg){return (window.MODEL_PICKS||{})[lg||S.league]||null}
-function findPick(g,lg){
+// Dec 6 2026: weather in the over/under. The formula total is a season scoring average and knows nothing
+// about weather. Backtest on NFL outdoor games 2012-25 (nflverse game-time wind, formula built the same way):
+// each mph of wind above 5 took 0.32 pts off the actual total vs the formula (fit 2012-21; 2022-25 holdout:
+// windy-game miss 10.20 -> 9.70 pts, all games 10.56 -> 10.44). Temperature showed no real effect; rain isn't in
+// the data, so it's shown but not used. CFB uses the same NFL estimate (not separately tested). Applied to
+// pre-game and live NFL/CFB games from the kickoff-hour forecast; finals keep the saved (pre-weather) lean.
+const WX_PER_MPH=-0.32, WX_KNOT=5;
+function wxApply(g,p,lg){
+  lg=lg||S.league;
+  if(!p||(lg!=='nfl'&&lg!=='cfb')) return p;
+  if(!('_ft0' in p)){ p._ft0=p.fTotal; p._lean0=p.lean; }
+  const w=S.wx[g.id], raw=p._ft0;
+  const adj=(w&&!g.indoor&&g.state!=='post'&&raw!=null&&raw!=='')?WX_PER_MPH*Math.max(0,Math.min(w.wind,30)-WX_KNOT):0;
+  if(Math.abs(adj)>=.5){
+    p.fTotal=Math.round((+raw+adj)*10)/10;
+    if(p.total!=null&&p.total!=='') p.lean=p.fTotal>+p.total?'Over':p.fTotal<+p.total?'Under':p._lean0;
+    p._wx={adj:Math.round(adj*10)/10,wind:w.wind,raw:+raw};
+  } else { p.fTotal=raw; p.lean=p._lean0; p._wx=null; }
+  return p;
+}
+const wxNote=p=>p&&p._wx?` <span class="muted">(weather: wind ${p._wx.wind} mph, formula ${p._wx.raw} → ${p.fTotal})</span>`:'';
+function findPick(g,lg){ return wxApply(g,findPick0(g,lg),lg); }
+function findPick0(g,lg){
   const P=picksBlock(lg); if(!P||!P.games) return null;
   for(const p of P.games){
     if(p.id){ if(p.id===g.id) return p; continue; }
@@ -1357,7 +1379,7 @@ function wxWarn(g){
   if(c===95||c===96||c===99) return {lab:'⚡ Storms',det:`Thunderstorms in the forecast · ${w.temp}°F`};
   if([71,73,75,77,85,86].includes(c)) return {lab:'❄️ Snow',det:`${w.sky} expected · ${w.temp}°F`};
   if([56,57,66,67].includes(c)) return {lab:'🧊 Ice',det:`Freezing precipitation · ${w.temp}°F`};
-  if(w.wind>=15||w.gust>=25) return {lab:'💨 High wind',det:`Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''}`};
+  if(w.wind>=15||w.gust>=25) return {lab:'💨 High wind',det:`Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''}${(S.league==='nfl'||S.league==='cfb')&&w.wind>WX_KNOT?` · about ${(-WX_PER_MPH*(Math.min(w.wind,30)-WX_KNOT)).toFixed(1)} pts off the total`:''}`};
   if(w.rain>=50) return {lab:'🌧️ Rain likely',det:`${w.rain}% chance of rain`};
   if(w.temp<=25) return {lab:'🥶 Extreme cold',det:`${w.temp}°F`};
   if(w.temp>=100) return {lab:'🥵 Extreme heat',det:`${w.temp}°F`};
@@ -1578,7 +1600,7 @@ function infoATSHTML(g,p){
   const rows=[];
   if(p.spreadPick) rows.push(`<li>Spread side: <b>${esc(p.spreadPick)}</b>${res(r.ats)}</li>`);
   if(p.lean&&p.total){ const m=lineMove(g,p); const mv=g.state!=='post'&&m.total&&Math.abs(m.total.toward)>=2?` <span class="muted">· total moved ${Math.abs(m.total.toward)} ${m.total.toward>0?'toward':'against'} it (${m.total.then} \u2192 ${m.total.now})</span>`:'';
-    rows.push(`<li>Total lean: <b>${esc(p.lean)} ${p.total}</b>${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}${res(r.tot)}${mv}</li>`); }
+    rows.push(`<li>Total lean: <b>${esc(p.lean)} ${p.total}</b>${wxNote(p)}${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}${res(r.tot)}${mv}</li>`); }
   return `<div class="ats-info"><h4>Spread &amp; total \u00b7 info only</h4><ul>${rows.join('')}</ul><p class="sub">Not a pick: every model ran about 48\u201350% against the spread and showed no totals edge in multi-season backtests (52.4% breaks even). The line-movement note on the card is the better read.</p></div>`;
 }
 function modelDetailHTML(g,p){
@@ -1590,9 +1612,9 @@ function modelDetailHTML(g,p){
   if(p.cover!=null) t.push({lab:'Cover',m:+p.cover,k:50,min:0,max:100,pad:8,mt:`${p.cover}%`,kt:'50%'});
   const L=modelLine(g,p);
   if(L&&L.market!=null) t.push({lab:'Spread',m:L.M,k:L.market,pad:3,mt:L.txt,kt:L.mtxt});
-  if(p.fTotal!=null&&p.total!=null) t.push({lab:'Total',m:+p.fTotal,k:+p.total,pad:3,mt:`${p.fTotal}`,kt:`${p.total}`});
+  if(p.fTotal!=null&&p.total!=null) t.push({lab:p._wx?'Total (wx)':'Total',m:+p.fTotal,k:+p.total,pad:3,mt:`${p.fTotal}`,kt:`${p.total}`});
   if(!parts.length&&!t.length&&!p.why) return '';
-  return `<div><h4>Model vs market</h4>${parts.join('')}${trackHTML(t)}${p.why?`<details class="why-d"><summary>Model's reasoning</summary><p class="why">${esc(p.why)}</p></details>`:''}</div>`;
+  return `<div><h4>Model vs market</h4>${parts.join('')}${trackHTML(t)}${p._wx?`<p class="muted" style="font-size:12.5px;margin:4px 0 0">Total includes weather: wind ${p._wx.wind} mph takes ${Math.abs(p._wx.adj)} pts off the formula (${p._wx.raw} → ${p.fTotal}). NFL backtest 2012–25.</p>`:''}${p.why?`<details class="why-d"><summary>Model's reasoning</summary><p class="why">${esc(p.why)}</p></details>`:''}</div>`;
 }
 // Team box-score stats as numbers we can draw: "5-12" efficiency -> %, "40-85" -> made, "32:15" -> minutes.
 const STAT_LOWER=/turnover|penalt|errors|fouls|interception|fumble|sacked/i;
