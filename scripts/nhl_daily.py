@@ -167,7 +167,8 @@ def tracker(rows):
         json.loads(os.environ['GOOGLE_SA_JSON']), scopes=['https://www.googleapis.com/auth/spreadsheets']))
     base = f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}'
     r = S.get(f'{base}/values/Log!A1:A'); r.raise_for_status()
-    have = [x[0] for x in r.json().get('values', []) if x]
+    col = r.json().get('values', [])
+    have = [x[0] for x in col if x]
     new = []
     for x in rows:
         k = f"NHL|{x['Game ID']}"
@@ -178,15 +179,16 @@ def tracker(rows):
                     x['Total Lean'], x['O/U Result'], '', '', f"{LABEL} NHL Results ({x['Date']}) - GitHub"])
     if not new:
         return
-    first = len(have) + 1
-    r = S.get(f'{base}/values/Log!A{first}:V{first + len(new) - 1}'); r.raise_for_status()
-    if r.json().get('values'):
-        raise RuntimeError('Season Tracker rows after the last key are not empty - not writing')
+    first = len(col) + 1  # row after the last filled cell (blank rows in between still count)
+    # grow the grid BEFORE touching rows past it - reading a range beyond the sheet's last row is a 400
     meta = S.get(base, params={'fields': 'sheets.properties'}).json()
     tab = next(x['properties'] for x in meta['sheets'] if x['properties']['title'] == 'Log')
     short = first + len(new) - 1 - tab['gridProperties']['rowCount']
     if short > 0:
         S.post(f'{base}:batchUpdate', json={'requests': [{'appendDimension': {'sheetId': tab['sheetId'], 'dimension': 'ROWS', 'length': short}}]}).raise_for_status()
+    r = S.get(f'{base}/values/Log!A{first}:V{first + len(new) - 1}'); r.raise_for_status()
+    if r.json().get('values'):
+        raise RuntimeError('Season Tracker rows after the last key are not empty - not writing')
     r = S.put(f'{base}/values/Log!A{first}:V{first + len(new) - 1}', params={'valueInputOption': 'RAW'}, json={'values': new})
     r.raise_for_status()
     log(f'Season Tracker: {len(new)} NHL rows added')
