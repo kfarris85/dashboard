@@ -220,6 +220,12 @@ def main():
             graded += grade(d)
         except Exception as e:
             problems.append(f'grading {d}: {e}')
+    # re-offer the last 3 graded days too: tracker() skips keys already in the Log, so a run that
+    # failed after grading (results saved, sheet not written) gets backfilled on the next run
+    for d in (Y1 - timedelta(days=2), Y1 - timedelta(days=1), Y1):
+        rs = read_csv(os.path.join(OUT, 'results', f'{d}.csv')) or []
+        seen = {x['Game ID'] for x in graded}
+        graded += [x for x in rs if x['Game ID'] not in seen]
     try:
         tracker(graded)
     except Exception as e:
