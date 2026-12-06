@@ -537,6 +537,7 @@ a.tab{text-decoration:none;color:inherit}
 .hm-sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 @media (max-width:560px){.hm-sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hm-sport{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 10px;align-items:center;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+a.hm-sport{color:var(--ink);text-decoration:none}
 .hm-sport:hover{border-color:var(--accent)}
 .hm-sport.off{opacity:.6}
 .hm-si{grid-row:1/span 2;font-size:24px;line-height:1}
@@ -868,7 +869,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-06-pg1';
+const BUILD='2026-12-06-hm2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -4603,7 +4604,7 @@ async function loadHome(force){
   if(tok===S.token&&S.league==='home') renderHome();
   if(S.league==='parlay') renderParlay();
   watchRefresh(); // saved props: live numbers and grades
-  loadSpotlight(); // prop spotlight: offense-vs-defense mismatches
+  // spotlight removed from Home (props live on the Streak Board)
   clearTimeout(S.homeTimer); const live=Object.values(S.home.ev).some(a=>a.some(g=>g.state==='in'));
   S.homeTimer=setTimeout(()=>{ if(S.league==='home'&&!document.hidden) loadHome(true); },live?45000:300000);
 }
@@ -4634,7 +4635,7 @@ function renderHome(){
     // Dec 4 2026: quick links to the two most-used tools
     +`<button class="hm-sport tool" type="button" data-l="mv"><span class="hm-si">▦</span><span class="hm-sn">Multiview</span><span class="hm-ss">${S.mv&&S.mv.length?`${S.mv.length} game${S.mv.length===1?'':'s'} added`:'Several games at once'}</span></button>`
     +`<button class="hm-sport tool" type="button" data-l="parlay"><span class="hm-si">\u{1F9FE}</span><span class="hm-sn">Parlay builder</span><span class="hm-ss">${S.pb&&S.pb.legs.length?`${S.pb.legs.length} leg${S.pb.legs.length===1?'':'s'} in progress`:'Odds, model % &amp; quick picks'}</span></button>`
-    +`<button class="hm-sport tool" type="button" data-l="props"><span class="hm-si">◎</span><span class="hm-sn">Player props</span><span class="hm-ss">Lines, splits &amp; matchups</span>${S.watch&&S.watch.length?`<span class="hm-st">${S.watch.length} saved</span>`:''}</button></div>`;
+    +`<a class="hm-sport tool" href="https://kfarris85.github.io/streak-board/" target="_blank" rel="noopener"><span class="hm-si">\u{1F525}</span><span class="hm-sn">Streak board ↗</span><span class="hm-ss">Player props, streaks &amp; value</span></a></div>`;
   // this week: graded record from the history files (last 7 days)
   let wk='';
   const rows=typeof heatRows==='function'?heatRows():[];
@@ -4677,7 +4678,6 @@ function renderHome(){
   ${sports}
   ${live.length?sec('\u{1F534} Live now','',list(live.sort((a,b)=>a.g.date-b.g.date),6,'')):''}
   ${sec('★ Today’s best picks',stars.length?'tap a game to open it':'',stars.length?list(stars,8,`<button class="hm-more" type="button" data-l="stars">See all ★ picks →</button>`):(loading||'<p class="muted">No ★ picks today yet. College hoops picks post around 9:30–10:30 AM.</p>'))}
-  ${spotlightHTML()}
   ${S.watch.length?sec('⭐ Saved props','tracked live, graded at the final',watchRowsHTML()):''}
   ${upsets.length?sec('\u{1F436} Upset watch','model gives a 7+ pt underdog over 40%',list(upsets.map(x=>Object.assign({up:1},x)),5,'')):''}
   ${sec('\u{1F4CA} This week','graded picks',wk||'<p class="muted">No graded picks in the last 7 days.</p>')}
