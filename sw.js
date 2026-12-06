@@ -1,7 +1,7 @@
 // Model Game Center service worker: makes the dashboard installable and lets it open with the last
 // data it saw when signal is bad. Network first for everything on this site (always fresh when online);
 // the cached copy is only a fallback. ESPN and other outside sites are never touched.
-const CACHE = 'gc-v115';
+const CACHE = 'gc-v1115';
 const SHELL = ['./', 'index.html', 'history.js', 'picks.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
