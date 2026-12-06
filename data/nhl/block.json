@@ -310,7 +310,7 @@
 "win": 51,
 "conf": "Toss-up",
 "best": false,
-"vegas": 58,
+"vegas": 59,
 "line": "STL -1.5",
 "spreadPick": "NSH +1.5",
 "cover": 72,
@@ -333,7 +333,7 @@
 "win": 53,
 "conf": "Toss-up",
 "best": false,
-"vegas": 49,
+"vegas": 48,
 "line": "MTL -1.5",
 "spreadPick": "OTT +1.5",
 "cover": 76,
@@ -366,8 +366,8 @@
 2.64
 ],
 "fTotal": 6.2,
-"total": 6.5,
-"lean": "Under",
+"total": 5.5,
+"lean": "Over",
 "why": "power #31 vs #11; model goals 3.6–2.6; road team"
 },
 {
@@ -417,5 +417,5 @@
 "why": "power #28 vs #15; model goals 3.5–3.0; road team"
 }
 ],
-"updated": "2026-12-06T10:12:31-06:00"
+"updated": "2026-12-06T14:32:59-06:00"
 }
