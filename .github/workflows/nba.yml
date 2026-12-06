@@ -14,6 +14,7 @@ on:
     # 3:07 PM CT (the main slate, after every team's injury report). UTC crons: an hour later in daylight saving.
     - cron: '7 16 * 1-6,10-12 *'
     - cron: '7 21 * 1-6,10-12 *'
+    - cron: '37 22 * 1-6,10-12 *'   # 4:37 PM CT safety net - GitHub sometimes drops scheduled runs (it skipped both on Dec 6)
   workflow_dispatch:
     inputs:
       mode:
