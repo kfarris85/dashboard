@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       league:
-        description: 'Only this league (nba, nfl, cfb, cbb); blank = all'
+        description: 'Only this league (nba, nfl, cfb, cbb, nhl); blank = all'
         required: false
         default: ''
       max_new:
