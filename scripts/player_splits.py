@@ -46,6 +46,12 @@ def made(v):  # "8-18" -> 8
     except Exception: return None
 
 # ------------------------------------------------------------------ schedules (finished games only)
+def home_id(e):
+    """ESPN team id of the home side (for home/away splits on the Streak Board)."""
+    for c in ((e.get("competitions") or [{}])[0].get("competitors") or []):
+        if c.get("homeAway") == "home": return str((c.get("team") or {}).get("id") or c.get("id") or "")
+    return ""
+
 def nba_games(cache):
     """Every finished NBA regular-season game, day by day from the first one we know about."""
     out = []
@@ -58,7 +64,7 @@ def nba_games(cache):
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
                 if st.get("completed") and ((e.get("season") or {}).get("type") in (2, None)):
-                    out.append((str(e["id"]), ds))
+                    out.append((str(e["id"]), ds, home_id(e)))
         except Exception as ex: log("nba scoreboard", ds, "failed:", repr(ex)[:100])
         day += dt.timedelta(days=1)
     return out
@@ -69,7 +75,7 @@ def cbb_games(cache):
     season0 = dt.date(NOW.year if NOW.month >= 8 else NOW.year - 1, 11, 1)
     known = [g.get("d") for g in (cache.get("games") or {}).values() if g.get("d")]
     start = season0
-    if known:
+    if known and all("h" in g for g in (cache.get("games") or {}).values()):
         k = max(known); start = max(season0, dt.date(int(k[:4]), int(k[4:6]), int(k[6:8])) - dt.timedelta(days=3))
     day, end = start, NOW.astimezone(CT).date()
     while day <= end:
@@ -79,7 +85,7 @@ def cbb_games(cache):
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
                 if st.get("completed") and ((e.get("season") or {}).get("type") in (2, 3, None)):
-                    out.append((str(e["id"]), ds))
+                    out.append((str(e["id"]), ds, home_id(e)))
         except Exception as ex: log("cbb scoreboard", ds, "failed:", repr(ex)[:100])
         day += dt.timedelta(days=1)
     return out
@@ -93,7 +99,7 @@ def cfb_games(cache):
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
                 if st.get("completed") and str(e["id"]) not in seen:
-                    seen.add(str(e["id"])); out.append((str(e["id"]), (e.get("date") or "")[:10].replace("-", "")))
+                    seen.add(str(e["id"])); out.append((str(e["id"]), (e.get("date") or "")[:10].replace("-", ""), home_id(e)))
         except Exception as ex: log("cfb scoreboard", st_, wk, "failed:", repr(ex)[:100])
     return out
 
@@ -104,7 +110,7 @@ def nfl_games(cache):
             sb = get(f"{API}football/nfl/scoreboard?seasontype=2&week={wk}")
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
-                if st.get("completed"): out.append((str(e["id"]), (e.get("date") or "")[:10].replace("-", "")))
+                if st.get("completed"): out.append((str(e["id"]), (e.get("date") or "")[:10].replace("-", ""), home_id(e)))
         except Exception as ex: log("nfl scoreboard week", wk, "failed:", repr(ex)[:100])
     return out
 
@@ -174,7 +180,7 @@ def nhl_games(cache):
     season0 = dt.date(NOW.year if NOW.month >= 8 else NOW.year - 1, 10, 1)
     known = [g.get("d") for g in (cache.get("games") or {}).values() if g.get("d")]
     start = season0
-    if known:
+    if known and all("h" in g for g in (cache.get("games") or {}).values()):
         k = max(known); start = max(season0, dt.date(int(k[:4]), int(k[4:6]), int(k[6:8])) - dt.timedelta(days=3))
     day, end = start, NOW.astimezone(CT).date()
     while day <= end:
@@ -184,7 +190,7 @@ def nhl_games(cache):
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
                 if st.get("completed") and ((e.get("season") or {}).get("type") in (2, 3, None)):
-                    out.append((str(e["id"]), ds))
+                    out.append((str(e["id"]), ds, home_id(e)))
         except Exception as ex: log("nhl scoreboard", ds, "failed:", repr(ex)[:100])
         day += dt.timedelta(days=1)
     return out
@@ -302,7 +308,10 @@ def run(lg):
     games = cache.get("games", {}); names = cache.get("names", {}); posc = cache.get("pos", {})
     sched = {"nba": nba_games, "nfl": nfl_games, "cbb": cbb_games, "cfb": cfb_games, "nhl": nhl_games}[lg](cache)
     pos_of = nfl_positions() if lg == "nfl" else dict(posc)
-    new = [(gid, d) for gid, d in sched if gid not in games][:MAX_NEW]
+    for gid, d, h in sched:   # home team id, used for home/away splits (backfills older games)
+        if gid in games and h and games[gid].get("h") != h: games[gid]["h"] = h
+    hid = {gid: h for gid, d, h in sched}
+    new = [(gid, d) for gid, d, h in sched if gid not in games][:MAX_NEW]
     log(f"{lg}: {len(sched)} finished games, {len(new)} new to read")
     path = PATHS[lg]
     for k, (gid, d) in enumerate(new):
@@ -310,7 +319,7 @@ def run(lg):
             js = get(f"{API}{path}/summary?event={gid}")
             t = parse_nhl(js) if lg == "nhl" else parse_nba(js) if lg in BB else parse_nfl(js, pos_of)
             if len(t) == 2:
-                games[gid] = {"d": d, "t": t}
+                games[gid] = {"d": d, "t": t, **({"h": hid[gid]} if hid.get(gid) else {})}
                 for b in ((js.get("boxscore") or {}).get("players")) or []:
                     for st in b.get("statistics") or []:
                         for a in st.get("athletes") or []:
