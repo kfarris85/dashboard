@@ -93,8 +93,21 @@ a{color:var(--home)}
 #tabs .tab .ms{grid-column:2;white-space:normal;overflow-wrap:anywhere;min-width:0;font:500 11.5px/1.25 var(--f-body,system-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
 #tabs .tab[aria-selected="true"] .ms{color:inherit;opacity:.8}
 #tabs .tab.hist-tab{border-color:var(--line)}#tabs .tab.hist-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
-@media(min-width:900px){.bar #tabs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}}
-#tabs .mgrp{display:flex;align-items:baseline;gap:8px}#tabs .mgrp em{font:500 11px/1 var(--f-body,system-ui);text-transform:none;letter-spacing:0;font-style:normal;opacity:.8}
+
+#tabs .mgrp{display:flex;align-items:baseline;gap:8px}
+/* Dec 6 2026: side menu - slide-in drawer on phone, fixed left sidebar on desktop (>=1000px) */
+.bar #tabs{position:fixed!important;top:0;bottom:0;left:0;right:auto!important;width:300px;max-width:86vw;max-height:none!important;z-index:60;grid-template-columns:1fr!important;grid-auto-rows:max-content;align-content:start;overflow-y:auto!important;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))!important;border-bottom:0;border-right:1px solid var(--line);box-shadow:8px 0 28px rgba(0,0,0,.25)}
+#tabs .tab{padding:10px 12px}
+#scrim{position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.45)}
+#scrim[hidden]{display:none}
+@media(min-width:1000px){
+  body{padding-left:260px}
+  .bar #tabs,.bar #tabs[hidden]{display:grid!important;width:260px;box-shadow:none}
+  #scrim{display:none}
+  #menubtn .hb{display:none}
+  #menubtn{pointer-events:none;border-color:transparent;background:transparent;padding-left:0}
+}
+#tabs .mgrp em{font:500 11px/1 var(--f-body,system-ui);text-transform:none;letter-spacing:0;font-style:normal;opacity:.8}
 
 .nav{display:flex;align-items:center;gap:6px}
 .nav button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;width:34px;height:30px;font-weight:700}
@@ -842,7 +855,7 @@ details.panel>.dbody{padding:0 14px 12px}
       <button id="menubtn" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Open menu"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span><span id="curlbl">—</span></button>
       <div class="nav" id="navbox"><button id="prev" type="button" aria-label="Previous">‹</button><span class="lbl" id="navlbl">—</span><button id="next" type="button" aria-label="Next">›</button><button id="today" type="button" style="width:auto;padding:0 10px;font-size:12px">Now</button></div>
     </div>
-    <div class="tabs" role="tablist" id="tabs" hidden></div>
+    <div class="tabs" role="tablist" id="tabs" hidden></div><div id="scrim" hidden></div>
     <div class="row2" id="row2">
       <div class="filters" id="filters">
         <button class="fchip" data-f="all" aria-pressed="true" type="button">All</button>
@@ -869,7 +882,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-06-hm2';
+const BUILD='2026-12-06-sm1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1739,7 +1752,7 @@ function curLabel(){
   return {home:'\u{1F3E0} Home',parlay:'\u{1F9FE} Parlay',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
-function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
+function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; const sc=$('scrim'); if(sc) sc.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
 document.addEventListener('click',e=>{
   if(e.target.closest('#menubtn')){ setMenu($('tabs').hidden); return; }
   if(!$('tabs').hidden&&!e.target.closest('#tabs')) setMenu(false);
