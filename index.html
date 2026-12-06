@@ -270,6 +270,10 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 .ipill.out,.ipill.doubtful{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
 .ipill.questionable{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
 .inj-more{margin-top:4px} .inj-more ul{margin-top:4px!important}
+.sbl{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.sbl li{padding:6px 0;border-bottom:1px solid var(--line)} .sbl li:last-child{border-bottom:0}
+.sbl .sl{color:var(--muted);font-size:12.5px} .sbl .sl b{color:var(--ink)}
+.sb-more{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600}
 .venue-l{font-size:13px;color:var(--muted)} .venue-l b{color:var(--ink);font-weight:600}
 .more{width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:8px;font:700 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .more:hover{background:var(--panel2);color:var(--ink)}
@@ -862,7 +866,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-05-sb1';
+const BUILD='2026-12-05-sp1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1642,10 +1646,27 @@ function detail(g,p){
   const venue=`<div class="venue-l">\u{1F4CD} <b>${place||'Venue TBA'}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
   return `<div class="detail${S.justOpen===g.id?' d-in':''}">${bar}<div class="dpane">${out.filter(Boolean).join('')||'<p class="muted">Nothing here for this game yet.</p>'}</div>${venue}</div>`;
 }
+// Dec 5 2026: the Streak Board's top props for this game (its "Board export" job writes them every 2 hours).
+const SB_URL='https://kfarris85.github.io/streak-board/';
+S.sbTop=S.sbTop||{at:0,data:null,busy:false};
+async function loadStreakTop(){
+  const c=S.sbTop; if(c.busy||(c.data&&Date.now()-c.at<10*60e3)) return;
+  c.busy=true;
+  try{ const d=await getJSON(SB_URL+'data/top_props.json?t='+Math.floor(Date.now()/6e5)); if(d&&d.games){ c.data=d; c.at=Date.now(); S.open.forEach(id=>repaint(id)); } }catch(e){}
+  c.busy=false;
+}
+function sbPropsHTML(g){
+  loadStreakTop();
+  const d=S.sbTop.data; if(!d) return '';
+  const rows=d.games[S.league+'|'+g.id]; if(!rows||!rows.length) return '';
+  const am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
+  const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book?`${esc(r.book)} ${am(r.price)}`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
+  return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}#board" target="_blank" rel="noopener">All props on the Streak Board ↗</a></div>`;
+}
 function detailTab(g,p,s,L,cur){
   const out=[];
   if(cur==='model'){
-    if(p){ out.push(missDetailHTML(g,p)); out.push(modelDetailHTML(g,p)); out.push(infoATSHTML(g,p)); out.push(mlLineHTML(g,p)); }
+    if(p){ out.push(missDetailHTML(g,p)); out.push(modelDetailHTML(g,p)); out.push(infoATSHTML(g,p)); out.push(mlLineHTML(g,p)); out.push(sbPropsHTML(g)); }
     out.push(linePathHTML(S.league,linesFor(S.league,g.id,g.away,g.home)));
     out.push(ratingTrendHTML(g));
     return out;
@@ -1660,6 +1681,7 @@ function detailTab(g,p,s,L,cur){
     const rows=alertRows(g); if(rows.length) out.push(`<div><h4>Flags</h4><div class="alerts-c" style="margin:0">${rows.map(x=>`<div class="al-row ${x.cls}"><span>${x.ic}</span><span class="al-t"><b>${esc(x.t)}</b> <span class="al-d">${esc(x.d)}</span></span></div>`).join('')}</div></div>`);
     out.push(injDetailHTML(g,s)); return out;
   }
+  if(!p) out.push(sbPropsHTML(g));
   const plink=(n,id)=>`<button class="plink" type="button" data-pname="${esc(n)}"${id?` data-pid="${esc(id)}"`:''} data-plg="${esc(S.league)}" title="Open ${esc(n)} in Props">${esc(n)}</button>`;
   const topTitle=(lg=>lg==='nfl'||lg==='cfb'?'Starting QB · RB · WR · TE':lg==='nba'||lg==='cbb'?'2 offense · 2 defense':lg==='mlb'?'Starting pitcher · top 4 hitters':'Top players')(S.league);
   const posTag=p=>{ const r=String(p.role||'').toUpperCase(), pos=String(p.pos||'').toUpperCase(); if(!pos||pos===r) return esc(p.pos||p.role||''); return `${esc(p.pos)} · ${esc(p.role)}`; };
