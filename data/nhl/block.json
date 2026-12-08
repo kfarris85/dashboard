@@ -57,7 +57,7 @@
 "win": 54,
 "conf": "Toss-up",
 "best": false,
-"vegas": 55,
+"vegas": 56,
 "line": "FLA -1.5",
 "spreadPick": "BOS +1.5",
 "cover": 70,
@@ -80,7 +80,7 @@
 "win": 75,
 "conf": "Strong",
 "best": true,
-"vegas": 76,
+"vegas": 78,
 "line": "CAR -1.5",
 "spreadPick": "NYR +1.5",
 "cover": 51,
@@ -205,8 +205,8 @@
 3.38
 ],
 "fTotal": 6.35,
-"total": 6.5,
-"lean": "Under",
+"total": 5.5,
+"lean": "Over",
 "why": "power #4 vs #11; model goals 3.0–3.4; home ice"
 },
 {
@@ -233,5 +233,5 @@
 "why": "power #30 vs #28; model goals 3.3–3.2; road team; Vegas favors SJ — lower confidence"
 }
 ],
-"updated": "2026-12-08T13:53:30-06:00"
+"updated": "2026-12-08T16:17:29-06:00"
 }
