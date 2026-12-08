@@ -1,0 +1,11 @@
+Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
+401892881,2026-12-08,6:00 PM,VGK,MTL,3.09,2.89,VGK,54,Toss-up,-112,-108,50,,VGK -1.5,MTL +1.5,76,5.98,6.5,Under,39,power #13 vs #5; model goals 3.1–2.9; road team
+401892882,2026-12-08,6:00 PM,ANA,OTT,3.01,3.47,OTT,58,Lean,160,-192,63,,OTT -1.5,ANA +1.5,66,6.47,6.5,Under,47,power #7 vs #16; model goals 3.0–3.5; home ice
+401892883,2026-12-08,6:00 PM,BOS,FLA,3.02,3.24,FLA,54,Toss-up,130,-155,58,,FLA -1.5,BOS +1.5,70,6.25,5.5,Over,59,power #10 vs #12; model goals 3.0–3.2; home ice
+401892885,2026-12-08,6:00 PM,NYR,CAR,2.41,3.78,CAR,73,Strong,250,-310,73,★,CAR -1.5,NYR +1.5,53,6.19,6.5,Under,42,power #1 vs #23; model goals 2.4–3.8; home ice
+401892887,2026-12-08,6:00 PM,PHI,WPG,2.79,3.02,WPG,54,Toss-up,114,-135,55,,WPG -1.5,PHI +1.5,71,5.81,5.5,Over,52,power #22 vs #26; model goals 2.8–3.0; home ice
+401892884,2026-12-08,6:30 PM,CHI,PIT,2.71,3.68,PIT,67,Strong,170,-205,64,★,PIT -1.5,CHI +1.5,59,6.39,6.5,Under,46,power #20 vs #31; model goals 2.7–3.7; home ice
+401892886,2026-12-08,7:00 PM,COL,STL,3.72,2.9,COL,64,Solid,-110,-110,50,,COL -1.5,STL +1.5,82,6.61,6.5,Under,49,power #19 vs #2; model goals 3.7–2.9; road team
+401892888,2026-12-08,7:00 PM,NSH,CGY,3.3,2.87,NSH,58,Lean,-142,120,56,,NSH -1.5,CGY +1.5,79,6.17,5.5,Over,58,power #29 vs #17; model goals 3.3–2.9; road team
+401892889,2026-12-08,7:00 PM,EDM,MIN,2.96,3.39,MIN,57,Lean,136,-162,59,,MIN -1.5,EDM +1.5,67,6.35,5.5,Over,61,power #4 vs #11; model goals 3.0–3.4; home ice
+401892890,2026-12-08,9:00 PM,SEA,SJ,3.31,3.24,SEA,51,Toss-up,114,-135,45,,SJ -1.5,SEA +1.5,74,6.56,6.5,Under,48,power #30 vs #28; model goals 3.3–3.2; road team; Vegas favors SJ — lower confidence
