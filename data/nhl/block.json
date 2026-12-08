@@ -17,7 +17,7 @@
 "cover": 76,
 "agrees": true,
 "proj": [
-3.09,
+3.1,
 2.89
 ],
 "fTotal": 5.98,
@@ -57,7 +57,7 @@
 "win": 54,
 "conf": "Toss-up",
 "best": false,
-"vegas": 58,
+"vegas": 55,
 "line": "FLA -1.5",
 "spreadPick": "BOS +1.5",
 "cover": 70,
@@ -66,9 +66,9 @@
 3.02,
 3.24
 ],
-"fTotal": 6.25,
-"total": 5.5,
-"lean": "Over",
+"fTotal": 6.26,
+"total": 6.5,
+"lean": "Under",
 "why": "power #10 vs #12; model goals 3.0–3.2; home ice"
 },
 {
@@ -77,22 +77,22 @@
 "away": "NYR",
 "home": "CAR",
 "pick": "CAR",
-"win": 73,
+"win": 75,
 "conf": "Strong",
 "best": true,
-"vegas": 73,
+"vegas": 76,
 "line": "CAR -1.5",
 "spreadPick": "NYR +1.5",
-"cover": 53,
+"cover": 51,
 "agrees": true,
 "proj": [
-2.41,
-3.78
+2.4,
+3.88
 ],
-"fTotal": 6.19,
+"fTotal": 6.28,
 "total": 6.5,
 "lean": "Under",
-"why": "power #1 vs #23; model goals 2.4–3.8; home ice"
+"why": "power #1 vs #25; model goals 2.4–3.9; home ice"
 },
 {
 "id": "401892887",
@@ -103,7 +103,7 @@
 "win": 54,
 "conf": "Toss-up",
 "best": false,
-"vegas": 55,
+"vegas": 54,
 "line": "WPG -1.5",
 "spreadPick": "PHI +1.5",
 "cover": 71,
@@ -126,7 +126,7 @@
 "win": 67,
 "conf": "Strong",
 "best": true,
-"vegas": 64,
+"vegas": 66,
 "line": "PIT -1.5",
 "spreadPick": "CHI +1.5",
 "cover": 59,
@@ -155,10 +155,10 @@
 "cover": 82,
 "agrees": true,
 "proj": [
-3.72,
-2.9
+3.7,
+2.87
 ],
-"fTotal": 6.61,
+"fTotal": 6.58,
 "total": 6.5,
 "lean": "Under",
 "why": "power #19 vs #2; model goals 3.7–2.9; road team"
@@ -172,7 +172,7 @@
 "win": 58,
 "conf": "Lean",
 "best": false,
-"vegas": 56,
+"vegas": 57,
 "line": "NSH -1.5",
 "spreadPick": "CGY +1.5",
 "cover": 79,
@@ -201,12 +201,12 @@
 "cover": 67,
 "agrees": true,
 "proj": [
-2.96,
-3.39
+2.97,
+3.38
 ],
 "fTotal": 6.35,
-"total": 5.5,
-"lean": "Over",
+"total": 6.5,
+"lean": "Under",
 "why": "power #4 vs #11; model goals 3.0–3.4; home ice"
 },
 {
@@ -224,7 +224,7 @@
 "cover": 74,
 "agrees": false,
 "proj": [
-3.31,
+3.32,
 3.24
 ],
 "fTotal": 6.56,
@@ -233,5 +233,5 @@
 "why": "power #30 vs #28; model goals 3.3–3.2; road team; Vegas favors SJ — lower confidence"
 }
 ],
-"updated": "2026-12-08T01:43:09-06:00"
+"updated": "2026-12-08T13:53:30-06:00"
 }
