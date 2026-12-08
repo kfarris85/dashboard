@@ -49,6 +49,9 @@ S = AuthorizedSession(service_account.Credentials.from_service_account_info(
 DRIVE = 'https://www.googleapis.com/drive/v3/files'
 
 
+# automatic run: GitHub's schedule, or the Dashboard Clock (it starts jobs as github-actions[bot]); a run started by hand always runs
+AUTO_RUN = os.environ.get('GITHUB_EVENT_NAME') == 'schedule' or (os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' and os.environ.get('GITHUB_ACTOR') == 'github-actions[bot]')
+
 def log(*a):
     print(*a, flush=True)
 
@@ -607,7 +610,7 @@ def main():
     log(f'NBA model {LABEL} {TODAY} run={RUN} mode={"shadow" if SHADOW else "live"}')
     if not (TODAY.month >= 10 or TODAY.month <= 6):
         return log('offseason')
-    if not SHADOW and os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and \
+    if not SHADOW and AUTO_RUN and \
             os.path.exists(os.path.join(OUT, 'picks', f'{TODAY}{SUFFIX.replace(" ", "_")}.csv')):
         return log('picks for this run already saved - nothing to do')
     data, out = os.path.join(TMP, 'data'), os.path.join(TMP, 'out')

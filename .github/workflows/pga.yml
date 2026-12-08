@@ -5,11 +5,12 @@ name: PGA Model
 # field and live scores from ESPN -> simulated win / top-5 / top-10 / top-20 / make-cut odds in data/pga/odds.json.
 # Backtest (walk-forward, holdout 2025 + 2026 events): data/pga/backtest.json.
 on:
-  schedule:
-    - cron: '23 0 * * 4'                 # Wed 6:23 PM CT: pre-tournament odds (field set)
-    - cron: '23 14,16,18,20,22 * * 0,4,5,6'   # Thu-Sun 8 AM - 4 PM CT, every 2 hours (live)
-    - cron: '23 0,2 * * 1,5,6,0'         # Thu-Sun evenings 6 and 8 PM CT
-    - cron: '23 15 * * 1,2'              # Mon/Tue morning: Monday finishes + grading
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+  # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
+    # clock: '23 0 * * 4'                 # Wed 6:23 PM CT: pre-tournament odds (field set)
+    # clock: '23 14,16,18,20,22 * * 0,4,5,6'   # Thu-Sun 8 AM - 4 PM CT, every 2 hours (live)
+    # clock: '23 0,2 * * 1,5,6,0'         # Thu-Sun evenings 6 and 8 PM CT
+    # clock: '23 15 * * 1,2'              # Mon/Tue morning: Monday finishes + grading
   workflow_dispatch:
 
 permissions:

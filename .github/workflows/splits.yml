@@ -4,8 +4,9 @@ name: Player Splits
 # each game (data/nba_played.json, data/nfl_played.json) for the Player props tab. Box scores already
 # read are cached in data/*_box_cache.json, so a normal run only fetches the previous day's games.
 on:
-  schedule:
-    - cron: '40 11 * * *'
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+  # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
+    # clock: '40 11 * * *'
   workflow_dispatch:
     inputs:
       league:

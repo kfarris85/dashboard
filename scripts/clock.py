@@ -9,12 +9,19 @@ on demand (workflow_dispatch) is not dropped, so this one long job wakes every m
   live.yml     at :04 :19 :34 :49 every hour           (same as its own schedule)
   publish.yml  at :07 :37, 15:00-03:59 UTC, mode=live   (same as its own schedule)
 
+  every model workflow at the times in its own "# clock: '<cron>'" lines (UTC cron syntax).
+  GitHub's schedule ran those 7-9 hours late on Dec 7-8 2026 (NBA picks made after tip-off),
+  so they no longer have a schedule of their own; this clock is their only automatic start.
+
+On start it looks back CATCHUP minutes and starts any model run that came due while no Clock was
+running (the hand-off between Clock runs), unless that workflow already has a run since then.
+
 It runs for --minutes (default 340, under GitHub's 6-hour limit), then starts the next Clock run.
 The workflows keep their own schedules as a backup; duplicates are harmless (publish commits only
 when something changed, alerts are sent once, both use concurrency groups).
 --dry-run START_ISO prints what it would start over the period, without waiting or calling GitHub.
 """
-import sys, os, time, subprocess, datetime as dt
+import sys, os, re, glob, json, time, subprocess, datetime as dt
 
 MINUTES = int(sys.argv[sys.argv.index("--minutes") + 1]) if "--minutes" in sys.argv else 340
 DRY = sys.argv[sys.argv.index("--dry-run") + 1] if "--dry-run" in sys.argv else None
@@ -22,6 +29,42 @@ JOBS = [
     ("live.yml", lambda t: t.minute in (4, 19, 34, 49), []),
     ("publish.yml", lambda t: t.minute in (7, 37) and (t.hour >= 15 or t.hour <= 3), ["-f", "mode=live"]),
 ]
+
+CATCHUP = 20
+REPO = os.environ.get("GITHUB_REPOSITORY", "kfarris85/dashboard")
+
+def _field(v, lo, hi):
+    out = set()
+    for part in v.split(","):
+        rng, step = (part.split("/") + ["1"])[:2]
+        a, b = (lo, hi) if rng == "*" else (map(int, rng.split("-")) if "-" in rng else (int(rng), int(rng) if "/" not in part else hi))
+        out.update(range(a, b + 1, int(step)))
+    return out
+
+def cron_due(expr):
+    mi, hr, dom, mon, dow = expr.split()
+    M, H, D, MO = _field(mi, 0, 59), _field(hr, 0, 23), _field(dom, 1, 31), _field(mon, 1, 12)
+    W = {d % 7 for d in _field(dow, 0, 7)}
+    def due(t):
+        wd = (t.weekday() + 1) % 7   # cron: 0 = Sunday
+        dom_ok, dow_ok = t.day in D, wd in W
+        day_ok = (dom_ok or dow_ok) if (dom != "*" and dow != "*") else (dom_ok and dow_ok)
+        return t.minute in M and t.hour in H and t.month in MO and day_ok
+    return due
+
+def model_jobs():
+    jobs = []
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "*.yml"))):
+        crons = re.findall(r"^\s*#\s*clock:\s*'([^']+)'", open(f).read(), re.M)
+        if crons:
+            fns = [cron_due(c) for c in crons]
+            jobs.append((os.path.basename(f), (lambda fns: lambda t: any(fn(t) for fn in fns))(fns), []))
+    return jobs
+
+def ran_since(wf, t):
+    r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/workflows/{wf}/runs?created=>={t:%Y-%m-%dT%H:%M:%SZ}&per_page=1", "-q", ".total_count"],
+                       capture_output=True, text=True)
+    return r.returncode != 0 or (r.stdout.strip() or "0") != "0"   # on an API error assume it ran (no double start)
 
 def dispatch(wf, extra, now):
     if DRY: print(f"{now:%a %H:%M} UTC  start {wf} {' '.join(extra)}".rstrip()); return True
@@ -32,6 +75,17 @@ def dispatch(wf, extra, now):
 def main():
     start = dt.datetime.fromisoformat(DRY).replace(tzinfo=dt.timezone.utc) if DRY else dt.datetime.now(dt.timezone.utc)
     end = start + dt.timedelta(minutes=MINUTES); fired = set(); fails = 0
+    MODELS = model_jobs(); JOBS.extend(MODELS)
+    print("model jobs: " + ", ".join(w for w, _, _ in MODELS), flush=True)
+    # catch-up for the hand-off gap between Clock runs
+    s0 = start.replace(second=0, microsecond=0)
+    for i in range(CATCHUP, 0, -1):
+        slot = s0 - dt.timedelta(minutes=i)
+        for wf, due, extra in MODELS:
+            if due(slot) and (wf, slot) not in fired:
+                fired.add((wf, slot))
+                if DRY: print(f"{slot:%a %H:%M} UTC  catch-up check {wf}"); continue
+                if not ran_since(wf, slot) and not dispatch(wf, extra, slot): fails += 1
     t = start
     while t < end:
         slot = t.replace(second=0, microsecond=0)

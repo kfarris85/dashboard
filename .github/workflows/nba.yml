@@ -9,12 +9,13 @@ env:
   NTFY_TOPIC: kfarris-models-47a9150568a2
 
 on:
-  schedule:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+  # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
     # same times the Claude task used: 10:07 AM CT (games tipping before 4 PM, plus grading) and
     # 3:07 PM CT (the main slate, after every team's injury report). UTC crons: an hour later in daylight saving.
-    - cron: '7 16 * 1-6,10-12 *'
-    - cron: '7 21 * 1-6,10-12 *'
-    - cron: '37 22 * 1-6,10-12 *'   # 4:37 PM CT safety net - GitHub sometimes drops scheduled runs (it skipped both on Dec 6)
+    # clock: '7 16 * 1-6,10-12 *'
+    # clock: '7 21 * 1-6,10-12 *'
+    # clock: '37 22 * 1-6,10-12 *'   # 4:37 PM CT safety net - GitHub sometimes drops scheduled runs (it skipped both on Dec 6)
   workflow_dispatch:
     inputs:
       mode:

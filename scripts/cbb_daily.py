@@ -53,6 +53,9 @@ S = AuthorizedSession(service_account.Credentials.from_service_account_info(
 DRIVE = 'https://www.googleapis.com/drive/v3/files'
 
 
+# automatic run: GitHub's schedule, or the Dashboard Clock (it starts jobs as github-actions[bot]); a run started by hand always runs
+AUTO_RUN = os.environ.get('GITHUB_EVENT_NAME') == 'schedule' or (os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' and os.environ.get('GITHUB_ACTOR') == 'github-actions[bot]')
+
 def log(*a):
     print(*a, flush=True)
 
@@ -543,7 +546,7 @@ def tracker_upsert(results_by_day, clv_by_day):
 def main():
     if not (TODAY.month >= 11 or TODAY.month <= 3 or (TODAY.month == 4 and TODAY.day <= 10)):
         return log('offseason')
-    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and os.path.exists(os.path.join(OUT, 'picks', f'{TODAY}.csv')):
+    if AUTO_RUN and os.path.exists(os.path.join(OUT, 'picks', f'{TODAY}.csv')):
         return log(f'picks for {TODAY} already saved by an earlier run today - nothing to do')
     captured = NOW.strftime('%Y-%m-%d %H:%M')
     sbt, pt = scoreboard(TODAY)

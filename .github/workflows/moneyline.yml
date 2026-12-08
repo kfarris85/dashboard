@@ -1,10 +1,11 @@
 name: MoneyLine Odds Publish
 
 on:
-  schedule:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+  # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
     # 8:15am US Central (approx — GitHub cron is UTC-only, so this drifts an
     # hour during daylight saving; runs after the daily picks/dsplits publish).
-    - cron: '15 14 * * *'
+    # clock: '15 14 * * *'
   workflow_dispatch: {}
 
 permissions:

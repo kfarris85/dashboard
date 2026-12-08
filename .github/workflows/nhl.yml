@@ -8,10 +8,11 @@ env:
   NTFY_TOPIC: kfarris-models-47a9150568a2
 
 on:
-  schedule:
-    - cron: '17 15 * 1-6,10-12 *'   # 9:17 AM CT (weekend/holiday matinees start at noon)
-    - cron: '47 19 * 1-6,10-12 *'   # 1:47 PM CT (fastRhockey data updates ~7 AM CT; most games start 6 PM CT+)
-    - cron: '17 22 * 1-6,10-12 *'   # 4:17 PM CT backup / late-line refresh for games not started yet
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+  # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
+    # clock: '17 15 * 1-6,10-12 *'   # 9:17 AM CT (weekend/holiday matinees start at noon)
+    # clock: '47 19 * 1-6,10-12 *'   # 1:47 PM CT (fastRhockey data updates ~7 AM CT; most games start 6 PM CT+)
+    # clock: '17 22 * 1-6,10-12 *'   # 4:17 PM CT backup / late-line refresh for games not started yet
   workflow_dispatch:
 
 permissions:

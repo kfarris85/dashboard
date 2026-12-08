@@ -3,8 +3,9 @@ name: Season Sim & Ratings
 # Nightly ~4:41am Central: season odds (NFL/NBA/college BB), projected NCAA bracket odds,
 # College Football Playoff odds, daily power-rating history (first run backfills from git history), Monday phone recap.
 on:
-  schedule:
-    - cron: '41 10 * * *'
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+  # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
+    # clock: '41 10 * * *'
   workflow_dispatch:
     inputs:
       recap:

@@ -1,13 +1,14 @@
 name: UFC Model Publish
 
 on:
-  schedule:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+  # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
     # GitHub cron is UTC-only. Daily morning run (~8:20am CT standard time),
     # then every 2 hours through fight night Saturday into early Sunday UTC so
     # the closing line gets captured and results get graded.
-    - cron: '20 14 * * *'
-    - cron: '50 */2 * * 6'
-    - cron: '50 0-8/2 * * 0'
+    # clock: '20 14 * * *'
+    # clock: '50 */2 * * 6'
+    # clock: '50 0-8/2 * * 0'
   workflow_dispatch: {}
 
 permissions:
