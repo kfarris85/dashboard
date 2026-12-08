@@ -149,7 +149,7 @@
 "win": 64,
 "conf": "Solid",
 "best": false,
-"vegas": 50,
+"vegas": 51,
 "line": "COL -1.5",
 "spreadPick": "STL +1.5",
 "cover": 82,
@@ -233,5 +233,5 @@
 "why": "power #30 vs #28; model goals 3.3–3.2; road team; Vegas favors SJ — lower confidence"
 }
 ],
-"updated": "2026-12-08T00:34:43-06:00"
+"updated": "2026-12-08T01:43:09-06:00"
 }
