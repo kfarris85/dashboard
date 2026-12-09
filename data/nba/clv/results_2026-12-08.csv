@@ -1,0 +1,3 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NBA,2026-27,401937079,2026-12-08,6:00 PM,BOS,ATL,pm,2026-12-08 13:53,ESPN scoreboard,BOS,62,,ATL,5.5,+165,36.3,1.5,hoopR-nba-raw pickcenter (DraftKings),5.5,171,35.4,0.0,-0.9,=,BOS 111–ATL 97,✗
+NBA,2026-27,401937080,2026-12-08,8:30 PM,SA,MEM,pm,2026-12-08 13:53,ESPN scoreboard,SA,66,★,MEM,9.5,+312,23.3,4.5,hoopR-nba-raw pickcenter (DraftKings),9.5,322,22.8,0.0,-0.5,=,SA 109–MEM 91,✗
