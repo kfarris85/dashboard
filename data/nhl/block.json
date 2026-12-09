@@ -1,5 +1,5 @@
 {
-"sheet": "2026-27 NHL Picks (Dec 08)",
+"sheet": "2026-27 NHL Picks (Dec 09)",
 "url": "",
 "games": [
 {
@@ -231,7 +231,76 @@
 "total": 6.5,
 "lean": "Under",
 "why": "power #30 vs #28; model goals 3.3–3.2; road team; Vegas favors SJ — lower confidence"
+},
+{
+"id": "401892891",
+"date": "2026-12-09",
+"away": "DET",
+"home": "NJ",
+"pick": "NJ",
+"win": 65,
+"conf": "Strong",
+"best": true,
+"vegas": 66,
+"line": "NJ -1.5",
+"spreadPick": "DET +1.5",
+"cover": 60,
+"agrees": true,
+"proj": [
+2.73,
+3.62
+],
+"fTotal": 6.35,
+"total": 5.5,
+"lean": "Over",
+"why": "power #3 vs #24; model goals 2.7–3.6; home ice"
+},
+{
+"id": "401892892",
+"date": "2026-12-09",
+"away": "TOR",
+"home": "DAL",
+"pick": "DAL",
+"win": 63,
+"conf": "Solid",
+"best": true,
+"vegas": 64,
+"line": "DAL -1.5",
+"spreadPick": "TOR +1.5",
+"cover": 63,
+"agrees": true,
+"proj": [
+2.67,
+3.39
+],
+"fTotal": 6.06,
+"total": 5.5,
+"lean": "Over",
+"why": "power #10 vs #27; model goals 2.7–3.4; home ice"
+},
+{
+"id": "401892893",
+"date": "2026-12-09",
+"away": "SJ",
+"home": "LA",
+"pick": "LA",
+"win": 61,
+"conf": "Solid",
+"best": true,
+"vegas": 66,
+"line": "LA -1.5",
+"spreadPick": "SJ +1.5",
+"cover": 64,
+"agrees": true,
+"proj": [
+2.87,
+3.53
+],
+"fTotal": 6.4,
+"total": 6.5,
+"lean": "Under",
+"why": "power #21 vs #30; model goals 2.9–3.5; home ice"
 }
 ],
-"updated": "2026-12-08T16:17:29-06:00"
+"updated": "2026-12-09T09:17:30-06:00"
 }
