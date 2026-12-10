@@ -628,9 +628,14 @@ def main():
         if j is None:
             raise RuntimeError(f'ESPN scoreboard {d} unreachable')
         json.dump(j, open(os.path.join(data, name), 'w'))
+    # scoreboard.py crashes on a day with no games (Dec 9 2026 was an off night), so only run it on real slates
+    def has_games(name): return bool(json.load(open(os.path.join(data, name))).get('events'))
+    if not has_games('sb_today.json'):
+        return log('no NBA games today - nothing more to do')
     sd = scripts()
     run(sys.executable, '-I', os.path.join(sd, 'scoreboard.py'), os.path.join(data, 'all_today.csv'), os.path.join(data, 'sb_today.json'))
-    run(sys.executable, '-I', os.path.join(sd, 'scoreboard.py'), os.path.join(data, 'yday.csv'), os.path.join(data, 'sb_yday.json'))
+    if has_games('sb_yday.json'):   # yday.csv is optional (formula_totals adds last night's finals when it exists)
+        run(sys.executable, '-I', os.path.join(sd, 'scoreboard.py'), os.path.join(data, 'yday.csv'), os.path.join(data, 'sb_yday.json'))
     rows = list(csv.DictReader(open(os.path.join(data, 'all_today.csv'))))
     types = {e['id']: (e.get('season') or {}).get('type') for e in json.load(open(os.path.join(data, 'sb_today.json'))).get('events', [])}
     def in_slate(r):
