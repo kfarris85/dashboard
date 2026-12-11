@@ -264,7 +264,7 @@
 "win": 54,
 "conf": "Toss-up",
 "best": false,
-"vegas": 53,
+"vegas": 54,
 "line": "DET -1.5",
 "spreadPick": "NYR +1.5",
 "cover": 71,
@@ -274,8 +274,8 @@
 3.0
 ],
 "fTotal": 5.8,
-"total": 6.5,
-"lean": "Under",
+"total": 5.5,
+"lean": "Over",
 "why": "power #24 vs #26; model goals 2.8–3.0; home ice"
 },
 {
@@ -348,5 +348,5 @@
 "why": "power #30 vs #20; model goals 3.5–3.0; road team"
 }
 ],
-"updated": "2026-12-11T13:47:29-06:00"
+"updated": "2026-12-11T16:17:27-06:00"
 }
