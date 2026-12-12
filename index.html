@@ -2396,25 +2396,30 @@ function renderHistory(){
 }
 
 /* ---------- published data files (kept current by the scheduled publish task) ---------- */
+// Dec 12 2026: history.json (~0.7 MB) loads only when a view needs it (Track record, sport pages, ★ picks, Home's "This week").
+function loadHistJson(){
+  if(S.histJson||S.histLoading) return; S.histLoading=true;
+  fetch('data/history.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(h=>{ S.histLoading=false;
+    if(h&&Array.isArray(h.rows)&&h.rows.length){ S.histJson=h; S.hRows=null; S._heatRows=null;
+      if(LEAGUES[S.league]||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='home') render(); } });
+}
 async function loadData(){
   // Dec 4 2026: remember which files failed so the board can say "couldn't load" instead of "not posted yet".
   S.dataFail=S.dataFail||new Set();
   const get=u=>fetch(u,{cache:'no-cache'}) /* revalidate with ETag: only changed files re-download */.then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ S.dataFail.delete(u); return j; }).catch(e=>{ S.dataFail.add(u); console.warn('Could not load '+u,e); return null; });
-  const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json')]);
+  const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh,ln,ij,ps,ev]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json'),
+    get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json'),get('data/model_eval.json')]);   // Dec 12 2026: one batch (was two in a row)
   if(uh&&Array.isArray(uh.rows)){ S.ufcHist=uh; S.hRows=null; S._heatRows=null; }
   loadKalshi();
-  { const [ln,ij,ps,ev]=await Promise.all([get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json'),get('data/model_eval.json')]);
-    if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; if(ev&&ev.leagues) S.evalJson=ev; }
+  { if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; if(ev&&ev.leagues) S.evalJson=ev; }
   if(nr&&nr.teams) S.nflRanks=nr; if(br&&br.teams) S.nbaRanks=br; if(cr&&cr.teams) S.cfbRanks=cr; if(kr&&kr.teams) S.cbbRanks=kr;
   if(ml&&ml.games) S.moneyline=ml;
   S.dsp=S.dsp||{}; if(nd&&nd.teams) S.dsp.nfl=nd; if(kd&&kd.teams) S.dsp.cbb=kd; if(bd&&bd.teams) S.dsp.nba=bd; if(fd&&fd.teams) S.dsp.cfb=fd; if(md&&md.teams) S.dsp.mlb=md;
   if(p&&p.leagues){ window.MODEL_PICKS=Object.assign({},window.MODEL_PICKS||{},p.leagues); }
   // Dec 4 2026: history.json (~0.5 MB) no longer blocks the first paint. The board shows right away;
   // purple "best payout" boxes and the History tab fill in a moment later when it lands.
-  if(!S.histJson&&!S.histLoading){ S.histLoading=true;
-    get('data/history.json').then(h=>{ S.histLoading=false;
-      if(h&&Array.isArray(h.rows)&&h.rows.length){ S.histJson=h; S.hRows=null; S._heatRows=null;
-        if(LEAGUES[S.league]||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='home') render(); } }); }
+  S.dataAt=Date.now();
+  if(S.league!=='home') loadHistJson();   // Home only needs it for the folded "This week" box: loaded when that opens
   const u=(hj&&hj.updated)||(p&&p.updated); if(u){ try{ S.dataUpdated=new Date(u).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){} }
   // Picks file failed: try again in 30s and redraw once it loads
   if(S.dataFail.has('data/picks.json')&&!S.picksRetry){ S.picksRetry=setTimeout(()=>{ S.picksRetry=null; loadData().then(()=>{ if(!S.dataFail.has('data/picks.json')&&LEAGUES[S.league]) render(); }); },30000); }
@@ -3026,7 +3031,7 @@ function renderStatus(){
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
 }
-function openView(){ if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); loadSpotlight().then(()=>{ if(S.league==='parlay') renderParlay(); }); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='pga') loadPGA(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
+function openView(){ if(S.league!=='home') loadHistJson(); if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); loadSpotlight().then(()=>{ if(S.league==='parlay') renderParlay(); }); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='pga') loadPGA(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
 
 /* ---------- line movement since the pick ---------- */
 function homeSpreadFrom(txt,g){
@@ -4682,11 +4687,12 @@ async function loadHome(force){
   if(!S.ufc&&!S.ufHomeTry){ S.ufHomeTry=true; fetch('data/ufc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(u=>{ if(u&&u.events&&!S.ufc){ S.ufc=u; if(S.league==='home') renderHome(); } }).catch(()=>{}); }   // UFC ★ in Today's plays
   if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<60000){ if(S.league==='home') renderHome(); return; }
   S.homeFlight=true; const tok=S.token; if(!S.home.t&&S.league==='home') renderHome();
-  if(!S.histJson&&!S.histLoading) loadData().then(()=>{ if(S.league==='home') renderHome(); });
-  const jobs=[];
+  if(!S.dataAt) loadData().then(()=>{ if(S.league==='home') renderHome(); });
+  const jobs=[], news=[];   // Dec 12 2026: headlines no longer hold up the scores (they fill in when they land)
   for(const lg of HOME_LG){ if(!inSeason(lg)) continue; const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
     jobs.push(getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>{ S.home.ev[lg]=(d.events||[]).map(norm); if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }).catch(()=>{}));
-    if(HOME_NEWS[lg]) jobs.push(getJSON(API+HOME_NEWS[lg]+'/news?limit=6',12000).then(d=>{ S.home.news[lg]=(d.articles||[]).filter(a=>a.headline&&a.links&&a.links.web&&!/^(preview|recap)$/i.test(a.type||'')).slice(0,6); /* skip auto-written game previews/recaps */ }).catch(()=>{})); }
+    if(HOME_NEWS[lg]) news.push(getJSON(API+HOME_NEWS[lg]+'/news?limit=6',12000).then(d=>{ S.home.news[lg]=(d.articles||[]).filter(a=>a.headline&&a.links&&a.links.web&&!/^(preview|recap)$/i.test(a.type||'')).slice(0,6); /* skip auto-written game previews/recaps */ }).catch(()=>{})); }
+  if(news.length) Promise.all(news).then(()=>{ if(tok===S.token&&S.league==='home'&&S.home.t) renderHome(); });
   await Promise.all(jobs); S.homeFlight=false; S.home.t=Date.now(); S.last=new Date();
   if(tok===S.token&&S.league==='home') renderHome();
   if(S.league==='parlay') renderParlay();
@@ -4726,6 +4732,7 @@ function todaysPlays(todays){
   return out.sort((a,b)=>a.t-b.t);
 }
 function renderHome(){
+  if(S.homeFold&&Object.entries(S.homeFold).some(([k,v])=>v&&/This week/.test(k))) loadHistJson();
   renderTicker();
   const el=$('hist'); if(!el) return; const now=new Date(), today=ymd(now);
   const all=homeGames();
@@ -5141,7 +5148,7 @@ document.addEventListener('click',e=>{
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set([id]); S.pendingScroll=id; render(); openView();
 });
 // Home: folded sections stay open across refreshes once opened
-document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('hm-fold')){ S.homeFold=S.homeFold||{}; S.homeFold[d.dataset.fold]=d.open; } },true);
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('hm-fold')){ S.homeFold=S.homeFold||{}; S.homeFold[d.dataset.fold]=d.open; if(d.open&&/This week/.test(d.dataset.fold||'')) loadHistJson(); } },true);
 // The title goes Home from anywhere
 document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; goHome(); });
 
