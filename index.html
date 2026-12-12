@@ -2298,7 +2298,7 @@ function marketCardHTML(){
     const prob=e.logloss_model<=e.logloss_market?'<span class="good">better than the market</span>':'<span class="bad">worse than the market</span>';
     const ats=a?`ATS ${a.w}–${a.l} (${a.pct}%)`:'';
     const mv=c&&c.beat_pct!=null?`line moved toward pick <b class="${c.z>=1.96?'good':''}">${c.beat_pct}%</b> (${c.beat}–${c.lost})`:'';
-    const tl=e.totals?` · total leans (testing) ${e.totals.w}–${e.totals.l}`:'';
+    const tl=e.totals?` · total leans since Dec 12: ${e.totals.w}–${e.totals.l}`:'';
     const verdict=r?`<b class="good">★ ${r.gap_min}+ pts off the line: ${r.ats.w}–${r.ats.l} ATS (${r.status})</b>`:(c&&c.z>=1.96?'Line moves its way, but no ATS edge yet':'<span class="muted">Market-level: no edge shown yet</span>');
     return `<div class="mk-row"><div><b>${esc(HLG[k]||k.toUpperCase())}</b> <span class="muted">· ${e.n} games · right ${fmt(e.acc_model,1)}% vs Vegas fav ${fmt(e.acc_market,1)}%</span></div>
       <div class="muted">Win % ${prob}${ats?' · '+ats:''}${mv?' · '+mv:''}${tl}</div><div>${verdict}</div></div>`; };

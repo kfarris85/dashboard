@@ -241,7 +241,12 @@ def main():
         last = G.date.max().date()
         if (TODAY - last).days > 2:
             problems.append(f'NHL data looks stale (latest final {last})')
+        X = M.load_xg(DATA, range(SEASON - 1, SEASON + 1))   # expected goals (Dec 12 2026); none -> goals + shots blend
+        G = M.attach_xg(G, X)
+        if not len(X):
+            log('WARNING: NHL play-by-play missing, ratings ran on goals + shots only (no expected goals)')
         R = M.fit(G, pd.Timestamp(TODAY), dict(P))
+        log(f"ratings: {'goals + expected goals' if R.get('X') is not None else 'goals + shots (no xG)'}")
         pw = M.power(R); rank = {t: i + 1 for i, (t, _) in enumerate(sorted(pw.items(), key=lambda x: -x[1]))}
         for g in todo:
             row = price(R, g, rank)

@@ -6,6 +6,10 @@ ridge penalty A toward average):
     shots  for team i vs j:  log s = mu_s + home_s*home + satt_i - sdef_j
 Expected goals = exp( W * goal model  +  (1 - W) * (shot model + log league shooting %) ).
 Shots are steadier than goals early in a season; W says how much to trust goals.
+Dec 12 2026: a third regression on expected goals (shot quality from the fastRhockey play-by-play 'xg' column,
+empty-net and shootout attempts left out), scaled to goals. With xG: log rate = 0.25 goals + 0.75 xG (shots drop out).
+Walk-forward: tuned on 2022-24, holdout 2024-25 / 2025-26 / 2026-27 to date log loss 0.6720 vs 0.6736 without it,
+better in all three seasons. Falls back to the goals + shots blend (w_goals_noxg) when the play-by-play is missing.
 Win %: independent Poisson for regulation; a regulation tie goes to OT/shootout, split by strength.
 Shootout winners' extra goal is removed before fitting (it isn't a real goal).
 
@@ -81,7 +85,13 @@ def fit(games, asof, p=PARAMS):
     S = _fit_pois(teams, hi[ok.values], ai[ok.values], g.home_shots.values[ok.values], g.away_shots.values[ok.values],
                   w[ok.values], p['ridge'] / 4) if ok.sum() > 50 else None
     sh = np.average((g.hg + g.ag)[ok], weights=w[ok.values]) / np.average((g.home_shots + g.away_shots)[ok], weights=w[ok.values]) if S else None
-    return dict(teams=ix, G=G, S=S, sh=sh, p=p, n=len(g))
+    X = xs = None
+    if p.get('w_xg') and 'hx' in g:
+        okx = (g.hx.notna() & g.ax.notna()).values
+        if okx.sum() > 100:
+            X = _fit_pois(teams, hi[okx], ai[okx], g.hx.values[okx], g.ax.values[okx], w[okx], p['ridge'] / 2)
+            xs = np.average((g.hg + g.ag).values[okx], weights=w[okx]) / np.average((g.hx + g.ax).values[okx], weights=w[okx])
+    return dict(teams=ix, G=G, S=S, sh=sh, X=X, xs=xs, p=p, n=len(g))
 
 
 def expected(R, home, away):
@@ -92,7 +102,16 @@ def expected(R, home, away):
     i, j = ix[home], ix[away]
     mu, h, att, dfn = R['G']
     lh_g = mu + h + att[i] - dfn[j]; la_g = mu + att[j] - dfn[i]
-    W = R['p']['w_goals']
+    p = R['p']
+    if R.get('X') is not None:   # goals + expected goals (+ shots if the weights leave any)
+        wx = p['w_xg']; W = p['w_goals']; ws = max(0.0, 1 - W - wx)
+        mu3, h3, a3, d3 = R['X']; lx = math.log(R['xs'])
+        lh = W * lh_g + wx * (mu3 + h3 + a3[i] - d3[j] + lx); la = W * la_g + wx * (mu3 + a3[j] - d3[i] + lx)
+        if ws and R['S'] is not None:
+            mu2, h2, a2, d2 = R['S']; ls = math.log(R['sh'])
+            lh += ws * (mu2 + h2 + a2[i] - d2[j] + ls); la += ws * (mu2 + a2[j] - d2[i] + ls)
+        return math.exp(lh), math.exp(la)
+    W = p.get('w_goals_noxg', p['w_goals'])
     if R['S'] is not None and W < 1:
         mu2, h2, a2, d2 = R['S']; ls = math.log(R['sh'])
         lh_s = mu2 + h2 + a2[i] - d2[j] + ls; la_s = mu2 + a2[j] - d2[i] + ls
@@ -144,6 +163,27 @@ def power(R):
                 o.append(((e1[0] - e1[1]) + (e2[1] - e2[0])) / 2)
         out[t] = sum(o) / len(o) if o else 0.0
     return out
+
+
+def load_xg(data_dir, seasons):
+    """Expected goals per (game_id, team) from the fastRhockey play-by-play (unblocked attempts, no empty net/shootout)."""
+    out = []
+    for y in seasons:
+        f = os.path.join(data_dir, 'nhl', 'pbp', 'parquet', f'play_by_play_{y}.parquet')
+        if os.path.exists(f):
+            d = pd.read_parquet(f, columns=['event_type', 'xg', 'empty_net', 'event_team_abbr', 'game_id', 'period_type'])
+            d = d[d.event_type.isin(['GOAL', 'SHOT', 'MISSED_SHOT']) & (d.period_type != 'SHOOTOUT') & (d.empty_net != True)]
+            out.append(d.groupby(['game_id', 'event_team_abbr']).xg.sum())
+    return pd.concat(out) if out else pd.Series(dtype=float)
+
+
+def attach_xg(games, X):
+    """Adds hx/ax (home/away expected goals) to the games table; NaN where the play-by-play has none."""
+    X = X.to_dict()
+    games['hx'] = [X.get((g, h), np.nan) for g, h in zip(games.game_id, games.home)]
+    games['ax'] = [X.get((g, a), np.nan) for g, a in zip(games.game_id, games.away)]
+    games.loc[games.hx.fillna(0) + games.ax.fillna(0) == 0, ['hx', 'ax']] = np.nan
+    return games
 
 
 # ---------- goalies (added after the first backtest: the starter matters a lot in hockey) ----------

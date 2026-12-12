@@ -32,11 +32,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --quiet pandas numpy pyarrow scipy google-auth requests
-      - name: fastRhockey NHL data (schedules + line scores only)
+      - name: fastRhockey NHL data (schedules + line scores, play-by-play for this season and last)
         run: |
           git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/sportsdataverse/fastRhockey-nhl-data "$RUNNER_TEMP/nhl"
           cd "$RUNNER_TEMP/nhl" && git sparse-checkout set nhl/schedules/parquet nhl/linescore/parquet
           git log -1 --format='NHL data: %ci %s'
+          # expected goals come from the play-by-play (~40 MB a season); only the two seasons the ratings use
+          Y=$(date -u +%Y); [ "$(date -u +%-m)" -ge 8 ] && Y=$((Y+1))
+          mkdir -p nhl/pbp/parquet
+          for y in $((Y-1)) $Y; do
+            curl -sfL --retry 3 -o "nhl/pbp/parquet/play_by_play_$y.parquet" \
+              "https://raw.githubusercontent.com/sportsdataverse/fastRhockey-nhl-data/main/nhl/pbp/parquet/play_by_play_$y.parquet" \
+              || { echo "play-by-play $y not downloaded"; rm -f "nhl/pbp/parquet/play_by_play_$y.parquet"; }
+          done
+          ls -la nhl/pbp/parquet
       - name: Run model
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

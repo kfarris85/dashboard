@@ -1,6 +1,8 @@
 {
  "half_life": 120.0,
  "ridge": 2.0,
- "w_goals": 0.5,
- "ot_k": 0.8
+ "w_goals": 0.25,
+ "ot_k": 0.8,
+ "w_xg": 0.75,
+ "w_goals_noxg": 0.5
 }

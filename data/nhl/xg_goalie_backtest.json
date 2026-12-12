@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-12",
+ "what": "Add expected goals (fastRhockey play-by-play xg) to the goals+shots ratings",
+ "method": "walk-forward, ratings refit weekly from games before each week; weights tuned on 2022-23 and 2023-24, holdout 2024-25, 2025-26, 2026-27 to Dec 10",
+ "tune": [
+  {
+   "wg": 0.0,
+   "wx": 0.0,
+   "n": 2800.0,
+   "acc": 59.79,
+   "logloss": 0.6663
+  },
+  {
+   "wg": 0.0,
+   "wx": 0.25,
+   "n": 2800.0,
+   "acc": 60.0,
+   "logloss": 0.6644
+  },
+  {
+   "wg": 0.0,
+   "wx": 0.5,
+   "n": 2800.0,
+   "acc": 60.18,
+   "logloss": 0.663
+  },
+  {
+   "wg": 0.0,
+   "wx": 0.75,
+   "n": 2800.0,
+   "acc": 60.14,
+   "logloss": 0.6621
+  },
+  {
+   "wg": 0.0,
+   "wx": 1.0,
+   "n": 2800.0,
+   "acc": 60.25,
+   "logloss": 0.6616
+  },
+  {
+   "wg": 0.25,
+   "wx": 0.0,
+   "n": 2800.0,
+   "acc": 60.14,
+   "logloss": 0.6624
+  },
+  {
+   "wg": 0.25,
+   "wx": 0.25,
+   "n": 2800.0,
+   "acc": 60.32,
+   "logloss": 0.6611
+  },
+  {
+   "wg": 0.25,
+   "wx": 0.5,
+   "n": 2800.0,
+   "acc": 60.75,
+   "logloss": 0.6603
+  },
+  {
+   "wg": 0.25,
+   "wx": 0.75,
+   "n": 2800.0,
+   "acc": 60.64,
+   "logloss": 0.66
+  },
+  {
+   "wg": 0.5,
+   "wx": 0.0,
+   "n": 2800.0,
+   "acc": 60.5,
+   "logloss": 0.661
+  },
+  {
+   "wg": 0.5,
+   "wx": 0.25,
+   "n": 2800.0,
+   "acc": 60.21,
+   "logloss": 0.6603
+  },
+  {
+   "wg": 0.5,
+   "wx": 0.5,
+   "n": 2800.0,
+   "acc": 60.82,
+   "logloss": 0.6602
+  }
+ ],
+ "chosen": {
+  "w_goals": 0.25,
+  "w_xg": 0.75,
+  "shots": 0.0
+ },
+ "holdout_logloss": {
+  "with_xg": 0.672,
+  "goals_shots_only": 0.6736,
+  "by_season": {
+   "2025": [
+    0.6662,
+    0.6676
+   ],
+   "2026": [
+    0.6829,
+    0.6844
+   ],
+   "2027": [
+    0.658,
+    0.6604
+   ]
+  }
+ },
+ "holdout_games": 3299,
+ "verdict": "on: better in all three holdout seasons (small: -0.0016 log loss). The xg column is fastRhockey's own shot model.",
+ "goalie_test": {
+  "what": "starting goalie save % (shrunk) vs team usual, multiplier on opponent goals (nhl_goalie_bt.py), actual starters",
+  "tune_logloss": {
+   "gamma_0": 0.661,
+   "gamma_0.5": 0.661,
+   "gamma_1": 0.6615
+  },
+  "holdout_logloss": {
+   "gamma_0": 0.676,
+   "gamma_0.5": 0.6749,
+   "gamma_1": 0.6742
+  },
+  "verdict": "off: tuning seasons preferred no goalie term; holdout gain 0.0018 even with perfect knowledge of the starter, which the morning run does not have"
+ }
+}
