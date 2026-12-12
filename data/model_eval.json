@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T09:37:35-06:00",
+ "updated": "2026-12-12T10:37:26-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model 55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.",
  "leagues": {
@@ -187,21 +187,21 @@
    "gap_buckets": [
     {
      "gap": "0-2",
-     "n": 16,
+     "n": 17,
      "ats": {
-      "w": 6,
+      "w": 7,
       "l": 10,
-      "pct": 37.5,
-      "z": -1.19
+      "pct": 41.2,
+      "z": -0.92
      },
      "clv": {
-      "n": 16,
+      "n": 17,
       "beat": 0,
       "lost": 3,
-      "flat": 13,
+      "flat": 14,
       "beat_pct": 0.0,
       "z": -1.73,
-      "avg_pts": -0.19
+      "avg_pts": -0.18
      }
     },
     {
