@@ -387,6 +387,15 @@ def main():
                                     'tv': ', '.join(sorted({n for b in (c.get('broadcasts') or []) for n in (b.get('names') or [])})),
                                     'fights': []})['fights'].append(f)
 
+    # Bouts that left the card (cancelled, or the opponent changed) never come back to be graded: events are only
+    # re-read for 4 days, so a row still blank after 5 days is closed as 'X' (left out of the record). Dec 11 2026:
+    # Magomedov vs Adesanya and Pinto vs Spivac (Dec 5) had sat as pending.
+    seen = {'UFC|' + str(c['id']) for _, c, _, _ in fights}
+    cutoff = (datetime.now(CT) - timedelta(days=5)).strftime('%Y-%m-%d')
+    for k, r in rows.items():
+        if not r.get('result') and k not in seen and str(r.get('date') or '9') < cutoff:
+            r['result'], r['final'] = 'X', 'Off the card (bout cancelled or opponent changed)'
+
     out = {'updated': datetime.now(CT).isoformat(timespec='seconds'),
            'model': 'UFC v1.1: record, experience, form, striking, grappling, reach, age. Hand-set weights, not fitted.',
            'events': sorted(cards.values(), key=lambda e: e['date'] or '')}

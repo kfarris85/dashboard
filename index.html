@@ -987,7 +987,7 @@ function wxApply(g,p,lg){
   const adj=(w&&!g.indoor&&g.state!=='post'&&raw!=null&&raw!=='')?WX_PER_MPH*Math.max(0,Math.min(w.wind,30)-WX_KNOT):0;
   if(Math.abs(adj)>=.5){
     p.fTotal=Math.round((+raw+adj)*10)/10;
-    if(p.total!=null&&p.total!=='') p.lean=p.fTotal>+p.total?'Over':p.fTotal<+p.total?'Under':p._lean0;
+    if(p._lean0&&p.total!=null&&p.total!=='') p.lean=p.fTotal>+p.total?'Over':p.fTotal<+p.total?'Under':p._lean0;   // only re-lean if the model publishes a lean (CFB leans are off)
     p._wx={adj:Math.round(adj*10)/10,wind:w.wind,raw:+raw};
   } else { p.fTotal=raw; p.lean=p._lean0; p._wx=null; }
   return p;
@@ -4812,7 +4812,7 @@ function pbMakeLeg(lg,g,kind,side){
   const L={id:[lg,g.id,kind,side].join('|'),kind,lg,gid:g.id,t:+g.date,away:ab(g.away),home:ab(g.home),side,sd:kind==='ou'?sd.t:sd.m};
   if(kind==='ml'){ const pk=p?sideOf(p.pick,g):null; L.mP=p&&pk?(side===pk?p.win/100:1-p.win/100):null; L.mainOdds=side==='home'?m.mlHome:m.mlAway; L.mlOpp=side==='home'?m.mlAway:m.mlHome; if(L.mainOdds==null) return null; }
   else if(kind==='ats'){ if(m.homeLine==null) return null; L.mc=-m.homeLine; const M=p?modelMargin(g,p):null; L.m=M; L.main=side==='home'?m.homeLine:-m.homeLine; L.line=L.main; L.mainOdds=side==='home'?m.homeOdds:m.awayOdds; }
-  else if(kind==='ou'){ if(m.total==null) return null; L.mc=m.total; L.m=p&&p.fTotal!=null?+p.fTotal:null; L.main=m.total; L.line=m.total; L.mainOdds=side==='over'?m.overOdds:m.underOdds; }
+  else if(kind==='ou'){ if(m.total==null) return null; L.mc=m.total; L.m=p&&p.lean&&p.fTotal!=null?+p.fTotal:null; /* model total only counts where the model publishes a lean (off for NBA, CBB, CFB: no edge) */ L.main=m.total; L.line=m.total; L.mainOdds=side==='over'?m.overOdds:m.underOdds; }
   return L;
 }
 /* probability a leg hits at its line: under the model (m) or the market (mc) */
@@ -4923,7 +4923,7 @@ function renderParlay(){
   const has=id=>legs.some(L=>L.id===id);
   const cell=(lg,g,kind,side,top,bot,hint)=>{ const id=[lg,g.id,kind,side].join('|'); return `<button class="pb-c${has(id)?' on':''}${hint?' hint':''}" type="button" data-pbadd="${lg}|${g.id}|${kind}|${side}"><b>${top}</b><small>${bot}</small></button>`; };
   const rows=games.filter(({g})=>{ const m=pbMarket(g); return m.mlHome!=null||m.homeLine!=null||m.total!=null; }).map(({lg,g})=>{ const m=pbMarket(g), p=findPick(g,lg), pk=p?sideOf(p.pick,g):null, sg=v=>(v>0?'+':'')+fmt1(v);
-    const tm=t=>esc(t.abbr||t.short||''), ouLean=p&&p.fTotal!=null&&m.total!=null?(p.fTotal>m.total?'over':'under'):null;
+    const tm=t=>esc(t.abbr||t.short||''), ouLean=p&&p.lean&&p.fTotal!=null&&m.total!=null?(p.fTotal>m.total?'over':'under'):null;   // no hint where the model's totals lean is switched off
     const atsLean=(()=>{ const M=p?modelMargin(g,p):null; if(M==null||m.homeLine==null) return null; return M+m.homeLine>0?'home':'away'; })();
     return `<div class="pb-g"><div class="pb-gh"><span class="hm-lg">${esc(HLG[lg])}</span><b>${tm(g.away)} @ ${tm(g.home)}</b><small class="muted">${esc(g.date.toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}${p?` · model: ${esc(p.pick)} ${p.win}%${p.best?' ★':''}`:''}</small></div>
       <div class="pb-cells">

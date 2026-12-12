@@ -377,9 +377,10 @@ def add_results(L, rows, d):
 
 
 def tracker_close(gid):
-    """Closing spread from the dashboard's own line log (data/lines.json, a snapshot every 15 min from Live Lines &
-    Alerts): the last home spread recorded before tip. Added Dec 11 2026 - the hoopR/ESPN pickcenter number often
-    matched the 3 PM pick line exactly (19 of 22 'even' Dec 5-10), so CLV read flat when the line had moved."""
+    """Fallback closing spread from the dashboard's own 15-minute line log (data/lines.json): the last home spread
+    recorded before tip. Used only when the pickcenter close is missing. Checked Dec 11 2026: pickcenter matched this
+    log's last pre-tip line in 14 of 15 NBA and 75 of 92 college games, and where they differ pickcenter catches
+    late moves the 15-minute log can miss, so pickcenter stays the primary close."""
     try:
         rec = (json.load(open(os.path.join(REPO, 'data', 'lines.json'))).get('games') or {}).get(f'nba|{gid}')
         tip = datetime.fromisoformat(rec['date'].replace('Z', '+00:00')).timestamp()
@@ -448,9 +449,10 @@ def grade_clv(L, tag, rows, F):
         x['side_result'] = '✓' if dd > 0 else '✗' if dd < 0 else 'P'
         x['final'] = f"{r['away']} {int(a_sc)}–{r['home']} {int(h_sc)}"
         cl = close_line(r['game_key'])
-        tc = tracker_close(r['game_key'])
-        if tc is not None:
-            cl = dict(cl or {'hml': None, 'aml': None}, hs=tc, src='dashboard line log (ESPN, last pre-tip)')
+        if not (cl and cl.get('hs') is not None):   # no pickcenter close: fall back to the dashboard's line log
+            tc = tracker_close(r['game_key'])
+            if tc is not None:
+                cl = dict(cl or {'hml': None, 'aml': None}, hs=tc, src='dashboard line log (ESPN, last pre-tip)')
         if cl and cl['hs'] is not None:
             sc = cl['hs'] if home_side else -cl['hs']
             ml_s, ml_o = (cl['hml'], cl['aml']) if home_side else (cl['aml'], cl['hml'])
