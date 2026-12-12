@@ -1,134 +1,134 @@
 {
-"asof": "2026-12-11",
-"through": "2026-12-10",
+"asof": "2026-12-12",
+"through": "2026-12-11",
 "teams": {
 "ANA": {
-"rank": 18,
-"net": -0.03
+"rank": 21,
+"net": -0.14
 },
 "BOS": {
-"rank": 12,
-"net": 0.07
+"rank": 22,
+"net": -0.16
 },
 "BUF": {
-"rank": 15,
+"rank": 16,
 "net": 0.0
 },
 "CAR": {
 "rank": 1,
-"net": 1.29
+"net": 1.27
 },
 "CBJ": {
-"rank": 17,
-"net": -0.02
+"rank": 20,
+"net": -0.12
 },
 "CGY": {
-"rank": 28,
-"net": -0.57
+"rank": 30,
+"net": -0.74
 },
 "CHI": {
 "rank": 31,
-"net": -0.96
+"net": -0.83
 },
 "COL": {
 "rank": 2,
-"net": 0.89
+"net": 0.81
 },
 "DAL": {
 "rank": 10,
-"net": 0.24
+"net": 0.29
 },
 "DET": {
-"rank": 24,
-"net": -0.2
+"rank": 23,
+"net": -0.16
 },
 "EDM": {
-"rank": 11,
-"net": 0.24
+"rank": 12,
+"net": 0.12
 },
 "FLA": {
-"rank": 9,
-"net": 0.27
+"rank": 11,
+"net": 0.19
 },
 "LAK": {
-"rank": 20,
-"net": -0.08
+"rank": 14,
+"net": 0.06
 },
 "MIN": {
-"rank": 6,
-"net": 0.36
+"rank": 7,
+"net": 0.3
 },
 "MTL": {
-"rank": 14,
-"net": 0.05
+"rank": 13,
+"net": 0.08
 },
 "NJD": {
 "rank": 3,
-"net": 0.72
+"net": 0.64
 },
 "NSH": {
-"rank": 16,
-"net": -0.02
+"rank": 18,
+"net": -0.04
 },
 "NYI": {
-"rank": 23,
-"net": -0.14
+"rank": 26,
+"net": -0.26
 },
 "NYR": {
-"rank": 26,
-"net": -0.29
-},
-"OTT": {
-"rank": 4,
-"net": 0.41
-},
-"PHI": {
 "rank": 25,
 "net": -0.21
 },
+"OTT": {
+"rank": 4,
+"net": 0.5
+},
+"PHI": {
+"rank": 17,
+"net": -0.01
+},
 "PIT": {
-"rank": 21,
-"net": -0.1
+"rank": 15,
+"net": 0.05
 },
 "SEA": {
 "rank": 29,
-"net": -0.6
+"net": -0.74
 },
 "SJS": {
-"rank": 30,
-"net": -0.7
+"rank": 28,
+"net": -0.61
 },
 "STL": {
 "rank": 19,
-"net": -0.06
+"net": -0.09
 },
 "TBL": {
-"rank": 7,
-"net": 0.33
+"rank": 6,
+"net": 0.44
 },
 "TOR": {
 "rank": 27,
 "net": -0.41
 },
 "UTA": {
-"rank": 13,
-"net": 0.06
+"rank": 8,
+"net": 0.3
 },
 "VAN": {
 "rank": 32,
-"net": -1.14
+"net": -1.08
 },
 "VGK": {
 "rank": 5,
-"net": 0.38
+"net": 0.46
 },
 "WPG": {
-"rank": 22,
-"net": -0.11
+"rank": 24,
+"net": -0.18
 },
 "WSH": {
-"rank": 8,
-"net": 0.31
+"rank": 9,
+"net": 0.29
 }
 }
 }

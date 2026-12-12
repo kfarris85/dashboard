@@ -1,0 +1,14 @@
+Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
+401892909,2026-12-12,12:00 PM,NJ,BOS,3.56,2.97,NJ,60,Solid,-155,130,58,,NJ -1.5,BOS +1.5,61,6.54,6.5,Under,48,power #22 vs #3; model goals 3.6–3.0; road team
+401892910,2026-12-12,12:00 PM,MTL,CBJ,3.17,3.17,MTL,50,Toss-up,-125,105,53,,MTL -1.5,CBJ +1.5,70,6.34,6.5,Under,45,power #20 vs #13; model goals 3.2–3.2; road team
+401892911,2026-12-12,2:30 PM,PIT,TB,2.88,3.46,TB,60,Solid,124,-148,57,,TB -1.5,PIT +1.5,62,6.34,6.5,Under,45,power #6 vs #15; model goals 2.9–3.5; home ice
+401892912,2026-12-12,2:30 PM,WPG,MIN,2.81,3.46,MIN,61,Solid,164,-198,64,★,MIN -1.5,WPG +1.5,61,6.27,6.5,Under,44,power #7 vs #24; model goals 2.8–3.5; home ice
+401892913,2026-12-12,6:00 PM,ANA,BUF,3.34,3.7,BUF,56,Lean,114,-135,55,,BUF -1.5,ANA +1.5,64,7.03,6.5,Over,56,power #16 vs #21; model goals 3.3–3.7; home ice
+401892914,2026-12-12,6:00 PM,VGK,TOR,3.44,2.79,VGK,61,Solid,-148,124,57,,VGK -1.5,TOR +1.5,61,6.22,6.5,Under,43,power #27 vs #5; model goals 3.4–2.8; road team
+401892915,2026-12-12,6:00 PM,EDM,OTT,2.71,3.27,OTT,60,Solid,120,-142,56,,OTT -1.5,EDM +1.5,62,5.98,5.5,Over,55,power #4 vs #12; model goals 2.7–3.3; home ice
+401892916,2026-12-12,6:00 PM,FLA,DET,3.14,2.99,FLA,53,Toss-up,-205,170,64,,FLA -1.5,DET +1.5,68,6.13,5.5,Over,57,power #23 vs #11; model goals 3.1–3.0; road team
+401892917,2026-12-12,6:00 PM,UTA,CHI,3.61,2.7,UTA,66,Strong,-218,180,66,★,UTA -1.5,CHI +1.5,57,6.3,6.5,Under,44,power #31 vs #8; model goals 3.6–2.7; road team
+401892918,2026-12-12,7:00 PM,STL,DAL,2.67,3.21,DAL,60,Solid,160,-192,63,★,DAL -1.5,STL +1.5,63,5.87,5.5,Over,53,power #10 vs #19; model goals 2.7–3.2; home ice
+401892919,2026-12-12,8:00 PM,WSH,COL,2.99,3.74,COL,62,Solid,120,-142,56,,COL -1.5,WSH +1.5,59,6.73,6.5,Over,51,power #2 vs #9; model goals 3.0–3.7; home ice
+401892920,2026-12-12,9:00 PM,VAN,LA,2.42,3.64,LA,71,Strong,215,-265,70,★,LA -1.5,VAN +1.5,52,6.05,6.5,Under,40,power #14 vs #32; model goals 2.4–3.6; home ice
+401892921,2026-12-12,9:00 PM,NSH,SEA,3.35,2.85,NSH,59,Lean,-155,130,58,,NSH -1.5,SEA +1.5,63,6.2,6.5,Under,43,power #29 vs #18; model goals 3.4–2.9; road team
