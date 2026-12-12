@@ -214,6 +214,9 @@ a{color:var(--home)}
 .chip.loss{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .chip.push{border-color:var(--muted)}
 .meta{padding:6px 12px 10px;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.lspark{display:inline-flex;align-items:center;gap:5px;white-space:nowrap} .lspark svg{overflow:visible} .lspark polyline{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+.hm-plays .hm-pk{white-space:normal} .hm-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hm-fold>summary::-webkit-details-marker{display:none} .hm-fold>summary h3{margin:0;font-size:inherit} .hm-fold>summary::after{content:'\25BE';color:var(--muted)} .hm-fold[open]>summary::after{content:'\25B4'}
 .meta .wx-flag{color:var(--warn);font-weight:700}
 .meta .inj{color:var(--muted)}
 /* card zones: alerts / model grid / muted info */
@@ -861,7 +864,7 @@ details.panel>.dbody{padding:0 14px 12px}
       <div class="filters" id="filters">
         <button class="fchip" data-f="all" aria-pressed="true" type="button">All</button>
         <button class="fchip" data-f="live" aria-pressed="false" type="button">Live</button>
-        <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Best picks</button>
+        <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Value picks</button>
       </div>
     </div>
     <div class="tick" id="ticker" hidden aria-label="Scores"><div class="tk-track" id="tktrack"></div></div>
@@ -937,8 +940,8 @@ const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return nu
 const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 S.league='home'; // Dec 4 2026: the dashboard always opens on Home
 // Deep link (Dec 12 2026): ?lg=nba&g=<ESPN id>[&d=YYYYMMDD] opens that sport with the game's card open (used by the Streak Board).
-const DEEP=(()=>{ try{ const q=new URLSearchParams(location.search), lg=q.get('lg'), g=q.get('g'); return lg&&g&&LEAGUES[lg]?{lg,g,d:q.get('d'),done:false}:null; }catch(e){ return null; } })();
-if(DEEP){ S.league=DEEP.lg; S.open.add(DEEP.g); if(DEEP.d&&LEAGUES[DEEP.lg].nav==='day'&&/^\d{8}$/.test(DEEP.d)) S.date=DEEP.d; }
+const DEEP=(()=>{ try{ const q=new URLSearchParams(location.search), lg=q.get('lg'), g=q.get('g'); return lg&&g&&LEAGUES[lg]?{lg,g,d:q.get('d')}:null; }catch(e){ return null; } })();
+if(DEEP){ S.league=DEEP.lg; S.open.add(DEEP.g); S.pendingScroll=DEEP.g; if(DEEP.d&&LEAGUES[DEEP.lg].nav==='day'&&/^\d{8}$/.test(DEEP.d)) S.date=DEEP.d; try{ history.replaceState(null,'',location.pathname); }catch(e){} }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1083,7 +1086,6 @@ async function loadBoard(){
     if(!S.seasontype&&d.season) S.seasontype=d.season.type;
     S.err=null; S.last=new Date();
     snapTake(); loadRest(tok);
-    if(DEEP&&!DEEP.done&&S.league===DEEP.lg){ DEEP.done=true; setTimeout(()=>{ const el=document.querySelector('[data-id="'+DEEP.g+'"]'); if(el) el.scrollIntoView({block:'start'}); try{ history.replaceState(null,'',location.pathname); }catch(e){} },500); }
   }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now ('+(e.name==='AbortError'?'timed out':e.message)+'). '+(PROXY?'Check your internet connection. Retrying automatically.':'Close this tab and open the dashboard with "Start Dashboard.bat" in the same folder.'); }
   render(); schedule(); enrich(tok);
   // arrived from Home: scroll to the game that was tapped (its card opens expanded)
@@ -1578,10 +1580,22 @@ function card(g){
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}
-  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${lineSpark(g)}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
   </article>`;
+}
+// Dec 12 2026: the spread since the line log started (15-min snapshots, data/lines.json). Up = home more favored.
+function lineSpark(g){
+  if(g.state==='post'||!S.lines) return '';
+  const r=S.lines[S.league+'|'+g.id]; if(!r||!r.s) return '';
+  const v=r.s.map(x=>x[1]).filter(x=>x!=null); if(v.length<3) return '';
+  const a=v[0], b=v[v.length-1]; if(Math.sign(a)!==Math.sign(b)&&Math.abs(a-b)>6) return '';   // home/away swap, not a move
+  const lo=Math.min(...v), hi=Math.max(...v), W=56, H=14, n=v.length, y=x=>hi===lo?H/2:1+(x-lo)/(hi-lo)*(H-2);
+  const pts=v.map((x,i)=>`${(i/(n-1)*W).toFixed(1)},${y(x).toFixed(1)}`).join(' '), f=x=>x===0?'PK':(x>0?'+':'')+x;
+  const fav=b<=0?r.home:r.away, fa=b<=0?a:-a, fb=b<=0?b:-b;
+  const since=new Date(r.s[0][0]*1000).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
+  return `<span class="lspark" title="Spread since ${esc(since)}: home ${f(a)} to ${f(b)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}"/></svg>${a===b?'line steady':`${esc(fav)} ${f(fa)} → ${f(fb)}`}</span>`;
 }
 function spark(arr){
   if(!arr||arr.length<2) return ''; const W=300,H=56,n=arr.length;
@@ -2635,7 +2649,7 @@ function reportCardPNG(){
   const T=(t,y,sz,col,wt)=>{ x.fillStyle=col||'#e8edf3'; x.font=`${wt||600} ${sz}px system-ui,-apple-system,Segoe UI,sans-serif`; x.fillText(t,80,y); };
   T('MODEL GAME CENTER',110,34,acc,800); T('Week in review · '+fd(d.a)+' – '+fd(d.b),160,36,'#9fb0c3',500);
   T(`${d.w}–${d.l}`,330,150,'#ffffff',800); T(`${Math.round(100*d.w/(d.w+d.l))}% straight up`,390,40,'#9fb0c3',500);
-  let y=490; if(d.bw+d.bl){ T(`★ Best picks ${d.bw}–${d.bl}`,y,48); y+=70; }
+  let y=490; if(d.bw+d.bl){ T(`★ Value picks ${d.bw}–${d.bl}`,y,48); y+=70; }
   if(d.clv!=null){ T(`Closing-line value ${d.clv>=0?'+':''}${d.clv.toFixed(2)}`,y,40,'#cfd8e3',500); y+=64; }
   T(Object.entries(d.by).map(([k,v])=>`${HLG[k]||k.toUpperCase()} ${v[0]}–${v[1]}`).join('   '),y,34,'#9fb0c3',500); y+=80;
   if(d.best){ T(`Best call: ${d.best.pick} ${Math.round(d.best.win)}%  (${d.best.away} @ ${d.best.home})`,y,32,'#7ee2a8',600); y+=56; }
@@ -4646,6 +4660,7 @@ function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo
 S.home=S.home||{ev:{},news:{},t:0};
 async function loadHome(force){
   if(!S.pgOdds||Date.now()-(S.pgHomeAt||0)>10*60e3){ S.pgHomeAt=Date.now(); fetch('data/pga/odds.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(o=>{ if(o){ S.pgOdds=o; if(S.league==='home') renderHome(); } }).catch(()=>{}); }
+  if(!S.ufc&&!S.ufHomeTry){ S.ufHomeTry=true; fetch('data/ufc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(u=>{ if(u&&u.events&&!S.ufc){ S.ufc=u; if(S.league==='home') renderHome(); } }).catch(()=>{}); }   // UFC ★ in Today's plays
   if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<60000){ if(S.league==='home') renderHome(); return; }
   S.homeFlight=true; const tok=S.token; if(!S.home.t&&S.league==='home') renderHome();
   if(!S.histJson&&!S.histLoading) loadData().then(()=>{ if(S.league==='home') renderHome(); });
@@ -4670,6 +4685,24 @@ function homeRow(x){
   const tags=[p&&p.best?'<span class="hm-tag star">★</span>':'',p&&g.state!=='post'&&topPlay(p)?'<span class="hm-tag good">Top play</span>':'',p&&g.state!=='post'&&valuePlay(p,lg)?'<span class="hm-tag pur">Best payout</span>':'',p&&upsetPick(g,p)?'<span class="hm-tag warn">\u{1F436} Upset</span>':'',r?`<span class="hm-tag ${r==='win'?'good':'bad'}">${r==='win'?'W':'L'}</span>`:''].join('');
   return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):(p.best&&p.value?`\u2605 ${esc(p.value.side)} · ${p.value.gap} pts off the line`:`Pick: ${esc(p.pick)} ${p.win}%`)}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
 }
+/* Dec 12 2026: "Today's plays" = only what has cleared a rule that's beaten the line: ★ value picks (model 5+ pts off the
+   spread in college hoops), college total leans (pace model 6+ pts off the total, testing) and UFC ★ (4+ pts over the line). */
+function todaysPlays(todays){
+  const R=(S.evalJson&&S.evalJson.rules)||{}, out=[];
+  for(const x of todays){ const {lg,g,p}=x; if(!p) continue;
+    const t=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.state==='in'?(g.detail||'Live'):'Final';
+    const r=g.state==='post'?grade(g,p):null;
+    if(p.best&&p.value){ const ru=R[lg], rec=ru&&ru.ats?`rule ${ru.ats.w}–${ru.ats.l} ATS${ru.status==='testing'?', testing':''}`:'rule testing';
+      const res=r&&r.ats?`<span class="hm-tag ${r.ats==='W'?'good':r.ats==='L'?'bad':''}">${r.ats==='W'?'✓ covered':r.ats==='L'?'✗':'push'}</span>`:'';
+      out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>★ ${esc(p.value.side)}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Model ${p.value.gap} pts off the line · ${rec}</span></span><span class="hm-r">${res}</span></button>`}); }
+    if(lg==='cbb'&&p.lean&&p.total&&p.fTotal!=null&&Math.abs(p.fTotal-p.total)>=6){ const d=Math.abs(p.fTotal-p.total).toFixed(1), ou=r&&r.ou;
+      out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(p.lean)} ${p.total}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Pace model ${p.fTotal}, ${d} pts off the total · testing</span></span><span class="hm-r">${ou?`<span class="hm-tag ${ou==='W'?'good':ou==='L'?'bad':''}">${ou==='W'?'✓':ou==='L'?'✗':'push'}</span>`:''}</span></button>`}); } }
+  const today=ymd(new Date());
+  for(const e of ((S.ufc&&S.ufc.events)||[])) for(const f of e.fights||[]){ const P=f.locked&&f.locked.pick?Object.assign({},f,f.locked):f;
+    if(!P.best||!(P.v>=2)||ymd(new Date(e.date))!==today) continue;
+    out.push({t:new Date(e.date),h:`<button class="hm-row" type="button" data-l="ufc"><span class="hm-lg">UFC</span><span class="hm-m"><b>★ ${esc(P.pick)}</b> <span class="muted">${esc(f.a.name.split(' ').pop())} vs ${esc(f.b.name.split(' ').pop())}</span><span class="hm-pk">${Math.round(P.win)}% vs line ${Math.round(P.vegas)}% · rule testing</span></span><span class="hm-r"></span></button>`}); }
+  return out.sort((a,b)=>a.t-b.t);
+}
 function renderHome(){
   renderTicker();
   const el=$('hist'); if(!el) return; const now=new Date(), today=ymd(now);
@@ -4678,6 +4711,7 @@ function renderHome(){
   const live=all.filter(x=>x.g.state==='in');
   const stars=todays.filter(x=>x.p&&x.p.best).sort((a,b)=>a.g.date-b.g.date);
   const upsets=all.filter(x=>x.p&&x.g.state==='pre'&&upsetPick(x.g,x.p)).sort((a,b)=>a.g.date-b.g.date);
+  const plays=todaysPlays(todays);
   // sport buttons
   const btn=lg=>{ const on=inSeason(lg), ev=S.home.ev[lg]||[], L=LEAGUES[lg];
     const scope=L.nav==='day'?ev.filter(g=>ymd(g.date)===today):ev; const lv=ev.filter(g=>g.state==='in').length;
@@ -4722,20 +4756,22 @@ function renderHome(){
   const news=HOME_LG.flatMap(lg=>(S.home.news[lg]||[]).slice(0,2).map(a=>({lg,a}))).sort((x,y)=>new Date(y.a.published)-new Date(x.a.published)).slice(0,8);
   const ago=t=>{ const m=Math.round((Date.now()-new Date(t))/6e4); return m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' d ago'; };
   const sec=(title,sub,body)=>body?`<section class="hm-sec"><div class="hm-h"><h3>${title}</h3>${sub?`<span class="muted">${sub}</span>`:''}</div>${body}</section>`:'';
+  S.homeFold=S.homeFold||{};   // folded sections remember being opened until the page reloads
+  const fold=(title,sub,body)=>body?`<details class="hm-sec hm-fold" data-fold="${esc(title)}"${S.homeFold[title]?' open':''}><summary><h3>${title}</h3>${sub?`<span class="muted">${sub}</span>`:''}</summary>${body}</details>`:'';
   const list=(xs,n,more)=>xs.length?`<div class="hm-list">${xs.slice(0,n).map(homeRow).join('')}</div>${xs.length>n&&more?more:''}`:'';
   const loading=!S.home.t?'<p class="muted">Loading today’s games…</p>':'';
   const first=!!S.home.t&&!S.homeShown; if(S.home.t) S.homeShown=true; // fade in once, not on every refresh
   el.innerHTML=`<div class="home${first?' first':''}">
   <div class="hm-hero"><div><div class="hm-date">${esc(now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))}</div>
-    <div class="hm-sum">${S.home.t?`${todays.length} game${todays.length===1?'':'s'} today across the sports${live.length?` · <b class="hm-livet">${live.length} live now</b>`:''}${stars.length?` · <b>${stars.length} ★ pick${stars.length===1?'':'s'}</b>`:''}`:'Loading…'}</div></div><a class="hm-sbtn" href="https://kfarris85.github.io/streak-board/" target="_blank" rel="noopener">\u{1F525} Streak board ↗</a></div>
+    <div class="hm-sum">${S.home.t?`${todays.length} game${todays.length===1?'':'s'} today across the sports${live.length?` · <b class="hm-livet">${live.length} live now</b>`:''}${plays.length?` · <b>${plays.length} play${plays.length===1?'':'s'}</b>`:''}`:'Loading…'}</div></div><a class="hm-sbtn" href="https://kfarris85.github.io/streak-board/" target="_blank" rel="noopener">\u{1F525} Streak board ↗</a></div>
+  ${sec('\u{1F3AF} Today’s plays',plays.length?'only rules that have beaten the line':'',plays.length?`<div class="hm-list hm-plays">${plays.slice(0,10).map(x=>x.h).join('')}</div><button class="hm-more" type="button" data-l="stars">All ★ picks →</button>`:(loading||'<p class="muted">Nothing cleared a rule that has paid today. College hoops picks post around 9:30–10:30 AM.</p>'))}
   ${sports}
   ${live.length?sec('\u{1F534} Live now','',list(live.sort((a,b)=>a.g.date-b.g.date),6,'')):''}
-  ${sec('★ Today’s best picks',stars.length?'tap a game to open it':'',stars.length?list(stars,8,`<button class="hm-more" type="button" data-l="stars">See all ★ picks →</button>`):(loading||'<p class="muted">No ★ picks today yet. College hoops picks post around 9:30–10:30 AM.</p>'))}
   ${S.watch.length?sec('⭐ Saved props','tracked live, graded at the final',watchRowsHTML()):''}
-  ${upsets.length?sec('\u{1F436} Upset watch','model gives a 7+ pt underdog over 40%',list(upsets.map(x=>Object.assign({up:1},x)),5,'')):''}
-  ${sec('\u{1F4CA} This week','graded picks',wk||'<p class="muted">No graded picks in the last 7 days.</p>')}
-  ${big.length?sec('\u{1F525} Big games this week','ranked vs ranked · winning NFL teams',list(big,8,'')):''}
-  ${sec('\u{1F4E3} Big updates','injuries, line moves & headlines',
+  ${upsets.length?fold('\u{1F436} Upset watch','model gives a 7+ pt underdog over 40%',list(upsets.map(x=>Object.assign({up:1},x)),5,'')):''}
+  ${fold('\u{1F4CA} This week','graded picks',wk||'<p class="muted">No graded picks in the last 7 days.</p>')}
+  ${big.length?fold('\u{1F525} Big games this week','ranked vs ranked · winning NFL teams',list(big,8,'')):''}
+  ${fold('\u{1F4E3} Big updates','injuries, line moves & headlines',
     (inj.length?`<h4 class="hm-sub">Key injuries (last 3 days)</h4><div class="hm-list">${inj.slice(0,6).map(({lg,v,rel})=>`<div class="hm-row static"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(v.name)}</b> <span class="muted">${esc(v.team)}${v.pos?' '+esc(v.pos):''}</span><span class="hm-pk">${esc(v.status)} · ${ago(v.since*1000)}</span></span><span class="hm-r">${rel?'<span class="hm-tag warn">affects a pick</span>':''}</span></div>`).join('')}</div>`:'')
     +(moves.length?`<h4 class="hm-sub">Biggest line moves</h4><div class="hm-list">${moves.slice(0,5).map(m=>m.go?`<button class="hm-row" type="button" data-hgo="${m.go}">${m.h}</button>`:`<div class="hm-row static">${m.h}</div>`).join('')}</div>`:'')
     +(news.length?`<h4 class="hm-sub">Headlines</h4><div class="hm-news">${news.map(({lg,a})=>`<a class="hm-nw" href="${esc(a.links.web.href)}" target="_blank" rel="noopener"><span class="hm-lg">${esc(HLG[lg])}</span><span><b>${esc(a.headline)}</b><span class="muted"> · ${ago(a.published)}</span></span></a>`).join('')}</div>`:'')
@@ -5082,6 +5118,8 @@ document.addEventListener('click',e=>{
   S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.seasontype=null; S.weekNum=null;
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set([id]); S.pendingScroll=id; render(); openView();
 });
+// Home: folded sections stay open across refreshes once opened
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('hm-fold')){ S.homeFold=S.homeFold||{}; S.homeFold[d.dataset.fold]=d.open; } },true);
 // The title goes Home from anywhere
 document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; goHome(); });
 
