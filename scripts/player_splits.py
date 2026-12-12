@@ -160,18 +160,21 @@ def parse_mlb(js):
 
 def nfl_games(cache):
     out = []
-    # regular season weeks 1-18, then the playoffs (seasontype 3: 1 Wild Card, 2 Divisional, 3 Conference, 5 Super Bowl;
-    # week 4 is the Pro Bowl and is skipped). Playoffs added Dec 11 2026 - before that, January box scores never loaded.
-    for st_, wk in [(2, w) for w in range(1, 19)] + [(3, w) for w in (1, 2, 3, 5)]:
+    # regular season weeks 1-18, then the playoffs (seasontype 3). ESPN's 2026 calendar numbers them 1 Wild Card,
+    # 2 Divisional, 3 Conference, 4 Super Bowl; older seasons had the Pro Bowl at 4 and the Super Bowl at 5, so ask for
+    # 1-5 and drop any AFC-vs-NFC all-star game. Playoffs added Dec 11 2026 - before that, January box scores never loaded.
+    for st_, wk in [(2, w) for w in range(1, 19)] + [(3, w) for w in range(1, 6)]:
         try:
             sb = get(f"{API}football/nfl/scoreboard?seasontype={st_}&week={wk}")
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
                 d8 = (e.get("date") or "")[:10].replace("-", "")
                 if st_ == 3 and d8 < f"{NOW.year if NOW.month >= 3 else NOW.year - 1}0901": continue   # never last season's playoffs
+                abbrs = {((c.get("team") or {}).get("abbreviation") or "").upper() for c in ((e.get("competitions") or [{}])[0].get("competitors") or [])}
+                if abbrs & {"AFC", "NFC"} or "pro bowl" in (e.get("name") or "").lower(): continue   # all-star game, not real box scores
                 if st.get("completed"): out.append((str(e["id"]), d8, home_id(e)))
         except Exception as ex: log("nfl scoreboard week", wk, "failed:", repr(ex)[:100])
-    return out
+    return list(dict.fromkeys(out))   # a week number ESPN maps to the same games twice would otherwise double them
 
 # ------------------------------------------------------------------ box scores -> compact per-game records
 def parse_nba(js):
