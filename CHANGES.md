@@ -1,3 +1,15 @@
+# Model upgrades: Dec 12, 2026
+
+From the "are the models the best they can be" review. Each change was backtested before it went live; the ones that didn't beat what was there are listed as off. Drive model scripts were not touched.
+
+1. **Win % = market nudged by the model.** `model_eval.py` grades every league against the no-vig line (log loss, Brier, CLV, ATS) into `data/model_eval.json`; `market_layer.py` blends each model into the line only as much as its record earns (all at 0-2% today: no model beats the line yet). The card shows the published % and the model's own %.
+2. **★ = value pick.** A star now needs a model-vs-line gap that has actually beaten the spread at the pick-time number. Only college hoops has one (5+ pts off the line, 46-38 ATS, testing). The old high-confidence ★ is kept as "Old ★" and retired Dec 11. "Top play" (80%+ favorites) is off: negative ROI in every sport.
+3. **Scorecard:** new "Model vs market" panel on Track record. CLV is graded on the NBA morning line too (`clv_am`), not just the 3 PM line.
+4. **College totals:** new pace x efficiency model (`totals_model.py`, hoopR box scores). Walk-forward this season: miss 13.28 pts vs the old 13.53 (market 12.95). The lean shows only when it's 6+ pts off the total: 151-104 (59.2%) in the backtest, but sensitive to settings and mostly November, so it's a testing rule. **NBA totals stay off** (43-48% at every gap).
+5. **NHL expected goals:** ratings now use 0.25 goals + 0.75 xG (fastRhockey play-by-play). Holdout log loss 0.6720 vs 0.6736, better in all three seasons. **Starting goalie: off** (tuning seasons preferred no goalie term). NBA lineups/injuries and NFL QB changes were already in those models.
+6. **Basketball props (Streak Board):** chance = expected minutes x per-minute rate with a negative-binomial spread. Dec holdout log loss 0.682 vs 0.687 (NBA) and 0.676 vs 0.689 (CBB); hit rates add nothing on top. It still doesn't beat Kalshi on the 70 graded priced props, so fair odds stay 75% market.
+7. **UFC:** weights fit on 4,936 fights (2005-19), tested on 3,504 (2020-26): 0.6605 vs hand-set 0.6612. Stats alone lose to the line (0.600), but line + 0.26 x model beats it (0.5974, z 2.2), so that's the published %. ★ = 4+ pts over the line (314 test bets, 68.8%, +6.9% ROI, testing). Tonight's UFC 335 picks were locked under the old model and stay that way.
+
 # Diagnostic fixes: Dec 11, 2026
 
 From the Dec 11 health check. Model code in Drive was not touched.
