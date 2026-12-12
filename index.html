@@ -2305,7 +2305,7 @@ function marketCardHTML(){
   const op=S.histOpen&&S.histOpen.mkt===false?'':' open';
   return `<details class="panel hdeet" data-hs="mkt"${op}><summary><div><h3>Model vs market</h3><p class="sub">The real scorecard. Break-even against the spread is ${E.break_even}%.</p></div></summary><div class="dbody">
     <div class="mk-list">${order.map(row).join('')}</div>
-    <p class="sub" style="margin-top:8px">Win % vs market compares how well-calibrated the percentages are (log loss) against the no-vig Vegas %. Every pick's % on the board is now the market's % nudged by the model only as much as its record earns (${order.map(k=>`${HLG[k]||k} ${Math.round(100*(E.leagues[k].w_use||0))}%`).join(', ')}). ★ marks only a model-vs-line gap that has beaten the spread at the pick-time number; "testing" until it has 150+ games and clears break-even with 95% confidence. Updated ${esc(String(E.updated||'').slice(0,10))}.</p></div></details>`;
+    <p class="sub" style="margin-top:8px">Win % vs market compares how well-calibrated the percentages are (log loss) against the no-vig Vegas %. Every pick's % on the board is now the market's % nudged by the model only as much as its record earns (${order.filter(k=>k!=='ufc').map(k=>`${HLG[k]||k} ${Math.round(100*(E.leagues[k].w_use||0))}%`).join(', ')}; UFC: the line plus 26% of the model's lean, fit on 2,765 past fights). ★ marks only a model-vs-line gap that has beaten the spread at the pick-time number (UFC: 4+ pts over the line, graded straight up); "testing" until it has 150+ games and clears break-even with 95% confidence. Updated ${esc(String(E.updated||'').slice(0,10))}.</p></div></details>`;
 }
 function renderHistory(){
   const el=$('hist');
