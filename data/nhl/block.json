@@ -172,7 +172,7 @@
 "win": 61,
 "conf": "Solid",
 "best": true,
-"vegas": 64,
+"vegas": 62,
 "line": "MIN -1.5",
 "spreadPick": "WPG +1.5",
 "cover": 61,
@@ -195,7 +195,7 @@
 "win": 56,
 "conf": "Lean",
 "best": false,
-"vegas": 55,
+"vegas": 54,
 "line": "BUF -1.5",
 "spreadPick": "ANA +1.5",
 "cover": 64,
@@ -218,7 +218,7 @@
 "win": 61,
 "conf": "Solid",
 "best": false,
-"vegas": 57,
+"vegas": 56,
 "line": "VGK -1.5",
 "spreadPick": "TOR +1.5",
 "cover": 61,
@@ -356,7 +356,7 @@
 "win": 71,
 "conf": "Strong",
 "best": true,
-"vegas": 70,
+"vegas": 69,
 "line": "LA -1.5",
 "spreadPick": "VAN +1.5",
 "cover": 52,
@@ -379,7 +379,7 @@
 "win": 59,
 "conf": "Lean",
 "best": false,
-"vegas": 58,
+"vegas": 59,
 "line": "NSH -1.5",
 "spreadPick": "SEA +1.5",
 "cover": 63,
@@ -394,5 +394,5 @@
 "why": "power #29 vs #18; model goals 3.4–2.9; road team"
 }
 ],
-"updated": "2026-12-12T09:17:29-06:00"
+"updated": "2026-12-12T13:47:30-06:00"
 }
