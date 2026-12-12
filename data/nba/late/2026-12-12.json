@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-12",
+ "updated": "2026-12-12 17:47",
+ "notes": [
+  "official report 06:45PM ET"
+ ],
+ "games": {
+  "401910091": {
+   "winner": "WSH",
+   "win": 52.0,
+   "proj": [
+    108,
+    108
+   ],
+   "spread_pick": "WSH +1.5",
+   "why": "CHA lineup +3.0 pts; WSH team form +1.4; home court +2.1; Kon Knueppel (CHA) out; Justin Champagnie (WSH) out; Jamir Watkins (WSH) out; Vegas favors CHA \u2014 lower confidence",
+   "was": {
+    "winner": "WSH",
+    "win": 51.0
+   },
+   "moved": 1.0
+  },
+  "401910092": {
+   "winner": "PHI",
+   "win": 57.0,
+   "proj": [
+    105,
+    107
+   ],
+   "spread_pick": "PHI -1.5",
+   "why": "home court +2.1; Paolo Banchero (ORL) out; Jaylen Brown (PHI) out; Dean Wade (PHI) out",
+   "was": {
+    "winner": "PHI",
+    "win": 58.0
+   },
+   "moved": -1.0
+  },
+  "401910093": {
+   "winner": "CLE",
+   "win": 54.0,
+   "proj": [
+    116,
+    117
+   ],
+   "spread_pick": "GS +2.5",
+   "why": "CLE lineup +1.8 pts; GS team form +2.6; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out",
+   "was": {
+    "winner": "CLE",
+    "win": 54.0
+   },
+   "moved": 0.0
+  },
+  "401910094": {
+   "winner": "MIA",
+   "win": 53.0,
+   "proj": [
+    111,
+    112
+   ],
+   "spread_pick": "NY +2.5",
+   "why": "NY lineup +2.2 pts; MIA team form +1.1; home court +2.1; Miles McBride (NY) out; OG Anunoby (NY) 50% to play; Pelle Larsson (MIA) out",
+   "was": {
+    "winner": "MIA",
+    "win": 53.0
+   },
+   "moved": 0.0
+  },
+  "401910095": {
+   "winner": "MIN",
+   "win": 60.0,
+   "proj": [
+    109,
+    106
+   ],
+   "spread_pick": "MIN -1.5",
+   "why": "MIN lineup +1.8 pts; MIN team form +3.3; home court +2.1; LaMelo Ball (MIN) out; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Mark Williams (PHX) out",
+   "was": {
+    "winner": "MIN",
+    "win": 59.0
+   },
+   "moved": 1.0
+  },
+  "401910096": {
+   "winner": "DEN",
+   "win": 64.0,
+   "proj": [
+    120,
+    116
+   ],
+   "spread_pick": "UTAH +5.5",
+   "why": "DEN lineup +8.9 pts; UTAH team form +2.4; home court +2.1; Jaren Jackson Jr. (UTAH) out; Svi Mykhailiuk (UTAH) 50% to play",
+   "was": {
+    "winner": "DEN",
+    "win": 64.0
+   },
+   "moved": 0.0
+  },
+  "401910097": {
+   "winner": "POR",
+   "win": 53.0,
+   "proj": [
+    113,
+    114
+   ],
+   "spread_pick": "ATL +1.5",
+   "why": "ATL lineup +1.9 pts; POR team form +0.7; home court +2.1; CJ McCollum (ATL) out; Jrue Holiday (POR) out; Damian Lillard (POR) 15% to play",
+   "was": {
+    "winner": "POR",
+    "win": 53.0
+   },
+   "moved": 0.0
+  }
+ }
+}
