@@ -166,6 +166,22 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## Fun stuff: Dec 12, 2026 (evening)
+
+**Game Center**
+1. **You vs the Model**: tap a team's dot to make your own pick. Home shows this week's record for you, the model and the Vegas favorite on the same games, plus weekly trophies. Picks you made on games that aren't on screen get graded from ESPN (at most every 10 minutes). Picks live on this device only.
+2. **Badges** (Track record): 10+ straight, called upsets (model took the Vegas underdog and won), 5-0 ★ weeks, and 5-0 nights in one sport.
+3. **Pretend bankroll** (Track record): $10 on every ★. Old ★ is paid at the no-vig Vegas moneyline less a 4.5% vig; value ★ is paid at -110 against the spread. The prices are estimates. Season to date the old ★ is -$138 on 971 picks.
+4. **Bad Beat Hall of Fame + Robbery of the Week** (Track record): straight-up losses by a bucket, a field goal, or one goal/run, and spread misses by a point or less. Robberies are the lucky version.
+5. **Week in review** card and image now show the Robbery of the Week and the week's badges. Long lines on the image squeeze to fit instead of being cut off.
+6. **Game of the Night** banner on Home: the closest call the model sees, boosted for ranked vs ranked, two winning teams, a ★ pick, or a pro league. Tap it to open the game.
+7. **Parlay sweat meter**: once a leg's game starts, each leg shows the live score and where it stands (covering by X, needs N more, up/down). It refreshes every minute while the page is open. It sends no alerts.
+
+**Streak Board**
+8. **On Fire mode**: props on 8+ straight that your game model isn't against glow, with an ON FIRE tag. A **Heaters** strip at the top lists up to 10 of them, model-agrees first. Tap one to jump to it. Chalk (-250 or worse) and role-change props are left out.
+
+**Phone alerts**: ntfy is publishing fine (7 messages in the last 12 hours, including this morning's CBB ★ summary). The gap is on the phone side; see the note in chat.
+
 ## New menu
 The menu now has four groups, each item with an icon and a one-line description:
 - **Games:** NFL, College FB, NBA, College BB, MLB (marked off-season when it is), UFC, Today's best, Multiview
