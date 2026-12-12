@@ -1,0 +1,2 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NBA,2026-27,401909456,2026-12-11,7:00 PM,SA,BOS,pm,2026-12-11 15:07,ESPN scoreboard,SA,53,,BOS,2.5,+111,45.4,1.5,hoopR-nba-raw pickcenter (DraftKings),2.5,130,41.7,0.0,-3.7,=,SA 84–BOS 94,✓
