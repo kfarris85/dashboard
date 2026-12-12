@@ -206,6 +206,7 @@ a{color:var(--home)}
 .m-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}
 .m-tag{font:700 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .star{color:var(--accent);font-weight:700}
+.bp-tag{color:var(--good);font-weight:700;margin-left:8px}
 .dis{color:var(--warn);font-weight:700}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--panel2)}
@@ -870,6 +871,7 @@ details.panel>.dbody{padding:0 14px 12px}
         <button class="fchip" data-f="all" aria-pressed="true" type="button">All</button>
         <button class="fchip" data-f="live" aria-pressed="false" type="button">Live</button>
         <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Value picks</button>
+        <button class="fchip" data-f="bp" aria-pressed="false" type="button">✓ Best picks</button>
       </div>
     </div>
     <div class="tick" id="ticker" hidden aria-label="Scores"><div class="tk-track" id="tktrack"></div></div>
@@ -1284,7 +1286,7 @@ function matchGame(g,q){
   return hay.some(h=>h&&String(h).toLowerCase().includes(q));
 }
 function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g);
-  switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
+  switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
 function render(){
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
@@ -1301,7 +1303,7 @@ function render(){
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
       if(p.best&&(r.ats==='win'||r.ats==='loss')){bestDone++; if(r.ats==='win') bestW++;}}}
-  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
+  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>{ const p=findPick(g); return p&&p.bestOld&&g.state!=='post'; }).length||null,'✓ best picks','good'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 ATS',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
@@ -1380,7 +1382,7 @@ function modelHTML(g,p){
   { const kp=kalshiPickPct(g,p);   // Kalshi replaces the Vegas number on the card when Kalshi lists the game
     if(kp!=null) rows.push(['Kalshi',`${kp}% on pick${p.agrees===false?' · <span class="dis">Model disagrees with Vegas</span>':''}`,'']);
     else if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']); }
-  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Value pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
+  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Value pick</span>':''}${p.bestOld?'<span class="bp-tag" title="High-confidence straight-up pick (the ★ before Dec 12)">✓ Best pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
   <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p)+valueHTML(S.league,p)+upsetPickHTML(g,p):missShortHTML(g,p)}${moveHTML(g,p)}</div>`;
 }
 // One place for anything that should change how you read the game:
@@ -2404,8 +2406,8 @@ function funHTML(rows,op){
   const lo=bk.old.length?bk.old[bk.old.length-1][1]:null, lv=bk.val.length?bk.val[bk.val.length-1][1]:null;
   return `<details class="panel hdeet" data-hs="badges"${op('badges')}><summary><div><h3>\u{1F3C5} Badges</h3><p class="sub">${bd.length?bd.map(b=>b.ic+' '+esc(b.t)).join(' · '):'None earned yet'}</p></div></summary><div class="dbody">
     ${bd.length?`<ul class="fun-l">${bd.map(b=>`<li><span class="fun-ic">${b.ic}</span><b>${esc(b.t)}</b><br><span class="muted">${esc(b.s)}</span></li>`).join('')}</ul>`:'<p class="muted">10 straight, a called upset (model picked the Vegas underdog and won), a 5-0 ★ week, or a 5-0 night in one sport.</p>'}</div></details>
-  <details class="panel hdeet" data-hs="bankroll"${op('bankroll')}><summary><div><h3>\u{1F4B8} Pretend bankroll</h3><p class="sub">$10 on every ★${lo!=null?` · old ★ ${$(lo)}`:''}${lv!=null?` · value ★ ${$(lv)}`:''}</p></div></summary><div class="dbody">
-    ${chart}<p class="muted" style="font-size:12px"><span style="color:var(--accent)">━</span> old ★ (moneyline at the no-vig Vegas price less a typical 4.5% vig, ${bk.old.length} picks) · <span style="color:var(--good,#2e9e5b)">━</span> value ★ since Dec 12 (spread at −110, ${bk.val.length} picks). Pretend money, for fun: the prices are estimates, not what a book paid.</p></div></details>
+  <details class="panel hdeet" data-hs="bankroll"${op('bankroll')}><summary><div><h3>\u{1F4B8} Pretend bankroll</h3><p class="sub">$10 on every pick${lo!=null?` · ✓ best ${$(lo)}`:''}${lv!=null?` · value ★ ${$(lv)}`:''}</p></div></summary><div class="dbody">
+    ${chart}<p class="muted" style="font-size:12px"><span style="color:var(--accent)">━</span> ✓ best picks (moneyline at the no-vig Vegas price less a typical 4.5% vig, ${bk.old.length} picks) · <span style="color:var(--good,#2e9e5b)">━</span> value ★ since Dec 12 (spread at −110, ${bk.val.length} picks). Pretend money, for fun: the prices are estimates, not what a book paid.</p></div></details>
   <details class="panel hdeet" data-hs="beats"${op('beats')}><summary><div><h3>\u{1F616} Bad Beat Hall of Fame</h3><p class="sub">${f.beats.length?`${f.beats.length} heartbreakers`:'No bad beats yet'}${rob?` · \u{1F977} Robbery of the Week: ${esc(rob.r.pick)} ${esc(rob.txt)}`:''}</p></div></summary><div class="dbody">
     ${rob?`<h4 class="sh">\u{1F977} Robbery of the Week</h4><ul class="fun-l">${line(rob)}</ul>`:''}
     ${f.beats.length?`<h4 class="sh">Hall of Fame</h4><ul class="fun-l">${f.beats.slice(0,10).map(line).join('')}</ul>`:''}
@@ -2426,7 +2428,7 @@ function renderHistory(){
   const last10=rec(sorted.slice(0,10));
   const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
   const vr=starRec(rows), old=rec(rows.filter(r=>r.bestOld));
-  const tiles=tile('Overall',recCell(tot),pctTxt(tot.pct)+' · '+tot.n+' picks')+tile('★ Value picks',vr.n?`${vr.w}\u2013${vr.l}`:'0\u20130',vr.n?pctTxt(vr.pct)+' ATS · break-even 52.4%':'ATS · started Dec 12')+tile('Old ★ (confidence)',recCell(old),pctTxt(old.pct)+' straight up · retired Dec 11')+tile('Last 10',recCell(last10),pctTxt(last10.pct))+(clvR.n?tile('Closing-line value',(clvR.avg>=0?'+':'')+clvR.avg.toFixed(2),`beat close ${pctTxt(clvR.beat)} · ${clvR.n} games`):'');
+  const tiles=tile('Overall',recCell(tot),pctTxt(tot.pct)+' · '+tot.n+' picks')+tile('★ Value picks',vr.n?`${vr.w}\u2013${vr.l}`:'0\u20130',vr.n?pctTxt(vr.pct)+' ATS · break-even 52.4%':'ATS · started Dec 12')+tile('✓ Best picks',recCell(old),pctTxt(old.pct)+' straight up')+tile('Last 10',recCell(last10),pctTxt(last10.pct))+(clvR.n?tile('Closing-line value',(clvR.avg>=0?'+':'')+clvR.avg.toFixed(2),`beat close ${pctTxt(clvR.beat)} · ${clvR.n} games`):'');
   const bRow=(label,rs)=>{ const r=rec(rs); if(!r.n) return `<tr><td>${label}</td><td>—</td><td>—</td><td>—</td><td class="barcell"></td></tr>`;
     const hit=r.pct*100, ex=r.exp*100, cls=hit>=ex-0.5?'good':'bad';
     return `<tr><td>${label}</td><td>${recCell(r)}</td><td class="pct ${cls}">${hit.toFixed(0)}%</td><td class="pct">${ex.toFixed(0)}%</td><td class="barcell"><div class="hbar" title="Hit ${hit.toFixed(1)}% vs expected ${ex.toFixed(1)}%"><i class="${cls}" style="width:${hit}%"></i><b style="left:calc(${Math.min(ex,99.5)}% - 1px)"></b></div></td></tr>`; };
@@ -2449,7 +2451,7 @@ function renderHistory(){
   <details class="panel hdeet" data-hs="calib"${op('calib')}><summary><div><h3>Win% calibration</h3><p class="sub">Does a 70% pick actually win about 70% of the time?</p></div></summary>
     <div class="dbody"><div class="hgrid">
       <div><h4 class="sh">Record by model win %</h4><p class="sub">Small groups swing a lot, so read the record next to the percent.</p>${bucketTable(rows)}</div>
-      <div><h4 class="sh">Old ★ picks by win %</h4><p class="sub">The high-confidence ★ used through Dec 11 (mostly heavy favorites).</p>${bucketTable(rows.filter(r=>r.bestOld))}</div>
+      <div><h4 class="sh">✓ Best picks by win %</h4><p class="sub">High-confidence straight-up picks, mostly favorites (they were the ★ through Dec 11).</p>${bucketTable(rows.filter(r=>r.bestOld))}</div>
     </div></div>
   </details>
   <details class="panel hdeet" data-hs="vegas"${op('vegas')}><summary><div><h3>Vegas &amp; closing line</h3><p class="sub">How the model stacks up against the market.</p></div></summary>
@@ -2626,7 +2628,7 @@ function menuHTML(){
     +Object.entries(LEAGUES).map(([k,v])=>item(k,MENU_ICON[k]||'',v.label,off[k]?'Off-season':'',heatIcon(k))).join('')
     +item('ufc','\u{1F94A}','UFC','')
     +item('pga','⛳','PGA Tour','Live leaderboard')
-    +item('stars','★','Today’s best','Every ★ pick, all sports')
+    +item('stars','★','Today’s best','★ value picks + ✓ best picks')
     +item('mv','▦','Multiview','Several games at once',mvN?` <span class="mvn">${mvN}</span>`:'')
     +grp('Analyze','check a number before a game')
     +item('lines','⚖','Line check','Test a spread or total')
@@ -4795,8 +4797,8 @@ function homeRow(x){
   const day=g.state==='pre'&&ymd(g.date)!==ymd(new Date())?g.date.toLocaleDateString([], {weekday:'short'})+' ':'';
   const sc=g.state==='pre'?'':` <span class="hm-sc">${esc(g.away.score)}–${esc(g.home.score)}</span>`;
   const r=p&&g.state==='post'?grade(g,p).su:null;
-  const tags=[p&&p.best?'<span class="hm-tag star">★</span>':'',p&&g.state!=='post'&&topPlay(p)?'<span class="hm-tag good">Top play</span>':'',p&&g.state!=='post'&&valuePlay(p,lg)?'<span class="hm-tag pur">Best payout</span>':'',p&&upsetPick(g,p)?'<span class="hm-tag warn">\u{1F436} Upset</span>':'',r?`<span class="hm-tag ${r==='win'?'good':'bad'}">${r==='win'?'W':'L'}</span>`:''].join('');
-  return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):(p.best&&p.value?`\u2605 ${esc(p.value.side)} · ${p.value.gap} pts off the line`:`Pick: ${esc(p.pick)} ${p.win}%`)}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
+  const tags=[p&&p.best?'<span class="hm-tag star">★</span>':'',p&&p.bestOld?'<span class="hm-tag good">✓ Best</span>':'',p&&g.state!=='post'&&topPlay(p)?'<span class="hm-tag good">Top play</span>':'',p&&g.state!=='post'&&valuePlay(p,lg)?'<span class="hm-tag pur">Best payout</span>':'',p&&upsetPick(g,p)?'<span class="hm-tag warn">\u{1F436} Upset</span>':'',r?`<span class="hm-tag ${r==='win'?'good':'bad'}">${r==='win'?'W':'L'}</span>`:''].join('');
+  return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):(p.best&&p.value&&!x.bp?`\u2605 ${esc(p.value.side)} · ${p.value.gap} pts off the line`:`Pick: ${esc(p.pick)} ${p.win}%`)}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
 }
 /* Dec 12 2026: "Today's plays" = only what has cleared a rule that's beaten the line: ★ value picks (model 5+ pts off the
    spread in college hoops), college total leans (pace model 6+ pts off the total, testing) and UFC ★ (4+ pts over the line). */
@@ -4929,6 +4931,9 @@ function renderHome(){
   ${gameOfNight(todays)}
   ${sports}
   ${sec('\u{1F3AF} Today’s plays',plays.length?'only rules that have beaten the line':'',plays.length?`<div class="hm-list hm-plays">${plays.slice(0,10).map(x=>x.h).join('')}</div><button class="hm-more" type="button" data-l="stars">All ★ picks →</button>`:(loading||'<p class="muted">Nothing cleared a rule that has paid today. College hoops picks post around 9:30–10:30 AM.</p>'))}
+  ${(()=>{ const bp=todays.filter(x=>x.p&&x.p.bestOld).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
+     if(!bp.length) return ''; const done=bp.filter(x=>x.g.state==='post').map(x=>grade(x.g,x.p).su), w=done.filter(r=>r==='win').length, l=done.filter(r=>r==='loss').length;
+     return sec('✓ Best picks',`most likely winners, straight up${w+l?` · today ${w}–${l}`:''}`,`<div class="hm-list">${bp.slice(0,8).map(x=>homeRow(Object.assign({bp:1},x))).join('')}</div>${bp.length>8?`<button class="hm-more" type="button" data-l="stars" data-stm="best">All ${bp.length} best picks →</button>`:''}`); })()}
   ${live.length?sec('\u{1F534} Live now','',list(live.sort((a,b)=>a.g.date-b.g.date),6,'')):''}
   ${youVsModelHome()}
   ${S.watch.length?sec('⭐ Saved props','tracked live, graded at the final',watchRowsHTML()):''}
@@ -5328,12 +5333,15 @@ document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.c
 // The title goes Home from anywhere
 document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; goHome(); });
 
+S.stMode=store.get('stMode')==='best'?'best':'value';
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-stm]'); if(!t) return; S.stMode=t.dataset.stm; store.set('stMode',S.stMode); S.stars=null;
+  if(!t.dataset.l&&S.league==='stars'){ renderStars(); loadStars(); } },true);
 async function loadStars(){
   const MP=window.MODEL_PICKS||{}; const today=new Date(); today.setHours(0,0,0,0);
   const lim=new Date(today); lim.setDate(lim.getDate()+3);
   const list=[];
   for(const lg of Object.keys(LEAGUES)){ const P=MP[lg]; if(!P||!P.games) continue;
-    for(const p of P.games){ if(!p.best||!p.date) continue; const d=new Date(p.date+'T12:00:00'); if(d<today||d>lim) continue; list.push({lg,p}); } }
+    for(const p of P.games){ if(!(S.stMode==='best'?p.bestOld:p.best)||!p.date) continue; const d=new Date(p.date+'T12:00:00'); if(d<today||d>lim) continue; list.push({lg,p}); } }
   if(S.stFlight) return;
   const first=!S.stEv||!S.stars; S.stars=list; if(!S.stEv) S.stEv={}; renderStars();
   const tasks=[...new Set(list.map(x=>x.lg+'|'+x.p.date.replace(/-/g,'')))]; if(!tasks.length){ S.stLast=Date.now(); return; }
@@ -5365,7 +5373,11 @@ function renderStars(){
       if(r.ats==='win'||r.ats==='loss'){atsDone++; if(r.ats==='win') atsWon++;}
     }
   }
-  const tiles=`<div class="strip">${stripHTML([[rows.length,'\u2605 value picks · next 3 days','star'],[liveCount||null,'live','live'],[atsDone?`${atsWon}\u2013${atsDone-atsWon}`:null,'against the spread',atsDone?(atsWon*2>atsDone?'good':atsWon*2<atsDone?'bad':''):'']])}</div>`;
+  const BM=S.stMode==='best';
+  const modeChips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="${!BM}">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="${BM}">✓ Best picks</button></div>`;
+  const tiles=modeChips+`<div class="strip">${stripHTML(BM
+    ?[[rows.length,'✓ best picks · next 3 days','good'],[liveCount||null,'live','live'],[bestFinished?`${bestWon}\u2013${bestFinished-bestWon}`:null,'straight up',bestFinished?(bestWon*2>bestFinished?'good':'bad'):'']]
+    :[[rows.length,'\u2605 value picks · next 3 days','star'],[liveCount||null,'live','live'],[atsDone?`${atsWon}\u2013${atsDone-atsWon}`:null,'against the spread',atsDone?(atsWon*2>atsDone?'good':atsWon*2<atsDone?'bad':''):'']])}</div>`;
 
   // Group by calendar day
   const dayKey=(d)=>ymd(d);
@@ -5380,7 +5392,7 @@ function renderStars(){
   for(const k of sortedKeys){
     const items=byDay.get(k);
     const liveHere=items.filter(x=>x.ev&&x.ev.state==='in').length;
-    body+=`<div class="day-head"><span class="day-name">${dayLabel(k)}</span><span class="day-meta">${items.length} ★${liveHere?` · ${liveHere} live`:''}</span></div><div class="games stars-games">`;
+    body+=`<div class="day-head"><span class="day-name">${dayLabel(k)}</span><span class="day-meta">${items.length} ${BM?'best':'★'}${liveHere?` · ${liveHere} live`:''}</span></div><div class="games stars-games">`;
     for(const {lg,p,ev} of items){
       if(ev){ S.league=lg; body+=card(ev); }
       else{
@@ -5392,7 +5404,7 @@ function renderStars(){
             <div class="trow"><span class="logo-ph"></span><div class="tname"><b>${esc(p.away)}</b></div><div class="score"></div></div>
             <div class="trow"><span class="logo-ph"></span><div class="tname"><b>${esc(p.home)}</b></div><div class="score"></div></div>
           </div>
-          <div class="model"><div class="m-head"><span class="m-tag">Model</span><span class="star">\u2605 Value pick${p.value?': '+esc(p.value.side):''}</span></div>
+          <div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?`<span class="star">\u2605 Value pick${p.value?': '+esc(p.value.side):''}</span>`:''}${p.bestOld?'<span class="bp-tag">✓ Best pick</span>':''}</div>
             <div class="mgrid">
               <span class="mk">Pick</span><span class="mval"><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}</span><span></span>
               ${p.line?`<span class="mk">Line</span><span class="mval">${esc(p.line)}</span><span></span>`:''}
@@ -5409,7 +5421,7 @@ function renderStars(){
   S.league=savedLg;
 
   const intro=S.stBusy?'<div class="stars-intro"><div class="sub muted">Loading live scores…</div></div>':'';
-  el.innerHTML=recapHTML()+tiles+intro+(rows.length?body:'<div class="empty">No ★ Best Picks in the next 3 days yet. They appear as soon as a model run publishes them.</div>');
+  el.innerHTML=recapHTML()+tiles+intro+(rows.length?body:`<div class="empty">No ${BM?'✓ best picks':'★ value picks'} in the next 3 days yet. They appear as soon as a model run publishes them.</div>`);
 }
 
 /* ---------- UFC (fight cards + model from data/ufc.json, live status from ESPN) ---------- */
