@@ -101,6 +101,7 @@ def update_lines(games):
         hs = home_spread(g["details"], g["home"], g["away"])
         try: ou = float(g["ou"]) if g["ou"] not in (None, "") else None
         except Exception: ou = None
+        if k in G: G[k]["state"] = g["state"]   # keep the state current even when no new snapshot is added (was stuck on "pre")
         if hs is None and ou is None: continue
         if g["state"] == "post": continue
         rec = G.setdefault(k, dict(home=g["home"], away=g["away"], hn=g.get("home_names", []), an=g.get("away_names", []), date=g["date"], s=[]))

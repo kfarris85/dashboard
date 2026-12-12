@@ -53,7 +53,7 @@ def home_id(e):
     return ""
 
 def nba_games(cache):
-    """Every finished NBA regular-season game, day by day from the first one we know about."""
+    """Every finished NBA regular-season, play-in and playoff game, day by day from the first one we know about."""
     out = []
     start = dt.date(NOW.year if NOW.month >= 10 else NOW.year - 1, 10, 15)
     day, end = start, NOW.astimezone(CT).date()
@@ -63,7 +63,7 @@ def nba_games(cache):
             sb = get(f"{API}basketball/nba/scoreboard?dates={ds}")
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
-                if st.get("completed") and ((e.get("season") or {}).get("type") in (2, None)):
+                if st.get("completed") and ((e.get("season") or {}).get("type") in (2, 3, 5, None)):   # + playoffs (3), play-in (5)
                     out.append((str(e["id"]), ds, home_id(e)))
         except Exception as ex: log("nba scoreboard", ds, "failed:", repr(ex)[:100])
         day += dt.timedelta(days=1)
@@ -160,12 +160,16 @@ def parse_mlb(js):
 
 def nfl_games(cache):
     out = []
-    for wk in range(1, 19):
+    # regular season weeks 1-18, then the playoffs (seasontype 3: 1 Wild Card, 2 Divisional, 3 Conference, 5 Super Bowl;
+    # week 4 is the Pro Bowl and is skipped). Playoffs added Dec 11 2026 - before that, January box scores never loaded.
+    for st_, wk in [(2, w) for w in range(1, 19)] + [(3, w) for w in (1, 2, 3, 5)]:
         try:
-            sb = get(f"{API}football/nfl/scoreboard?seasontype=2&week={wk}")
+            sb = get(f"{API}football/nfl/scoreboard?seasontype={st_}&week={wk}")
             for e in sb.get("events", []) or []:
                 st = ((e.get("status") or {}).get("type") or {})
-                if st.get("completed"): out.append((str(e["id"]), (e.get("date") or "")[:10].replace("-", ""), home_id(e)))
+                d8 = (e.get("date") or "")[:10].replace("-", "")
+                if st_ == 3 and d8 < f"{NOW.year if NOW.month >= 3 else NOW.year - 1}0901": continue   # never last season's playoffs
+                if st.get("completed"): out.append((str(e["id"]), d8, home_id(e)))
         except Exception as ex: log("nfl scoreboard week", wk, "failed:", repr(ex)[:100])
     return out
 

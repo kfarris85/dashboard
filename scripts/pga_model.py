@@ -11,7 +11,7 @@ Live: rounds already played (and holes played today) are fixed; only what's left
 Data: golfastr (github.com/array-carpenter/golfastr) release files built from ESPN, hole by hole for the full
 field, refreshed daily. Library for pga_backtest.py and pga_daily.py.
 """
-import os, io, gzip, math
+import os
 import numpy as np, pandas as pd
 
 PARAMS = dict(half_life=270.0, k=25.0, prior=-1.0, sigma=2.85, week_sd=0.6, iters=3, stretch=1.0)

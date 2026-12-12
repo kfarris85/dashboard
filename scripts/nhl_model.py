@@ -106,16 +106,24 @@ def _pois(lmb, k):
     return math.exp(-lmb) * lmb ** k / math.factorial(k)
 
 
-def probs(eh, ea, ot_k=0.6):
-    """Home win %, regulation tie %, home cover -1.5, P(total over x) helper grid."""
+EMPTY_NET = 0.2   # share of 1-goal regulation wins that become 2-goal wins (pulled goalie). Fit Dec 11 2026 on
+                 # 2022-23/2023-24 walk-forward games (0.25), holdout 2024-25 to Dec 2026 (0.15). Plain Poisson
+                 # put favorites -1.5 at 34.7% vs 38.6% actual; +1.5 Cover % was overstated by ~4-5 pts.
+
+
+def probs(eh, ea, ot_k=0.6, en=EMPTY_NET):
+    """Home win %, regulation tie %, puck-line covers (with empty-net goals), P(total over x) helper grid."""
     ph = [_pois(eh, k) for k in range(15)]; pa = [_pois(ea, k) for k in range(15)]
     reg_h = sum(ph[i] * pa[j] for i in range(15) for j in range(15) if i > j)
     tie = sum(ph[i] * pa[i] for i in range(15))
     ot_h = 0.5 + ot_k * (eh - ea) / (eh + ea)
     win = reg_h + tie * min(max(ot_h, 0.2), 0.8)
-    cover_home = sum(ph[i] * pa[j] for i in range(15) for j in range(15) if i - j >= 2)       # home -1.5
-    cover_away = 1 - sum(ph[i] * pa[j] for i in range(15) for j in range(15) if i - j >= 2)   # away +1.5
-    return dict(win=win, tie=tie, cover_home=cover_home, cover_away=cover_away, grid=(ph, pa))
+    def by(k): return sum(ph[i] * pa[j] for i in range(15) for j in range(15) if i - j == k)
+    def by_2plus(sign): return sum(ph[i] * pa[j] for i in range(15) for j in range(15) if sign * (i - j) >= 2)
+    home_by2 = by_2plus(1) + en * by(1)     # home -1.5
+    away_by2 = by_2plus(-1) + en * by(-1)   # away -1.5
+    return dict(win=win, tie=tie, home_by2=home_by2, away_by2=away_by2,
+                cover_home=home_by2, cover_away=1 - home_by2, grid=(ph, pa))   # cover_away = away +1.5
 
 
 def p_over(grid, line):

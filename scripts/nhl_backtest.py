@@ -6,7 +6,7 @@ Ratings are refit every 7 days using only games played before that day, then eve
 Tune seasons 2022-23 and 2023-24 (labels 2023, 2024); holdout 2024-25 and 2025-26 (2025, 2026), never used to pick
 settings. Writes nhl_params.json (tuned settings) and nhl_backtest.json (holdout numbers, calibration by win % band).
 """
-import sys, os, json, math, itertools
+import sys, os, json, itertools
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nhl_model as M

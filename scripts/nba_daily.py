@@ -19,7 +19,7 @@ usage: python3 -I scripts/nba_daily.py <repo dir> <hoopr-nba-data dir> [--shadow
      phone summary via ntfy on slate runs
 Statistical model only - not betting advice.
 """
-import sys, os, io, csv, json, math, time, hashlib, subprocess, tempfile, urllib.request
+import sys, os, io, csv, json, time, hashlib, subprocess, tempfile, urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from google.oauth2 import service_account
@@ -242,7 +242,6 @@ def formula_totals(games, yday_csv):
 
 # ---------- 7. grading, CLV, ledger, Season Tracker (live only) ----------
 import re
-from datetime import date
 RES_COLS = ['Game ID', 'Date', 'Away', 'Home', 'Pick', 'Win %', 'Vegas %', 'Best Pick', 'Final', 'Result', 'Spread Pick', 'ATS',
             'Formula Total', 'Market Total', 'Actual Total', 'Total Lean', 'O/U Result']
 CLV_COLS = ['league', 'season', 'game_key', 'game_date', 'kickoff_ct', 'away', 'home', 'run', 'captured_at_ct', 'line_source', 'model_pick',
@@ -377,6 +376,19 @@ def add_results(L, rows, d):
         L['last'] = {'label': mdd(d), 'all': la, 'best': lb, 'bands': lbands}
 
 
+def tracker_close(gid):
+    """Closing spread from the dashboard's own line log (data/lines.json, a snapshot every 15 min from Live Lines &
+    Alerts): the last home spread recorded before tip. Added Dec 11 2026 - the hoopR/ESPN pickcenter number often
+    matched the 3 PM pick line exactly (19 of 22 'even' Dec 5-10), so CLV read flat when the line had moved."""
+    try:
+        rec = (json.load(open(os.path.join(REPO, 'data', 'lines.json'))).get('games') or {}).get(f'nba|{gid}')
+        tip = datetime.fromisoformat(rec['date'].replace('Z', '+00:00')).timestamp()
+        pre = [x for x in rec['s'] if x[1] is not None and x[0] < tip]
+        return float(pre[-1][1]) if pre else None
+    except Exception:
+        return None
+
+
 def close_line(gid):
     j = get(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-raw/main/nba/json/final/{gid}.json')
     src = 'hoopR-nba-raw pickcenter'
@@ -436,6 +448,9 @@ def grade_clv(L, tag, rows, F):
         x['side_result'] = '✓' if dd > 0 else '✗' if dd < 0 else 'P'
         x['final'] = f"{r['away']} {int(a_sc)}–{r['home']} {int(h_sc)}"
         cl = close_line(r['game_key'])
+        tc = tracker_close(r['game_key'])
+        if tc is not None:
+            cl = dict(cl or {'hml': None, 'aml': None}, hs=tc, src='dashboard line log (ESPN, last pre-tip)')
         if cl and cl['hs'] is not None:
             sc = cl['hs'] if home_side else -cl['hs']
             ml_s, ml_o = (cl['hml'], cl['aml']) if home_side else (cl['aml'], cl['hml'])
@@ -691,7 +706,8 @@ def main():
                       'Vegas Win % (pick)': nz(r.vegas_pick_pct), 'Best Pick': '★' if r.best else '',
                       'Spread Pick': nz(r.spread_pick), 'Cover %': nz(r.cover_pct), 'Why': r.why,
                       'Formula Total': '' if f is None else f, 'Market Total': '' if m is None else m,
-                      'Total Lean': '' if f is None or m is None or f == m else ('Over' if f > m else 'Under')})
+                      'Total Lean': ''})   # lean switched off Dec 11 2026: O/U 154-177 (46.5%), formula runs +2.3 over the
+                                           # market and stayed 40-43% even with that bias removed. Formula Total still shows.
     best = [s for s in sheet if s['Best Pick']]
     log(f'{len(sheet)} picks, {len(best)} ★: ' + ', '.join(f"{s['Probable Winner']} {s['Win %']}%" for s in best))
 

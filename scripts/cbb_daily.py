@@ -371,6 +371,18 @@ def add_results(L, rows, day):
         L['last'] = {'label': mdd(day), 'all': day_all, 'best': day_best}; L['_lastday'] = day.isoformat()
 
 
+def tracker_close(gid):
+    """Last home spread before tip from the dashboard's own 15-minute line log (data/lines.json). Added Dec 11 2026:
+    the pickcenter 'close' often equals the morning pick line, so CLV read flat (48% 'even') when the line had moved."""
+    try:
+        rec = (json.load(open(os.path.join(REPO, 'data', 'lines.json'))).get('games') or {}).get(f'cbb|{gid}')
+        tip = datetime.fromisoformat(rec['date'].replace('Z', '+00:00')).timestamp()
+        pre = [x for x in rec['s'] if x[1] is not None and x[0] < tip]
+        return float(pre[-1][1]) if pre else None
+    except Exception:
+        return None
+
+
 def close_line(gid):
     j = fetch_json(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-raw/main/mbb/json/final/{gid}.json')
     src = 'hoopR-mbb-raw pickcenter'
@@ -406,6 +418,9 @@ def grade_clv(L, F, captured_files):
         for r in rows:
             a_s, a_sc, h_s, h_sc = F[str(r['game_key'])]
             cl = close_line(r['game_key'])
+            tc = tracker_close(r['game_key'])
+            if tc is not None:
+                cl = dict(cl or {'hml': None, 'aml': None}, hs=tc, src='dashboard line log (ESPN, last pre-tip)')
             x = dict(r)
             home_side = r['side'] == r['home']
             my, op = (h_sc, a_sc) if home_side else (a_sc, h_sc)
@@ -575,6 +590,8 @@ def main():
     best = []
     if res:
         picks, power, out = res
+        for p in picks:   # Totals: lean switched off Dec 11 2026. Season O/U 684-690 (49.8%); even after removing the model's
+            p['Total Lean'] = ''   # +1.7-pt Over bias it stayed ~51% at every gap size. Model Total still shows, ungraded.
         cols = list(picks[0].keys()) if picks else []
         write_csv(os.path.join(OUT, 'picks', f'{TODAY}.csv'), picks, cols)
         write_csv(os.path.join(OUT, 'power', f'{TODAY}.csv'), power, list(power[0].keys()))

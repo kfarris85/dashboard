@@ -20,7 +20,7 @@ env:   GOOGLE_SA_JSON, FORCE_ALL=1 (ignore once-a-day / day-of-week rules)
 NOTE:  this repo is public, so its Actions logs are too. Log counts and comparisons,
        never Drive file contents beyond what the dashboard already publishes.
 """
-import sys, os, re, io, csv, json, base64, shutil, hashlib, subprocess, tempfile, time, urllib.request
+import sys, os, re, io, csv, json, shutil, hashlib, subprocess, tempfile, time, urllib.request
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 from google.oauth2 import service_account
@@ -385,7 +385,9 @@ def pk_cfb():
         put(g, 'line', txt(r.get('Line')))
         g['agrees'] = (r.get('Agrees w/ Vegas') or '').strip().lower() not in ('no', 'false')
         put(g, 'margin', num(r.get('Proj Margin')))
-        put(g, 'fTotal', num(r.get('Formula Total'))); put(g, 'total', num(r.get('Market Total'))); put(g, 'lean', txt(r.get('Total Lean')))
+        put(g, 'fTotal', num(r.get('Formula Total'))); put(g, 'total', num(r.get('Market Total')))
+        # no Over/Under lean on the dashboard (Dec 11 2026): CFB totals leans were 38-61 (38.4%) and the formula total
+        # missed by 12.8 pts vs the market's 11.9. The sheet still has it; the card shows the two totals only.
         put(g, 'why', txt(r.get('Why')))
         out.append(g)
     picks['cfb'] = {'sheet': sh['name'], 'url': sh['webViewLink'], 'games': [g for g in out if keep_date(g)]}

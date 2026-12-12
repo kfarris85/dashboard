@@ -1,3 +1,16 @@
+# Diagnostic fixes: Dec 11, 2026
+
+From the Dec 11 health check. Model code in Drive was not touched.
+
+1. **NHL puck line:** Cover % for road favorites used the home underdog's chance of winning by 2+ (showed ~80%, covered 5 of 13). Fixed in `nhl_daily.py`, and `nhl_model.py` now adds empty-net goals (20% of 1-goal regulation wins become 2-goal wins, fit on 2022-24, checked on 2024-26). Dog +1.5 now reads ~62-66% instead of 67-80%.
+2. **NHL ★ ATS:** the Track record's ★ ATS column leaves out NHL (its puck-line pick is usually the other team +1.5), with a note.
+3. **CLV close:** NBA and college hoops CLV now take the closing spread from the dashboard's own 15-minute line log (`data/lines.json`, last snapshot before tip) instead of the pickcenter number, which often equaled the pick line.
+4. **Totals leans off** for NBA (O/U 46.5%), college hoops (49.8%) and college football on the dashboard (38.4%). The model total still shows; no Over/Under lean is shown or graded going forward.
+5. **NFL playoffs** box scores now load (`player_splits.py`, seasontype 3), and NBA play-in/playoffs for April.
+6. **Small fixes:** NHL/EPL/MLS home news (was requesting `undefined/news`), `lines.json` game state now updates to in/post, `sw.js` no longer pre-caches the old `history.js`/`picks.js`, unused imports removed.
+
+The NBA "no games" crash (Dec 9-10) was already guarded in `nba_daily.py` on Dec 10.
+
 # Parlay builder: Best return (ROI): Dec 4, 2026 (build 2026-12-04-r14)
 
 Only `index.html` changed. New **💰 Best return (ROI)** button next to ✨ Best value lines. It moves each spread, total and prop line to where the parlay's expected return is highest, with guardrails: every leg keeps a 40%+ model chance and stays within 6 points (props: 25%) of the main line. Without those limits ROI always runs to long-shot alternate lines, where the estimated prices are least trustworthy. Moneylines don't move. Both buttons now show before → after for expected return, odds and model chance, with Undo. Example (Quick pick 5): start +2000, 11% chance, +127% expected return; Best value +2397, 9.4%, +135%; Best return +9689, 3.1%, +199%.

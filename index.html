@@ -2217,8 +2217,8 @@ const pctTxt=p=>p==null?'—':(p*100).toFixed(1)+'%';
 function recCell(r){ return `${r.w}–${r.l}`; }
 function vegasTable(rows){
   const rs=rows.filter(r=>r.vegas!=null&&!isNaN(r.vegas)); if(!rs.length) return '<p class="muted">No Vegas % on these picks.</p>';
-  const row=(lab,x)=>{const r=rec(x); const a=x.filter(z=>z.ats==='W'||z.ats==='L'); const aw=a.filter(z=>z.ats==='W').length; return `<tr><td>${lab}</td><td>${r.n?recCell(r):'—'}</td><td class="pct">${pctTxt(r.pct)}</td><td>${a.length?`${aw}–${a.length-aw}`:'—'}</td><td class="pct">${a.length?pctTxt(aw/a.length):'—'}</td></tr>`;};
-  return `<div class="tbl"><table class="btable"><thead><tr><th></th><th>Straight up</th><th>Hit</th><th>ATS</th><th>Hit</th></tr></thead><tbody>${row('Agree with Vegas',rs.filter(r=>r.vegas>=50))}${row('Disagree',rs.filter(r=>r.vegas<50))}${row('★ Best picks',rs.filter(r=>r.best))}</tbody></table></div>`;
+  const row=(lab,x,ax=x)=>{const r=rec(x); const a=ax.filter(z=>z.ats==='W'||z.ats==='L'); const aw=a.filter(z=>z.ats==='W').length; return `<tr><td>${lab}</td><td>${r.n?recCell(r):'—'}</td><td class="pct">${pctTxt(r.pct)}</td><td>${a.length?`${aw}–${a.length-aw}`:'—'}</td><td class="pct">${a.length?pctTxt(aw/a.length):'—'}</td></tr>`;};
+  return `<div class="tbl"><table class="btable"><thead><tr><th></th><th>Straight up</th><th>Hit</th><th>ATS</th><th>Hit</th></tr></thead><tbody>${row('Agree with Vegas',rs.filter(r=>r.vegas>=50))}${row('Disagree',rs.filter(r=>r.vegas<50))}${row('★ Best picks',rs.filter(r=>r.best),rs.filter(r=>r.best&&r.lg!=='nhl'))}</tbody></table></div>${rs.some(r=>r.best&&r.lg==='nhl')?'<p class="sub" style="margin:6px 0 0">★ ATS leaves out NHL: the puck-line pick is usually the other team +1.5, not the ★ team.</p>':''}`;
 }
 function clvTable(rows,clvStat){
   const lgs=Object.keys(HLG).filter(k=>rows.some(r=>r.lg===k&&r.clv!=null));
@@ -4601,7 +4601,7 @@ document.addEventListener('keydown',e=>{ if(e.target&&e.target.id==='ppq'&&e.key
 
 /* ---------- Home (Dec 4 2026): today, this week and the big updates across every sport ---------- */
 const HOME_LG=['nfl','cfb','nba','cbb','mlb','nhl','epl','mls'];
-const HOME_NEWS={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',mlb:'baseball/mlb'};
+const HOME_NEWS={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',mlb:'baseball/mlb',nhl:'hockey/nhl',epl:'soccer/eng.1',mls:'soccer/usa.1'};
 function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2})[lg]; }
 S.home=S.home||{ev:{},news:{},t:0};
 async function loadHome(force){
@@ -4612,7 +4612,7 @@ async function loadHome(force){
   const jobs=[];
   for(const lg of HOME_LG){ if(!inSeason(lg)) continue; const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
     jobs.push(getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>{ S.home.ev[lg]=(d.events||[]).map(norm); if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }).catch(()=>{}));
-    jobs.push(getJSON(API+HOME_NEWS[lg]+'/news?limit=6',12000).then(d=>{ S.home.news[lg]=(d.articles||[]).filter(a=>a.headline&&a.links&&a.links.web&&!/^(preview|recap)$/i.test(a.type||'')).slice(0,6); /* skip auto-written game previews/recaps */ }).catch(()=>{})); }
+    if(HOME_NEWS[lg]) jobs.push(getJSON(API+HOME_NEWS[lg]+'/news?limit=6',12000).then(d=>{ S.home.news[lg]=(d.articles||[]).filter(a=>a.headline&&a.links&&a.links.web&&!/^(preview|recap)$/i.test(a.type||'')).slice(0,6); /* skip auto-written game previews/recaps */ }).catch(()=>{})); }
   await Promise.all(jobs); S.homeFlight=false; S.home.t=Date.now(); S.last=new Date();
   if(tok===S.token&&S.league==='home') renderHome();
   if(S.league==='parlay') renderParlay();

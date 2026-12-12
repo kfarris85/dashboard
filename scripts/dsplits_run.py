@@ -9,7 +9,7 @@ GitHub emails you.
 usage: python3 -I scripts/dsplits_run.py <repo dir>
 """
 import sys, os, json, subprocess, urllib.request, shutil, tempfile, time
-from datetime import datetime, timedelta, date
+from datetime import datetime, date
 from zoneinfo import ZoneInfo
 
 REPO = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')

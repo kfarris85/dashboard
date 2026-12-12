@@ -9,8 +9,8 @@ usage: python3 -I scripts/nhl_daily.py <repo dir> <fastRhockey-nhl-data dir>
   4. data/nhl/block.json = yesterday + today in the dashboard's picks format (publish_data.py puts it in picks.json)
 Statistical model only - not betting advice.
 """
-import sys, os, csv, json, math, time, urllib.request
-from datetime import datetime, timedelta, date
+import sys, os, csv, json, time, urllib.request
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as pd
@@ -101,7 +101,7 @@ def price(R, g, rank):
     vegas = None if nv is None else round(100 * (nv if home_pick else 1 - nv))
     fav_home = (g['hml'] is not None and g['aml'] is not None and g['hml'] < g['aml']) or (nv is None and ph >= 0.5)
     fav, dog = (g['home'], g['away']) if fav_home else (g['away'], g['home'])
-    p_fav = pr['cover_home'] if fav_home else (1 - pr['cover_away'])   # favorite wins by 2+
+    p_fav = pr['home_by2'] if fav_home else pr['away_by2']   # favorite wins by 2+ (was the home dog's chance when the road team was favored, fixed Dec 11 2026)
     pl_pick, cover = (f'{fav} -1.5', p_fav) if p_fav > 0.5 else (f'{dog} +1.5', 1 - p_fav)
     mt = round(e[0] + e[1], 2)
     over = M.p_over(pr['grid'], g['total']) if g['total'] else None
