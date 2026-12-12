@@ -936,6 +936,9 @@ const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
 const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 S.league='home'; // Dec 4 2026: the dashboard always opens on Home
+// Deep link (Dec 12 2026): ?lg=nba&g=<ESPN id>[&d=YYYYMMDD] opens that sport with the game's card open (used by the Streak Board).
+const DEEP=(()=>{ try{ const q=new URLSearchParams(location.search), lg=q.get('lg'), g=q.get('g'); return lg&&g&&LEAGUES[lg]?{lg,g,d:q.get('d'),done:false}:null; }catch(e){ return null; } })();
+if(DEEP){ S.league=DEEP.lg; S.open.add(DEEP.g); if(DEEP.d&&LEAGUES[DEEP.lg].nav==='day'&&/^\d{8}$/.test(DEEP.d)) S.date=DEEP.d; }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1080,6 +1083,7 @@ async function loadBoard(){
     if(!S.seasontype&&d.season) S.seasontype=d.season.type;
     S.err=null; S.last=new Date();
     snapTake(); loadRest(tok);
+    if(DEEP&&!DEEP.done&&S.league===DEEP.lg){ DEEP.done=true; setTimeout(()=>{ const el=document.querySelector('[data-id="'+DEEP.g+'"]'); if(el) el.scrollIntoView({block:'start'}); try{ history.replaceState(null,'',location.pathname); }catch(e){} },500); }
   }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now ('+(e.name==='AbortError'?'timed out':e.message)+'). '+(PROXY?'Check your internet connection. Retrying automatically.':'Close this tab and open the dashboard with "Start Dashboard.bat" in the same folder.'); }
   render(); schedule(); enrich(tok);
   // arrived from Home: scroll to the game that was tapped (its card opens expanded)
@@ -1708,7 +1712,7 @@ function sbPropsHTML(g){
   const rows=d.games[S.league+'|'+g.id]; if(!rows||!rows.length) return '';
   const am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
   const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book&&r.price!=null?`${esc(r.book)} ${am(r.price)}`:r.book?`${esc(r.book)} line · live, no price`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
-  return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}#board" target="_blank" rel="noopener">All props on the Streak Board ↗</a></div>`;
+  return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}?game=${encodeURIComponent(S.league+'|'+g.id)}#board" target="_blank" rel="noopener">All props for this game on the Streak Board ↗</a></div>`;
 }
 function detailTab(g,p,s,L,cur){
   const out=[];
