@@ -1,0 +1,35 @@
+name: Season Tracker Sync (football)
+# Dec 12 2026: copies newly graded NFL and NCAA football games from the Drive model files into the
+# "Sports Models - Season Tracker" Log (scripts/tracker_sync.py). Same rules as the Claude scheduled task
+# "Season Tracker Sync": new key -> new row, existing key -> fill blank cells only. NBA and college hoops
+# rows are already written by their own model runs. Starts in shadow mode (compares, writes nothing).
+env:
+  MODE: shadow
+  NTFY_TOPIC: kfarris-models-47a9150568a2
+on:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+    # clock: '51 22 * * *'   # 4:51 PM CT, after the Claude task's 4:41 PM run
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'shadow (compare, write nothing) or live'
+        type: choice
+        options: [shadow, live]
+        default: shadow
+permissions:
+  contents: read
+concurrency: { group: tracker-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet google-auth requests
+      - env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: |
+          mode="${{ inputs.mode || env.MODE }}"; flag=""; [ "$mode" = "shadow" ] && flag="--shadow"
+          python3 -I scripts/tracker_sync.py $flag
