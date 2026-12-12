@@ -3420,7 +3420,7 @@ function heatRows(){
   S._heatRows=rows; return rows;
 }
 // Dec 12 2026: ★ = value pick (a model-vs-line gap that has paid), graded against the spread at the pick-time number.
-function starRows(rows){ return rows.filter(r=>r.best&&(r.ats==='W'||r.ats==='L')).map(r=>Object.assign({},r,{res:r.ats})); }
+function starRows(rows){ return rows.filter(r=>r.best&&(r.ats==='W'||r.ats==='L'||(r.lg==='ufc'&&(r.res==='W'||r.res==='L')))).map(r=>Object.assign({},r,{res:r.lg==='ufc'?r.res:r.ats})); }   // UFC ★ is a moneyline bet
 function starRec(rows){ const s=starRows(rows), w=s.filter(r=>r.res==='W').length; return {w,l:s.length-w,n:s.length,pct:s.length?w/s.length:null}; }
 function streakOf(rows){
   const s=[...rows].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
@@ -5297,8 +5297,8 @@ function ufCard(f){
   if(P.pick){
     const last=P.pick.split(' ').slice(-1)[0];
     const disagree=!f.value&&P.vegas!=null&&P.vegas<50;
-    const head=`<div class="m-head"><span class="m-tag">Model</span>${P.best?'<span class="star">★ Best pick</span>':''}${f.value?'<span class="mres win" title="Model price is 8–20 pts above the no-vig line">Value</span>':''}${disagree?'<span class="dis">Model disagrees</span>':''}${res?`<span class="m-sw"><span class="mres ${res}">Model ${res==='win'?'W':res==='loss'?'L':'push'}</span></span>`:''}</div>`;
-    const rows=[['Pick',`<b>${esc(last)}</b> ${Math.round(P.win)}%${f.conf&&L.state==='pre'?` <span class="muted">· ${esc(f.conf)}</span>`:''}`]];
+    const head=`<div class="m-head"><span class="m-tag">Model</span>${P.best?(P.v>=2?'<span class="star" title="Line + model blend 4+ pts above the no-vig line (testing rule)">★ Value pick</span>':'<span class="star">★ Best pick</span>'):''}${f.value?'<span class="mres win" title="Model price is 8–20 pts above the no-vig line">Value</span>':''}${disagree?'<span class="dis">Model disagrees</span>':''}${res?`<span class="m-sw"><span class="mres ${res}">Model ${res==='win'?'W':res==='loss'?'L':'push'}</span></span>`:''}</div>`;
+    const rows=[['Pick',`<b>${esc(last)}</b> ${Math.round(P.win)}%${P.pm!=null&&P.vegas!=null?` <span class="muted">· stats model ${Math.round(P.pm)}%</span>`:f.conf&&L.state==='pre'?` <span class="muted">· ${esc(f.conf)}</span>`:''}`]];
     if(f.method&&f.method!=='Any way'&&L.state!=='post') rows.push(['Method',`by ${esc(f.method)}`]);
     if(ou&&ou.line) rows.push(['Rounds',`<b>${esc(ou.lean)} ${ou.line}</b>`]);
     const t=[];
@@ -5323,8 +5323,8 @@ function renderUFC(){
   const fin=all.map(f=>({f,r:ufRes(f),b:ufPick(f).best})).filter(x=>x.r==='win'||x.r==='loss');
   const w=fin.filter(x=>x.r==='win').length, bf=fin.filter(x=>x.b), bw=bf.filter(x=>x.r==='win').length;
   const hr=ufcHistRows(); const hw=hr.filter(r=>r.res==='W').length;
-  const tiles=`<div class="strip">${stripHTML([[all.length,'fights'],[live||null,'live','live'],[best||null,'\u2605 best','star'],[fin.length?`${w}\u2013${fin.length-w}`:null,'these cards',fin.length?(w*2>fin.length?'good':w*2<fin.length?'bad':''):''],[bf.length?`${bw}\u2013${bf.length-bw}`:null,'\u2605 these cards'],[hr.length?`${hw}\u2013${hr.length-hw}`:null,'all-time',hr.length?(hw*2>hr.length?'good':hw*2<hr.length?'bad':''):'']])}</div>`;
-  const fl=['all','live','best'].includes(S.ufFilter)?S.ufFilter:'all'; const chips=[['all','All'],['live','Live'],['best','★ Best picks']].map(([k,v])=>`<button class="fchip" type="button" data-uf="${k}" aria-pressed="${k===fl}">${v}</button>`).join('');
+  const tiles=`<div class="strip">${stripHTML([[all.length,'fights'],[live||null,'live','live'],[best||null,'\u2605 value','star'],[fin.length?`${w}\u2013${fin.length-w}`:null,'these cards',fin.length?(w*2>fin.length?'good':w*2<fin.length?'bad':''):''],[bf.length?`${bw}\u2013${bf.length-bw}`:null,'\u2605 these cards'],[hr.length?`${hw}\u2013${hr.length-hw}`:null,'all-time',hr.length?(hw*2>hr.length?'good':hw*2<hr.length?'bad':''):'']])}</div>`;
+  const fl=['all','live','best'].includes(S.ufFilter)?S.ufFilter:'all'; const chips=[['all','All'],['live','Live'],['best','★ Value picks']].map(([k,v])=>`<button class="fchip" type="button" data-uf="${k}" aria-pressed="${k===fl}">${v}</button>`).join('');
   let body='';
   for(const e of U.events){ const fs=e.fights.filter(ufVisible); if(!fs.length) continue; const d=new Date(e.date); const lv=fs.filter(f=>ufState(f).state==='in').length;
     body+=`<div class="day-head"><span class="day-name">${esc(e.name)}</span><span class="day-meta">${d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})}${lv?` · ${lv} live`:''}</span></div><p class="sub muted" style="margin:-4px 2px 10px">${[e.venue,e.city,e.tv].filter(Boolean).map(esc).join(' · ')}</p><div class="games">${fs.map(ufCard).join('')}</div>`; }
@@ -5334,7 +5334,7 @@ function renderUFC(){
   <div class="note foot"><span>Model run ${esc(upd)} · ESPN / DraftKings${U.model?` · ${esc(String(U.model).split(':')[0])}`:''}</span></div>`;
 }
 function ufcHistRows(){ const H=S.ufcHist; if(!H||!Array.isArray(H.rows)) return [];
-  return H.rows.filter(r=>r.result==='✓'||r.result==='✗').map(r=>({lg:'ufc',date:r.date,away:r.away,home:r.home,pick:r.pick,win:+r.win,vegas:r.vegas==null||r.vegas===''?null:+r.vegas,best:!!r.best,final:r.final||'',
+  return H.rows.filter(r=>r.result==='✓'||r.result==='✗').map(r=>({lg:'ufc',date:r.date,away:r.away,home:r.home,pick:r.pick,win:+r.win,vegas:r.vegas==null||r.vegas===''?null:+r.vegas,best:r.v>=2&&!!r.best,bestOld:!r.v&&!!r.best,final:r.final||'',
     res:r.result==='✓'?'W':'L',ats:null,ou:ynMap(r.ou),lean:r.lean||'',clv:r.clv===''||r.clv==null||isNaN(+r.clv)?null:+r.clv,beat:ynMap(r.beat),spreadPick:'',src:'ufc'})); }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-uf],[data-ufm]'); if(!t) return;

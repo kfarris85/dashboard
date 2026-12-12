@@ -104,7 +104,8 @@ for f in sorted(glob.glob(os.path.join(DATA, 'nhl', 'results', '*.csv'))):
 try:
     for r in json.load(open(os.path.join(DATA, 'ufc_history.json')))['rows']:
         if r.get('result') in ('✓', '✗') and r.get('vegas') not in (None, ''):
-            rows.append(dict(lg='UFC', date=r['date'], pm=float(r['win']) / 100, pv=float(r['vegas']) / 100,
+            pm = r.get('pm') if r.get('pm') not in (None, '') else r['win']   # stats model alone (Dec 12: 'win' is blended with the line)
+            rows.append(dict(lg='UFC', date=r['date'], pm=float(pm) / 100, pv=float(r['vegas']) / 100,
                              y=1 if r['result'] == '✓' else 0, best=bool(r.get('best')), ats=None, clv=None, beat=None))
 except Exception:
     pass

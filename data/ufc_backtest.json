@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-12",
+ "data": "ufcstats fight results + per-round stats (github.com/Greco1899/scrape_ufc_stats), closing odds (github.com/shortlikeafox/ultimate_ufc_dataset)",
+ "features": "same as ufc_model.score(); record is UFC-only in the backtest (ESPN pro record in production)",
+ "train": "4,936 fights 2005-2019",
+ "test": "3,504 fights 2020-2026 (2,765 with odds)",
+ "test_logloss": {
+  "hand_set_weights": 0.6612,
+  "fitted_weights": 0.6605,
+  "closing_line": 0.5997,
+  "line_plus_0.26_model_logit": 0.5974,
+  "z_vs_line": 2.19
+ },
+ "weights": {
+  "record": 0.8907,
+  "exp": 0.2487,
+  "form": 0.0401,
+  "lpm": 0.1136,
+  "acc": 0.0121,
+  "td": 0.1932,
+  "sub": -0.1093,
+  "ko": 0.0032,
+  "reach": 0.0267,
+  "age": -0.0574,
+  "old": -0.0411
+ },
+ "star_rule": {
+  "edge_pts": 4,
+  "test_bets": 314,
+  "win_pct": 68.8,
+  "roi_pct_at_close": 6.9,
+  "train_roi_pct": 9.6,
+  "status": "testing"
+ }
+}

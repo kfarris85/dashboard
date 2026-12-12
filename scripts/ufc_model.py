@@ -11,9 +11,12 @@ Model (stats only, then compared to the DraftKings line ESPN carries):
   record quality (shrunk win %), experience, last-3 form, sig strikes landed
   (all per-minute stats shrunk toward UFC averages by number of UFC fights)
   per min + accuracy, takedowns and sub attempts per 15, reach, age (with an
-  extra penalty past 34), and KO rate. Weighted logit, damped and capped 15-85%.
-  The weights are hand-set priors, not fitted. Grade it on History before
-  trusting it, same as the other models.
+  extra penalty past 34), and KO rate. Weighted logit, capped 10-90%.
+  Dec 12 2026: weights fit (ridge logistic) on 4,936 UFC fights 2005-19 from ufcstats, tested on 3,504 from 2020-26:
+  log loss 0.6605 (the old hand-set weights 0.6612; the closing line 0.600). Stats alone never beat the line, so the
+  published win % is the line nudged by the model: logit(line) + 0.26 x logit(model), fit 2005-19; on 2,765 test
+  fights with odds that beat the line alone (log loss 0.5974 vs 0.5997, z 2.2). ★ = that blend 4+ pts above the
+  no-vig line: 314 test bets won 68.8%, +6.9% ROI at the closing odds (testing, not proven: z ~1.4).
 
 Picks lock the first time a fight is published (pick, win %, and the line at
 pick time). The line keeps updating until the fight starts; that last pre-fight
@@ -157,33 +160,48 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
+W = dict(record=0.8907, exp=0.2487, form=0.0401, lpm=0.1136, acc=0.0121, td=0.1932, sub=-0.1093, ko=0.0032,
+         reach=0.0267, age=-0.0574, old=-0.0411)   # fit Dec 12 2026, see top of file
+MKT_BETA = 0.26   # weight on the model's logit added to the line's
+STAR_EDGE = 4.0   # ★: blended % this many pts above the no-vig line (testing rule)
+
+
 def score(A, B):
     """Return (P(A wins), [(contribution, text-for-A, text-for-B), ...])."""
     parts = []
     wa, la, _ = A['wld']; wb, lb, _ = B['wld']
     qa, qb = (wa + 3) / (wa + la + 6), (wb + 3) / (wb + lb + 6)
-    parts.append((2.0 * (qa - qb), f"better record ({wa}-{la} vs {wb}-{lb})", f"better record ({wb}-{lb} vs {wa}-{la})"))
+    parts.append((W['record'] * (qa - qb), f"better record ({wa}-{la} vs {wb}-{lb})", f"better record ({wb}-{lb} vs {wa}-{la})"))
     ea, eb = math.log1p(wa + la), math.log1p(wb + lb)
-    parts.append((0.15 * (ea - eb), 'more experienced', 'more experienced'))
+    parts.append((W['exp'] * (ea - eb), 'more experienced', 'more experienced'))
     fa = A['last3'].count('W') - A['last3'].count('L'); fb = B['last3'].count('W') - B['last3'].count('L')
     def form(x):
         return f"{x['last3'].count('W')}-{x['last3'].count('L')} in last {len(x['last3'])}"
-    parts.append((0.20 * (fa - fb), form(A), form(B)))
+    parts.append((W['form'] * (fa - fb), form(A), form(B)))
     if A['lpm'] is not None and B['lpm'] is not None:
-        parts.append((0.12 * clamp(A['lpm'] - B['lpm'], -3, 3), f"lands {A['lpm']:.1f} vs {B['lpm']:.1f} sig strikes/min", f"lands {B['lpm']:.1f} vs {A['lpm']:.1f} sig strikes/min"))
-        parts.append((0.01 * clamp((A['acc'] or 0) - (B['acc'] or 0), -20, 20), f"more accurate ({A['acc']:.0f}% vs {B['acc']:.0f}%)", f"more accurate ({B['acc']:.0f}% vs {A['acc']:.0f}%)"))
-        parts.append((0.10 * clamp((A['td'] or 0) - (B['td'] or 0), -4, 4), f"wrestling edge ({A['td']:.1f} vs {B['td']:.1f} TD/15)", f"wrestling edge ({B['td']:.1f} vs {A['td']:.1f} TD/15)"))
-        parts.append((0.08 * clamp((A['sub'] or 0) - (B['sub'] or 0), -3, 3), 'bigger submission threat', 'bigger submission threat'))
-        parts.append((0.004 * clamp((A['ko'] or 0) - (B['ko'] or 0), -60, 60), f"more power ({A['ko']:.0f}% vs {B['ko']:.0f}% KO/TKO)", f"more power ({B['ko']:.0f}% vs {A['ko']:.0f}% KO/TKO)"))
+        parts.append((W['lpm'] * clamp(A['lpm'] - B['lpm'], -3, 3), f"lands {A['lpm']:.1f} vs {B['lpm']:.1f} sig strikes/min", f"lands {B['lpm']:.1f} vs {A['lpm']:.1f} sig strikes/min"))
+        parts.append((W['acc'] * clamp((A['acc'] or 0) - (B['acc'] or 0), -20, 20), f"more accurate ({A['acc']:.0f}% vs {B['acc']:.0f}%)", f"more accurate ({B['acc']:.0f}% vs {A['acc']:.0f}%)"))
+        parts.append((W['td'] * clamp((A['td'] or 0) - (B['td'] or 0), -4, 4), f"wrestling edge ({A['td']:.1f} vs {B['td']:.1f} TD/15)", f"wrestling edge ({B['td']:.1f} vs {A['td']:.1f} TD/15)"))
+        # fitted weight is negative: hunting submissions goes with losing more often, other things equal
+        parts.append((W['sub'] * clamp((A['sub'] or 0) - (B['sub'] or 0), -3, 3), 'less reliant on submission attempts', 'less reliant on submission attempts'))
+        parts.append((W['ko'] * clamp((A['ko'] or 0) - (B['ko'] or 0), -60, 60), f"more power ({A['ko']:.0f}% vs {B['ko']:.0f}% KO/TKO)", f"more power ({B['ko']:.0f}% vs {A['ko']:.0f}% KO/TKO)"))
     if A['reach'] and B['reach']:
         d = A['reach'] - B['reach']
-        parts.append((0.03 * clamp(d, -6, 6), f'+{abs(d):.0f}" reach', f'+{abs(d):.0f}" reach'))
+        parts.append((W['reach'] * clamp(d, -6, 6), f'+{abs(d):.0f}" reach', f'+{abs(d):.0f}" reach'))
     if A['age'] and B['age']:
         old = lambda a: max(0, a - 34)
-        parts.append((-0.04 * clamp(A['age'] - B['age'], -10, 10) - 0.06 * (old(A['age']) - old(B['age'])),
+        parts.append((W['age'] * clamp(A['age'] - B['age'], -10, 10) + W['old'] * (old(A['age']) - old(B['age'])),
                       f"younger ({A['age']} vs {B['age']})", f"younger ({B['age']} vs {A['age']})"))
-    z = 0.8 * sum(p[0] for p in parts)  # damped: hand-set weights, keep it humble until it's graded
-    return clamp(1 / (1 + math.exp(-z)), 0.15, 0.85), parts
+    z = sum(p[0] for p in parts)
+    return clamp(1 / (1 + math.exp(-z)), 0.10, 0.90), parts
+
+
+def blend(p_model, p_line):
+    """Published chance: the no-vig line nudged by the model (both P(A))."""
+    if p_line is None:
+        return p_model
+    lg = lambda p: math.log(clamp(p, 0.01, 0.99) / (1 - clamp(p, 0.01, 0.99)))
+    return 1 / (1 + math.exp(-(lg(p_line) + MKT_BETA * lg(p_model))))
 
 
 def rounds_over(A, B, rounds, line):
@@ -296,24 +314,24 @@ def main():
                 for x, s in ((fa, A), (fb, B)):
                     w, l, d = x['wld']
                     x['wld'] = (w - 1, l, d) if s['winner'] else (w, l - 1, d) if s['winner'] is False and (A['winner'] or B['winner']) else (w, l, d)
-            p, parts = score(fa, fb)
+            pm_a, parts = score(fa, fb)
+            va = nv(odds['ml'][A['id']], odds['ml'][B['id']]) if odds and odds['ml'].get(A['id']) is not None and odds['ml'].get(B['id']) is not None else None
+            p = blend(pm_a, va)
             for k in ('a', 'b'):
                 x = fa if k == 'a' else fb
                 f[k].update({kk: x.get(kk) for kk in ('nufc', 'age', 'reach', 'hdisp', 'stance', 'nick', 'head', 'camp', 'lpm', 'acc', 'td', 'tdAcc', 'sub', 'ko', 'dec', 'last3')})
             pick_a = p >= 0.5
             pick = A if pick_a else B
             win = round(100 * (p if pick_a else 1 - p), 1)
-            vegas = None
-            if odds and odds['ml'].get(A['id']) is not None and odds['ml'].get(B['id']) is not None:
-                va = nv(odds['ml'][A['id']], odds['ml'][B['id']])
-                vegas = round(100 * (va if pick_a else 1 - va), 1)
+            pmv = round(100 * (pm_a if pick_a else 1 - pm_a), 1)   # stats model alone, same side
+            vegas = None if va is None else round(100 * (va if pick_a else 1 - va), 1)
             agrees = None if vegas is None else vegas >= 50
             edge = None if vegas is None else round(win - vegas, 1)
             conf = 'Strong' if win >= 70 else 'Lean' if win >= 60 else 'Toss-up'
-            # value = model likes a side well above its no-vig price (most often an underdog). Flagged, not starred:
-            # a stats-only model that strongly disagrees with a sharp MMA market is usually the one that's wrong.
-            value = edge is not None and 8 <= edge <= 20 and win >= 58
-            best = win >= 65 and agrees is not False and (edge is None or edge >= -5)
+            # Dec 12 2026: ★ = the blended chance STAR_EDGE+ pts over the no-vig line (testing rule, see top of file).
+            # The old 'value' flag (stats model 8-20 pts over the line) is retired: stats alone lose to the line.
+            value = False
+            best = edge is not None and edge >= STAR_EDGE
             # why: the 3 biggest factors for the pick, plus a risk if one points the other way
             sgn = 1 if pick_a else -1
             pro = sorted([x for x in parts if x[0] * sgn > 0.02], key=lambda x: -abs(x[0]))[:3]
@@ -323,7 +341,7 @@ def main():
             if con:
                 why += f". Risk: {other['name'].split(' ')[-1]} is {con[0][2] if pick_a else con[0][1]}"
             if vegas is not None:
-                why += f". Vegas has {pick['name'].split(' ')[-1]} at {vegas:.0f}%" + (' (model sees value)' if value else ' (model disagrees)' if agrees is False else '')
+                why += f". Vegas has {pick['name'].split(' ')[-1]} at {vegas:.0f}%, the stats model {pmv:.0f}%" + (f' (★ {edge:+.1f} pts over the line, testing rule)' if best else '')
             why += '.'
             ou = None
             if odds and odds.get('ou'):
@@ -335,7 +353,7 @@ def main():
                       'lean': 'Over' if (po > (mkt or 0.5)) else 'Under'}
             pk = fa if pick_a else fb
             method = 'KO/TKO' if (pk['ko'] or 0) >= 45 else 'Submission' if (pk['sub'] or 0) >= 1.2 else 'Decision' if (pk['dec'] or 0) >= 40 or (ou and ou['dist'] >= 55) else 'Any way'
-            f.update({'pick': pick['name'], 'pickId': pick['id'], 'win': win, 'vegas': vegas, 'agrees': agrees,
+            f.update({'pick': pick['name'], 'pickId': pick['id'], 'win': win, 'pm': pmv, 'vegas': vegas, 'agrees': agrees,
                       'edge': edge, 'conf': conf, 'best': bool(best), 'value': bool(value), 'why': why, 'ou': ou,
                       'method': method})
 
@@ -347,9 +365,9 @@ def main():
         if row is None and state == 'pre' and f.get('pick'):
             row = rows[key] = {'key': key, 'lg': 'UFC', 'season': str(datetime.fromisoformat(c['date'].replace('Z', '+00:00')).year),
                                'date': ct_date(c['date']), 'event': ev.get('name'), 'away': B['name'], 'home': A['name'],
-                               'pick': f['pick'], 'pickId': f['pickId'], 'win': f['win'], 'vegas': f['vegas'], 'best': f['best'],
+                               'pick': f['pick'], 'pickId': f['pickId'], 'win': f['win'], 'pm': f.get('pm'), 'vegas': f['vegas'], 'best': f['best'],
                                'atPick': nvp, 'close': nvp, 'mTotal': (f.get('ou') or {}).get('line'), 'lean': (f.get('ou') or {}).get('lean', ''),
-                               'final': '', 'result': '', 'ats': '', 'spreadPick': '', 'ou': '', 'clv': '', 'beat': ''}
+                               'final': '', 'result': '', 'ats': '', 'spreadPick': '', 'ou': '', 'clv': '', 'beat': '', 'v': 2}
         if row is not None:
             if state == 'pre' and nvp is not None:
                 row['close'] = nvp
@@ -376,8 +394,11 @@ def main():
                     d = round(row['close'] - row['atPick'], 1)
                     row['clv'] = d
                     row['beat'] = '✓' if d > 0.5 else '✗' if d < -0.5 else '='
-            if state != 'pre':
-                f['locked'] = {k: row.get(k) for k in ('pick', 'win', 'vegas', 'best')}
+            # rows locked before the Dec 12 2026 model change (no 'v') keep showing the pick that will be graded
+            if state != 'pre' or not row.get('v'):
+                f['locked'] = {k: row.get(k) for k in ('pick', 'win', 'pm', 'vegas', 'best', 'v')}
+                if state == 'pre' and not row.get('v'):
+                    f['why'] = None   # today's reasoning is the new model's, not the locked pick's
             f['result'] = row.get('result') or None
             f['final'] = row.get('final') or None
         cards.setdefault(ev['id'], {'id': ev['id'], 'name': ev.get('name'), 'date': ev.get('date'),
@@ -397,7 +418,7 @@ def main():
             r['result'], r['final'] = 'X', 'Off the card (bout cancelled or opponent changed)'
 
     out = {'updated': datetime.now(CT).isoformat(timespec='seconds'),
-           'model': 'UFC v1.1: record, experience, form, striking, grappling, reach, age. Hand-set weights, not fitted.',
+           'model': 'UFC v1.2: record, experience, form, striking, grappling, reach, age (weights fit on 4,936 fights), blended with the line.',
            'events': sorted(cards.values(), key=lambda e: e['date'] or '')}
     for e in out['events']:
         e['fights'].reverse()  # main event first, like a fight card
