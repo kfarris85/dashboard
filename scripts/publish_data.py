@@ -23,6 +23,8 @@ NOTE:  this repo is public, so its Actions logs are too. Log counts and comparis
 import sys, os, re, io, csv, json, shutil, hashlib, subprocess, tempfile, time, urllib.request
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import market_layer as ML   # Dec 12 2026: market-anchored win %, ★ = value pick
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
@@ -221,13 +223,17 @@ def history():
         notes.append('Season Tracker Log has no header row (read by fixed column order)')
     g = lambda row, h: (row[ix[h]] if ix.get(h) is not None and ix[h] < len(row) else '')
     rows, kept = [], 0
+    VL = read_json('value_log.json') or {}   # ★ value picks logged at pick time by the market layer (from Dec 12 2026)
+    lgmap = {'NCAA': 'cfb', 'NCAAB': 'cbb', 'NBA': 'nba', 'NFL': 'nfl', 'MLB': 'mlb'}
     for row in vals:
         if not row or row[0].strip() == 'Key' or not g(row, 'Key').strip() or not g(row, 'Result').strip():
             continue
         kept += 1
         rows.append({'key': g(row, 'Key'), 'lg': g(row, 'League'), 'season': g(row, 'Season'), 'date': g(row, 'Date'),
                      'away': g(row, 'Away'), 'home': g(row, 'Home'), 'pick': g(row, 'Pick'), 'win': num(g(row, 'Model %')),
-                     'vegas': num(g(row, 'Vegas %')), 'best': g(row, 'Best Pick').strip() == '★', 'final': g(row, 'Final'),
+                     'vegas': num(g(row, 'Vegas %')), 'bestOld': g(row, 'Best Pick').strip() == '★',
+                     'best': g(row, 'Date') >= ML.CUTOVER and (g(row, 'Key') in VL or ML.alt_key(lgmap.get(g(row, 'League'), g(row, 'League').lower()), g(row, 'Date'), g(row, 'Away'), g(row, 'Home')) in VL),
+                     'final': g(row, 'Final'),
                      'result': g(row, 'Result').strip(), 'spreadPick': g(row, 'Spread Pick'), 'ats': g(row, 'ATS').strip(),
                      'fTotal': num(g(row, 'Formula Total')), 'mTotal': num(g(row, 'Market Total')), 'aTotal': num(g(row, 'Actual Total')),
                      'lean': g(row, 'Total Lean'), 'ou': g(row, 'O/U Result').strip(), 'clv': num(g(row, 'CLV')), 'beat': g(row, 'Beat Close').strip()})
@@ -679,6 +685,29 @@ if SHADOW:  # side-by-side report against what the Claude task published
 step('NFL ranks', nfl_ranks)
 step('NBA ranks', nba_ranks)
 step('CFB ranks', cfb_ranks)
+
+
+# ================= STEP 3: market layer (Dec 12 2026) =================
+# Every graded game says the market's win % beats the models' (data/model_eval.json). Each pick's win % is now the
+# market's no-vig % moved toward the model by the league's fitted weight, and ★ marks only a model-vs-line gap that
+# has paid at the pick-time number. The model's own % (pm) and old ★ (bestOld) stay in the file.
+def market_layer():
+    if not SHADOW:
+        run(sys.executable, '-I', os.path.join(REPO, 'scripts', 'model_eval.py'), REPO)
+    ev = ML.load_eval(DATA)
+    vlog = read_json('value_log.json') or {}
+    n0 = len(vlog)
+    for lg, block in new_picks['leagues'].items():
+        ML.apply(lg, block.get('games', []), ev)
+        ML.log_values(vlog, lg, block.get('games', []), TODAY.isoformat(), stamp())
+    stars = sum(g.get('best', False) for b in new_picks['leagues'].values() for g in b.get('games', []))
+    log(f'market layer: weights {json.dumps({k: v.get("w_use") for k, v in ev.get("leagues", {}).items()})}; '
+        f'rules {json.dumps(ev.get("rules", {}))}; {stars} value ★ on the board, {len(vlog) - n0} newly logged')
+    if len(vlog) != n0:
+        emit('value_log.json', vlog, lambda o, n: o == n)
+
+
+step('market layer', market_layer)
 emit('picks.json', new_picks, lambda o, n: o.get('leagues') == n['leagues'])
 
 log('\nUPDATED: ' + (', '.join(written) or 'nothing'))

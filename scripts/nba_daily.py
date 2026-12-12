@@ -437,7 +437,7 @@ def clv_rows(sheet, captured, run_tag):
     return out
 
 
-def grade_clv(L, tag, rows, F):
+def grade_clv(L, tag, rows, F, key='clv', prefix='NBA CLV Results'):
     res = []
     for r in rows:
         a_sc, h_sc = F[str(r['game_key'])]
@@ -463,18 +463,21 @@ def grade_clv(L, tag, rows, F):
                       'clv_prob': '' if nvc is None or r.get('side_novig_at_pick') in ('', None) else round(nvc * 100 - float(r['side_novig_at_pick']), 1),
                       'beat_close': '✓' if clv > 0 else '=' if clv == 0 else '✗'})
         res.append(x)
-    title = f'NBA CLV Results ({tag.replace("_", " ")}) data.csv'
-    if title not in L['clv']['files']:
+    title = f'{prefix} ({tag.replace("_", " ")}) data.csv'
+    if key not in L:
+        z = lambda: {'n': 0, 'beat': 0, 'lost': 0, 'flat': 0, 'sum_clv_pts': 0, 'side': [0, 0]}
+        L[key] = dict(z(), files=[], edge2=z())
+    if title not in L[key]['files']:
         for x in res:
             if x.get('clv_pts') in (None, ''):
                 continue
-            for bucket in [L['clv']] + ([L['clv']['edge2']] if float(x['model_edge']) >= 2 else []):
+            for bucket in [L[key]] + ([L[key]['edge2']] if float(x['model_edge']) >= 2 else []):
                 bucket['n'] += 1
                 bucket['beat' if x['beat_close'] == '✓' else 'lost' if x['beat_close'] == '✗' else 'flat'] += 1
                 bucket['sum_clv_pts'] = round(bucket['sum_clv_pts'] + float(x['clv_pts']), 1)
                 if x['side_result'] in ('✓', '✗'):
                     bucket['side'][0 if x['side_result'] == '✓' else 1] += 1
-        L['clv']['files'].append(title)
+        L[key]['files'].append(title)
     return res
 
 
@@ -591,6 +594,21 @@ def grade_all():
             write_csv(os.path.join(OUT, 'clv', f'results_{tag}.csv'), res, CLV_RES)
             clv_done += res
             log(f'CLV graded {tag}: {len(res)} rows')
+    # Morning-line log (Dec 12 2026): every game priced at ~10 AM against the morning line, graded the same way into its
+    # own ledger (record.json "clv_am"). Lines have most of a day to move, so this is the cleaner test of the model.
+    for k in range(1, 6):
+        d = TODAY - timedelta(days=k)
+        p = os.path.join(OUT, 'clv_am', f'picks_{d}.csv')
+        if not os.path.exists(p) or os.path.exists(os.path.join(OUT, 'clv_am', f'results_{d}.csv')):
+            continue
+        rows = list(csv.DictReader(open(p)))
+        if d not in finals:
+            finals[d] = finals_for(d)[0]
+        if not rows or not all(str(r['game_key']) in finals[d] for r in rows):
+            continue
+        res = grade_clv(L, str(d), rows, finals[d], key='clv_am', prefix='NBA AM CLV Results')
+        write_csv(os.path.join(OUT, 'clv_am', f'results_{d}.csv'), res, CLV_RES)
+        log(f'morning-line CLV graded {d}: {len(res)} rows')
     os.makedirs(OUT, exist_ok=True)
     json.dump(L, open(os.path.join(OUT, 'record.json'), 'w'), ensure_ascii=False, indent=1)
     try:
@@ -612,7 +630,8 @@ def phone_summary(sheet, L):
     rec = (f"Last slate ({last.get('label', '—')}): {W(last.get('all', [0, 0]))}, ★ {W(last.get('best', [0, 0]))} · "
            f"Season {W(L['all'])}, ★ {W(L['best'])}")
     bands = ' · '.join(f"{b} {W(v)}" for b, v in L['bands'].items() if v[0] + v[1])
-    body = '\n'.join(lines + ['', rec, 'By win %: ' + (bands or '—'), clv_line(L['clv'])] + ([''] + ['⚠ ' + w for w in warnings] if warnings else []) +
+    body = '\n'.join(lines + ['', rec, 'By win %: ' + (bands or '—'), clv_line(L['clv'])] +
+                     (['Morning line: ' + clv_line(L['clv_am'])[5:]] if L.get('clv_am', {}).get('n') else []) + ([''] + ['⚠ ' + w for w in warnings] if warnings else []) +
                      ['', 'Dashboard: https://kfarris85.github.io/dashboard/ · stats only, not betting advice'])
     nb = sum(1 for s in sheet if s['Best Pick'])
     title = f"NBA {'early games' if RUN == 'am' else 'picks'} {TODAY:%b} {TODAY.day}: {len(sheet)} games, {nb} best pick{'s' if nb != 1 else ''}"
@@ -662,10 +681,16 @@ def main():
         return h < 16 if RUN == 'am' else h >= 16
     slate = [r for r in rows if in_slate(r)]
     log(f'slate ({RUN}): {len(slate)} of {len(rows)} games today')
-    if not slate:
+    # Morning run (Dec 12 2026): also price the evening games against the morning line for the morning CLV log
+    # (data/nba/clv_am/). Their published picks still come from the afternoon run, after the injury reports.
+    am_path = os.path.join(OUT, 'clv_am', f'picks_{TODAY}.csv')
+    morning = [r for r in rows if r['status'] == 'STATUS_SCHEDULED' and types.get(r['game_id']) != 1] \
+        if RUN == 'am' and not SHADOW and not os.path.exists(am_path) else []
+    if not slate and not morning:
         return log('no games for this run - nothing more to do')
+    priced = morning or slate
     with open(os.path.join(data, 'upcoming.csv'), 'w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(slate)
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(priced)
 
     inj = get(f'{SB}/injuries')
     if not inj:
@@ -710,6 +735,15 @@ def main():
                       'Formula Total': '' if f is None else f, 'Market Total': '' if m is None else m,
                       'Total Lean': ''})   # lean switched off Dec 11 2026: O/U 154-177 (46.5%), formula runs +2.3 over the
                                            # market and stayed 40-43% even with that bias removed. Formula Total still shows.
+    if morning:
+        captured = datetime.fromtimestamp(os.path.getmtime(os.path.join(data, 'sb_today.json')), CT).strftime('%Y-%m-%d %H:%M')
+        am = clv_rows(sheet, captured, 'am')
+        write_csv(am_path, am, CLV_COLS)
+        log(f'morning-line log: {len(am)} games saved to data/nba/clv_am/picks_{TODAY}.csv')
+        ids = {r['game_id'] for r in slate}
+        sheet = [x for x in sheet if str(x['Game ID']) in ids]   # publish only this run's (early) games
+        if not sheet:
+            return log('no early games to publish - morning log only')
     best = [s for s in sheet if s['Best Pick']]
     log(f'{len(sheet)} picks, {len(best)} ★: ' + ', '.join(f"{s['Probable Winner']} {s['Win %']}%" for s in best))
 

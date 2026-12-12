@@ -27,6 +27,8 @@ env: GOOGLE_SA_JSON, NTFY_TOPIC (optional), DASH_URL
 import sys, os, re, io, csv, json, math, time, hashlib, subprocess, tempfile, urllib.request, urllib.parse
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import market_layer as ML   # Dec 12 2026: ★ = value pick (model-vs-line gap rule from data/model_eval.json)
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
@@ -599,8 +601,15 @@ def main():
         write_csv(os.path.join(OUT, 'picks', f'{TODAY}.csv'), picks, cols)
         write_csv(os.path.join(OUT, 'power', f'{TODAY}.csv'), power, list(power[0].keys()))
         write_csv(os.path.join(OUT, 'clv', f'picks_{TODAY}.csv'), clv_rows(picks, captured), CLV_COLS)
-        best = [p for p in picks if p['Best Pick'] == '★']
-        log(f'saved {len(picks)} picks ({len(best)} ★)')
+        # Dec 12 2026: the phone alert follows the dashboard's ★ — a model-vs-line gap that has beaten the spread at the
+        # pick-time number (rule in data/model_eval.json) — not the model's old high-confidence ★ (still in the CSV).
+        ev = ML.load_eval(os.path.join(REPO, 'data'))
+        games = [{'away': p['Away'], 'home': p['Home'], 'win': p['Win %'], 'vegas': p['Vegas Win % (pick)'], 'line': p['Line'],
+                  'spreadPick': p['Spread Pick'], 'proj': [p['Proj Away'], p['Proj Home']], '_p': p} for p in picks]
+        ML.apply('cbb', games, ev)
+        best = [dict(g['_p'], _value=g['value']) for g in games if g.get('best')]
+        rule = (ev.get('rules') or {}).get('cbb')
+        log(f"saved {len(picks)} picks ({sum(p['Best Pick'] == '★' for p in picks)} old-rule ★, {len(best)} value ★)")
     F = finals(p1, p2)
     L = load_ledger() or empty_ledger()
     if TODAY.day == 1:
@@ -649,14 +658,16 @@ def main():
         warnings.append(f'Season Tracker not updated: {e}')
     # phone alert only on ★ days
     if best:
-        top = sorted(best, key=lambda p: -float(p['Win %']))
-        lines = [f"{p['Tip (CT)']} · {p['Away']} @ {p['Home']} → **{p['Probable Winner']}** {p['Win %']}% (Vegas {p['Vegas Win % (pick)']}%, {p['Line']})" for p in top[:12]]
+        top = sorted(best, key=lambda p: -p['_value']['gap'])
+        lines = [f"{p['Tip (CT)']} · {p['Away']} @ {p['Home']} → ★ **{p['_value']['side']}** · model {p['_value']['gap']} pts off the line ({p['Line']})" for p in top[:12]]
+        if rule:
+            lines.append(f"Rule: {rule['gap_min']}+ pts off the line, {rule['ats']['w']}–{rule['ats']['l']} ATS so far ({rule['status']})")
         more = f'\n+{len(top) - 12} more on the dashboard' if len(top) > 12 else ''
         yl = L.get('last') or {}
         rec = (f"\nYesterday: {yl.get('all', [0, 0])[0]}–{yl.get('all', [0, 0])[1]} (★ {yl.get('best', [0, 0])[0]}–{yl.get('best', [0, 0])[1]}) · "
                f"Season: {L['all'][0]}–{L['all'][1]} (★ {L['best'][0]}–{L['best'][1]}, ATS {L['ats'][0]}–{L['ats'][1]})") if L['all'][0] else ''
         cl = clv_line(L['clv'])
-        ntfy(f"College hoops — {NOW.strftime('%a %b %-d')}: {len(best)} ★",
+        ntfy(f"College hoops — {NOW.strftime('%a %b %-d')}: {len(best)} ★ value",
              '\n'.join(lines) + more + rec + (('\n' + cl) if cl else '') + '\nStatistical model, not betting advice.', tags='basketball')
 
 

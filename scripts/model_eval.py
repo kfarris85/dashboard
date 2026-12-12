@@ -1,0 +1,199 @@
+"""Model vs market scorecard (Dec 12 2026). Answers, per league and from graded games only:
+  1. Are the model's win % better than the betting market's?  (log loss / Brier, model vs the no-vig market %)
+  2. How much of the model belongs in a blend with the market?  (logit blend weight w, bootstrap 90% CI)
+  3. Does the model beat the spread at the number it saw?  (ATS vs the 52.38% break-even at -110, z-score)
+  4. Does the line move toward the model after the pick?  (CLV: beat / lost / flat, z-score)
+  5. Where (if anywhere) has a model-vs-line gap paid?  -> the rule the dashboard uses for the ★ value pick.
+
+Writes data/model_eval.json. Run by the Dashboard Data Publish workflow before publish_data.py, which reads it to
+anchor every game's win % to the market and to decide which picks get ★.
+
+    python3 -I scripts/model_eval.py <repo dir>
+"""
+import sys, os, json, csv, glob, math, random
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+REPO = sys.argv[1] if len(sys.argv) > 1 else '.'
+DATA = os.path.join(REPO, 'data')
+BE = 110 / 210           # break-even win rate at -110
+RNG = random.Random(12)  # fixed seed: the same data always gives the same file
+LGS = ['NFL', 'NCAA', 'NBA', 'NCAAB', 'MLB', 'NHL', 'UFC']
+DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb', 'NHL': 'nhl', 'UFC': 'ufc'}
+# A gap rule earns a ★ only with this much evidence at the pick-time number (graded, pushes out):
+RULE_MIN_N, RULE_MIN_ATS, RULE_MIN_MOVED = 40, 0.53, 0.55
+PROVEN_N, PROVEN_Z = 150, 1.645          # one-sided 95% vs break-even
+GAP_STEPS = [2, 3, 4, 5, 7, 10]
+# Not computable from the repo: the NCAA football walk-forward backtest (2023-26, evaluate.py in Drive, Oct 25 2026).
+# It only holds at the OPENING line, so it is reported here but never applied to the Thursday picks on the dashboard.
+CFB_OPENER = {'gap_min': 7, 'w': 174, 'l': 130, 'where': 'opening line only (Sunday run); ~50% at the close',
+              'source': 'NCAA evaluate.py walk-forward 2023-26, Oct 25 2026'}
+
+
+def clip(p):
+    return min(max(p, 0.01), 0.99)
+
+
+def logit(p):
+    p = clip(p)
+    return math.log(p / (1 - p))
+
+
+def loss(ps, ys):
+    return -sum(y * math.log(clip(p)) + (1 - y) * math.log(1 - clip(p)) for p, y in zip(ps, ys)) / len(ys)
+
+
+def brier(ps, ys):
+    return sum((p - y) ** 2 for p, y in zip(ps, ys)) / len(ys)
+
+
+def blend(X):
+    """Weight on the model in logit space that predicts best: p = s((1-w) logit(market) + w logit(model))."""
+    best = None
+    for k in range(-10, 21):
+        w = k / 20
+        ps = [1 / (1 + math.exp(-((1 - w) * logit(x['pv']) + w * logit(x['pm'])))) for x in X]
+        v = loss(ps, [x['y'] for x in X])
+        if best is None or v < best[1]:
+            best = (w, v)
+    return best[0]
+
+
+def ats_stats(w, l):
+    n = w + l
+    if not n:
+        return None
+    p = w / n
+    return {'w': w, 'l': l, 'pct': round(100 * p, 1), 'z': round((p - BE) / math.sqrt(BE * (1 - BE) / n), 2)}
+
+
+def clv_stats(beat, lost, flat, pts):
+    m = beat + lost
+    return {'n': beat + lost + flat, 'beat': beat, 'lost': lost, 'flat': flat,
+            'beat_pct': round(100 * beat / m, 1) if m else None,
+            'z': round((beat - m / 2) / math.sqrt(m / 4), 2) if m else None,
+            'avg_pts': round(sum(pts) / len(pts), 2) if pts else None}
+
+
+def zone_roi(X, vig=0.045):
+    """Flat 1u on the pick at the market's fair odds less a typical vig."""
+    if not X:
+        return None
+    t = sum(((1 - x['pv']) / x['pv'] * (1 - vig)) if x['y'] else -1 for x in X)
+    w = sum(x['y'] for x in X)
+    return {'w': w, 'l': len(X) - w, 'roi': round(100 * t / len(X), 1)}
+
+
+# ---------- load graded games ----------
+rows = []
+H = json.load(open(os.path.join(DATA, 'history.json')))['rows']
+for r in H:
+    if r.get('result') not in ('✓', '✗') or r.get('win') in (None, '') or r.get('vegas') in (None, ''):
+        continue
+    rows.append(dict(lg=r['lg'], date=r['date'], pm=float(r['win']) / 100, pv=float(r['vegas']) / 100,
+                     y=1 if r['result'] == '✓' else 0, best=bool(r.get('bestOld', r.get('best'))),
+                     ats=r.get('ats'), clv=r.get('clv'), beat=r.get('beat')))
+for f in sorted(glob.glob(os.path.join(DATA, 'nhl', 'results', '*.csv'))):
+    for r in csv.DictReader(open(f, encoding='utf-8')):
+        if r.get('Result') in ('✓', '✗') and r.get('Vegas %') and r.get('Win %'):
+            rows.append(dict(lg='NHL', date=r['Date'], pm=float(r['Win %']) / 100, pv=float(r['Vegas %']) / 100,
+                             y=1 if r['Result'] == '✓' else 0, best=bool((r.get('Best Pick') or '').strip()),
+                             ats=None, clv=None, beat=None))   # puck-line ATS is a different bet (usually the other team)
+try:
+    for r in json.load(open(os.path.join(DATA, 'ufc_history.json')))['rows']:
+        if r.get('result') in ('✓', '✗') and r.get('vegas') not in (None, ''):
+            rows.append(dict(lg='UFC', date=r['date'], pm=float(r['win']) / 100, pv=float(r['vegas']) / 100,
+                             y=1 if r['result'] == '✓' else 0, best=bool(r.get('best')), ats=None, clv=None, beat=None))
+except Exception:
+    pass
+
+# model-vs-line gaps at pick time (the CLV logs carry the model's edge in points and the side's result at that number)
+gaps = {'NCAAB': [], 'NBA': []}
+for lg, d in (('NCAAB', 'cbb'), ('NBA', 'nba')):
+    for f in sorted(glob.glob(os.path.join(DATA, d, 'clv', 'results_*.csv'))):
+        for r in csv.DictReader(open(f, encoding='utf-8')):
+            try:
+                gaps[lg].append(dict(gap=float(r['model_edge']), res=r.get('side_result', ''), beat=r.get('beat_close', ''),
+                                     clv=float(r['clv_pts']) if r.get('clv_pts') not in ('', None) else None))
+            except (ValueError, KeyError):
+                pass
+
+out = {'updated': datetime.now(ZoneInfo('America/Chicago')).isoformat(timespec='seconds'), 'break_even': round(100 * BE, 2),
+       'how': 'Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model '
+              'that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than '
+              'break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model '
+              '55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.',
+       'leagues': {}, 'rules': {}}
+
+for lg in LGS:
+    X = [x for x in rows if x['lg'] == lg]
+    if not X:
+        continue
+    ys = [x['y'] for x in X]
+    e = {'n': len(X), 'acc_model': round(100 * sum(ys) / len(ys), 1),
+         'acc_market': round(100 * sum((x['pv'] >= 0.5) == (x['y'] == 1) for x in X) / len(X), 1),
+         'logloss_model': round(loss([x['pm'] for x in X], ys), 4), 'logloss_market': round(loss([x['pv'] for x in X], ys), 4),
+         'brier_model': round(brier([x['pm'] for x in X], ys), 4), 'brier_market': round(brier([x['pv'] for x in X], ys), 4)}
+    w = blend(X)
+    ws = sorted(blend([RNG.choice(X) for _ in X]) for _ in range(120)) if len(X) >= 40 else []
+    e['blend_w'] = w
+    e['blend_ci90'] = [ws[int(0.05 * len(ws))], ws[int(0.95 * len(ws)) - 1]] if ws else None
+    # weight actually used on the dashboard: the fitted weight, kept in [0, 1] and shrunk toward the market by sample
+    # size (300 graded games = half way), so a small sample can't hand the model a big say
+    e['w_use'] = round(min(max(w, 0.0), 1.0) * len(X) / (len(X) + 300), 3)
+    a = ats_stats(sum(x['ats'] in ('✓', 'W') for x in X), sum(x['ats'] in ('✗', 'L') for x in X))
+    if a:
+        e['ats'] = a
+    c = [x for x in X if x['clv'] not in (None, '')]
+    if c:
+        e['clv'] = clv_stats(sum(x['beat'] == '✓' for x in c), sum(x['beat'] == '✗' for x in c),
+                             sum(x['beat'] not in ('✓', '✗') for x in c), [float(x['clv']) for x in c])
+    e['zones'] = {'favorite_80': zone_roi([x for x in X if x['pm'] >= 0.8 and x['pv'] >= x['pm'] - 0.10]),
+                  'dog_40_50': zone_roi([x for x in X if 0.40 <= x['pv'] < 0.50]),
+                  'disagrees': zone_roi([x for x in X if x['pv'] < 0.50])}
+    # model-vs-line gap buckets and the ★ rule
+    G = gaps.get(lg) or []
+    if G:
+        e['gap_buckets'] = []
+        for lo, hi in ((0, 2), (2, 4), (4, 7), (7, 99)):
+            B = [g for g in G if lo <= g['gap'] < hi]
+            e['gap_buckets'].append({'gap': f'{lo}-{hi if hi < 99 else "+"}', 'n': len(B),
+                                     'ats': ats_stats(sum(g['res'] == '✓' for g in B), sum(g['res'] == '✗' for g in B)),
+                                     'clv': clv_stats(sum(g['beat'] == '✓' for g in B), sum(g['beat'] == '✗' for g in B),
+                                                      sum(g['beat'] not in ('✓', '✗') for g in B),
+                                                      [g['clv'] for g in B if g['clv'] is not None])})
+        rule = None
+        for t in GAP_STEPS:
+            B = [g for g in G if g['gap'] >= t]
+            wv, lv = sum(g['res'] == '✓' for g in B), sum(g['res'] == '✗' for g in B)
+            bt, ls = sum(g['beat'] == '✓' for g in B), sum(g['beat'] == '✗' for g in B)
+            if wv + lv < RULE_MIN_N:
+                break
+            if wv / (wv + lv) >= RULE_MIN_ATS and (bt + ls) and bt / (bt + ls) >= RULE_MIN_MOVED:
+                s = ats_stats(wv, lv)
+                rule = {'league': DASH[lg], 'gap_min': t, 'ats': s, 'moved_toward_pct': round(100 * bt / (bt + ls), 1),
+                        'status': 'proven' if (wv + lv >= PROVEN_N and s['z'] >= PROVEN_Z) else 'testing',
+                        'basis': f'{wv + lv} graded games at the pick-time line since the CLV log began'}
+                break
+        if rule:
+            out['rules'][DASH[lg]] = rule
+    out['leagues'][DASH[lg]] = e
+
+out['leagues'].setdefault('cfb', {})['opener_backtest'] = dict(CFB_OPENER, ats=ats_stats(CFB_OPENER['w'], CFB_OPENER['l']))
+
+path = os.path.join(DATA, 'model_eval.json')
+old = None
+try:
+    old = json.load(open(path))
+except Exception:
+    pass
+if old and {k: v for k, v in old.items() if k != 'updated'} == {k: v for k, v in out.items() if k != 'updated'}:
+    print('model_eval.json: unchanged')
+else:
+    json.dump(out, open(path, 'w'), ensure_ascii=False, indent=1)
+    print('model_eval.json: updated')
+for k, v in out['leagues'].items():
+    if 'n' in v:
+        print(f"{k:4} n={v['n']:5} LL model {v['logloss_model']} vs market {v['logloss_market']}  w={v['blend_w']} ci={v['blend_ci90']} use={v['w_use']}"
+              f"  ATS {v.get('ats', {}).get('pct')} z={v.get('ats', {}).get('z')}  zones {v['zones']}")
+print('rules:', json.dumps(out['rules']))

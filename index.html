@@ -837,6 +837,7 @@ details.panel>.dbody{padding:0 14px 12px}
 .l3{display:inline-block;min-width:18px;text-align:center;font:700 10.5px/1 var(--f-body);padding:3px 4px;border-radius:3px;margin-right:2px;background:var(--panel);border:1px solid var(--line)}
 .l3.W{background:var(--good-soft);color:var(--good);border-color:var(--good)} .l3.L{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
 .uf-fight .model .trk-wrap{margin-top:8px}
+.mk-list{display:grid;gap:10px}.mk-row{display:grid;gap:2px;padding-bottom:9px;border-bottom:1px solid var(--line,rgba(127,127,127,.2));font-size:13.5px;line-height:1.35}.mk-row:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -1274,9 +1275,9 @@ function render(){
   const evs=S.events; const live=evs.filter(g=>g.state==='in').length; const rec={su:[0,0],ats:[0,0],tot:[0,0]}; let picked=0,best=0,bestW=0,bestDone=0;
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
-      if(p.best&&r.su){bestDone++; if(r.su==='win') bestW++;}}}
-  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 best','star'],
-    [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 picks',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
+      if(p.best&&(r.ats==='win'||r.ats==='loss')){bestDone++; if(r.ats==='win') bestW++;}}}
+  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
+    [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 ATS',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
   // When this week's games carry picks from a sheet with another number, show both so they line up.
@@ -1340,7 +1341,10 @@ function modelHTML(g,p){
   if(!p) return ''; const r=grade(g,p);
   const res=x=>x?`<span class="mres ${x}">${resText(x,g.state)}</span>`:'';
   const rows=[];
-  rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}`,res(r.su)]);
+  // Dec 12 2026: the % is the market's no-vig % nudged by the model (the market has been the better forecaster in
+  // every league); the model's own % sits next to it.
+  rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.pm!=null&&Math.abs(+p.pm-+p.win)>=0.5?` <span class="muted">· model ${Math.round(+p.pm)}%</span>`:''}${p.conf?` <span class="muted">· ${esc(p.conf)}</span>`:''}`,res(r.su)]);
+  if(p.best&&p.value) rows.push(['\u2605 Value',`<b>${esc(p.value.side)}</b> <span class="muted">· model ${p.value.gap} pts off the line${p.value.status==='proven'?'':' · rule still testing'}</span>`,res(r.ats)]);
   // Spread & total moved to Details (Dec 2026): ~48-50% ATS and no totals edge in every backtest, so they are info only.
   // Hockey (Dec 5 2026): a points-style model line means nothing; show projected goals and the puck-line lean instead.
   const L=S.league==='nhl'?null:modelLine(g,p);
@@ -1351,7 +1355,7 @@ function modelHTML(g,p){
   { const kp=kalshiPickPct(g,p);   // Kalshi replaces the Vegas number on the card when Kalshi lists the game
     if(kp!=null) rows.push(['Kalshi',`${kp}% on pick${p.agrees===false?' · <span class="dis">Model disagrees with Vegas</span>':''}`,'']);
     else if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']); }
-  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Best pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
+  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Value pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
   <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p)+valueHTML(S.league,p)+upsetPickHTML(g,p):missShortHTML(g,p)}${moveHTML(g,p)}</div>`;
 }
 // One place for anything that should change how you read the game:
@@ -1426,7 +1430,11 @@ function injCount(g){
 // than the market, those picks went 1-5). Record shown is computed live from
 // the same history the History tab uses.
 const TOP_WIN=80, TOP_GAP=10;
-function topPlay(p){ return !!(p&&+p.win>=TOP_WIN&&p.vegas!=null&&p.vegas!==''&&+p.vegas>=+p.win-TOP_GAP); }
+// Dec 12 2026: shown only where model_eval.json says the zone returned money over 50+ graded picks (it hadn't anywhere:
+// 80%+ favorites ran -1% to -2% after the vig), so this is off until the data says otherwise.
+function evalZone(lg,k){ const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg]; const z=e&&e.zones&&e.zones[k]; return z?{w:z.w,l:z.l,n:z.w+z.l,roi:z.roi}:null; }
+function zoneOn(lg,k){ const z=evalZone(lg,k); return !!(z&&z.n>=50&&z.roi>0); }
+function topPlay(p,lg){ if(!p) return false; lg=lg||p.lg||S.league; const w=+(p.pm!=null?p.pm:p.win); return zoneOn(lg,'favorite_80')&&w>=TOP_WIN&&p.vegas!=null&&p.vegas!==''&&+p.vegas>=w-TOP_GAP; }
 function topRec(lg){
   S._topRec=S._topRec||{}; const k=lg+'|'+heatRows().length; if(S._topRec[k]) return S._topRec[k];
   const rs=heatRows().filter(r=>r.lg===lg&&topPlay(r)); const w=rs.filter(r=>r.res==='W').length;
@@ -1450,10 +1458,11 @@ function valueRec(lg){
   rs.forEach(r=>{ const v=+r.vegas/100; if(r.res==='W'){ w++; tot+=(1-v)/v*(1-VIG); } else tot-=1; });
   return (S._valRec[k]={w,l:rs.length-w,n:rs.length,roi:rs.length?tot/rs.length:0});
 }
-function valuePlay(p,lg){ if(!valueZone(p)) return false; const r=valueRec(lg); return !(r.n>=10&&r.roi<0); }
+function valuePlay(p,lg){ return valueZone(p)&&zoneOn(lg||S.league,'dog_40_50'); }
 function valueHTML(lg,p){
   if(!valuePlay(p,lg)) return ''; const r=valueRec(lg), v=+p.vegas/100, odds='+'+Math.round(100*(1-v)/v);
-  return `<div class="vp-note">\u{1F4B0} Best payout · <b>${esc(p.pick)} ~${odds}</b>${r.n>=5?` · ${esc(HLG[lg]||lg.toUpperCase())} underdog picks like this: ${r.w}\u2013${r.l}, est. <b>${r.roi>=0?'+':''}${Math.round(r.roi*100)}%</b> return`:''}</div>`;
+  const z=evalZone(lg,'dog_40_50')||{w:r.w,l:r.l,n:r.n,roi:Math.round(r.roi*100)};
+  return `<div class="vp-note">\u{1F4B0} Best payout · <b>${esc(p.pick)} ~${odds}</b> · ${esc(HLG[lg]||lg.toUpperCase())} underdog picks like this: ${z.w}\u2013${z.l}, est. <b>${z.roi>=0?'+':''}${Math.round(z.roi)}%</b> return (not proven yet)</div>`;
 }
 const MY_PICKS_OFF=true;
 function actMenu(lg,g){
@@ -2177,7 +2186,7 @@ const ynMap=v=>{v=String(v==null?'':v).trim(); return v==='✓'?'W':v==='✗'?'L
 function baseHistory(){ return baseHistory0().filter(r=>r.lg!=='ufc').concat(ufcHistRows()); }
 function baseHistory0(){
   if(S.histJson&&Array.isArray(S.histJson.rows)&&S.histJson.rows.length){
-    return S.histJson.rows.map(r=>({lg:({ncaa:'cfb',ncaab:'cbb',cbb:'cbb'})[String(r.lg||'').toLowerCase()]||String(r.lg||'').toLowerCase(),date:r.date,away:r.away,home:r.home,pick:r.pick,win:+r.win,vegas:r.vegas===''||r.vegas==null?null:+r.vegas,best:!!r.best,final:r.final||'',
+    return S.histJson.rows.map(r=>({lg:({ncaa:'cfb',ncaab:'cbb',cbb:'cbb'})[String(r.lg||'').toLowerCase()]||String(r.lg||'').toLowerCase(),date:r.date,away:r.away,home:r.home,pick:r.pick,win:+r.win,vegas:r.vegas===''||r.vegas==null?null:+r.vegas,best:r.bestOld!=null?!!r.best:false,bestOld:r.bestOld!=null?!!r.bestOld:!!r.best,final:r.final||'',
       res:ynMap(r.result)||'L',ats:ynMap(r.ats),ou:ynMap(r.ou),lean:r.lean||'',clv:r.clv===''||r.clv==null||isNaN(+r.clv)?null:+r.clv,beat:ynMap(r.beat),spreadPick:r.spreadPick||'',src:'tracker'})).filter(r=>r.lg&&r.date&&r.res!=='T');
   }
   const H=window.PICK_HISTORY||{}; const out=[];
@@ -2277,6 +2286,26 @@ function trendHTML(rows){
   <div class="trend-foot"><span>${fmtD(first.date)} – ${fmtD(last.date)}</span><span>${trendTxt}</span></div>
   </div>`;
 }
+// Dec 12 2026 (#2): the scorecard that decides whether a model is any good. Not wins and losses: did the model's %
+// beat the market's, did it beat the spread at its own number, and did the line move toward it after the pick.
+// From data/model_eval.json (built from every graded game each publish run).
+function marketCardHTML(){
+  const E=S.evalJson; if(!E||!E.leagues) return '';
+  const order=['cbb','nba','cfb','nfl','nhl','mlb','ufc'].filter(k=>E.leagues[k]&&E.leagues[k].n>=10);
+  if(!order.length) return '';
+  const fmt=(v,d)=>v==null?'—':(+v).toFixed(d);
+  const row=k=>{ const e=E.leagues[k], a=e.ats, c=e.clv, r=(E.rules||{})[k];
+    const prob=e.logloss_model<=e.logloss_market?'<span class="good">better than the market</span>':'<span class="bad">worse than the market</span>';
+    const ats=a?`ATS ${a.w}–${a.l} (${a.pct}%)`:'';
+    const mv=c&&c.beat_pct!=null?`line moved toward pick <b class="${c.z>=1.96?'good':''}">${c.beat_pct}%</b> (${c.beat}–${c.lost})`:'';
+    const verdict=r?`<b class="good">★ ${r.gap_min}+ pts off the line: ${r.ats.w}–${r.ats.l} ATS (${r.status})</b>`:(c&&c.z>=1.96?'Line moves its way, but no ATS edge yet':'<span class="muted">Market-level: no edge shown yet</span>');
+    return `<div class="mk-row"><div><b>${esc(HLG[k]||k.toUpperCase())}</b> <span class="muted">· ${e.n} games · right ${fmt(e.acc_model,1)}% vs Vegas fav ${fmt(e.acc_market,1)}%</span></div>
+      <div class="muted">Win % ${prob}${ats?' · '+ats:''}${mv?' · '+mv:''}</div><div>${verdict}</div></div>`; };
+  const op=S.histOpen&&S.histOpen.mkt===false?'':' open';
+  return `<details class="panel hdeet" data-hs="mkt"${op}><summary><div><h3>Model vs market</h3><p class="sub">The real scorecard. Break-even against the spread is ${E.break_even}%.</p></div></summary><div class="dbody">
+    <div class="mk-list">${order.map(row).join('')}</div>
+    <p class="sub" style="margin-top:8px">Win % vs market compares how well-calibrated the percentages are (log loss) against the no-vig Vegas %. Every pick's % on the board is now the market's % nudged by the model only as much as its record earns (${order.map(k=>`${HLG[k]||k} ${Math.round(100*(E.leagues[k].w_use||0))}%`).join(', ')}). ★ marks only a model-vs-line gap that has beaten the spread at the pick-time number; "testing" until it has 150+ games and clears break-even with 95% confidence. Updated ${esc(String(E.updated||'').slice(0,10))}.</p></div></details>`;
+}
 function renderHistory(){
   const el=$('hist');
   if(!S.hRows) S.hRows=baseHistory();
@@ -2291,12 +2320,13 @@ function renderHistory(){
   const sorted=[...rows].sort((a,b)=>b.date.localeCompare(a.date));
   const last10=rec(sorted.slice(0,10));
   const tile=(k,v,s)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
-  const tiles=tile('Overall',recCell(tot),pctTxt(tot.pct)+' · '+tot.n+' picks')+tile('★ Best picks',recCell(best),pctTxt(best.pct)+' · '+best.n+' picks')+tile('Other picks',recCell(rest),pctTxt(rest.pct))+tile('Last 10',recCell(last10),pctTxt(last10.pct))+(clvR.n?tile('Closing-line value',(clvR.avg>=0?'+':'')+clvR.avg.toFixed(2),`beat close ${pctTxt(clvR.beat)} · ${clvR.n} games`):'');
+  const vr=starRec(rows), old=rec(rows.filter(r=>r.bestOld));
+  const tiles=tile('Overall',recCell(tot),pctTxt(tot.pct)+' · '+tot.n+' picks')+tile('★ Value picks',vr.n?`${vr.w}\u2013${vr.l}`:'0\u20130',vr.n?pctTxt(vr.pct)+' ATS · break-even 52.4%':'ATS · started Dec 12')+tile('Old ★ (confidence)',recCell(old),pctTxt(old.pct)+' straight up · retired Dec 11')+tile('Last 10',recCell(last10),pctTxt(last10.pct))+(clvR.n?tile('Closing-line value',(clvR.avg>=0?'+':'')+clvR.avg.toFixed(2),`beat close ${pctTxt(clvR.beat)} · ${clvR.n} games`):'');
   const bRow=(label,rs)=>{ const r=rec(rs); if(!r.n) return `<tr><td>${label}</td><td>—</td><td>—</td><td>—</td><td class="barcell"></td></tr>`;
     const hit=r.pct*100, ex=r.exp*100, cls=hit>=ex-0.5?'good':'bad';
     return `<tr><td>${label}</td><td>${recCell(r)}</td><td class="pct ${cls}">${hit.toFixed(0)}%</td><td class="pct">${ex.toFixed(0)}%</td><td class="barcell"><div class="hbar" title="Hit ${hit.toFixed(1)}% vs expected ${ex.toFixed(1)}%"><i class="${cls}" style="width:${hit}%"></i><b style="left:calc(${Math.min(ex,99.5)}% - 1px)"></b></div></td></tr>`; };
   const bucketTable=(rs)=>`<div class="tbl"><table class="btable"><thead><tr><th>Model win %</th><th>Record</th><th>Hit</th><th>Expected</th><th></th></tr></thead><tbody>${BUCKETS.map(([lo,hi,lab])=>bRow(lab,rs.filter(r=>r.win>=lo&&r.win<hi))).join('')}</tbody></table></div><div class="legend"><span>Actual hit rate (green = beating the model's own %, red = below)</span><span class="exp">Expected, from the model's average win %</span></div>`;
-  const sportTable=`<div class="tbl"><table class="btable"><thead><tr><th>Sport</th><th>All picks</th><th>Hit</th><th>★ Best</th><th>Hit</th></tr></thead><tbody>${Object.keys(HLG).filter(k=>all.some(r=>r.lg===k)).map(k=>{const a=rec(all.filter(r=>r.lg===k)),b=rec(all.filter(r=>r.lg===k&&r.best));return `<tr><td>${HLG[k]}</td><td>${recCell(a)}</td><td class="pct">${pctTxt(a.pct)}</td><td>${b.n?recCell(b):'—'}</td><td class="pct">${pctTxt(b.pct)}</td></tr>`}).join('')}</tbody></table></div>`;
+  const sportTable=`<div class="tbl"><table class="btable"><thead><tr><th>Sport</th><th>All picks</th><th>Hit</th><th>★ Value ATS</th><th>Hit</th></tr></thead><tbody>${Object.keys(HLG).filter(k=>all.some(r=>r.lg===k)).map(k=>{const a=rec(all.filter(r=>r.lg===k)),b=starRec(all.filter(r=>r.lg===k));return `<tr><td>${HLG[k]}</td><td>${recCell(a)}</td><td class="pct">${pctTxt(a.pct)}</td><td>${b.n?`${b.w}\u2013${b.l}`:'—'}</td><td class="pct">${b.n?pctTxt(b.pct):''}</td></tr>`}).join('')}</tbody></table></div>`;
   const rrow=r=>{const d=new Date(r.date+'T12:00:00'); return `<div class="rrow"><span class="d">${d.toLocaleDateString([], {month:'numeric',day:'numeric'})}</span><span class="m"><span class="lg">${HLG[r.lg]}</span>${esc(r.away)} @ ${esc(r.home)} · <b>${esc(r.pick)}</b>${r.best?' <span class="star">★</span>':''}</span><span class="w">${Math.round(r.win)}%</span><span class="res ${r.res}">${r.res}</span></div>`};
   const recentAll=sorted.slice(0,40);
   const recentTop=recentAll.slice(0,12).map(rrow).join('');
@@ -2307,13 +2337,14 @@ function renderHistory(){
   el.innerHTML=`<div class="hchips" style="padding-top:14px">${lgs.map(k=>`<button class="fchip" type="button" data-hl="${k}" aria-pressed="${k===S.hLg}">${k==='all'?'All sports':HLG[k]}</button>`).join('')}</div>
   ${streakHTML(rows)}
   <div class="summary" style="padding:0">${tiles}</div>
+  ${marketCardHTML()}
   ${trendHTML(rows)}
   ${reportCardHTML(all)}
   ${raceHTML(all)}
   <details class="panel hdeet" data-hs="calib"${op('calib')}><summary><div><h3>Win% calibration</h3><p class="sub">Does a 70% pick actually win about 70% of the time?</p></div></summary>
     <div class="dbody"><div class="hgrid">
       <div><h4 class="sh">Record by model win %</h4><p class="sub">Small groups swing a lot, so read the record next to the percent.</p>${bucketTable(rows)}</div>
-      <div><h4 class="sh">★ Best picks by win %</h4><p class="sub">Same view, limited to the games flagged ★ Best Pick.</p>${bucketTable(rows.filter(r=>r.best))}</div>
+      <div><h4 class="sh">Old ★ picks by win %</h4><p class="sub">The high-confidence ★ used through Dec 11 (mostly heavy favorites).</p>${bucketTable(rows.filter(r=>r.bestOld))}</div>
     </div></div>
   </details>
   <details class="panel hdeet" data-hs="vegas"${op('vegas')}><summary><div><h3>Vegas &amp; closing line</h3><p class="sub">How the model stacks up against the market.</p></div></summary>
@@ -2336,8 +2367,8 @@ async function loadData(){
   const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json')]);
   if(uh&&Array.isArray(uh.rows)){ S.ufcHist=uh; S.hRows=null; S._heatRows=null; }
   loadKalshi();
-  { const [ln,ij,ps]=await Promise.all([get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json')]);
-    if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; }
+  { const [ln,ij,ps,ev]=await Promise.all([get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json'),get('data/model_eval.json')]);
+    if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; if(ev&&ev.leagues) S.evalJson=ev; }
   if(nr&&nr.teams) S.nflRanks=nr; if(br&&br.teams) S.nbaRanks=br; if(cr&&cr.teams) S.cfbRanks=cr; if(kr&&kr.teams) S.cbbRanks=kr;
   if(ml&&ml.games) S.moneyline=ml;
   S.dsp=S.dsp||{}; if(nd&&nd.teams) S.dsp.nfl=nd; if(kd&&kd.teams) S.dsp.cbb=kd; if(bd&&bd.teams) S.dsp.nba=bd; if(fd&&fd.teams) S.dsp.cfb=fd; if(md&&md.teams) S.dsp.mlb=md;
@@ -2575,7 +2606,7 @@ function weekRows(all){
 }
 function reportCardHTML(all){
   const {a,b,rows}=weekRows(all); if(!rows.length) return '';
-  const w=rows.filter(r=>r.res==='W').length, bs=rows.filter(r=>r.best), bw=bs.filter(r=>r.res==='W').length;
+  const w=rows.filter(r=>r.res==='W').length, bs=starRows(rows), bw=bs.filter(r=>r.res==='W').length;
   const c=rows.filter(r=>r.clv!=null); let clv=c.length?c.reduce((s,r)=>s+r.clv,0)/c.length:null; if(clv!=null&&Math.abs(clv)<0.005) clv=0;
   const by={}; rows.forEach(r=>{ by[r.lg]=by[r.lg]||[0,0]; by[r.lg][r.res==='W'?0:1]++; });
   const key=r=>r.vegas!=null?r.vegas:r.win; const wins=rows.filter(r=>r.res==='W'), losses=rows.filter(r=>r.res==='L');
@@ -2585,7 +2616,7 @@ function reportCardHTML(all){
   const op=S.histOpen&&S.histOpen.rcard?' open':'';
   return `<details class="panel hdeet" data-hs="rcard"${op}><summary><div><h3>Week in review</h3><p class="sub">${fd(a)} – ${fd(b)} · ${w}–${rows.length-w} straight up</p></div></summary><div class="dbody rc-card">
     <div><span class="big">${w}–${rows.length-w}</span> <span class="muted">${Math.round(100*w/rows.length)}% · ${rows.length} picks</span></div>
-    ${bs.length?`<div>★ Best picks <b>${bw}–${bs.length-bw}</b></div>`:''}${clv!=null?`<div>Closing-line value <b>${clv>=0?'+':''}${clv.toFixed(2)}</b></div>`:''}
+    ${bs.length?`<div>★ Value picks <b>${bw}–${bs.length-bw}</b> ATS</div>`:''}${clv!=null?`<div>Closing-line value <b>${clv>=0?'+':''}${clv.toFixed(2)}</b></div>`:''}
     <div class="muted">${Object.entries(by).map(([k,v])=>`${esc(HLG[k]||k.toUpperCase())} ${v[0]}–${v[1]}`).join(' · ')}</div>
     ${best?`<div>Best call: <b>${esc(best.pick)}</b> ${Math.round(best.win)}%${best.vegas!=null?` (Vegas ${Math.round(best.vegas)}%)`:''} · ${esc(best.away)} @ ${esc(best.home)}</div>`:''}
     ${worst?`<div>Worst miss: <b>${esc(worst.pick)}</b> ${Math.round(worst.win)}% · ${esc(worst.away)} @ ${esc(worst.home)}</div>`:''}
@@ -3134,12 +3165,13 @@ function movedItems(){
   const lg=S.league, prev=S.prevSnap[lg]; if(!prev||!prev.g||Date.now()-prev.t<10*6e4) return null;
   const items=[]; let newPicks=0; const newBest=[]; const fin={w:0,l:0,bw:0,bl:0};
   for(const g of S.events){ const o=prev.g[g.id]; if(!o) continue; const p=findPick(g); if(!p) continue;
-    if(!o.pk){ newPicks++; if(p.best) newBest.push(p.pick); }
-    else if(p.best&&!o.b) newBest.push(p.pick);
+    if(!o.pk){ newPicks++; if(p.best) newBest.push(p.value?p.value.side:p.pick); }
+    else if(p.best&&!o.b) newBest.push(p.value?p.value.side:p.pick);
     const m=parseLine((g.odds||{}).details,g); const sd=sideOf(p.pick,g);
     if(g.state==='pre'&&o.m!=null&&m!=null&&sd&&Math.abs(m-o.m)>=1){ const tw=(m-o.m)*(sd==='home'?1:-1);
       items.push({cls:tw>0?'good':'bad',w:Math.abs(tw)+(p.best?5:0),h:`${p.best?'\u2605 ':''}${esc(p.pick)}: line moved ${Math.abs(tw).toFixed(1)} ${tw>0?'toward':'against'} the pick <span class="muted">(${fmtSpread(o.m,g.away.abbr,g.home.abbr)} \u2192 ${fmtSpread(m,g.away.abbr,g.home.abbr)})</span>`}); }
-    if(o.st!=='post'&&g.state==='post'){ const r=grade(g,p).su; if(r==='win'){ fin.w++; if(p.best) fin.bw++; } else if(r==='loss'){ fin.l++; if(p.best) fin.bl++; } }
+    if(o.st!=='post'&&g.state==='post'){ const gr=grade(g,p), r=gr.su; if(r==='win') fin.w++; else if(r==='loss') fin.l++;
+      if(p.best){ if(gr.ats==='win') fin.bw++; else if(gr.ats==='loss') fin.bl++; } }   // ★ value picks are graded against the spread
   }
   const I=S.inj&&S.inj[lg]&&S.inj[lg].players, cur=S.curSnap[lg];
   if(I&&cur&&prev.inj) for(const k of Object.keys(cur.inj)){ const now=cur.inj[k], was=prev.inj[k]; if(now===was||!/out|doubtful|questionable|injured reserve/i.test(now)) continue;
@@ -3168,7 +3200,7 @@ function upsetPick(g,p){
   const now=parseLine((g.odds||{}).details,g), then=parseLine(p.line,g); const mk=now!=null?now:then; if(mk==null) return null;
   const dog=mk>0?'away':mk<0?'home':null; if(!dog) return null;
   const pts=Math.max(Math.abs(mk),then!=null&&Math.sign(then)===Math.sign(mk)?Math.abs(then):0); if(pts<UPSET_PTS) return null;
-  const win=dog===sd?+p.win:100-p.win; if(!(win>UPSET_WIN)) return null;
+  const pw=p.pm!=null?+p.pm:+p.win; const win=dog===sd?pw:100-pw; if(!(win>UPSET_WIN)) return null;   // the model's own %, not the market-anchored one
   const toward=now!=null&&then!=null?(then-now)*(dog==='home'?-1:1):0; // + = market moving toward the underdog
   const t=dog==='home'?g.home:g.away;
   return {team:t.abbr||t.short||t.name,pts,win:Math.round(win),toward,isPick:dog===sd};
@@ -3386,6 +3418,9 @@ function heatRows(){
   try{ rows=((S.hRows&&S.hRows.length)?S.hRows:baseHistory()).filter(r=>r.res==='W'||r.res==='L'); }catch(e){ rows=[]; }
   S._heatRows=rows; return rows;
 }
+// Dec 12 2026: ★ = value pick (a model-vs-line gap that has paid), graded against the spread at the pick-time number.
+function starRows(rows){ return rows.filter(r=>r.best&&(r.ats==='W'||r.ats==='L')).map(r=>Object.assign({},r,{res:r.ats})); }
+function starRec(rows){ const s=starRows(rows), w=s.filter(r=>r.res==='W').length; return {w,l:s.length-w,n:s.length,pct:s.length?w/s.length:null}; }
 function streakOf(rows){
   const s=[...rows].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   let run=0,sign=0,best=0,worst=0;
@@ -3407,7 +3442,7 @@ function heatIcon(lg){
 }
 function streakHTML(rows){
   if(!rows||!rows.length) return '';
-  const a=streakOf(rows), b=streakOf(rows.filter(r=>r.best));
+  const a=streakOf(rows), b=streakOf(starRows(rows));
   const word=s=>s.sign>0?'win':'loss';
   const box=(k,v,cls,sub)=>`<div class="stk ${cls||''}"><div class="k">${k}</div><div class="v">${v}</div>${sub?`<div class="k" style="margin-top:3px;text-transform:none;letter-spacing:0">${sub}</div>`:''}</div>`;
   const hot=Object.keys(HLG).map(k=>[k,leagueHeat(k)]).filter(x=>x[1]&&(x[1].hot||x[1].cold))
@@ -3415,7 +3450,7 @@ function streakHTML(rows){
   return `<div class="streaks">
    ${box('Current run',a.run?`${a.run} ${word(a)}${a.run>1?'es':''}`.replace('losses','losses').replace('wines','wins'):'—',a.sign>0?'hot':a.sign<0?'cold':'')}
    ${box('Longest win streak',a.best||'—','', 'all picks')}
-   ${box('\u2605 Best picks run',b.run?`${b.run} ${word(b)}${b.run>1?'es':''}`.replace('wines','wins'):'—',b.sign>0?'hot':b.sign<0?'cold':'','longest '+(b.best||0))}
+   ${box('\u2605 Value picks run (ATS)',b.run?`${b.run} ${word(b)}${b.run>1?'es':''}`.replace('wines','wins'):'—',b.sign>0?'hot':b.sign<0?'cold':'','longest '+(b.best||0))}
    ${hot?box(hot[1].hot?'Hottest sport':'Coldest sport',(HLG[hot[0]]||hot[0])+' '+(hot[1].hot?'\u{1F525}':'\u{1F9CA}'),hot[1].hot?'hot':'cold',`${hot[1].w}-${hot[1].l} in 14 days, ${(hot[1].d>0?'+':'')+Math.round(hot[1].d*100)} pts vs season`):''}
   </div>`;
 }
@@ -3538,7 +3573,7 @@ function recapData(){
   const d=[...new Set(rows.map(r=>r.date))].filter(x=>x<today).sort().pop(); if(!d) return null;
   const rs=rows.filter(r=>r.date===d); if(!rs.length) return null;
   const w=rs.filter(r=>r.res==='W').length;
-  const b=rs.filter(r=>r.best), bw=b.filter(r=>r.res==='W').length;
+  const b=starRows(rs), bw=b.filter(r=>r.res==='W').length;
   const at=rs.filter(r=>r.ats==='W'||r.ats==='L'), aw=at.filter(r=>r.ats==='W').length;
   const key=r=>(r.vegas!=null&&!isNaN(r.vegas))?r.vegas:r.win;
   const wins=rs.filter(r=>r.res==='W'), losses=rs.filter(r=>r.res==='L');
@@ -4628,7 +4663,7 @@ function homeRow(x){
   const sc=g.state==='pre'?'':` <span class="hm-sc">${esc(g.away.score)}–${esc(g.home.score)}</span>`;
   const r=p&&g.state==='post'?grade(g,p).su:null;
   const tags=[p&&p.best?'<span class="hm-tag star">★</span>':'',p&&g.state!=='post'&&topPlay(p)?'<span class="hm-tag good">Top play</span>':'',p&&g.state!=='post'&&valuePlay(p,lg)?'<span class="hm-tag pur">Best payout</span>':'',p&&upsetPick(g,p)?'<span class="hm-tag warn">\u{1F436} Upset</span>':'',r?`<span class="hm-tag ${r==='win'?'good':'bad'}">${r==='win'?'W':'L'}</span>`:''].join('');
-  return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):`Model: ${esc(p.pick)} ${p.win}%`}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
+  return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):(p.best&&p.value?`\u2605 ${esc(p.value.side)} · ${p.value.gap} pts off the line`:`Pick: ${esc(p.pick)} ${p.win}%`)}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
 }
 function renderHome(){
   renderTicker();
@@ -4652,9 +4687,9 @@ function renderHome(){
   // this week: graded record from the history files (last 7 days)
   let wk='';
   const rows=typeof heatRows==='function'?heatRows():[];
-  if(rows.length){ const {rows:w}=weekRows(rows); if(w.length){ const W=w.filter(r=>r.res==='W').length, b=w.filter(r=>r.best), bw=b.filter(r=>r.res==='W').length;
+  if(rows.length){ const {rows:w}=weekRows(rows); if(w.length){ const W=w.filter(r=>r.res==='W').length, b=starRows(w), bw=b.filter(r=>r.res==='W').length;
     const by=HOME_LG.concat(['ufc']).map(lg=>{ const z=w.filter(r=>r.lg===lg); if(!z.length) return ''; const zw=z.filter(r=>r.res==='W').length; return `<span class="sp ${zw*2>z.length?'good':zw*2<z.length?'bad':''}"><b>${zw}–${z.length-zw}</b>${esc(HLG[lg]||lg)}</span>`; }).join('');
-    wk=`<div class="hm-rec"><div><span class="hm-big ${W*2>=w.length?'good':'bad'}">${W}–${w.length-W}</span><span class="muted">all picks · last 7 days (${Math.round(100*W/w.length)}%)</span></div>${b.length?`<div><span class="hm-big ${bw*2>=b.length?'good':'bad'}">${bw}–${b.length-bw}</span><span class="muted">★ best picks</span></div>`:''}</div><div class="strip" style="padding-block:6px 0">${by}</div>`; } }
+    wk=`<div class="hm-rec"><div><span class="hm-big ${W*2>=w.length?'good':'bad'}">${W}–${w.length-W}</span><span class="muted">all picks · last 7 days (${Math.round(100*W/w.length)}%)</span></div>${b.length?`<div><span class="hm-big ${bw*2>=b.length?'good':'bad'}">${bw}–${b.length-bw}</span><span class="muted">★ value picks ATS</span></div>`:''}</div><div class="strip" style="padding-block:6px 0">${by}</div>`; } }
   else if(S.histLoading||!S.histJson) wk='<p class="muted">Loading the track record…</p>';
   // big games this week: ranked vs ranked (college), winning teams meeting (NFL), and ★ picks still to play
   const rec=t=>{ const m=/(\d+)-(\d+)/.exec(t.record||''); return m?+m[1]/((+m[1]+ +m[2])||1):0; };
@@ -5082,7 +5117,7 @@ function renderStars(){
       if(r.ats==='win'||r.ats==='loss'){atsDone++; if(r.ats==='win') atsWon++;}
     }
   }
-  const tiles=`<div class="strip">${stripHTML([[rows.length,'\u2605 picks · next 3 days','star'],[liveCount||null,'live','live'],[bestFinished?`${bestWon}\u2013${bestFinished-bestWon}`:null,'straight up',bestFinished?(bestWon*2>bestFinished?'good':bestWon*2<bestFinished?'bad':''):'']])}</div>`;
+  const tiles=`<div class="strip">${stripHTML([[rows.length,'\u2605 value picks · next 3 days','star'],[liveCount||null,'live','live'],[atsDone?`${atsWon}\u2013${atsDone-atsWon}`:null,'against the spread',atsDone?(atsWon*2>atsDone?'good':atsWon*2<atsDone?'bad':''):'']])}</div>`;
 
   // Group by calendar day
   const dayKey=(d)=>ymd(d);
@@ -5109,7 +5144,7 @@ function renderStars(){
             <div class="trow"><span class="logo-ph"></span><div class="tname"><b>${esc(p.away)}</b></div><div class="score"></div></div>
             <div class="trow"><span class="logo-ph"></span><div class="tname"><b>${esc(p.home)}</b></div><div class="score"></div></div>
           </div>
-          <div class="model"><div class="m-head"><span class="m-tag">Model</span><span class="star">\u2605 Best pick</span></div>
+          <div class="model"><div class="m-head"><span class="m-tag">Model</span><span class="star">\u2605 Value pick${p.value?': '+esc(p.value.side):''}</span></div>
             <div class="mgrid">
               <span class="mk">Pick</span><span class="mval"><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}</span><span></span>
               ${p.line?`<span class="mk">Line</span><span class="mval">${esc(p.line)}</span><span></span>`:''}
