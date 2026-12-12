@@ -1698,7 +1698,7 @@ function sbPropsHTML(g){
   const d=S.sbTop.data; if(!d) return '';
   const rows=d.games[S.league+'|'+g.id]; if(!rows||!rows.length) return '';
   const am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
-  const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book?`${esc(r.book)} ${am(r.price)}`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
+  const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book&&r.price!=null?`${esc(r.book)} ${am(r.price)}`:r.book?`${esc(r.book)} line · live, no price`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
   return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}#board" target="_blank" rel="noopener">All props on the Streak Board ↗</a></div>`;
 }
 function detailTab(g,p,s,L,cur){
