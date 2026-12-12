@@ -1,0 +1,95 @@
+{
+ "note": "Walk-forward backtests of each Drive model against closing lines (each game predicted only from earlier games). Copied from the Drive summaries named in 'source'; used by scripts/model_eval.py as the past-season record behind each rule. Update when a model is retuned.",
+ "nba": {
+  "source": "Drive: NBA Model Backtest Summary (Oct 20 2026)",
+  "seasons": "2022-23 to 2025-26 (never used for tuning)",
+  "line": "close",
+  "games": 4923,
+  "ats": {
+   "w": 2393,
+   "l": 2530
+  },
+  "su_model": 68.0,
+  "su_vegas": 68.6,
+  "mae_model": 10.69,
+  "mae_vegas": 10.4
+ },
+ "cbb": {
+  "source": "Drive: NCAA Men's Basketball model README (Nov 7 2026)",
+  "seasons": "2025-26 holdout",
+  "line": "close (DraftKings)",
+  "games": 4766,
+  "ats": {
+   "w": 2402,
+   "l": 2364
+  },
+  "gap": {
+   "min": 3,
+   "w": 489,
+   "l": 466
+  },
+  "su_model": 70.4,
+  "su_vegas": 71.0,
+  "ll_model": 0.552,
+  "ll_vegas": 0.541,
+  "totals_ou_pct": 50.1
+ },
+ "cfb": {
+  "source": "Drive: NCAA football backtest_summary.csv (Dec 1 2026)",
+  "seasons": "2025 holdout + 2026 to Dec 1",
+  "line": "close",
+  "games": 1849,
+  "ats": {
+   "w": 891,
+   "l": 958
+  },
+  "gap": {
+   "min": "big edge",
+   "w": 139,
+   "l": 134
+  },
+  "su_model": 75.8,
+  "su_vegas": 76.9,
+  "opener": {
+   "min": 7,
+   "w": 174,
+   "l": 130,
+   "line": "opening line (Sunday run)",
+   "source": "NCAA evaluate.py walk-forward 2023-26, Oct 25 2026"
+  }
+ },
+ "nfl": {
+  "source": "Drive: NFL backtest_summary.json (Oct 22 2026)",
+  "seasons": "2024 Wk 18 to 2026 Wk 6 holdout",
+  "line": "close",
+  "games": 381,
+  "ats": {
+   "w": 178,
+   "l": 203
+  },
+  "big_edge_ats_pct": 40.0,
+  "su_model": 63.9,
+  "su_vegas": 65.2,
+  "mae_model": 10.2,
+  "mae_vegas": 9.6
+ },
+ "ufc": {
+  "source": "data/ufc_backtest.json (Dec 12 2026)",
+  "seasons": "2020-26 holdout",
+  "line": "close",
+  "games": 3504,
+  "star": {
+   "min": "4+ pts over the line",
+   "n": 314,
+   "won_pct": 68.8,
+   "roi_pct": 6.9
+  }
+ },
+ "nhl": {
+  "source": "data/nhl/xg_goalie_backtest.json (Dec 12 2026)",
+  "seasons": "2024-25 to 2026-27 holdout",
+  "line": "none (win % only)",
+  "games": 3299,
+  "ll_model": 0.672
+ }
+}

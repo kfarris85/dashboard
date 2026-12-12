@@ -24,10 +24,14 @@ DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb',
 RULE_MIN_N, RULE_MIN_ATS, RULE_MIN_MOVED = 40, 0.53, 0.55
 PROVEN_N, PROVEN_Z = 150, 1.645          # one-sided 95% vs break-even
 GAP_STEPS = [2, 3, 4, 5, 7, 10]
-# Not computable from the repo: the NCAA football walk-forward backtest (2023-26, evaluate.py in Drive, Oct 25 2026).
-# It only holds at the OPENING line, so it is reported here but never applied to the Thursday picks on the dashboard.
-CFB_OPENER = {'gap_min': 7, 'w': 174, 'l': 130, 'where': 'opening line only (Sunday run); ~50% at the close',
-              'source': 'NCAA evaluate.py walk-forward 2023-26, Oct 25 2026'}
+# Past seasons (Dec 12 2026): the Drive models' walk-forward backtests vs closing lines, in data/backtests.json.
+# A rule only counts as proven if its live record AND live + past-season record clear break-even with confidence.
+try:
+    BT = json.load(open(os.path.join(DATA, 'backtests.json')))
+except Exception:
+    BT = {}
+_op = (BT.get('cfb') or {}).get('opener') or {'min': 7, 'w': 174, 'l': 130, 'line': 'opening line (Sunday run)', 'source': 'NCAA evaluate.py walk-forward 2023-26, Oct 25 2026'}
+CFB_OPENER = {'gap_min': _op['min'], 'w': _op['w'], 'l': _op['l'], 'where': _op['line'] + '; ~50% at the close', 'source': _op['source']}
 
 
 def clip(p):
@@ -180,9 +184,19 @@ for lg in LGS:
                 rule = {'league': DASH[lg], 'gap_min': t, 'ats': s, 'moved_toward_pct': round(100 * bt / (bt + ls), 1),
                         'status': 'proven' if (wv + lv >= PROVEN_N and s['z'] >= PROVEN_Z) else 'testing',
                         'basis': f'{wv + lv} graded games at the pick-time line since the CLV log began'}
+                pg = (BT.get(DASH[lg]) or {}).get('gap')
+                if pg and isinstance(pg.get('min'), (int, float)) and pg['min'] <= t:   # closest past-season evidence
+                    rule['past'] = dict(ats_stats(pg['w'], pg['l']), gap_min=pg['min'], line=BT[DASH[lg]].get('line'))
+                    rule['with_past'] = ats_stats(wv + pg['w'], lv + pg['l'])
+                    if rule['with_past']['z'] < PROVEN_Z:
+                        rule['status'] = 'testing'
                 break
         if rule:
             out['rules'][DASH[lg]] = rule
+    b = BT.get(DASH[lg])
+    if b and b.get('ats'):
+        e['backtest'] = {'games': b['games'], 'seasons': b.get('seasons'), 'line': b.get('line'), 'ats': ats_stats(b['ats']['w'], b['ats']['l']),
+                         'su_model': b.get('su_model'), 'su_vegas': b.get('su_vegas'), 'source': b.get('source')}
     out['leagues'][DASH[lg]] = e
 
 out['leagues'].setdefault('cfb', {})['opener_backtest'] = dict(CFB_OPENER, ats=ats_stats(CFB_OPENER['w'], CFB_OPENER['l']))
