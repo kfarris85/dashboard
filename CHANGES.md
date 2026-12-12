@@ -1,3 +1,16 @@
+# Dashboard + Streak Board upgrades: Dec 12, 2026 (afternoon)
+
+1. **Market test (Streak Board):** every prop with a Kalshi price is logged at 10:30 AM (~700 a day) and graded (`data/mlog/`). The Record page compares the model with Kalshi on all of them, not just the board's picks.
+2. **Links both ways:** a game card's Streak props open the Streak Board filtered to that game; the Streak Board links back to the game card (`?lg=&g=&d=` deep link).
+3. **Home:** "Today's plays" first (★ value picks with gap and rule record, early ★, college total leans 6+ pts off, UFC ★); Upset watch, This week, Big games and Big updates fold one tap down. Game cards show a small chart of the spread from the 15-minute line log.
+4. **Past seasons count:** `data/backtests.json` holds each Drive model's walk-forward record vs closing lines. The scorecard shows it, and a ★ rule is only "proven" if this season plus past seasons clear break-even (CBB 5+ gap stays testing: 51.2% on 955 past games at 3+).
+5. **Nightly page test** (8:13 PM CT): clicks through both sites with a headless browser; phone alert on any JavaScript error, an empty sport page when ESPN has games, or stale data.
+6. **College hoops night-before run** (8:41 PM CT): prices tomorrow at tonight's line, logs it (`data/cbb/clv_eve/`, graded at the close) and posts early ★ with a phone alert. The scorecard shows the earlier-line record (CBB night before, NBA morning).
+7. **NBA late update** (5:47 PM CT): re-prices tonight's games with the newest injury news, display only. Cards show it when it moves 2+ pts; phone note only if a pick flips. The 3 PM picks stay graded.
+8. **Streak Board research view:** model chance next to Kalshi's price and the edge; last-15 bars with the line; minutes / ice time / touches trend; default sort = edge vs Kalshi (25+ pt edges and role flags last). NHL (ice time) and NFL (carries/targets) usage models: Dec log loss 0.674 vs 0.681 and 0.682 vs 0.686; NHL saves and NFL passing yards/TDs stay on the old blend.
+9. **Faster start:** one data batch instead of two in a row, headlines no longer hold up the scores, history.json (0.7 MB) loads only when a view needs it.
+10. **Season Tracker (football) on GitHub Actions:** `tracker_sync.py` reproduces the Claude task's NFL and NCAA rows (shadow run: 44 graded games, 0 cell differences). Shadow until next week's results also match. NFL / CFB pick models stay Claude tasks this season (see the Dec 12 chat).
+
 # Model upgrades: Dec 12, 2026
 
 From the "are the models the best they can be" review. Each change was backtested before it went live; the ones that didn't beat what was there are listed as off. Drive model scripts were not touched.
