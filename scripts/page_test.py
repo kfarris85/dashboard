@@ -1,0 +1,152 @@
+"""Nightly page test (workflow "Page Test"): opens the live Game Center and Streak Board in a headless browser,
+clicks through the main views, and fails (phone alert) on any JavaScript error, an empty view that should have
+games, or a data file that has gone stale.
+
+    python3 scripts/page_test.py [dashboard_url] [streak_board_url]
+
+ESPN blocks browser requests from GitHub's servers, so ESPN calls are fetched here and handed to the page
+(same as the Streak Board's track_snapshot.py). Prints one line per check; exit 1 if any check failed.
+"""
+import sys, json, time, urllib.request, datetime as dt
+from playwright.sync_api import sync_playwright
+
+GC = sys.argv[1] if len(sys.argv) > 1 else "https://kfarris85.github.io/dashboard/"
+SB = sys.argv[2] if len(sys.argv) > 2 else "https://kfarris85.github.io/streak-board/"
+NOW = dt.datetime.now(dt.timezone.utc)
+fails, notes = [], []
+
+
+def check(ok, msg):
+    print(("ok   " if ok else "FAIL ") + msg, flush=True)
+    if not ok:
+        fails.append(msg)
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (page test)"})
+    return urllib.request.urlopen(req, timeout=30).read()
+
+
+def espn(route):
+    try:
+        body, st = get(route.request.url), 200
+    except Exception as e:
+        body, st = str(e).encode(), getattr(e, "code", 502)
+    route.fulfill(status=st, body=body, headers={"access-control-allow-origin": "*", "content-type": "application/json"})
+
+
+def age_h(iso):
+    try:
+        t = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=dt.timezone.utc)
+        return (NOW - t).total_seconds() / 3600
+    except Exception:
+        return None
+
+
+# ---- 1. data files are fresh (hours) ----
+FRESH = [("picks.json", "updated", 30), ("model_eval.json", "updated", 48), ("lines.json", "updated", 3),
+         ("ufc.json", "updated", 30), ("history.json", "updated", 30)]
+for f, key, hrs in FRESH:
+    try:
+        d = json.loads(get(GC.split("?")[0] + "data/" + f + "?t=" + str(int(time.time()))))
+        a = age_h(d.get(key))
+        check(a is not None and a <= hrs, f"data/{f} updated {('%.1f h ago' % a) if a is not None else 'unknown'} (limit {hrs} h)")
+    except Exception as e:
+        check(False, f"data/{f} could not be read: {e}")
+
+# ---- 2. pages ----
+def in_season(lg):
+    m = NOW.month
+    return {"nfl": m in (9, 10, 11, 12, 1, 2), "cfb": m in (8, 9, 10, 11, 12, 1), "nba": m in (10, 11, 12, 1, 2, 3, 4, 5, 6),
+            "cbb": m in (11, 12, 1, 2, 3, 4), "nhl": m in (10, 11, 12, 1, 2, 3, 4, 5, 6), "mlb": m in (3, 4, 5, 6, 7, 8, 9, 10)}[lg]
+
+
+ESPN = {"nba": ("basketball/nba", ""), "cbb": ("basketball/mens-college-basketball", "groups=50&limit=400&"),
+        "nfl": ("football/nfl", None), "cfb": ("football/college-football", None), "nhl": ("hockey/nhl", ""), "mlb": ("baseball/mlb", "")}
+
+
+def espn_games(lg):
+    """How many games ESPN lists for the view the page opens on (today, or this week); None if ESPN can't be reached."""
+    path, q = ESPN[lg]
+    today = (NOW - dt.timedelta(hours=6)).strftime("%Y%m%d")   # Central date
+    url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard" + ("?" + (q or "") + "dates=" + today if q is not None else "")
+    try:
+        return len(json.loads(get(url)).get("events", []))
+    except Exception:
+        return None
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    # --- Game Center ---
+    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block")
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    pg.route("https://site.api.espn.com/**", espn)
+    pg.route("https://sports.core.api.espn.com/**", espn)
+    pg.goto(GC + ("&" if "?" in GC else "?") + "t=" + str(int(time.time())))
+    pg.wait_for_selector(".hm-sports", timeout=60000)
+    pg.wait_for_timeout(6000)
+    check(not errs, "Game Center Home loads without errors" + (f": {errs[0]}" if errs else ""))
+    check(pg.locator(".hm-sec").count() > 0, "Home shows its sections")
+
+    def open_view(l):
+        pg.evaluate("l=>{ const b=document.querySelector('[data-l=\"'+l+'\"]'); if(b) b.click(); }", l)
+
+    for lg in ("nba", "cbb", "nfl", "cfb", "nhl", "mlb"):
+        if not in_season(lg):
+            continue
+        errs.clear()
+        pg.evaluate("()=>{ const b=document.querySelector('.brand h1'); if(b) b.click(); }")   # back to Home, where the sport buttons are
+        pg.wait_for_timeout(800)
+        open_view(lg)
+        pg.wait_for_timeout(9000)
+        cards = pg.locator("article.game").count()
+        n = espn_games(lg)
+        check(not errs, f"{lg.upper()} page loads without errors" + (f": {errs[0]}" if errs else ""))
+        if n is None:
+            print(f"skip {lg.upper()} card count: ESPN could not be reached from the test runner")
+        else:
+            check(cards > 0 or n == 0, f"{lg.upper()} page shows {cards} game cards (ESPN lists {n})")
+        if cards:   # open the first card's details: the panel most of the page's code runs in
+            errs.clear()
+            pg.locator("article.game button.more").first.click()
+            pg.wait_for_timeout(2500)
+            check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
+    for view, name in (("hist", "Track record"), ("ufc", "UFC"), ("parlay", "Parlay builder")):
+        errs.clear()
+        pg.evaluate("()=>{ const b=document.querySelector('.brand h1'); if(b) b.click(); }")
+        pg.wait_for_timeout(800)
+        open_view(view)
+        pg.wait_for_timeout(7000)
+        check(not errs, f"{name} loads without errors" + (f": {errs[0]}" if errs else ""))
+    pg.close()
+
+    # --- Streak Board ---
+    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block")
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    pg.route("https://site.api.espn.com/**", espn)
+    pg.goto(SB + ("&" if "?" in SB else "?") + "t=" + str(int(time.time())))
+    try:
+        pg.wait_for_function("typeof S!=='undefined' && S.loadedAt", timeout=90000)
+        loaded = True
+    except Exception:
+        loaded = False
+    pg.wait_for_timeout(3000)
+    check(loaded, "Streak Board finishes loading")
+    check(not errs, "Streak Board loads without errors" + (f": {errs[0]}" if errs else ""))
+    if loaded:
+        n, pre, priced = pg.evaluate("[S.props.length, S.slate.filter(g=>g.state==='pre').length, S.props.filter(p=>p.price!=null).length]")
+        check(n > 0 or pre == 0, f"Streak Board has {n} props for {pre} upcoming games ({priced} with a Kalshi price)")
+        for h in ("#slate", "#value", "#record"):
+            errs.clear()
+            pg.evaluate("h=>{ location.hash=h; }", h)
+            pg.wait_for_timeout(3000)
+            check(not errs, f"Streak Board {h} loads without errors" + (f": {errs[0]}" if errs else ""))
+    b.close()
+
+print(f"\n{len(fails)} problem(s)" if fails else "\nall checks passed")
+sys.exit(1 if fails else 0)

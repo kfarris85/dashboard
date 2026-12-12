@@ -1,0 +1,30 @@
+name: Page Test
+# Nightly: opens the live Game Center and Streak Board in a headless browser, clicks through Home, each
+# in-season sport (and a game's details), Track record, UFC, Parlay builder and the Streak Board's tabs.
+# Fails with a phone alert on any JavaScript error, a sport page with no cards when ESPN has games, or a
+# stale data file (scripts/page_test.py). Read-only: commits nothing.
+on:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+    # clock: '13 2 * * *'    # 8:13 PM CT, when most games are live
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: page-test, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install headless browser
+        run: pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+      - name: Test the live pages
+        run: python3 scripts/page_test.py
+      - name: Phone alert if a check failed
+        if: failure()
+        run: |
+          curl -s -m 20 -H "Title: Dashboard page test failed" -H "Priority: high" -H "Tags: warning" \
+            -d "A page check failed. Open the run for which one: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/kfarris-models-47a9150568a2" || true
