@@ -32,7 +32,9 @@ CT, ET = ZoneInfo('America/Chicago'), ZoneInfo('America/New_York')
 NOW = datetime.now(CT)
 TODAY = NOW.date()
 Y1 = TODAY - timedelta(days=1)
-RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('am' if NOW.hour < 12 else 'pm')
+RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('am' if NOW.hour < 12 else 'late' if NOW.hour >= 17 else 'pm')
+# 'late' (Dec 12 2026, 5:47 PM CT): re-prices tonight's games that haven't tipped with the newest injury news and official
+# report, for display only (data/nba/late/<date>.json). The 3 PM picks stay the graded picks.
 SEASON = TODAY.year + 1 if TODAY.month >= 8 else TODAY.year
 LABEL = f'{SEASON - 1}-{str(SEASON)[2:]}'
 SUFFIX = ' early' if RUN == 'am' else ''
@@ -642,17 +644,55 @@ def phone_summary(sheet, L):
         log('ntfy failed:', e)
 
 
+def late_update(sheet, path):
+    """Display-only re-price: what changed since the 3 PM picks (late scratches, the newest official report)."""
+    old = {r['Game ID']: r for r in picks_for(TODAY) or []}
+    games, flips = {}, []
+    for s in sheet:
+        o = old.get(str(s['Game ID']))
+        win, was = float(s['Win %']), None
+        if o:
+            ow = float(o['Win %'])
+            was = {'winner': o['Probable Winner'], 'win': ow}
+            same = o['Probable Winner'] == s['Probable Winner']
+            moved = win - ow if same else win - (100 - ow)   # change in the 3 PM pick's chance, from its side
+            if not same:
+                flips.append(f"{s['Away']} @ {s['Home']}: now {s['Probable Winner']} {win:.0f}% (3 PM: {o['Probable Winner']} {ow:.0f}%)")
+        games[str(s['Game ID'])] = {'winner': s['Probable Winner'], 'win': win, 'proj': [s['Proj Away'], s['Proj Home']],
+                                    'spread_pick': s['Spread Pick'], 'why': s['Why'], 'was': was,
+                                    'moved': None if not o else round(moved, 1)}
+    upd = NOW.strftime('%Y-%m-%d %H:%M')
+    if SHADOW:
+        return log(f'[late] {len(games)} games re-priced; flips: {flips or "none"}')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump({'date': str(TODAY), 'updated': upd, 'notes': notes, 'games': games}, open(path, 'w'), indent=1)
+    big = [g for g in games.values() if g['moved'] is not None and abs(g['moved']) >= 5]
+    log(f'late update: {len(games)} games re-priced, {len(big)} moved 5+ pts, {len(flips)} flipped')
+    if flips:
+        topic = os.environ.get('NTFY_TOPIC')
+        if topic:
+            body = '\n'.join(flips) + '\nDisplay only: the 3 PM picks are still the graded picks.'
+            try:
+                urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode(),
+                                       headers={'Title': f'NBA late update: {len(flips)} pick(s) flipped', 'Tags': 'basketball'}), timeout=20)
+            except Exception as e:
+                notes.append(f'late alert not sent: {e}')
+
+
 def main():
     log(f'NBA model {LABEL} {TODAY} run={RUN} mode={"shadow" if SHADOW else "live"}')
     if not (TODAY.month >= 10 or TODAY.month <= 6):
         return log('offseason')
-    if not SHADOW and AUTO_RUN and \
+    late_path = os.path.join(OUT, 'late', f'{TODAY}.json')
+    if RUN == 'late' and AUTO_RUN and os.path.exists(late_path):
+        return log('late update already saved - nothing to do')
+    if RUN != 'late' and not SHADOW and AUTO_RUN and \
             os.path.exists(os.path.join(OUT, 'picks', f'{TODAY}{SUFFIX.replace(" ", "_")}.csv')):
         return log('picks for this run already saved - nothing to do')
     data, out = os.path.join(TMP, 'data'), os.path.join(TMP, 'out')
     os.makedirs(data); os.makedirs(out)
     L = None
-    if not SHADOW:
+    if not SHADOW and RUN != 'late':
         try:
             L = grade_all()
         except Exception as e:
@@ -735,6 +775,8 @@ def main():
                       'Formula Total': '' if f is None else f, 'Market Total': '' if m is None else m,
                       'Total Lean': ''})   # lean switched off Dec 11 2026: O/U 154-177 (46.5%), formula runs +2.3 over the
                                            # market and stayed 40-43% even with that bias removed. Formula Total still shows.
+    if RUN == 'late':
+        return late_update(sheet, late_path)
     if morning:
         captured = datetime.fromtimestamp(os.path.getmtime(os.path.join(data, 'sb_today.json')), CT).strftime('%Y-%m-%d %H:%M')
         am = clv_rows(sheet, captured, 'am')

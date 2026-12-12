@@ -214,6 +214,7 @@ a{color:var(--home)}
 .chip.loss{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .chip.push{border-color:var(--muted)}
 .meta{padding:6px 12px 10px;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.late-upd{margin:0 12px 6px;padding:6px 8px;border-radius:8px;background:var(--panel2,rgba(127,127,127,.08));font-size:12.5px} .late-upd.flip{border-left:3px solid var(--accent)}
 .lspark{display:inline-flex;align-items:center;gap:5px;white-space:nowrap} .lspark svg{overflow:visible} .lspark polyline{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
 .hm-plays .hm-pk{white-space:normal} .hm-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .hm-fold>summary::-webkit-details-marker{display:none} .hm-fold>summary h3{margin:0;font-size:inherit} .hm-fold>summary::after{content:'\25BE';color:var(--muted)} .hm-fold[open]>summary::after{content:'\25B4'}
@@ -1070,8 +1071,22 @@ function mlLineHTML(g,p){
 }
 function mlBadge(p){ return mlRec(p)&&mlRec(p).odds?'<span class="mv good" title="Real sportsbook line available in details">📡 Live line</span>':''; }
 /* ---------- data loads ---------- */
+// NBA late update (Dec 12 2026): the 5:47 PM CT re-price with the newest injury news. Display only; 3 PM picks stay graded.
+function loadNbaLate(){
+  if(S.league!=='nba'||(S.nbaLateAt&&Date.now()-S.nbaLateAt<5*60e3)) return; S.nbaLateAt=Date.now();
+  const d=new Date(), iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  fetch('data/nba/late/'+iso+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.games){ S.nbaLate=j; S.events.forEach(g=>repaint(g.id)); } }).catch(()=>{});
+}
+function lateHTML(g,p){
+  if(S.league!=='nba'||g.state!=='pre'||!S.nbaLate||!S.nbaLate.games) return '';
+  const L=S.nbaLate.games[g.id]; if(!L||!L.was) return '';
+  const flip=L.was.winner!==L.winner; if(!flip&&!(Math.abs(L.moved||0)>=2)) return '';
+  const hm=String(S.nbaLate.updated||'').slice(11,16).split(':'), t=hm.length===2?`${(+hm[0]%12)||12}:${hm[1]} ${+hm[0]>=12?'PM':'AM'}`:'', why=String(L.why||'').split(';').slice(0,2).join(';');
+  return `<div class="late-upd${flip?' flip':''}"><b>Update ${esc(t)}:</b> ${esc(L.winner)} ${Math.round(L.win)}% <span class="muted">(3 PM: ${esc(L.was.winner)} ${Math.round(L.was.win)}%)${why?' · '+esc(why):''} · display only, the 3 PM pick is graded</span></div>`;
+}
 async function loadBoard(){
   loadKalshi();   // refreshes at most every 3 min
+  loadNbaLate();
   if(!LEAGUES[S.league]) return;
   const tok=++S.token; const L=LEAGUES[S.league]; const q=new URLSearchParams(L.params||{});
   if(L.nav==='day'){ if(!S.date) S.date=ymd(new Date()); q.set('dates',S.date); }
@@ -1579,7 +1594,7 @@ function card(g){
   return `<article class="game s-${g.state}${top?' top':''}${val?' val':''}" data-id="${g.id}">
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-  ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}
+  ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}${lateHTML(g,p)}
   <div class="meta">${line?`<span>${esc(line)}</span>`:''}${lineSpark(g)}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
