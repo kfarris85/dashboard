@@ -9,6 +9,8 @@ on:
     # second skips itself once today's picks are saved (cbb_daily.py, scheduled runs only).
     # clock: '11 14 * 11,12,1,2,3,4 *'   # 8:11am CT
     # clock: '41 15 * 11,12,1,2,3,4 *'   # 9:41am CT backup   # 9:41am Central standard time (8:41 during daylight saving)
+    # Dec 12 2026: night-before run - prices tomorrow's slate against tonight's (opening) line, logs it and posts early ★.
+    # clock: '41 2 * 11,12,1,2,3,4 *'   # 8:41pm CT
   workflow_dispatch:
     inputs:
       mode:
@@ -16,6 +18,11 @@ on:
         type: choice
         options: [live, shadow]
         default: live
+      run:
+        description: 'auto (8 AM picks, or the night-before run after 7 PM CT), day, or eve (tomorrow at tonight''s line)'
+        type: choice
+        options: [auto, day, eve]
+        default: auto
 
 permissions:
   contents: write
@@ -44,6 +51,7 @@ jobs:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
         run: |
           flag=""; [ "${{ inputs.mode }}" = "shadow" ] && flag="--shadow"
+          run="${{ inputs.run }}"; [ "$run" = "eve" ] && flag="$flag --eve"; [ "$run" = "day" ] && flag="$flag --day"
           python3 -I scripts/cbb_daily.py . $flag || echo "CBB_FAILED=1" >> "$GITHUB_ENV"
       - name: Commit and push
         if: inputs.mode != 'shadow'

@@ -195,7 +195,7 @@ def scoreboard(d):
     return j, p
 
 
-def model_run(sbt, pt, p1, p2):
+def model_run(sbt, pt, p1, p2, day=None):
     pre = [e for e in sbt.get('events', []) if ((e.get('status') or {}).get('type') or {}).get('state') == 'pre']
     sc = os.path.join(TMP, 'scripts'); os.makedirs(sc)
     files = ls(SCRIPTS)
@@ -216,7 +216,7 @@ def model_run(sbt, pt, p1, p2):
         fetch_file(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb/schedules/parquet/mbb_schedule_{y}.parquet',
                    os.path.join(data, f'mbb_schedule_{y}.parquet'))
     out = os.path.join(TMP, 'out')
-    r = subprocess.run([sys.executable, '-I', os.path.join(sc, 'predict.py'), data, os.path.join(sc, 'params.json'), TODAY.isoformat(),
+    r = subprocess.run([sys.executable, '-I', os.path.join(sc, 'predict.py'), data, os.path.join(sc, 'params.json'), (day or TODAY).isoformat(),
                         pt, out, p1, p2], capture_output=True, text=True)
     log(r.stdout[-800:])
     if r.returncode:
@@ -268,7 +268,7 @@ CLV_COLS = ['league', 'season', 'game_key', 'game_date', 'kickoff_ct', 'away', '
 CLV_RES = CLV_COLS + ['close_source', 'side_spread_close', 'side_ml_close', 'side_novig_close', 'clv_pts', 'clv_prob', 'beat_close', 'final', 'side_result']
 
 
-def clv_rows(picks, captured):
+def clv_rows(picks, captured, run='am'):
     out = []
     for p in picks:
         sp = (p.get('Spread Pick') or '').strip()
@@ -281,7 +281,7 @@ def clv_rows(picks, captured):
         nvp = novig(ml_s, ml_o) if ml_s not in ('', None) and ml_o not in ('', None) else None
         ps, po = (float(p['Proj Home']), float(p['Proj Away'])) if home else (float(p['Proj Away']), float(p['Proj Home']))
         out.append({'league': 'NCAAB', 'season': LABEL, 'game_key': p['Game ID'], 'game_date': p['Date'], 'kickoff_ct': p['Tip (CT)'],
-                    'away': p['Away'], 'home': p['Home'], 'run': 'am', 'captured_at_ct': captured, 'line_source': 'ESPN scoreboard',
+                    'away': p['Away'], 'home': p['Home'], 'run': run, 'captured_at_ct': captured, 'line_source': 'ESPN scoreboard',
                     'model_pick': p['Probable Winner'], 'model_win_pct': p['Win %'], 'best_pick': p['Best Pick'], 'side': side,
                     'side_spread_at_pick': f'{n:g}', 'side_ml_at_pick': ml_s, 'side_novig_at_pick': '' if nvp is None else round(nvp * 100, 1),
                     'model_edge': round(ps - po + n, 1)})
@@ -413,7 +413,7 @@ def close_line(gid):
     return {'src': src, 'home': home, 'away': away, 'hs': hs, 'hml': hml, 'aml': aml}
 
 
-def grade_clv(L, F, captured_files):
+def grade_clv(L, F, captured_files, ledger=True):
     """captured_files: {date: rows} of CLV picks logs from the last 4 days without results yet."""
     out = {}
     for d, rows in captured_files.items():
@@ -446,7 +446,7 @@ def grade_clv(L, F, captured_files):
                 x['beat_close'] = '✓' if clv > 0 else '=' if clv == 0 else '✗'
             res.append(x)
         title = f'NCAAB CLV Results ({d}) data.csv'
-        if title not in L['clv']['files']:
+        if ledger and title not in L['clv']['files']:
             for x in res:
                 if x.get('clv_pts') in (None, ''):
                     continue
@@ -588,8 +588,55 @@ def totals(sbt, picks):
         warnings.append(f'totals model failed, no total leans today: {e}')
 
 
+# ================= night-before run (Dec 12 2026) =================
+EVE = '--eve' in sys.argv or ('--day' not in sys.argv and AUTO_RUN and NOW.hour >= 19)
+
+
+def eve():
+    """8:41 PM CT: price TOMORROW's slate against the line ESPN shows tonight (usually the opener), log it to
+    data/cbb/clv_eve/ (graded at the close by the morning run) and save tomorrow's early ★ (same gap rule) to
+    data/cbb/early/<date>.json. The college model's line moves toward its side 57% of the time by the 8 AM
+    pick, so the night-before number is where any edge would be largest. Publishes no picks file."""
+    D = TODAY + timedelta(days=1)
+    path = os.path.join(OUT, 'clv_eve', f'picks_{D}.csv')
+    if AUTO_RUN and os.path.exists(path):
+        return log(f'night-before log for {D} already saved - nothing to do')
+    captured = NOW.strftime('%Y-%m-%d %H:%M')
+    sbt, pt = scoreboard(D)
+    _, p1 = scoreboard(TODAY)
+    _, p2 = scoreboard(Y1)
+    res = model_run(sbt, pt, p1, p2, day=D)
+    if not res:
+        return log(f'no games on {D}')
+    picks = res[0]
+    rows = clv_rows(picks, captured, run='eve')
+    log(f'night-before: {len(picks)} games on {D}, {len(rows)} with a line tonight')
+    if SHADOW:
+        return
+    write_csv(path, rows, CLV_COLS)
+    ev = ML.load_eval(os.path.join(REPO, 'data'))
+    games = [{'away': p['Away'], 'home': p['Home'], 'win': p['Win %'], 'vegas': p['Vegas Win % (pick)'], 'line': p['Line'],
+              'spreadPick': p['Spread Pick'], 'proj': [p['Proj Away'], p['Proj Home']], '_p': p} for p in picks]
+    ML.apply('cbb', games, ev)
+    early = [{'id': g['_p']['Game ID'], 'date': D.isoformat(), 'tip': g['_p']['Tip (CT)'], 'away': g['away'], 'home': g['home'],
+              'side': g['value']['side'], 'gap': g['value']['gap'], 'line': g['line'], 'status': g['value']['status'], 'captured': captured}
+             for g in games if g.get('best')]
+    os.makedirs(os.path.join(OUT, 'early'), exist_ok=True)
+    json.dump({'date': D.isoformat(), 'captured': captured, 'games': early}, open(os.path.join(OUT, 'early', f'{D}.json'), 'w'), indent=1)
+    log(f'early ★ for {D}: {len(early)}')
+    if early:
+        rule = (ev.get('rules') or {}).get('cbb')
+        lines = [f"{g['tip']} · {g['away']} @ {g['home']} → ★ **{g['side']}** · model {g['gap']} pts off tonight's line" for g in sorted(early, key=lambda g: -g['gap'])[:12]]
+        if rule:
+            lines.append(f"Same rule as the morning ★ ({rule['gap_min']}+ pts off the line, {rule['status']}); graded at tonight's number.")
+        ntfy(f"College hoops — early ★ for {D.strftime('%a %b %-d')}: {len(early)}",
+             '\n'.join(lines) + "\nLines can move by morning; the 8 AM picks may differ. Statistical model, not betting advice.", tags='basketball')
+
+
 # ================= run =================
 def main():
+    if EVE:
+        return eve()
     if not (TODAY.month >= 11 or TODAY.month <= 3 or (TODAY.month == 4 and TODAY.day <= 10)):
         return log('offseason')
     if AUTO_RUN and os.path.exists(os.path.join(OUT, 'picks', f'{TODAY}.csv')):
@@ -666,15 +713,24 @@ def main():
         f = newest(clv_drive, lambda n: n == f'NCAAB CLV Picks ({d}) data.csv')
         if f:
             pending[d] = read_csv_bytes(dl(f))
+    pend_eve = {}   # night-before logs (data/cbb/clv_eve/), graded the same way but kept out of the CLV ledger
+    for k in range(1, 5):
+        d = (TODAY - timedelta(days=k)).isoformat()
+        pe = os.path.join(OUT, 'clv_eve', f'picks_{d}.csv')
+        if os.path.exists(pe) and not os.path.exists(os.path.join(OUT, 'clv_eve', f'results_{d}.csv')):
+            pend_eve[d] = list(csv.DictReader(open(pe)))
     # older slates' finals for CLV grading
-    extra = [os.path.join(TMP, f'sb_{d}.json') for d in pending if d not in (Y1.isoformat(), Y2.isoformat())]
-    for d in pending:
+    extra = [os.path.join(TMP, f'sb_{d}.json') for d in set(pending) | set(pend_eve) if d not in (Y1.isoformat(), Y2.isoformat())]
+    for d in set(pending) | set(pend_eve):
         if d not in (Y1.isoformat(), Y2.isoformat()):
             scoreboard(date.fromisoformat(d))
     F2 = finals(p1, p2, *[x for x in extra if os.path.exists(x)])
     clv_done = grade_clv(L, F2, pending)
     for d, rs in clv_done.items():
         write_csv(os.path.join(OUT, 'clv', f'results_{d}.csv'), rs, CLV_RES)
+    for d, rs in grade_clv(L, F2, pend_eve, ledger=False).items():
+        write_csv(os.path.join(OUT, 'clv_eve', f'results_{d}.csv'), rs, CLV_RES)
+        log(f"graded night-before log {d}: {sum(r['side_result'] == '✓' for r in rs)}-{sum(r['side_result'] == '✗' for r in rs)} at tonight's line")
     L.pop('_lastday', None)
     json.dump(L, open(os.path.join(OUT, 'record.json'), 'w'), ensure_ascii=False, indent=1)
     try:

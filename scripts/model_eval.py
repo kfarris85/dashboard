@@ -125,6 +125,25 @@ for lg, d in (('NCAAB', 'cbb'), ('NBA', 'nba')):
             except (ValueError, KeyError):
                 pass
 
+# Dec 12 2026: earlier-line logs graded the same way - NBA ~10 AM (clv_am), college hoops the night before (clv_eve).
+early = {}
+for lg, d, sub, label in (('cbb', 'cbb', 'clv_eve', 'night before (~8:40 PM)'), ('nba', 'nba', 'clv_am', 'morning (~10 AM)')):
+    R = []
+    for f in sorted(glob.glob(os.path.join(DATA, d, sub, 'results_*.csv'))):
+        for r in csv.DictReader(open(f, encoding='utf-8')):
+            try:
+                R.append(dict(gap=float(r['model_edge']), res=r.get('side_result', ''), beat=r.get('beat_close', ''),
+                              clv=float(r['clv_pts']) if r.get('clv_pts') not in ('', None) else None))
+            except (ValueError, KeyError):
+                pass
+    if R:
+        early[lg] = {'line': label, 'n': len(R),
+                     'ats': ats_stats(sum(x['res'] == '✓' for x in R), sum(x['res'] == '✗' for x in R)),
+                     'clv': clv_stats(sum(x['beat'] == '✓' for x in R), sum(x['beat'] == '✗' for x in R),
+                                      sum(x['beat'] not in ('✓', '✗') for x in R), [x['clv'] for x in R if x['clv'] is not None]),
+                     'by_gap': {str(t): ats_stats(sum(x['res'] == '✓' for x in R if x['gap'] >= t), sum(x['res'] == '✗' for x in R if x['gap'] >= t))
+                                for t in GAP_STEPS}}
+
 out = {'updated': datetime.now(ZoneInfo('America/Chicago')).isoformat(timespec='seconds'), 'break_even': round(100 * BE, 2),
        'how': 'Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model '
               'that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than '
@@ -193,6 +212,8 @@ for lg in LGS:
                 break
         if rule:
             out['rules'][DASH[lg]] = rule
+    if DASH[lg] in early:
+        e['early_line'] = early[DASH[lg]]
     b = BT.get(DASH[lg])
     if b and b.get('ats'):
         e['backtest'] = {'games': b['games'], 'seasons': b.get('seasons'), 'line': b.get('line'), 'ats': ats_stats(b['ats']['w'], b['ats']['l']),

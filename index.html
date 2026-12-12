@@ -2318,9 +2318,10 @@ function marketCardHTML(){
     const mv=c&&c.beat_pct!=null?`line moved toward pick <b class="${c.z>=1.96?'good':''}">${c.beat_pct}%</b> (${c.beat}–${c.lost})`:'';
     const tl=e.totals?` · total leans since Dec 12: ${e.totals.w}–${e.totals.l}`:'';
     const verdict=r?`<b class="good">★ ${r.gap_min}+ pts off the line: ${r.ats.w}–${r.ats.l} ATS (${r.status})</b>${r.past?` <span class="muted">· past seasons, ${r.past.gap_min}+ pt gap at the close: ${r.past.pct}% (${r.past.w+r.past.l} games)</span>`:''}`:(c&&c.z>=1.96?'Line moves its way, but no ATS edge yet':'<span class="muted">Market-level: no edge shown yet</span>');
+    const el=e.early_line&&e.early_line.ats?(x=>`<div class="muted">Earlier line, ${esc(x.line)}: ATS ${x.ats.w}–${x.ats.l} (${x.ats.pct}%)${x.clv&&x.clv.beat_pct!=null?` · moved toward pick ${x.clv.beat_pct}%`:''}${x.by_gap&&x.by_gap['5']?` · 5+ pt gap ${x.by_gap['5'].w}–${x.by_gap['5'].l}`:''}</div>`)(e.early_line):'';
     const bt=e.backtest&&e.backtest.ats?`<div class="muted">Past seasons (walk-forward, ${esc(e.backtest.line||'close')}): ATS ${e.backtest.ats.pct}% over ${e.backtest.games.toLocaleString()} games${e.backtest.su_model!=null?` · right ${e.backtest.su_model}% vs Vegas fav ${e.backtest.su_vegas}%`:''}</div>`:'';
     return `<div class="mk-row"><div><b>${esc(HLG[k]||k.toUpperCase())}</b> <span class="muted">· ${e.n} games · right ${fmt(e.acc_model,1)}% vs Vegas fav ${fmt(e.acc_market,1)}%</span></div>
-      <div class="muted">Win % ${prob}${ats?' · '+ats:''}${mv?' · '+mv:''}${tl}</div>${bt}<div>${verdict}</div></div>`; };
+      <div class="muted">Win % ${prob}${ats?' · '+ats:''}${mv?' · '+mv:''}${tl}</div>${el}${bt}<div>${verdict}</div></div>`; };
   const op=S.histOpen&&S.histOpen.mkt===false?'':' open';
   return `<details class="panel hdeet" data-hs="mkt"${op}><summary><div><h3>Model vs market</h3><p class="sub">The real scorecard. Break-even against the spread is ${E.break_even}%.</p></div></summary><div class="dbody">
     <div class="mk-list">${order.map(row).join('')}</div>
@@ -4661,6 +4662,8 @@ function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo
 S.home=S.home||{ev:{},news:{},t:0};
 async function loadHome(force){
   if(!S.pgOdds||Date.now()-(S.pgHomeAt||0)>10*60e3){ S.pgHomeAt=Date.now(); fetch('data/pga/odds.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(o=>{ if(o){ S.pgOdds=o; if(S.league==='home') renderHome(); } }).catch(()=>{}); }
+  if(!S.earlyAt||Date.now()-S.earlyAt>10*60e3){ S.earlyAt=Date.now(); const dd=[0,1].map(k=>{ const d=new Date(); d.setDate(d.getDate()+k); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); });   // college hoops early ★ (night-before line)
+    Promise.all(dd.map(d=>fetch('data/cbb/early/'+d+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(a=>{ S.early=a.filter(Boolean); if(S.league==='home') renderHome(); }); }
   if(!S.ufc&&!S.ufHomeTry){ S.ufHomeTry=true; fetch('data/ufc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(u=>{ if(u&&u.events&&!S.ufc){ S.ufc=u; if(S.league==='home') renderHome(); } }).catch(()=>{}); }   // UFC ★ in Today's plays
   if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<60000){ if(S.league==='home') renderHome(); return; }
   S.homeFlight=true; const tok=S.token; if(!S.home.t&&S.league==='home') renderHome();
@@ -4698,7 +4701,10 @@ function todaysPlays(todays){
       out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>★ ${esc(p.value.side)}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Model ${p.value.gap} pts off the line · ${rec}</span></span><span class="hm-r">${res}</span></button>`}); }
     if(lg==='cbb'&&p.lean&&p.total&&p.fTotal!=null&&Math.abs(p.fTotal-p.total)>=6){ const d=Math.abs(p.fTotal-p.total).toFixed(1), ou=r&&r.ou;
       out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(p.lean)} ${p.total}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Pace model ${p.fTotal}, ${d} pts off the total · testing</span></span><span class="hm-r">${ou?`<span class="hm-tag ${ou==='W'?'good':ou==='L'?'bad':''}">${ou==='W'?'✓':ou==='L'?'✗':'push'}</span>`:''}</span></button>`}); } }
-  const today=ymd(new Date());
+  const today=ymd(new Date()), have=new Set(todays.filter(x=>x.p&&x.p.best&&x.p.value).map(x=>String(x.g.id)));
+  for(const f of (S.early||[])) for(const g of f.games||[]){ if(have.has(String(g.id))) continue;   // the 8 AM ★ already covers it
+    const d=new Date(g.date+'T12:00:00'), tm=g.date===today.slice(0,4)+'-'+today.slice(4,6)+'-'+today.slice(6)?g.tip:d.toLocaleDateString([], {weekday:'short'})+' '+g.tip;
+    out.push({t:new Date(g.date+'T'+(/PM/i.test(g.tip)?'20':'12')+':00:00'),h:`<button class="hm-row" type="button" data-hgo="cbb|${g.id}|${g.date.replace(/-/g,'')}"><span class="hm-lg">${esc(HLG.cbb)}</span><span class="hm-m"><b>★ ${esc(g.side)}</b> <span class="muted">${esc(g.away)} @ ${esc(g.home)} · ${esc(tm)}</span><span class="hm-pk">Early ★: model ${g.gap} pts off the night-before line (${esc(g.line)}) · testing</span></span><span class="hm-r"><span class="hm-tag">early</span></span></button>`}); }
   for(const e of ((S.ufc&&S.ufc.events)||[])) for(const f of e.fights||[]){ const P=f.locked&&f.locked.pick?Object.assign({},f,f.locked):f;
     if(!P.best||!(P.v>=2)||ymd(new Date(e.date))!==today) continue;
     out.push({t:new Date(e.date),h:`<button class="hm-row" type="button" data-l="ufc"><span class="hm-lg">UFC</span><span class="hm-m"><b>★ ${esc(P.pick)}</b> <span class="muted">${esc(f.a.name.split(' ').pop())} vs ${esc(f.b.name.split(' ').pop())}</span><span class="hm-pk">${Math.round(P.win)}% vs line ${Math.round(P.vegas)}% · rule testing</span></span><span class="hm-r"></span></button>`}); }
