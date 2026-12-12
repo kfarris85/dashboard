@@ -85,6 +85,7 @@ def zone_roi(X, vig=0.045):
 
 
 # ---------- load graded games ----------
+TOT_START = '2026-12-12'   # leans before this came from the old totals formulas (switched off Dec 11)
 rows = []
 H = json.load(open(os.path.join(DATA, 'history.json')))['rows']
 for r in H:
@@ -92,7 +93,8 @@ for r in H:
         continue
     rows.append(dict(lg=r['lg'], date=r['date'], pm=float(r['win']) / 100, pv=float(r['vegas']) / 100,
                      y=1 if r['result'] == '✓' else 0, best=bool(r.get('bestOld', r.get('best'))),
-                     ats=r.get('ats'), clv=r.get('clv'), beat=r.get('beat')))
+                     ats=r.get('ats'), clv=r.get('clv'), beat=r.get('beat'),
+                     ou=r.get('ou') if r.get('lean') and r['date'] >= TOT_START else None))
 for f in sorted(glob.glob(os.path.join(DATA, 'nhl', 'results', '*.csv'))):
     for r in csv.DictReader(open(f, encoding='utf-8')):
         if r.get('Result') in ('✓', '✗') and r.get('Vegas %') and r.get('Win %'):
@@ -148,6 +150,9 @@ for lg in LGS:
     if c:
         e['clv'] = clv_stats(sum(x['beat'] == '✓' for x in c), sum(x['beat'] == '✗' for x in c),
                              sum(x['beat'] not in ('✓', '✗') for x in c), [float(x['clv']) for x in c])
+    t = [x for x in X if x.get('ou') in ('✓', '✗')]   # total leans from the pace model (CBB, testing since Dec 12)
+    if t:
+        e['totals'] = dict(ats_stats(sum(x['ou'] == '✓' for x in t), sum(x['ou'] == '✗' for x in t)), since=TOT_START)
     e['zones'] = {'favorite_80': zone_roi([x for x in X if x['pm'] >= 0.8 and x['pv'] >= x['pm'] - 0.10]),
                   'dog_40_50': zone_roi([x for x in X if 0.40 <= x['pv'] < 0.50]),
                   'disagrees': zone_roi([x for x in X if x['pv'] < 0.50])}

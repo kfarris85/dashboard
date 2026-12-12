@@ -28,6 +28,7 @@ import sys, os, re, io, csv, json, math, time, hashlib, subprocess, tempfile, ur
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import totals_model as TM   # Dec 12 2026: pace x efficiency game totals
 import market_layer as ML   # Dec 12 2026: ★ = value pick (model-vs-line gap rule from data/model_eval.json)
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
@@ -562,6 +563,31 @@ def tracker_upsert(results_by_day, clv_by_day):
     return len(appends), len(updates)
 
 
+# ================= totals =================
+def totals(sbt, picks):
+    for p in picks:
+        p['Total Lean'] = ''
+    try:
+        ids = {}
+        for e in sbt.get('events', []):
+            cs = {c.get('homeAway'): (c.get('team') or {}).get('id') for c in (e.get('competitions') or [{}])[0].get('competitors', [])}
+            if cs.get('home') and cs.get('away'):
+                ids[str(e['id'])] = (str(cs['home']), str(cs['away']))
+        prm = TM.P['mbb']
+        F = TM.fit(TM.load('mbb', SEASON, TMP), TODAY.isoformat(), **prm)
+        n = 0
+        for p in picks:
+            t = TM.total(F, *ids[str(p['Game ID'])]) if F and str(p['Game ID']) in ids else None
+            if t is None:
+                continue
+            p['Model Total'] = f'{t:.1f}'
+            p['Total Lean'] = TM.lean(t, num(p.get('Market Total')), prm['gap'])
+            n += p['Total Lean'] != ''
+        log(f'totals: pace model on {sum(str(p["Game ID"]) in ids for p in picks)} games, {n} leans (6+ pts off the total)')
+    except Exception as e:   # no leans today rather than no picks
+        warnings.append(f'totals model failed, no total leans today: {e}')
+
+
 # ================= run =================
 def main():
     if not (TODAY.month >= 11 or TODAY.month <= 3 or (TODAY.month == 4 and TODAY.day <= 10)):
@@ -595,8 +621,9 @@ def main():
     best = []
     if res:
         picks, power, out = res
-        for p in picks:   # Totals: lean switched off Dec 11 2026. Season O/U 684-690 (49.8%); even after removing the model's
-            p['Total Lean'] = ''   # +1.7-pt Over bias it stayed ~51% at every gap size. Model Total still shows, ungraded.
+        # Totals (Dec 12 2026): the Drive model's total leaned 684-690 (49.8%), so its leans stay off. Model Total is now the
+        # pace x efficiency total (scripts/totals_model.py); lean only when it is 6+ pts off the market total (testing rule).
+        totals(sbt, picks)
         cols = list(picks[0].keys()) if picks else []
         write_csv(os.path.join(OUT, 'picks', f'{TODAY}.csv'), picks, cols)
         write_csv(os.path.join(OUT, 'power', f'{TODAY}.csv'), power, list(power[0].keys()))

@@ -1625,8 +1625,8 @@ function infoATSHTML(g,p){
   const rows=[];
   if(p.spreadPick) rows.push(`<li>Spread side: <b>${esc(p.spreadPick)}</b>${res(r.ats)}</li>`);
   if(p.lean&&p.total){ const m=lineMove(g,p); const mv=g.state!=='post'&&m.total&&Math.abs(m.total.toward)>=2?` <span class="muted">· total moved ${Math.abs(m.total.toward)} ${m.total.toward>0?'toward':'against'} it (${m.total.then} \u2192 ${m.total.now})</span>`:'';
-    rows.push(`<li>Total lean: <b>${esc(p.lean)} ${p.total}</b>${wxNote(p)}${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}${res(r.tot)}${mv}</li>`); }
-  return `<div class="ats-info"><h4>Spread &amp; total \u00b7 info only</h4><ul>${rows.join('')}</ul><p class="sub">Not a pick: every model ran about 48\u201350% against the spread and showed no totals edge in multi-season backtests (52.4% breaks even). The line-movement note on the card is the better read.</p></div>`;
+    rows.push(`<li>Total lean: <b>${esc(p.lean)} ${p.total}</b>${p.fTotal!=null?` <span class="muted">· model ${p.fTotal}, testing</span>`:''}${wxNote(p)}${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}${res(r.tot)}${mv}</li>`); }
+  return `<div class="ats-info"><h4>Spread &amp; total \u00b7 info only</h4><ul>${rows.join('')}</ul><p class="sub">Not a pick: every model ran about 48\u201350% against the spread (52.4% breaks even). A college total lean shows only when the pace model is 6+ pts off the number \u2014 a testing rule, 151\u2013104 in this season\u2019s backtest. The line-movement note on the card is the better read.</p></div>`;
 }
 function modelDetailHTML(g,p){
   const parts=[];
@@ -2298,9 +2298,10 @@ function marketCardHTML(){
     const prob=e.logloss_model<=e.logloss_market?'<span class="good">better than the market</span>':'<span class="bad">worse than the market</span>';
     const ats=a?`ATS ${a.w}–${a.l} (${a.pct}%)`:'';
     const mv=c&&c.beat_pct!=null?`line moved toward pick <b class="${c.z>=1.96?'good':''}">${c.beat_pct}%</b> (${c.beat}–${c.lost})`:'';
+    const tl=e.totals?` · total leans (testing) ${e.totals.w}–${e.totals.l}`:'';
     const verdict=r?`<b class="good">★ ${r.gap_min}+ pts off the line: ${r.ats.w}–${r.ats.l} ATS (${r.status})</b>`:(c&&c.z>=1.96?'Line moves its way, but no ATS edge yet':'<span class="muted">Market-level: no edge shown yet</span>');
     return `<div class="mk-row"><div><b>${esc(HLG[k]||k.toUpperCase())}</b> <span class="muted">· ${e.n} games · right ${fmt(e.acc_model,1)}% vs Vegas fav ${fmt(e.acc_market,1)}%</span></div>
-      <div class="muted">Win % ${prob}${ats?' · '+ats:''}${mv?' · '+mv:''}</div><div>${verdict}</div></div>`; };
+      <div class="muted">Win % ${prob}${ats?' · '+ats:''}${mv?' · '+mv:''}${tl}</div><div>${verdict}</div></div>`; };
   const op=S.histOpen&&S.histOpen.mkt===false?'':' open';
   return `<details class="panel hdeet" data-hs="mkt"${op}><summary><div><h3>Model vs market</h3><p class="sub">The real scorecard. Break-even against the spread is ${E.break_even}%.</p></div></summary><div class="dbody">
     <div class="mk-list">${order.map(row).join('')}</div>
