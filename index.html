@@ -108,6 +108,21 @@ a{color:var(--home)}
   #menubtn .hb{display:none}
   #menubtn{pointer-events:none;border-color:transparent;background:transparent;padding-left:0}
 }
+.nx-sbshow{display:none;place-items:center;flex:none;width:38px;height:38px;margin-right:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.nx-sbshow svg{width:20px;height:20px}.nx-sbshow:hover{border-color:var(--muted)}
+.nx-sbh{display:none;align-items:center;gap:8px;width:100%;min-height:34px;margin:0 0 10px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:600 12.5px var(--f-body);cursor:pointer}
+.nx-sbh:hover{color:var(--ink);background:var(--nx-hi)}.nx-sbh svg{width:16px;height:16px;flex:none}.nx-sbh kbd{margin-left:auto;font:600 10.5px var(--f-mono);opacity:.7}
+/* Dec 13 2026 (Kyle): hide the desktop sidebar. html.sbh turns it back into the slide-in drawer (hamburger + scrim). */
+@media(min-width:1000px){
+  html.sbh body{padding-left:0}
+  html.sbh .bar #tabs[hidden],html.nx.sbh .bar #tabs[hidden]{display:none!important}
+  html.sbh .bar #tabs:not([hidden]){box-shadow:8px 0 28px rgba(0,0,0,.35)}
+  html.sbh #scrim:not([hidden]){display:block}
+  html.sbh #menubtn{pointer-events:auto;border-color:var(--line);background:var(--panel);padding-left:10px}
+  html.sbh #menubtn .hb,html.nx.sbh #menubtn .hb{display:grid!important}
+  html.sbh .nx-sbshow{display:grid}
+  html.sbh .brand .ttl{margin-right:auto}
+  .nx-sbh{display:flex!important}
+}
 #tabs .mgrp em{font:500 11px/1 var(--f-body,system-ui);text-transform:none;letter-spacing:0;font-style:normal;opacity:.8}
 
 .nav{display:flex;align-items:center;gap:6px}
@@ -1671,6 +1686,7 @@ html.nx .nxlg{display:none!important}
 <div class="top">
   <div class="wrap">
     <div class="brand">
+      <button id="sbshow" class="nx-sbshow" type="button" data-sbh="1" aria-label="Show the menu" title="Show the menu ( [ )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6 H20 M4 12 H20 M4 18 H20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <div class="ttl"><h1>Model <span>Game Center</span></h1><span id="upd" class="updt">Loading…</span></div>
       <div class="upd"><button id="refresh" type="button" aria-label="Refresh" title="Refresh">↻</button><button id="qbtn" type="button" aria-label="Search players or teams" aria-expanded="false" title="Search">Search</button></div>
     </div>
@@ -1713,7 +1729,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx27';
+const BUILD='2026-12-13-nx28';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -2921,6 +2937,11 @@ function curLabel(){
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; const sc=$('scrim'); if(sc) sc.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
+/* Dec 13 2026: desktop sidebar hide / pin (button at the top of the menu, or the [ key) */
+if(store.get('sbh')==='1') document.documentElement.classList.add('sbh');
+function sbhToggle(){ const on=!document.documentElement.classList.contains('sbh'); document.documentElement.classList.toggle('sbh',on); store.set('sbh',on?'1':'0'); setMenu(false); const m=$('tabs'); if(m&&typeof nxMenuHTML==='function'&&NX) m.innerHTML=nxMenuHTML(); }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-sbh]')){ e.preventDefault(); sbhToggle(); } },true);
+document.addEventListener('keydown',e=>{ if(e.key!=='['||e.ctrlKey||e.metaKey||e.altKey||window.innerWidth<1000) return; const a=document.activeElement; if(a&&(/^(input|textarea|select)$/i.test(a.tagName)||a.isContentEditable)) return; sbhToggle(); });
 document.addEventListener('click',e=>{
   if(e.target.closest('#menubtn')){ setMenu($('tabs').hidden); return; }
   if(!$('tabs').hidden&&!e.target.closest('#tabs')) setMenu(false);
@@ -7170,7 +7191,9 @@ function nxMenuHTML(){
   const tag=t=>`<span class="nx-tag">${t}</span>`, ic=k=>`<span class="nx-ic">${NXI[k]}</span>`, blank='<span class="nx-ic"></span>';
   const mvN=S.mv?S.mv.length:0, th=nxTheme(), arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season',heatIcon(k))).join('');
-  return `<div class="nx-sw"><span class="on">Game Center</span><a href="${SB_URL}">Streak Board</a></div>`
+  const sbh=document.documentElement.classList.contains('sbh');
+  return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
+    +`<div class="nx-sw"><span class="on">Game Center</span><a href="${SB_URL}">Streak Board</a></div>`
     +it('home',ic('home'),'Home','')
     +it('mv',ic('mv'),'Multiview','',mvN?`<span class="nx-n">${mvN}</span>`:'')
     +it('arena',ic('arena'),'Arena','',arN?`<span class="nx-n lv" title="${arN} live">${arN}</span>`:'')

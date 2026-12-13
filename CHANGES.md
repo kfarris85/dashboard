@@ -362,3 +362,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Last play on one or two lines; footer with TV, weather (from ESPN, or Indoors) and the model pick chip. Tap still expands the full card.
 - Cards view gets the field / diamond + last play under the teams (keeps its existing win % bar).
 - norm() now keeps ESPN's scoreboard weather. sw cache gc-v1151.
+
+## 2026-12-13 nx28 — hide the desktop sidebar
+- "Hide menu" button at the top of the desktop sidebar (or press [ ). The page goes full width and a ☰ button appears left of the title to bring the sidebar back. Remembered per browser (mgc_sbh). Phone unchanged. sw cache gc-v1152.
