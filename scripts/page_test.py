@@ -81,7 +81,7 @@ def espn_games(lg):
 with sync_playwright() as p:
     b = p.chromium.launch()
     # --- Game Center ---
-    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block")
+    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block", timezone_id="America/Chicago")   # Kyle's clock: the runner is UTC, which flips to tomorrow's slate at 6 PM CT
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     pg.route("https://site.api.espn.com/**", espn)
@@ -125,7 +125,7 @@ with sync_playwright() as p:
     pg.close()
 
     # --- Streak Board ---
-    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block")
+    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block", timezone_id="America/Chicago")   # Kyle's clock: the runner is UTC, which flips to tomorrow's slate at 6 PM CT
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     pg.route("https://site.api.espn.com/**", espn)
