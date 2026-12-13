@@ -1,0 +1,65 @@
+name: Second Opinion + Bowl Watch
+
+# Dec 12 2026.
+#  * Second opinion: captures ESPN's pregame win % (BPI / FPI) for every ★ value pick and ✓ best pick,
+#    then grades "ESPN agrees" vs "ESPN disagrees" (data/bpi/). Display only.
+#  * Bowl watch (December and January): ESPN headlines about opt-outs, the transfer portal, coaching
+#    changes and injuries for every bowl / playoff team (data/cfb/bowl_watch.json).
+on:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+    # clock: '33 16 * * *'   # 10:33 AM CT, after the morning picks (most noon games still to come)
+    # clock: '33 22 * * *'   # 4:33 PM CT
+    # clock: '33 0 * * *'    # 6:33 PM CT, right before the evening slate
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Also look up finished NBA / college hoops picks from the last N days (0 = no)'
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Second opinion (ESPN BPI / FPI)
+        run: |
+          bf="${{ inputs.backfill }}"; flag=""; [ -n "$bf" ] && [ "$bf" != "0" ] && flag="--backfill $bf"
+          python3 -I scripts/bpi_watch.py . $flag || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"
+      - name: Bowl watch (December - January)
+        run: |
+          m=$(TZ=America/Chicago date +%-m)
+          if [ "$m" = "12" ] || [ "$m" = "1" ]; then python3 -I scripts/bowl_watch.py . || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"; else echo "not bowl season"; fi
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/bpi data/cfb/bowl_watch.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Second opinion + bowl watch ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
+      - name: Fail the run if a step failed (GitHub emails you)
+        if: env.WATCH_FAILED == '1'
+        run: exit 1
+      - name: Phone alert if this run failed
+        if: failure()
+        run: |
+          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
+            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/kfarris-models-47a9150568a2" || true
