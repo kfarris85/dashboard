@@ -1,3 +1,9 @@
+# New design preview, round 2: Dec 13, 2026
+
+1. **Home is highlights only:** featured game + its Streak Board props, Live now (swipe), Sports (one tap to each sport's full slate, with live/remaining counts), My teams, Today's plays, Line moving toward the model, Longest prop streaks, Saved props. Every game now lives on its sport's page.
+2. **Every page in the new look:** sport cards, Today's best, Multiview, tools, Season odds, Brackets, Track record, My bets, System status, UFC, PGA get the same type (no all-caps headings), cards and spacing.
+3. **Phone first:** league tabs sit above the week/date row; the score ticker is hidden on phones (scores are in the page); tighter header and cards; bigger tap targets; featured stats shortened (MIA +17.5, 59% to cover). Streak Board: filters fold behind "Filters & sort", ticker hidden, compact hero.
+
 # New design preview (soft launch): Dec 13, 2026
 
 Open either site with `?new=1` to turn it on for that browser (both sites share the switch), `?new=0` or the link at the bottom of the menu to go back. With it off, nothing changes. Kyle approved the "blend" mockup: sidebar menu from Midnight Pro, page layout from Graphite Signal.

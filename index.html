@@ -1060,6 +1060,85 @@ html.nx #menubtn{display:none}
 .nx-x h3{margin:0 0 6px;font:700 14px/1.2 var(--f-display)}
 .nx-xr{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px/1.2 var(--f-body);text-align:left;text-decoration:none;cursor:pointer}
 .nx-xr .s{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+/* Dec 13 2026 (v2): Home = highlights; every other page gets the same type and cards; phone first */
+.nx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.nx-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.nx-card .nx-sh{margin-bottom:6px}
+.nx-card h2,.nxh section>.nx-sh h2{font-size:16px}
+.nx-mu{color:var(--muted);font-size:13.5px;margin:6px 0}
+.nx-ls{display:flex;flex-direction:column}
+.nx-li{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.nx-li:last-child{border-bottom:0}
+.nx-li .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.nx-li .m b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-li .m span,.nx-li .r span{font-size:12.5px;color:var(--muted)}
+.nx-li .r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.nx-li .r .nx-mv{margin:0}
+.nx-li .nx-tag{width:auto;min-width:34px;padding:3px 4px}
+.nx-lvs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px)) 2px;scroll-snap-type:x mandatory}
+.nx-lvs::-webkit-scrollbar{display:none}
+.nx-lvc{flex:none;width:150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nx-lvc .hd{display:flex;justify-content:space-between;font-size:11.5px;color:var(--live);gap:6px}
+.nx-lvc .hd b{color:var(--muted)}
+.nx-lvc .tr{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.nx-lvc .tr b{font-family:var(--f-mono)}
+.nx-sps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.nx-spc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:3px;align-items:center;min-height:58px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nx-spc .nx-tag{grid-row:1/span 2}
+.nx-spc b{font-size:14px}
+.nx-spc .s{font-size:12px;color:var(--muted)}
+.nx-sh .go{text-decoration:none}
+.nxh .hm-list{display:flex;flex-direction:column}
+/* the rest of the site: same type and cards */
+html.nx .panel h3,html.nx .hm-h h3,html.nx .hm-date,html.nx .hm-sn,html.nx .tname b,html.nx .nav .lbl,html.nx .day-head .day-name,html.nx .pbtn b,html.nx .sh h3{font-family:var(--f-display);text-transform:none;letter-spacing:-.01em}
+html.nx .panel h3{font-size:18px}
+html.nx .tname b{font-size:17px}
+html.nx .nav .lbl{font-size:16px}
+html.nx .status{font:600 12.5px/1.2 var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+html.nx .detail h4,html.nx .pp-ins h4,html.nx .pp-pane h4,html.nx .pp-stat-l,html.nx .btable thead th,html.nx .tbl thead th,html.nx .panel h4.sh,html.nx .vs-head{font-family:var(--f-body);font-weight:600;letter-spacing:.07em}
+html.nx .more{font:600 13px/1 var(--f-body);letter-spacing:0;text-transform:none;color:var(--nx-sky);min-height:44px}
+html.nx .tile .v,html.nx .rc-big,html.nx .stk .v,html.nx .pc-big,html.nx .pmc .big,html.nx .slip-sum .v,html.nx .slip-bank .b{font-family:var(--f-mono);letter-spacing:-.02em}
+html.nx .game{border-radius:16px}
+html.nx .g-top{background:transparent;padding:10px 14px}
+html.nx .panel{border-radius:16px;padding:14px 16px}
+html.nx .tile{border-radius:12px}
+html.nx .sp{border-radius:999px}
+html.nx .empty{border-radius:16px}
+@media(max-width:640px){
+  html.nx .tick{display:none!important}
+  html.nx .top .wrap{padding-block:8px 0;gap:4px}
+  html.nx .brand h1{font-size:17px}
+  html.nx .upd button,html.nx #qbtn{min-height:40px;min-width:40px}
+  html.nx .bar .wrap{gap:4px;padding-block:2px 6px}
+  html.nx .nxlg button{padding:10px 10px;font-size:13px}
+  html.nx .strip{padding-block:8px 6px}
+  html.nx .games{gap:10px}
+  html.nx .g-top{padding:8px 12px}
+  html.nx .tname b{font-size:16px}
+  html.nx .tile .v{font-size:20px;white-space:nowrap}
+  html.nx .panel{padding:12px 14px}
+  html.nx .panel h3{font-size:17px}
+  html.nx main.wrap{padding-bottom:16px}
+  .nxh{gap:18px;padding-top:10px}
+  .nx-feat{padding:16px}
+  .nx-teams{gap:10px;margin-top:12px}
+  .nx-tm .nm{font-size:20px}
+  .nx-tm .sc{font-size:30px}
+  .nx-stats{gap:6px;margin-top:12px}
+  .nx-stats>div{padding:9px 10px}
+  .nx-acts .nx-btn{flex:1;justify-content:center}
+  .nx-sps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx-card{padding:14px;border-radius:14px}
+  .nx-side .nx-pr:nth-child(n+4){display:none}
+}
+
+.nx-stats small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.nx-card .nx-sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:2px}
+.nx-card .nx-sh .s{grid-column:1/-1;grid-row:2}
+.nx-card .nx-sh .go{grid-column:2;grid-row:1;margin-left:0}
+.nxh .hm-row{font-size:14px;padding:10px 0;border-bottom:1px solid var(--line);border-radius:0}
+.nxh .hm-row:last-child{border-bottom:0}
+html.nx .mrow:empty,html.nx .mrow:not(:has(#navbox:not([hidden]))){display:none}
 </style>
 </head>
 <body>
@@ -1108,7 +1187,7 @@ html.nx #menubtn{display:none}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx1';
+const BUILD='2026-12-13-nx2';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6485,7 +6564,7 @@ document.addEventListener('click',e=>{
 /* league tabs across the header + phone tab bar */
 function nxChrome(){
   if(LEAGUES[S.league]) store.set('nxlast',S.league);
-  let strip=$('nxlg'); if(!strip){ const mrow=document.querySelector('.bar .mrow'); if(!mrow) return; strip=document.createElement('nav'); strip.id='nxlg'; strip.className='nxlg'; strip.setAttribute('aria-label','Sports'); mrow.after(strip); }
+  let strip=$('nxlg'); if(!strip){ const mrow=document.querySelector('.bar .mrow'); if(!mrow) return; strip=document.createElement('nav'); strip.id='nxlg'; strip.className='nxlg'; strip.setAttribute('aria-label','Sports'); mrow.before(strip); }
   const lv=lg=>(S.home&&S.home.ev&&(S.home.ev[lg]||[]).some(g=>g.state==='in'))||(S.league===lg&&S.events.some(g=>g.state==='in'));
   const b=(l,txt)=>`<button type="button" data-l="${l}" aria-current="${S.league===l}">${txt}${LEAGUES[l]&&lv(l)?'<span class="lv" title="Live now"></span>':''}</button>`;
   const h=b('home','Home')+NX_LG.filter(inSeason).map(k=>b(k,esc(LEAGUES[k].label))).join('')+b('ufc','UFC')+b('pga','PGA');
@@ -6510,6 +6589,7 @@ function nxMove(lg,g,p){
   const to=(sd==='home')===(d<0), n=Math.abs(d).toFixed(1).replace(/\.0$/,'');
   return `<span class="nx-mv ${to?'to':'away'}${to&&lg==='cbb'&&Math.abs(d)>=2?' hot':''}" title="Spread moved ${n} since it opened (${a>0?'+':''}${a} → ${b>0?'+':''}${b}, home)">${to?'↗':'↘'} ${n} ${to?'toward':'away from'} model</span>`;
 }
+const nxAbbrPick=(sp,g)=>{ const m=/^(.*?)\s*([+\-\u2212]?\d+(?:\.\d+)?)\s*$/.exec(String(sp)); if(!m) return sp; const sd=sideOf(m[1],g); const t=sd?g[sd]:null; return (t&&t.abbr?t.abbr:m[1])+' '+m[2]; };
 const nxFav=(lg,g)=>isFav(lg,g.home)||isFav(lg,g.away);
 /* Home */
 function nxScope(){
@@ -6540,7 +6620,7 @@ function nxFeatHTML(f){
   const line=o.details&&o.details!=='EVEN'?o.details:(p&&p.line)||'—';
   return `<section class="nx-feat" aria-label="Featured game"><div class="nx-fh"><span class="nx-k">${esc(HLG[lg]||'')} · ${esc(why)}</span>${g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:`<span class="nx-pill">${esc(pre?nxDay(g.date)+nxTime(g.date):g.detail||'Final')}</span>`}</div>
   <div class="nx-teams">${tm(g.away,'away',pa!=null&&pa!==''?esc(pa):'')}<span class="nx-at">${pre?'proj':'at'}</span>${tm(g.home,'home',ph!=null&&ph!==''?esc(ph):'')}</div>
-  <div class="nx-stats"><div><span class="nx-k">Line</span><b>${esc(line)}</b></div><div><span class="nx-k">Spread pick</span><b style="color:var(--nx-sky)">${p&&p.spreadPick?esc(p.spreadPick)+(p.cover?` · ${p.cover}%`:''):'—'}</b></div><div><span class="nx-k">Total${p&&p.total?' '+esc(p.total):''}</span><b>${p&&p.lean?esc(p.lean)+(p.fTotal?` · ${esc(p.fTotal)}`:''):(o.overUnder?'O/U '+o.overUnder:'—')}</b></div></div>
+  <div class="nx-stats"><div><span class="nx-k">Line</span><b>${esc(line)}</b></div><div><span class="nx-k">Spread pick</span><b style="color:var(--nx-sky)">${p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):'—'}</b>${p&&p.cover?`<small>${p.cover}% to cover</small>`:''}</div><div><span class="nx-k">Total${p&&p.total?' '+esc(p.total):''}</span><b>${p&&p.lean?esc(p.lean):(o.overUnder?'O/U '+o.overUnder:'—')}</b>${p&&p.fTotal?`<small>model ${esc(p.fTotal)}</small>`:''}</div></div>
   <div class="nx-acts"><button class="nx-btn pri" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}">Game details</button><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button>${nxMove(lg,g,p)}</div></section>`;
 }
 function nxSideHTML(f){
@@ -6567,29 +6647,51 @@ function nxRow(x){
 function nxTable(xs){
   return `<div class="nx-tw"><table class="nx-t"><thead><tr><th scope="col" style="width:30%">Matchup</th><th scope="col" style="width:14%">Time</th><th scope="col" class="c-line" style="width:11%">Line</th><th scope="col" style="width:18%">Spread pick</th><th scope="col" class="c-tot" style="width:12%">Total</th><th scope="col" class="c-conf" style="width:8%">Model</th><th scope="col" class="r" style="width:7%"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Actions</span></th></tr></thead><tbody>${xs.map(nxRow).join('')}</tbody></table></div>`;
 }
+function nxMoveVal(lg,g,p){
+  if(!p||g.state!=='pre'||!S.lines) return null;
+  const r=S.lines[lg+'|'+g.id]; if(!r||!r.s) return null;
+  const v=r.s.map(x=>x[1]).filter(x=>x!=null); if(v.length<2) return null;
+  const a=v[0], b=v[v.length-1]; if(Math.sign(a)!==Math.sign(b)&&Math.abs(a-b)>6) return null;
+  const sp=String(p.spreadPick||'').replace(/\s*[+\-−]?\d+(\.\d+)?\s*$/,'').trim(); const sd=sp?sideOf(sp,g):null; if(!sd) return null;
+  return {d:Math.abs(b-a),to:(sd==='home')===(b-a<0)};
+}
+const nxMatch=g=>`${esc(g.away.short||g.away.abbr||'')} at ${esc(g.home.short||g.home.abbr||'')}`;
+const nxWhen=g=>g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
+function nxSec(title,sub,body,more){ return body?`<section class="nx-card"><div class="nx-sh"><h2>${title}</h2>${sub?`<span class="s">${sub}</span>`:''}${more||''}</div>${body}</section>`:''; }
+/* Home: highlights only. Every game lives on its sport's page. */
 function nxHomeTop(){
   if(!S.nxSbReq){ S.nxSbReq=true; loadStreakTop().then(()=>{ if(S.league==='home'&&S.sbTop.data) renderHome(); }); }
-  const xs=nxScope(), grp=g=>g.state==='in'?0:g.state==='post'?2:1;
-  const sort=(a,b)=>(nxFav(b.lg,b.g)-nxFav(a.lg,a.g))||grp(a.g)-grp(b.g)||a.g.date-b.g.date;
-  const f=nxFeatured(xs), live=xs.filter(x=>x.g.state==='in').length;
-  const mine=xs.filter(x=>nxFav(x.lg,x.g)).sort(sort);
+  const xs=nxScope(), f=nxFeatured(xs);
+  const live=xs.filter(x=>x.g.state==='in').sort((a,b)=>a.g.date-b.g.date);
+  const mine=xs.filter(x=>nxFav(x.lg,x.g)).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
   let h=`<div class="nx-top">${nxFeatHTML(f)}${nxSideHTML(f)}</div>`;
-  if(mine.length) h+=`<section class="nx-sec"><div class="nx-sh"><h2>★ My teams</h2><span class="s">${mine.length} game${mine.length===1?'':'s'}</span></div>${nxTable(mine)}</section>`;
-  for(const lg of NX_LG){ const L=LEAGUES[lg]; if(!inSeason(lg)) continue; const z=xs.filter(x=>x.lg===lg&&!nxFav(x.lg,x.g)).sort(sort); if(!z.length) continue;
-    const lv=z.filter(x=>x.g.state==='in').length, left=z.filter(x=>x.g.state!=='post').length;
-    const sub=(lv?`${lv} live · `:'')+(L.nav==='week'?(S.home['wk_'+lg]?`Week ${S.home['wk_'+lg]} · `:'')+`${left} to play`:`${z.length} today${left<z.length?` · ${left} left`:''}`);
-    h+=`<section class="nx-sec" aria-label="${esc(L.label)}"><div class="nx-sh"><h2>${esc(L.label)}</h2><span class="s">${esc(sub)}</span><button class="go" type="button" data-l="${lg}">All ${esc(HLG[lg]||'')} →</button></div>${nxTable(z)}</section>`; }
-  if(S.home.t&&!xs.length) h+=`<div class="nx-empty">No games today in the sports that are in season. Use the league tabs to look ahead.</div>`;
+  // live now: swipe through scores
+  if(live.length) h+=`<section aria-label="Live now"><div class="nx-sh"><h2><span class="nx-live">Live now</span></h2><span class="s">${live.length} game${live.length===1?'':'s'}</span></div><div class="nx-lvs">${live.slice(0,12).map(({lg,g})=>`<button class="nx-lvc" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hd"><b>${esc(HLG[lg]||'')}</b><span>${esc(liveClock(g))}</span></span><span class="tr"><span>${esc(g.away.abbr||g.away.short)}</span><b>${esc(g.away.score??'')}</b></span><span class="tr"><span>${esc(g.home.abbr||g.home.short)}</span><b>${esc(g.home.score??'')}</b></span></button>`).join('')}</div></section>`;
+  // sports: one tap into each sport's full slate
+  const sp=NX_LG.filter(inSeason).map(lg=>{ const z=xs.filter(x=>x.lg===lg), lv=z.filter(x=>x.g.state==='in').length, left=z.filter(x=>x.g.state!=='post').length;
+    return `<button class="nx-spc" type="button" data-l="${lg}"><span class="nx-tag">${esc(HLG[lg])}</span><b>${esc(LEAGUES[lg].label)}</b><span class="s">${!S.home.t?'…':lv?`<span class="nx-live">${lv} live</span>`:left?`${left} ${LEAGUES[lg].nav==='week'?'to play':'today'}`:'No games'}</span></button>`; }).join('')
+    +`<button class="nx-spc" type="button" data-l="ufc"><span class="nx-tag">UFC</span><b>UFC</b><span class="s">Fight cards</span></button><button class="nx-spc" type="button" data-l="pga"><span class="nx-tag">PGA</span><b>PGA Tour</b><span class="s">Leaderboard</span></button>`;
+  h+=`<section aria-label="Sports"><div class="nx-sh"><h2>Sports</h2><span class="s">every game is on its sport’s page</span></div><div class="nx-sps">${sp}</div></section>`;
+  let cols='';
+  if(mine.length) cols+=nxSec('★ My teams','',`<div class="nx-ls">${mine.slice(0,6).map(({lg,g,p})=>`<button class="nx-li" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="nx-tag">${esc(HLG[lg])}</span><span class="m"><b>${nxMatch(g)}</b><span>${p&&p.spreadPick?`Pick ${esc(p.spreadPick)}${p.cover?` · ${p.cover}%`:''}`:'No model pick'}</span></span><span class="r">${g.state!=='pre'&&g.away.score!=null?`<b class="mono">${esc(g.away.score)}–${esc(g.home.score)}</b>`:''}<span>${nxWhen(g)}</span></span></button>`).join('')}</div>`);
+  const plays=todaysPlays(xs).sort((a,b)=>a.t-b.t);
+  cols+=nxSec('Today’s plays','rules that have beaten the line',plays.length?`<div class="hm-list">${plays.slice(0,5).map(x=>x.h).join('')}</div>`:`<p class="nx-mu">${S.home.t?'No plays today. Most days the model has no edge, and that’s the honest answer.':'Loading…'}</p>`,`<button class="go" type="button" data-l="stars">All →</button>`);
+  const mv=xs.map(x=>({x,m:nxMoveVal(x.lg,x.g,x.p)})).filter(o=>o.m&&o.m.to&&o.m.d>=1.5).sort((a,b)=>(b.x.lg==='cbb')-(a.x.lg==='cbb')||b.m.d-a.m.d).slice(0,4);
+  if(mv.length) cols+=nxSec('Line moving toward the model','spread since it opened',`<div class="nx-ls">${mv.map(({x:{lg,g,p},m})=>`<button class="nx-li" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="nx-tag">${esc(HLG[lg])}</span><span class="m"><b>${esc(p.spreadPick)}</b><span>${nxMatch(g)} · ${nxWhen(g)}</span></span><span class="r">${nxMove(lg,g,p)}</span></button>`).join('')}</div>`);
+  const d=S.sbTop&&S.sbTop.data, am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
+  const props=d?Object.values(d.games).flat().sort((a,b)=>b.streak-a.streak||b.r10-a.r10).slice(0,4):[];
+  if(props.length) cols+=nxSec('Longest prop streaks','from the Streak Board',`<div class="nx-ls">${props.map(r=>`<a class="nx-li" href="${SB_URL}?q=${encodeURIComponent(r.name)}#board"><span class="nx-tag">${esc(r.team)}</span><span class="m"><b>${esc(r.name)}</b><span>${r.side==='over'?'Over':'Under'} ${r.line} ${esc(r.mk)}</span></span><span class="r"><b class="mono">${r.streak}</b><span>straight</span></span></a>`).join('')}</div>`,`<a class="go" href="${SB_URL}">Board ↗</a>`);
+  if(S.watch&&S.watch.length) cols+=nxSec('⭐ Saved props','live, graded at the final',watchRowsHTML());
+  h+=`<div class="nx-cols">${cols}</div>`;
   if(!S.home.t) h+=`<div class="nx-empty">Loading today’s games…</div>`;
-  return h+`<h2 class="nx-mh">More for today</h2>`;
+  return h+`<p class="nx-mu" style="text-align:center;font-size:12px">Statistical model output, not betting advice. Scores and news from ESPN.</p>`;
 }
 function renderHome(){
   if(!NX) return renderHomeClassic($('hist'));
   const el=$('hist'); if(!el) return;
-  let top=$('nxh'), more=$('nxmore');
-  if(!top||!more||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div><div class="nx-more" id="nxmore"></div>'; top=$('nxh'); more=$('nxmore'); }
+  renderTicker();
+  let top=$('nxh'); if(!top||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div>'; top=$('nxh'); }
   const h=nxHomeTop(); if(top.__h!==h){ top.innerHTML=h; top.__h=h; }
-  renderHomeClassic(more);
 }
 /* Multiview: add games right from the Multiview page */
 function nxPickerHTML(){
