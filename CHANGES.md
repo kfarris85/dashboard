@@ -323,3 +323,9 @@ The menu now has four groups, each item with an icon and a one-line description:
 - **Track:** Track record, Play-money slip
 
 It shows two columns on a phone and wider cards on a computer. The button at the top shows the current page's icon and name.
+
+## 2026-12-13 nx22 — LED score ticker
+- Score ticker restyled as an LED sign (after the Glance Scroll board): black panel, dot-matrix Doto type, LED dot mask, glow.
+- Each game is a panel: logo + team abbr in team color (dark colors swap to the alt color or get brightened), white scores, league tag, amber clock (red when live), down & distance / count, blinking RED ZONE, model-pick dot, ✓/✗ on finals.
+- Now shows on phone in the new design (was hidden) and on Arena. Menu → "LED score ticker" turns it off (back to the old strip on desktop, hidden on phone).
+- sw cache gc-v1146.

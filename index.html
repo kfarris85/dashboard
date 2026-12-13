@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Doto:wght@800;900&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <script>/* Dec 13 2026: the new design is permanent (Kyle). The classic design is saved as classic.html. */try{document.documentElement.classList.add('nx');document.documentElement.setAttribute('data-theme',localStorage.getItem('mgc_theme')||'dark');}catch(e){document.documentElement.classList.add('nx');}</script>
 <style>
 /* Layout: sticky control bar (league tabs, date/week nav, filters) over a slate summary strip and a wrapping grid of game cards; tap a card to expand detail in place. */
@@ -566,6 +566,33 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 .tk-dot{width:9px;height:9px;border-radius:50%;background:var(--muted)} .tk-dot.good{background:var(--good)} .tk-dot.bad{background:var(--bad)}
 .tk-res{font:700 14.5px/1 var(--f-body)} .tk-res.good{color:var(--good)} .tk-res.bad{color:var(--bad)} .tk-star{color:var(--accent);font-size:13.5px}
 .tk-i.chg{animation:tkflash 2.4s ease-out 1} @keyframes tkflash{0%,30%{background:var(--good-soft);box-shadow:inset 0 0 0 1px var(--good)}100%{background:transparent}}
+
+/* Dec 13 2026: LED score ticker */
+.nx-tg{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 13.5px var(--f-body);cursor:pointer}.nx-tg .ms{font:700 11px var(--f-mono);color:var(--muted)}.nx-tg[aria-pressed="true"] .ms{color:var(--good)}
+.tick.led{background:#050505;border-top:1px solid #1a1a1a;border-bottom:1px solid #000;margin-bottom:0;-webkit-mask-image:none;mask-image:none;box-shadow:inset 0 0 18px rgba(0,0,0,.9)}
+.tick.led .tk-track{position:relative;gap:0;padding-block:6px}
+.tk-i.lt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 50%,transparent 0 1px,rgba(0,0,0,.5) 1.4px) 0 0/3px 3px}
+.tick.led .tk-sep{width:2px;height:34px;background:#111;margin:0 6px}
+.tk-i.lt{position:relative;gap:10px;padding:2px 8px;border-radius:0;font-family:'Doto','JetBrains Mono',ui-monospace,monospace;font-weight:900;color:#d6d6d6;text-shadow:0 0 4px currentColor}
+.tk-i.lt:hover{background:#0d0d0d}
+.lt-lg{font-size:11px;letter-spacing:.08em;color:#ff9f1a;line-height:1}
+.lt-gm{display:flex;flex-direction:column;gap:3px}
+.lt-r{display:grid;grid-template-columns:18px 46px 8px 30px;align-items:center;gap:4px}
+.lt-r img{width:18px;height:18px;object-fit:contain;image-rendering:pixelated;filter:saturate(1.4) brightness(1.1)}.lt-nl{width:18px}
+.lt-ab{font-size:16px;letter-spacing:.04em;line-height:1}
+.lt-sc{font-size:17px;color:#fff;text-align:right;line-height:1}
+.lt-pk{width:6px;height:6px;border-radius:50%;background:#3dff7a;box-shadow:0 0 6px #3dff7a}
+.lt-st{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:64px}
+.lt-st b{font-size:14px;color:#ffb020;line-height:1}.lt-st b.lv{color:#ff3b30}
+.lt-st span{font-size:12px;color:#b8e4ff;line-height:1;letter-spacing:.03em}
+.lt-rz{color:#ff3b30!important;animation:ltblink 1s steps(2,start) infinite}
+@keyframes ltblink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.lt-rz{animation:none}}
+.tk-i.lt.rz{background:linear-gradient(180deg,rgba(255,40,40,.16),transparent)}
+.lt-dot{width:8px;height:8px;border-radius:50%;background:#888}.lt-dot.good{background:#3dff7a;box-shadow:0 0 6px #3dff7a}.lt-dot.bad{background:#ff3b30;box-shadow:0 0 6px #ff3b30}
+.lt-res{font-size:16px}.lt-res.good{color:#3dff7a}.lt-res.bad{color:#ff3b30}
+.tk-i.lt.chg{animation:ltflash 2.4s ease-out 1}@keyframes ltflash{0%,35%{background:#1d2a12}100%{background:transparent}}
+html.nx .tick.led{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 /* Dec 4 2026: Home */
 .brand h1{cursor:pointer}
 .home{display:grid;gap:14px;padding-block:14px 8px}
@@ -1106,7 +1133,7 @@ html.nx .tile{border-radius:12px}
 html.nx .sp{border-radius:999px}
 html.nx .empty{border-radius:16px}
 @media(max-width:640px){
-  html.nx .tick{display:none!important}
+  html.nx .tick:not(.led){display:none!important}
   html.nx .top .wrap{padding-block:8px 0;gap:4px}
   html.nx .brand h1{font-size:17px}
   html.nx .upd button,html.nx #qbtn{min-height:40px;min-width:40px}
@@ -1533,7 +1560,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx21';
+const BUILD='2026-12-13-nx22';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6366,7 +6393,7 @@ function pbFromProps(){
 S.tkLast=S.tkLast||{};
 function tickerItems(){
   const today=ymd(new Date()); let src=[];
-  if(S.league==='home') src=HOME_LG.flatMap(lg=>(S.home.ev[lg]||[]).map(g=>({lg,g})));
+  if(S.league==='home'||S.league==='arena') src=HOME_LG.flatMap(lg=>(S.home.ev[lg]||[]).map(g=>({lg,g})));
   else if(LEAGUES[S.league]) src=S.events.map(g=>({lg:S.league,g}));
   else return [];
   const items=src.filter(({g})=>g.state==='in'||ymd(g.date)===today).map(x=>Object.assign(x,{p:findPick(x.g,x.lg)}))
@@ -6375,6 +6402,7 @@ function tickerItems(){
   return items.sort((a,b)=>ord(a.g)-ord(b.g)||(a.g.state==='post'?b.g.date-a.g.date:a.g.date-b.g.date)).slice(0,40);
 }
 function tickerItemHTML({lg,g,p}){
+  if(NX&&S.ledTk) return ledItemHTML({lg,g,p});
   const multi=S.league==='home', sc=`${g.away.score}-${g.home.score}`, key=lg+'|'+g.id;
   const chg=g.state!=='pre'&&S.tkLast[key]!=null&&S.tkLast[key]!==sc; S.tkLast[key]=sc;
   const r=p&&g.state!=='pre'?grade(g,p).su:null, pk=p?sideOf(p.pick,g):null;
@@ -6387,7 +6415,36 @@ function tickerItemHTML({lg,g,p}){
   return `<button class="tk-i${g.state==='in'?' in':''}${chg?' chg':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
 }
 const tkReduced=()=>false; // Dec 4 2026: drift even with Reduce Motion / Remove animations on (Android battery saver turns it on); it is slow and stops on touch
+/* Dec 13 2026: LED score ticker (Kyle's reference: a Glance Scroll LED sign). Black panel, dot-matrix type (Doto),
+   team abbreviations in team colors brightened for a dark sign, white scores, amber clocks, a red-zone flag, the model
+   pick's dot, and a dot-mask over the whole strip so logos and letters read as LED pixels. On in the new design (Menu
+   turns it off). Same data, order, drift and taps as the old ticker. */
+S.ledTk=store.get('ledtk')!=='off';
+function ledCol(t){
+  const ok=c=>c&&/^[0-9a-f]{6}$/i.test(c);
+  const lum=c=>{ const n=parseInt(c,16); return (0.2126*(n>>16&255)+0.7152*(n>>8&255)+0.0722*(n&255))/255; };
+  let best=null; for(const c of [t.color,t.alt]) if(ok(c)&&lum(c)>=0.22){ best=c; break; }
+  if(!best){ const c=ok(t.color)?t.color:ok(t.alt)?t.alt:'9aa4b2'; const n=parseInt(c,16), mix=v=>Math.round(v+(255-v)*0.55);
+    best=[mix(n>>16&255),mix(n>>8&255),mix(n&255)].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+  return '#'+best;
+}
+function ledItemHTML({lg,g,p}){
+  const multi=S.league==='home'||S.league==='arena', key=lg+'|'+g.id, sc=`${g.away.score}-${g.home.score}`;
+  const chg=g.state!=='pre'&&S.tkLast[key]!=null&&S.tkLast[key]!==sc; S.tkLast[key]=sc;
+  const r=p&&g.state!=='pre'?grade(g,p).su:null, pk=p?sideOf(p.pick,g):null, si=g.state==='in'?(g.situation||{}):{};
+  const row=(t,side)=>`<span class="lt-r">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<i class="lt-nl"></i>'}<b class="lt-ab" style="color:${ledCol(t)}">${esc(t.abbr||t.short||'')}</b>${pk===side&&g.state==='pre'?'<i class="lt-pk" title="Model pick"></i>':''}<b class="lt-sc">${g.state==='pre'?'':esc(t.score??'')}</b></span>`;
+  const clk=g.state==='in'?(/half/i.test(g.detail||'')?'HALF':liveClock(g)):g.state==='post'?('FINAL'+(/OT/.test(g.detail||'')?'/OT':'')):
+    ((ymd(g.date)===ymd(new Date())?'':g.date.toLocaleDateString([], {weekday:'short'})+' ')+g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
+  const sub=g.state==='in'&&si.shortDownDistanceText?si.shortDownDistanceText+(si.possessionText?' '+si.possessionText:''):g.state==='in'&&si.outs!=null?`${si.balls}-${si.strikes} ${si.outs} OUT`:g.state==='pre'&&p&&p.spreadPick?nxAbbrPick(p.spreadPick,g):g.tv&&g.state==='pre'?g.tv:'';
+  const rz=g.state==='in'&&si.isRedZone;
+  const mark=g.state==='in'&&r?`<i class="lt-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`:g.state==='post'&&r?`<b class="lt-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:'';
+  const attr=multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;
+  return `<button class="tk-i lt${g.state==='in'?' in':''}${chg?' chg':''}${rz?' rz':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}"><span class="lt-gm">${row(g.away,'away')}${row(g.home,'home')}</span><span class="lt-st">${multi?`<span class="lt-lg">${esc(HLG[lg])}</span>`:''}<b class="${g.state==='in'?'lv':''}">${esc(String(clk).toUpperCase())}</b>${rz?'<span class="lt-rz">RED ZONE</span>':sub?`<span>${esc(String(sub).toUpperCase())}</span>`:''}</span>${mark}</button>`;
+}
+function ledApply(){ const b=$('ticker'); if(b) b.classList.toggle('led',!!(NX&&S.ledTk)); }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-ledtk]'); if(!t) return; S.ledTk=!S.ledTk; store.set('ledtk',S.ledTk?'on':'off'); S.tkHtml=''; ledApply(); renderTicker(); t.setAttribute('aria-pressed',String(S.ledTk)); const l=t.querySelector('.ms'); if(l) l.textContent=S.ledTk?'On':'Off'; });
 function renderTicker(){
+  ledApply();
   const box=$('ticker'), tr=$('tktrack'); if(!box||!tr) return;
   const items=tickerItems(); if(!items.length){ if(!box.hidden){ box.hidden=true; syncBarH(); } tr.innerHTML=''; S.tkHtml=''; return; }
   const one=items.map(tickerItemHTML).join('<span class="tk-sep" aria-hidden="true"></span>');
@@ -6898,6 +6955,7 @@ function nxMenuHTML(){
     +it('odds',blank,'Season odds','')+it('bracket',blank,'Brackets','')
     +`<details class="nx-rs"${S.nxRs||['hist','bets','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
     +it('hist',blank,'Track record','')+it('bets',blank,'My bets','')+it('status',blank,'System status','')+`</details>`
+    +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>LED score ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
     +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div><a class="nx-link" href="classic.html">Old design (saved copy)</a></div>`;
 }
 document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);
