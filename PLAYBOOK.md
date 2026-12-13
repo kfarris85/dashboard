@@ -144,14 +144,14 @@ Your live models and dashboard compared against this playbook. ✓ = already mat
 | NFL key numbers | Price off the margin distribution (3 and 7) | Cover % uses a smooth normal curve | Test |
 | NFL rest / travel | Bye edge mostly gone | Tested and rejected Oct 2026 | ✓ |
 | NBA back-to-back | About 1 to 2 pts, mostly priced in | Rest days are a model input | ✓ |
-| NBA availability | Re-price off the expected lineup | Model uses the game-day injury report | ✓ |
+| NBA availability | Re-price off the expected lineup | Model uses the game-day injury report; 5:47 PM display re-price for late scratches | ✓ |
 | MLB starters | SIERA / xFIP / xERA over ERA | FIP blended with RA9 | Test xFIP or SIERA |
 | MLB bullpen | Rate by xFIP + recent usage | Tested Oct 22, rejected (overfit) | ✓ |
 | MLB weather / park | Wind and temperature for totals | Not in the model | Open (totals only) |
 | CFB home field | Model's own value | Live model 3.5 FBS; season sim and weekly report were 2.5 | Fixed (Sunday opening-lines task needs your OK) |
 | CFB priors | Last year + returning production + talent | Returning-production and talent priors in params | ✓ |
 | CBB | Adj. efficiency, \~3 pt home court, tempo totals | Efficiency ratings, home court 3.6, pace totals model | ✓ |
-| NHL | xG share + GSAx, confirm starter | Goals/shots Poisson + shrunk goalie save % | Test xG |
+| NHL | xG share + GSAx, confirm starter | 0.25 goals + 0.75 xG since Dec 12 (better in all 3 holdout seasons); starting-goalie term tested and dropped (tiny gain even with known starters) | ✓ |
 | Soccer | Dixon-Coles on xG | No model yet (scores tab only) | Open |
 | UFC / PGA | Market as prior / not researched | Not audited | Open |
 
