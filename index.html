@@ -670,6 +670,57 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 @keyframes arCel{0%{transform:scale(.4);opacity:0}12%{transform:scale(1.08);opacity:1}20%{transform:scale(1)}82%{transform:scale(1);opacity:1}100%{transform:scale(.96) translateY(-14px);opacity:0}}
 @keyframes arConf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 160px)) rotate(var(--rt));opacity:0}}
 @media (prefers-reduced-motion:reduce){.ar-celc{animation:none}.ar-rzbar>i,.ar-dcr.lv .br{animation:none}}
+/* Dec 13 2026: Multiview live rows / cards (after SuperFan Sports) */
+.mvr.m2{position:relative;border-radius:14px;border-left-width:4px}
+.mvr.m2 .mvx{position:absolute;top:8px;right:6px;z-index:2}
+.mvr.m2.rzg{box-shadow:inset 0 0 0 1px rgba(239,68,68,.45)}
+.m2h{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t st" "strip strip" "last last" "ft ft";gap:8px 14px;padding:12px 32px 11px 12px!important;align-items:start}
+.m2-t{grid-area:t;display:grid;gap:6px;min-width:0}
+.m2-tr{display:grid;grid-template-columns:24px minmax(0,1fr) auto minmax(34px,auto);gap:8px;align-items:center;font-size:14.5px;font-weight:600;min-width:0}
+.m2-tr img{width:24px;height:24px;object-fit:contain}
+.m2-ab{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 8px var(--f-body);color:#fff}
+.m2-tr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m2-tr .nm small{color:var(--muted);font-weight:600}
+.m2-tr .pk{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;margin-left:6px;vertical-align:2px}
+.m2-pos{display:inline-block;width:10px;height:7px;margin-left:6px;border-radius:50%;background:#b45309;border:1px solid #fde68a;vertical-align:1px}
+.m2-rec{font-size:11px;color:var(--muted);font-weight:500}
+.m2-tr .sc{font-size:19px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.m2-tr.lose{color:var(--muted)}.m2-tr.lose .sc{font-weight:600}
+.m2-st{grid-area:st;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;min-width:74px}
+.m2-st .m2-lg{font:700 9.5px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.m2-st b{font:700 13.5px var(--f-mono)}.m2-st b.lv{color:var(--live)}
+.m2-st>span:not(.m2-lg):not(.m2-tag){font-size:12px;color:var(--muted);font-weight:600}
+.m2-tag{display:inline-block;padding:3px 7px;border-radius:5px;background:#ea580c;color:#fff;font:800 10px var(--f-body);letter-spacing:.06em;animation:arPulse 1.6s ease-in-out infinite}
+.m2-strip{grid-area:strip;min-width:0}
+.m2-last{grid-area:last;margin:0;font-size:12.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m2-ft{grid-area:ft;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:11.5px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line)}
+.m2-ft:empty{display:none}
+.m2-tv::before{content:"📺 ";font-size:10px}.m2-wx::before{content:"🌡 ";font-size:10px}
+.m2-pick{margin-left:auto;display:inline-flex;align-items:baseline;gap:5px;color:var(--ink);font-weight:600}.m2-pick em{font-style:normal;color:var(--muted);font-weight:500}
+.m2-pick.w b,.m2-pick.sw-ok b{color:var(--good)}.m2-pick.l b,.m2-pick.sw-bad b{color:var(--bad)}.m2-pick.sw-warn b{color:var(--warn)}
+/* mini field */
+.m2-fld{position:relative;height:30px;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(90deg,#2f7d32 0 8.4%,#2a7330 8.4% 16.8%);background-position:8% 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.m2-ez{position:absolute;top:0;bottom:0;width:8%;display:grid;place-items:center;font:800 8.5px var(--f-body);letter-spacing:.04em;color:#fff;writing-mode:vertical-rl;text-orientation:mixed}
+.m2-ez.l{left:0;transform:rotate(180deg)}.m2-ez.r{right:0}
+.m2-yl{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.28)}.m2-yl.mid{background:rgba(255,255,255,.55)}
+.m2-rzz{position:absolute;top:0;bottom:0;background:rgba(239,68,68,.28)}
+.m2-arr{position:absolute;top:50%;height:8px;margin-top:-4px;background:var(--c);border-radius:4px;opacity:.95}
+.m2-arr.r{border-radius:4px 0 0 4px}.m2-arr.l{border-radius:0 4px 4px 0}
+.m2-arr.r::after{content:"";position:absolute;right:-8px;top:-4px;border-left:9px solid var(--c);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.m2-arr.l::after{content:"";position:absolute;left:-8px;top:-4px;border-right:9px solid var(--c);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.m2-fd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#facc15}
+.m2-ball{position:absolute;top:50%;width:13px;height:9px;margin:-4.5px 0 0 -6.5px;border-radius:50%;background:#92400e;border:1.5px solid #fde68a;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* baseball */
+.m2-bs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.m2-bs svg{width:44px;height:32px}
+.m2-bs rect{fill:transparent;stroke:var(--muted);stroke-width:1.6}.m2-bs rect.on{fill:#facc15;stroke:#facc15}
+.m2-cnt{display:flex;gap:10px;font:700 11px var(--f-mono);color:var(--muted)}.m2-cnt i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-left:2px}
+.m2-cnt i.b{background:#4ade80}.m2-cnt i.s{background:#f87171}.m2-cnt i.o{background:#facc15}
+.m2-who{font-size:11.5px;color:var(--muted)}
+/* win % bar */
+.m2-wp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11.5px;font-weight:700}
+.m2-wpb{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--bg)}.m2-wpb i{display:block;height:100%}
+/* cards */
+.m2-card{padding:4px 12px 8px;display:flex;flex-direction:column;gap:6px;width:100%;box-sizing:border-box}.m2-card>*{width:100%}.m2-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}.m2-dd{font:700 12.5px var(--f-body)}
+.m2-card .m2-last{margin:0}
 /* Dec 13 2026: scoreboard ticker (nx23: HD — crisp type, no dot mask or glow, per Kyle) */
 .nx-tg{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 13.5px var(--f-body);cursor:pointer}.nx-tg .ms{font:700 11px var(--f-mono);color:var(--muted)}.nx-tg[aria-pressed="true"] .ms{color:var(--good)}
 .tick.led{background:#07090c;border-top:1px solid #1b2028;border-bottom:1px solid #000;margin-bottom:0;-webkit-mask-image:none;mask-image:none}
@@ -1662,7 +1713,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx26';
+const BUILD='2026-12-13-nx27';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1749,7 +1800,7 @@ function norm(ev){
     venue:c.venue,indoor:c.venue&&c.venue.indoor,odds:c.odds&&c.odds[0],situation:c.situation,neutral:c.neutralSite,
     tv:(c.broadcasts||[]).flatMap(b=>b.names||[]).join(', '),leaders:c.leaders||[],
     period:+((ev.status||c.status||{}).period)||0,clock:(ev.status||c.status||{}).displayClock||'',
-    stype:+((ev.season||{}).type)||0,note:((c.notes||[])[0]||{}).headline||''};
+    stype:+((ev.season||{}).type)||0,wx:ev.weather&&ev.weather.temperature!=null?{t:ev.weather.temperature,d:ev.weather.displayValue||''}:null,note:((c.notes||[])[0]||{}).headline||''};
 }
 
 /* ---------- model picks ---------- */
@@ -4518,16 +4569,87 @@ function mvTile(x){
   const html=`<article class="game mv-tile s-${g.state}${g.state!=='post'&&topPlay(p)?' top':g.state!=='post'&&valuePlay(p,x.lg)?' val':''}" data-mvid="${x.id}">
     ${head}
     <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-    ${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${bowlHTML(g,S.league,p)}${modelHTML(g,p)}
+    ${NX?mvCardLive(x,g):''}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${bowlHTML(g,S.league,p)}${modelHTML(g,p)}
     <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
     ${(()=>{const sb=slipBtn(x.lg,g);return sb?`<div class="g-acts">${sb}</div>`:'';})()}
   </article>`;
   S.league=savedLg;
   return html;
 }
+/* Dec 13 2026 (Kyle, after the SuperFan Sports app): Multiview rows/cards get a live strip per game.
+   Football: mini field with team-color end zones, this drive's arrow from its start to the ball, the ball, the yellow
+   line to gain, red-zone tint and a TOUCHDOWN / FIELD GOAL tag. Baseball: diamond with runners + count + outs.
+   Basketball / hockey / soccer: ESPN win % bar in team colors. Then the last play on one line, and a footer with
+   TV · weather · the model pick. Stats only. */
+const MV_FX=a=>(8+Math.max(0,Math.min(100,a))*0.84).toFixed(2)+'%';
+function mvFoot(g){
+  const W=S.wx&&S.wx[g.id], wx=g.indoor?'Indoors':W?`${W.temp}°F ${W.sky||''}`.trim():g.wx&&g.wx.t!=null?`${g.wx.t}°F ${g.wx.d||''}`.trim():'';
+  return [g.tv?`<span class="m2-tv">${esc(g.tv.split(',')[0])}</span>`:'',wx?`<span class="m2-wx">${esc(wx)}</span>`:''].filter(Boolean).join('');
+}
+function mvStrip(x,g){
+  if(g.state!=='in') return '';
+  const k=AR_KIND[x.lg], si=g.situation||{}, lp=si.lastPlay||{}, A=g.away, H=g.home, aid=String(A.id);
+  if(k==='fb'){
+    let ball=null; if(si.yardLine!=null&&!isNaN(+si.yardLine)) ball=100-(+si.yardLine);
+    else { const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim()); if(pm&&si.possession){ const pt=String(si.possession)===aid?A:H, own=pm[1].toUpperCase()===String(pt.abbr||'').toUpperCase(), ytez=own?100-(+pm[2]):+pm[2]; ball=String(si.possession)===aid?100-ytez:ytez; } else if(/^50$/.test(String(si.possessionText||'').trim())) ball=50; }
+    const poss=si.possession!=null?String(si.possession):null, dir=poss===aid?1:-1, PT=poss?(poss===aid?A:H):null, col=PT?ledCol(PT):'#e2e8f0';
+    let arr=''; const dv=lp.drive, lpt=lp.team&&String(lp.team.id);
+    if(ball!=null&&dv&&dv.start&&dv.start.yardLine!=null&&poss&&lpt===poss){ const s0=100-(+dv.start.yardLine), lo=Math.min(s0,ball), w=Math.abs(ball-s0);
+      if(w>=1) arr=`<i class="m2-arr ${dir>0?'r':'l'}" style="left:${MV_FX(lo)};width:${(w*0.84).toFixed(2)}%;--c:${col}"></i>`; }
+    const fd=ball!=null&&si.distance!=null&&si.down>0&&!/goal/i.test(si.downDistanceText||'')?ball+dir*(+si.distance):null;
+    const rz=!!si.isRedZone&&poss;
+    const ty=String(lp.type&&lp.type.text||''), tag=+lp.scoreValue>0||/touchdown|field goal/i.test(ty)?(/touchdown/i.test(ty)?'TOUCHDOWN':/field goal/i.test(ty)?'FIELD GOAL':/safety/i.test(ty)?'SAFETY':''):'';
+    const ez=(t,side)=>`<span class="m2-ez ${side}" style="background:${arCol(t.color)}">${esc(t.abbr||'')}</span>`;
+    let lines=''; for(let a=10;a<100;a+=10) lines+=`<i class="m2-yl${a===50?' mid':''}" style="left:${MV_FX(a)}"></i>`;
+    return { html:`<div class="m2-fld${rz?' rz':''}" role="img" aria-label="${esc((si.downDistanceText||'')+(PT?' · '+PT.abbr+' ball':''))}">${ez(A,'l')}${ez(H,'r')}${lines}${rz?`<i class="m2-rzz" style="left:${dir>0?MV_FX(80):MV_FX(0)};width:${(20*0.84).toFixed(2)}%"></i>`:''}${arr}${fd!=null?`<i class="m2-fd" style="left:${MV_FX(fd)}"></i>`:''}${ball!=null?`<i class="m2-ball" style="left:${MV_FX(ball)}"></i>`:''}</div>`, tag };
+  }
+  if(k==='bs'){
+    const b=n=>si[n]?'on':'', dots=(n,m,c)=>Array.from({length:m},(_,i)=>`<i class="${i<(n||0)?c:''}"></i>`).join('');
+    const who=[si.batter&&si.batter.athlete&&('AB '+(si.batter.athlete.shortName||'')),si.pitcher&&si.pitcher.athlete&&('P '+(si.pitcher.athlete.shortName||''))].filter(Boolean).join(' · ');
+    return { html:`<div class="m2-bs"><svg viewBox="0 0 40 30" aria-label="Runners: ${[si.onFirst&&'1st',si.onSecond&&'2nd',si.onThird&&'3rd'].filter(Boolean).join(', ')||'bases empty'}"><rect x="15" y="2" width="10" height="10" transform="rotate(45 20 7)" class="${b('onSecond')}"/><rect x="27" y="12" width="10" height="10" transform="rotate(45 32 17)" class="${b('onFirst')}"/><rect x="3" y="12" width="10" height="10" transform="rotate(45 8 17)" class="${b('onThird')}"/></svg><div class="m2-cnt"><span>B ${dots(si.balls,4,'b')}</span><span>S ${dots(si.strikes,3,'s')}</span><span>O ${dots(si.outs,3,'o')}</span></div>${who?`<span class="m2-who">${esc(who)}</span>`:''}</div>`, tag:'' };
+  }
+  const pr=lp.probability; if(pr&&pr.homeWinPercentage!=null){ const h=Math.round(+pr.homeWinPercentage*100), a=100-h;
+    return { html:`<div class="m2-wp"><span class="mono">${esc(A.abbr||'')} ${a}%</span><div class="m2-wpb"><i style="width:${a}%;background:${ledCol(A)}"></i><i style="width:${h}%;background:${ledCol(H)}"></i></div><span class="mono">${h}% ${esc(H.abbr||'')}</span></div>`, tag:'' }; }
+  return { html:'', tag:'' };
+}
+function mvLastTxt(g){ const lp=(g.situation||{}).lastPlay; const t=lp&&lp.text; return g.state==='in'&&t?t:''; }
+function mvRow2(x){
+  const k=x.lg+'|'+x.id, g=S.mvEv[k], open=S.mvOpen.has(k);
+  const X=`<button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button>`;
+  if(!g) return `<div class="mvr m2"><div class="mvr-h m2h"><div class="m2-t"><div class="muted">Loading ${esc(HLG[x.lg]||x.lg)} game…</div></div></div>${X}</div>`;
+  const savedLg=S.league; S.league=x.lg; const p=findPick(g,x.lg); S.league=savedLg;
+  const si=g.state==='in'?(g.situation||{}):{}, kd=AR_KIND[x.lg], post=g.state==='post';
+  const tr=t=>{ const lose=post&&t.winner===false&&(g.home.winner===true||g.away.winner===true), isP=p&&teamIs(p.pick,t), hasB=kd==='fb'&&si.possession!=null&&String(si.possession)===String(t.id);
+    return `<div class="m2-tr${lose?' lose':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:`<span class="m2-ab" style="background:${arCol(t.color)}">${esc((t.abbr||'').slice(0,3))}</span>`}<span class="nm">${t.rank&&t.rank<=25?`<small>${t.rank}</small> `:''}${esc(t.short||t.name||t.abbr||'')}${hasB?'<i class="m2-pos" title="Has the ball"></i>':''}${isP?'<i class="pk" title="Model pick"></i>':''}</span><span class="m2-rec">${esc(t.record||'')}</span><b class="sc mono">${g.state==='pre'?'':esc(t.score??'')}</b></div>`; };
+  const day=g.state==='pre'&&ymd(g.date)!==ymd(new Date())?g.date.toLocaleDateString([], {weekday:'short'})+' ':'';
+  const clk=g.state==='in'?(/half/i.test(g.detail||'')?'Halftime':liveClock(g)):g.state==='pre'?day+g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):(/final/i.test(g.detail||'')?g.detail:'Final');
+  const sub=g.state==='in'&&kd==='fb'&&si.shortDownDistanceText?[si.shortDownDistanceText,si.possessionText?'at '+si.possessionText:'']:g.state==='in'&&kd==='bs'&&si.outs!=null?[`${si.outs} out${si.outs===1?'':'s'}`]:[];
+  const strip=mvStrip(x,g)||{html:'',tag:''}, last=mvLastTxt(g);
+  // model chip
+  let m='';
+  if(p){ const pk=esc(p.pick&&(sideOf(p.pick,g)?(g[sideOf(p.pick,g)].abbr):p.pick));
+    if(g.state==='in'){ const sw=sweat(g,p); m=sw?`<span class="m2-pick ${sw.cls||''}"><b>${pk}</b> ${Math.round(sw.wp*100)}%<em>${esc(sw.lab)}</em></span>`:`<span class="m2-pick"><b>${pk}</b> ${p.win}%</span>`; }
+    else if(post){ const r=grade(g,p).su; m=`<span class="m2-pick ${r==='win'?'w':r==='loss'?'l':''}"><b>${pk}</b> ${r==='win'?'✓ hit':r==='loss'?'✗ miss':r==='push'?'push':''}</span>`; }
+    else m=`<span class="m2-pick"><b>${pk}</b> ${p.win}%${p.best?' ★':''}${p.spreadPick?`<em>${esc(nxAbbrPick(p.spreadPick,g))}</em>`:''}</span>`; }
+  const cls=`mvr m2 s-${g.state}${!post&&topPlay(p)?' top':!post&&valuePlay(p,x.lg)?' val':''}${si.isRedZone?' rzg':''}`;
+  return `<div class="${cls}"><div class="mvr-h m2h" role="button" tabindex="0" data-mvopen="${k}" aria-expanded="${open}">
+    <div class="m2-t">${tr(g.away)}${tr(g.home)}</div>
+    <div class="m2-st"><span class="m2-lg">${esc(HLG[x.lg]||x.lg)}</span><b class="${g.state==='in'?'lv':''}">${esc(clk)}</b>${sub.map(s=>`<span>${esc(s)}</span>`).join('')}${strip.tag?`<span class="m2-tag">${strip.tag}</span>`:''}</div>
+    ${strip.html?`<div class="m2-strip">${strip.html}</div>`:''}
+    ${last?`<p class="m2-last">${esc(last)}</p>`:''}
+    <div class="m2-ft">${mvFoot(g)}${m}</div>
+  </div>${X}${open?`<div class="mvr-x">${mvTile(x)}</div>`:''}</div>`;
+}
+function mvCardLive(x,g){
+  const kd=AR_KIND[x.lg], st0=mvStrip(x,g)||{html:'',tag:''}, st=kd==='fb'||kd==='bs'?st0:{html:'',tag:''}, last=mvLastTxt(g), si=g.situation||{};   // cards already carry a live win % bar
+  if(!st.html&&!last) return '';
+  const dd=AR_KIND[x.lg]==='fb'&&si.downDistanceText?`<span class="m2-dd">${esc(si.downDistanceText)}</span>`:'';
+  return `<div class="m2-card">${dd||st.tag?`<div class="m2-ch">${dd}${st.tag?`<span class="m2-tag">${st.tag}</span>`:''}</div>`:''}${st.html?`<div class="m2-strip">${st.html}</div>`:''}${last?`<p class="m2-last">${esc(last)}</p>`:''}</div>`;
+}
 S.mvView=(()=>{ try{ return store.get('mvView')||'rows'; }catch(e){ return 'rows'; } })();
 S.mvOpen=new Set();
 function mvRow(x){
+  if(NX) return mvRow2(x);
   const k=x.lg+'|'+x.id, g=S.mvEv[k], open=S.mvOpen.has(k);
   const X=`<button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button>`;
   if(!g) return `<div class="mvr"><div class="mvr-h"><div class="mvr-st"><b>${esc(HLG[x.lg]||x.lg)}</b>…</div><div class="muted">Loading…</div><div></div>${X}</div></div>`;

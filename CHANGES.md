@@ -355,3 +355,10 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 ## 2026-12-13 nx26 — Arena game arrows
 - ‹ › arrows on both sides of the Arena game picker step to the previous/next game (selected chip slides to center); "5/14" position on desktop; ←/→ keys do the same on desktop.
 - Picker keeps its scroll position on the 12-second refresh instead of jumping back to the start. sw cache gc-v1150.
+
+## 2026-12-13 nx27 — Multiview live rows (after SuperFan Sports)
+- Rows view redesigned per game: logos, full team names, records, big scores; right column with league, clock (red when live), down & distance / outs, TOUCHDOWN / FIELD GOAL tag.
+- Live strip: football mini field (team-color end zones, this drive's arrow from its start to the ball in the offense's color, ball, yellow line to gain, red-zone tint); baseball diamond with runners + balls/strikes/outs + batter/pitcher; basketball/others ESPN win % bar in team colors.
+- Last play on one or two lines; footer with TV, weather (from ESPN, or Indoors) and the model pick chip. Tap still expands the full card.
+- Cards view gets the field / diamond + last play under the teams (keeps its existing win % bar).
+- norm() now keeps ESPN's scoreboard weather. sw cache gc-v1151.
