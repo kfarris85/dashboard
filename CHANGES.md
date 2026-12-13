@@ -1,3 +1,7 @@
+# New design is permanent (Dec 13, 2026)
+
+Kyle made the new design permanent on both sites. `index.html` always opens in it (the `?new=` switch is gone). The classic design is saved as **classic.html** on each site (dashboard/classic.html, streak-board/classic.html), the same code with the new design turned off; the menu links to it as "Old design (saved copy)". The PC copy of the classic page is Documents\Sports Dashboard\Sports Dashboard (classic).html.
+
 # Cover % colors (Dec 13, 2026)
 
 New design only: the model's cover % is color-coded everywhere it shows (game rows, Home tables, featured game), blue (worst) to green (best): blue under 50, light blue 50 to 52.4 (break-even), teal 52.4 to 55, mint 55 to 60, green 60 to 65, solid green 65+. (First version was a blue-to-red temperature scale; Kyle asked for blue to green.) The open row shows the legend; hovering a chip explains break-even and that spreads have hit 50.9% overall. Light-theme shades are darker for contrast.

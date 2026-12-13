@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<script>/* Dec 13 2026: new design soft launch. ?new=1 on, ?new=0 off (remembered on this browser) */try{var nq=new URLSearchParams(location.search).get('new');if(nq==='1'||nq==='0')localStorage.setItem('mgc_nx',nq);if(localStorage.getItem('mgc_nx')==='1'){document.documentElement.classList.add('nx');document.documentElement.setAttribute('data-theme',localStorage.getItem('mgc_theme')||'dark');}}catch(e){}</script>
+<script>/* Dec 13 2026: the new design is permanent (Kyle). The classic design is saved as classic.html. */try{document.documentElement.classList.add('nx');document.documentElement.setAttribute('data-theme',localStorage.getItem('mgc_theme')||'dark');}catch(e){document.documentElement.classList.add('nx');}</script>
 <style>
 /* Layout: sticky control bar (league tabs, date/week nav, filters) over a slate summary strip and a wrapping grid of game cards; tap a card to expand detail in place. */
 :root{
@@ -1240,7 +1240,7 @@ html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx7';
+const BUILD='2026-12-13-nx8';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6602,7 +6602,7 @@ function nxMenuHTML(){
     +it('odds',blank,'Season odds','')+it('bracket',blank,'Brackets','')
     +`<details class="nx-rs"${S.nxRs||['hist','bets','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
     +it('hist',blank,'Track record','')+it('bets',blank,'My bets','')+it('status',blank,'System status','')+`</details>`
-    +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div><button type="button" class="nx-link" data-nxoff="1">Switch back to the classic design</button></div>`;
+    +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div><a class="nx-link" href="classic.html">Old design (saved copy)</a></div>`;
 }
 document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);
 document.addEventListener('click',e=>{
