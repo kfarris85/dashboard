@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-14",
+ "captured": "2026-12-13 17:41",
+ "games": [
+  {
+   "id": "401921750",
+   "date": "2026-12-14",
+   "tip": "6:00 PM",
+   "away": "STET",
+   "home": "CIN",
+   "side": "STET +30.5",
+   "gap": 6.8,
+   "line": "CIN -30.5",
+   "status": "testing",
+   "captured": "2026-12-13 17:41"
+  },
+  {
+   "id": "401921737",
+   "date": "2026-12-14",
+   "tip": "9:00 PM",
+   "away": "ASU",
+   "home": "ORST",
+   "side": "ORST +1.5",
+   "gap": 6.4,
+   "line": "ASU -1.5",
+   "status": "testing",
+   "captured": "2026-12-13 17:41"
+  },
+  {
+   "id": "401921730",
+   "date": "2026-12-14",
+   "tip": "9:00 PM",
+   "away": "UNCO",
+   "home": "STAN",
+   "side": "UNCO +22.5",
+   "gap": 7.4,
+   "line": "STAN -22.5",
+   "status": "testing",
+   "captured": "2026-12-13 17:41"
+  }
+ ]
+}
