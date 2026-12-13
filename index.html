@@ -1656,7 +1656,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx24';
+const BUILD='2026-12-13-nx25';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6492,10 +6492,12 @@ function tickerItems(){
   if(S.league==='home'||S.league==='arena') src=HOME_LG.flatMap(lg=>(S.home.ev[lg]||[]).map(g=>({lg,g})));
   else if(LEAGUES[S.league]) src=S.events.map(g=>({lg:S.league,g}));
   else return [];
-  const items=src.filter(({g})=>g.state==='in'||ymd(g.date)===today).map(x=>Object.assign(x,{p:findPick(x.g,x.lg)}))
-    .filter(({lg,g,p})=>!(lg==='cfb'||lg==='cbb')||g.state==='in'||p||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25));
-  const ord=g=>g.state==='in'?0:g.state==='pre'?1:2;
-  return items.sort((a,b)=>ord(a.g)-ord(b.g)||(a.g.state==='post'?b.g.date-a.g.date:a.g.date-b.g.date)).slice(0,40);
+  /* Dec 13 2026 (Kyle): live games only; with nothing live, the next scheduled games. No finals. */
+  const keep=({lg,g,p})=>!(lg==='cfb'||lg==='cbb')||g.state==='in'||p||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);
+  const live=src.filter(({g})=>g.state==='in').map(x=>Object.assign(x,{p:findPick(x.g,x.lg)}));
+  if(live.length) return live.sort((a,b)=>a.g.date-b.g.date).slice(0,40);
+  const now=Date.now();
+  return src.filter(({g})=>g.state==='pre'&&g.date.getTime()>now-3*36e5).map(x=>Object.assign(x,{p:findPick(x.g,x.lg)})).filter(keep).sort((a,b)=>a.g.date-b.g.date).slice(0,20);
 }
 function tickerItemHTML({lg,g,p}){
   if(NX&&S.ledTk) return ledItemHTML({lg,g,p});

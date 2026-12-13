@@ -348,3 +348,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Score alerts: chime (vibrate on Android) when the game you're watching scores.
 - Fix: ticker team/score fonts were being overridden by the old ticker rule (light theme scores looked dim).
 - sw cache gc-v1148.
+
+## 2026-12-13 nx25 — ticker: live only
+- Ticker shows only live games. With nothing live, it shows the next scheduled games (soonest first, up to 20). Finals no longer appear. sw cache gc-v1149.
