@@ -18,7 +18,7 @@
   "LAC|Jordan Miller": "Out",
   "NO|Karlo Matkovic": "Out",
   "NO|Bennedict Mathurin": "Out",
-  "SAC|Keegan Murray": "Day-To-Day",
+  "SAC|Keegan Murray": "Out",
   "SAC|Ben Simmons": "Out",
   "SA|De'Aaron Fox": "Out",
   "SA|Dylan Harper": "Day-To-Day",
@@ -124,6 +124,13 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797198558,
+ "triggers": [
+  {
+   "at": "15:49",
+   "why": [
+    "SAC Keegan Murray (35 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
