@@ -580,6 +580,22 @@ a.tab{text-decoration:none;color:inherit}
 @media (max-width:560px){.hm-sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hm-sport{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 10px;align-items:center;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 a.hm-sport{color:var(--ink);text-decoration:none}
+
+/* Dec 12 2026: Best bets */
+.bo-l{display:grid;min-width:0;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.bo-c{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.bo-h{display:flex;align-items:center;gap:8px}
+.bo-n{font:700 13px/1 var(--f-mono,monospace);color:var(--muted);min-width:16px}
+.bo-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;cursor:pointer}
+.bo-t b{font-size:15.5px}
+.bo-g{font:800 15px/1 var(--f-display,inherit);border-radius:8px;padding:6px 9px;border:1px solid var(--line)}
+.bo-g.g–{color:var(--muted);border-style:dashed} .bo-g.gA{color:var(--good);border-color:var(--good)} .bo-g.gB{color:var(--accent);border-color:var(--accent)} .bo-g.gC{color:var(--muted)}
+.bo-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.bo-s div{display:flex;flex-direction:column;gap:2px} .bo-s b{font:700 16px/1.1 var(--f-mono,monospace)} .bo-s span{font-size:11px;color:var(--muted);line-height:1.2}
+.bo-hist{margin:4px 0;font-size:12.5px;color:var(--muted)} .bo-hist b{color:var(--ink)}
+.bo-mu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px}
+.bo-mu div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;min-width:0} .bo-mu span:first-child{color:var(--muted)} .bo-mu b{font-family:var(--f-mono,monospace)}
+.bo-say{margin:4px 0 0;font-size:12px;color:var(--muted)}
 /* Dec 12 2026: Streak Board pieces */
 .sbp{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--panel)}
 .sbp h4{margin:0 0 6px}
@@ -934,7 +950,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-12-st1';
+const BUILD='2026-12-12-bo1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -5424,6 +5440,7 @@ function renderHome(){
   ${(()=>{ const bp=todays.filter(x=>x.p&&x.p.bestOld).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
      if(!bp.length) return ''; const done=bp.filter(x=>x.g.state==='post').map(x=>grade(x.g,x.p).su), w=done.filter(r=>r==='win').length, l=done.filter(r=>r==='loss').length;
      return sec('✓ Best picks',`most likely winners, straight up${w+l?` · today ${w}–${l}`:''}`,`<div class="hm-list">${bp.slice(0,8).map(x=>homeRow(Object.assign({bp:1},x))).join('')}</div>${bp.length>8?`<button class="hm-more" type="button" data-l="stars" data-stm="best">All ${bp.length} best picks →</button>`:''}`); })()}
+  ${S.home.t?oppHomeHTML():''}
   ${live.length?sec('\u{1F534} Live now','',list(live.sort((a,b)=>a.g.date-b.g.date),6,'')):''}
   ${youVsModelHome()}
   ${spotlightHTML()}
@@ -5829,7 +5846,7 @@ document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.c
 // The title goes Home from anywhere
 document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; goHome(); });
 
-S.stMode=store.get('stMode')==='best'?'best':'value';
+S.stMode=['best','opp'].includes(store.get('stMode'))?store.get('stMode'):'value';
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-stm]'); if(!t) return; S.stMode=t.dataset.stm; store.set('stMode',S.stMode); S.stars=null;
   if(!t.dataset.l&&S.league==='stars'){ renderStars(); loadStars(); } },true);
 async function loadStars(){
@@ -5851,7 +5868,109 @@ async function loadStars(){
     const hot=Object.values(S.stEv).some(e=>e&&(e.state==='in'||(e.state==='pre'&&e.date<soon))&&(S.stars||[]).some(({p})=>p.id?p.id===e.id:(teamIs(p.away,e.away)&&teamIs(p.home,e.home))));
     S.stTimer=setTimeout(()=>{ if(S.league==='stars') loadStars(); }, hot?30000:120000); }
 }
+/* =====================================================================================
+   Dec 12 2026: 🎯 Best bets - today's model picks ranked by expected return on the moneyline, after checking
+   each one against the model's own track record at that win %. Raw model %s run hot, so the chance used is
+   the model's %, pulled toward what picks at that % in that league actually did (more history = bigger pull).
+   Edge = that chance minus the moneyline's no-vig chance; EV = chance x decimal odds - 1 at the real price.
+   Moneyline only: spreads and totals have graded near break-even in every backtest.
+   ===================================================================================== */
+const BO_WIN=5, BO_K=25, BO_MINN=15, BO_HOURS=36;
+function boHistIdx(){
+  const H=S.histJson; if(!H||!H.rows) return null; if(S._boIdx&&S._boIdx.src===H) return S._boIdx;
+  const HL={ncaab:'cbb',ncaa:'cfb',ncaaf:'cfb'}, rows=H.rows.filter(r=>(r.result==='✓'||r.result==='✗')&&r.win!=null&&!isNaN(+r.win)).map(r=>({lg:(l=>HL[l]||l)(String(r.lg||'').toLowerCase()),w:+r.win,v:r.vegas==null||r.vegas===''?null:+r.vegas,ok:r.result==='✓'}));
+  return S._boIdx={src:H,rows};
+}
+// b = how much of the model's gap from Vegas has actually shown up in results, fit by least squares on the graded picks
+// (won - vegas% = b x (model% - vegas%)), per league, shrunk toward the all-sports b, clipped to 0..1. Dec 12 2026: about 0 everywhere.
+function boFit(lg){
+  const I=boHistIdx(); if(!I) return null; I.fit=I.fit||{};
+  if(I.fit[lg]) return I.fit[lg];
+  const f=rs=>{ let num=0,den=0; for(const x of rs){ if(x.v==null) continue; const d=(x.w-x.v)/100; num+=((x.ok?1:0)-x.v/100)*d; den+=d*d; } return {b:den?num/den:0,n:rs.filter(x=>x.v!=null).length}; };
+  const all=I.fit._all||(I.fit._all=f(I.rows)), me=f(I.rows.filter(x=>x.lg===lg)), K=150;
+  const b=Math.min(1,Math.max(0,(me.n*me.b+K*Math.max(0,all.b))/(me.n+K)));
+  return I.fit[lg]={b,n:me.n,raw:me.b,allB:all.b};
+}
+function boHist(lg,w,v){   // record of this league's picks within ±5 pts of this win %, and of picks this far off Vegas
+  const I=boHistIdx(); if(!I) return null;
+  // r = total of (won - model %) over the group: how far the model over- or under-shot picks like this one
+  const near=(xs,f)=>{ const m=xs.filter(f); return {n:m.length,w:m.filter(x=>x.ok).length,r:m.reduce((a,x)=>a+(x.ok?1:0)-x.w/100,0)}; };
+  let at=near(I.rows,r=>r.lg===lg&&Math.abs(r.w-w)<=BO_WIN), scope=HLG[lg]||lg.toUpperCase();
+  if(at.n<BO_MINN){ at=near(I.rows,r=>Math.abs(r.w-w)<=BO_WIN); scope='all sports'; }
+  const d=v!=null?w-v:null, vs=d==null?null:near(I.rows,r=>r.lg===lg&&r.v!=null&&Math.abs((r.w-r.v)-d)<=3);
+  return {at,scope,vs,d};
+}
+function boOpps(){
+  const now=Date.now(), out=[];
+  for(const {lg,g} of pbGames()){
+    if(g.date-now>BO_HOURS*36e5) continue;
+    const p=findPick(g,lg); if(!p||p.win==null) continue;
+    const side=sideOf(p.pick,g); if(!side) continue;
+    const m=pbMarket(g), price=side==='home'?m.mlHome:m.mlAway, other=side==='home'?m.mlAway:m.mlHome; if(price==null) continue;
+    if(price>1000||price<-2000) continue;   // a bad or extreme line: nothing to learn from history there
+    const q1=amToProb(price), q2=amToProb(other), nv=q1!=null&&q2!=null?q1/(q1+q2):q1; if(nv==null) continue;
+    const w=+(p.pm!=null?p.pm:p.win), v=p.vegas==null||p.vegas===''?null:+p.vegas, Hh=boHist(lg,w,v); if(!Hh) return null;   // history not loaded yet
+    // history-adjusted chance: start from the market's no-vig chance and add only the share of the model's disagreement
+    // that has actually shown up in this league's results (boFit). Raw model %s ran 10-19 pts hot when they disagreed with Vegas.
+    const F=boFit(lg), hr=Hh.at.n?Hh.at.w/Hh.at.n:null;
+    const cal=Math.min(.97,Math.max(.03,nv+F.b*(w/100-nv)));
+    const dec=amToDec(price), ev=cal*dec-1, edge=cal-nv;
+    out.push({lg,g,p,side,price,nv,w,v,H:Hh,hr,cal,ev,edge,F});
+  }
+  return out.sort((a,b)=>b.ev-a.ev);
+}
+function boGrade(o){ return !(o.ev>0&&o.edge>0)?'–':o.ev>=.08&&o.H.at.n>=30?'A':o.ev>=.04?'B':'C'; }
+function boMatchup(o){
+  const d=S.def&&S.def[o.lg]; if(!d||d.v!==3){ if(!S.defLoading&&!(S.boDefTried||{})[o.lg]){ S.boDefTried=Object.assign(S.boDefTried||{},{[o.lg]:1}); S.defLoading=true;
+      defense(o.lg).then(()=>{ S.defLoading=false; boRerender(); }).catch(()=>{ S.defLoading=false; }); } return ''; }
+  const me=o.g[o.side], op=o.g[o.side==='home'?'away':'home'], A=d.teams[me.id], B=d.teams[op.id]; if(!A||!B) return '';
+  const u=o.lg==='mlb'?'runs':o.lg==='nhl'?'goals':o.lg==='epl'||o.lg==='mls'?'goals':'pts', f=x=>x==null?'—':(+x).toFixed(1);
+  const r=(t,k,n)=>t[k]?` <span class="muted">#${t[k]}/${n}</span>`:'';
+  const offEdge=A.oRank&&B.rank?(A.oRank/d.nO)-(B.rank/d.n):null, defEdge=B.oRank&&A.rank?(A.rank/d.n)-(B.oRank/d.nO):null;
+  const say=[]; if(offEdge!=null&&offEdge<=-.25) say.push(`${esc(me.abbr)} offense has the edge`); if(defEdge!=null&&defEdge<=-.25) say.push(`${esc(me.abbr)} defense has the edge`);
+  if(offEdge!=null&&offEdge>=.25) say.push(`${esc(op.abbr)} defense is the tougher side`);
+  return `<div class="bo-mu"><div><span>${esc(me.abbr)} scores</span><b>${f(A.pf)}</b>${r(A,'oRank',d.nO)}</div><div><span>${esc(op.abbr)} allows</span><b>${f(B.pa)}</b>${r(B,'rank',d.n)}</div>
+    <div><span>${esc(op.abbr)} scores</span><b>${f(B.pf)}</b>${r(B,'oRank',d.nO)}</div><div><span>${esc(me.abbr)} allows</span><b>${f(A.pa)}</b>${r(A,'rank',d.n)}</div></div>
+    <p class="bo-say">${u} per game${say.length?' · '+say.join(' · '):''}</p>`;
+}
+function boRerender(){ if(S.league==='stars'&&S.stMode==='opp') renderOpp(); else if(S.league==='home') renderHome(); }
+function boCard(o,i){
+  const pc=x=>Math.round(x*100)+'%', g=o.g, t=g.date.toLocaleString([], ymd(g.date)===ymd(new Date())?{hour:'numeric',minute:'2-digit'}:{weekday:'short',hour:'numeric',minute:'2-digit'});
+  const at=o.H.at, vs=o.H.vs, gr=boGrade(o);
+  const hist=at.n?`${esc(o.H.scope)} picks at ${Math.max(50,Math.round(o.w-BO_WIN))}–${Math.round(o.w+BO_WIN)}%: <b>${at.w}–${at.n-at.w}</b> (${pc(at.w/at.n)})`:'No graded picks at this % yet';
+  const vsl=vs&&vs.n>=10&&o.H.d!=null?` · ${Math.abs(o.H.d)<1?'agreeing with Vegas':o.H.d>0?`${Math.round(o.H.d)}+ pts above Vegas`:`${Math.round(-o.H.d)} pts below Vegas`}: ${vs.w}–${vs.n-vs.w}`:'';
+  return `<div class="bo-c"><div class="bo-h"><span class="bo-n">${i+1}</span><span class="hm-lg">${esc(HLG[o.lg]||o.lg)}</span>
+      <button class="bo-t" type="button" data-hgo="${o.lg}|${g.id}|${ymd(g.date)}"><b>${esc(o.p.pick)} ${amTxt(o.price)}</b><small class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}${o.p.best?' · ★':''}${o.p.bestOld?' · ✓ Best':''}</small></button>
+      <span class="bo-g g${gr}" title="A: +8% expected return with 30+ similar picks graded · B: +4% · C: positive but thin">${gr}</span></div>
+    <div class="bo-s"><div><b>${Math.round(o.w)}%</b><span>model</span></div><div><b class="${o.cal>o.nv?'good':''}">${pc(o.cal)}</b><span>history-adjusted</span></div>
+      <div><b>${pc(o.nv)}</b><span>market (no vig)</span></div><div><b class="${o.ev>0?'good':'bad'}">${o.ev>0?'+':''}${Math.round(o.ev*100)}%</b><span>expected return</span></div></div>
+    <p class="bo-hist">${hist}${vsl}</p><p class="bo-hist">History says ${esc(HLG[o.lg]||o.lg)} model gaps from Vegas show up in results at <b>${Math.round(o.F.b*100)}%</b> strength (${o.F.n} graded picks)${o.F.b<.05?' · so the market’s number is the best guess':''}.</p>${boMatchup(o)}</div>`;
+}
+function oppIntro(){
+  const I=boHistIdx(); let t='';
+  if(I){ const rs=I.rows.filter(x=>x.v!=null), g=(lo,hi)=>{ const m=rs.filter(x=>x.w-x.v>=lo&&x.w-x.v<hi); return m.length?{n:m.length,a:m.filter(x=>x.ok).length/m.length,w:m.reduce((s,x)=>s+x.w,0)/m.length/100,v:m.reduce((s,x)=>s+x.v,0)/m.length/100}:null; };
+    const row=(lab,x)=>x?`<tr><td>${lab}</td><td>${x.n}</td><td><b>${Math.round(x.a*100)}%</b></td><td>${Math.round(x.w*100)}%</td><td>${Math.round(x.v*100)}%</td></tr>`:'';
+    t=`<div class="tbl"><table class="btable"><thead><tr><th>Model vs Vegas</th><th>Picks</th><th>Won</th><th>Model</th><th>Vegas</th></tr></thead><tbody>${row('10+ pts higher',g(10,99))}${row('5–10 higher',g(5,10))}${row('2–5 higher',g(2,5))}${row('About even',g(-2,2))}${row('Lower than Vegas',g(-99,-2))}</tbody></table></div>`; }
+  return `<p class="sub" style="margin:0 0 8px">Today’s moneyline picks (next ${BO_HOURS} h), ranked by expected return at the real price. The chance used starts from the market’s no-vig number and adds only as much of the model’s disagreement as has actually shown up in its graded picks. When the model and Vegas disagree, Vegas has been closer:</p>${t}
+    <p class="sub" style="margin:8px 0 0">So most days nothing clears the bar here. That’s the honest answer, and it updates by itself as more picks are graded. The rules that <i>have</i> beaten the line are in ★ Value picks and Today’s plays. Spreads and totals left out (near break-even). Statistical output, not betting advice.</p>`; }
+function renderOpp(){
+  const el=$('hist'); if(!el) return;
+  const chips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="false">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="false">✓ Best picks</button><button class="fchip" type="button" data-stm="opp" aria-pressed="true">🎯 Best bets</button></div>`;
+  if(!S.home.t){ loadHome(); el.innerHTML=chips+'<div class="panel"><p class="muted">Loading today’s games and prices…</p></div>'; return; }
+  if(!S.histJson){ loadHistJson(); el.innerHTML=chips+'<div class="panel"><p class="muted">Loading the model’s track record…</p></div>'; return; }
+  const all=boOpps()||[], pos=all.filter(o=>o.ev>0&&o.edge>0), rest=all.filter(o=>!(o.ev>0&&o.edge>0)).sort((a,b)=>(b.w/100-b.nv)-(a.w/100-a.nv));
+  const body=pos.length?`<div class="bo-l">${pos.slice(0,12).map(boCard).join('')}</div>`:'<div class="panel"><p class="muted" style="margin:0">No moneyline on today’s slate clears the bar once the model is checked against its history. Every pick is below, with its history and matchup.</p></div>';
+  const close=rest.length?`<details class="panel hdeet"${pos.length?'':' open'}><summary><div><h3>${pos.length?'Didn’t make the cut':'Today’s picks, checked'} (${rest.length})</h3><p class="sub">Sorted by the model’s edge over the price. Its history says that edge mostly doesn’t show up.</p></div></summary><div class="dbody"><div class="bo-l">${rest.slice(0,15).map((o,i)=>boCard(o,pos.length+i)).join('')}</div></div></details>`:'';
+  el.innerHTML=chips+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Best bets today</h3>${oppIntro()}</div>`+body+close;
+}
+function oppHomeHTML(){
+  if(!S.histJson){ loadHistJson(); return ''; }
+  const L=(boOpps()||[]).filter(o=>o.ev>0&&o.edge>0); if(!L.length) return '';
+  return `<section class="hm-sec"><div class="hm-h"><h3>🎯 Best bets</h3><span class="muted">model checked against its own history</span></div><div class="bo-l">${L.slice(0,3).map(boCard).join('')}</div>
+    ${L.length>3?`<button class="hm-more" type="button" data-l="stars" data-stm="opp">All ${L.length} best bets →</button>`:`<button class="hm-more" type="button" data-l="stars" data-stm="opp">How these are picked →</button>`}</section>`;
+}
 function renderStars(){
+  if(S.stMode==='opp') return renderOpp();
   const el=$('hist'); const list=S.stars||[];
   const rows=list.map(({lg,p})=>{
     const ev=Object.values(S.stEv||{}).find(e=>e&&(p.id?e.id===p.id:(teamIs(p.away,e.away)&&teamIs(p.home,e.home))));
@@ -5870,7 +5989,7 @@ function renderStars(){
     }
   }
   const BM=S.stMode==='best';
-  const modeChips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="${!BM}">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="${BM}">✓ Best picks</button></div>`;
+  const modeChips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="${!BM}">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="${BM}">✓ Best picks</button><button class="fchip" type="button" data-stm="opp" aria-pressed="false">🎯 Best bets</button></div>`;
   const tiles=modeChips+`<div class="strip">${stripHTML(BM
     ?[[rows.length,'✓ best picks · next 3 days','good'],[liveCount||null,'live','live'],[bestFinished?`${bestWon}\u2013${bestFinished-bestWon}`:null,'straight up',bestFinished?(bestWon*2>bestFinished?'good':'bad'):'']]
     :[[rows.length,'\u2605 value picks · next 3 days','star'],[liveCount||null,'live','live'],[atsDone?`${atsWon}\u2013${atsDone-atsWon}`:null,'against the spread',atsDone?(atsWon*2>atsDone?'good':atsWon*2<atsDone?'bad':''):'']])}</div>`;
