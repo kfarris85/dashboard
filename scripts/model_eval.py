@@ -23,6 +23,14 @@ DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb',
 # A gap rule earns a ★ only with this much evidence at the pick-time number (graded, pushes out):
 RULE_MIN_N, RULE_MIN_ATS, RULE_MIN_MOVED = 40, 0.53, 0.55
 PROVEN_N, PROVEN_Z = 150, 1.645          # one-sided 95% vs break-even
+# Dec 12 2026 (evening): auto-demote. The ★ value picks actually published since the cutover are the real test.
+# Once DEMOTE_N of them are graded and they're under break-even, the rule is switched off (no ★) until the live
+# record climbs back to REVIVE_ATS. Every status change sends one phone alert.
+LIVE_START, DEMOTE_N, REVIVE_ATS = '2026-12-12', 50, 0.535
+try:
+    OLD_RULES = (json.load(open(os.path.join(DATA, 'model_eval.json'))).get('rules') or {})
+except Exception:
+    OLD_RULES = {}
 GAP_STEPS = [2, 3, 4, 5, 7, 10]
 # Past seasons (Dec 12 2026): the Drive models' walk-forward backtests vs closing lines, in data/backtests.json.
 # A rule only counts as proven if its live record AND live + past-season record clear break-even with confidence.
@@ -210,6 +218,20 @@ for lg in LGS:
                     if rule['with_past']['z'] < PROVEN_Z:
                         rule['status'] = 'testing'
                 break
+        # live record of the ★ value picks that were actually published (history rows since the cutover that carry bestOld)
+        lw = sum(1 for r in H if r.get('lg') == lg and r.get('date', '') >= LIVE_START and r.get('best') and 'bestOld' in r and r.get('ats') == '✓')
+        ll = sum(1 for r in H if r.get('lg') == lg and r.get('date', '') >= LIVE_START and r.get('best') and 'bestOld' in r and r.get('ats') == '✗')
+        if lw + ll:
+            live = ats_stats(lw, ll)
+            was_off = (OLD_RULES.get(DASH[lg]) or {}).get('status') == 'off'
+            bar = REVIVE_ATS if was_off else BE
+            if lw + ll >= DEMOTE_N and lw / (lw + ll) < bar:
+                rule = dict(rule or {'league': DASH[lg], 'gap_min': None})
+                rule['status'] = 'off'
+                rule['off_reason'] = (f'the live ★ picks are {lw}-{ll} ({live["pct"]}%) against the spread, under the '
+                                      f'{"53.5% needed to switch back on" if was_off else "52.4% break-even"} after {lw + ll} graded games')
+            if rule:
+                rule['live'] = live
         if rule:
             out['rules'][DASH[lg]] = rule
     if DASH[lg] in early:
@@ -221,6 +243,32 @@ for lg in LGS:
     out['leagues'][DASH[lg]] = e
 
 out['leagues'].setdefault('cfb', {})['opener_backtest'] = dict(CFB_OPENER, ats=ats_stats(CFB_OPENER['w'], CFB_OPENER['l']))
+
+# phone heads-up when a ★ rule changes status (on / off / proven / gone)
+def _rule_txt(lg, r):
+    if not r:
+        return f'{lg.upper()}: no ★ value rule right now (no model-vs-line gap has paid lately)'
+    st = r.get('status')
+    lv = r.get('live') or {}
+    lt = f" · live ★ {lv['w']}-{lv['l']} ({lv['pct']}%)" if lv.get('w') is not None and (lv['w'] + lv['l']) else ''
+    if st == 'off':
+        return f"{lg.upper()} ★ value picks switched OFF: {r.get('off_reason')}"
+    return f"{lg.upper()} ★ value picks now {st.upper()} (model {r.get('gap_min')}+ pts off the line){lt}"
+changes = []
+for lg in sorted(set(OLD_RULES) | set(out['rules'])):
+    a, b = OLD_RULES.get(lg), out['rules'].get(lg)
+    if (a or {}).get('status') != (b or {}).get('status') or bool(a) != bool(b):
+        changes.append(_rule_txt(lg, b))
+if changes:
+    print('rule changes:', changes)
+    if os.environ.get('GITHUB_ACTIONS') == 'true' and OLD_RULES is not None:
+        try:
+            import urllib.request
+            urllib.request.urlopen(urllib.request.Request(
+                'https://ntfy.sh/' + os.environ.get('NTFY_TOPIC', 'kfarris-models-47a9150568a2'), data='\n'.join(changes).encode('utf-8'),
+                method='POST', headers={'Title': 'Model rule change', 'Tags': 'star', 'Click': 'https://kfarris85.github.io/dashboard/?lg=hist'}), timeout=20)
+        except Exception as e:
+            print('ntfy failed', e)
 
 path = os.path.join(DATA, 'model_eval.json')
 old = None

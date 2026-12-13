@@ -108,7 +108,8 @@ def apply(lg, games, ev):
         st = side_team(g.get('spreadPick'))
         if not (st and _same(st, g.get(side))):   # the sheet's spread pick must be the model's side vs the line
             continue
-        if rule and gap >= float(rule['gap_min']):
+        # Dec 12 2026: a rule model_eval switched off (live ★ under break-even) gives no ★
+        if rule and rule.get('status') != 'off' and rule.get('gap_min') is not None and gap >= float(rule['gap_min']):
             g['best'] = True
             g['value'] = {'side': g['spreadPick'], 'gap': gap, 'status': rule.get('status', 'testing'), 'min': rule['gap_min']}
     return games
