@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: live
@@ -49,12 +50,16 @@ jobs:
       - name: Kalshi prices for the cards (display only)
         if: env.SKIP != '1'
         run: python3 -I scripts/kalshi_feed.py . || echo "Kalshi feed failed - cards keep the last prices"
+      - name: GitHub job status for the System status page (latest run of every workflow, both repos)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/gh_status.py data/gh_status.json || echo "status snapshot failed - page falls back to the GitHub API"
       - name: Commit and push if changed
         if: env.SKIP != '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/lines.json data/injuries.json data/pick_seen.json data/alerts_state.json data/kalshi.json 2>/dev/null || true
+          git add data/gh_status.json data/lines.json data/injuries.json data/pick_seen.json data/alerts_state.json data/kalshi.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Live lines & alerts ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

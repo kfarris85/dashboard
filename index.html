@@ -707,6 +707,7 @@ button:active{transform:scale(.97)}
 .bk-t{border:1px solid var(--line);border-radius:6px;padding:3px 5px;background:var(--panel2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-t b{color:var(--muted);font-weight:600;margin-right:3px}
 .bk-me{outline:2px solid var(--accent)}
 .st-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9ca3af;flex:0 0 auto}.st-dot.ok{background:#16a34a}.st-dot.warn{background:#d97706}.st-dot.bad{background:#dc2626}
+.warn-t{color:var(--warn,#c98a00)}
 .st-row{display:grid;grid-template-columns:14px 1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}.st-row .muted{grid-column:2/4;font-size:12px}
 .st-sum{display:flex;gap:10px;align-items:center;font:700 16px/1.2 var(--f-display,system-ui);margin:0 0 8px}
 .tlink{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.tlink:hover b{text-decoration:underline}
@@ -933,7 +934,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-12-sb1';
+const BUILD='2026-12-12-st1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -3413,7 +3414,7 @@ const ST_FILES=[
   ['Rating history','data/ratings_hist.json',26],
   ['NFL power ratings','data/nfl_ranks.json',8*24,'nfl'],['College FB ratings','data/cfb_ranks.json',8*24,'cfb'],
   ['NBA ratings','data/nba_ranks.json',30,'nba'],['College BB ratings','data/cbb_ranks.json',30,'cbb'],
-  ['NFL defensive splits','data/nfl_dsplits.json',30,'nfl'],['NBA defensive splits','data/nba_dsplits.json',30,'nba'],['College BB defensive splits','data/cbb_dsplits.json',30,'cbb'],
+  ['NFL defensive splits','data/nfl_dsplits.json',80,'nfl'],['NBA defensive splits','data/nba_dsplits.json',30,'nba'],['College BB defensive splits','data/cbb_dsplits.json',30,'cbb'],
   ['College FB defensive splits','data/cfb_dsplits.json',8*24,'cfb'],['MLB defensive splits','data/mlb_dsplits.json',30,'mlb'],
   ['Sportsbook odds (MoneyLine)','data/moneyline.json',30],['UFC model','data/ufc.json',8*24],
 ];
@@ -3424,30 +3425,46 @@ async function loadStatus(){
   const files=await Promise.all(ST_FILES.map(async([name,path,maxH,lg])=>{
     try{ const r=await fetch(path,{cache:'no-cache'}); if(!r.ok) return {name,path,maxH,lg,err:r.status===404?'missing':'HTTP '+r.status};
       const d=await r.json(); const t=Date.parse(d.updated||d.asof||''); return {name,path,maxH,lg,t:isNaN(t)?null:t}; }catch(e){ return {name,path,maxH,lg,err:'unreadable'}; } }));
-  let runs=null, runErr=null;
-  try{ const r=await fetch('https://api.github.com/repos/kfarris85/dashboard/actions/runs?per_page=60',{cache:'no-cache'});
+  // Dec 12 2026: data/gh_status.json (written every 15 min by Live Lines & Alerts) has the latest run of EVERY
+  // workflow in both repos. The old GitHub call only saw the newest 60 runs, mostly live lines and Pages builds.
+  let runs=null, runErr=null, sbRuns=null;
+  try{ const r=await fetch('data/gh_status.json',{cache:'no-cache'}); if(r.ok){ const d=await r.json(); const t=Date.parse(d.updated);
+      if(Date.now()-t<3*36e5){ const map=x=>({name:x.name,file:x.file,status:x.status,concl:x.concl,t:Date.parse(x.t),url:x.url,event:x.event,manual:x.manual,none:!x.t});
+        runs=(d.repos.dashboard||[]).map(map); sbRuns=(d.repos['streak-board']||[]).map(map); S.stSnap=t; } } }catch(e){}
+  if(!runs) try{ const r=await fetch('https://api.github.com/repos/kfarris85/dashboard/actions/runs?per_page=60',{cache:'no-cache'});
     if(r.ok){ const d=await r.json(); const seen={}; runs=[];
       for(const x of d.workflow_runs||[]){ if(seen[x.name]) continue; seen[x.name]=1; runs.push({name:x.name,status:x.status,concl:x.conclusion,t:Date.parse(x.updated_at||x.created_at),url:x.html_url,event:x.event}); } }
     else runErr=r.status===403?'GitHub rate limit, try again in a bit':'HTTP '+r.status; }catch(e){ runErr='offline'; }
-  S.stData={files,runs,runErr}; S.stAt=Date.now(); S.stBusy=false;
-  const lv=[...files.map(stFileLevel),...(runs||[]).map(stRunLevel)];
+  S.stData={files,runs,runErr,sbRuns}; S.stAt=Date.now(); S.stBusy=false;
+  const lv=[...files.map(stFileLevel),...(runs||[]).map(stRunLevel),...(sbRuns||[]).map(stRunLevel)];
   S.stWorst=lv.includes('bad')?'bad':lv.includes('warn')?'warn':'ok';
   renderStatus();
 }
 function stAge(t){ if(!t) return 'no timestamp'; const h=(Date.now()-t)/36e5; return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?h.toFixed(h<10?1:0)+' h ago':Math.round(h/24)+' days ago'; }
 function stFileLevel(f){ if(f.lg&&!stInSeason(f.lg)) return 'off'; if(f.err) return f.err==='missing'?'warn':'bad'; if(!f.t) return 'warn'; const h=(Date.now()-f.t)/36e5; return h<=f.maxH?'ok':h<=f.maxH*2?'warn':'bad'; }
-function stRunLevel(r){ if(r.status!=='completed') return 'ok'; return r.concl==='success'?'ok':r.concl==='cancelled'||r.concl==='skipped'?'warn':'bad'; }
+// longest normal gap between runs (hours, Central time) - past it the job is overdue. Off-season jobs and hand-run tools aren't timed.
+const ST_MAXH={'Live Lines & Alerts':1,'Dashboard Data Publish':13,'Dashboard Clock':7,'Streak Board Clock':7,'NBA Model':26,'NHL Model':26,'College Basketball Model':26,
+  'Player Splits':26,'Season Sim & Ratings':26,'MoneyLine Odds Publish':26,'Defensive Splits Publish':14,'Kalshi lines':10,'Board export':10,'Track record':26,'Second Opinion + Bowl Watch':26};
+const ST_LG={'NBA Model':'nba','NHL Model':'nhl','College Basketball Model':'cbb'};
+function stOverdue(r){ const mx=ST_MAXH[r.name]; if(!mx||!r.t||r.manual||(ST_LG[r.name]&&!stInSeason(ST_LG[r.name]))) return false;
+  const h=(Date.now()-r.t)/36e5; return r.status==='completed'?h>mx:h>mx+1; }   // a Clock run lasts ~6 h, then hands off
+function stRunLevel(r){ if(r.none||r.manual) return 'ok'; if(stOverdue(r)) return 'warn'; if(r.status!=='completed') return 'ok'; return r.concl==='success'?'ok':r.concl==='cancelled'||r.concl==='skipped'?'warn':'bad'; }
 function renderStatus(){
   const box=$('hist'), X=S.stData;
   if(!X){ box.innerHTML='<div class="panel"><p class="muted" style="margin:0">Checking…</p></div>'; return; }
   const lab={ok:'All good',warn:'Worth a look',bad:'Something failed'}[S.stWorst]||'';
-  const runRows=X.runs?X.runs.map(r=>{ const lv=stRunLevel(r); const what=r.status!=='completed'?'running now':r.concl==='success'?'succeeded':r.concl;
-    return `<div class="st-row"><span class="st-dot ${lv}"></span><b>${esc(r.name)}</b><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(what)}</a><span class="muted">Last run ${esc(stAge(r.t))}${r.event==='workflow_dispatch'?' (manual)':''}</span></div>`; }).join(''):`<p class="muted">Couldn’t check GitHub Actions (${esc(X.runErr||'unknown')}).</p>`;
+  // every Clock-started job is a "workflow_dispatch" run, so that word no longer means "run by hand"
+  const runRow=r=>{ const lv=stRunLevel(r), od=stOverdue(r);
+    const what=r.none?'never run':r.status!=='completed'?'running now':r.concl==='success'?'succeeded':r.concl;
+    return `<div class="st-row"><span class="st-dot ${lv}"></span><b>${esc(r.name)}</b>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(what)}</a>`:`<span class="muted">${esc(what)}</span>`}<span class="muted">${r.t?'Last run '+esc(stAge(r.t)):''}${od?' · <b class="warn-t">overdue</b>':''}${r.manual?' · started by hand only':''}</span></div>`; };
+  const byName=(a,b)=>(stRunLevel(b)==='bad')-(stRunLevel(a)==='bad')||(stRunLevel(b)==='warn')-(stRunLevel(a)==='warn')||!!a.manual-!!b.manual||a.name.localeCompare(b.name);
+  const runRows=X.runs?[...X.runs].sort(byName).map(runRow).join(''):`<p class="muted">Couldn’t check GitHub Actions (${esc(X.runErr||'unknown')}).</p>`;
+  const sbRows=X.sbRuns&&X.sbRuns.length?`<h4 style="margin:14px 0 2px">Streak Board jobs</h4>${[...X.sbRuns].sort(byName).map(runRow).join('')}`:'';
   const fileRows=X.files.map(f=>{ const lv=stFileLevel(f); return `<div class="st-row"><span class="st-dot ${lv==='off'?'':lv}"></span><span>${esc(f.name)}</span><span>${lv==='off'?'<span class="muted">off-season</span>':esc(f.err||stAge(f.t))}</span></div>`; }).join('');
   box.innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">System status</h3>
     <div class="st-sum"><span class="st-dot ${S.stWorst}"></span>${esc(lab)}</div>
     <p class="sub" style="margin:0 0 6px">Green = fine. Yellow = older than usual (some files only change when there’s something new). Red = a run failed or data is well past due.</p>
-    <h4 style="margin:12px 0 2px">Automatic jobs (GitHub Actions)</h4>${runRows}
+    <h4 style="margin:12px 0 2px">Automatic jobs (GitHub Actions)</h4>${S.stSnap?`<p class="sub" style="margin:0 0 4px">Every job’s latest run as of ${esc(stAge(S.stSnap))}.</p>`:''}${runRows}${sbRows}
     <h4 style="margin:14px 0 2px">Data the dashboard reads</h4>${fileRows}
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
