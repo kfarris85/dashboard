@@ -140,7 +140,6 @@ Your live models and dashboard compared against this playbook. ✓ = already mat
 | Grade on CLV | CLV is the #1 metric | CLV logs for NFL, NCAAF, NBA, NCAAB, MLB; ★ rule needs the line to move toward the model 55%+ | ✓ |
 | Calibration | Brier / log loss vs market | Model eval scores every league; NFL spread SD raised to 15.5 for calibration | ✓ |
 | Bet sizing | 1/4 to 1/2 Kelly | Quarter Kelly, capped 2% (proven) / 0.5% (testing) | ✓ |
-| Kalshi fees + longshots | Fee 0.07·P·(1−P); bigger cushion under 25¢ | Kalshi net row on ★ / ✓ cards | Fixed |
 | NFL home field | 1.5 to 2 pts | Fitted 2.09 (sim 2.1) | Test 1.7 |
 | NFL key numbers | Price off the margin distribution (3 and 7) | Cover % uses a smooth normal curve | Test |
 | NFL rest / travel | Bye edge mostly gone | Tested and rejected Oct 2026 | ✓ |
