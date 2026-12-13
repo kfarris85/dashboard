@@ -351,3 +351,7 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-13 nx25 — ticker: live only
 - Ticker shows only live games. With nothing live, it shows the next scheduled games (soonest first, up to 20). Finals no longer appear. sw cache gc-v1149.
+
+## 2026-12-13 nx26 — Arena game arrows
+- ‹ › arrows on both sides of the Arena game picker step to the previous/next game (selected chip slides to center); "5/14" position on desktop; ←/→ keys do the same on desktop.
+- Picker keeps its scroll position on the 12-second refresh instead of jumping back to the start. sw cache gc-v1150.

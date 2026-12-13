@@ -568,6 +568,12 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 .tk-i.chg{animation:tkflash 2.4s ease-out 1} @keyframes tkflash{0%,30%{background:var(--good-soft);box-shadow:inset 0 0 0 1px var(--good)}100%{background:transparent}}
 
 /* Dec 13 2026 (nx24): Arena extras */
+.ar-pkw{display:flex;align-items:stretch;gap:6px;margin-top:-2px;min-width:0}
+.ar-pkw .ar-pick{flex:1;min-width:0}
+.ar-arw{flex:none;width:34px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:0}
+.ar-arw svg{width:20px;height:20px}.ar-arw:hover:not(:disabled){border-color:var(--muted)}.ar-arw:disabled{opacity:.3;cursor:default}
+.ar-pkn{flex:none;align-self:center;font-size:11px;color:var(--muted);min-width:34px;text-align:center}
+@media (max-width:520px){.ar-pkn{display:none}.ar-arw{width:30px}}
 .ar-ctl{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 2px}
 .ar-tgl{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 12.5px var(--f-body);cursor:pointer}
 .ar-tgl i{width:9px;height:9px;border-radius:50%;background:var(--line)}
@@ -1656,7 +1662,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx25';
+const BUILD='2026-12-13-nx26';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -7923,6 +7929,15 @@ function arMix(pg,si){
   const L=Object.entries(by).sort((a,b)=>b[1].n-a[1].n), who=si&&si.pitcher&&si.pitcher.athlete?(si.pitcher.athlete.shortName||si.pitcher.athlete.displayName):'';
   return `<div class="ar-mix"><div class="ar-mixh">${who?esc(who)+' · ':''}${pg.length} pitches · mph</div>${L.map(([n,o])=>`<div class="ar-mixr" title="${Math.round(o.s/o.n*100)}% strikes"><span>${esc(n)}</span><b class="mono">${Math.round(o.n/pg.length*100)}%</b><em class="mono">${o.vn?Math.round(o.v/o.vn):''}</em><i style="width:${Math.round(o.n/pg.length*100)}%"></i></div>`).join('')}</div>`;
 }
+/* Dec 13 2026 (Kyle): arrows step through the game picker; ←/→ keys do the same on desktop. */
+function arStep(d){
+  const x=arSel(); if(!x) return; let xs=arGames(); if(!xs.some(y=>arKey(y)===arKey(x))) xs=[x].concat(xs);
+  const i=xs.findIndex(y=>arKey(y)===arKey(x)), j=Math.max(0,Math.min(xs.length-1,i+d)); if(j===i) return;
+  const v=arKey(xs[j]); S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; S.ar.sf='both'; S.ar.sp=0; S.ar.center=true;
+  if(j>=(S.ar.all?999:30)) S.ar.all=true; renderArena(); loadArena(true);
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-arstep]'); if(t&&!t.disabled) arStep(+t.dataset.arstep); });
+document.addEventListener('keydown',e=>{ if(S.league!=='arena'||e.altKey||e.ctrlKey||e.metaKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')) return; const a=document.activeElement; if(a&&(/^(input|textarea|select)$/i.test(a.tagName)||a.isContentEditable)) return; e.preventDefault(); arStep(e.key==='ArrowLeft'?-1:1); });
 function renderArena(){
   const el=$('hist');
   const any=AR_LG.some(l=>((S.home.ev||{})[l]||[]).length);
@@ -7933,7 +7948,9 @@ function renderArena(){
   const tabs=`<div class="td-tabs ar-tabs" role="tablist">${['all',...sp].map(l=>{ const n=l==='all'?AR_LG.reduce((s,k)=>s+lvN(k),0):lvN(l); return `<button type="button" role="tab" data-arf="${l}" aria-selected="${S.ar.f===l}">${l==='all'?'All':esc(HLG[l]||LEAGUES[l].label)}${n?` <span class="ar-tl">${n}</span>`:''}</button>`; }).join('')}</div>`;
   let xs=arGames(); const cap=S.ar.all?999:30, extra=xs.length-cap;
   if(x&&!xs.some(y=>arKey(y)===arKey(x))) xs=[x].concat(xs);
-  const picker=`<nav class="ar-pick" aria-label="Pick a game">${xs.slice(0,cap).map(y=>arChip(y,!!x&&arKey(y)===arKey(x))).join('')}${extra>0?`<button type="button" class="ar-chip ar-mo" data-arall="1">+${extra} more</button>`:''}</nav>`;
+  const ix=x?xs.findIndex(y=>arKey(y)===arKey(x)):-1;
+  const arw=(d,l,lab)=>`<button type="button" class="ar-arw" data-arstep="${d}" aria-label="${lab}"${(d<0?ix<=0:ix>=xs.length-1)?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${l}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  const picker=`<div class="ar-pkw">${arw(-1,'M15 5 L8 12 L15 19','Previous game')}<nav class="ar-pick" aria-label="Pick a game">${xs.slice(0,cap).map(y=>arChip(y,!!x&&arKey(y)===arKey(x))).join('')}${extra>0?`<button type="button" class="ar-chip ar-mo" data-arall="1">+${extra} more</button>`:''}</nav>${arw(1,'M9 5 L16 12 L9 19','Next game')}${ix>=0&&xs.length>1?`<span class="ar-pkn mono">${ix+1}/${xs.length}</span>`:''}</div>`;
   if(!x){ el.innerHTML=`<div class="ar-wrap"><div class="nx-sh"><h2>Arena</h2></div>${tabs}${arCtl()}<div class="nx-empty">No games here right now.</div></div>`; return; }
   const g=x.g, k=AR_KIND[x.lg], sm=S.ar.sum[arKey(x)], ev=arDetect(x,sm);
   const TT={bb:'Shot chart',hk:'Shots on the rink',sc:'Shots on the pitch',bs:'Field and strike zone'};
@@ -7944,11 +7961,15 @@ function renderArena(){
   let info='';
   if(k==='fb'){ const dvs=sm&&sm.k==='fb'&&(sm.cur||sm.drives[sm.drives.length-1]); if(dvs) info=`<section class="nx-card ar-drive"><div class="ar-h"><span>${sm.cur?'This drive':'Last drive'} · ${esc(dvs.ab)}</span><em>${esc(dvs.res&&!sm.cur?dvs.res:'')}</em></div><p class="mono">${esc(dvs.desc||`${dvs.plays.filter(p=>p.s&&!arNoBar(p.ty)).length} plays`)}</p></section>`; }
   else if(k==='bb') info=arBBStats(g,sm); else if(k==='hk') info=arHKStats(g,sm); else if(k==='sc') info=arSCStats(g,sm);
+  const pk0=el.querySelector('.ar-pick'), pkL=pk0?pk0.scrollLeft:0;
   el.innerHTML=`<div class="ar-wrap">${tabs}${arCtl()}${arRZBar()}${picker}${arHeader(x,sm)}
     <div class="ar ar2">
       <div class="ar-main">${surf}${k==='fb'?arDriveChart(x,sm):''}${arPBP(x,sm)}${arLeaders(x,sm)}</div>
       <div class="ar-side">${arModel(g,x.lg)}${arTracker(x)}${arMomentum(x,sm)}${info}${k==='bb'?arBBZones(g,sm):''}</div>
     </div></div>`;
+  const pk=el.querySelector('.ar-pick'), on=pk&&pk.querySelector('.ar-chip.on');
+  if(pk){ pk.scrollLeft=pkL; if(on&&(S.ar.center||on.offsetLeft<pk.scrollLeft||on.offsetLeft+on.offsetWidth>pk.scrollLeft+pk.clientWidth)){ const L=on.offsetLeft-pk.offsetLeft-(pk.clientWidth-on.offsetWidth)/2; if(S.ar.center&&!AR_RM()) pk.scrollTo({left:L,behavior:'smooth'}); else pk.scrollLeft=L; } }
+  S.ar.center=false;
   arFX(x,ev);
 }
 
