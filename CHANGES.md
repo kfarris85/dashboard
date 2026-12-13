@@ -1,3 +1,9 @@
+# Home "Today" grid + red-to-green colors (Dec 13, 2026)
+
+1. **Today grid on Home** (from the approved mockup): summary chips (games, live, next kickoff, picks 60%+), sport tabs (All + each sport with games today; "picks later" until its picks post), ★ Your games first (My teams + Multiview), then tiles by kickoff window (Before noon, Noon to 3 PM, 3 to 6 PM, Night), highest cover % first, 12 per window with "Show all". Tiles: pick + cover % before kickoff; score, clock and ✓/✗ now while live (white edge, red clock); final score with ✓/✗ after. Tap a tile to open that game's row (quick panel) on its sport page. Replaces the Live now strip, the Sports tiles and the My teams card; featured game, Today's plays, line moves and props stay below.
+2. **Cover % colors are now red (lowest) to green (highest)** everywhere: tiles and the % badges on game rows, Home and the featured game. Light theme uses darker shades.
+3. The open row now fetches the weather by itself when it was opened from Home (it used to wait for the page's own weather pass).
+
 # Line check and Game sim on each game (Dec 13, 2026)
 
 Open any game row (tap it) and the quick panel now has **Line check** and **Simulate game**, already set up for that game. Line check starts on the model's spread side and the market total; type any spread, total or odds and it shows the model's cover / over-under chance against break-even, plus the same chance at the market number. Simulate plays the game 10,000 times from the model's projection: win % for each side, a margin histogram, cover % at the market line, over %, overtime, the middle 80% of totals, the most common scores, and a what-if slider (add points to one side). Same math as the Line check and Game sim pages. Shown for NFL, college football, NBA, college hoops and MLB (the sports those tools support), not on finals.

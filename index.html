@@ -1181,14 +1181,14 @@ html.nx .game.nx-row{border-radius:14px}
 
 /* cover % temperature scale */
 .nx-heat{font:700 11.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;display:inline-block}
-.nx-heat.h0{color:#4D8DFF;background:rgba(77,141,255,.15)}
-.nx-heat.h1{color:#5BB6E8;background:rgba(91,182,232,.15)}
-.nx-heat.h2{color:#3CC7C2;background:rgba(60,199,194,.15)}
-.nx-heat.h3{color:#3DD6A0;background:rgba(61,214,160,.15)}
+.nx-heat.h0{color:#F87171;background:rgba(248,113,113,.15)}
+.nx-heat.h1{color:#FB923C;background:rgba(251,146,60,.15)}
+.nx-heat.h2{color:#FBBF24;background:rgba(251,191,36,.15)}
+.nx-heat.h3{color:#A3E635;background:rgba(163,230,53,.15)}
 .nx-heat.h4{color:#4ADE80;background:rgba(74,222,128,.16)}
-.nx-heat.h5{color:#0A0F1C;background:#4ADE80}
-html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"] .nx-heat.h1{color:#1777B5}html.nx[data-theme="light"] .nx-heat.h2{color:#0E7F7A}html.nx[data-theme="light"] .nx-heat.h3{color:#0F7A57}html.nx[data-theme="light"] .nx-heat.h4{color:#15803D}html.nx[data-theme="light"] .nx-heat.h5{color:#FFFFFF;background:#15803D}
-@media (prefers-color-scheme:light){html.nx[data-theme="auto"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="auto"] .nx-heat.h1{color:#1777B5}html.nx[data-theme="auto"] .nx-heat.h2{color:#0E7F7A}html.nx[data-theme="auto"] .nx-heat.h3{color:#0F7A57}html.nx[data-theme="auto"] .nx-heat.h4{color:#15803D}html.nx[data-theme="auto"] .nx-heat.h5{color:#FFFFFF;background:#15803D}}
+.nx-heat.h5{color:#0A0F1C;background:#22C55E}
+html.nx[data-theme="light"] .nx-heat.h0{color:#B91C1C}html.nx[data-theme="light"] .nx-heat.h1{color:#C2410C}html.nx[data-theme="light"] .nx-heat.h2{color:#A16207}html.nx[data-theme="light"] .nx-heat.h3{color:#4D7C0F}html.nx[data-theme="light"] .nx-heat.h4{color:#15803D}html.nx[data-theme="light"] .nx-heat.h5{color:#FFFFFF;background:#15803D}
+@media (prefers-color-scheme:light){html.nx[data-theme="auto"] .nx-heat.h0{color:#B91C1C}html.nx[data-theme="auto"] .nx-heat.h1{color:#C2410C}html.nx[data-theme="auto"] .nx-heat.h2{color:#A16207}html.nx[data-theme="auto"] .nx-heat.h3{color:#4D7C0F}html.nx[data-theme="auto"] .nx-heat.h4{color:#15803D}html.nx[data-theme="auto"] .nx-heat.h5{color:#FFFFFF;background:#15803D}}
 .nr-r span .nx-heat{font-size:11px}
 .nx-stats small .nx-heat{font-size:11px;padding:2px 5px}
 .nr-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.nr-leg .nx-heat{font-size:10.5px;padding:2px 5px}.nr-leg em{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px}
@@ -1221,6 +1221,40 @@ html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"
 .nt-sl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
 .nt-sl input{width:100%}
 html.nx .gs-hist rect.h{fill:var(--nx-sky)}
+/* Home "Today" grid */
+.nx-today{display:flex;flex-direction:column;gap:10px}
+.nx-today .nx-sh{margin-bottom:0}
+.td-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.td-chips>div{flex:none;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-width:64px}
+.td-chips b{font:700 16px/1.1 var(--f-mono)}
+.td-chips span{font-size:10.5px;color:var(--muted)}
+.td-chips .lv{border-color:color-mix(in srgb,var(--live) 45%,var(--line))}.td-chips .lv b{color:var(--live)}
+.td-chips .hot{color:var(--good)}
+.td-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.td-tabs::-webkit-scrollbar,.td-chips::-webkit-scrollbar{display:none}
+.td-tabs button{flex:none;min-height:40px;padding:0 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:600 13px/1 var(--f-body);cursor:pointer}
+.td-tabs button span{font:500 11px var(--f-mono);opacity:.85}
+.td-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.td-leg{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.td-leg i{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;max-width:220px}.td-leg i b{flex:1}
+.td-g{display:flex;flex-direction:column;gap:6px}
+.td-gh{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 2px}
+.td-gh b{color:var(--ink)}.td-gh b.mine{color:var(--accent)}.td-gh b.lv{color:var(--live)}
+.td-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px}
+.nx-tl{display:flex;flex-direction:column;gap:4px;min-height:92px;border:0;border-radius:12px;padding:9px;text-align:left;font:inherit;cursor:pointer;overflow:hidden;min-width:0}
+.nx-tl.s-in{box-shadow:inset 3px 0 0 #FFFFFF}
+.nx-tl.s-post{opacity:.78}
+.tl-h{display:flex;justify-content:space-between;align-items:center;font:600 10.5px/1 var(--f-mono)}
+.tl-h>span:first-child{opacity:.8}
+.tl-b{padding:2px 5px;border-radius:4px;background:rgba(10,15,28,.35);font-size:9.5px;white-space:nowrap}
+.s-in .tl-b{background:var(--live);color:#fff}
+.tl-m{font:600 10.5px/1.2 var(--f-mono);opacity:.85}
+.tl-k{font:700 14px/1.2 var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-c{font:700 20px/1 var(--f-mono);margin-top:auto}
+.tl-s{display:flex;justify-content:space-between;font:700 14px/1.2 var(--f-mono)}
+.tl-p{margin-top:auto;font:700 11px/1.2 var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-more{align-self:flex-start;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px var(--f-body);cursor:pointer}
+@media(min-width:700px){.td-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
 </style>
 </head>
 <body>
@@ -1269,7 +1303,7 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx9';
+const BUILD='2026-12-13-nx10';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6670,7 +6704,7 @@ function nxMove(lg,g,p){
   return `<span class="nx-mv ${to?'to':'away'}${to&&lg==='cbb'&&Math.abs(d)>=2?' hot':''}" title="Spread moved ${n} since it opened (${a>0?'+':''}${a} → ${b>0?'+':''}${b}, home)">${to?'↗':'↘'} ${n} ${to?'toward':'away from'} model</span>`;
 }
 const nxAbbrPick=(sp,g)=>{ const m=/^(.*?)\s*([+\-\u2212]?\d+(?:\.\d+)?)\s*$/.exec(String(sp)); if(!m) return sp; const sd=sideOf(m[1],g); const t=sd?g[sd]:null; return (t&&t.abbr?t.abbr:m[1])+' '+m[2]; };
-/* Dec 13 2026: color scale for the model's cover %: blue (worst) to green (best); break-even 52.4% is where it turns teal */
+/* Dec 13 2026: color scale for the model's cover %: red (worst) to green (best); break-even 52.4% is where it turns amber */
 const nxHeat=c=>{ c=parseFloat(c); if(isNaN(c)) return ''; const k=c<50?0:c<52.4?1:c<55?2:c<60?3:c<65?4:5; return `<span class="nx-heat h${k}" title="Model's chance to cover. Break-even is 52.4%; spreads have hit 50.9% overall.">${Math.round(c)}%</span>`; };
 const nxFav=(lg,g)=>isFav(lg,g.home)||isFav(lg,g.away);
 /* Home */
@@ -6740,22 +6774,63 @@ function nxMoveVal(lg,g,p){
 const nxMatch=g=>`${esc(g.away.short||g.away.abbr||'')} at ${esc(g.home.short||g.home.abbr||'')}`;
 const nxWhen=g=>g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
 function nxSec(title,sub,body,more){ return body?`<section class="nx-card"><div class="nx-sh"><h2>${title}</h2>${sub?`<span class="s">${sub}</span>`:''}${more||''}</div>${body}</section>`:''; }
+/* Dec 13 2026: Home "Today" grid (Kyle approved the mockup). Summary chips, sport tabs, ★ your games (My teams +
+   Multiview) first, then tiles by kickoff window colored red -> green by the model's cover %. Tiles show the pick
+   before kickoff, score + covering while live, score + ✓/✗ at the final. Tap = open that game's row on its sport page. */
+const NX_RAMP=['#9F1239','#B4441A','#A16207','#65770F','#2F7D32','#22C55E'];
+const nxHk=c=>{ c=parseFloat(c); return isNaN(c)?-1:c<50?0:c<52.4?1:c<55?2:c<60?3:c<65?4:5; };
+S.nxTodayLg=S.nxTodayLg||'all'; S.nxTodayMore=S.nxTodayMore||{};
+function nxTodayGames(){
+  const today=ymd(new Date());
+  return homeGames().filter(x=>LEAGUES[x.lg]&&(ymd(x.g.date)===today||x.g.state==='in'));
+}
+function nxTile(x){
+  const {lg,g,p}=x, k=p&&p.cover?nxHk(p.cover):-1, pre=g.state==='pre', live=g.state==='in';
+  const as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), r=p&&sc?grade(g,p):{};
+  const bg=k<0?'var(--panel2)':NX_RAMP[k], fg=k===5?'#0A0F1C':k<0?'var(--ink)':'#FFFFFF';
+  const A=esc(g.away.abbr||g.away.short||''), H=esc(g.home.abbr||g.home.short||'');
+  const pk=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):p&&p.pick?esc(p.pick):'No pick yet';
+  const badge=live?esc(liveClock(g)):g.state==='post'?'Final':esc(nxTime(g.date).replace(/\s?[AP]M$/i,''));
+  const res=live?(r.ats==='win'?'✓ now':r.ats==='loss'?'✗ now':r.ats==='push'?'= now':''):(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'push':'');
+  const body=sc?`<span class="tl-s"><span>${A}</span><b>${esc(g.away.score)}</b></span><span class="tl-s"><span>${H}</span><b>${esc(g.home.score)}</b></span><span class="tl-p">${pk} ${res}</span>`
+    :`<span class="tl-m">${A} @ ${H}</span><span class="tl-k">${pk}</span>${p&&p.cover?`<span class="tl-c">${Math.round(p.cover)}%</span>`:''}`;
+  return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${p&&p.spreadPick?', pick '+esc(p.spreadPick)+(p.cover?' '+Math.round(p.cover)+' percent':''):''}"><span class="tl-h"><span>${sc?'':esc(HLG[lg]||'')}</span><span class="tl-b">${badge}</span></span>${body}</button>`;
+}
+function nxTodayHTML(){
+  const all=nxTodayGames(); if(!S.home.t) return `<section class="nx-today"><div class="nx-sh"><h2>Today</h2></div><div class="nx-empty">Loading today’s games…</div></section>`;
+  if(!all.length) return `<section class="nx-today"><div class="nx-sh"><h2>Today</h2></div><div class="nx-empty">No games today in the sports that are in season.</div></section>`;
+  const lgs=NX_LG.filter(l=>all.some(x=>x.lg===l)); if(S.nxTodayLg!=='all'&&!lgs.includes(S.nxTodayLg)) S.nxTodayLg='all';
+  const xs=S.nxTodayLg==='all'?all:all.filter(x=>x.lg===S.nxTodayLg);
+  const live=xs.filter(x=>x.g.state==='in').length, nxt=xs.filter(x=>x.g.state==='pre').sort((a,b)=>a.g.date-b.g.date)[0], hot=xs.filter(x=>x.g.state!=='post'&&x.p&&x.p.cover>=60).length;
+  const chips=`<div class="td-chips"><div><b>${xs.length}</b><span>game${xs.length===1?'':'s'}</span></div><div class="${live?'lv':''}"><b>${live}</b><span>live</span></div><div><b>${nxt?esc(nxTime(nxt.g.date).replace(/\s?[AP]M$/i,'')):'—'}</b><span>next kickoff</span></div><div><b class="hot">${hot}</b><span>picks 60%+</span></div></div>`;
+  const tabs=`<div class="td-tabs" role="tablist">${['all',...lgs].map(l=>{ const n=l==='all'?all.length:all.filter(x=>x.lg===l).length, nop=l!=='all'&&!all.some(x=>x.lg===l&&x.p); return `<button type="button" role="tab" data-nxtd="${l}" aria-selected="${S.nxTodayLg===l}">${l==='all'?'All':esc(LEAGUES[l].label)} <span>${nop?'picks later':n}</span></button>`; }).join('')}</div>`;
+  const legend=`<div class="td-leg"><span>Cover %</span><i>${NX_RAMP.map(c=>`<b style="background:${c}"></b>`).join('')}</i><span>&lt;50 → 65+</span></div>`;
+  const byC=(a,b)=>(b.p&&b.p.cover||0)-(a.p&&a.p.cover||0)||a.g.date-b.g.date;
+  const mine=xs.filter(x=>nxFav(x.lg,x.g)||mvHas(x.lg,x.g.id)), rest=xs.filter(x=>!mine.includes(x));
+  const win=x=>{ const h=x.g.date.getHours(); return h<12?0:h<15?1:h<18?2:3; }, WN=['Before noon','Noon to 3 PM','3 to 6 PM','Night'];
+  const grp=(id,label,z,cls)=>{ if(!z.length) return ''; const lv=z.filter(x=>x.g.state==='in').length, more=S.nxTodayMore[id], cap=12, show=more?z:z.slice(0,cap);
+    return `<div class="td-g"><div class="td-gh"><b class="${cls||''}${lv?' lv':''}">${label}${lv?` · ${lv} live`:''}</b><span>${z.length} game${z.length===1?'':'s'}</span></div><div class="td-grid">${show.map(nxTile).join('')}</div>${z.length>cap?`<button type="button" class="td-more" data-nxtdmore="${id}">${more?'Show fewer':`Show all ${z.length}`}</button>`:''}</div>`; };
+  let h=grp('mine','★ Your games',mine.sort(byC),'mine');
+  for(let w=0;w<4;w++) h+=grp('w'+w+S.nxTodayLg,WN[w],rest.filter(x=>win(x)===w).sort(byC));
+  return `<section class="nx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2><span class="s">${esc(new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))}</span></div>${chips}${tabs}${legend}${h}<p class="nx-mu" style="font-size:11.5px">Colors show the model’s own cover %, not a proven edge. Tap a game to open it.</p></section>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-nxtd],[data-nxtdmore],[data-nxtile]'); if(!t) return;
+  if(t.dataset.nxtd){ S.nxTodayLg=t.dataset.nxtd; renderHome(); return; }
+  if(t.dataset.nxtdmore){ const k=t.dataset.nxtdmore; S.nxTodayMore[k]=!S.nxTodayMore[k]; renderHome(); return; }
+  const [lg,id,d]=t.dataset.nxtile.split('|');
+  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.seasontype=null; S.weekNum=null;
+  S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set(); S.nxQ=new Set([id]); S.pendingScroll=id; render(); openView();
+});
 /* Home: highlights only. Every game lives on its sport's page. */
 function nxHomeTop(){
   if(!S.nxSbReq){ S.nxSbReq=true; loadStreakTop().then(()=>{ if(S.league==='home'&&S.sbTop.data) renderHome(); }); }
   const xs=nxScope(), f=nxFeatured(xs);
   const live=xs.filter(x=>x.g.state==='in').sort((a,b)=>a.g.date-b.g.date);
   const mine=xs.filter(x=>nxFav(x.lg,x.g)).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
-  let h=`<div class="nx-top">${nxFeatHTML(f)}${nxSideHTML(f)}</div>`;
-  // live now: swipe through scores
-  if(live.length) h+=`<section aria-label="Live now"><div class="nx-sh"><h2><span class="nx-live">Live now</span></h2><span class="s">${live.length} game${live.length===1?'':'s'}</span></div><div class="nx-lvs">${live.slice(0,12).map(({lg,g})=>`<button class="nx-lvc" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hd"><b>${esc(HLG[lg]||'')}</b><span>${esc(liveClock(g))}</span></span><span class="tr"><span>${esc(g.away.abbr||g.away.short)}</span><b>${esc(g.away.score??'')}</b></span><span class="tr"><span>${esc(g.home.abbr||g.home.short)}</span><b>${esc(g.home.score??'')}</b></span></button>`).join('')}</div></section>`;
-  // sports: one tap into each sport's full slate
-  const sp=NX_LG.filter(inSeason).map(lg=>{ const z=xs.filter(x=>x.lg===lg), lv=z.filter(x=>x.g.state==='in').length, left=z.filter(x=>x.g.state!=='post').length;
-    return `<button class="nx-spc" type="button" data-l="${lg}"><span class="nx-tag">${esc(HLG[lg])}</span><b>${esc(LEAGUES[lg].label)}</b><span class="s">${!S.home.t?'…':lv?`<span class="nx-live">${lv} live</span>`:left?`${left} ${LEAGUES[lg].nav==='week'?'to play':'today'}`:'No games'}</span></button>`; }).join('')
-    +`<button class="nx-spc" type="button" data-l="ufc"><span class="nx-tag">UFC</span><b>UFC</b><span class="s">Fight cards</span></button><button class="nx-spc" type="button" data-l="pga"><span class="nx-tag">PGA</span><b>PGA Tour</b><span class="s">Leaderboard</span></button>`;
-  h+=`<section aria-label="Sports"><div class="nx-sh"><h2>Sports</h2><span class="s">every game is on its sport’s page</span></div><div class="nx-sps">${sp}</div></section>`;
+  let h=nxTodayHTML()+`<div class="nx-top">${nxFeatHTML(f)}${nxSideHTML(f)}</div>`;
   let cols='';
-  if(mine.length) cols+=nxSec('★ My teams','',`<div class="nx-ls">${mine.slice(0,6).map(({lg,g,p})=>`<button class="nx-li" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="nx-tag">${esc(HLG[lg])}</span><span class="m"><b>${nxMatch(g)}</b><span>${p&&p.spreadPick?`Pick ${esc(p.spreadPick)}${p.cover?` · ${p.cover}%`:''}`:'No model pick'}</span></span><span class="r">${g.state!=='pre'&&g.away.score!=null?`<b class="mono">${esc(g.away.score)}–${esc(g.home.score)}</b>`:''}<span>${nxWhen(g)}</span></span></button>`).join('')}</div>`);
+  /* My teams now lead the Today grid (★ Your games) */
   const plays=todaysPlays(xs).sort((a,b)=>a.t-b.t);
   cols+=nxSec('Today’s plays','rules that have beaten the line',plays.length?`<div class="hm-list">${plays.slice(0,5).map(x=>x.h).join('')}</div>`:`<p class="nx-mu">${S.home.t?'No plays today. Most days the model has no edge, and that’s the honest answer.':'Loading…'}</p>`,`<button class="go" type="button" data-l="stars">All →</button>`);
   const mv=xs.map(x=>({x,m:nxMoveVal(x.lg,x.g,x.p)})).filter(o=>o.m&&o.m.to&&o.m.d>=1.5).sort((a,b)=>(b.x.lg==='cbb')-(a.x.lg==='cbb')||b.m.d-a.m.d).slice(0,4);
@@ -6782,6 +6857,7 @@ function nxWx(g){
   const L=LEAGUES[S.league]; if(L&&L.wx===false) return {t:'Indoors',s:'No weather effect'};
   if(g.indoor) return {t:'Indoors',s:(g.venue&&g.venue.fullName?g.venue.fullName+' · ':'')+'no weather effect'};
   const w=S.wx[g.id]; const where=g.venue&&g.venue.fullName?g.venue.fullName:'';
+  if(!w&&g.state!=='post'&&!(S.nxWxReq=S.nxWxReq||new Set()).has(g.id)){ S.nxWxReq.add(g.id); setTimeout(()=>loadWx(g).then(ch=>{ if(!ch) (S.nxWxNo=S.nxWxNo||new Set()).add(g.id); repaint(g.id); }).catch(()=>{ (S.nxWxNo=S.nxWxNo||new Set()).add(g.id); repaint(g.id); }),0); }
   if(!w) return {t:g.state==='post'?'—':S.nxWxNo&&S.nxWxNo.has(g.id)?'Forecast unavailable':'Loading forecast…',s:where};
   const p=findPick(g);
   return {t:`${w.temp}°F · ${w.sky||''}`,s:`Rain ${w.rain}% · wind ${w.wind} mph${w.gust>w.wind+5?`, gusts ${w.gust}`:''}${g.state==='in'?' · now':' · kickoff forecast'}${where?' · '+where:''}`,adj:p&&p._wx?`Wind takes ${Math.abs(p._wx.adj)} pts off the model total (${p._wx.raw} → ${p.fTotal})`:''};
