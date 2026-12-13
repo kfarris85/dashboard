@@ -580,6 +580,25 @@ a.tab{text-decoration:none;color:inherit}
 @media (max-width:560px){.hm-sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hm-sport{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 10px;align-items:center;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 a.hm-sport{color:var(--ink);text-decoration:none}
+/* Dec 12 2026: Streak Board pieces */
+.sbp{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--panel)}
+.sbp h4{margin:0 0 6px}
+.sbp-l{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sbp-l li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 8px;border-radius:7px}
+.sbp-l li>span:first-child{display:flex;flex-direction:column;min-width:0}
+.sbp-l li.on{background:var(--accent-soft,rgba(127,127,127,.12))}
+.sbp-r{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.spot-sb{display:block;font-size:12.5px;margin-top:3px;color:var(--ink)}
+.pb-sbl{display:grid;gap:6px}
+.pb-sbr{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:8px 10px;cursor:pointer;font:inherit}
+.pb-sbr.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.pb-sbm{display:flex;flex-direction:column;min-width:0;flex:1}
+.pb-sbr>b{font-size:15px}
+.sbrec-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:6px 0}
+.sbrec-n b{font:700 22px/1 var(--f-mono,inherit)} .sbrec-n span{color:var(--muted);margin-right:10px}
+.sbrec-l{display:flex;flex-wrap:wrap;gap:6px}
+.sbrec-l .pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12.5px}
+
 .hm-sport:hover{border-color:var(--accent)}
 .hm-sport.off{opacity:.6}
 .hm-si{grid-row:1/span 2;font-size:24px;line-height:1}
@@ -914,7 +933,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-12-pp1';
+const BUILD='2026-12-12-sb1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -2771,6 +2790,7 @@ function renderHistory(){
   ${bpiHTML(op)}
   ${trendHTML(rows)}
   ${reportCardHTML(all)}
+  ${S.hLg==='all'?sbRecordHTML():''}
   ${raceHTML(all)}
   <details class="panel hdeet" data-hs="calib"${op('calib')}><summary><div><h3>Win% calibration</h3><p class="sub">Does a 70% pick actually win about 70% of the time?</p></div></summary>
     <div class="dbody"><div class="hgrid">
@@ -4730,6 +4750,7 @@ function propPaint(){
       ${edge!=null?`<b class="${edge>0?'good':'bad'}">${edge>0?'+':''}${(edge*100).toFixed(1)}% edge</b>`:'<span class="muted">add book odds to see the edge</span>'}</div>`;
     if(pr.n<8) out+=`<p class="vs-note">Only ${pr.n} games in the log, so the model % leans on the curve.</p>`;
   }
+  out+=sbPlayerHTML(P.lg,P.id,(c.keys||[])[i],c.a.displayName||P.name);
 
   /* does the defense grade move this stat for him? (Props v2: shown inside the Matchup sub-tab) */
   const out0=out; out='';
@@ -5040,10 +5061,10 @@ function watchHas(lg,pid,lab,line,dir){ return S.watch.some(w=>w.id===watchId(lg
 function watchToggle(){
   const P=S.props, c=P.ctx; if(!c) return; const i=P.stat, lab=(c.num.find(x=>x.i===i)||{l:''}).l, line=parseFloat(propLineOf(i)), dir=P.dir||'over'; if(isNaN(line)) return;
   const id=watchId(P.lg,P.id,lab,line,dir);
-  if(S.watch.some(w=>w.id===id)) S.watch=S.watch.filter(w=>w.id!==id);
+  if(S.watch.some(w=>w.id===id)){ sbTwinDel(S.watch.find(w=>w.id===id)); S.watch=S.watch.filter(w=>w.id!==id); }
   else { const pr=propProb(propVals(i),line,dir,c.w);
     S.watch.push({id,lg:P.lg,pid:String(P.id),name:c.a.displayName||P.name,img:c.head||P.img||'',lab,keys:(c.keys||[])[i]||null,line,dir,
-      gid:c.next?String(c.next.id||''):'',t:c.next?c.next.t:0,opp:c.next&&c.next.opp?(c.next.opp.abbr||c.next.opp.name):'',at:c.next?(c.next.home?'vs':'@'):'',p:pr?Math.round(pr.p*100):null,saved:Date.now()}); }
+      gid:c.next?String(c.next.id||''):'',t:c.next?c.next.t:0,opp:c.next&&c.next.opp?(c.next.opp.abbr||c.next.opp.name):'',at:c.next?(c.next.home?'vs':'@'):'',p:pr?Math.round(pr.p*100):null,saved:Date.now()}); sbTwinAdd(S.watch[S.watch.length-1]); }
   S.watch=S.watch.filter(w=>!w.t||Date.now()-w.t<4*864e5); watchSave(); propPaint();
 }
 S.watchState=S.watchState||{};
@@ -5061,9 +5082,9 @@ function watchRowsHTML(){
       if(v!=null){ const ok=w.dir==='over'?v>w.line:v<w.line; const done=st.done;
         cls=done?(ok?'won':'lost'):''; right=`<b class="${ok?'good':done?'bad':''}">${fmt1(v)}</b> <span class="muted">${done?(ok?'hit':v===w.line?'push':'miss'):esc(st.detail)}</span>`;
         if(!done) bar=`<div class="pp-pbar"><i class="${ok?'good':''}" style="width:${Math.min(100,v/Math.max(w.line,.5)*100).toFixed(0)}%"></i></div>`; }
-      else right=`<span class="muted">${esc(st.detail)}</span>`; }
+      else { const gx=sbGraded(w); right=gx?`<b class="${gx.res==='hit'?'good':gx.res==='miss'?'bad':''}">${gx.val==null?'':fmt1(gx.val)}</b> <span class="muted">${gx.res}</span>`:`<span class="muted">${esc(st.detail)}</span>`; if(gx) cls=gx.res==='hit'?'won':gx.res==='miss'?'lost':''; } }
     else right=`<span class="muted">${w.t?esc(new Date(w.t).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})):''}${w.p!=null?` · model ${w.p}%`:''}</span>`;
-    return `<div class="w-row ${cls}"><button class="w-open" type="button" data-wopen="${esc(w.id)}"><b>${esc(w.name)}</b> <span>${w.dir==='over'?'o':'u'}${fmt1(w.line)} ${esc(w.lab)}</span><small class="muted">${esc(HLG[w.lg]||'')} ${esc(w.at)} ${esc(w.opp)}</small>${bar}</button><span class="w-r">${right}</span><button class="mvx" type="button" data-wrm="${esc(w.id)}" aria-label="Remove">✕</button></div>`; }).join('');
+    return `<div class="w-row ${cls}"><button class="w-open" type="button" data-wopen="${esc(w.id)}"><b>${w.sbk?'<span title="Also on your Streak Board picks">\u{1F525}</span> ':''}${esc(w.name)}</b> <span>${w.dir==='over'?'o':'u'}${fmt1(w.line)} ${esc(w.lab)}</span><small class="muted">${esc(HLG[w.lg]||'')} ${esc(w.at)} ${esc(w.opp)}</small>${bar}</button><span class="w-r">${right}</span><button class="mvx" type="button" data-wrm="${esc(w.id)}" aria-label="Remove">✕</button></div>`; }).join('');
   return `<div class="w-list">${rows}</div>`;
 }
 document.addEventListener('click',e=>{
@@ -5072,12 +5093,137 @@ document.addEventListener('click',e=>{
   if(t.dataset.ppsub){ P.sub=t.dataset.ppsub; propPaint(); return; }
   if(t.dataset.ppset){ P.lines[P.stat]=t.dataset.ppset; propPaint(); return; }
   if(t.dataset.ppsave){ watchToggle(); return; }
-  if(t.dataset.wrm){ S.watch=S.watch.filter(w=>w.id!==t.dataset.wrm); watchSave(); if(S.league==='home') renderHome(); else renderProps(); return; }
+  if(t.dataset.wrm){ sbTwinDel(S.watch.find(w=>w.id===t.dataset.wrm)); S.watch=S.watch.filter(w=>w.id!==t.dataset.wrm); watchSave(); if(S.league==='home') renderHome(); else renderProps(); return; }
   if(t.dataset.wopen){ const w=S.watch.find(x=>x.id===t.dataset.wopen); if(!w) return;
     P.pending={lab:w.lab,line:w.line,dir:w.dir};
     if(S.league!=='props'){ S.league='props'; S.token++; clearTimeout(S.timer); S.events=[]; render(); }
     propOpen({lg:w.lg,id:w.pid,name:w.name,img:w.img}); }
 });
+
+/* =====================================================================================
+   Dec 12 2026: dashboard <-> Streak Board. Both sites live on kfarris85.github.io, so they share this
+   browser's localStorage: saved props mirror both ways ('mgc_watch' here, 'sb.my' on the Streak Board),
+   and the Streak Board's export (streak-board/data/streaks.json, every 2 h: every prop on its board)
+   feeds the Player props page, the Prop spotlight and the Parlay builder. Streak Board legs it sends
+   to the parlay arrive with sb:{ch,price,fair} and get their curve here (sbLegFix).
+   ===================================================================================== */
+const SB_MAP={bb:{pts:['PTS',['points']],reb:['REB',['totalRebounds']],ast:['AST',['assists']],tpm:['3PM',['threePointFieldGoalsMade']],
+    pra:['PRA',['points','totalRebounds','assists']],pr:['P+R',['points','totalRebounds']],pa:['P+A',['points','assists']],ra:['R+A',['totalRebounds','assists']]},
+  fb:{pass_yds:['Pass YDS',['passingYards']],pass_td:['Pass TD',['passingTouchdowns']],rush_yds:['Rush YDS',['rushingYards']],rec:['REC',['receptions']],
+    rec_yds:['Rec YDS',['receivingYards']],rr_yds:['Rush+Rec YDS',['rushingYards','receivingYards']],atd:['Rush+Rec TD',['rushingTouchdowns','receivingTouchdowns']]}};
+const sbFam=lg=>lg==='nba'||lg==='cbb'?'bb':lg==='nfl'||lg==='cfb'?'fb':null;
+function sbMkOf(lg,keys){ const m=SB_MAP[sbFam(lg)]; if(!m||!keys) return null; const j=JSON.stringify(keys); for(const k in m) if(JSON.stringify(m[k][1])===j) return k; return null; }
+function sbMyRead(){ try{ const v=JSON.parse(localStorage.getItem('sb.my')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function sbMyWrite(a){ try{ localStorage.setItem('sb.my',JSON.stringify(a.slice(0,400))); }catch(e){} }
+function sbTwinAdd(w){
+  const mk=sbMkOf(w.lg,w.keys); if(!mk||!w.gid||!w.t) return;
+  const k=[w.lg,w.gid,w.pid,mk,w.dir].join('|'); w.sbk=k; const a=sbMyRead(); if(a.some(x=>x.k===k)) return;
+  a.unshift({k,lg:w.lg,gid:w.gid,pid:w.pid,name:w.name,team:'',opp:w.opp||'',home:w.at==='vs',t:new Date(w.t).toISOString(),mk,mkl:w.lab,side:w.dir,line:w.line,
+    book:'',price:null,fair:null,r10:null,streak:null,saved:Date.now(),res:null,val:null,dw:w.id});
+  sbMyWrite(a);
+}
+function sbTwinDel(w){ if(!w) return; const a=sbMyRead(), b=a.filter(x=>x.res||!((w.sbk&&x.k===w.sbk)||x.dw===w.id)); if(b.length!==a.length) sbMyWrite(b); }
+function sbImport(){   // open Streak Board picks from the last 4 days -> this list
+  let ch=false; const now=Date.now();
+  for(const x of sbMyRead()){
+    if(x.res) continue; const t=+new Date(x.t); if(!t||now-t>4*864e5) continue;
+    if(S.watch.some(w=>w.sbk===x.k||(x.dw&&w.id===x.dw))) continue;
+    const m=(SB_MAP[sbFam(x.lg)]||{})[x.mk], lab=m?m[0]:x.mkl, id=watchId(x.lg,String(x.pid),lab,x.line,x.side);
+    const same=S.watch.find(w=>w.id===id); if(same){ same.sbk=x.k; ch=true; continue; }
+    S.watch.push({id,lg:x.lg,pid:String(x.pid),name:x.name,img:'',lab,keys:m?m[1]:null,line:x.line,dir:x.side,gid:String(x.gid),t,opp:x.opp||'',at:x.home?'vs':'@',
+      p:null,saved:x.saved||now,sbk:x.k,src:'sb'}); ch=true; }
+  if(ch) watchSave(); return ch;
+}
+function sbGraded(w){ if(!w.sbk) return null; const x=sbMyRead().find(y=>y.k===w.sbk); return x&&x.res?x:null; }
+sbImport();
+addEventListener('storage',e=>{ if(e.key!=='sb.my'&&e.key!=='mgc_watch') return;   // the Streak Board changed it in another tab
+  try{ const v=JSON.parse(localStorage.getItem('mgc_watch')||'[]'); if(Array.isArray(v)) S.watch=v; }catch(_){}
+  sbImport(); if(S.league==='home') renderHome(); else if(S.league==='props'){ if(S.props.id) propPaint(); else renderProps(); } });
+
+/* the Streak Board's whole board, for this page */
+S.sbs=null; S.sbsT=0;
+async function loadStreaks(){
+  if(S.sbsBusy) return S.sbs; if(S.sbs&&Date.now()-S.sbsT<10*6e4) return S.sbs; S.sbsBusy=true;
+  try{ const r=await fetch(SB_URL+'data/streaks.json',{cache:'no-cache'}); if(r.ok){ S.sbs=await r.json(); S.sbsT=Date.now(); } }catch(e){}
+  S.sbsBusy=false; if(!S.sbs) S.sbs={players:{},failed:1}; return S.sbs;
+}
+function sbRowsOf(lg,pid){ const P=S.sbs&&S.sbs.players&&S.sbs.players[lg+'|'+pid]; if(!P) return null;
+  return {P,rows:P.P.map(a=>({mk:a[0],lb:a[1],side:a[2],line:a[3],r10:a[4],streak:a[5],ch:a[6],price:a[7],book:a[8],fair:a[9]}))}; }
+const sbOdds=r=>r.price!=null?`${esc(r.book||'Kalshi')} ${amTxt(r.price)}`:r.fair!=null?`fair ${amTxt(r.fair)}`:'';
+const sbLink=name=>`${SB_URL}?q=${encodeURIComponent(name||'')}#board`;
+/* Player props page: his Streak Board lines */
+function sbPlayerHTML(lg,pid,keys,name){
+  if(!sbFam(lg)&&lg!=='nhl'&&lg!=='mlb') return '';
+  if(!S.sbs){ loadStreaks().then(()=>{ if(S.league==='props'&&S.props.id) propPaint(); }); return ''; }
+  const R=sbRowsOf(lg,pid), head=`<h4>\u{1F525} Streak Board <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· today’s board</span></h4>`;
+  if(!R) return `<div class="sbp">${head}<p class="muted" style="margin:0">Not on today’s Streak Board (no game in the next day, or not enough games at the line yet). <a href="${sbLink(name)}" target="_blank" rel="noopener">Search the Streak Board ↗</a></p></div>`;
+  const cur=sbMkOf(lg,keys);
+  const rows=R.rows.sort((a,b)=>(b.mk===cur)-(a.mk===cur)||b.ch-a.ch).map(r=>`<li class="${r.mk===cur?'on':''}"><span><b>${r.side==='over'?'o':'u'}${fmt1(r.line)} ${esc(r.lb)}</b>
+      <small class="muted">${r.r10==null?'':Math.round(r.r10*100)+'% last 10'}${r.streak>=2?` · \u{1F525} ${r.streak} straight`:''}</small></span>
+      <span class="sbp-r"><b class="${r.ch>=.6?'good':''}">${Math.round(r.ch*100)}%</b><small class="muted">${sbOdds(r)}</small></span></li>`).join('');
+  return `<div class="sbp">${head}<ul class="sbp-l">${rows}</ul><a class="sb-more" href="${sbLink(name)}" target="_blank" rel="noopener">Open ${esc(name||'him')} on the Streak Board ↗</a></div>`;
+}
+/* Prop spotlight: his Streak Board line next to the mismatch */
+function sbSpotTag(x){
+  if(!S.sbs||!S.sbs.players) return ''; const R=sbRowsOf(x.lg,x.aid); if(!R||!R.rows.length) return '';
+  const m=SB_MAP[sbFam(x.lg)]||{}, want=Object.keys(m).find(k=>m[k][0]===x.lab);
+  const r=R.rows.find(r=>r.mk===want)||R.rows.slice().sort((a,b)=>b.ch-a.ch)[0];
+  return `<span class="spot-sb">\u{1F525} Streak Board: ${r.side==='over'?'o':'u'}${fmt1(r.line)} ${esc(r.lb)} · ${r.r10==null?'':Math.round(r.r10*100)+'% L10 · '}${r.streak>=2?r.streak+' straight · ':''}<b>${Math.round(r.ch*100)}%</b></span>`;
+}
+/* Parlay: Streak Board props as legs. The leg's curve is set so the dashboard's normal-curve math gives the
+   Streak Board's own chance at its line (and sensible estimates if you move the line). */
+function probit(p){ p=Math.min(.999,Math.max(.001,p)); const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
+  b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+  d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416], pl=.02425;
+  if(p<pl){ const q=Math.sqrt(-2*Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if(p>1-pl){ const q=Math.sqrt(-2*Math.log(1-p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  const q=p-.5, r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+function sbLegFix(L){
+  if(!L||!L.sb||L.m!=null) return L; const {ch,price,fair}=L.sb, line=L.main;
+  const sd=L.sd||Math.max(.6,Math.abs(line)*.35), pO=L.side==='over'?ch:1-ch;   // chance the stat goes over
+  const q=price!=null?amToProb(price):null, qO=q==null?.5:(L.side==='over'?q:1-q);
+  return Object.assign(L,{sd,m:line+sd*probit(pO),mc:line+sd*probit(Math.min(.97,Math.max(.03,qO))),mainOdds:price!=null?price:-115,vals:null});
+}
+function sbLeg(lg,pid,P,r){
+  return sbLegFix({id:['prop',lg,String(pid),r.lb,r.side].join('|'),kind:'prop',lg,gid:String(P.g),t:+new Date(P.t),away:P.a,home:P.h,side:r.side,player:P.n,pid:String(pid),
+    stat:r.lb,main:r.line,line:r.line,sb:{ch:r.ch,price:r.price,fair:r.fair}});
+}
+function sbParlayCands(minCh){
+  const out=[], now=Date.now(); if(!S.sbs||!S.sbs.players) return out;
+  for(const [k,P] of Object.entries(S.sbs.players)){ const t=+new Date(P.t); if(!(t>now)) continue; const [lg,pid]=k.split('|');
+    for(const a of P.P){ const r={mk:a[0],lb:a[1],side:a[2],line:a[3],r10:a[4],streak:a[5],ch:a[6],price:a[7],book:a[8],fair:a[9]};
+      if(r.ch==null||r.ch<minCh) continue; if(r.price!=null&&r.price<=-250) continue;   // heavy chalk adds almost nothing to a parlay
+      out.push({lg,pid,P,r}); } }
+  return out.sort((a,b)=>(b.r.price!=null)-(a.r.price!=null)||b.r.ch-a.r.ch);
+}
+function sbParlayHTML(){
+  if(!S.sbs){ loadStreaks().then(()=>{ if(S.league==='parlay') renderParlay(); }); return ''; }
+  const C=sbParlayCands(.6), seen=new Set(), pick=[];
+  for(const c of C){ const k=c.lg+c.pid; if(seen.has(k)) continue; seen.add(k); pick.push(c); if(pick.length>=10) break; }
+  if(!pick.length) return '';
+  const rows=pick.map(({lg,pid,P,r})=>{ const L=sbLeg(lg,pid,P,r), on=S.pb.legs.some(x=>x.id===L.id);
+    return `<button class="pb-sbr${on?' on':''}" type="button" data-pbsb="${esc(lg+'|'+pid+'|'+r.mk+'|'+r.side)}"><span class="hm-lg">${esc(HLG[lg]||lg)}</span>
+      <span class="pb-sbm"><b>${esc(P.n)} ${r.side==='over'?'o':'u'}${fmt1(r.line)} ${esc(r.lb)}</b><small class="muted">${esc(P.a)} @ ${esc(P.h)} · ${r.r10==null?'':Math.round(r.r10*100)+'% L10 · '}${r.streak>=2?'\u{1F525} '+r.streak+' straight · ':''}${sbOdds(r)}</small></span>
+      <b class="${r.ch>=.65?'good':''}">${Math.round(r.ch*100)}%</b></button>`; }).join('');
+  return `<div class="panel pb-board"><div class="hm-h"><h3>\u{1F525} Streak Board props</h3><span class="muted">60%+ chance · Kalshi-priced first</span></div><div class="pb-sbl">${rows}</div>
+    <p class="lc-note">Chance is the Streak Board’s (minutes × rate on hoops, hit rates and projection elsewhere). Est. lines are priced at -115 — type your book’s odds in the leg. <a href="${SB_URL}#board" target="_blank" rel="noopener">Open the Streak Board ↗</a></p></div>`;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-pbsb]'); if(!t) return;
+  const [lg,pid,mk,side]=t.dataset.pbsb.split('|'), R=sbRowsOf(lg,pid); if(!R) return; const r=R.rows.find(x=>x.mk===mk&&x.side===side); if(!r) return;
+  S.pbMsg=''; pbAdd(sbLeg(lg,pid,R.P,r)); });
+/* History: the Streak Board's own track record */
+S.sbTrack=null;
+function sbRecordHTML(){
+  if(S.sbTrack===null){ S.sbTrack=0; fetch(SB_URL+'data/track.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ S.sbTrack=j||{}; if(S.league==='hist') renderHistory(); }).catch(()=>{ S.sbTrack={}; }); return ''; }
+  const T=S.sbTrack; if(!T||!T.picks||!T.picks.length) return '';
+  const by={}; for(const x of T.picks){ if(x.res!=='hit'&&x.res!=='miss') continue; const b=by[x.lg]||(by[x.lg]={h:0,n:0}); b.n++; if(x.res==='hit') b.h++; }
+  const all=Object.values(by).reduce((a,b)=>({h:a.h+b.h,n:a.n+b.n}),{h:0,n:0}), sm=T.summary||{}, pc=(h,n)=>n?Math.round(100*h/n)+'%':'—';
+  const lgs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([lg,b])=>`<span class="pill">${esc(HLG[lg]||lg)} ${b.h}–${b.n-b.h} · ${pc(b.h,b.n)}</span>`).join('');
+  return `<div class="panel sbrec"><div class="hm-h"><h3>\u{1F525} Streak Board record</h3><a class="muted" href="${SB_URL}#record" target="_blank" rel="noopener">Full record ↗</a></div>
+    <p class="sub">Its top 25 props each morning (default filters), graded at the final.</p>
+    <div class="sbrec-n"><b>${all.h}–${all.n-all.h}</b><span>${pc(all.h,all.n)} hit</span>${sm.priced?`<b>${sm.priced_hits}–${sm.priced-sm.priced_hits}</b><span>at a real Kalshi price · ${pc(sm.priced_hits,sm.priced)}</span>`:''}</div>
+    <div class="sbrec-l">${lgs}</div></div>`;
+}
 
 document.addEventListener('input',e=>{ const t=e.target; if(!t) return;
   if(t.id==='ppLine'){ S.props.lines[S.props.stat]=t.value; propPaint(); }
@@ -5336,6 +5482,7 @@ async function loadSpotlight(force){
 }
 function spotlightHTML(){
   if(!['nba','nfl'].some(inSeason)) return '';
+  if(!S.sbs) loadStreaks().then(()=>{ if(S.league==='home') renderHome(); });
   const L=S.spot.list, sec=b=>`<section class="hm-sec"><div class="hm-h"><h3>\u{1F3AF} Prop spotlight</h3><span class="muted">strong offense vs weak defense</span></div>${b}</section>`;
   if(!L) return sec('<p class="muted">Looking for offense-vs-defense mismatches…</p>');
   if(!L.length) return sec('<p class="muted">No big offense-vs-defense mismatches on today’s NBA or this week’s NFL slate.</p>');
@@ -5344,7 +5491,7 @@ function spotlightHTML(){
     return `<button class="hm-row spot" type="button" data-spot="${x.lg}|${x.aid}|${esc(x.e.n)}|${esc(x.lab)}|${x.line}"><span class="hm-lg">${esc(HLG[x.lg])}</span>
       <span class="hm-m"><b>${esc(x.e.n)} <span class="muted">${esc(x.me.abbr)} ${x.me===x.g.home?'vs':'@'} ${esc(x.op.abbr)}</span></b>
       <span class="spot-p">Projects <b>${fmt1(Math.round(x.proj*10)/10)} ${esc(x.lab)}</b> · over ${fmt1(x.line)} <b class="${x.p>=.6?'good':''}">${Math.round(x.p*100)}%</b> <span class="muted">(hit ${x.hits}/${x.n} this season)</span></span>
-      <span class="spot-w">${why}</span></span><span class="hm-r"><span class="hm-t">${esc(when)}</span></span></button>`; }).join('');
+      <span class="spot-w">${why}</span>${sbSpotTag(x)}</span><span class="hm-r"><span class="hm-t">${esc(when)}</span></span></button>`; }).join('');
   return sec(`<div class="hm-list">${rows}</div><p class="lc-note">Projection = his season and last-5 average, nudged by how much this defense gives up to his position. The line is a reference just above his median, not a sportsbook line — check your book’s number. Tap one to open it in Player props.</p>`);
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-spot]'); if(!t) return; const [lg,id,name,lab,line]=t.dataset.spot.split('|');
@@ -5366,6 +5513,7 @@ const amTxt=o=>o==null||isNaN(o)?'—':(o>0?'+':'')+o;
 const amToDec=o=>o==null?null:(o>0?1+o/100:1+100/-o);
 const decToAm=d=>d>=2?Math.round((d-1)*100):-Math.round(100/(d-1));
 const pbNum=v=>{ const m=/-?\d+(\.\d+)?/.exec(String(v==null?'':v).replace(/^[ou]/i,'')); return m?parseFloat(m[0]):null; };
+addEventListener('storage',e=>{ if(e.key==='mgc_parlay'&&S.pb){ try{ const v=JSON.parse(e.newValue||'null'); if(v&&Array.isArray(v.legs)){ S.pb.legs=v.legs; if(S.league==='parlay') renderParlay(); } }catch(_){} } });
 S.pb=(()=>{ try{ const v=JSON.parse(store.get('parlay')||'null'); if(v&&Array.isArray(v.legs)) return Object.assign({stake:10,f:'all'},v); }catch(e){} return {legs:[],stake:10,f:'all'}; })();
 const pbSave=()=>store.set('parlay',JSON.stringify({legs:S.pb.legs,stake:S.pb.stake,f:S.pb.f}));
 /* market numbers for one game (ESPN / DraftKings) */
@@ -5444,7 +5592,7 @@ function pbAdd(L){
 }
 /* Quick pick: strongest legs across today's slate (NFL/CFB: this week), one per game */
 function pbQuick(n){
-  const cands=[];
+  const cands=[]; if(!S.sbs) loadStreaks().then(()=>{ if(S.league==='parlay') pbQuick(n); });
   for(const {lg,g} of pbGames()){ const p=findPick(g,lg); if(!p) continue; const opts=[];
     const pk=sideOf(p.pick,g); if(pk) opts.push(pbMakeLeg(lg,g,'ml',pk));
     for(const s of ['home','away']) opts.push(pbMakeLeg(lg,g,'ats',s));
@@ -5461,6 +5609,9 @@ function pbQuick(n){
     const L={id:['prop',x.lg,x.aid,x.lab,'over'].join('|'),kind:'prop',lg:x.lg,gid:x.g.id,t:+x.g.date,away:x.g.away.abbr,home:x.g.home.abbr,side:'over',player:x.e.n,pid:x.aid,stat:x.lab,
       main:x.line,line:x.line,mainOdds:-115,mc:x.line,m:x.proj,sd:x.sd||Math.max(1,x.avg*0.35),vals:x.vals||null};
     const e=pbEval(L); if(e.mP!=null&&e.mP>=0.58&&e.ev>0) cands.push({L,sc:e.ev+e.mP*0.5}); }
+  { const used=new Set(); for(const {lg,pid,P,r} of sbParlayCands(.62)){   // Streak Board props, one per player, at a real price or -115
+      if(used.has(lg+pid)||cands.some(c=>c.L.lg===lg&&c.L.gid===String(P.g))) continue;
+      const L=sbLeg(lg,pid,P,r), e=pbEval(L); if(e.mP!=null&&e.ev>0){ used.add(lg+pid); cands.push({L,sc:e.ev+e.mP*0.5}); } } }
   cands.sort((a,b)=>b.sc-a.sc);
   S.pbPrev=S.pb.legs.slice(); S.pb.legs=cands.slice(0,n).map(c=>c.L); S.pbMsg=cands.length<n?`Only ${cands.length} leg${cands.length===1?'':'s'} cleared the bar on today’s slate.`:`Built a ${n}-leg parlay from the model’s strongest legs (one per game).`;
   pbSave(); renderParlay();
@@ -5518,7 +5669,7 @@ function pbSweatHTML(){
     <p class="muted" style="font-size:12px;margin:4px 0 0">Green = hit, gold = on track, orange = behind, red = missed. Live ESPN scores, refreshed every minute while this page is open. No alerts.</p></div>`;
 }
 function renderParlay(){
-  const el=$('hist'); if(!el) return; const T=pbTotals(), legs=S.pb.legs;
+  const el=$('hist'); if(!el) return; S.pb.legs.forEach(sbLegFix); const T=pbTotals(), legs=S.pb.legs;
   const sameGame=new Set(), seen=new Set(); legs.forEach(L=>{ const k=L.lg+L.gid; if(seen.has(k)) sameGame.add(k); seen.add(k); });
   const stake=+S.pb.stake||10, pay=T.dec*stake;
   const head=`<div class="panel pb-top"><div class="hm-h"><h3>\u{1F9FE} Your parlay</h3><span class="muted">${legs.length} leg${legs.length===1?'':'s'}</span></div>
@@ -5546,7 +5697,7 @@ function renderParlay(){
         ${m.total!=null?cell(lg,g,'ou','over','O '+fmt1(m.total),amTxt(m.overOdds),ouLean==='over')+cell(lg,g,'ou','under','U '+fmt1(m.total),amTxt(m.underOdds),ouLean==='under'):''}
       </div></div>`; }).join('');
   const chips=['all',...HOME_LG.filter(inSeason)].map(k=>`<button class="fchip" type="button" aria-pressed="${F===k}" data-pbf="${k}">${k==='all'?'All':esc(LEAGUES[k].label)}</button>`).join('');
-  el.innerHTML=head+pbSweatHTML()+`<div class="panel pb-board"><div class="hm-h"><h3>Add legs</h3><span class="muted">gold outline = the model’s side</span></div><div class="filters" style="margin:6px 0 10px">${chips}</div>
+  el.innerHTML=head+pbSweatHTML()+sbParlayHTML()+`<div class="panel pb-board"><div class="hm-h"><h3>Add legs</h3><span class="muted">gold outline = the model’s side</span></div><div class="filters" style="margin:6px 0 10px">${chips}</div>
     ${!S.home.t?'<p class="muted">Loading games…</p>':rows||'<p class="muted">No upcoming games with lines in this sport.</p>'}</div>`;
 }
 document.addEventListener('click',e=>{
