@@ -1,3 +1,7 @@
+# Line check and Simulate game in Cards view (Dec 13, 2026)
+
+Cards view now has the same Line check / Simulate game switch as List view, right above Details, set up for that game.
+
 # Arena: every sport (Dec 13, 2026)
 
 Arena now covers NFL, college football, NBA, college basketball, NHL, Premier League, MLS and MLB, with sport tabs (red count = live games) and a game strip (live first, then today, then recent finals; 30 shown with "+N more").

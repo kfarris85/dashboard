@@ -1474,7 +1474,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx18';
+const BUILD='2026-12-13-nx19';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -2482,6 +2482,7 @@ function card(g){
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${bowlHTML(g,S.league,p)}${modelHTML(g,p)}${lateHTML(g,p)}
   <div class="meta">${line?`<span>${esc(line)}</span>`:''}${lineSpark(g)}${NX?nxMove(S.league,g,p):''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+  ${NX?nxToolsHTML(g,p):''}
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
   </article>`;
