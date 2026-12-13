@@ -1,3 +1,7 @@
+# Cards: Kalshi net and Price rows removed: Dec 13, 2026
+
+Kyle's call: the Kalshi after-fee row (added this morning) and the ✓ best-pick "Price" row (fair price / worth it at) are off the cards. "Good to" on ★ value picks and the Kalshi % row stay.
+
 # Kalshi after-fee check + season-sim fix: Dec 13, 2026
 
 1. **Kalshi net row on ★ value and ✓ best-pick cards:** Kalshi price + taker fee (0.07 × P × (1 − P), 1.75¢ at 50¢) vs. our fair price, edge after fee, and the highest price still worth paying. Needs 2¢ after fee; 5¢ when our fair price is under 25¢ (Kalshi longshots win less often than their price). ★ spread picks are only priced when Kalshi's spread is the same number; otherwise the card says so. Feed prices are last/mid, so check the ask. From PLAYBOOK.md section 2.

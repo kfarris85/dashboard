@@ -1187,7 +1187,7 @@ html.nx .mrow:empty,html.nx .mrow:not(:has(#navbox:not([hidden]))){display:none}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx3';
+const BUILD='2026-12-13-nx4';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1720,31 +1720,6 @@ function priceRows(g,p,lg){   // extra rows for the model block
   const ll=leanLimit(p,lg);
   if(ll){ const cur=(g.odds||{}).overUnder!=null?+g.odds.overUnder:null, ok=cur==null?null:ll.over?cur<=ll.worst:cur>=ll.worst, sk=leanStake();
     rows.push(['Total',`<b>${ll.over?'Over':'Under'}</b> good to <b>${ll.worst}</b>${cur!=null?` <span class="${ok?'good':'bad'}">· now ${cur} ${ok?'✓':'✗'}</span>`:''} <span class="muted">· stake ${esc(sk.txt)}</span>`,'']); }
-  if(p.bestOld&&!vl){ const q=estP(p); if(q!=null&&q<.995){ const side=teamIs(p.pick,g.home)?'home':'away', ml=mlOf(g,side), lim=toAm(Math.max(.01,q-.02)), sk=ml!=null?stakeFor(q,ml,'testing'):null;
-    rows.push(['Price',`fair ${fmtAm(toAm(q))} <span class="muted">(${Math.round(q*100)}¢)</span> · worth it at <b>${fmtAm(lim)}</b> / ${Math.round((q-.02)*100)}¢ or better${ml!=null?` <span class="muted">· now ${fmtAm(ml)}${sk?' · '+esc(sk.txt):''}</span>`:''}`,'']); } }
-  rows.push(...kalshiRows(g,p,lg));
-  return rows;
-}
-/* ---- Kalshi after-fee check (Dec 13 2026, PLAYBOOK.md §2) for ★ value and ✓ best picks.
-   Taker fee per contract = 0.07·P·(1−P) (1.75¢ at 50¢). Cheap contracts win less often than their price says
-   (favorite-longshot bias), so when our fair price is under 25¢ the edge needs 3¢ more on top of the usual 2¢ cushion.
-   Kalshi prices here are the feed's last/mid price, not your exact ask: check the ask before you buy. ---- */
-const KAL_NEED=2, KAL_LONG=25, KAL_LONG_ADD=3;
-const kalFee=c=>7*(c/100)*(1-c/100);   // cents per contract, taker
-function kalNet(q,c){ const fee=kalFee(c), net=q*100-c-fee, need=KAL_NEED+(q*100<KAL_LONG?KAL_LONG_ADD:0); return {fee,net,need,ok:net>=need}; }
-function kalMax(q){ for(let c=99;c>=1;c--) if(kalNet(q,c).ok) return c; return null; }   // highest price still worth it
-function kalshiRows(g,p,lg){
-  const rows=[], k=kalshiFor(g,lg); if(!k||!p||g.state==='post') return rows;
-  const sg=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1)+'¢';
-  const txt=(lab,c,q)=>{ const r=kalNet(q,c), mx=kalMax(q);
-    return `<b>${esc(lab)}</b> ${c.toFixed(0)}¢ + ${r.fee.toFixed(1)}¢ fee · <span class="${r.ok?'good':'bad'}">edge ${sg(r.net)} ${r.ok?'✓':'✗'}</span> <span class="muted">· fair ${(q*100).toFixed(0)}¢${mx!=null?` · worth it up to ${mx}¢`:' · no price works'}${q*100<KAL_LONG?' · longshot, needs '+r.need+'¢':''}</span>`; };
-  if(p.best&&p.value&&k.sp&&k.sp.p!=null){ const vt=sideNum(p.value.side), vs=vt&&sideOf(vt.team,g),
-      ss=kTeamIs(k.sp,g.home)?'home':kTeamIs(k.sp,g.away)?'away':null, x=+k.sp.x, q=ruleEst(lg).p;
-    if(vs&&ss&&vs===ss&&Math.abs(vt.n+x)<1e-9) rows.push(['Kalshi net',txt(`${k.spTeam} −${x} YES`,+k.sp.p,q),'']);
-    else if(vs&&ss&&vs!==ss&&Math.abs(vt.n-x)<1e-9) rows.push(['Kalshi net',txt(`${vt.team} +${x} (${k.spTeam} −${x} NO)`,100-k.sp.p,q),'']);
-    else if(vt) rows.push(['Kalshi net',`<span class="muted">Kalshi's spread is ${esc(k.spTeam)} −${x}, not ${esc(p.value.side)}: check it on Kalshi</span>`,'']); }
-  if(p.bestOld||(p.best&&!p.value)){ const q=estP(p), s=sideOf(p.pick,g), c=s==='home'?k.ph:s==='away'?k.pa:null;
-    if(q!=null&&c!=null&&c>0&&c<100) rows.push([rows.length?'Kalshi win':'Kalshi net',txt(`${(s==='home'?g.home:g.away).abbr} to win`,+c,q),'']); }
   return rows;
 }
 
