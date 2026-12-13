@@ -1,3 +1,7 @@
+# Line check and Game sim on each game (Dec 13, 2026)
+
+Open any game row (tap it) and the quick panel now has **Line check** and **Simulate game**, already set up for that game. Line check starts on the model's spread side and the market total; type any spread, total or odds and it shows the model's cover / over-under chance against break-even, plus the same chance at the market number. Simulate plays the game 10,000 times from the model's projection: win % for each side, a margin histogram, cover % at the market line, over %, overtime, the middle 80% of totals, the most common scores, and a what-if slider (add points to one side). Same math as the Line check and Game sim pages. Shown for NFL, college football, NBA, college hoops and MLB (the sports those tools support), not on finals.
+
 # New design is permanent (Dec 13, 2026)
 
 Kyle made the new design permanent on both sites. `index.html` always opens in it (the `?new=` switch is gone). The classic design is saved as **classic.html** on each site (dashboard/classic.html, streak-board/classic.html), the same code with the new design turned off; the menu links to it as "Old design (saved copy)". The PC copy of the classic page is Documents\Sports Dashboard\Sports Dashboard (classic).html.

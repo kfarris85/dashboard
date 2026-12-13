@@ -1192,6 +1192,35 @@ html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"
 .nr-r span .nx-heat{font-size:11px}
 .nx-stats small .nx-heat{font-size:11px;padding:2px 5px}
 .nr-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.nr-leg .nx-heat{font-size:10.5px;padding:2px 5px}.nr-leg em{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px}
+/* line check + sim inside the game row */
+.nt{display:flex;flex-direction:column;gap:8px}
+.nt-tabs{margin:0}
+.nt-tabs button{min-height:36px;font-size:12.5px}
+.nt-body{background:var(--bg);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.nt-in{display:flex;flex-direction:column;gap:6px}
+.nt-f{display:flex;gap:6px;align-items:center}
+.nt-f .nx-seg{flex:1;margin:0}
+.nt-f input{width:96px;flex:none;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px var(--f-mono);padding:0 8px}
+.nt-f label{flex:1;font-size:12.5px;color:var(--muted);padding-left:4px}
+.nt-blk h5{margin:6px 0 4px;font:700 14px/1.2 var(--f-display)}
+.nt-blk h5 span{font:500 12px var(--f-body);color:var(--muted);margin-left:6px}
+.nt-r{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.nt-r b{color:var(--ink);font-family:var(--f-mono)}
+.nt-v{text-align:right;margin-top:-2px}
+.nt-n{margin:0;font-size:11.5px;line-height:1.4;color:var(--muted)}
+.nt-big{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nt-big div{background:var(--panel);border-radius:9px;padding:8px 10px}
+.nt-big span{display:block;font-size:11.5px;color:var(--muted)}
+.nt-big b{font:700 20px/1.2 var(--f-mono)}
+.nt-body .gs-hist{height:110px}
+.nt-tbl{display:flex;flex-direction:column}
+.nt-tbl div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.nt-tbl div:last-child{border-bottom:0}
+.nt-tbl span{color:var(--muted)}
+.nt-tbl b{font-family:var(--f-mono)}
+.nt-sl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.nt-sl input{width:100%}
+html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 </style>
 </head>
 <body>
@@ -1240,7 +1269,7 @@ html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx8';
+const BUILD='2026-12-13-nx9';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6779,9 +6808,72 @@ function nxRowCard(g){
     quick=`<div class="nr-q"><div class="nr-chips"><div><span>Line</span><b>${esc(line)}</b></div><div><span>Total${p&&p.fTotal?' · model '+esc(p.fTotal):''}</span><b>${tot}</b></div><div><span>Model</span><b class="cf ${esc(p&&p.conf||'')}">${esc(p&&p.conf||'—')}</b></div></div>
     <div class="nr-wx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>${esc(w.t)}</b><span>${esc(w.s)}</span>${w.adj?`<span>${esc(w.adj)}</span>`:''}</div></div>
     ${why?`<p class="nr-why">${esc(why)}</p>`:''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
-    <div class="nr-act"><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button><button class="nx-btn pri" type="button" data-more="${g.id}">Full details ›</button></div></div>`; }
+    ${nxToolsHTML(g,p)}<div class="nr-act"><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button><button class="nx-btn pri" type="button" data-more="${g.id}">Full details ›</button></div></div>`; }
   return `<article class="game nx-row s-${g.state}${q?' nr-open':''}" data-id="${g.id}"><button class="nr-main" type="button" data-nxq="${g.id}" aria-expanded="${q}"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span><span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span></button>${quick}</article>`;
 }
+/* Dec 13 2026: Line check and Game sim inside each game's quick panel, set up for that game
+   (same math as the Line check and Game sim pages: normal margin/total, LC_SD spreads, 10,000 sims). */
+S.nxTool=S.nxTool||{}; S.nxLC=S.nxLC||{}; S.nxSimAdj=S.nxSimAdj||{};
+function nxLCInit(g,p){
+  if(S.nxLC[g.id]) return S.nxLC[g.id];
+  let side='home', spread='';
+  const m=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(String((p&&p.spreadPick)||(p&&p.line)||''));
+  if(m){ const sd=sideOf(m[1],g); if(sd){ side=sd; spread=m[2]; } }
+  return S.nxLC[g.id]={side,spread,total:p&&p.total!=null&&p.total!==''?String(p.total):'',ou:p&&p.lean&&/under/i.test(p.lean)?'under':'over',odds:'-110'};
+}
+function nxLCResult(g,p){
+  const lg=S.league, sd=LC_SD[lg]; if(!sd||!p) return '';
+  const L=nxLCInit(g,p), be=lcBreak(L.odds), M=modelMargin(g,p), mk=parseLine(p.line,g);
+  const nm=s=>esc(g[s].short||g[s].abbr||''), out=[];
+  const row=(lab,x)=>`<div class="nt-r"><span>${lab}</span><b>${lcPct(x)}</b></div>${lcBar(x,be)}`;
+  const sp=parseFloat(L.spread);
+  if(!isNaN(sp)&&M!=null){ const mT=L.side==='home'?M:-M, kT=mk==null?null:(L.side==='home'?mk:-mk);
+    const pm=normCdf((mT+sp)/sd.m), pk=kT==null?null:normCdf((kT+sp)/sd.m);
+    out.push(`<div class="nt-blk"><h5>${nm(L.side)} ${sp>0?'+':''}${sp}</h5>${row('Model: covers',pm)}${be!=null?`<div class="nt-v">${lcVerdict(pm,be)}</div>`:''}${pk!=null?row(`At the market line (${esc(p.line)})`,pk):''}</div>`); }
+  const tt=parseFloat(L.total);
+  if(!isNaN(tt)&&p.fTotal!=null){ const f=+p.fTotal, mt=p.total!=null&&p.total!==''?+p.total:null, dir=L.ou==='under'?'Under':'Over', fl=x=>x==null?null:(dir==='Over'?x:1-x);
+    const po=normCdf((f-tt)/sd.t), pko=mt==null?null:normCdf((mt-tt)/sd.t);
+    out.push(`<div class="nt-blk"><h5>${dir} ${tt} <span>model total ${f.toFixed(1)}</span></h5>${row(`Model: ${dir.toLowerCase()} hits`,fl(po))}${be!=null?`<div class="nt-v">${lcVerdict(fl(po),be)}</div>`:''}${pko!=null?row(`At the market total (${mt})`,fl(pko)):''}</div>`); }
+  if(!out.length) return '<p class="nt-n">Type a spread or a total.</p>';
+  return out.join('')+`<p class="nt-n">Bar marker = break-even at ${esc(L.odds)}. Assumes ±${sd.m} pts on the margin, ±${sd.t} on the total. In backtests this model went ${LC_ATS[lg]||'about 50%'} against the spread, so lean on the market number.</p>`;
+}
+function nxLCHTML(g,p){
+  const L=nxLCInit(g,p), id=g.id, seg=(k,v,lab)=>`<button type="button" data-nxlcset="${id}|${k}|${v}" aria-pressed="${L[k]===v}">${lab}</button>`;
+  return `<div class="nt-in"><div class="nt-f"><div class="nx-seg">${seg('side','away',esc(g.away.abbr||'Away'))}${seg('side','home',esc(g.home.abbr||'Home'))}</div><input type="number" step="0.5" inputmode="decimal" aria-label="Spread" placeholder="e.g. -3.5" value="${esc(L.spread)}" data-nxlc="${id}|spread"></div>
+  <div class="nt-f"><div class="nx-seg">${seg('ou','over','Over')}${seg('ou','under','Under')}</div><input type="number" step="0.5" inputmode="decimal" aria-label="Total" placeholder="e.g. 47.5" value="${esc(L.total)}" data-nxlc="${id}|total"></div>
+  <div class="nt-f"><label for="nxo${id}">Odds</label><input id="nxo${id}" type="text" inputmode="numeric" aria-label="Odds" value="${esc(L.odds)}" data-nxlc="${id}|odds"></div></div>
+  <div id="nxlcr${id}">${nxLCResult(g,p)}</div>`;
+}
+function nxSimHTML(g,p){
+  const lg=S.league; if(!LC_SD[lg]) return '';
+  const adj=+S.nxSimAdj[g.id]||0, G={lg,p:{...p,away:g.away.short||p.away,home:g.home.short||p.home}};
+  const R=gsRun(G,adj,1); if(!R) return '<p class="nt-n">This pick has no projected score, so it can’t be simulated.</p>';
+  const pc=x=>(100*x/R.N).toFixed(1)+'%', q=f=>R.totals[Math.min(R.N-1,Math.floor(f*R.N))], top=[...R.scores.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const A=esc(g.away.abbr||g.away.short), H=esc(g.home.abbr||g.home.short), unit=lg==='mlb'?'runs':'pts', mlb=lg==='mlb';
+  return `<div class="nt-big"><div><span>${A} win</span><b>${pc(R.N-R.hw)}</b></div><div><span>${H} win</span><b>${pc(R.hw)}</b></div></div>
+  ${gsHist(R,G)}
+  <div class="nt-tbl">${R.mk!=null?`<div><span>${esc(p.line)} covers</span><b>${pc(R.mk<0?R.N-R.cover-R.push:R.cover)}</b></div>`:''}${R.mt!=null?`<div><span>Over ${R.mt}</span><b>${pc(R.over)}</b></div>`:''}<div><span>Overtime${mlb?' (extras)':''}</span><b>${pc(R.ot)}</b></div><div><span>Middle 80% of totals</span><b>${q(0.1)}–${q(0.9)} ${unit}</b></div>${top.map(([k,n])=>{const [a,h]=k.split('-'); return `<div><span>${A} ${a} – ${H} ${h}</span><b>${pc(n)}</b></div>`;}).join('')}</div>
+  <label class="nt-sl"><span>What-if: <b>${adj?`${adj>0?H:A} +${Math.abs(adj)} ${unit}`:'none'}</b></span><input type="range" min="${mlb?-3:-10}" max="${mlb?3:10}" step="${mlb?0.25:0.5}" value="${adj}" data-nxsim="${g.id}" aria-label="Shift the projected margin"></label>
+  <p class="nt-n">${R.N.toLocaleString()} games from the model’s projection (${esc(R.M>=0?H:A)} by ${Math.abs(R.M).toFixed(1)}, total ${R.T.toFixed(1)}). Slide to add points to one side, e.g. a star ruled out. Injuries aren’t simulated.${g.state==='in'?' Uses the pregame projection, not the live score.':''}</p>`;
+}
+function nxToolsHTML(g,p){
+  if(!p||!LC_SD[S.league]||g.state==='post') return '';
+  const t=S.nxTool[g.id]||'', b=(k,lab)=>`<button type="button" data-nxtool="${g.id}|${k}" aria-pressed="${t===k}">${lab}</button>`;
+  return `<div class="nt"><div class="nx-seg nt-tabs">${b('lc','Line check')}${b('sim','Simulate game')}</div>${t==='lc'?`<div class="nt-body">${nxLCHTML(g,p)}</div>`:t==='sim'?`<div class="nt-body">${nxSimHTML(g,p)}</div>`:''}</div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-nxtool],[data-nxlcset]'); if(!t) return;
+  if(t.dataset.nxtool){ const [id,k]=t.dataset.nxtool.split('|'); S.nxTool[id]=S.nxTool[id]===k?'':k; repaint(id); return; }
+  const [id,k,v]=t.dataset.nxlcset.split('|'); const g=S.events.find(x=>x.id===id); if(!g) return; const L=nxLCInit(g,findPick(g)); L[k]=v;
+  if(k==='side'){ const p=findPick(g), mk=parseLine(p&&p.line,g); if(mk!=null) L.spread=String(v==='home'?-mk:mk); }
+  repaint(id);
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.nxlc){ const [id,k]=t.dataset.nxlc.split('|'); const g=S.events.find(x=>x.id===id); if(!g) return; const p=findPick(g);
+    nxLCInit(g,p)[k]=t.value; const box=$('nxlcr'+id); if(box) box.innerHTML=nxLCResult(g,p); return; }
+  if(t.dataset&&t.dataset.nxsim){ S.nxSimAdj[t.dataset.nxsim]=+t.value; clearTimeout(S.nxSimT); S.nxSimT=setTimeout(()=>repaint(t.dataset.nxsim),120); }
+});
 const cardClassic=card;
 card=function(g){ return NX&&!S.open.has(g.id)?nxRowCard(g):cardClassic(g); };
 document.addEventListener('click',e=>{
