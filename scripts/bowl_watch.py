@@ -49,9 +49,9 @@ def get(url, tries=3):
 
 def bowl_games():
     # Bowl season runs mid-December to the title game in late January.
-    lo = NOW.astimezone(timezone(timedelta(hours=-6))).date()
-    hi = lo + timedelta(days=45)
-    js = get(f"{API}/scoreboard?dates={lo:%Y%m%d}-{hi:%Y%m%d}&groups=80&limit=400") or {}
+    today = NOW.astimezone(timezone(timedelta(hours=-6))).date()
+    season = today.year if today.month >= 7 else today.year - 1        # the January games belong to last year's season
+    js = get(f"{API}/scoreboard?seasontype=3&week=1&groups=80&limit=300&dates={season}") or {}
     out = []
     for ev in js.get('events', []) or []:
         if ((ev.get('season') or {}).get('type')) != 3:

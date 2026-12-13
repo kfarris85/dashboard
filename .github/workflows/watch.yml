@@ -10,12 +10,7 @@ on:
     # clock: '33 16 * * *'   # 10:33 AM CT, after the morning picks (most noon games still to come)
     # clock: '33 22 * * *'   # 4:33 PM CT
     # clock: '33 0 * * *'    # 6:33 PM CT, right before the evening slate
-  workflow_dispatch:
-    inputs:
-      backfill:
-        description: 'Also look up finished NBA / college hoops picks from the last N days (0 = no)'
-        required: false
-        default: '0'
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -34,9 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Second opinion (ESPN BPI / FPI)
-        run: |
-          bf="${{ inputs.backfill }}"; flag=""; [ -n "$bf" ] && [ "$bf" != "0" ] && flag="--backfill $bf"
-          python3 -I scripts/bpi_watch.py . $flag || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"
+        run: python3 -I scripts/bpi_watch.py . || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"
       - name: Bowl watch (December - January)
         run: |
           m=$(TZ=America/Chicago date +%-m)
