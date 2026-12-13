@@ -365,3 +365,15 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-13 nx28 — hide the desktop sidebar
 - "Hide menu" button at the top of the desktop sidebar (or press [ ). The page goes full width and a ☰ button appears left of the title to bring the sidebar back. Remembered per browser (mgc_sbh). Phone unchanged. sw cache gc-v1152.
+
+## 2026-12-13 nx29 — motion layer (also on the Streak Board)
+- One shared script watches re-renders and animates only what changed:
+  - Scores roll up (odometer) and their card flashes, in the team color where the row has one (ticker, Multiview, Home, Arena, tiles, game cards).
+  - Page change: content fades/slides in; cards ease in one after another (first appearance only, not on refresh).
+  - Cover % / heat chips count up from 0; win %, cover-meter and zone bars fill on first appearance.
+  - Live bars and markers glide to new values (game-card win %, Multiview win % bar, mini-field ball/arrow/line to gain, model tracker pin, live drive bar).
+  - Cover / pick status flips with a green or red flash when it changes.
+  - New ticker panels slide in.
+  - "Loading…" boxes become a shimmer placeholder.
+  - Live clocks get a pulsing dot; 🔥 badges flicker.
+- Off entirely when the device asks for reduced motion. sw cache gc-v1153.
