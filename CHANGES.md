@@ -329,3 +329,8 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Each game is a panel: logo + team abbr in team color (dark colors swap to the alt color or get brightened), white scores, league tag, amber clock (red when live), down & distance / count, blinking RED ZONE, model-pick dot, ✓/✗ on finals.
 - Now shows on phone in the new design (was hidden) and on Arena. Menu → "LED score ticker" turns it off (back to the old strip on desktop, hidden on phone).
 - sw cache gc-v1146.
+
+## 2026-12-13 nx23 — ticker made HD
+- Dropped the dot-matrix font, LED dot mask and glow. Same black panel and same info, in crisp Inter Tight + JetBrains Mono with tabular numbers, larger type, full-res logos.
+- RED ZONE is now a solid red tag with a soft pulse; red underline on that game's panel.
+- Menu toggle renamed "Scoreboard ticker". sw cache gc-v1147.

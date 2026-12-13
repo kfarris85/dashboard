@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Doto:wght@800;900&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <script>/* Dec 13 2026: the new design is permanent (Kyle). The classic design is saved as classic.html. */try{document.documentElement.classList.add('nx');document.documentElement.setAttribute('data-theme',localStorage.getItem('mgc_theme')||'dark');}catch(e){document.documentElement.classList.add('nx');}</script>
 <style>
 /* Layout: sticky control bar (league tabs, date/week nav, filters) over a slate summary strip and a wrapping grid of game cards; tap a card to expand detail in place. */
@@ -567,31 +567,30 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 .tk-res{font:700 14.5px/1 var(--f-body)} .tk-res.good{color:var(--good)} .tk-res.bad{color:var(--bad)} .tk-star{color:var(--accent);font-size:13.5px}
 .tk-i.chg{animation:tkflash 2.4s ease-out 1} @keyframes tkflash{0%,30%{background:var(--good-soft);box-shadow:inset 0 0 0 1px var(--good)}100%{background:transparent}}
 
-/* Dec 13 2026: LED score ticker */
+/* Dec 13 2026: scoreboard ticker (nx23: HD — crisp type, no dot mask or glow, per Kyle) */
 .nx-tg{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 13.5px var(--f-body);cursor:pointer}.nx-tg .ms{font:700 11px var(--f-mono);color:var(--muted)}.nx-tg[aria-pressed="true"] .ms{color:var(--good)}
-.tick.led{background:#050505;border-top:1px solid #1a1a1a;border-bottom:1px solid #000;margin-bottom:0;-webkit-mask-image:none;mask-image:none;box-shadow:inset 0 0 18px rgba(0,0,0,.9)}
-.tick.led .tk-track{position:relative;gap:0;padding-block:6px}
-.tk-i.lt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 50%,transparent 0 1px,rgba(0,0,0,.5) 1.4px) 0 0/3px 3px}
-.tick.led .tk-sep{width:2px;height:34px;background:#111;margin:0 6px}
-.tk-i.lt{position:relative;gap:10px;padding:2px 8px;border-radius:0;font-family:'Doto','JetBrains Mono',ui-monospace,monospace;font-weight:900;color:#d6d6d6;text-shadow:0 0 4px currentColor}
-.tk-i.lt:hover{background:#0d0d0d}
-.lt-lg{font-size:11px;letter-spacing:.08em;color:#ff9f1a;line-height:1}
-.lt-gm{display:flex;flex-direction:column;gap:3px}
-.lt-r{display:grid;grid-template-columns:18px 46px 8px 30px;align-items:center;gap:4px}
-.lt-r img{width:18px;height:18px;object-fit:contain;image-rendering:pixelated;filter:saturate(1.4) brightness(1.1)}.lt-nl{width:18px}
-.lt-ab{font-size:16px;letter-spacing:.04em;line-height:1}
-.lt-sc{font-size:17px;color:#fff;text-align:right;line-height:1}
-.lt-pk{width:6px;height:6px;border-radius:50%;background:#3dff7a;box-shadow:0 0 6px #3dff7a}
-.lt-st{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:64px}
-.lt-st b{font-size:14px;color:#ffb020;line-height:1}.lt-st b.lv{color:#ff3b30}
-.lt-st span{font-size:12px;color:#b8e4ff;line-height:1;letter-spacing:.03em}
-.lt-rz{color:#ff3b30!important;animation:ltblink 1s steps(2,start) infinite}
-@keyframes ltblink{to{visibility:hidden}}
+.tick.led{background:#07090c;border-top:1px solid #1b2028;border-bottom:1px solid #000;margin-bottom:0;-webkit-mask-image:none;mask-image:none}
+.tick.led .tk-track{gap:0;padding-block:8px}
+.tick.led .tk-sep{width:1px;height:40px;background:#232a34;margin:0 4px}
+.tk-i.lt{gap:12px;padding:4px 12px;border-radius:8px;font-family:var(--f-display);color:#e9edf2;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.tk-i.lt:hover{background:#121821}
+.lt-gm{display:flex;flex-direction:column;gap:5px}
+.lt-r{display:grid;grid-template-columns:20px 44px 8px 30px;align-items:center;gap:6px}
+.lt-r img{width:20px;height:20px;object-fit:contain}.lt-nl{width:20px}
+.lt-ab{font:800 15px/1 var(--f-display);letter-spacing:.02em}
+.lt-sc{font:800 17px/1 var(--f-display);color:#fff;text-align:right}
+.lt-pk{width:7px;height:7px;border-radius:50%;background:#34d17a}
+.lt-st{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:72px}
+.lt-lg{font:700 10.5px/1 var(--f-mono);letter-spacing:.1em;color:#8b95a3}
+.lt-st b{font:700 13px/1 var(--f-mono);color:#ffc14d}.lt-st b.lv{color:#ff5a4f}
+.lt-st span:not(.lt-lg){font:600 12px/1 var(--f-mono);color:#b9c7d6;letter-spacing:.01em}
+.lt-rz{color:#fff!important;background:#d92b22;padding:3px 5px;border-radius:4px;letter-spacing:.06em!important;animation:ltpulse 1.4s ease-in-out infinite}
+@keyframes ltpulse{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.lt-rz{animation:none}}
-.tk-i.lt.rz{background:linear-gradient(180deg,rgba(255,40,40,.16),transparent)}
-.lt-dot{width:8px;height:8px;border-radius:50%;background:#888}.lt-dot.good{background:#3dff7a;box-shadow:0 0 6px #3dff7a}.lt-dot.bad{background:#ff3b30;box-shadow:0 0 6px #ff3b30}
-.lt-res{font-size:16px}.lt-res.good{color:#3dff7a}.lt-res.bad{color:#ff3b30}
-.tk-i.lt.chg{animation:ltflash 2.4s ease-out 1}@keyframes ltflash{0%,35%{background:#1d2a12}100%{background:transparent}}
+.tk-i.lt.rz{box-shadow:inset 0 -2px 0 #d92b22}
+.lt-dot{width:8px;height:8px;border-radius:50%;background:#7b8594}.lt-dot.good{background:#34d17a}.lt-dot.bad{background:#ff5a4f}
+.lt-res{font:800 15px var(--f-display)}.lt-res.good{color:#34d17a}.lt-res.bad{color:#ff5a4f}
+.tk-i.lt.chg{animation:ltflash 2.4s ease-out 1}@keyframes ltflash{0%,35%{background:#1d3a24}100%{background:transparent}}
 html.nx .tick.led{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 /* Dec 4 2026: Home */
 .brand h1{cursor:pointer}
@@ -1560,7 +1559,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx22';
+const BUILD='2026-12-13-nx23';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6415,7 +6414,7 @@ function tickerItemHTML({lg,g,p}){
   return `<button class="tk-i${g.state==='in'?' in':''}${chg?' chg':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
 }
 const tkReduced=()=>false; // Dec 4 2026: drift even with Reduce Motion / Remove animations on (Android battery saver turns it on); it is slow and stops on touch
-/* Dec 13 2026: LED score ticker (Kyle's reference: a Glance Scroll LED sign). Black panel, dot-matrix type (Doto),
+/* Dec 13 2026: scoreboard ticker (started as an LED look after Kyle's Glance Scroll reference; nx23 made it HD). Black panel,
    team abbreviations in team colors brightened for a dark sign, white scores, amber clocks, a red-zone flag, the model
    pick's dot, and a dot-mask over the whole strip so logos and letters read as LED pixels. On in the new design (Menu
    turns it off). Same data, order, drift and taps as the old ticker. */
@@ -6955,7 +6954,7 @@ function nxMenuHTML(){
     +it('odds',blank,'Season odds','')+it('bracket',blank,'Brackets','')
     +`<details class="nx-rs"${S.nxRs||['hist','bets','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
     +it('hist',blank,'Track record','')+it('bets',blank,'My bets','')+it('status',blank,'System status','')+`</details>`
-    +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>LED score ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
+    +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>Scoreboard ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
     +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div><a class="nx-link" href="classic.html">Old design (saved copy)</a></div>`;
 }
 document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);
