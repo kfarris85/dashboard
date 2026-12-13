@@ -1763,7 +1763,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx29';
+const BUILD='2026-12-13-nx30';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6692,7 +6692,7 @@ function tickerItemHTML({lg,g,p}){
     :`<span class="tk-s">${esc((ymd(g.date)===ymd(new Date())?'':g.date.toLocaleDateString([], {weekday:'short'})+' ')+g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</span>`;
   const mark=g.state==='in'&&r?`<i class="tk-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`
     :g.state==='post'&&r?`<b class="tk-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:p&&p.best&&g.state==='pre'?'<b class="tk-star">★</b>':'';
-  const attr=multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;
+  const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (Kyle): ticker taps open the Arena
   return `<button class="tk-i${g.state==='in'?' in':''}${chg?' chg':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
 }
 const tkReduced=()=>false; // Dec 4 2026: drift even with Reduce Motion / Remove animations on (Android battery saver turns it on); it is slow and stops on touch
@@ -6719,7 +6719,7 @@ function ledItemHTML({lg,g,p}){
   const sub=g.state==='in'&&si.shortDownDistanceText?si.shortDownDistanceText+(si.possessionText?' '+si.possessionText:''):g.state==='in'&&si.outs!=null?`${si.balls}-${si.strikes} ${si.outs} OUT`:g.state==='pre'&&p&&p.spreadPick?nxAbbrPick(p.spreadPick,g):g.tv&&g.state==='pre'?g.tv:'';
   const rz=g.state==='in'&&si.isRedZone;
   const mark=g.state==='in'&&r?`<i class="lt-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`:g.state==='post'&&r?`<b class="lt-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:'';
-  const attr=multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;
+  const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (Kyle): ticker taps open the Arena
   return `<button class="tk-i lt${g.state==='in'?' in':''}${chg?' chg':''}${rz?' rz':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}"><span class="lt-gm">${row(g.away,'away')}${row(g.home,'home')}</span><span class="lt-st">${multi?`<span class="lt-lg">${esc(HLG[lg])}</span>`:''}<b class="${g.state==='in'?'lv':''}">${esc(String(clk).toUpperCase())}</b>${rz?'<span class="lt-rz">RED ZONE</span>':sub?`<span>${esc(String(sub).toUpperCase())}</span>`:''}</span>${mark}</button>`;
 }
 function ledApply(){ const b=$('ticker'); if(b) b.classList.toggle('led',!!(NX&&S.ledTk)); }
@@ -8386,7 +8386,7 @@ render();
 </script>
 <script>
 window.__MO_CFG={
-  keys:['data-gk','data-id','data-mvid','data-mvopen','data-hgo','data-nxtile','data-tkjump','data-arsel','data-ardr'],
+  keys:['data-gk','data-id','data-mvid','data-mvopen','data-hgo','data-nxtile','data-tkjump','data-arena','data-arsel','data-ardr'],
   page:()=>{ const t=document.querySelector('#tabs .tab[aria-selected="true"]'); return t?t.dataset.l:''; },
   root:'#games,#hist',
   card:'.nx-tl,.mm-c,.mvr,.game,.ar-hd,.tk-i,.ar-chip',

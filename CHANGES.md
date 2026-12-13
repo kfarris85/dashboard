@@ -377,3 +377,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
   - "Loading…" boxes become a shimmer placeholder.
   - Live clocks get a pulsing dot; 🔥 badges flicker.
 - Off entirely when the device asks for reduced motion. sw cache gc-v1153.
+
+## 2026-12-13 nx30 — ticker opens the Arena
+- Tapping a game on the ticker opens it in the Arena (NFL, college FB, NBA, college BB, NHL, EPL, MLS, MLB). Other sports keep the old jump to their game card. sw cache gc-v1154.
