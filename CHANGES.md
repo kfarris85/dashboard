@@ -1,3 +1,8 @@
+# Kalshi after-fee check + season-sim fix: Dec 13, 2026
+
+1. **Kalshi net row on ★ value and ✓ best-pick cards:** Kalshi price + taker fee (0.07 × P × (1 − P), 1.75¢ at 50¢) vs. our fair price, edge after fee, and the highest price still worth paying. Needs 2¢ after fee; 5¢ when our fair price is under 25¢ (Kalshi longshots win less often than their price). ★ spread picks are only priced when Kalshi's spread is the same number; otherwise the card says so. Feed prices are last/mid, so check the ask. From PLAYBOOK.md section 2.
+2. **Season odds (CFP):** home field for first-round games 2.5 → 3.5 and game SD 15.0 → 15.25, matching the live NCAA model.
+
 # New design preview, round 2: Dec 13, 2026
 
 1. **Home is highlights only:** featured game + its Streak Board props, Live now (swipe), Sports (one tap to each sport's full slate, with live/remaining counts), My teams, Today's plays, Line moving toward the model, Longest prop streaks, Saved props. Every game now lives on its sport's page.

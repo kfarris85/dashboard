@@ -242,7 +242,7 @@ def bracket_cbb(sim):
                      " Neutral courts, game SD 10.7. Statistical estimate, not betting advice.")
 
 # ----------------------------------------------------------------- College Football Playoff (12 teams)
-CFB_SD, CFB_HFA = 15.0, 2.5
+CFB_SD, CFB_HFA = 15.25, 3.5   # Dec 13 2026: match the live NCAA model (params.json sigma 15.25, hfa_fbs 3.5 since Dec 1)
 
 def cfp_bracket():
     """12-team CFP: seeds 1-4 get byes; first round 5v12, 6v11, 7v10, 8v9 at the higher seed (home edge);
