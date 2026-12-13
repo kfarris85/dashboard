@@ -1,3 +1,7 @@
+# Cover % temperature colors (Dec 13, 2026)
+
+New design only: the model's cover % is color-coded everywhere it shows (game rows, Home tables, featured game): blue under 50, grey 50 to 52.4 (break-even), yellow 52.4 to 55, amber 55 to 60, orange 60 to 65, red 65+. The open row shows the legend; hovering a chip explains break-even and that spreads have hit 50.9% overall. Light-theme shades are darker for contrast.
+
 # New design preview, round 3: game rows (Dec 13, 2026)
 
 Kyle picked option A from the card mockups. With the new design on (`?new=1`), every sport page shows each game as a scoreboard row: time or live clock, both teams with score (faded projection before kickoff), and the model's spread pick with cover % (✓/✗ once final, covering/not covering while live). Tap a row for the quick panel: line, total with model number, model confidence, **weather** (kickoff-hour forecast or live conditions, "Indoors" for domes and indoor sports, plus the wind adjustment when the model applied one), the first lines of the model's reasoning, injury/weather alerts, + Multiview and Full details. Full details opens the full card with its tabs; Hide details goes back to the row. Classic design unchanged.
