@@ -1,3 +1,14 @@
+# Arena: watch football live on a field (Dec 13, 2026)
+
+New **Arena** page (menu, under Multiview; "▶ Arena · N live" on Home's Today header while football is live; **▶ Arena** in a live or final NFL/college game's quick panel). Pick an NFL or college football game from the strip (live first, then today's kickoffs, then recent finals) and see:
+- scoreboard with team colors, possession and timeouts left; down & distance with a red-zone badge
+- the field: ball spot, line of scrimmage (blue), line to gain (yellow), red zone shading, and every play of the current drive drawn at its real spots (pass / run / sack / turnover / touchdown colors, yards on each)
+- the model's picks live: spread covering / not covering by X, moneyline ahead / behind, total so far vs the line
+- ESPN's win % over the game (for the model's moneyline team), the drive's plays / yards / time
+- play by play, newest first, with earlier drives folded (tap to open)
+
+Data: the ESPN scoreboard `situation` (down, distance, spot, possession, timeouts) and the game summary (`drives` with each play's start/end spot, `winprobability`). Refreshes every 12 s while a game is live. The away team always defends the left end zone (ESPN gives spots, not which end each team is on). Football only for now; basketball, hockey, soccer and baseball data was checked and can follow.
+
 # Moneyline beside the cover % (Dec 13, 2026)
 
 Game rows (List view) now have two lines on the right: the spread pick with its cover % chip, and **ML**: the team the model favors, the model's own win % (red → green: <50, 50–55, 55–60, 60–70, 70–80, 80+) and **V** = Vegas's no-vig % (amber when the model is 5+ points higher). Live it says ahead / behind / tied; at the final ✓ / ✗. Moneyline-only sports (college football etc.) show the ML line alone. Tapping a row adds a **Moneyline · win %** box: both teams, bar = model, tick = Vegas, one plain sentence on the gap, and the league's record from model_eval.json (last N games: winners picked by the model vs Vegas, and which % was more accurate; "No proven moneyline edge yet" when Vegas was). The model's % is `pm`; the site's own "win %" still follows Vegas since Dec 12.
