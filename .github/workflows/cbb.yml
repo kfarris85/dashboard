@@ -10,7 +10,8 @@ on:
     # clock: '11 14 * 11,12,1,2,3,4 *'   # 8:11am CT
     # clock: '41 15 * 11,12,1,2,3,4 *'   # 9:41am CT backup   # 9:41am Central standard time (8:41 during daylight saving)
     # Dec 12 2026: night-before run - prices tomorrow's slate against tonight's (opening) line, logs it and posts early ★.
-    # clock: '41 2 * 11,12,1,2,3,4 *'   # 8:41pm CT
+    # clock: '41 23 * 11,12,1,2,3,4 *'  # 5:41pm CT night-before run: openers post ~3-5 PM CT (Dec 12 2026 timing check)
+    # clock: '41 2 * 11,12,1,2,3,4 *'   # 8:41pm CT (adds games whose line posted later)
   workflow_dispatch:
     inputs:
       mode:

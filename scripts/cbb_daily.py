@@ -589,17 +589,25 @@ def totals(sbt, picks):
 
 
 # ================= night-before run (Dec 12 2026) =================
-EVE = '--eve' in sys.argv or ('--day' not in sys.argv and AUTO_RUN and NOW.hour >= 19)
+EVE = '--eve' in sys.argv or ('--day' not in sys.argv and AUTO_RUN and NOW.hour >= 17)   # 5:41 PM and 8:41 PM runs
 
 
 def eve():
-    """8:41 PM CT: price TOMORROW's slate against the line ESPN shows tonight (usually the opener), log it to
+    """5:41 PM and 8:41 PM CT (Dec 12 2026 timing check: openers post ~3-5 PM CT and a third of the move toward the
+    model is gone by 8 PM, so the first run goes right after they post; the 8:41 run adds only games whose line came
+    later and keeps the 5:41 numbers): price TOMORROW's slate against the line ESPN shows tonight (usually the opener), log it to
     data/cbb/clv_eve/ (graded at the close by the morning run) and save tomorrow's early ★ (same gap rule) to
     data/cbb/early/<date>.json. The college model's line moves toward its side 57% of the time by the 8 AM
     pick, so the night-before number is where any edge would be largest. Publishes no picks file."""
     D = TODAY + timedelta(days=1)
     path = os.path.join(OUT, 'clv_eve', f'picks_{D}.csv')
-    if AUTO_RUN and os.path.exists(path):
+    old = []
+    if os.path.exists(path):
+        try:
+            old = list(csv.DictReader(open(path)))
+        except Exception:
+            old = []
+    if AUTO_RUN and old and NOW.hour < 19:
         return log(f'night-before log for {D} already saved - nothing to do')
     captured = NOW.strftime('%Y-%m-%d %H:%M')
     sbt, pt = scoreboard(D)
@@ -610,20 +618,32 @@ def eve():
         return log(f'no games on {D}')
     picks = res[0]
     rows = clv_rows(picks, captured, run='eve')
-    log(f'night-before: {len(picks)} games on {D}, {len(rows)} with a line tonight')
+    have = {r['game_key'] for r in old}
+    new_rows = [r for r in rows if str(r['game_key']) not in have]
+    log(f'night-before: {len(picks)} games on {D}, {len(rows)} with a line tonight, {len(new_rows)} new since the earlier run')
     if SHADOW:
         return
-    write_csv(path, rows, CLV_COLS)
+    if old and not new_rows:
+        return log('no new lines since the earlier night-before run')
+    write_csv(path, old + new_rows, CLV_COLS)
+    new_ids = {str(r['game_key']) for r in new_rows}
     ev = ML.load_eval(os.path.join(REPO, 'data'))
     games = [{'away': p['Away'], 'home': p['Home'], 'win': p['Win %'], 'vegas': p['Vegas Win % (pick)'], 'line': p['Line'],
               'spreadPick': p['Spread Pick'], 'proj': [p['Proj Away'], p['Proj Home']], '_p': p} for p in picks]
     ML.apply('cbb', games, ev)
     early = [{'id': g['_p']['Game ID'], 'date': D.isoformat(), 'tip': g['_p']['Tip (CT)'], 'away': g['away'], 'home': g['home'],
               'side': g['value']['side'], 'gap': g['value']['gap'], 'line': g['line'], 'status': g['value']['status'], 'captured': captured}
-             for g in games if g.get('best')]
+             for g in games if g.get('best') and str(g['_p']['Game ID']) in new_ids]
     os.makedirs(os.path.join(OUT, 'early'), exist_ok=True)
-    json.dump({'date': D.isoformat(), 'captured': captured, 'games': early}, open(os.path.join(OUT, 'early', f'{D}.json'), 'w'), indent=1)
-    log(f'early ★ for {D}: {len(early)}')
+    ep = os.path.join(OUT, 'early', f'{D}.json')
+    kept = []
+    if old and os.path.exists(ep):
+        try:
+            kept = json.load(open(ep)).get('games') or []
+        except Exception:
+            kept = []
+    json.dump({'date': D.isoformat(), 'captured': captured, 'games': kept + early}, open(ep, 'w'), indent=1)
+    log(f'early ★ for {D}: {len(early)} new, {len(kept) + len(early)} in all')
     if early:
         rule = (ev.get('rules') or {}).get('cbb')
         lines = [f"{g['tip']} · {g['away']} @ {g['home']} → ★ **{g['side']}** · model {g['gap']} pts off tonight's line" for g in sorted(early, key=lambda g: -g['gap'])[:12]]

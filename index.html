@@ -950,7 +950,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-12-sit1';
+const BUILD='2026-12-12-early1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -5979,6 +5979,27 @@ function sitHTML(){
     ${today}<div class="tbl"><table class="btable"><thead><tr><th>Situation</th><th>Record</th><th>Win</th><th>z</th><th>1st / 2nd half</th></tr></thead><tbody>${show.map(row).join('')||'<tr><td colspan="5" class="muted">Nothing above break-even in both halves.</td></tr>'}</tbody></table></div>
     <p class="lc-note">z = how far above break-even, in standard errors (1.0 happens by luck about 1 time in 6; 2.33 about 1 in 100). Rechecked every 30 min as games are graded.</p></div></details>`;
 }
+/* Dec 12 2026 deep dive: the college hoops model's edge lives at the OPENING line (posted ~3-5 PM CT the day before).
+   The line moves toward the model 72% of the time when it's 3+ pts off; graded at the opener its side covers ~58% at 4+ pts,
+   ~54% at the close. Not proven yet (z ~1.1): shown with its running record, and the early ★ list shows whether each
+   number has already moved. */
+S.earlyF=S.earlyF||{};
+function loadEarly(d){ if(S.earlyF[d]!==undefined) return; S.earlyF[d]=null; fetch(`data/cbb/early/${d}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{ S.earlyF[d]=j||{}; boRerender(); }).catch(()=>{ S.earlyF[d]={}; }); }
+function earlyHTML(){
+  const J=S.sit, O=J&&J.opener?J.opener.filter(r=>r.lg==='cbb'):[]; const days=[ymd(new Date()),ymd(new Date(Date.now()+864e5))]; days.forEach(loadEarly);
+  const pc=x=>x==null?'—':Math.round(x)+'%';
+  const tbl=O.length?`<div class="tbl"><table class="btable"><thead><tr><th>Off by</th><th>Opener</th><th>Close</th><th>Line moved</th></tr></thead><tbody>${O.map(r=>`<tr><td>${r.status==='proven'?'✅ ':r.status==='watch'?'👀 ':''}${esc(r.label.replace('Model side vs the opening line, ',''))}</td><td><b>${r.w}–${r.n-r.w}</b> (${pc(r.pct)})</td><td>${pc(r.close_pct)}</td><td>${r.moved_toward}↗ ${r.moved_away}↘</td></tr>`).join('')}</tbody></table></div>`:'';
+  const items=[]; for(const d of days){ const E=S.earlyF[d]; for(const g of (E&&E.games)||[]) items.push(g); }
+  const now=Date.now();
+  const rows=items.map(g=>{ const m=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(g.side||''); const L=S.lines&&S.lines['cbb|'+g.id]; if(!m) return '';
+    const team=m[1], was=parseFloat(m[2]), last=L&&L.s&&L.s.length?L.s[L.s.length-1][1]:null, cur=last==null?null:(team===g.home?last:-last);
+    const st=L&&L.date&&Date.parse(L.date)<now?'<span class="muted">started</span>':cur==null?'<span class="muted">no line now</span>':cur===was?'<b class="good">still at the early number</b>':cur<was?`<b class="bad">now ${cur>0?'+':''}${cur}</b> <span class="muted">(moved ${(was-cur).toFixed(1)} toward the model)</span>`:`<b class="good">now ${cur>0?'+':''}${cur}</b> <span class="muted">(moved ${(cur-was).toFixed(1)} the other way: better number)</span>`;
+    return `<div class="st-row"><span class="hm-lg">CBB</span><b>${esc(g.side)}</b><span class="muted" style="text-align:right">${esc(g.tip)} ${esc(g.date.slice(5))}</span><span class="muted">${esc(g.away)} @ ${esc(g.home)} · model ${g.gap} pts off the early line · ${st}</span></div>`; }).join('');
+  return `<div class="panel"><h3 style="margin:0 0 4px">⏰ Best lead: bet college hoops early</h3>
+    <p class="sub" style="margin:0 0 8px">The one place the model shows signs of an edge. When it’s 3+ pts off a college hoops opening line (posted ~3–5 PM CT the day before), the line moves toward the model about 72% of the time. Its side covered more often at the opener than at the close. Not proven yet; this table updates as games are graded (↗ = moved toward the model):</p>${tbl}
+    <h4 style="margin:12px 0 2px">Early ★ (model 5+ pts off the night-before line)</h4>${rows||'<p class="muted" style="margin:0">None posted yet. The night-before runs are 5:41 PM and 8:41 PM CT, and they send a phone alert.</p>'}
+    <p class="lc-note">“Still at the early number” = the value is still there. A line that has moved toward the model means the market agreed and the extra value is gone. Early numbers have lower limits and move fast. Statistical output, not betting advice.</p></div>`;
+}
 function renderOpp(){
   const el=$('hist'); if(!el) return;
   const chips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="false">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="false">✓ Best picks</button><button class="fchip" type="button" data-stm="opp" aria-pressed="true">🎯 Best bets</button></div>`;
@@ -5987,7 +6008,7 @@ function renderOpp(){
   const all=boOpps()||[], pos=all.filter(o=>o.ev>0&&o.edge>0), rest=all.filter(o=>!(o.ev>0&&o.edge>0)).sort((a,b)=>(b.w/100-b.nv)-(a.w/100-a.nv));
   const body=pos.length?`<div class="bo-l">${pos.slice(0,12).map(boCard).join('')}</div>`:'<div class="panel"><p class="muted" style="margin:0">No moneyline on today’s slate clears the bar once the model is checked against its history. Every pick is below, with its history and matchup.</p></div>';
   const close=rest.length?`<details class="panel hdeet"${pos.length?'':' open'}><summary><div><h3>${pos.length?'Didn’t make the cut':'Today’s picks, checked'} (${rest.length})</h3><p class="sub">Sorted by the model’s edge over the price. Its history says that edge mostly doesn’t show up.</p></div></summary><div class="dbody"><div class="bo-l">${rest.slice(0,15).map((o,i)=>boCard(o,pos.length+i)).join('')}</div></div></details>`:'';
-  el.innerHTML=chips+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Best bets today</h3>${oppIntro()}</div>`+body+sitHTML()+close;
+  loadSit(); el.innerHTML=chips+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitHTML()+close;
 }
 function oppHomeHTML(){
   if(!S.histJson){ loadHistJson(); return ''; }

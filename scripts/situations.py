@@ -123,10 +123,81 @@ for lg in ['all', 'cbb', 'nba', 'nfl', 'cfb', 'nhl']:
         out.append(dict(id=sid, lg=lg, label=lab, market=mk, n=n, w=w, pct=round(100 * w / n, 1), z=round(z, 2),
                         half1=None if pa is None else round(100 * pa, 1), n1=len(a), half2=None if pb is None else round(100 * pb, 1), n2=len(b),
                         status=status, spec=spec))
+
+# ---- opening line (Dec 12 2026): the model's side vs the FIRST line we saw, graded there and at the close ----
+# data/lines_archive keeps every game's line history; the model margin comes from the pick files (Proj Home - Proj Away).
+arc = {}
+for f in glob.glob(os.path.join(D, 'lines_archive', '*.json')):
+    try:
+        arc.update(json.load(open(f)))
+    except Exception:
+        pass
+for k, g in (json.load(open(os.path.join(D, 'lines.json'))).get('games') or {}).items() if os.path.exists(os.path.join(D, 'lines.json')) else []:
+    if k not in arc or len(g.get('s') or []) > len(arc[k].get('s') or []):
+        arc[k] = g
+finals = {}
+for r in H:
+    lg = HL.get(r['lg']); m = re.match(r'^(.+?)\s+(\d+)\s*[–-]\s*(.+?)\s+(\d+)$', r.get('final') or '')
+    if lg and m:
+        sc = {m.group(1): int(m.group(2)), m.group(3): int(m.group(4))}
+        if r['home'] in sc and r['away'] in sc:
+            finals[(lg, r['key'].split('|')[1])] = (sc[r['home']] - sc[r['away']], dt.date.fromisoformat(r['date']))
+op_rows = []
+for lg in ['cbb', 'nba']:
+    mm = {}
+    for f in sorted(glob.glob(os.path.join(D, lg, 'picks', '*.csv'))):
+        for p in csv.DictReader(open(f)):
+            try:
+                mm[p['Game ID']] = float(p['Proj Home']) - float(p['Proj Away'])
+            except Exception:
+                pass
+    for gid, mod in mm.items():
+        g = arc.get(f'{lg}|{gid}'); fin = finals.get((lg, gid))
+        if not g or not fin or not g.get('s'):
+            continue
+        try:
+            start = dt.datetime.fromisoformat(str(g['date']).replace('Z', '+00:00')).timestamp()
+        except Exception:
+            continue
+        pre = [x for x in g['s'] if x[0] < start and x[1] is not None]
+        if not pre:
+            continue
+        op_rows.append(dict(lg=lg, mod=mod, op=pre[0][1], cl=pre[-1][1], margin=fin[0], d=fin[1]))
+
+
+def cov(home_side, line, margin):
+    v = margin + line if home_side else -(margin + line)
+    return None if v == 0 else v > 0
+
+
+opener = []
+for lg in ['cbb', 'nba']:
+    R = [x for x in op_rows if x['lg'] == lg]
+    if not R:
+        continue
+    mid2 = sorted(x['d'] for x in R)[len(R) // 2]
+    for gmin in [3, 4, 5]:
+        xs = [x for x in R if abs(x['mod'] + x['op']) >= gmin]
+        a = [(cov(x['mod'] + x['op'] > 0, x['op'], x['margin']), x['d']) for x in xs]; a = [t for t in a if t[0] is not None]
+        c = [cov(x['mod'] + x['op'] > 0, x['cl'], x['margin']) for x in xs]; c = [t for t in c if t is not None]
+        mv = [(-(x['cl'] - x['op']) if x['mod'] + x['op'] > 0 else (x['cl'] - x['op'])) for x in xs]
+        if len(a) < 20:
+            continue
+        n = len(a); w = sum(t[0] for t in a); z = (w / n - BE) / math.sqrt(BE * (1 - BE) / n)
+        h1 = [t[0] for t in a if t[1] < mid2]; h2 = [t[0] for t in a if t[1] >= mid2]
+        p1 = sum(h1) / len(h1) if h1 else None; p2 = sum(h2) / len(h2) if h2 else None
+        both = p1 is not None and p2 is not None and p1 > BE and p2 > BE
+        tow, away = sum(v > 0 for v in mv), sum(v < 0 for v in mv)
+        status = 'proven' if n >= PROVEN_N and z >= PROVEN_Z and both else 'watch' if both and w / n > BE else ''
+        opener.append(dict(id=f'open_g{gmin}', lg=lg, label=f'Model side vs the opening line, {gmin}+ pts off', market='open', n=n, w=w,
+                           pct=round(100 * w / n, 1), z=round(z, 2), half1=None if p1 is None else round(100 * p1, 1), half2=None if p2 is None else round(100 * p2, 1),
+                           close_pct=round(100 * sum(c) / len(c), 1) if c else None, moved_toward=tow, moved_away=away,
+                           avg_move=round(sum(mv) / len(mv), 2), status=status, spec=None))
+out.extend(opener)
 out.sort(key=lambda r: -r['z'])
 res = {'tested': len(out), 'graded_picks': len(rows), 'split_date': str(mid), 'break_even': round(100 * BE, 2),
        'bar': f'at least {PROVEN_N} picks, a z of {PROVEN_Z} or more, and both halves of the season above break-even',
-       'proven': [r for r in out if r['status'] == 'proven'], 'rows': out}
+       'proven': [r for r in out if r['status'] == 'proven'], 'rows': out, 'opener': opener}
 path = os.path.join(D, 'situations.json')
 try:
     old = json.load(open(path)); old.pop('updated', None)
