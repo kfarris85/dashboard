@@ -20,10 +20,8 @@
   "NO|Bennedict Mathurin": "Out",
   "SAC|Keegan Murray": "Out",
   "SAC|Ben Simmons": "Out",
+  "SA|Dylan Harper": "Out",
   "SA|De'Aaron Fox": "Out",
-  "SA|Dylan Harper": "Day-To-Day",
-  "SA|Victor Wembanyama": "Day-To-Day",
-  "SA|Tobias Harris": "Out",
   "SA|Keldon Johnson": "Out",
   "SA|Jayden Quaintance": "Out"
  },
@@ -127,12 +125,19 @@
   "PHI|Dominick Barlow": "20",
   "GS|Gary Payton II": "9"
  },
- "last_trigger": 1797198558,
+ "last_trigger": 1797204852,
  "triggers": [
   {
    "at": "15:49",
    "why": [
     "SAC Keegan Murray (35 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "17:34",
+   "why": [
+    "SA Dylan Harper (29 mpg): Day-To-Day -> Out",
+    "SA Victor Wembanyama (34 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
