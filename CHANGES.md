@@ -1,3 +1,7 @@
+# Sport picker replaces the top league tabs (Dec 13, 2026)
+
+The league tabs across the top of every page are gone. On phones, the tab bar's sport button (it shows the sport you're on, e.g. NFL) opens a **Sports** sheet: every sport with live count, games left today or Off-season, plus UFC and PGA; tap one to go there, tap outside / ✕ / Esc to close. On computers the sidebar already lists the sports. Home's Today tabs are unchanged.
+
 # List / Cards switch on sport pages (Dec 13, 2026)
 
 Sport pages have a **List | Cards** switch at the right of the filter chips, like the Streak Board. List = the scoreboard rows (tap for the quick panel); Cards = the full game cards in a grid, the better fit on a computer or tablet. Remembered per device; the first visit opens in List on phones and Cards on screens 1000 px and wider. Multiview keeps its own Rows / Cards switch.

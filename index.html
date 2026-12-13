@@ -1263,6 +1263,26 @@ html.nx .nx-vw[hidden]{display:none}
 html.nx .nx-vw button{min-height:32px;padding:0 12px}
 html.nx #row2{display:flex;align-items:center;gap:8px}
 html.nx #row2 .filters{flex:1;min-width:0}
+
+/* top league tabs removed: phones use the tab bar's sport picker, desktop the sidebar */
+html.nx .nxlg{display:none!important}
+.nx-sheet{position:fixed;inset:0;z-index:80}
+.nx-sheet[hidden]{display:none}
+.nx-sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
+.nx-sh-pan{position:absolute;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:6px 14px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .22s ease}
+.nx-sheet.on .nx-sh-bg{opacity:1}.nx-sheet.on .nx-sh-pan{transform:none}
+.nx-sh-hd{position:relative;display:flex;align-items:center;justify-content:space-between;padding:12px 2px 10px}
+.nx-sh-hd h2{margin:0;font:700 18px/1.2 var(--f-display)}
+.nx-sh-hd .grab{position:absolute;top:2px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line)}
+.nx-sh-x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:15px}
+.nx-sh-gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nx-sp{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.nx-sp.on{border-color:var(--accent);background:var(--accent-soft)}
+.nx-sp .m{display:flex;flex-direction:column;gap:3px;min-width:0}
+.nx-sp b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-sp .m>span{font-size:11.5px;color:var(--muted)}
+.nx-sp em{font-style:normal}
+@media(min-width:700px){.nx-sh-pan{left:50%;right:auto;width:520px;margin-left:-260px}}
 </style>
 </head>
 <body>
@@ -1311,7 +1331,7 @@ html.nx #row2 .filters{flex:1;min-width:0}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx11';
+const BUILD='2026-12-13-nx12';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6694,7 +6714,7 @@ function nxChrome(){
   let bb=$('nxbb'); if(!bb){ bb=document.createElement('nav'); bb.id='nxbb'; bb.className='nxbb'; bb.setAttribute('aria-label','Main'); document.body.appendChild(bb); }
   const last=nxLastLg(), mvN=S.mv?S.mv.length:0;
   const bh=`<button type="button" data-l="home" aria-current="${S.league==='home'}">${NXI.home}Home</button>`
-    +`<button type="button" data-l="${last}" aria-current="${!!LEAGUES[S.league]}">${NXI.games}${esc(HLG[last]||'Games')}</button>`
+    +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.games}${esc(LEAGUES[S.league]?(HLG[S.league]||'Sports'):S.league==='ufc'?'UFC':S.league==='pga'?'PGA':(HLG[last]||'Sports'))}</button>`
     +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
     +`<a href="${SB_URL}">${NXI.streak}Streaks</a>`
     +`<button type="button" data-nxmenu="1" aria-current="false">${NXI.menu}Menu</button>`;
@@ -6977,6 +6997,24 @@ document.addEventListener('click',e=>{
   const g=S.events.find(x=>x.id===id);
   if(g&&S.nxQ.has(id)&&!S.wx[id]) loadWx(g).then(ch=>{ if(!ch){ (S.nxWxNo=S.nxWxNo||new Set()).add(id); } repaint(id); }).catch(()=>{ (S.nxWxNo=S.nxWxNo||new Set()).add(id); repaint(id); });
 });
+
+/* Dec 13 2026: the sport button in the phone tab bar opens a sport picker (the league tabs across the top are gone) */
+function nxSportSheet(open){
+  let sh=$('nxsheet');
+  if(!open){ if(sh){ sh.classList.remove('on'); setTimeout(()=>{ if(sh&&!sh.classList.contains('on')) sh.hidden=true; },200); } return; }
+  if(!sh){ sh=document.createElement('div'); sh.id='nxsheet'; sh.className='nx-sheet'; document.body.appendChild(sh); }
+  const td=S.home&&S.home.t?nxTodayGames():null;
+  const row=(l,tag,name,sub,lv)=>`<button type="button" class="nx-sp${S.league===l?' on':''}" data-l="${l}"><span class="nx-tag">${tag}</span><span class="m"><b>${esc(name)}</b><span>${lv?`<em class="nx-live">${lv} live</em> · `:''}${esc(sub)}</span></span></button>`;
+  const lgs=NX_LG.map(l=>{ const on=inSeason(l), z=td?td.filter(x=>x.lg===l):[], lv=z.filter(x=>x.g.state==='in').length, left=z.filter(x=>x.g.state!=='post').length;
+    return row(l,esc(HLG[l]||l.toUpperCase()),LEAGUES[l].label,!on?'Off-season':!td?'':z.length?`${left} of ${z.length} today`:'No games today',lv); }).join('');
+  sh.innerHTML=`<div class="nx-sh-bg" data-nxclose="1"></div><div class="nx-sh-pan" role="dialog" aria-modal="true" aria-label="Pick a sport"><div class="nx-sh-hd"><span class="grab" aria-hidden="true"></span><h2>Sports</h2><button type="button" class="nx-sh-x" data-nxclose="1" aria-label="Close">✕</button></div><div class="nx-sh-gr">${lgs}${row('ufc','UFC','UFC','Fight cards')}${row('pga','PGA','PGA Tour','Leaderboard')}</div></div>`;
+  sh.hidden=false; requestAnimationFrame(()=>sh.classList.add('on'));
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-nxsport]')){ nxSportSheet(true); return; }
+  if(e.target.closest('#nxsheet [data-nxclose]')||e.target.closest('#nxsheet [data-l]')) nxSportSheet(false);
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('nxsheet')&&!$('nxsheet').hidden) nxSportSheet(false); });
 /* Multiview: add games right from the Multiview page */
 function nxPickerHTML(){
   const xs=nxScope().filter(x=>x.g.state!=='post').sort((a,b)=>a.g.date-b.g.date);
