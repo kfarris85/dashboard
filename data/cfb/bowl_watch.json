@@ -1,5 +1,962 @@
 {
- "updated": "2026-12-12T19:06:06-06:00",
+ "updated": "2026-12-12T19:07:43-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
- "games": {}
+ "games": {
+  "401874403": {
+   "name": "IS4S Salute to Veterans Bowl",
+   "date": "2026-12-15T22:30Z",
+   "away": {
+    "id": "338",
+    "abbr": "KENN",
+    "name": "Kennesaw State Owls"
+   },
+   "home": {
+    "id": "202",
+    "abbr": "TLSA",
+    "name": "Tulsa Golden Hurricane"
+   },
+   "items": []
+  },
+  "401874404": {
+   "name": "Frisco Football Classic",
+   "date": "2026-12-16T02:00Z",
+   "away": {
+    "id": "2084",
+    "abbr": "BUFF",
+    "name": "Buffalo Bulls"
+   },
+   "home": {
+    "id": "249",
+    "abbr": "UNT",
+    "name": "North Texas Mean Green"
+   },
+   "items": [
+    {
+     "team": "UNT",
+     "kind": "injury",
+     "h": "North Texas QB Tayven Jackson out with upper-body injury",
+     "d": "2026-11-17",
+     "link": "https://www.espn.com/college-football/story/_/id/50513204/north-texas-qb-tayven-jackson-upper-body-injury"
+    }
+   ]
+  },
+  "401932016": {
+   "name": "TransPerfect San Juan Bowl",
+   "date": "2026-12-17T00:30Z",
+   "away": {
+    "id": "6",
+    "abbr": "USA",
+    "name": "South Alabama Jaguars"
+   },
+   "home": {
+    "id": "278",
+    "abbr": "FRES",
+    "name": "Fresno State Bulldogs"
+   },
+   "items": []
+  },
+  "401874405": {
+   "name": "CURE Auto Insurance Boca Raton Bowl",
+   "date": "2026-12-18T16:00Z",
+   "away": {
+    "id": "41",
+    "abbr": "CONN",
+    "name": "UConn Huskies"
+   },
+   "home": {
+    "id": "2226",
+    "abbr": "FAU",
+    "name": "Florida Atlantic Owls"
+   },
+   "items": [
+    {
+     "team": "FAU",
+     "kind": "coach",
+     "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
+    }
+   ]
+  },
+  "401874406": {
+   "name": "Union Home Mortgage Gasparilla Bowl",
+   "date": "2026-12-18T19:30Z",
+   "away": {
+    "id": "2132",
+    "abbr": "CIN",
+    "name": "Cincinnati Bearcats"
+   },
+   "home": {
+    "id": "333",
+    "abbr": "ALA",
+    "name": "Alabama Crimson Tide"
+   },
+   "items": [
+    {
+     "team": "ALA",
+     "kind": "coach",
+     "h": "Alabama hires LSU's Charlie Weis Jr. for offensive coordinator vacancy",
+     "d": "2026-12-12",
+     "link": "https://www.espn.com/college-football/story/_/id/50755445/sources-alabama-targets-lsu-charlie-weis-jr-oc-job"
+    },
+    {
+     "team": "CIN",
+     "kind": "coach",
+     "h": "Jay Hill finalizes deal to coach Cincinnati after stint as Michigan DC",
+     "d": "2026-12-03",
+     "link": "https://www.espn.com/college-football/story/_/id/50678651/sources-cincinnati-targeting-michigan-jay-hill-coach"
+    },
+    {
+     "team": "CIN",
+     "kind": "coach",
+     "h": "Cincinnati fires Scott Satterfield after 1-4 finish to 2026",
+     "d": "2026-11-29",
+     "link": "https://www.espn.com/college-football/story/_/id/50634334/cincinnati-fires-scott-satterfield-4-years-sources-say"
+    },
+    {
+     "team": "ALA",
+     "kind": "portal",
+     "h": "Sources: Alabama backup QB Austin Mack to enter transfer portal",
+     "d": "2026-12-07",
+     "link": "https://www.espn.com/college-football/story/_/id/50716588/alabama-backup-qb-austin-mack-enter-transfer-portal"
+    }
+   ]
+  },
+  "401874295": {
+   "name": "College Football Playoff First Round Game",
+   "date": "2026-12-19T01:00Z",
+   "away": {
+    "id": "84",
+    "abbr": "IU",
+    "name": "Indiana Hoosiers"
+   },
+   "home": {
+    "id": "252",
+    "abbr": "BYU",
+    "name": "BYU Cougars"
+   },
+   "items": []
+  },
+  "401874296": {
+   "name": "College Football Playoff First Round Game",
+   "date": "2026-12-19T17:00Z",
+   "away": {
+    "id": "2294",
+    "abbr": "IOWA",
+    "name": "Iowa Hawkeyes"
+   },
+   "home": {
+    "id": "2633",
+    "abbr": "TENN",
+    "name": "Tennessee Volunteers"
+   },
+   "items": [
+    {
+     "team": "TENN",
+     "kind": "injury",
+     "h": "Sources: Tennessee loses QB Faizon Brandon (knee) ahead of likely CFP berth",
+     "d": "2026-11-30",
+     "link": "https://www.espn.com/college-football/story/_/id/50645372/sources-vols-qb-brandon-season-ending-knee-surgery"
+    }
+   ]
+  },
+  "401874297": {
+   "name": "College Football Playoff First Round Game",
+   "date": "2026-12-19T20:30Z",
+   "away": {
+    "id": "68",
+    "abbr": "BOIS",
+    "name": "Boise State Broncos"
+   },
+   "home": {
+    "id": "251",
+    "abbr": "TEX",
+    "name": "Texas Longhorns"
+   },
+   "items": []
+  },
+  "401874298": {
+   "name": "College Football Playoff First Round Game",
+   "date": "2026-12-20T00:30Z",
+   "away": {
+    "id": "2641",
+    "abbr": "TTU",
+    "name": "Texas Tech Red Raiders"
+   },
+   "home": {
+    "id": "2390",
+    "abbr": "MIA",
+    "name": "Miami Hurricanes"
+   },
+   "items": [
+    {
+     "team": "MIA",
+     "kind": "coach",
+     "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
+    },
+    {
+     "team": "MIA",
+     "kind": "portal",
+     "h": "Sources: Miami OL Jackson Cantwell plans to enter transfer portal",
+     "d": "2026-12-12",
+     "link": "https://www.espn.com/college-football/story/_/id/50755922/miami-ol-jackson-cantwell-plans-enter-college-football-transfer-portal"
+    }
+   ]
+  },
+  "401874407": {
+   "name": "Myrtle Beach Bowl",
+   "date": "2026-12-21T16:00Z",
+   "away": {
+    "id": "2026",
+    "abbr": "APP",
+    "name": "App State Mountaineers"
+   },
+   "home": {
+    "id": "2393",
+    "abbr": "MTSU",
+    "name": "Middle Tennessee Blue Raiders"
+   },
+   "items": []
+  },
+  "401874408": {
+   "name": "Famous Idaho Potato Bowl",
+   "date": "2026-12-21T19:30Z",
+   "away": {
+    "id": "2711",
+    "abbr": "WMU",
+    "name": "Western Michigan Broncos"
+   },
+   "home": {
+    "id": "326",
+    "abbr": "TXST",
+    "name": "Texas State Bobcats"
+   },
+   "items": [
+    {
+     "team": "WMU",
+     "kind": "coach",
+     "h": "Maryland names Western Michigan's Lance Taylor head coach",
+     "d": "2026-12-02",
+     "link": "https://www.espn.com/college-football/story/_/id/50655789/maryland-names-western-michigan-lance-taylor-head-coach"
+    }
+   ]
+  },
+  "401874409": {
+   "name": "Sanders Grossman Law Puerto Rico Bowl",
+   "date": "2026-12-22T18:30Z",
+   "away": {
+    "id": "48",
+    "abbr": "DEL",
+    "name": "Delaware Blue Hens"
+   },
+   "home": {
+    "id": "193",
+    "abbr": "M-OH",
+    "name": "Miami (OH) RedHawks"
+   },
+   "items": []
+  },
+  "401874410": {
+   "name": "StaffDNA Cure Bowl",
+   "date": "2026-12-22T22:00Z",
+   "away": {
+    "id": "2649",
+    "abbr": "TOL",
+    "name": "Toledo Rockets"
+   },
+   "home": {
+    "id": "290",
+    "abbr": "GASO",
+    "name": "Georgia Southern Eagles"
+   },
+   "items": []
+  },
+  "401874411": {
+   "name": "Radiance Technologies Independence Bowl",
+   "date": "2026-12-23T01:30Z",
+   "away": {
+    "id": "9",
+    "abbr": "ASU",
+    "name": "Arizona State Sun Devils"
+   },
+   "home": {
+    "id": "264",
+    "abbr": "WASH",
+    "name": "Washington Huskies"
+   },
+   "items": []
+  },
+  "401874412": {
+   "name": "AWM New Orleans Bowl",
+   "date": "2026-12-23T19:00Z",
+   "away": {
+    "id": "309",
+    "abbr": "UL",
+    "name": "Louisiana Ragin' Cajuns"
+   },
+   "home": {
+    "id": "55",
+    "abbr": "JXST",
+    "name": "Jacksonville State Gamecocks"
+   },
+   "items": []
+  },
+  "401874413": {
+   "name": "Lockheed Martin Armed Forces Bowl",
+   "date": "2026-12-23T22:30Z",
+   "away": {
+    "id": "2636",
+    "abbr": "UTSA",
+    "name": "UTSA Roadrunners"
+   },
+   "home": {
+    "id": "2005",
+    "abbr": "AFA",
+    "name": "Air Force Falcons"
+   },
+   "items": [
+    {
+     "team": "UTSA",
+     "kind": "coach",
+     "h": "Baylor expected to hire UTSA's Jeff Traylor as Bears' next coach, sources say",
+     "d": "2026-11-28",
+     "link": "https://www.espn.com/college-football/story/_/id/50617811/baylor-expected-hire-utsa-coach-jeff-traylor"
+    }
+   ]
+  },
+  "401915245": {
+   "name": "San Diego County Credit Union Poinsettia Bowl",
+   "date": "2026-12-24T00:30Z",
+   "away": {
+    "id": "24",
+    "abbr": "STAN",
+    "name": "Stanford Cardinal"
+   },
+   "home": {
+    "id": "204",
+    "abbr": "ORST",
+    "name": "Oregon State Beavers"
+   },
+   "items": []
+  },
+  "401874414": {
+   "name": "Frisco Bowl",
+   "date": "2026-12-24T02:00Z",
+   "away": {
+    "id": "2335",
+    "abbr": "LIB",
+    "name": "Liberty Flames"
+   },
+   "home": {
+    "id": "167",
+    "abbr": "UNM",
+    "name": "New Mexico Lobos"
+   },
+   "items": [
+    {
+     "team": "UNM",
+     "kind": "coach",
+     "h": "New Mexico's Jason Eck reaches deal to become TCU football coach",
+     "d": "2026-12-02",
+     "link": "https://www.espn.com/college-football/story/_/id/50657243/sources-jason-eck-leaving-new-mexico-tcu-job"
+    },
+    {
+     "team": "UNM",
+     "kind": "coach",
+     "h": "TCU eyes New Mexico's Jason Eck for next coach, sources say",
+     "d": "2026-11-30",
+     "link": "https://www.espn.com/college-football/story/_/id/50646456/tcu-eyes-new-mexico-jason-eck-next-coach-sources-say"
+    },
+    {
+     "team": "UNM",
+     "kind": "portal",
+     "h": "Sources: New Mexico QB Toa Fa'avae plans to enter transfer portal",
+     "d": "2026-12-12",
+     "link": "https://www.espn.com/college-football/story/_/id/50761110/sources-new-mexico-qb-toa-faavae-plans-transfer"
+    }
+   ]
+  },
+  "401874415": {
+   "name": "Isleta New Mexico Bowl",
+   "date": "2026-12-24T19:30Z",
+   "away": {
+    "id": "2751",
+    "abbr": "WYO",
+    "name": "Wyoming Cowboys"
+   },
+   "home": {
+    "id": "2655",
+    "abbr": "TULN",
+    "name": "Tulane Green Wave"
+   },
+   "items": []
+  },
+  "401874416": {
+   "name": "Sheraton Hawaiʻi Bowl",
+   "date": "2026-12-25T00:00Z",
+   "away": {
+    "id": "21",
+    "abbr": "SDSU",
+    "name": "San Diego State Aztecs"
+   },
+   "home": {
+    "id": "2439",
+    "abbr": "UNLV",
+    "name": "UNLV Rebels"
+   },
+   "items": []
+  },
+  "401874417": {
+   "name": "Bad Boy Mowers Pinstripe Bowl",
+   "date": "2026-12-26T17:00Z",
+   "away": {
+    "id": "258",
+    "abbr": "UVA",
+    "name": "Virginia Cavaliers"
+   },
+   "home": {
+    "id": "77",
+    "abbr": "NU",
+    "name": "Northwestern Wildcats"
+   },
+   "items": [
+    {
+     "team": "NU",
+     "kind": "coach",
+     "h": "Northwestern promoting Jerry Neuheisel to offensive coordinator",
+     "d": "2026-12-07",
+     "link": "https://www.espn.com/college-football/story/_/id/50708928/northwestern-promoting-neuheisel-offensive-coordinator"
+    }
+   ]
+  },
+  "401874418": {
+   "name": "Wasabi Fenway Bowl",
+   "date": "2026-12-26T19:00Z",
+   "away": {
+    "id": "256",
+    "abbr": "JMU",
+    "name": "James Madison Dukes"
+   },
+   "home": {
+    "id": "221",
+    "abbr": "PITT",
+    "name": "Pittsburgh Panthers"
+   },
+   "items": []
+  },
+  "401874419": {
+   "name": "Duke's Mayo Bowl",
+   "date": "2026-12-26T20:30Z",
+   "away": {
+    "id": "356",
+    "abbr": "ILL",
+    "name": "Illinois Fighting Illini"
+   },
+   "home": {
+    "id": "153",
+    "abbr": "UNC",
+    "name": "North Carolina Tar Heels"
+   },
+   "items": [
+    {
+     "team": "UNC",
+     "kind": "coach",
+     "h": "UTEP names North Carolina OC Bobby Petrino next coach",
+     "d": "2026-12-07",
+     "link": "https://www.espn.com/college-football/story/_/id/50711312/sources-utep-targeting-bobby-petrino-next-coach"
+    }
+   ]
+  },
+  "401874420": {
+   "name": "68 Ventures Bowl",
+   "date": "2026-12-26T22:30Z",
+   "away": {
+    "id": "276",
+    "abbr": "MRSH",
+    "name": "Marshall Thundering Herd"
+   },
+   "home": {
+    "id": "2117",
+    "abbr": "CMU",
+    "name": "Central Michigan Chippewas"
+   },
+   "items": []
+  },
+  "401874422": {
+   "name": "Cactus Bowl",
+   "date": "2026-12-27T00:30Z",
+   "away": {
+    "id": "135",
+    "abbr": "MINN",
+    "name": "Minnesota Golden Gophers"
+   },
+   "home": {
+    "id": "2116",
+    "abbr": "UCF",
+    "name": "UCF Knights"
+   },
+   "items": [
+    {
+     "team": "MINN",
+     "kind": "coach",
+     "h": "Minnesota fires OC Greg Harbaugh Jr., ending third stint with Gophers",
+     "d": "2026-11-15",
+     "link": "https://www.espn.com/college-football/story/_/id/50491908/minnesota-fires-oc-greg-harbaugh-jr-ending-3rd-gophers-stint"
+    },
+    {
+     "team": "MINN",
+     "kind": "portal",
+     "h": "Minnesota QB Drake Lindsey planning to enter transfer portal",
+     "d": "2026-11-30",
+     "link": "https://www.espn.com/college-football/story/_/id/50646195/minnesota-qb-drake-lindsey-planning-enter-transfer-portal"
+    }
+   ]
+  },
+  "401874423": {
+   "name": "Freedom Mortgage Military Bowl",
+   "date": "2026-12-28T19:00Z",
+   "away": {
+    "id": "349",
+    "abbr": "ARMY",
+    "name": "Army Black Knights"
+   },
+   "home": {
+    "id": "259",
+    "abbr": "VT",
+    "name": "Virginia Tech Hokies"
+   },
+   "items": [
+    {
+     "team": "VT",
+     "kind": "coach",
+     "h": "Virginia Tech hires Cowboys' Scott Symons as defensive coordinator",
+     "d": "2026-12-11",
+     "link": "https://www.espn.com/college-football/story/_/id/50746060/sources-virginia-tech-hiring-cowboys-scott-symons-dc"
+    },
+    {
+     "team": "VT",
+     "kind": "coach",
+     "h": "Sources: Virginia Tech expected to fire DC Brent Pry again",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/college-football/story/_/id/50724887/virginia-tech-expected-fire-dc-brent-pry-sources-say"
+    }
+   ]
+  },
+  "401915453": {
+   "name": "The Onion Holiday Bowl",
+   "date": "2026-12-28T22:00Z",
+   "away": {
+    "id": "150",
+    "abbr": "DUKE",
+    "name": "Duke Blue Devils"
+   },
+   "home": {
+    "id": "12",
+    "abbr": "ARIZ",
+    "name": "Arizona Wildcats"
+   },
+   "items": []
+  },
+  "401874424": {
+   "name": "JLab Birmingham Bowl",
+   "date": "2026-12-29T19:00Z",
+   "away": {
+    "id": "151",
+    "abbr": "ECU",
+    "name": "East Carolina Pirates"
+   },
+   "home": {
+    "id": "2579",
+    "abbr": "SC",
+    "name": "South Carolina Gamecocks"
+   },
+   "items": [
+    {
+     "team": "SC",
+     "kind": "optout",
+     "h": "South Carolina star edge rusher Dylan Stewart declaring for NFL draft",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/nfl/story/_/id/50743012/south-carolina-star-dylan-stewart-declaring-nfl-draft"
+    },
+    {
+     "team": "ECU",
+     "kind": "coach",
+     "h": "Georgia Tech names ECU's Hankins new defensive coordinator",
+     "d": "2026-12-08",
+     "link": "https://www.espn.com/college-football/story/_/id/50722931/georgia-tech-names-ecu-hankins-new-defensive-coordinator"
+    }
+   ]
+  },
+  "401874425": {
+   "name": "Pop-Tarts Bowl",
+   "date": "2026-12-29T22:30Z",
+   "away": {
+    "id": "197",
+    "abbr": "OKST",
+    "name": "Oklahoma State Cowboys"
+   },
+   "home": {
+    "id": "228",
+    "abbr": "CLEM",
+    "name": "Clemson Tigers"
+   },
+   "items": [
+    {
+     "team": "OKST",
+     "kind": "optout",
+     "h": "Oklahoma State's Drew Mestemaker, projected QB1, declaring for NFL draft",
+     "d": "2026-12-12",
+     "link": "https://www.espn.com/nfl/story/_/id/50759288/oklahoma-state-mestemaker-projected-qb1-entering-nfl-draft"
+    },
+    {
+     "team": "CLEM",
+     "kind": "portal",
+     "h": "Source: Clemson QB Christopher Vizzina plans to transfer",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/college-football/story/_/id/50742912/source-clemson-qb-christopher-vizzina-plans-transfer"
+    }
+   ]
+  },
+  "401874426": {
+   "name": "Valero Alamo Bowl",
+   "date": "2026-12-30T02:00Z",
+   "away": {
+    "id": "248",
+    "abbr": "HOU",
+    "name": "Houston Cougars"
+   },
+   "home": {
+    "id": "2483",
+    "abbr": "ORE",
+    "name": "Oregon Ducks"
+   },
+   "items": [
+    {
+     "team": "HOU",
+     "kind": "injury",
+     "h": "Keisean Henderson leads Houston to win after QB Conner Weigman ruled out",
+     "d": "2026-11-21",
+     "link": "https://www.espn.com/college-football/story/_/id/50550966/sources-houston-qb-conner-weigman-henderson-start"
+    }
+   ]
+  },
+  "401874427": {
+   "name": "TaxSlayer Gator Bowl",
+   "date": "2026-12-30T16:30Z",
+   "away": {
+    "id": "97",
+    "abbr": "LOU",
+    "name": "Louisville Cardinals"
+   },
+   "home": {
+    "id": "2",
+    "abbr": "AUB",
+    "name": "Auburn Tigers"
+   },
+   "items": []
+  },
+  "401874428": {
+   "name": "Liberty Mutual Music City Bowl",
+   "date": "2026-12-30T20:00Z",
+   "away": {
+    "id": "213",
+    "abbr": "PSU",
+    "name": "Penn State Nittany Lions"
+   },
+   "home": {
+    "id": "96",
+    "abbr": "UK",
+    "name": "Kentucky Wildcats"
+   },
+   "items": []
+  },
+  "401874299": {
+   "name": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
+   "date": "2026-12-31T00:30Z",
+   "away": {
+    "id": "-2",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "home": {
+    "id": "254",
+    "abbr": "UTAH",
+    "name": "Utah Utes"
+   },
+   "items": []
+  },
+  "401874429": {
+   "name": "ReliaQuest Bowl",
+   "date": "2026-12-31T17:00Z",
+   "away": {
+    "id": "57",
+    "abbr": "FLA",
+    "name": "Florida Gators"
+   },
+   "home": {
+    "id": "158",
+    "abbr": "NEB",
+    "name": "Nebraska Cornhuskers"
+   },
+   "items": [
+    {
+     "team": "FLA",
+     "kind": "injury",
+     "h": "No. 20 Florida shuts down WR Vernell Brown for season-ending knee surgery",
+     "d": "2026-11-24",
+     "link": "https://www.espn.com/college-football/story/_/id/50586755/no-20-florida-shuts-wr-vernell-brown-season-ending-knee-surgery"
+    }
+   ]
+  },
+  "401874396": {
+   "name": "Old El Paso Sun Bowl",
+   "date": "2026-12-31T19:00Z",
+   "away": {
+    "id": "2567",
+    "abbr": "SMU",
+    "name": "SMU Mustangs"
+   },
+   "home": {
+    "id": "26",
+    "abbr": "UCLA",
+    "name": "UCLA Bruins"
+   },
+   "items": []
+  },
+  "401874430": {
+   "name": "Las Vegas Bowl",
+   "date": "2026-12-31T20:45Z",
+   "away": {
+    "id": "30",
+    "abbr": "USC",
+    "name": "USC Trojans"
+   },
+   "home": {
+    "id": "145",
+    "abbr": "MISS",
+    "name": "Ole Miss Rebels"
+   },
+   "items": []
+  },
+  "401874431": {
+   "name": "Kinder's Texas Bowl",
+   "date": "2027-01-01T00:30Z",
+   "away": {
+    "id": "239",
+    "abbr": "BAY",
+    "name": "Baylor Bears"
+   },
+   "home": {
+    "id": "142",
+    "abbr": "MIZ",
+    "name": "Missouri Tigers"
+   },
+   "items": [
+    {
+     "team": "BAY",
+     "kind": "optout",
+     "h": "Baylor's DJ Lagway to transfer portal; OC Jake Spavital to Arkansas, sources say",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game"
+    },
+    {
+     "team": "MIZ",
+     "kind": "optout",
+     "h": "Sources: Missouri quarterback Austin Simmons, 21, declares for NFL draft",
+     "d": "2026-12-07",
+     "link": "https://www.espn.com/college-football/story/_/id/50717033/missouri-qb-austin-simmons-declares-nfl-draft"
+    },
+    {
+     "team": "BAY",
+     "kind": "coach",
+     "h": "Baylor expected to hire UTSA's Jeff Traylor as Bears' next coach, sources say",
+     "d": "2026-11-28",
+     "link": "https://www.espn.com/college-football/story/_/id/50617811/baylor-expected-hire-utsa-coach-jeff-traylor"
+    }
+   ]
+  },
+  "401874320": {
+   "name": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
+   "date": "2027-01-01T17:00Z",
+   "away": {
+    "id": "-2",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "home": {
+    "id": "87",
+    "abbr": "ND",
+    "name": "Notre Dame Fighting Irish"
+   },
+   "items": []
+  },
+  "401874342": {
+   "name": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
+   "date": "2027-01-01T21:00Z",
+   "away": {
+    "id": "-2",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "home": {
+    "id": "61",
+    "abbr": "UGA",
+    "name": "Georgia Bulldogs"
+   },
+   "items": [
+    {
+     "team": "UGA",
+     "kind": "coach",
+     "h": "Eastern Michigan hires Georgia assistant Donté Williams as football coach",
+     "d": "2026-12-09",
+     "link": "https://www.espn.com/college-football/story/_/id/50726514/eastern-michigan-hires-georgia-assistant-donte-williams-football-coach"
+    }
+   ]
+  },
+  "401874321": {
+   "name": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
+   "date": "2027-01-02T01:00Z",
+   "away": {
+    "id": "-2",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "home": {
+    "id": "154",
+    "abbr": "WAKE",
+    "name": "Wake Forest Demon Deacons"
+   },
+   "items": []
+  },
+  "401874432": {
+   "name": "Ethos Citrus Bowl",
+   "date": "2027-01-02T17:00Z",
+   "away": {
+    "id": "201",
+    "abbr": "OU",
+    "name": "Oklahoma Sooners"
+   },
+   "home": {
+    "id": "275",
+    "abbr": "WIS",
+    "name": "Wisconsin Badgers"
+   },
+   "items": [
+    {
+     "team": "WIS",
+     "kind": "injury",
+     "h": "Wisconsin safety Matt Jung to have season-ending ankle surgery",
+     "d": "2026-11-16",
+     "link": "https://www.espn.com/college-football/story/_/id/50503973/wisconsin-safety-matt-jung-season-ending-ankle-surgery"
+    },
+    {
+     "team": "OU",
+     "kind": "coach",
+     "h": "Oklahoma promotes Witten to offensive coordinator; will still coach TEs",
+     "d": "2026-12-01",
+     "link": "https://www.espn.com/college-football/story/_/id/50648187/oklahoma-sooners-promote-witten-offensive-coordinator"
+    }
+   ]
+  },
+  "401874433": {
+   "name": "SERVPRO First Responder Bowl",
+   "date": "2027-01-02T20:30Z",
+   "away": {
+    "id": "235",
+    "abbr": "MEM",
+    "name": "Memphis Tigers"
+   },
+   "home": {
+    "id": "2348",
+    "abbr": "LT",
+    "name": "Louisiana Tech Bulldogs"
+   },
+   "items": []
+  },
+  "401923399": {
+   "name": "Snoop Dogg Arizona Bowl",
+   "date": "2027-01-02T21:30Z",
+   "away": {
+    "id": "195",
+    "abbr": "OHIO",
+    "name": "Ohio Bobcats"
+   },
+   "home": {
+    "id": "2449",
+    "abbr": "NDSU",
+    "name": "North Dakota State Bison"
+   },
+   "items": []
+  },
+  "401874395": {
+   "name": "AutoZone Liberty Bowl",
+   "date": "2027-01-03T00:30Z",
+   "away": {
+    "id": "66",
+    "abbr": "ISU",
+    "name": "Iowa State Cyclones"
+   },
+   "home": {
+    "id": "99",
+    "abbr": "LSU",
+    "name": "LSU Tigers"
+   },
+   "items": [
+    {
+     "team": "LSU",
+     "kind": "coach",
+     "h": "Alabama hires LSU's Charlie Weis Jr. for offensive coordinator vacancy",
+     "d": "2026-12-12",
+     "link": "https://www.espn.com/college-football/story/_/id/50755445/sources-alabama-targets-lsu-charlie-weis-jr-oc-job"
+    }
+   ]
+  },
+  "401874300": {
+   "name": "College Football Playoff Semifinal at the Capital One Orange Bowl",
+   "date": "2027-01-15T00:30Z",
+   "away": {
+    "id": "-2",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "home": {
+    "id": "-1",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "items": []
+  },
+  "401874301": {
+   "name": "College Football Playoff Semifinal at the Allstate Sugar Bowl",
+   "date": "2027-01-16T00:30Z",
+   "away": {
+    "id": "-2",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "home": {
+    "id": "-1",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "items": []
+  },
+  "401874322": {
+   "name": "College Football Playoff National Championship Presented by AT&T",
+   "date": "2027-01-26T00:30Z",
+   "away": {
+    "id": "-2",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "home": {
+    "id": "-1",
+    "abbr": "TBD",
+    "name": "TBD"
+   },
+   "items": []
+  }
+ }
 }
