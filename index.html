@@ -1163,6 +1163,27 @@ html.nx .game.nx-row{border-radius:14px}
 .nr-r b{font-size:13px;color:var(--nx-sky);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nr-r b.win{color:var(--good)}.nr-r b.loss{color:var(--bad)}
 .nr-r span{font-size:11.5px;color:var(--muted)}
+.nr-r.two{width:128px;padding-left:10px;gap:8px}
+.nr-ln{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.nr-ln b{flex:0 1 auto;min-width:0;font-size:12.5px}
+.nr-ln i{flex:none;font:700 9px/1 var(--f-body);letter-spacing:.06em;color:var(--muted);font-style:normal}
+.nr-ln i+b{color:var(--ink)}
+.nr-ln em{flex:none;font:600 10.5px/1 var(--f-mono);font-style:normal;color:var(--muted)}
+.nr-ln em.hi{color:var(--accent)}
+.nr-ln .good{color:var(--good);font-weight:700}.nr-ln .bad{color:var(--bad);font-weight:700}
+.nx-row.ml2 .nr-main{gap:10px}.nx-row.ml2 .nr-l{width:52px}
+.nr-ml{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.ml-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ml-h span{font:600 9.5px/1.2 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ml-h em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.ml-r{display:flex;align-items:center;gap:8px}
+.ml-r>b:first-child{width:34px;flex:none;font-size:11.5px}
+.ml-r>b:nth-child(3){width:36px;flex:none;text-align:right;font-size:13px}
+.ml-r em{width:36px;flex:none;text-align:right;font-style:normal;font-size:11px;color:var(--muted)}
+.ml-bar{flex:1;position:relative;height:10px;border-radius:5px;background:var(--line)}
+.ml-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.ml-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.nr-ml p{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink)}.nr-ml p.mu{font-size:11.5px;color:var(--muted)}
 .nr-q{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
 .nr-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .nr-chips>div{background:var(--bg);border-radius:9px;padding:8px 9px;min-width:0}
@@ -1251,6 +1272,13 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 .tl-m{font:600 10.5px/1.2 var(--f-mono);opacity:.85}
 .tl-k{font:700 14px/1.2 var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-c{font:700 20px/1 var(--f-mono);margin-top:auto}
+.tl-w{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:auto}.tl-w .tl-c{margin-top:0}
+.tl-v{padding:2px 4px;border-radius:4px;background:rgba(10,15,28,.55);color:#E8EDF5;font:700 10px/1.2 var(--f-mono);white-space:nowrap}.tl-v.hi{color:#FCD34D}
+.td-mode{display:flex;align-items:center;gap:10px}.td-mode>span{font-size:12px;color:var(--muted);flex:none}
+.td-mode>div{flex:1;max-width:260px;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px}
+.td-mode button{flex:1;min-height:36px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:600 13px var(--f-body);cursor:pointer}
+.td-mode button[aria-pressed="true"]{background:var(--accent);color:#0A0F1C}
+html.nx[data-theme="light"] .td-mode button[aria-pressed="true"]{color:#FFFFFF}@media (prefers-color-scheme:light){html.nx[data-theme="auto"] .td-mode button[aria-pressed="true"]{color:#FFFFFF}}
 .tl-s{display:flex;justify-content:space-between;font:700 14px/1.2 var(--f-mono)}
 .tl-p{margin-top:auto;font:700 11px/1.2 var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .td-more{align-self:flex-start;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px var(--f-body);cursor:pointer}
@@ -1352,7 +1380,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx14';
+const BUILD='2026-12-13-nx15';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6755,6 +6783,29 @@ function nxMove(lg,g,p){
 const nxAbbrPick=(sp,g)=>{ const m=/^(.*?)\s*([+\-\u2212]?\d+(?:\.\d+)?)\s*$/.exec(String(sp)); if(!m) return sp; const sd=sideOf(m[1],g); const t=sd?g[sd]:null; return (t&&t.abbr?t.abbr:m[1])+' '+m[2]; };
 /* Dec 13 2026: color scale for the model's cover %: red (worst) to green (best); break-even 52.4% is where it turns amber */
 const nxHeat=c=>{ c=parseFloat(c); if(isNaN(c)) return ''; const k=c<50?0:c<52.4?1:c<55?2:c<60?3:c<65?4:5; return `<span class="nx-heat h${k}" title="Model's chance to cover. Break-even is 52.4%; spreads have hit 50.9% overall.">${Math.round(c)}%</span>`; };
+/* Dec 13 2026: moneyline beside the cover % (Kyle approved the mockup). The model's OWN win % (pm) for the team it
+   favors, next to Vegas's no-vig % (vegas). Since Dec 12 the site's "win %" follows Vegas (model_eval), so the model's
+   number is shown as a projection, not an edge. Colors: <50, 50-55, 55-60, 60-70, 70-80, 80+. */
+const nxWk=w=>w<50?0:w<55?1:w<60?2:w<70?3:w<80?4:5;
+const NX_FILL=['#F87171','#FB923C','#FBBF24','#A3E635','#4ADE80','#22C55E'];
+const nxHeatW=w=>`<span class="nx-heat h${nxWk(w)}" title="Model's chance to win (moneyline)">${Math.round(w)}%</span>`;
+function nxML(g,p){
+  if(!p||!p.pick) return null; const sd=sideOf(p.pick,g); if(!sd) return null;
+  const n=v=>v!=null&&v!==''&&!isNaN(+v)?+v:null, m=n(p.pm)!=null?n(p.pm):n(p.win); if(m==null) return null;
+  const v=n(p.vegas), t=g[sd], o=sd==='home'?g.away:g.home;
+  return {sd,ab:t.abbr||t.short||'',o:o.abbr||o.short||'',m,v,d:v==null?null:Math.round(m-v)};
+}
+function nxMLBox(g,p,lg){
+  const L=nxML(g,p); if(!L) return '';
+  const row=(t,m,v)=>`<div class="ml-r"><b class="mono">${esc(t)}</b><span class="ml-bar"><i style="width:${Math.max(0,Math.min(100,m))}%;background:${NX_FILL[nxWk(m)]}"></i>${v!=null?`<u style="left:${Math.max(0,Math.min(100,v))}%"></u>`:''}</span><b class="mono">${Math.round(m)}%</b>${v!=null?`<em class="mono">V ${Math.round(v)}</em>`:''}</div>`;
+  const sum=L.v==null?`Model gives ${L.ab} ${Math.round(L.m)}% to win. No Vegas moneyline yet.`
+    :L.d>=1?`Model gives ${L.ab} ${Math.round(L.m)}%, ${L.d} points higher than Vegas (${Math.round(L.v)}%).`
+    :L.d<=-1?`Model gives ${L.ab} ${Math.round(L.m)}%, ${-L.d} points lower than Vegas (${Math.round(L.v)}%).`
+    :`Model and Vegas agree: ${L.ab} ${Math.round(L.m)}%.`;
+  const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg];
+  const rec=e&&e.n>=10&&e.acc_model!=null?`Last ${e.n} ${esc(LEAGUES[lg]?LEAGUES[lg].label:lg.toUpperCase())} games: the model picked ${e.acc_model}% of winners, Vegas ${e.acc_market}%. ${e.logloss_model<=e.logloss_market?'The model’s % was the more accurate of the two.':'Vegas’s % was the more accurate of the two. No proven moneyline edge yet.'}`:'';
+  return `<div class="nr-ml"><div class="ml-h"><span>Moneyline · win %</span><em>bar = model${L.v!=null?' · line = Vegas':''}</em></div>${row(L.ab,L.m,L.v)}${row(L.o,100-L.m,L.v==null?null:100-L.v)}<p>${esc(sum)}</p>${rec?`<p class="mu">${rec}</p>`:''}</div>`;
+}
 const nxFav=(lg,g)=>isFav(lg,g.home)||isFav(lg,g.away);
 /* Home */
 function nxScope(){
@@ -6828,19 +6879,23 @@ function nxSec(title,sub,body,more){ return body?`<section class="nx-card"><div 
    before kickoff, score + covering while live, score + ✓/✗ at the final. Tap = open that game's row on its sport page. */
 const NX_RAMP=['#9F1239','#B4441A','#A16207','#65770F','#2F7D32','#22C55E'];
 const nxHk=c=>{ c=parseFloat(c); return isNaN(c)?-1:c<50?0:c<52.4?1:c<55?2:c<60?3:c<65?4:5; };
-S.nxTodayLg=S.nxTodayLg||'all'; S.nxTodayMore=S.nxTodayMore||{};
+S.nxTodayLg=S.nxTodayLg||'all'; S.nxTodayMore=S.nxTodayMore||{}; S.nxTdMode=S.nxTdMode||store.get('nxtdm')||'cover';   // Dec 13: Cover % / Win % switch
 function nxTodayGames(){
   const today=ymd(new Date());
   return homeGames().filter(x=>LEAGUES[x.lg]&&(ymd(x.g.date)===today||x.g.state==='in'));
 }
 function nxTile(x){
-  const {lg,g,p}=x, k=p&&p.cover?nxHk(p.cover):-1, pre=g.state==='pre', live=g.state==='in';
+  const {lg,g,p}=x, W=S.nxTdMode==='win', ml=W?nxML(g,p):null, k=W?(ml?nxWk(ml.m):-1):(p&&p.cover?nxHk(p.cover):-1), pre=g.state==='pre', live=g.state==='in';
   const as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), r=p&&sc?grade(g,p):{};
   const bg=k<0?'var(--panel2)':NX_RAMP[k], fg=k===5?'#0A0F1C':k<0?'var(--ink)':'#FFFFFF';
   const A=esc(g.away.abbr||g.away.short||''), H=esc(g.home.abbr||g.home.short||'');
   const pk=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):p&&p.pick?esc(p.pick):'No pick yet';
   const badge=live?esc(liveClock(g)):g.state==='post'?'Final':esc(nxTime(g.date).replace(/\s?[AP]M$/i,''));
   const res=live?(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'=':''):(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'push':'');
+  if(W){ const mk=ml?esc(ml.ab):(p&&p.pick?esc(p.pick):'No pick yet'), su=r.su==='win'?'✓':r.su==='loss'?'✗':r.su==='push'?'=':'';
+    const wb=sc?`<span class="tl-s"><span>${A}</span><b>${esc(g.away.score)}</b></span><span class="tl-s"><span>${H}</span><b>${esc(g.home.score)}</b></span><span class="tl-p">ML ${mk} ${su}</span>`
+      :`<span class="tl-m">${A} @ ${H}</span><span class="tl-k">${mk}</span>${ml?`<span class="tl-w"><span class="tl-c">${Math.round(ml.m)}%</span>${ml.v!=null?`<span class="tl-v${ml.d>=5?' hi':''}">V ${Math.round(ml.v)}</span>`:''}</span>`:''}`;
+    return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${ml?`, model gives ${esc(ml.ab)} ${Math.round(ml.m)} percent to win${ml.v!=null?', Vegas '+Math.round(ml.v):''}`:''}"><span class="tl-h"><span>${sc?'':esc(HLG[lg]||'')}</span><span class="tl-b">${badge}</span></span>${wb}</button>`; }
   const body=sc?`<span class="tl-s"><span>${A}</span><b>${esc(g.away.score)}</b></span><span class="tl-s"><span>${H}</span><b>${esc(g.home.score)}</b></span><span class="tl-p">${pk} ${res}</span>`
     :`<span class="tl-m">${A} @ ${H}</span><span class="tl-k">${pk}</span>${p&&p.cover?`<span class="tl-c">${Math.round(p.cover)}%</span>`:''}`;
   return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${p&&p.spreadPick?', pick '+esc(p.spreadPick)+(p.cover?' '+Math.round(p.cover)+' percent':''):''}"><span class="tl-h"><span>${sc?'':esc(HLG[lg]||'')}</span><span class="tl-b">${badge}</span></span>${body}</button>`;
@@ -6850,21 +6905,24 @@ function nxTodayHTML(){
   if(!all.length) return `<section class="nx-today"><div class="nx-sh"><h2>Today</h2></div><div class="nx-empty">No games today in the sports that are in season.</div></section>`;
   const lgs=NX_LG.filter(l=>all.some(x=>x.lg===l)); if(S.nxTodayLg!=='all'&&!lgs.includes(S.nxTodayLg)) S.nxTodayLg='all';
   const xs=S.nxTodayLg==='all'?all:all.filter(x=>x.lg===S.nxTodayLg);
-  const live=xs.filter(x=>x.g.state==='in').length, nxt=xs.filter(x=>x.g.state==='pre').sort((a,b)=>a.g.date-b.g.date)[0], hot=xs.filter(x=>x.g.state!=='post'&&x.p&&x.p.cover>=60).length;
-  const chips=`<div class="td-chips"><div><b>${xs.length}</b><span>game${xs.length===1?'':'s'}</span></div><div class="${live?'lv':''}"><b>${live}</b><span>live</span></div><div><b>${nxt?esc(nxTime(nxt.g.date).replace(/\s?[AP]M$/i,'')):'—'}</b><span>next kickoff</span></div><div><b class="hot">${hot}</b><span>picks 60%+</span></div></div>`;
+  const W=S.nxTdMode==='win', mlOf=x=>{ const m=nxML(x.g,x.p); return m?m.m:0; };
+  const live=xs.filter(x=>x.g.state==='in').length, nxt=xs.filter(x=>x.g.state==='pre').sort((a,b)=>a.g.date-b.g.date)[0], hot=xs.filter(x=>x.g.state!=='post'&&(W?mlOf(x)>=70:x.p&&x.p.cover>=60)).length;
+  const chips=`<div class="td-chips"><div><b>${xs.length}</b><span>game${xs.length===1?'':'s'}</span></div><div class="${live?'lv':''}"><b>${live}</b><span>live</span></div><div><b>${nxt?esc(nxTime(nxt.g.date).replace(/\s?[AP]M$/i,'')):'—'}</b><span>next kickoff</span></div><div><b class="hot">${hot}</b><span>${W?'win 70%+':'picks 60%+'}</span></div></div>`;
   const tabs=`<div class="td-tabs" role="tablist">${['all',...lgs].map(l=>{ const n=l==='all'?all.length:all.filter(x=>x.lg===l).length, nop=l!=='all'&&!all.some(x=>x.lg===l&&x.p); return `<button type="button" role="tab" data-nxtd="${l}" aria-selected="${S.nxTodayLg===l}">${l==='all'?'All':esc(LEAGUES[l].label)} <span>${nop?'picks later':n}</span></button>`; }).join('')}</div>`;
-  const legend=`<div class="td-leg"><span>Cover %</span><i>${NX_RAMP.map(c=>`<b style="background:${c}"></b>`).join('')}</i><span>&lt;50 → 65+</span></div>`;
-  const byC=(a,b)=>(b.p&&b.p.cover||0)-(a.p&&a.p.cover||0)||a.g.date-b.g.date;
+  const mode=`<div class="td-mode" role="group" aria-label="Color tiles by"><span>Color by</span><div><button type="button" data-nxtdm="cover" aria-pressed="${!W}">Cover %</button><button type="button" data-nxtdm="win" aria-pressed="${W}">Win %</button></div></div>`;
+  const legend=`<div class="td-leg"><span>${W?'Win %':'Cover %'}</span><i>${NX_RAMP.map(c=>`<b style="background:${c}"></b>`).join('')}</i><span>&lt;50 → ${W?'80+':'65+'}</span></div>`;
+  const byC=W?(a,b)=>mlOf(b)-mlOf(a)||a.g.date-b.g.date:(a,b)=>(b.p&&b.p.cover||0)-(a.p&&a.p.cover||0)||a.g.date-b.g.date;
   const mine=xs.filter(x=>nxFav(x.lg,x.g)), rest=xs.filter(x=>!mine.includes(x));   // Multiview games have their own section at the top of Home
   const win=x=>{ const h=x.g.date.getHours(); return h<12?0:h<15?1:h<18?2:3; }, WN=['Before noon','Noon to 3 PM','3 to 6 PM','Night'];
   const grp=(id,label,z,cls)=>{ if(!z.length) return ''; const lv=z.filter(x=>x.g.state==='in').length, more=S.nxTodayMore[id], cap=12, show=more?z:z.slice(0,cap);
     return `<div class="td-g"><div class="td-gh"><b class="${cls||''}${lv?' lv':''}">${label}${lv?` · ${lv} live`:''}</b><span>${z.length} game${z.length===1?'':'s'}</span></div><div class="td-grid">${show.map(nxTile).join('')}</div>${z.length>cap?`<button type="button" class="td-more" data-nxtdmore="${id}">${more?'Show fewer':`Show all ${z.length}`}</button>`:''}</div>`; };
   let h=grp('mine','★ Your games',mine.sort(byC),'mine');
   for(let w=0;w<4;w++) h+=grp('w'+w+S.nxTodayLg,WN[w],rest.filter(x=>win(x)===w).sort(byC));
-  return `<section class="nx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2><span class="s">${esc(new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))}</span></div>${chips}${tabs}${legend}${h}<p class="nx-mu" style="font-size:11.5px">Colors show the model’s own cover %, not a proven edge. Tap a game to open it.</p></section>`;
+  return `<section class="nx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2><span class="s">${esc(new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))}</span></div>${chips}${tabs}${mode}${legend}${h}<p class="nx-mu" style="font-size:11.5px">${W?'Win %: the model’s own chance for the team it favors. V = Vegas’s no-vig %, yellow when the model is 5+ points higher. Not a proven edge.':'Colors show the model’s own cover %, not a proven edge.'} Tap a game to open it.</p></section>`;
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-nxtd],[data-nxtdmore],[data-nxtile]'); if(!t) return;
+  const t=e.target.closest('[data-nxtd],[data-nxtdmore],[data-nxtile],[data-nxtdm]'); if(!t) return;
+  if(t.dataset.nxtdm){ S.nxTdMode=t.dataset.nxtdm; store.set('nxtdm',S.nxTdMode); renderHome(); return; }
   if(t.dataset.nxtd){ S.nxTodayLg=t.dataset.nxtd; renderHome(); return; }
   if(t.dataset.nxtdmore){ const k=t.dataset.nxtdmore; S.nxTodayMore[k]=!S.nxTodayMore[k]; renderHome(); return; }
   const [lg,id,d]=t.dataset.nxtile.split('|');
@@ -6939,12 +6997,14 @@ function nxRowCard(g){
   const st=g.state==='in'?`<span class="nr-st lv">${esc(liveClock(g))}</span><span class="nr-sub">live</span>`:g.state==='post'?`<span class="nr-st">${esc(g.detail||'Final')}</span><span class="nr-sub">${esc(g.date.toLocaleDateString([], {weekday:'short'}))}</span>`:`<span class="nr-st">${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</span><span class="nr-sub">${p&&p.proj?'proj':esc(nxDay(g.date).trim())}</span>`;
   const val=(t,side)=>{ if(sc) return esc(t.score); if(pre&&p&&p.proj) return `<span class="pj">${esc(side==='away'?p.proj[0]:p.proj[1])}</span>`; return ''; };
   const tr=(t,side,me,op)=>`<span class="nr-t${sc&&me<op?' lo':''}"><span class="ab">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="nm">${t.rank&&t.rank<=25?`<span class="rk">${t.rank}</span>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?' <span class="fv">★</span>':''}</span><span class="sc mono">${val(t,side)}</span></span>`;
-  let pk='', ps='';
+  let pk='', ps='', two='';
+  const ml=nxML(g,p), mlSt=()=>!ml?'':pre?nxHeatW(ml.m)+(ml.v!=null?`<em class="${ml.d>=5?'hi':''}">V${Math.round(ml.v)}</em>`:''):g.state==='in'?`<span>${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}</span>`:(r.su==='win'?'<span class="good">✓</span>':r.su==='loss'?'<span class="bad">✗</span>':'');
   if(p&&p.spreadPick){ pk=esc(nxAbbrPick(p.spreadPick,g)); const mv=nxMoveVal(lg,g,p);
     if(g.state==='post') { pk+=r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''; ps=r.ats==='win'?'covered':r.ats==='loss'?'missed':r.ats==='push'?'push':''; }
     else if(g.state==='in') ps=r.ats==='win'?'covering':r.ats==='loss'?'not covering':'even';
-    else ps=(p.cover?nxHeat(p.cover):'')+(mv&&mv.to&&mv.d>=1?` · ↗ ${mv.d.toFixed(1).replace(/\.0$/,'')}`:''); }
-  else if(p&&p.pick){ pk=esc(p.pick); ps=p.win?`${Math.round(p.win)}% to win`:''; }
+    else ps=(p.cover?nxHeat(p.cover):'')+(mv&&mv.to&&mv.d>=1?(ml?`<em>↗${mv.d.toFixed(1).replace(/\.0$/,'')}</em>`:` · ↗ ${mv.d.toFixed(1).replace(/\.0$/,'')}`):'');
+    if(ml) two=`<span class="nr-ln"><i>ML</i><b class="mono">${esc(ml.ab)}</b>${mlSt()}</span>`; }
+  else if(p&&p.pick){ pk=esc(ml?ml.ab:p.pick); ps=ml?mlSt():(p.win?`${Math.round(p.win)}% to win`:''); if(ml) two='ml1'; }
   else { pk='—'; ps='no pick'; }
   const pc=g.state==='post'?(r.ats==='win'?'win':r.ats==='loss'?'loss':''):'';
   let quick='';
@@ -6953,9 +7013,9 @@ function nxRowCard(g){
     const why=p&&p.why?String(p.why).split(/(?<=\.)\s+/).slice(0,2).join(' '):'';
     quick=`<div class="nr-q"><div class="nr-chips"><div><span>Line</span><b>${esc(line)}</b></div><div><span>Total${p&&p.fTotal?' · model '+esc(p.fTotal):''}</span><b>${tot}</b></div><div><span>Model</span><b class="cf ${esc(p&&p.conf||'')}">${esc(p&&p.conf||'—')}</b></div></div>
     <div class="nr-wx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>${esc(w.t)}</b><span>${esc(w.s)}</span>${w.adj?`<span>${esc(w.adj)}</span>`:''}</div></div>
-    ${why?`<p class="nr-why">${esc(why)}</p>`:''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
+    ${nxMLBox(g,p,lg)}${why?`<p class="nr-why">${esc(why)}</p>`:''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
     ${nxToolsHTML(g,p)}<div class="nr-act"><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button><button class="nx-btn pri" type="button" data-more="${g.id}">Full details ›</button></div></div>`; }
-  return `<article class="game nx-row s-${g.state}${q?' nr-open':''}" data-id="${g.id}"><button class="nr-main" type="button" data-nxq="${g.id}" aria-expanded="${q}"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span><span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span></button>${quick}</article>`;
+  return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-nxq="${g.id}" aria-expanded="${q}"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span></span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
 }
 /* Dec 13 2026: Line check and Game sim inside each game's quick panel, set up for that game
    (same math as the Line check and Game sim pages: normal margin/total, LC_SD spreads, 10,000 sims). */

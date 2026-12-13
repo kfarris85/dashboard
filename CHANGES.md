@@ -1,3 +1,9 @@
+# Moneyline beside the cover % (Dec 13, 2026)
+
+Game rows (List view) now have two lines on the right: the spread pick with its cover % chip, and **ML**: the team the model favors, the model's own win % (red → green: <50, 50–55, 55–60, 60–70, 70–80, 80+) and **V** = Vegas's no-vig % (amber when the model is 5+ points higher). Live it says ahead / behind / tied; at the final ✓ / ✗. Moneyline-only sports (college football etc.) show the ML line alone. Tapping a row adds a **Moneyline · win %** box: both teams, bar = model, tick = Vegas, one plain sentence on the gap, and the league's record from model_eval.json (last N games: winners picked by the model vs Vegas, and which % was more accurate; "No proven moneyline edge yet" when Vegas was). The model's % is `pm`; the site's own "win %" still follows Vegas since Dec 12.
+
+Home's Today grid has a **Color by: Cover % / Win %** switch (remembered). Win % mode colors and sorts tiles by the model's win %, shows the team and a V badge, and the "picks 60%+" chip becomes "win 70%+".
+
 # My Multiview leads Home (Dec 13, 2026)
 
 The featured "closest game" card (and its props box) is gone from Home. **My Multiview** now sits at the very top: each Multiview game as a card (live first) with sport, kickoff or live clock, teams with score or faded projection, the model's spread pick with its cover-% color, and covering / not covering while live, ✓ covered / ✗ missed at the final. Tap a card to open that game; ✕ removes it; "Open →" goes to Multiview. With nothing picked it shows an "+ Add games" button that opens the Multiview game picker. Multiview games no longer repeat in Today's ★ Your games (that group is My teams only). Live Today tiles now show just ✓ or ✗ (the word "now" was getting cut off).
