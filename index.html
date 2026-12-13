@@ -1283,6 +1283,27 @@ html.nx .nxlg{display:none!important}
 .nx-sp .m>span{font-size:11.5px;color:var(--muted)}
 .nx-sp em{font-style:normal}
 @media(min-width:700px){.nx-sh-pan{left:50%;right:auto;width:520px;margin-left:-260px}}
+
+/* My Multiview on Home */
+.nx-mymv{display:flex;flex-direction:column;gap:8px}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+.mm-c{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+.mm-c.s-in{box-shadow:inset 3px 0 0 var(--live)}
+.mm-c.s-post{opacity:.85}
+.mm-main{display:flex;flex-direction:column;gap:7px;width:100%;padding:12px 44px 12px 14px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mm-h{display:flex;justify-content:space-between;gap:8px;font:600 11.5px/1.2 var(--f-body);color:var(--muted)}
+.mm-h>span:first-child{font-family:var(--f-mono);font-weight:700}
+.mm-t{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600}
+.mm-t img{width:22px;height:22px;object-fit:contain}
+.mm-t .ab{width:22px;font:600 10px/1 var(--f-mono);color:var(--muted)}
+.mm-t .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-t .sc{font:700 17px/1 var(--f-mono)}
+.mm-t .pj{opacity:.55;font-weight:500;font-size:14px}
+.mm-t.lo{color:var(--muted)}
+.mm-p{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:7px;border-top:1px solid var(--line);font-size:13px}
+.mm-p b{font-family:var(--f-mono);color:var(--nx-sky)}
+.mm-r{font:600 12px/1 var(--f-body)}.mm-r.w{color:var(--good)}.mm-r.l{color:var(--bad)}
+.mm-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1331,7 +1352,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx13';
+const BUILD='2026-12-13-nx14';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6819,7 +6840,7 @@ function nxTile(x){
   const A=esc(g.away.abbr||g.away.short||''), H=esc(g.home.abbr||g.home.short||'');
   const pk=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):p&&p.pick?esc(p.pick):'No pick yet';
   const badge=live?esc(liveClock(g)):g.state==='post'?'Final':esc(nxTime(g.date).replace(/\s?[AP]M$/i,''));
-  const res=live?(r.ats==='win'?'✓ now':r.ats==='loss'?'✗ now':r.ats==='push'?'= now':''):(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'push':'');
+  const res=live?(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'=':''):(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'push':'');
   const body=sc?`<span class="tl-s"><span>${A}</span><b>${esc(g.away.score)}</b></span><span class="tl-s"><span>${H}</span><b>${esc(g.home.score)}</b></span><span class="tl-p">${pk} ${res}</span>`
     :`<span class="tl-m">${A} @ ${H}</span><span class="tl-k">${pk}</span>${p&&p.cover?`<span class="tl-c">${Math.round(p.cover)}%</span>`:''}`;
   return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${p&&p.spreadPick?', pick '+esc(p.spreadPick)+(p.cover?' '+Math.round(p.cover)+' percent':''):''}"><span class="tl-h"><span>${sc?'':esc(HLG[lg]||'')}</span><span class="tl-b">${badge}</span></span>${body}</button>`;
@@ -6834,7 +6855,7 @@ function nxTodayHTML(){
   const tabs=`<div class="td-tabs" role="tablist">${['all',...lgs].map(l=>{ const n=l==='all'?all.length:all.filter(x=>x.lg===l).length, nop=l!=='all'&&!all.some(x=>x.lg===l&&x.p); return `<button type="button" role="tab" data-nxtd="${l}" aria-selected="${S.nxTodayLg===l}">${l==='all'?'All':esc(LEAGUES[l].label)} <span>${nop?'picks later':n}</span></button>`; }).join('')}</div>`;
   const legend=`<div class="td-leg"><span>Cover %</span><i>${NX_RAMP.map(c=>`<b style="background:${c}"></b>`).join('')}</i><span>&lt;50 → 65+</span></div>`;
   const byC=(a,b)=>(b.p&&b.p.cover||0)-(a.p&&a.p.cover||0)||a.g.date-b.g.date;
-  const mine=xs.filter(x=>nxFav(x.lg,x.g)||mvHas(x.lg,x.g.id)), rest=xs.filter(x=>!mine.includes(x));
+  const mine=xs.filter(x=>nxFav(x.lg,x.g)), rest=xs.filter(x=>!mine.includes(x));   // Multiview games have their own section at the top of Home
   const win=x=>{ const h=x.g.date.getHours(); return h<12?0:h<15?1:h<18?2:3; }, WN=['Before noon','Noon to 3 PM','3 to 6 PM','Night'];
   const grp=(id,label,z,cls)=>{ if(!z.length) return ''; const lv=z.filter(x=>x.g.state==='in').length, more=S.nxTodayMore[id], cap=12, show=more?z:z.slice(0,cap);
     return `<div class="td-g"><div class="td-gh"><b class="${cls||''}${lv?' lv':''}">${label}${lv?` · ${lv} live`:''}</b><span>${z.length} game${z.length===1?'':'s'}</span></div><div class="td-grid">${show.map(nxTile).join('')}</div>${z.length>cap?`<button type="button" class="td-more" data-nxtdmore="${id}">${more?'Show fewer':`Show all ${z.length}`}</button>`:''}</div>`; };
@@ -6850,13 +6871,34 @@ document.addEventListener('click',e=>{
   S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.seasontype=null; S.weekNum=null;
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set(); S.nxQ=new Set([id]); S.pendingScroll=id; render(); openView();
 });
+
+/* Dec 13 2026: "My Multiview" leads Home (replaces the closest/featured game). Each game: sport + status, teams with
+   score (or projection), the model's spread pick with its cover-% color and ✓/✗ (covering now while live). */
+function nxMyMV(){
+  const mv=S.mv||[];
+  const items=mv.map(x=>{ const g=(S.home.ev[x.lg]||[]).find(e=>e.id===x.id)||S.mvEv[x.lg+'|'+x.id]; return g?{lg:x.lg,g,p:findPick(g,x.lg)}:null; });
+  const key=mv.map(x=>x.lg+x.id).join(',');
+  if(items.some(i=>!i)&&S.nxMvTried!==key){ S.nxMvTried=key; loadMV(true).then(()=>{ if(S.league==='home') renderHome(); }); }
+  const hd=`<div class="nx-sh"><h2>My Multiview</h2><span class="s">${mv.length?`${mv.length} game${mv.length===1?'':'s'}`:''}</span><button class="go" type="button" data-l="mv">Open →</button></div>`;
+  if(!mv.length) return `<section class="nx-mymv">${hd}<div class="nx-empty">No games picked yet. Add the games you want to follow and they’ll sit here at the top.<div style="margin-top:10px"><button class="nx-btn pri" type="button" data-nxaddmv="1">+ Add games</button></div></div></section>`;
+  const ord=x=>x?(x.g.state==='in'?0:x.g.state==='pre'?1:2):3;
+  const cards=items.map((x,i)=>x||{missing:mv[i]}).sort((a,b)=>ord(a.g?a:null)-ord(b.g?b:null)||((a.g&&b.g)?a.g.date-b.g.date:0)).map(x=>{
+    if(x.missing) return `<div class="mm-c"><div class="mm-h"><span>${esc(HLG[x.missing.lg]||'')}</span><span>Loading…</span></div></div>`;
+    const {lg,g,p}=x, pre=g.state==='pre', as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), r=p&&sc?grade(g,p):{};
+    const tm=(t,side,me,op)=>`<div class="mm-t${sc&&me<op?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:`<span class="ab">${esc(t.abbr||'')}</span>`}<span class="nm">${esc(t.short||t.name||t.abbr||'')}</span><b class="sc">${sc?esc(t.score):pre&&p&&p.proj?`<span class="pj">${esc(side==='away'?p.proj[0]:p.proj[1])}</span>`:''}</b></div>`;
+    const st=g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
+    const res=g.state==='in'?(r.ats==='win'?'<span class="mm-r w">covering</span>':r.ats==='loss'?'<span class="mm-r l">not covering</span>':''):g.state==='post'?(r.ats==='win'?'<span class="mm-r w">✓ covered</span>':r.ats==='loss'?'<span class="mm-r l">✗ missed</span>':''):'';
+    return `<div class="mm-c s-${g.state}"><button type="button" class="mm-main" data-nxtile="${lg}|${g.id}|${ymd(g.date)}"><div class="mm-h"><span>${esc(HLG[lg]||'')}</span><span>${st}</span></div>${tm(g.away,'away',as,hs)}${tm(g.home,'home',hs,as)}<div class="mm-p">${p&&p.spreadPick?`<b>${esc(nxAbbrPick(p.spreadPick,g))}</b>${p.cover&&g.state!=='post'?nxHeat(p.cover):''}${res}`:'<span class="nx-mu" style="margin:0">No model pick</span>'}</div></button><button type="button" class="mm-x" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-label="Remove from Multiview">✕</button></div>`; }).join('');
+  return `<section class="nx-mymv" aria-label="My Multiview">${hd}<div class="mm-grid">${cards}</div></section>`;
+}
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
 /* Home: highlights only. Every game lives on its sport's page. */
 function nxHomeTop(){
   if(!S.nxSbReq){ S.nxSbReq=true; loadStreakTop().then(()=>{ if(S.league==='home'&&S.sbTop.data) renderHome(); }); }
   const xs=nxScope(), f=nxFeatured(xs);
   const live=xs.filter(x=>x.g.state==='in').sort((a,b)=>a.g.date-b.g.date);
   const mine=xs.filter(x=>nxFav(x.lg,x.g)).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
-  let h=nxTodayHTML()+`<div class="nx-top">${nxFeatHTML(f)}${nxSideHTML(f)}</div>`;
+  let h=nxMyMV()+nxTodayHTML();   // Dec 13 2026: My Multiview on top, the featured/closest game is gone
   let cols='';
   /* My teams now lead the Today grid (★ Your games) */
   const plays=todaysPlays(xs).sort((a,b)=>a.t-b.t);

@@ -1,3 +1,7 @@
+# My Multiview leads Home (Dec 13, 2026)
+
+The featured "closest game" card (and its props box) is gone from Home. **My Multiview** now sits at the very top: each Multiview game as a card (live first) with sport, kickoff or live clock, teams with score or faded projection, the model's spread pick with its cover-% color, and covering / not covering while live, ✓ covered / ✗ missed at the final. Tap a card to open that game; ✕ removes it; "Open →" goes to Multiview. With nothing picked it shows an "+ Add games" button that opens the Multiview game picker. Multiview games no longer repeat in Today's ★ Your games (that group is My teams only). Live Today tiles now show just ✓ or ✗ (the word "now" was getting cut off).
+
 # Update bar moved to the top (Dec 13, 2026)
 
 The "New version … tap to update" bar now sits at the top of the screen on both sites (it could hide behind the phone tab bar at the bottom).
