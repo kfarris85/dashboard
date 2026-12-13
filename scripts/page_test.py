@@ -123,10 +123,11 @@ with sync_playwright() as p:
     pg.route("https://site.api.espn.com/**", espn)
     pg.route("https://sports.core.api.espn.com/**", espn)
     pg.goto(GC + ("&" if "?" in GC else "?") + "t=" + str(int(time.time())))
-    pg.wait_for_selector(".hm-sports", timeout=60000)
+    # Dec 13 2026: the new design (html.nx) builds Home in #nxh with <section>s; the classic one uses .hm-sports/.hm-sec.
+    pg.wait_for_selector("#nxh section, .hm-sports", timeout=60000)
     pg.wait_for_timeout(6000)
     check(not errs, "Game Center Home loads without errors" + (f": {errs[0]}" if errs else ""))
-    check(pg.locator(".hm-sec").count() > 0, "Home shows its sections")
+    check(pg.locator("#nxh section, .hm-sec").count() > 0, "Home shows its sections")
 
     def open_view(l):
         pg.evaluate("l=>{ const b=document.querySelector('[data-l=\"'+l+'\"]'); if(b) b.click(); }", l)
@@ -148,7 +149,15 @@ with sync_playwright() as p:
             check(cards > 0 or n == 0, f"{lg.upper()} page shows {cards} game cards (ESPN lists {n})")
         if cards:   # open the first card's details: the panel most of the page's code runs in
             errs.clear()
-            pg.locator("article.game button.more").first.click()
+            # classic cards: a "Details" button; new scoreboard rows: tap the row for the quick panel, then "Full details"
+            first = pg.locator("article.game").first
+            if first.locator("button.more").count():
+                first.locator("button.more").first.click()
+            else:
+                first.locator("[data-nxq]").first.click()
+                pg.wait_for_timeout(1200)
+                if first.locator("[data-more]").count():
+                    first.locator("[data-more]").first.click()
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
     for view, name in (("hist", "Track record"), ("ufc", "UFC"), ("parlay", "Parlay builder")):
