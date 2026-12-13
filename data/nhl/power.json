@@ -1,26 +1,26 @@
 {
-"asof": "2026-12-12",
-"through": "2026-12-11",
+"asof": "2026-12-13",
+"through": "2026-12-12",
 "teams": {
 "ANA": {
-"rank": 21,
-"net": -0.14
+"rank": 23,
+"net": -0.17
 },
 "BOS": {
 "rank": 22,
 "net": -0.16
 },
 "BUF": {
-"rank": 16,
-"net": 0.0
+"rank": 15,
+"net": 0.03
 },
 "CAR": {
 "rank": 1,
 "net": 1.27
 },
 "CBJ": {
-"rank": 20,
-"net": -0.12
+"rank": 19,
+"net": -0.11
 },
 "CGY": {
 "rank": 30,
@@ -28,107 +28,107 @@
 },
 "CHI": {
 "rank": 31,
-"net": -0.83
+"net": -0.84
 },
 "COL": {
 "rank": 2,
-"net": 0.81
+"net": 0.76
 },
 "DAL": {
 "rank": 10,
-"net": 0.29
+"net": 0.31
 },
 "DET": {
-"rank": 23,
-"net": -0.16
+"rank": 21,
+"net": -0.12
 },
 "EDM": {
 "rank": 12,
-"net": 0.12
+"net": 0.14
 },
 "FLA": {
 "rank": 11,
-"net": 0.19
+"net": 0.14
 },
 "LAK": {
-"rank": 14,
-"net": 0.06
+"rank": 16,
+"net": 0.0
 },
 "MIN": {
-"rank": 7,
-"net": 0.3
+"rank": 8,
+"net": 0.32
 },
 "MTL": {
 "rank": 13,
-"net": 0.08
+"net": 0.07
 },
 "NJD": {
 "rank": 3,
-"net": 0.64
+"net": 0.65
 },
 "NSH": {
 "rank": 18,
-"net": -0.04
+"net": -0.05
 },
 "NYI": {
 "rank": 26,
-"net": -0.26
+"net": -0.27
 },
 "NYR": {
-"rank": 25,
-"net": -0.21
+"rank": 24,
+"net": -0.2
 },
 "OTT": {
 "rank": 4,
-"net": 0.5
+"net": 0.48
 },
 "PHI": {
 "rank": 17,
 "net": -0.01
 },
 "PIT": {
-"rank": 15,
-"net": 0.05
+"rank": 14,
+"net": 0.07
 },
 "SEA": {
 "rank": 29,
-"net": -0.74
+"net": -0.73
 },
 "SJS": {
 "rank": 28,
-"net": -0.61
+"net": -0.62
 },
 "STL": {
-"rank": 19,
-"net": -0.09
+"rank": 20,
+"net": -0.11
 },
 "TBL": {
 "rank": 6,
-"net": 0.44
+"net": 0.41
 },
 "TOR": {
 "rank": 27,
-"net": -0.41
+"net": -0.4
 },
 "UTA": {
-"rank": 8,
-"net": 0.3
+"rank": 9,
+"net": 0.31
 },
 "VAN": {
 "rank": 32,
-"net": -1.08
+"net": -1.03
 },
 "VGK": {
 "rank": 5,
-"net": 0.46
+"net": 0.45
 },
 "WPG": {
-"rank": 24,
-"net": -0.18
+"rank": 25,
+"net": -0.21
 },
 "WSH": {
-"rank": 9,
-"net": 0.29
+"rank": 7,
+"net": 0.36
 }
 }
 }
