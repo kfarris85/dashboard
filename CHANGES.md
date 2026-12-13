@@ -1,3 +1,7 @@
+# New design preview, round 3: game rows (Dec 13, 2026)
+
+Kyle picked option A from the card mockups. With the new design on (`?new=1`), every sport page shows each game as a scoreboard row: time or live clock, both teams with score (faded projection before kickoff), and the model's spread pick with cover % (✓/✗ once final, covering/not covering while live). Tap a row for the quick panel: line, total with model number, model confidence, **weather** (kickoff-hour forecast or live conditions, "Indoors" for domes and indoor sports, plus the wind adjustment when the model applied one), the first lines of the model's reasoning, injury/weather alerts, + Multiview and Full details. Full details opens the full card with its tabs; Hide details goes back to the row. Classic design unchanged.
+
 # NBA news-triggered re-price + ESPN blend test: Dec 13, 2026
 
 1. **NBA re-price on news:** every 15-minute Live Lines run (3:20 PM CT to the last tip) compares tonight's injury statuses with the last check. When a rotation player (20+ minutes a game over his last 10) is ruled out, upgraded or drops off the list, it starts the NBA Model with run=late, force=true right away instead of waiting for 5:47 PM. Display only (data/nba/late/), the 3 PM picks stay graded, at most one re-price every 20 minutes, and phone alerts only for flips not already sent. The 5:47 PM run still happens. State: data/nba/news_state.json.
