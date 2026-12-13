@@ -1,3 +1,7 @@
+# Arena looks like ESPN's Gamecast (Dec 13, 2026)
+
+Kyle's reference: ESPN Gamecast. Arena now has the game strip on top, then a big scoreboard (logos, full names, records, scores, timeout dots, who has the ball, the line score by quarter / period / inning, TV), a **Current drive** card with the field in perspective (light turf in light mode, slate in dark; end zones in team colors with the team name, goal posts, yard numbers underneath, the down & distance on the field, the drive drawn play by play), the last play with ESPN's win %, **Play-by-play** with Scoring plays / All plays (football, hockey, soccer, baseball), and **Game leaders** (passing / rushing / receiving; points / rebounds / assists; goals / assists / points; soccer's top three). No player photos: a team-colored jersey number stands in. Model picks, win % line and drive / sport stats sit in the side column on a computer and below on a phone.
+
 # Line check and Simulate game in Cards view (Dec 13, 2026)
 
 Cards view now has the same Line check / Simulate game switch as List view, right above Details, set up for that game.
