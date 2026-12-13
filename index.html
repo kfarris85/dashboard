@@ -1255,6 +1255,14 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 .tl-p{margin-top:auto;font:700 11px/1.2 var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .td-more{align-self:flex-start;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px var(--f-body);cursor:pointer}
 @media(min-width:700px){.td-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+
+/* List / Cards switch */
+.nx-vw{display:none}
+html.nx .nx-vw{display:flex;flex:none;margin:0 0 0 auto;align-self:center}
+html.nx .nx-vw[hidden]{display:none}
+html.nx .nx-vw button{min-height:32px;padding:0 12px}
+html.nx #row2{display:flex;align-items:center;gap:8px}
+html.nx #row2 .filters{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -1303,7 +1311,7 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx10';
+const BUILD='2026-12-13-nx11';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -1703,7 +1711,7 @@ function render(){
   { const fc=document.querySelector('[data-f="fav"]'); if(fc) fc.hidden=!Object.keys(S.fav||{}).length; if(S.league==='cfb'||S.league==='home'||S.league==='stars') loadBowl(); }
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
-  if(NX) nxChrome();
+  if(NX){ nxChrome(); nxViewToggle(); }
   setCurLbl();
   const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status'||S.league==='bets';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
@@ -6951,7 +6959,17 @@ document.addEventListener('input',e=>{
   if(t.dataset&&t.dataset.nxsim){ S.nxSimAdj[t.dataset.nxsim]=+t.value; clearTimeout(S.nxSimT); S.nxSimT=setTimeout(()=>repaint(t.dataset.nxsim),120); }
 });
 const cardClassic=card;
-card=function(g){ return NX&&!S.open.has(g.id)?nxRowCard(g):cardClassic(g); };
+/* Dec 13 2026: List / Cards switch on sport pages (like the Streak Board). Remembered per device; first visit = List on phones, Cards on wider screens. */
+S.nxView=store.get('nxview')||(innerWidth>=1000?'cards':'list');
+card=function(g){ return NX&&S.nxView!=='cards'&&!S.open.has(g.id)?nxRowCard(g):cardClassic(g); };
+function nxViewToggle(){
+  const row=$('row2'); if(!row) return;
+  let v=$('nxview'); if(!v){ v=document.createElement('div'); v.id='nxview'; v.className='nx-seg nx-vw'; v.setAttribute('role','group'); v.setAttribute('aria-label','View'); row.appendChild(v); }
+  v.hidden=!(LEAGUES[S.league]&&S.league!=='ufc'&&S.league!=='pga');
+  const h=[['list','List'],['cards','Cards']].map(([k,l])=>`<button type="button" data-nxview="${k}" aria-pressed="${S.nxView===k}">${l}</button>`).join('');
+  if(v.__h!==h){ v.innerHTML=h; v.__h=h; }
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-nxview]'); if(!t) return; S.nxView=t.dataset.nxview; store.set('nxview',S.nxView); render(); });
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-nxq]'); if(!t) return;
   const id=t.dataset.nxq; if(S.nxQ.has(id)) S.nxQ.delete(id); else S.nxQ.add(id);

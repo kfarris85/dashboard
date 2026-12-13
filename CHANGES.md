@@ -1,3 +1,7 @@
+# List / Cards switch on sport pages (Dec 13, 2026)
+
+Sport pages have a **List | Cards** switch at the right of the filter chips, like the Streak Board. List = the scoreboard rows (tap for the quick panel); Cards = the full game cards in a grid, the better fit on a computer or tablet. Remembered per device; the first visit opens in List on phones and Cards on screens 1000 px and wider. Multiview keeps its own Rows / Cards switch.
+
 # Home "Today" grid + red-to-green colors (Dec 13, 2026)
 
 1. **Today grid on Home** (from the approved mockup): summary chips (games, live, next kickoff, picks 60%+), sport tabs (All + each sport with games today; "picks later" until its picks post), ★ Your games first (My teams + Multiview), then tiles by kickoff window (Before noon, Noon to 3 PM, 3 to 6 PM, Night), highest cover % first, 12 per window with "Show all". Tiles: pick + cover % before kickoff; score, clock and ✓/✗ now while live (white edge, red clock); final score with ✓/✗ after. Tap a tile to open that game's row (quick panel) on its sport page. Replaces the Live now strip, the Sports tiles and the My teams card; featured game, Today's plays, line moves and props stay below.
