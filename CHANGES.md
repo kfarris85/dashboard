@@ -1,3 +1,7 @@
+# Update bar moved to the top (Dec 13, 2026)
+
+The "New version … tap to update" bar now sits at the top of the screen on both sites (it could hide behind the phone tab bar at the bottom).
+
 # Sport picker replaces the top league tabs (Dec 13, 2026)
 
 The league tabs across the top of every page are gone. On phones, the tab bar's sport button (it shows the sport you're on, e.g. NFL) opens a **Sports** sheet: every sport with live count, games left today or Off-season, plus UFC and PGA; tap one to go there, tap outside / ✕ / Esc to close. On computers the sidebar already lists the sports. Home's Today tabs are unchanged.
