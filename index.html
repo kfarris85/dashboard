@@ -1181,14 +1181,14 @@ html.nx .game.nx-row{border-radius:14px}
 
 /* cover % temperature scale */
 .nx-heat{font:700 11.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;display:inline-block}
-.nx-heat.h0{color:#7FB2FF;background:rgba(92,157,255,.14)}
-.nx-heat.h1{color:#A9B5CA;background:rgba(140,154,179,.14)}
-.nx-heat.h2{color:#F2D45C;background:rgba(242,212,92,.14)}
-.nx-heat.h3{color:#F5A524;background:rgba(245,165,36,.16)}
-.nx-heat.h4{color:#FF7A45;background:rgba(255,122,69,.17)}
-.nx-heat.h5{color:#FF4D4D;background:rgba(255,77,77,.18)}
-html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"] .nx-heat.h1{color:#566173}html.nx[data-theme="light"] .nx-heat.h2{color:#7A6000}html.nx[data-theme="light"] .nx-heat.h3{color:#B45309}html.nx[data-theme="light"] .nx-heat.h4{color:#C2410C}html.nx[data-theme="light"] .nx-heat.h5{color:#C62828}
-@media (prefers-color-scheme:light){html.nx[data-theme="auto"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="auto"] .nx-heat.h1{color:#566173}html.nx[data-theme="auto"] .nx-heat.h2{color:#7A6000}html.nx[data-theme="auto"] .nx-heat.h3{color:#B45309}html.nx[data-theme="auto"] .nx-heat.h4{color:#C2410C}html.nx[data-theme="auto"] .nx-heat.h5{color:#C62828}}
+.nx-heat.h0{color:#4D8DFF;background:rgba(77,141,255,.15)}
+.nx-heat.h1{color:#5BB6E8;background:rgba(91,182,232,.15)}
+.nx-heat.h2{color:#3CC7C2;background:rgba(60,199,194,.15)}
+.nx-heat.h3{color:#3DD6A0;background:rgba(61,214,160,.15)}
+.nx-heat.h4{color:#4ADE80;background:rgba(74,222,128,.16)}
+.nx-heat.h5{color:#0A0F1C;background:#4ADE80}
+html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"] .nx-heat.h1{color:#1777B5}html.nx[data-theme="light"] .nx-heat.h2{color:#0E7F7A}html.nx[data-theme="light"] .nx-heat.h3{color:#0F7A57}html.nx[data-theme="light"] .nx-heat.h4{color:#15803D}html.nx[data-theme="light"] .nx-heat.h5{color:#FFFFFF;background:#15803D}
+@media (prefers-color-scheme:light){html.nx[data-theme="auto"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="auto"] .nx-heat.h1{color:#1777B5}html.nx[data-theme="auto"] .nx-heat.h2{color:#0E7F7A}html.nx[data-theme="auto"] .nx-heat.h3{color:#0F7A57}html.nx[data-theme="auto"] .nx-heat.h4{color:#15803D}html.nx[data-theme="auto"] .nx-heat.h5{color:#FFFFFF;background:#15803D}}
 .nr-r span .nx-heat{font-size:11px}
 .nx-stats small .nx-heat{font-size:11px;padding:2px 5px}
 .nr-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.nr-leg .nx-heat{font-size:10.5px;padding:2px 5px}.nr-leg em{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px}
@@ -1240,7 +1240,7 @@ html.nx[data-theme="light"] .nx-heat.h0{color:#1F5BFF}html.nx[data-theme="light"
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx6';
+const BUILD='2026-12-13-nx7';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6641,7 +6641,7 @@ function nxMove(lg,g,p){
   return `<span class="nx-mv ${to?'to':'away'}${to&&lg==='cbb'&&Math.abs(d)>=2?' hot':''}" title="Spread moved ${n} since it opened (${a>0?'+':''}${a} → ${b>0?'+':''}${b}, home)">${to?'↗':'↘'} ${n} ${to?'toward':'away from'} model</span>`;
 }
 const nxAbbrPick=(sp,g)=>{ const m=/^(.*?)\s*([+\-\u2212]?\d+(?:\.\d+)?)\s*$/.exec(String(sp)); if(!m) return sp; const sd=sideOf(m[1],g); const t=sd?g[sd]:null; return (t&&t.abbr?t.abbr:m[1])+' '+m[2]; };
-/* Dec 13 2026: temperature scale for the model's cover %: blue below 50, grey to break-even (52.4), then yellow > amber > orange > red */
+/* Dec 13 2026: color scale for the model's cover %: blue (worst) to green (best); break-even 52.4% is where it turns teal */
 const nxHeat=c=>{ c=parseFloat(c); if(isNaN(c)) return ''; const k=c<50?0:c<52.4?1:c<55?2:c<60?3:c<65?4:5; return `<span class="nx-heat h${k}" title="Model's chance to cover. Break-even is 52.4%; spreads have hit 50.9% overall.">${Math.round(c)}%</span>`; };
 const nxFav=(lg,g)=>isFav(lg,g.home)||isFav(lg,g.away);
 /* Home */
