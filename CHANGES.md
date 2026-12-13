@@ -1,3 +1,7 @@
+# Arena in the phone bottom bar (Dec 13, 2026)
+
+The phone bar is now Home · sport · Multiview · **Arena** (red count of live football games) · Streaks · Menu.
+
 # Arena: watch football live on a field (Dec 13, 2026)
 
 New **Arena** page (menu, under Multiview; "▶ Arena · N live" on Home's Today header while football is live; **▶ Arena** in a live or final NFL/college game's quick panel). Pick an NFL or college football game from the strip (live first, then today's kickoffs, then recent finals) and see:

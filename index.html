@@ -1448,7 +1448,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx16';
+const BUILD='2026-12-13-nx17';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -6831,10 +6831,11 @@ function nxChrome(){
   const h=b('home','Home')+NX_LG.filter(inSeason).map(k=>b(k,esc(LEAGUES[k].label))).join('')+b('ufc','UFC')+b('pga','PGA');
   if(strip.__h!==h){ strip.innerHTML=h; strip.__h=h; }
   let bb=$('nxbb'); if(!bb){ bb=document.createElement('nav'); bb.id='nxbb'; bb.className='nxbb'; bb.setAttribute('aria-label','Main'); document.body.appendChild(bb); }
-  const last=nxLastLg(), mvN=S.mv?S.mv.length:0;
+  const last=nxLastLg(), mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);   // Dec 13: Arena in the phone bar
   const bh=`<button type="button" data-l="home" aria-current="${S.league==='home'}">${NXI.home}Home</button>`
     +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.games}${esc(LEAGUES[S.league]?(HLG[S.league]||'Sports'):S.league==='ufc'?'UFC':S.league==='pga'?'PGA':(HLG[last]||'Sports'))}</button>`
     +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
+    +`<button type="button" data-l="arena" aria-current="${S.league==='arena'}">${NXI.arena}Arena${arN?`<span class="nx-n lv">${arN}</span>`:''}</button>`
     +`<a href="${SB_URL}">${NXI.streak}Streaks</a>`
     +`<button type="button" data-nxmenu="1" aria-current="false">${NXI.menu}Menu</button>`;
   if(bb.__h!==bh){ bb.innerHTML=bh; bb.__h=bh; }
