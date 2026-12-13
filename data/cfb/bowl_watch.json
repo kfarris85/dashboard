@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:07:43-06:00",
+ "updated": "2026-12-13T10:33:14-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874403": {
@@ -234,6 +234,13 @@
     "name": "Texas State Bobcats"
    },
    "items": [
+    {
+     "team": "WMU",
+     "kind": "coach",
+     "h": "Western Michigan hires ex-Notre Dame, LSU coach Brian Kelly",
+     "d": "2026-12-13",
+     "link": "https://www.espn.com/college-football/story/_/id/50762876/brian-kelly-agrees-deal-coach-western-michigan"
+    },
     {
      "team": "WMU",
      "kind": "coach",
@@ -873,7 +880,15 @@
     "abbr": "LT",
     "name": "Louisiana Tech Bulldogs"
    },
-   "items": []
+   "items": [
+    {
+     "team": "LT",
+     "kind": "portal",
+     "h": "Louisiana Tech QB Blake Baker entering portal after coach leaves for New Mexico",
+     "d": "2026-12-12",
+     "link": "https://www.espn.com/college-football/story/_/id/50762202/louisiana-tech-qb-blake-baker-entering-transfer-portal"
+    }
+   ]
   },
   "401923399": {
    "name": "Snoop Dogg Arizona Bowl",
