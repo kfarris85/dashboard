@@ -1,0 +1,155 @@
+# Sports prediction playbook
+
+Dec 12, 2026 · @Kyle Farris
+
+The rulebook every model run (NFL, NBA, MLB, NCAAF, NCAAB, NHL, soccer, UFC) should load before pricing a slate. Built from research papers, pro-bettor interviews and podcasts, and the standard modeling books. Rules first, then sport by sport, then the reading list.
+
+## 1. The ten rules
+
+1. **The market is the baseline, not the enemy.** Start from the closing line's implied probability and move off it only for a specific, nameable reason. Rufus Peabody (pro bettor, Massey-Peabody ratings) found the best NFL blend was 45% his model, 55% market. Our models should blend too, not override.
+2. **Grade on CLV, not wins.** Win/loss over a season is mostly noise. Beating the closing number is the fastest honest read on whether a model has an edge. Keep CLV as the #1 metric in the monthly review.
+3. **Calibration beats accuracy.** A model that says 70% must win about 70% of the time. Picking winners is easy (favorites win); pricing them right is the job. Track Brier score and log loss vs. the market's own Brier score, plus 10-bin calibration charts.
+4. **Edge must clear the cost.** Book vig or Kalshi fees come off the top (see Section 2). No ★ unless edge clears cost plus a buffer.
+5. **Size with fractional Kelly.** Full Kelly assumes your probabilities are exact; they never are, so it over-bets. Use 1/4 to 1/2 Kelly, capped per play.
+6. **Regress everything.** Small samples lie. Blend current-season numbers with priors (last season, roster continuity) and shrink extreme ratings toward average.
+7. **Signal vs. noise.** Signal: opponent-adjusted efficiency, injuries to key players, schedule strength, ERA estimators, xG. Noise: raw points/yards averages, W/L in small samples, raw ERA, hot/cold streaks.
+8. **No leakage in backtests.** Only use data that existed before first pitch/kickoff. Split by time (train on older seasons, test on newer), never randomly. Starting lineups and closing lines are not known at morning run time.
+9. **Don't double count.** Rest, travel, home field and injuries are already in the line. Only adjust where you have information or a better number than the market.
+10. **Timing is part of the edge.** Most value appears between open and close (injury news, lineup/goalie confirmation, weather). Log the price we would have bet and the close every time.
+
+## 2. Kalshi-specific rules
+
+The dashboard shows Kalshi prices while ★ picks are based on Vegas, so both costs matter.
+
+- **Taker fee** = 0.07 × contracts × P × (1 − P), rounded up to the cent. Peaks at 1.75¢ per contract at a 50¢ price. Maker (resting) orders pay 0.0175 instead, a quarter of the taker rate.
+- **Breakeven win rate (taker):**
+
+| Price | Fee / contract | Need to win |
+| --- | --- | --- |
+| 20¢ | 1.1¢ | 21.1% |
+| 30¢ | 1.5¢ | 31.5% |
+| 50¢ | 1.75¢ | 51.75% |
+| 70¢ | 1.5¢ | 71.5% |
+| 85¢ | 0.9¢ | 85.9% |
+
+- **Favorite-longshot bias:** research on 300,000+ Kalshi contracts found cheap contracts win less often than their price implies, and expensive ones win more often. Rule: demand a bigger model edge on any ★ underdog priced under \~25¢ on Kalshi.
+- Kalshi prices sharpen as game time approaches, so CLV against Kalshi's close is a valid grade.
+- Use limit (maker) orders when not in a hurry; it cuts fees by 75%.
+
+## 3. Sport by sport
+
+### NFL
+
+- **Home field:** worth roughly 1.5 to 2 points now, down from the old 2.6 to 2.8. Don't use 3.
+- **Key numbers:** about 15% of games land on exactly 3 and about 9% on 7; then 6, 10, 14. A half-point onto or off 3 or 7 is worth real money; a half-point between 4 and 5 is not. Price spreads off a margin distribution, not a normal curve.
+- **Ratings:** opponent-adjusted EPA/play (offense and defense, pass weighted over rush), with a QB career prior. QB is the single biggest injury adjustment.
+- **Rest/bye:** bye-week edge mostly disappeared after 2011; don't add a flat bonus.
+- **Ignore:** points-per-game and yardage averages.
+
+### NBA
+
+- **Ratings:** opponent-adjusted net rating per 100 possessions, plus pace for totals.
+- **Back-to-backs:** worth about 1 to 2 points; teams win about 44% on the second night vs. 51% normally. The market already prices it, so only use it when combined with confirmed rest/injury news.
+- **The real edge:** player availability. Model each game off the expected lineup (on/off or player impact ratings), re-run when injury reports drop.
+- **Home court:** about 2 to 2.5 points; re-estimate each season.
+
+### MLB
+
+- **Starting pitcher:** use SIERA, xFIP or xERA, not ERA. Flag a regression candidate when ERA minus SIERA is 1.0 or more.
+- **Bullpen:** rate by xFIP and account for recent usage (tired pens).
+- **Lineups:** wRC+ vs. pitcher handedness; re-price when lineups post.
+- **Weather (totals):** temperature and wind direction matter, park-specific. A 15 mph wind blowing out at Wrigley raises home runs by over 50%, but under 10% in San Francisco. Openers already include forecast weather, so the edge is in late forecast changes.
+- **Home field:** smallest of the four major sports.
+
+### College football
+
+- **Preseason priors matter even in the portal era:** last season's rating + returning production + recruiting/transfer talent. Teams in the top 10 of returning production improved by about a win on average.
+- **Ratings:** tempo- and opponent-adjusted efficiency (SP+ style), not résumé.
+- **Blend:** lean heavily on the prior early, then shift weight to current-season data as games accumulate (rule of thumb: mostly current-season by midseason).
+- Key numbers 3 and 7 apply here too, but less sharply than the NFL.
+
+### College basketball
+
+- **Ratings:** adjusted efficiency margin (points per 100 possessions) gives the spread; adjusted tempo drives totals.
+- **Home court:** about 3 points historically; varies by venue.
+- **Caveat:** KenPom effectively sets the market, so a KenPom copy has no edge. Edge comes from injuries, travel/altitude and early-season small-sample overreactions.
+
+### NHL
+
+- **Ratings:** 5v5 expected-goals share (xGF%) for skaters.
+- **Goalies:** goals saved above expected (GSAx). Confirm the starter before pricing; a backup swap is often the biggest single move of the day.
+- Hockey is low-scoring and random, so expect small edges and long losing stretches even when right.
+
+### Soccer (EPL, MLS)
+
+- **Model:** Poisson or Dixon-Coles goal model built on xG-based attack/defense ratings, with a separate home-advantage term.
+- Price the draw explicitly (three-way market).
+- Bookmaker prices have historically beaten basic Poisson/Dixon-Coles models, so treat the model as a check on the market, not a replacement.
+
+### UFC
+
+- The betting favorite wins about two-thirds of fights; the best academic model beat that by only a point or two out of sample.
+- Use the market as the prior; adjust only for specific info (short-notice replacements, bad weight cuts, style matchups).
+- Small stakes; cards change late.
+
+### PGA
+
+- Not researched yet. Next pass: strokes-gained models and course fit.
+
+## 4. Monthly model review checklist
+
+- CLV by sport (avg cents or % vs. close), and share of bets beating the close.
+- Calibration chart (10 bins) and Brier score vs. the market's Brier score.
+- ★ pick ROI, with sample size shown; no conclusions under \~200 bets.
+- Any input that changed sign or blew up (data feed errors, stale injuries).
+- Re-estimate home field and key-number frequencies each season.
+
+## 5. Reading and listening list
+
+**Books**
+
+- *The Logic of Sports Betting* (Ed Miller and Matthew Davidow): how books make lines; strongest on NFL and NBA markets. Start here.
+- *Mathletics* (Wayne Winston): the math of ratings and probabilities across sports.
+- *Conquering Risk* (Elihu Feustel and George Howard): worked models for MLB, NFL, NCAAF and WNBA.
+- *Trading Bases* (Joe Peta): baseball betting as a portfolio.
+- *The Book* (Tango, Lichtman and Dolphin): baseball run values and matchups.
+- *Basketball on Paper* (Dean Oliver): the four factors and possession-based ratings.
+- *Weighing the Odds in Sports Betting* (King Yao): pricing, key numbers and alternate lines.
+
+**Podcasts and interviews**
+
+- *Bet the Process* (Jeff Ma and Rufus Peabody): weekly, model-driven.
+- *The Risk Takers Podcast* (John Shilling and SportsProjections): modeling and market making.
+- *Circles Off*: Rufus Peabody on golf models; Rob Pizzola episode on modeling questions.
+- *SumerSports Show* ep. 92: Rufus Peabody on regressing to the market.
+- *Wharton Moneyball*: prediction markets and sports betting analytics.
+
+**Papers**
+
+- Uhrín et al. (2021), *Optimal sports betting strategies in practice*: fractional Kelly holds up best.
+- Bürgi, Deng and Whelan, *Makers and Takers: the economics of the Kalshi prediction market*.
+- Dixon and Coles (1997): the standard soccer goal model.
+
+## Sources
+
+- [Rotowire: Q&A with Rufus Peabody](https://www.rotowire.com/football/article.php?id=40172)
+- [Footballguys: closing line value](https://www.footballguys.com/article/2026-odds-and-ends-week06)
+- [Fox Sports: NFL home-field advantage](https://foxsports.com/stories/nfl/nfl-home-field-advantage-gambling)
+- [DeucesCracked: NFL margins 1999–2025](https://www.deucescracked.com/blog/nfl-margin-of-victory-data-1999-2025)
+- [arXiv: rest differential in the NFL](https://www.arxiv.org/pdf/2408.10867)
+- [Uhrín et al., arXiv 2107.08827](https://arxiv.org/abs/2107.08827v1)
+- [Kalshi fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf)
+- [OddsShopper: Kalshi fees](https://www.oddsshopper.com/articles/prediction-markets/kalshi-fees)
+- [VoxEU: economics of Kalshi](https://cepr.org/index%2Ephp/voxeu/columns/economics-kalshi-prediction-market)
+- [inpredictable: NBA rest](https://www.inpredictable.com/2012/02/nba-home-court-advantage-and-rest.html?m=0)
+- [Back-to-backs 2026-27](https://www.hawaiitribune-herald.com/syndicated/surviving-the-schedule-how-back-to-back-games-will-hurt-or-help-nba-teams-in-2026-27)
+- [Action Network: back-to-backs are priced in](https://www.actionnetwork.com/nba/moore-dont-be-fooled-by-blindly-fading-teams-on-back-to-backs)
+- [Action Network: weather and baseball](https://www.actionnetwork.com/mlb/feeling-the-heat-how-the-weather-affects-baseball)
+- [NBC Sports: SIERA](https://www.nbcsports.com/fantasy/baseball/news/starting-pitcher-breakouts-for-fantasy-baseball-2025-reid-detmers-and-david-festa-could-be-value-picks)
+- [ESPN: 2026 SP+ rankings](https://www.espn.com/college-football/story/_/id/48306284/2026-college-football-sp+-rankings-138-fbs-teams)
+- [ESPN: returning production 2026](https://www.espn.com/college-football/story/_/id/48259759/college-football-returning-production-2026-notre-dame-texas)
+- [SI: KenPom as market maker](https://www.si.com/betting/2025-ncaa-tournament-betting-preview-using-kenpom-to-find-historical-national-championship-contenders-01jk6mvtjwn4)
+- [BetMGM: college basketball model](https://sports.betmgm.com/en/blog/ncaab/college-basketball-win-probability-model-methodology-formula-bm31/)
+- [theScore: GSAx and win value](https://thescore.com/nhl/news/2866089)
+- [Aalborg thesis: Poisson/Dixon-Coles vs bookmakers](https://fr.slideshare.net/RasmusBangOlesen/assessingthenumberofgoalsinsoccermatches-67774892)
+- [CMU: UFC random-effects model](https://www.stat.cmu.edu/capstoneresearch/460files_s25/team11.pdf)
