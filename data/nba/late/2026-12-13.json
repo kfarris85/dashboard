@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-13",
+ "updated": "2026-12-13 15:49",
+ "by": "news",
+ "notes": [
+  "official report 04:45PM ET"
+ ],
+ "games": {
+  "401910100": {
+   "winner": "DET",
+   "win": 55.0,
+   "proj": [
+    108,
+    107
+   ],
+   "spread_pick": "DET -1.5",
+   "why": "DET lineup +1.7 pts; DET team form +1.9; home court +2.1; Cade Cunningham (DET) out; Jalen Duren (DET) out; Johnny Furphy (IND) out; Tyrese Haliburton (IND) out",
+   "was": {
+    "winner": "DET",
+    "win": 55.0
+   },
+   "moved": 0.0
+  },
+  "401910101": {
+   "winner": "HOU",
+   "win": 77.0,
+   "proj": [
+    118,
+    109
+   ],
+   "spread_pick": "CHI +10.5",
+   "why": "HOU lineup +6.0 pts; HOU team form +4.4; home court +2.1; Norman Powell (CHI) out; Caleb Wilson (CHI) out",
+   "was": {
+    "winner": "HOU",
+    "win": 77.0
+   },
+   "moved": 0.0
+  },
+  "401910102": {
+   "winner": "SA",
+   "win": 83.0,
+   "proj": [
+    104,
+    116
+   ],
+   "spread_pick": "SA -6.5",
+   "why": "SA lineup +5.9 pts; SA team form +3.7; home court +2.1; Bradley Beal (LAC) out; Jordan Miller (LAC) out; De'Aaron Fox (SA) out; Keldon Johnson (SA) out; Dylan Harper (SA) 50% to play; Tobias Harris (SA) 50% to play; Victor Wembanyama (SA) 50% to play",
+   "was": {
+    "winner": "SA",
+    "win": 83.0
+   },
+   "moved": 0.0
+  },
+  "401910103": {
+   "winner": "NO",
+   "win": 56.0,
+   "proj": [
+    116,
+    114
+   ],
+   "spread_pick": "SAC +4.5",
+   "why": "NO lineup +1.6 pts; NO team form +1.3; home court +2.1; Keegan Murray (SAC) out",
+   "was": {
+    "winner": "NO",
+    "win": 56.0
+   },
+   "moved": 0.0
+  }
+ }
+}
