@@ -166,6 +166,23 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## Money tools + smarter alerts: Dec 12, 2026 (night)
+
+**Your real money**
+1. **My bets** (menu): log a real bet from any game (`+ Log bet` on the model block, or ⋯ → Log a bet), from the parlay builder (`Log this parlay`), or from any Streak Board prop. Spreads, totals and moneylines grade themselves from ESPN and record CLV from the 15-minute line log; props and prop parlays you mark Won/Lost. Profit, ROI, CLV, by pick type, by sport, a profit chart, export/import between devices. Saved on the device only.
+2. **Good-down-to numbers**: every ★ value pick shows the worst line still worth taking (the rule's gap still clears) and whether the current line is past it. College total leans show the same. ✓ Best picks show the fair price and the price worth paying (in odds and Kalshi cents).
+3. **Stake sizer**: quarter Kelly, capped at 0.5% of bankroll while a rule is testing and 2% once proven. Total leans get a flat 0.25%. Set your bankroll on My bets for dollar amounts. Best picks at the usual price show "no edge at this price" - that's honest, not a bug.
+
+**Accuracy**
+4. **Bowl watch**: twice a day in Dec-Jan, ESPN headlines about opt-outs, the transfer portal, coaching changes and injuries for every bowl/CFP team (`data/cfb/bowl_watch.json`). Bowl picks are on hold until you tap "Checked, keep the pick".
+5. **Second opinion**: ESPN's pregame BPI/FPI is captured for every ★ and ✓ pick (3x a day) and graded agree vs disagree on Track record. ESPN drops the projection after games end, so the record starts Dec 12. Open a game's details to see "ESPN agrees / disagrees" on the card.
+6. **When to bet** (Track record): pick-time vs close line movement per sport. College hoops: lines move toward the model 57% of the time, so bet when the pick posts. Night-before and morning numbers fill in over the next ~2 weeks.
+7. **Auto-demote**: once 50+ live ★ value picks are graded, the rule switches off if they're under 52.4% ATS (back on at 53.5%). Any rule change sends one phone alert.
+
+**Day to day**
+10. **Follow teams**: ⋯ menu on any game or the team page. Followed teams get a ⭐, a "My teams" filter, and a "Your teams" section on Home.
+11. **Alerts**: one morning digest (~10:30 AM) with good-down-to numbers; one ping 30-45 min before each ★ / total lean with the current line (still good / PASS); one nightly wrap. Per-game finals, line-move and live sweat pings are folded in or gone. Tapping an alert opens that game or page. The college hoops 8:11 AM summary is off (the digest covers it; `CBB_PHONE_SUMMARY=1` brings it back).
+
 ## Fun stuff: Dec 12, 2026 (evening)
 
 **Game Center**

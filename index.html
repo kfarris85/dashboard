@@ -216,8 +216,28 @@ a{color:var(--home)}
 .chip.push{border-color:var(--muted)}
 .meta{padding:6px 12px 10px;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .pb-sweat .sw-bar{display:flex;gap:4px;margin:6px 0 8px} .pb-sweat .sw-bar i{flex:1;height:10px;border-radius:5px}
-.gotn{display:grid;gap:3px;width:100%;text-align:left;margin:10px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card));color:inherit;font:inherit;cursor:pointer}
+.gotn{display:grid;gap:3px;width:100%;text-align:left;margin:10px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--panel)),var(--panel));color:inherit;font:inherit;cursor:pointer}
 .gotn-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)} .gotn-t{font-size:17px;font-weight:700} .gotn-s{font-size:13px}
+.m-log{margin-top:6px;text-align:right} .hold-tag{color:#b7791f;font-weight:700} .favm{margin-left:4px;font-size:12px}
+.esp{margin-left:8px;font-size:11px;font-weight:700;padding:1px 6px;border-radius:9px;border:1px solid var(--line)} .esp.ag{color:var(--good)} .esp.dg{color:var(--muted)}
+.bowl{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:13px} .bowl.hold{border-color:#e0a526;background:color-mix(in srgb,#e0a526 10%,transparent)}
+.bowl p{margin:2px 0 4px} .bowl ul{margin:0 0 6px;padding-left:4px;list-style:none;display:grid;gap:3px} .bowl a{color:inherit}
+.act-b{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:8px} .act-b:hover{background:var(--chip,rgba(127,127,127,.12))}
+.bsheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center} .bsheet[hidden]{display:none}
+.bs-card{background:var(--panel);color:var(--ink);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px 18px;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+@media (min-width:700px){ .bsheet{align-items:center} .bs-card{border-radius:16px} }
+.bs-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px} .bs-opts small{opacity:.75;font-weight:600}
+.bs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px} .bs-f{display:grid;gap:3px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.bs-f input,.bs-f select{width:100%;min-width:0;box-sizing:border-box}
+.bs-f input,.bs-f select,#bkIn,#betIO{font:inherit;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg,transparent);color:inherit}
+.bs-out p{margin:4px 0;font-size:13px} .bs-act{display:flex;gap:8px;margin-top:8px}
+.flash{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:#222;color:#fff;padding:8px 14px;border-radius:20px;z-index:70;font-size:14px;pointer-events:none} .flash.on{opacity:1;transform:translate(-50%,0)}
+.bets{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px} .bet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.bet-r{text-align:right} .bet-btns{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap} .bet-btns:empty{display:none}
+.mini{font:inherit;font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer} .mini.on{background:var(--accent);color:#fff;border-color:var(--accent)} .mini.ghost{border-color:transparent}
+.bk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px} #bkIn{width:110px;margin-left:4px}
+.bt-t{width:100%;border-collapse:collapse;font-size:13px} .bt-t td,.bt-t th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right} .bt-t td:first-child,.bt-t th:first-child{text-align:left}
+
 .fun-l{list-style:none;margin:6px 0;padding:0;display:grid;gap:8px} .fun-l li{font-size:13px;line-height:1.35} .fun-ic{font-size:18px;margin-right:6px}
 .late-upd{margin:0 12px 6px;padding:6px 8px;border-radius:8px;background:var(--panel2,rgba(127,127,127,.08));font-size:12.5px} .late-upd.flip{border-left:3px solid var(--accent)}
 .lspark{display:inline-flex;align-items:center;gap:5px;white-space:nowrap} .lspark svg{overflow:visible} .lspark polyline{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
@@ -872,6 +892,7 @@ details.panel>.dbody{padding:0 14px 12px}
         <button class="fchip" data-f="live" aria-pressed="false" type="button">Live</button>
         <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Value picks</button>
         <button class="fchip" data-f="bp" aria-pressed="false" type="button">✓ Best picks</button>
+        <button class="fchip" data-f="fav" aria-pressed="false" type="button" hidden>⭐ My teams</button>
       </div>
     </div>
     <div class="tick" id="ticker" hidden aria-label="Scores"><div class="tk-track" id="tktrack"></div></div>
@@ -944,10 +965,11 @@ const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California
 const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
-const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
+const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga','bets'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 S.league='home'; // Dec 4 2026: the dashboard always opens on Home
 // Deep link (Dec 12 2026): ?lg=nba&g=<ESPN id>[&d=YYYYMMDD] opens that sport with the game's card open (used by the Streak Board).
 const DEEP=(()=>{ try{ const q=new URLSearchParams(location.search), lg=q.get('lg'), g=q.get('g'); return lg&&g&&LEAGUES[lg]?{lg,g,d:q.get('d')}:null; }catch(e){ return null; } })();
+{ try{ const q=new URLSearchParams(location.search), lg=q.get('lg'); if(lg&&!q.get('g')&&['home','stars','hist','bets','parlay'].includes(lg)){ S.league=lg; history.replaceState(null,'',location.pathname); } }catch(e){} }
 if(DEEP){ S.league=DEEP.lg; S.open.add(DEEP.g); S.pendingScroll=DEEP.g; if(DEEP.d&&LEAGUES[DEEP.lg].nav==='day'&&/^\d{8}$/.test(DEEP.d)) S.date=DEEP.d; try{ history.replaceState(null,'',location.pathname); }catch(e){} }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -978,7 +1000,8 @@ function norm(ev){
   return {id:String(ev.id),date:new Date(ev.date),state:st.state,detail:st.shortDetail||st.detail||'',home:team(home),away:team(away),
     venue:c.venue,indoor:c.venue&&c.venue.indoor,odds:c.odds&&c.odds[0],situation:c.situation,neutral:c.neutralSite,
     tv:(c.broadcasts||[]).flatMap(b=>b.names||[]).join(', '),leaders:c.leaders||[],
-    period:+((ev.status||c.status||{}).period)||0,clock:(ev.status||c.status||{}).displayClock||''};
+    period:+((ev.status||c.status||{}).period)||0,clock:(ev.status||c.status||{}).displayClock||'',
+    stype:+((ev.season||{}).type)||0,note:((c.notes||[])[0]||{}).headline||''};
 }
 
 /* ---------- model picks ---------- */
@@ -1286,14 +1309,15 @@ function matchGame(g,q){
   return hay.some(h=>h&&String(h).toLowerCase().includes(q));
 }
 function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g);
-  switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
+  switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'fav':return isFav(S.league,g.away)||isFav(S.league,g.home);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
 function render(){
+  { const fc=document.querySelector('[data-f="fav"]'); if(fc) fc.hidden=!Object.keys(S.fav||{}).length; if(S.league==='cfb'||S.league==='home'||S.league==='stars') loadBowl(); }
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
   setCurLbl();
-  const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status';
+  const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status'||S.league==='bets';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
-  if(isH){ if(S.league==='home') renderHome(); else if(S.league==='parlay') renderParlay(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else renderHistory(); return; }
+  if(isH){ if(S.league==='home') renderHome(); else if(S.league==='parlay') renderParlay(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else if(S.league==='bets') renderBets(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
@@ -1341,7 +1365,7 @@ function trow(t,g,p){
   // Dec 4 2026: "Make this your pick" buttons removed from cards (MY_PICKS_OFF); the code stays for an easy restore
   const dot=MY_PICKS_OFF?'':g.state==='pre'?`<button class="pickdot ${mine?'on':''}" type="button" data-my="${S.league}|${g.id}|${side}" aria-pressed="${mine}" title="${mine?'Remove your pick':'Make this your pick'}" aria-label="${mine?'Remove your pick':'Pick '+esc(t.short||t.name||'')}">${mine?'\u2713':'+'}</button>`:'';
   const badge=!MY_PICKS_OFF&&mine&&g.state!=='pre'?`<span class="mypk ${m.res||''}">Your pick${m.res?' '+m.res:''}</span>`:'';
-  return `<div class="trow ${won?'lose':''} ${mine?'mine':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<span></span>'}<div class="tname">${rk}<button class="tlink" type="button" data-team="${esc(S.league)}|${esc(t.id||'')}|${esc(t.abbr||'')}|${esc(t.short||t.full||t.name||'')}" title="Team page"><b>${esc(t.short||t.full||t.name)}</b></button>${t.record?`<span class="rec">${esc(t.record)}</span>`:''}${isPick?'<span class="pk">Model pick</span>':''}${badge}</div><div class="score">${g.state==='pre'?dot:g.state==='in'?liveScore(t,g,side):esc(t.score??'')}</div></div>`;
+  return `<div class="trow ${won?'lose':''} ${mine?'mine':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<span></span>'}<div class="tname">${rk}<button class="tlink" type="button" data-team="${esc(S.league)}|${esc(t.id||'')}|${esc(t.abbr||'')}|${esc(t.short||t.full||t.name||'')}" title="Team page"><b>${esc(t.short||t.full||t.name)}</b></button>${isFav(S.league,t)?'<span class="favm" title="Your team">⭐</span>':''}${t.record?`<span class="rec">${esc(t.record)}</span>`:''}${isPick?'<span class="pk">Model pick</span>':''}${badge}</div><div class="score">${g.state==='pre'?dot:g.state==='in'?liveScore(t,g,side):esc(t.score??'')}</div></div>`;
 }
 function liveScore(t,g,side){
   const other=side==='home'?g.away:g.home, trail=(+t.score||0)<(+other.score||0);
@@ -1364,14 +1388,309 @@ function sitHTML(g){
   if(!dd&&!last) return '';
   return `<div class="sit">${poss||dd?`<b>${esc([poss&&poss+' ball',dd].filter(Boolean).join(' · '))}</b>${s.isRedZone?' · Red zone':''}<br>`:''}${last?`<span class="muted">${esc(last.length>160?last.slice(0,157)+'…':last)}</span>`:''}</div>`;
 }
+/* ======================= Dec 12 2026 (evening): money tools =======================
+   Bet log ("My bets"), good-down-to prices, stake sizer, bowl opt-out hold, second-opinion chip,
+   followed teams. Bets, bankroll and followed teams live on this device only (localStorage). */
+const amDec=a=>a>0?1+a/100:1+100/(-a);
+const toAm=p=>p>=.5?Math.round(-100*p/(1-p)):Math.round(100*(1-p)/p);
+const fmtAm=a=>a==null||isNaN(a)?'—':(a>0?'+':'')+a;
+const sgnN=n=>n==null||isNaN(n)?'':Math.abs(n)<0.05?'PK':(n>0?'+':'')+(+n);
+const halfUp=x=>Math.ceil(x*2-1e-9)/2, halfDn=x=>Math.floor(x*2+1e-9)/2;
+const usd=v=>{ v=+v||0; const a=Math.abs(v); return (v<0?'−':'')+'$'+(a>=1000||Math.abs(a-Math.round(a))<0.005?Math.round(a).toLocaleString():a.toFixed(2)); };
+function oddsIn(txt){   // "-110", "+150", "62c", "62¢", "1.91" (decimal) -> American
+  const s=String(txt==null?'':txt).trim().toLowerCase(); if(!s) return null;
+  const m=/^(\d{1,2}(?:\.\d+)?)\s*(c|¢|cents?)$/.exec(s); if(m){ const p=+m[1]/100; return p>0&&p<1?toAm(p):null; }
+  const v=parseFloat(s.replace(/[^0-9+\-.]/g,'')); if(isNaN(v)) return null;
+  if(Math.abs(v)>=100) return Math.round(v);
+  if(v>1&&v<30) return v>=2?Math.round((v-1)*100):Math.round(-100/(v-1));
+  return null;
+}
+const sideNum=txt=>{ const m=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(String(txt||'').trim()); return m?{team:m[1],n:parseFloat(m[2])}:null; };
+const bankroll=()=>{ const v=+store.get('bankroll'); return v>0?v:null; };
+
+/* ---- 2. good-down-to prices ---- */
+function valueLimit(p){   // ★ value pick: the worst number where the model is still the rule's gap off the line
+  const v=p&&p.value, s=v&&sideNum(v.side); if(!s||v.gap==null) return null;
+  return {team:s.team,n:s.n,worst:halfUp(s.n-(+v.gap-(v.min!=null?+v.min:5)))};
+}
+function leanLimit(p,lg){ // college total lean (pace model 6+ off the total)
+  if(lg!=='cbb'||!p||p.fTotal==null||p.total==null) return null; const f=+p.fTotal, t=+p.total;
+  if(isNaN(f)||isNaN(t)||Math.abs(f-t)<6) return null;
+  return f>t?{over:true,t,worst:halfDn(f-6)}:{over:false,t,worst:halfUp(f+6)};
+}
+// straight-up chance for the pick: the card's win % is already the market's no-vig % nudged by only as much
+// model as has earned it (model_eval w_use), so it's the honest number to price against
+const estP=p=>p&&p.win!=null&&!isNaN(+p.win)?Math.min(.995,Math.max(.005,+p.win/100)):null;
+function ruleEst(lg){   // the ★ rule's ATS hit rate, shrunk toward break-even (100 games of 52.4%)
+  const R=S.evalJson&&S.evalJson.rules&&S.evalJson.rules[lg];
+  const src=R&&R.live&&(R.live.w+R.live.l)>=20?R.live:R&&R.ats; const w=src?+src.w||0:0, l=src?+src.l||0:0;
+  return {p:(w+.5238*100)/(w+l+100),status:R?R.status:'testing'};
+}
+/* ---- 3. stake sizer: quarter Kelly, capped at 2% (proven rules) or 0.5% (testing) ---- */
+const KELLY=.25, CAP={proven:.02,testing:.005}, LEAN_PCT=.0025;
+function stakeFor(q,am,status){
+  if(q==null||am==null||isNaN(am)) return null; const b=amDec(am)-1, f=(b*q-(1-q))/b, bk=bankroll();
+  if(!(f>0)) return {pct:0,amt:0,txt:'no edge at this price'};
+  const pct=Math.min(f*KELLY,status==='proven'?CAP.proven:CAP.testing), amt=bk?Math.max(1,Math.round(bk*pct)):null;
+  return {pct,amt,txt:(amt!=null?'$'+amt:(pct*100).toFixed(2)+'% of bankroll')+(status==='proven'?'':' (testing size)')};
+}
+const leanStake=()=>{ const bk=bankroll(); return {pct:LEAN_PCT,amt:bk?Math.max(1,Math.round(bk*LEAN_PCT)):null,txt:(bk?'$'+Math.max(1,Math.round(bk*LEAN_PCT)):'0.25% of bankroll')+' (testing size)'}; };
+function curSideLine(g,team){ const h=homeSpreadFrom((g.odds||{}).details,g), s=sideOf(team,g); return h==null||!s?null:s==='home'?h:-h; }
+function mlOf(g,s){ const o=g.odds||{}, t=o[s+'TeamOdds']; let v=t&&t.moneyLine!=null?+t.moneyLine:null;
+  if(v==null&&o.moneyline&&o.moneyline[s]){ const c=o.moneyline[s].close||o.moneyline[s].open; v=c?parseFloat(c.odds):null; } return v==null||isNaN(v)?null:v; }
+function priceRows(g,p,lg){   // extra rows for the model block
+  const rows=[]; if(!p||g.state==='post') return rows;
+  const vl=p.best&&valueLimit(p);
+  if(vl){ const cur=curSideLine(g,vl.team), ok=cur==null?null:cur>=vl.worst-1e-9, r=ruleEst(lg), sk=stakeFor(r.p,-110,r.status);
+    rows.push(['Good to',`<b>${esc(vl.team)} ${sgnN(vl.worst)}</b> or better${cur!=null?` <span class="${ok?'good':'bad'}">· now ${sgnN(cur)} ${ok?'✓':'✗ past it'}</span>`:''}${sk?` <span class="muted">· stake ${esc(sk.txt)}</span>`:''}`,'']); }
+  const ll=leanLimit(p,lg);
+  if(ll){ const cur=(g.odds||{}).overUnder!=null?+g.odds.overUnder:null, ok=cur==null?null:ll.over?cur<=ll.worst:cur>=ll.worst, sk=leanStake();
+    rows.push(['Total',`<b>${ll.over?'Over':'Under'}</b> good to <b>${ll.worst}</b>${cur!=null?` <span class="${ok?'good':'bad'}">· now ${cur} ${ok?'✓':'✗'}</span>`:''} <span class="muted">· stake ${esc(sk.txt)}</span>`,'']); }
+  if(p.bestOld&&!vl){ const q=estP(p); if(q!=null&&q<.995){ const side=teamIs(p.pick,g.home)?'home':'away', ml=mlOf(g,side), lim=toAm(Math.max(.01,q-.02)), sk=ml!=null?stakeFor(q,ml,'testing'):null;
+    rows.push(['Price',`fair ${fmtAm(toAm(q))} <span class="muted">(${Math.round(q*100)}¢)</span> · worth it at <b>${fmtAm(lim)}</b> / ${Math.round((q-.02)*100)}¢ or better${ml!=null?` <span class="muted">· now ${fmtAm(ml)}${sk?' · '+esc(sk.txt):''}</span>`:''}`,'']); } }
+  return rows;
+}
+
+/* ---- 5. second opinion: ESPN's pregame projection, once the card's details have loaded ---- */
+function espnChip(g,p){
+  const s=S.sum&&S.sum[g.id]; if(!p||!s||s.pre==null||g.state!=='pre'||!(p.best||p.bestOld)) return '';
+  const pickHome=teamIs(p.pick,g.home), ep=100*(pickHome?s.pre:1-s.pre);
+  if(p.best&&p.value){ const vt=sideNum(p.value.side), vHome=vt&&sideOf(vt.team,g)==='home', ev=100*(vHome?s.pre:1-s.pre),
+      mk=p.mkt!=null?+p.mkt:p.vegas!=null?+p.vegas:null, mv=mk==null?null:(teamIs(p.pick,vHome?g.home:g.away)?mk:100-mk);
+    if(mv==null) return ''; const ag=ev>mv;
+    return `<span class="esp ${ag?'ag':'dg'}" title="ESPN gives ${esc(vt.team)} ${ev.toFixed(0)}% vs the market's ${mv.toFixed(0)}%">ESPN ${ag?'agrees':'disagrees'}</span>`; }
+  const ag=ep>50; return `<span class="esp ${ag?'ag':'dg'}" title="ESPN projection: ${esc(p.pick)} ${ep.toFixed(0)}%">ESPN ${ag?'agrees':'disagrees'} · ${ep.toFixed(0)}%</span>`;
+}
+
+/* ---- 4. bowl opt-outs ---- */
+S.bowlOk=(()=>{ try{ return JSON.parse(store.get('bowlOk')||'{}')||{}; }catch(e){ return {}; } })();
+function loadBowl(){
+  if(S.bowlAt&&Date.now()-S.bowlAt<15*60e3) return; S.bowlAt=Date.now();
+  fetch('data/cfb/bowl_watch.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.games){ S.bowl=j; if(S.league==='cfb'||S.league==='home'||S.league==='stars') render(); } }).catch(()=>{});
+}
+function bowlInfo(g,lg){ if(lg!=='cfb'||!g) return null; const B=S.bowl&&S.bowl.games&&S.bowl.games[g.id]; if(B) return B; return g.stype===3?{items:[],name:g.note||'Bowl game'}:null; }
+function bowlHold(g,lg,p){ const b=bowlInfo(g,lg); return !!(b&&p&&(p.best||p.bestOld)&&g.state==='pre'&&!S.bowlOk[g.id]); }
+function bowlHTML(g,lg,p){
+  const b=bowlInfo(g,lg); if(!b||g.state==='post') return '';
+  const hold=bowlHold(g,lg,p), has=p&&(p.best||p.bestOld), ic={optout:'\u{1F6AA}',portal:'\u{1F501}',coach:'\u{1F9E2}',injury:'\u{1F691}'};
+  return `<div class="bowl${hold?' hold':''}"><b>${hold?'⏸ Pick on hold: check opt-outs':'\u{1F3C8} Bowl watch'}</b>
+    <p class="muted">The model doesn't know who's sitting out, transferring or changing coaches. ${b.items.length?'ESPN headlines:':'No opt-out, portal or coaching headlines on ESPN yet.'}</p>
+    ${b.items.length?`<ul>${b.items.slice(0,6).map(i=>`<li>${ic[i.kind]||'•'} <b>${esc(i.team)}</b> ${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.h)}</a>`:esc(i.h)} <span class="muted">${esc(i.d)}</span></li>`).join('')}</ul>`:''}
+    ${has?(hold?`<button class="btn" type="button" data-bowlok="${esc(g.id)}">Checked, keep the pick</button>`:`<span class="muted">You checked this one. <button class="linkbtn" type="button" data-bowlok="${esc(g.id)}" data-undo="1">Put it back on hold</button></span>`):''}</div>`;
+}
+
+/* ---- 10. followed teams ---- */
+S.fav=(()=>{ try{ return JSON.parse(store.get('fav')||'{}')||{}; }catch(e){ return {}; } })();
+const isFav=(lg,t)=>!!(t&&t.id&&S.fav[lg+'|'+t.id]);
+function favToggle(lg,id,abbr,name){ const k=lg+'|'+id; if(S.fav[k]) delete S.fav[k]; else S.fav[k]={lg,id,abbr,name}; store.set('fav',JSON.stringify(S.fav)); }
+function favBtns(lg,g){ return [g.away,g.home].filter(t=>t&&t.id).map(t=>`<button class="act-b" type="button" data-fav="${esc(lg)}|${esc(t.id)}|${esc(t.abbr||'')}|${esc(t.short||t.name||'')}">${isFav(lg,t)?'⭐ Following':'☆ Follow'} ${esc(t.abbr||t.short||'')}</button>`).join(''); }
+function favHome(all){
+  if(!Object.keys(S.fav).length) return '';
+  const X=all.filter(x=>isFav(x.lg,x.g.away)||isFav(x.lg,x.g.home)).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
+  if(!X.length) return '';
+  return `<section class="hm-sec"><div class="hm-h"><h3>⭐ Your teams</h3><span class="muted">${X.length} game${X.length===1?'':'s'} on the board</span></div><div class="hm-list">${X.slice(0,6).map(homeRow).join('')}</div></section>`;
+}
+
+/* ---- 1. bet log ---- */
+S.bets=(()=>{ try{ const a=JSON.parse(store.get('bets')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } })();
+function betsSave(){ store.set('bets',JSON.stringify(S.bets)); }
+window.addEventListener('storage',e=>{ if(e.key==='mgc_bets'){ try{ const a=JSON.parse(e.newValue||'[]'); if(Array.isArray(a)) S.bets=a; }catch(_){} if(S.league==='bets') renderBets(); } });
+S.betG=S.betG||{};
+function betOpts(lg,g,p){
+  const A=g.away.abbr||g.away.short, H=g.home.abbr||g.home.short, o=g.odds||{};
+  const so=s=>{ const t=o[s+'TeamOdds'], v=t&&t.spreadOdds!=null?+t.spreadOdds:null; return v&&!isNaN(v)&&Math.abs(v)>=100?v:-110; };
+  const hs=homeSpreadFrom(o.details,g), tot=o.overUnder!=null&&!isNaN(+o.overUnder)?+o.overUnder:null, out=[];
+  out.push({kind:'ml',side:'away',odds:mlOf(g,'away'),label:`${A} ML`},{kind:'ml',side:'home',odds:mlOf(g,'home'),label:`${H} ML`});
+  if(hs!=null) out.push({kind:'ats',side:'away',line:-hs,odds:so('away'),label:`${A} ${sgnN(-hs)}`},{kind:'ats',side:'home',line:hs,odds:so('home'),label:`${H} ${sgnN(hs)}`});
+  if(tot!=null) out.push({kind:'ou',side:'over',line:tot,odds:-110,label:`Over ${tot}`},{kind:'ou',side:'under',line:tot,odds:-110,label:`Under ${tot}`});
+  let def=-1;
+  if(p){
+    const vl=p.best&&valueLimit(p);
+    if(vl){ const s=sideOf(vl.team,g); let o2=out.find(x=>x.kind==='ats'&&x.side===s);
+      if(!o2&&s){ o2={kind:'ats',side:s,line:vl.n,odds:-110,label:`${s==='home'?H:A} ${sgnN(vl.n)}`}; out.push(o2); }
+      if(o2){ o2.src='value'; o2.limit=vl.worst; o2.tag='★ value'; def=out.indexOf(o2); } }
+    const ll=leanLimit(p,lg);
+    if(ll){ const o3=out.find(x=>x.kind==='ou'&&x.side===(ll.over?'over':'under')); if(o3){ o3.src='lean'; o3.limit=ll.worst; o3.tag='total lean'; if(def<0) def=out.indexOf(o3); } }
+    const ps=teamIs(p.pick,g.home)?'home':'away', o4=out.find(x=>x.kind==='ml'&&x.side===ps);
+    if(o4){ o4.src=p.bestOld?'best':'pick'; o4.tag=p.bestOld?'✓ best pick':'model pick'; if(def<0) def=out.indexOf(o4); }
+  }
+  return {opts:out,def:Math.max(0,def)};
+}
+function betSuggest(sp,o,odds){
+  if(!o) return null;
+  if(o.src==='value'){ const r=ruleEst(sp.lg); return stakeFor(r.p,odds,r.status); }
+  if(o.src==='lean') return leanStake();
+  if(o.kind==='ml'&&sp.p){ const q=estP(sp.p); if(q==null) return null; const pickHome=teamIs(sp.p.pick,sp.g.home); return stakeFor(o.side===(pickHome?'home':'away')?q:1-q,odds,'testing'); }
+  return null;
+}
+function openBetSheet(sp){ S.bs=sp; S.bsSel=sp.def||0; const o=sp.opts&&sp.opts[S.bsSel];
+  S.bsF={line:o&&o.line!=null?String(o.line):'',odds:o&&o.odds!=null?fmtAm(o.odds):'',stake:'',where:store.get('betWhere')||'Kalshi',note:'',desc:sp.desc||''};
+  const sg=o&&betSuggest(sp,o,o.odds); if(sg&&sg.amt) S.bsF.stake=String(sg.amt); drawBetSheet(); }
+const WHERE=['Kalshi','DraftKings','FanDuel','BetMGM','Caesars','ESPN BET','Other'];
+function drawBetSheet(){
+  let el=document.getElementById('betSheet');
+  if(!el){ el=document.createElement('div'); el.id='betSheet'; el.className='bsheet'; document.body.appendChild(el); el.addEventListener('click',bsClick); el.addEventListener('input',bsInput); el.addEventListener('change',bsInput); }
+  const sp=S.bs; if(!sp){ el.hidden=true; el.innerHTML=''; document.body.classList.remove('bs-open'); return; }
+  el.hidden=false; document.body.classList.add('bs-open');
+  const F=S.bsF, o=sp.opts&&sp.opts[S.bsSel], sg=o?betSuggest(sp,o,oddsIn(F.odds)):null;
+  el.innerHTML=`<div class="bs-card" role="dialog" aria-modal="true" aria-label="Log a bet"><div class="hm-h"><h3>\u{1F9FE} Log a bet</h3><button class="mini ghost" type="button" data-bsclose="1" aria-label="Close">✕</button></div>
+    ${sp.g?`<p class="muted" style="margin:0 0 8px">${esc(HLG[sp.lg]||sp.lg.toUpperCase())} · ${esc(sp.g.away.short||sp.g.away.abbr)} @ ${esc(sp.g.home.short||sp.g.home.abbr)} · ${sp.g.date.toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})}</p>`:''}
+    ${sp.opts?`<div class="bs-opts">${sp.opts.map((x,i)=>`<button type="button" class="fchip" aria-pressed="${i===S.bsSel}" data-bsopt="${i}">${esc(x.label)}${x.tag?` <small>${esc(x.tag)}</small>`:''}</button>`).join('')}</div>`
+      :`<label class="bs-f">What<input type="text" data-bsf="desc" value="${esc(F.desc)}" placeholder="e.g. Jokic over 26.5 pts, or a 3-leg parlay"></label>`}
+    <div class="bs-grid">
+      ${o&&o.kind!=='ml'?`<label class="bs-f">Line<input type="text" inputmode="decimal" data-bsf="line" value="${esc(F.line)}"></label>`:''}
+      <label class="bs-f">Odds<input type="text" inputmode="text" data-bsf="odds" value="${esc(F.odds)}" placeholder="-110, +150 or 62c"></label>
+      <label class="bs-f">Stake $<input type="text" inputmode="decimal" data-bsf="stake" value="${esc(F.stake)}" placeholder="${sg&&sg.amt?sg.amt:''}"></label>
+      <label class="bs-f">Where<select data-bsf="where">${WHERE.map(w=>`<option${w===F.where?' selected':''}>${w}</option>`).join('')}</select></label>
+    </div>
+    <label class="bs-f">Note<input type="text" data-bsf="note" value="${esc(F.note)}" placeholder="optional"></label>
+    <div class="bs-out">${bsOutHTML()}</div>
+    <div class="bs-act"><button class="btn" type="button" data-bssave="1"${bsReady()?'':' disabled'}>Save bet</button><button class="btn ghost" type="button" data-bsclose="1">Cancel</button></div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">Saved on this device only (My bets has export / import to move them).</p></div>`;
+}
+function bsReady(){ const sp=S.bs, F=S.bsF, o=sp&&sp.opts&&sp.opts[S.bsSel]; return !!sp&&oddsIn(F.odds)!=null&&parseFloat(F.stake)>0&&(!!o||!!sp.legs||!!F.desc.trim()); }
+function bsOutHTML(){
+  const sp=S.bs, F=S.bsF, o=sp.opts&&sp.opts[S.bsSel], odds=oddsIn(F.odds), stake=parseFloat(F.stake), line=parseFloat(F.line);
+  const sg=o?betSuggest(sp,o,odds):null, win=odds!=null&&stake>0?stake*(amDec(odds)-1):null;
+  let lim='';
+  if(o&&o.limit!=null&&!isNaN(line)){ const ok=o.kind==='ou'?(o.side==='over'?line<=o.limit:line>=o.limit):line>=o.limit-1e-9;
+    lim=`<p class="${ok?'good':'bad'}">${ok?'✓':'✗'} ${o.tag}: good to ${o.kind==='ou'?o.limit:sgnN(o.limit)}${ok?'':', this number is past it: the model says pass'}</p>`; }
+  return `${odds==null&&F.odds?'<p class="bad">Odds: type -110, +150, 1.91 or 62c (Kalshi cents).</p>':''}${win!=null?`<p>To win <b>${usd(win)}</b> · ${(100/amDec(odds)).toFixed(1)}% implied</p>`:''}
+    ${sg?`<p class="muted">Suggested stake: ${esc(sg.txt)}${bankroll()?'':' · set your bankroll on My bets to get dollars'}</p>`:''}${lim}`;
+}
+function bsInput(e){ const f=e.target.dataset&&e.target.dataset.bsf; if(!f) return; S.bsF[f]=e.target.value; if(f==='where') store.set('betWhere',e.target.value);
+  // only the read-out and the Save button change while typing, so the keyboard stays up
+  const out=document.querySelector('#betSheet .bs-out'); if(out) out.innerHTML=bsOutHTML(); const sv=document.querySelector('#betSheet [data-bssave]'); if(sv) sv.disabled=!bsReady(); }
+function bsClick(e){
+  const t=e.target.closest('button'); if(e.target.id==='betSheet'){ S.bs=null; drawBetSheet(); return; } if(!t) return;
+  if(t.dataset.bsclose){ S.bs=null; drawBetSheet(); return; }
+  if(t.dataset.bsopt!=null){ S.bsSel=+t.dataset.bsopt; const o=S.bs.opts[S.bsSel]; S.bsF.line=o.line!=null?String(o.line):''; S.bsF.odds=o.odds!=null?fmtAm(o.odds):''; const sg=betSuggest(S.bs,o,o.odds); S.bsF.stake=sg&&sg.amt?String(sg.amt):S.bsF.stake; drawBetSheet(); return; }
+  if(t.dataset.bssave){ const sp=S.bs, F=S.bsF, o=sp.opts&&sp.opts[S.bsSel], odds=oddsIn(F.odds), stake=parseFloat(F.stake); if(odds==null||!(stake>0)) return;
+    const b={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),odds,stake:Math.round(stake*100)/100,where:F.where,note:F.note.trim()};
+    if(sp.legs){ Object.assign(b,{kind:'parlay',legs:sp.legs,desc:F.desc.trim()||sp.desc,src:'parlay',t:(ts=>ts.length?Math.min(...ts):null)(sp.legs.map(L=>L.t).filter(x=>x>0)),manual:sp.legs.some(L=>!['ml','ats','ou'].includes(L.kind))}); }
+    else if(o){ const line=parseFloat(F.line); Object.assign(b,{kind:o.kind,side:o.side,line:o.kind==='ml'?null:(isNaN(line)?o.line:line),lg:sp.lg,gid:sp.g.id,t:+sp.g.date,d:ymd(sp.g.date),away:sp.g.away.abbr||sp.g.away.short,home:sp.g.home.abbr||sp.g.home.short,
+      team:o.kind==='ou'?null:(o.side==='home'?sp.g.home.abbr||sp.g.home.short:sp.g.away.abbr||sp.g.away.short),src:o.src||'other',limit:o.limit!=null?o.limit:null}); }
+    else Object.assign(b,{kind:'other',desc:F.desc.trim(),src:'other',manual:true});
+    S.bets.push(b); betsSave(); S.bs=null; drawBetSheet(); flashMsg('Bet logged · My bets'); if(S.league==='bets') renderBets(); }
+}
+function flashMsg(t){ let n=document.getElementById('flash'); if(!n){ n=document.createElement('div'); n.id='flash'; n.className='flash'; document.body.appendChild(n); } n.textContent=t; n.classList.add('on'); clearTimeout(S.flashT); S.flashT=setTimeout(()=>n.classList.remove('on'),2200); }
+function betTitle(b){ return b.kind==='ml'?`${b.team} ML`:b.kind==='ats'?`${b.team} ${sgnN(b.line)}`:b.kind==='ou'?`${b.side==='over'?'Over':'Under'} ${b.line}`:b.kind==='parlay'?`${b.legs.length}-leg parlay`:(b.desc||'Bet'); }
+function betLegRes(L,g){ const hs=parseFloat(g.home.score), as=parseFloat(g.away.score); if(isNaN(hs)||isNaN(as)) return null;
+  const me=L.side==='home'?hs-as:as-hs, m=L.kind==='ml'?me:L.kind==='ats'?me+(+L.line):L.kind==='ou'?(L.side==='over'?hs+as-(+L.line):(+L.line)-(hs+as)):null;
+  return m==null?null:m>0?'W':m<0?'L':'P'; }
+function betClose(b){   // closing number from the 15-minute line log: spreads and totals
+  const r=S.lines&&S.lines[b.lg+'|'+b.gid]; if(!r||!r.s||!b.t) return null; const pre=r.s.filter(x=>x[0]*1000<b.t), last=pre[pre.length-1]; if(!last) return null;
+  if(b.kind==='ats'&&last[1]!=null){ const c=b.side==='home'?last[1]:-last[1]; return {close:c,clv:Math.round((b.line-c)*10)/10}; }
+  if(b.kind==='ou'&&last[2]!=null){ const c=last[2]; return {close:c,clv:Math.round((b.side==='over'?c-b.line:b.line-c)*10)/10}; }
+  return null; }
+const betPnl=b=>!b.res||b.res==='P'||b.res==='V'?0:b.res==='W'?b.stake*(amDec(b.odds)-1):-b.stake;
+function gradeBets(force){
+  if(!force&&S.betGradeAt&&Date.now()-S.betGradeAt<5*60e3) return; S.betGradeAt=Date.now();
+  const today=ymd(new Date()), want={};
+  const need=(lg,gid,t)=>{ if(!LEAGUES[lg]||!gid||!t||t>Date.now()) return; const d=ymd(new Date(t)); if(d<=today) (want[lg+'|'+d]=want[lg+'|'+d]||new Set()).add(String(gid)); };
+  for(const b of S.bets){ if(b.res&&(b.kind==='parlay'||b.clv!=null||!b.lg)) continue; if(b.kind==='parlay'){ if(!b.manual) b.legs.forEach(L=>{ if(!L.res) need(L.lg,L.gid,L.t); }); } else if(!b.manual) need(b.lg,b.gid,b.t); }
+  const keys=Object.keys(want).slice(0,10); if(!keys.length) return;
+  const G={};
+  Promise.all(keys.map(k=>{ const [lg,d]=k.split('|'), L=LEAGUES[lg], q=new URLSearchParams(L.params||{}); q.set('dates',d);
+    return getJSON(API+L.path+'/scoreboard?'+q,15000).then(j=>{ for(const e of (j.events||[])){ const g=norm(e); if(want[k].has(g.id)) G[lg+'|'+g.id]=g; } }).catch(()=>{}); }))
+  .then(()=>{ let ch=0;
+    for(const b of S.bets){
+      if(b.kind==='parlay'){ if(b.res||b.manual) continue; for(const L of b.legs){ const g=G[L.lg+'|'+L.gid]; if(!L.res&&g&&g.state==='post'){ const r=betLegRes(L,g); if(r){ L.res=r; ch++; } } }
+        const R=b.legs.map(L=>L.res); if(R.includes('L')){ b.res='L'; ch++; } else if(R.every(r=>r==='W')){ b.res='W'; ch++; } else if(R.every(r=>r)){ b.needCheck=1; ch++; } continue; }
+      const g=G[b.lg+'|'+b.gid]; if(!g||b.manual) continue;
+      if(!b.res&&g.state==='post'){ const r=betLegRes(b,g); if(r){ b.res=r; b.final=`${g.away.abbr} ${g.away.score}–${g.home.abbr} ${g.home.score}`; ch++; } }
+      if(b.clv==null&&(g.state==='in'||g.state==='post')){ const c=betClose(b); if(c){ b.close=c.close; b.clv=c.clv; ch++; } }
+    }
+    if(ch){ betsSave(); if(S.league==='bets') renderBets(); } });
+}
+function betStats(L){ let w=0,l=0,p=0,staked=0,pnl=0; const clv=[]; for(const b of L){ if(b.res==='V'||!b.res) continue; staked+=+b.stake||0; pnl+=betPnl(b); if(b.res==='W') w++; else if(b.res==='L') l++; else p++; if(b.clv!=null) clv.push(b.clv); }
+  return {w,l,p,staked,pnl,roi:staked?pnl/staked:null,clv:clv.length?clv.reduce((a,c)=>a+c,0)/clv.length:null,nclv:clv.length,beat:clv.filter(c=>c>0).length}; }
+function betRow(b){
+  const s=b.res, pn=betPnl(b), when=b.t?new Date(b.t).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):new Date(b.at).toLocaleDateString([], {month:'short',day:'numeric'});
+  const legs=b.kind==='parlay'?`<br><span class="muted">${b.legs.map(L=>`${L.res==='W'?'✅':L.res==='L'?'❌':L.res==='P'?'➖':'·'} ${esc(L.label)}`).join(' · ')}</span>`:'';
+  return `<li class="bet${s?' r'+s:''}"><div class="bet-l"><b>${esc(betTitle(b))}</b> <span class="muted">${fmtAm(b.odds)} · ${usd(b.stake)}${b.where?' · '+esc(b.where):''}${b.src&&b.src!=='other'?' · '+({value:'★ value',best:'✓ best',lean:'total lean',pick:'model pick',parlay:'parlay',prop:'prop'}[b.src]||esc(b.src)):''}</span><br>
+    <span class="muted">${b.lg?esc(HLG[b.lg]||b.lg.toUpperCase())+' · ':''}${b.away&&b.home?esc(b.away)+' @ '+esc(b.home)+' · ':''}${esc(when)}${b.final?' · '+esc(b.final):''}${b.clv!=null?` · CLV <b class="${b.clv>0?'good':b.clv<0?'bad':''}">${b.clv>0?'+':''}${b.clv}</b>`:''}${b.needCheck?' · <b class="bad">a leg pushed: set the result</b>':''}${b.note?' · '+esc(b.note):''}</span>${legs}</div>
+    <div class="bet-r">${s?`<b class="${pn>0?'good':pn<0?'bad':''}">${{W:'Won',L:'Lost',P:'Push',V:'Void'}[s]}${pn?' '+(pn>0?'+':'')+usd(pn):''}</b>`:`<span class="muted">to win ${usd(b.stake*(amDec(b.odds)-1))}</span>`}</div>
+    <span class="bet-btns">${(!s||b.manual||b.needCheck)?['W','L','P','V'].map(x=>`<button class="mini${s===x?' on':''}" type="button" data-betres="${b.id}|${x}">${{W:'Won',L:'Lost',P:'Push',V:'Void'}[x]}</button>`).join(''):''}<button class="mini ghost" type="button" data-betdel="${b.id}" aria-label="Delete this bet">\u{1F5D1}</button></span></li>`;
+}
+function renderBets(){
+  gradeBets();
+  const el=$('hist'); if(!el) return;
+  const B=S.bets, open=B.filter(b=>!b.res).sort((a,b)=>(a.t||a.at)-(b.t||b.at)), done=B.filter(b=>b.res).sort((a,b)=>(b.t||b.at)-(a.t||a.at));
+  const st=betStats(done), bk=bankroll(), risk=open.reduce((a,b)=>a+(+b.stake||0),0);
+  const tile=(v,l,c)=>`<div><b class="${c||''}">${v}</b><span>${l}</span></div>`;
+  const grp=(key,lab)=>{ const M={}; for(const b of done){ const k=key(b); (M[k]=M[k]||[]).push(b); } return Object.entries(M).map(([k,L])=>{ const s=betStats(L); return `<tr><td>${esc(lab(k))}</td><td>${s.w}–${s.l}${s.p?'–'+s.p:''}</td><td class="${s.pnl>0?'good':s.pnl<0?'bad':''}">${s.pnl>0?'+':''}${usd(s.pnl)}</td><td>${s.roi==null?'—':(s.roi*100).toFixed(1)+'%'}</td></tr>`; }).join(''); };
+  const srcLab={value:'★ value picks',best:'✓ best picks',lean:'Total leans',pick:'Other model picks',parlay:'Parlays',prop:'Player props',other:'Your own calls'};
+  const pts=[]; let run=0; done.slice().reverse().forEach(b=>{ run+=betPnl(b); pts.push(run); });
+  const chart=pts.length>1?(()=>{ const lo=Math.min(0,...pts), hi=Math.max(0,...pts), W=320, Hh=100, y=v=>hi===lo?Hh/2:6+(hi-v)/(hi-lo)*(Hh-12);
+    return `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto;max-height:150px" aria-label="Profit over time"><line x1="0" x2="${W}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3"/><polyline fill="none" stroke="${run>=0?'var(--good,#2e9e5b)':'var(--bad,#c0392b)'}" stroke-width="2" points="${pts.map((v,i)=>`${(i/(pts.length-1)*W).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/></svg>`; })():'';
+  el.innerHTML=`<div class="panel"><div class="hm-h"><h3>\u{1F9FE} My bets</h3><button class="btn" type="button" data-blogother="1">+ Log a bet</button></div>
+    <p class="sub" style="margin:2px 0 10px">Real bets you log from a game card (⋯ or “+ Log bet”), the parlay builder or the Streak Board. Spreads, totals and moneylines grade themselves; props and parlays with props you mark yourself.</p>
+    <div class="pb-sum">${tile(`${st.w}–${st.l}${st.p?'–'+st.p:''}`,'record')}${tile((st.pnl>0?'+':'')+usd(st.pnl),'profit',st.pnl>0?'good':st.pnl<0?'bad':'')}${tile(st.roi==null?'—':(st.roi>0?'+':'')+(st.roi*100).toFixed(1)+'%','ROI on '+usd(st.staked),st.roi>0?'good':st.roi<0?'bad':'')}${tile(st.clv==null?'—':(st.clv>0?'+':'')+st.clv.toFixed(2),st.nclv?`avg CLV, beat close ${st.beat}/${st.nclv}`:'avg CLV (spreads/totals)',st.clv>0?'good':st.clv<0?'bad':'')}</div>
+    ${chart}
+    <div class="bk-row"><label>Bankroll $<input id="bkIn" type="text" inputmode="decimal" value="${bk?bk:''}" placeholder="e.g. 1000"></label><button class="btn ghost" type="button" data-bkset="1">Save</button><span class="muted">${bk?`Stake sizer: ★ value up to ${usd(bk*CAP.testing)} while the rule is testing (${usd(bk*CAP.proven)} once proven) · ${open.length} open, ${usd(risk)} at risk`:'Set it and the stake sizer gives dollars instead of percents.'}</span></div></div>
+  ${open.length?`<div class="panel"><h3>Open (${open.length})</h3><ul class="bets">${open.map(betRow).join('')}</ul></div>`:''}
+  ${done.length?`<div class="panel"><h3>By pick type</h3><table class="bt-t"><tr><th></th><th>W–L</th><th>Profit</th><th>ROI</th></tr>${grp(b=>b.src||'other',k=>srcLab[k]||k)}</table>
+    <h3 style="margin-top:12px">By sport</h3><table class="bt-t"><tr><th></th><th>W–L</th><th>Profit</th><th>ROI</th></tr>${grp(b=>b.lg||'other',k=>HLG[k]||(k==='other'?'Other':k.toUpperCase()))}</table></div>
+  <div class="panel"><h3>Settled</h3><ul class="bets">${done.slice(0,S.betsShown||40).map(betRow).join('')}</ul>${done.length>(S.betsShown||40)?`<button class="hm-more" type="button" data-betsmore="1">Show more</button>`:''}</div>`:''}
+  ${!B.length?'<div class="panel"><p class="muted" style="margin:0">No bets yet. Open any game, tap “+ Log bet” (or ⋯ → Log a bet), pick the side and the price you got.</p></div>':''}
+  <details class="panel hdeet"><summary><div><h3>Move bets between devices</h3><p class="sub">Copy on one, paste on the other. Import adds, never deletes.</p></div></summary><div class="dbody">
+    <textarea id="betIO" rows="4" style="width:100%" placeholder="Paste exported bets here"></textarea>
+    <p><button class="btn ghost" type="button" data-bexp="1">Copy my bets</button> <button class="btn ghost" type="button" data-bimp="1">Import pasted bets</button></p>
+    <p class="muted" style="font-size:12px">Gambling winnings are taxable. This log is a good start for your CPA, not a tax record.</p></div></details>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-logbet],[data-betres],[data-betdel],[data-fav],[data-bowlok],[data-bkset],[data-bexp],[data-bimp],[data-blogother],[data-betsmore],[data-pblog]'); if(!t) return;
+  const d=t.dataset;
+  if(d.logbet){ const R=S.betG[d.logbet]; if(!R) return; e.preventDefault(); const [lg]=d.logbet.split('|'), o=betOpts(lg,R.g,R.p); openBetSheet({lg,g:R.g,p:R.p,opts:o.opts,def:o.def}); const a=t.closest('details[data-act]'); if(a) a.open=false; return; }
+  if(d.blogother){ openBetSheet({lg:'',desc:''}); return; }
+  if(d.pblog){ const T=pbTotals(); if(!S.pb.legs.length||T.am==null) return; openBetSheet({lg:'',desc:`${S.pb.legs.length}-leg parlay: `+S.pb.legs.map(pbLabel).join(' + '),legs:S.pb.legs.map(L=>({lg:L.lg,gid:L.gid,kind:L.kind,side:L.side,line:L.line,t:L.t,label:pbLabel(L)}))});
+    S.bsF.odds=fmtAm(Math.round(T.am)); S.bsF.stake=String(+S.pb.stake||''); drawBetSheet(); return; }
+  if(d.betres){ const [id,r]=d.betres.split('|'), b=S.bets.find(x=>x.id===id); if(!b) return; b.res=b.res===r&&b.manual?null:r; b.manual=true; delete b.needCheck; betsSave(); renderBets(); return; }
+  if(d.betdel){ const b=S.bets.find(x=>x.id===d.betdel); if(!b||!confirm(`Delete “${betTitle(b)}” (${usd(b.stake)})? This can't be undone.`)) return; S.bets=S.bets.filter(x=>x!==b); betsSave(); renderBets(); return; }
+  if(d.betsmore){ S.betsShown=(S.betsShown||40)+40; renderBets(); return; }
+  if(d.bkset){ const v=parseFloat(($('bkIn')||{}).value); if(v>0) store.set('bankroll',String(Math.round(v*100)/100)); else store.set('bankroll',''); renderBets(); return; }
+  if(d.bexp){ const ta=$('betIO'), txt=JSON.stringify(S.bets); if(ta) ta.value=txt; try{ navigator.clipboard.writeText(txt).then(()=>flashMsg('Bets copied')); }catch(_){ flashMsg('Copy the text in the box'); } return; }
+  if(d.bimp){ const ta=$('betIO'); let a=null; try{ a=JSON.parse(ta.value); }catch(_){} if(!Array.isArray(a)){ flashMsg('That doesn’t look like exported bets'); return; }
+    const have=new Set(S.bets.map(b=>b.id)); let n=0; for(const b of a) if(b&&b.id&&b.odds!=null&&b.stake!=null&&!have.has(b.id)){ S.bets.push(b); n++; } betsSave(); flashMsg(`${n} bet${n===1?'':'s'} imported`); renderBets(); return; }
+  if(d.fav){ const [lg,id,ab,nm]=d.fav.split('|'); favToggle(lg,id,ab,nm); render(); return; }
+  if(d.bowlok){ if(d.undo) delete S.bowlOk[d.bowlok]; else S.bowlOk[d.bowlok]=Date.now(); store.set('bowlOk',JSON.stringify(S.bowlOk)); render(); return; }
+});
+
+/* ---- 6. Track record: when to bet + second opinion ---- */
+function timingHTML(op){
+  const E=S.evalJson; if(!E||!E.leagues) return '';
+  const rows=Object.entries(E.leagues).filter(([k,e])=>e.clv&&e.clv.n>=30).map(([k,e])=>{ const c=e.clv, el=e.early_line;
+    const v=c.z>=1.96&&c.avg_pts>0?`<b class="good">Bet when the pick posts.</b> The line moves toward the model ${c.beat_pct}% of the time (${c.beat}–${c.lost}), +${c.avg_pts} pts on average by the close.`
+      :c.z<=-1.96?`<b class="bad">Wait.</b> The line tends to move against the pick (${c.beat}–${c.lost}).`
+      :`<b>No timing edge yet.</b> Moved toward the pick ${c.beat_pct}% (${c.beat}–${c.lost}), avg ${c.avg_pts>0?'+':''}${c.avg_pts} pts.`;
+    const ex=el&&el.n?`<div class="muted">${esc(el.line)}: ${el.n} games · ${el.clv&&el.clv.beat_pct!=null?`moved toward the pick ${el.clv.beat_pct}% (avg ${el.clv.avg_pts>0?'+':''}${el.clv.avg_pts} pts)`:'no line moves yet'}${el.ats?` · ATS ${el.ats.w}–${el.ats.l}`:''}</div>`
+      :(k==='cbb'||k==='nba')?`<div class="muted">${k==='cbb'?'Night-before (8:40 PM)':'Morning (~10 AM)'} numbers: collecting since Dec 12, useful after about 2 weeks.</div>`:'';
+    return `<div class="mk-row"><div><b>${esc(HLG[k]||k.toUpperCase())}</b> <span class="muted">· pick time vs close, ${c.n} games</span></div><div>${v}</div>${ex}</div>`; });
+  if(!rows.length) return '';
+  return `<details class="panel hdeet" data-hs="timing"${op('timing')}><summary><div><h3>⏱ When to bet</h3><p class="sub">Does the line move toward the model after the pick posts? If so, betting early beats waiting.</p></div></summary><div class="dbody"><div class="mk-list">${rows.join('')}</div>
+    <p class="muted" style="font-size:12px">CLV = how many points the line moved your way between the pick and the close. Your own bets' CLV is on My bets.</p></div></details>`;
+}
+function loadBpi(){ if(S.bpiAt&&Date.now()-S.bpiAt<15*60e3) return; S.bpiAt=Date.now();
+  fetch('data/bpi/summary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.bpiSum=j; if(S.league==='hist') renderHistory(); } }).catch(()=>{}); }
+function bpiHTML(op){
+  loadBpi(); const B=S.bpiSum; if(!B) return '';
+  const r=x=>x&&x.w+x.l?`${x.w}–${x.l} <span class="muted">(${x.pct}%)</span>`:'<span class="muted">none graded yet</span>';
+  return `<details class="panel hdeet" data-hs="bpi"${op('bpi')}><summary><div><h3>\u{1F9ED} Second opinion: ESPN</h3><p class="sub">Do picks do better when ESPN's own model (BPI / FPI) agrees? ${B.logged} picks logged since Dec 12.</p></div></summary><div class="dbody">
+    <table class="bt-t"><tr><th></th><th>ESPN agrees</th><th>ESPN disagrees</th></tr>
+      <tr><td>✓ Best picks (straight up)</td><td>${r(B.best.agree)}</td><td>${r(B.best.disagree)}</td></tr>
+      <tr><td>★ Value picks (vs spread)</td><td>${r(B.value.agree)}</td><td>${r(B.value.disagree)}</td></tr></table>
+    <p class="muted" style="font-size:12px">${esc(B.how||'')} If the “agrees” column keeps winning more over a few hundred picks, it becomes a filter. Until then it's a note on the card (open a game's details to see it).</p></div></details>`;
+}
 function modelHTML(g,p){
-  if(!p) return ''; const r=grade(g,p);
+  if(!p) return ''; const r=grade(g,p); S.betG[S.league+'|'+g.id]={g,p};
   const res=x=>x?`<span class="mres ${x}">${resText(x,g.state)}</span>`:'';
   const rows=[];
   // Dec 12 2026: the % is the market's no-vig % nudged by the model (the market has been the better forecaster in
   // every league); the model's own % sits next to it.
   rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.pm!=null&&Math.abs(+p.pm-+p.win)>=0.5?` <span class="muted">· model ${Math.round(+p.pm)}%</span>`:''}${p.conf?` <span class="muted">· ${esc(p.conf)}</span>`:''}`,res(r.su)]);
   if(p.best&&p.value) rows.push(['\u2605 Value',`<b>${esc(p.value.side)}</b> <span class="muted">· model ${p.value.gap} pts off the line${p.value.status==='proven'?'':' · rule still testing'}</span>`,res(r.ats)]);
+  rows.push(...priceRows(g,p,S.league));   // Dec 12 2026: good-down-to numbers, fair price, stake
   // Spread & total moved to Details (Dec 2026): ~48-50% ATS and no totals edge in every backtest, so they are info only.
   // Hockey (Dec 5 2026): a points-style model line means nothing; show projected goals and the puck-line lean instead.
   const L=S.league==='nhl'?null:modelLine(g,p);
@@ -1382,8 +1701,8 @@ function modelHTML(g,p){
   { const kp=kalshiPickPct(g,p);   // Kalshi replaces the Vegas number on the card when Kalshi lists the game
     if(kp!=null) rows.push(['Kalshi',`${kp}% on pick${p.agrees===false?' · <span class="dis">Model disagrees with Vegas</span>':''}`,'']);
     else if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']); }
-  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?'<span class="star">\u2605 Value pick</span>':''}${p.bestOld?'<span class="bp-tag" title="High-confidence straight-up pick (the ★ before Dec 12)">✓ Best pick</span>':''}<span class="m-sw">${sweatChip(g,p)}</span></div>
-  <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p)+valueHTML(S.league,p)+upsetPickHTML(g,p):missShortHTML(g,p)}${moveHTML(g,p)}</div>`;
+  return `<div class="model"><div class="m-head"><span class="m-tag">Model</span>${bowlHold(g,S.league,p)?'<span class="hold-tag">⏸ on hold</span>':`${p.best?'<span class="star">\u2605 Value pick</span>':''}${p.bestOld?'<span class="bp-tag" title="High-confidence straight-up pick (the ★ before Dec 12)">✓ Best pick</span>':''}`}${espnChip(g,p)}<span class="m-sw">${sweatChip(g,p)}</span></div>
+  <div class="mgrid">${rows.map(([k,v,x,cls])=>`<span class="mk">${k}</span><span class="mval ${cls||''}">${v}</span><span>${x||''}</span>`).join('')}</div>${g.state!=='post'?topHTML(S.league,p)+valueHTML(S.league,p)+upsetPickHTML(g,p):missShortHTML(g,p)}${moveHTML(g,p)}${g.state!=='post'&&LEAGUES[S.league]?`<div class="m-log"><button class="linkbtn" type="button" data-logbet="${S.league}|${g.id}">+ Log bet</button></div>`:''}</div>`;
 }
 // One place for anything that should change how you read the game:
 // bad weather and hurt key offensive players. Hidden once the game is final.
@@ -1495,7 +1814,9 @@ const MY_PICKS_OFF=false;   // Dec 12 2026: back on for You vs the Model
 function actMenu(lg,g){
   if(g.state==='post') return '';
   // Dec 4 2026: with the slip off, Multiview was the only thing in the ⋯ menu, so show it as a plain button
-  if(SLIP_OFF) return mvBtn(lg,g);
+  S.betG[lg+'|'+g.id]=S.betG[lg+'|'+g.id]||{g,p:findPick(g,lg)};
+  if(SLIP_OFF){ const open=S.actOpen&&S.actOpen.has(lg+'|'+g.id);   // Dec 12 2026: ⋯ menu is back: Multiview, log a bet, follow teams
+    return `<details class="act" data-act="${lg}|${g.id}"${open?' open':''}><summary aria-label="More actions">\u22ef</summary><div class="act-pop">${mvBtn(lg,g)}<button class="act-b" type="button" data-logbet="${lg}|${g.id}">\u{1F9FE} Log a bet</button>${favBtns(lg,g)}</div></details>`; }
   const sb=slipBtn(lg,g), inMv=mvHas(lg,g.id), inSlip=!SLIP_OFF&&['away','home'].some(s=>slipHas(lg,g.id,s));
   const tags=`${inMv?'<span class="act-tag">\u25A6</span>':''}${inSlip?'<span class="act-tag">\u{1F3AB}</span>':''}`;
   const open=S.actOpen&&S.actOpen.has(lg+'|'+g.id);
@@ -1600,7 +1921,7 @@ function card(g){
   return `<article class="game s-${g.state}${top?' top':''}${val?' val':''}" data-id="${g.id}">
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-  ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}${lateHTML(g,p)}
+  ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${bowlHTML(g,S.league,p)}${modelHTML(g,p)}${lateHTML(g,p)}
   <div class="meta">${line?`<span>${esc(line)}</span>`:''}${lineSpark(g)}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
@@ -1797,7 +2118,7 @@ const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return (MENU_ICON[S.league]||'')+' '+L.label;
-  return {home:'\u{1F3E0} Home',parlay:'\u{1F9FE} Parlay',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
+  return {home:'\u{1F3E0} Home',parlay:'\u{1F9FE} Parlay',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record',bets:'\u{1F9FE} My bets'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; const sc=$('scrim'); if(sc) sc.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
@@ -2446,6 +2767,8 @@ function renderHistory(){
   ${streakHTML(rows)}
   <div class="summary" style="padding:0">${tiles}</div>
   ${marketCardHTML()}
+  ${timingHTML(op)}
+  ${bpiHTML(op)}
   ${trendHTML(rows)}
   ${reportCardHTML(all)}
   ${raceHTML(all)}
@@ -2643,6 +2966,7 @@ function menuHTML(){
     +item('bracket','\u{1F3C6}','Brackets','CFP & March Madness')
     +grp('Track','how the picks are doing')
     +item('hist','\u{1F4CA}','Track record','Results & model vs Vegas')
+    +item('bets','\u{1F9FE}','My bets','Real bets, profit, ROI')
     /* Dec 4 2026: Play-money slip tab removed from the menu (SLIP_OFF) */
     +item('status','\u{1F9EA}','System status','Are the models & data running?',S.stWorst?` <span class="st-dot ${S.stWorst}"></span>`:'');
 }
@@ -3015,7 +3339,7 @@ function renderTeam(){
   const inG=hr.filter(r=>nmz.includes(nrm(r.away))||nmz.includes(nrm(r.home))), on=inG.filter(r=>nmz.includes(nrm(r.pick))), ag=inG.filter(r=>!nmz.includes(nrm(r.pick)));
   const wl=a=>{ const w=a.filter(r=>r.res==='W').length; return `${w}–${a.length-w}`; };
   if(inG.length) out.push(`<div><h4>Model record in ${esc(T.name)} games</h4><div class="lc-row"><span>Picking ${esc(T.name)}</span><b>${wl(on)}</b></div><div class="lc-row"><span>Picking against</span><b>${wl(ag)}</b></div></div>`);
-  box.innerHTML=`<div class="panel">${back}<div class="tm-head">${X.logo?`<img src="${esc(X.logo)}" alt="">`:''}<div><h3 style="margin:0">${esc(T.name)}</h3><p class="sub" style="margin:0">${esc(HLG[lg]||lg.toUpperCase())}</p></div></div><div class="lc-res">${out.join('')}</div><p class="lc-note">Win % from your power ratings and home edge. Statistical estimate, not betting advice.</p></div>`;
+  box.innerHTML=`<div class="panel">${back}<div class="tm-head">${X.logo?`<img src="${esc(X.logo)}" alt="">`:''}<div><h3 style="margin:0">${esc(T.name)}</h3><p class="sub" style="margin:0">${esc(HLG[lg]||lg.toUpperCase())} <button class="linkbtn" type="button" data-fav="${esc(lg)}|${esc(T.id)}|${esc(T.abbr||'')}|${esc(T.name||'')}">${S.fav[lg+'|'+T.id]?'⭐ Following':'☆ Follow'}</button></p></div></div><div class="lc-res">${out.join('')}</div><p class="lc-note">Win % from your power ratings and home edge. Statistical estimate, not betting advice.</p></div>`;
 }
 /* ---------- Matchup: any two teams ---------- */
 const LG_AVG_TOTAL={nba:229,cfb:53,nfl:45};
@@ -3108,7 +3432,7 @@ function renderStatus(){
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
 }
-function openView(){ if(S.league!=='home') loadHistJson(); if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); loadSpotlight().then(()=>{ if(S.league==='parlay') renderParlay(); }); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='pga') loadPGA(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
+function openView(){ if(S.league!=='home') loadHistJson(); if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); loadSpotlight().then(()=>{ if(S.league==='parlay') renderParlay(); }); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='bets'){ renderBets(); gradeBets(true); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='pga') loadPGA(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
 
 /* ---------- line movement since the pick ---------- */
 function homeSpreadFrom(txt,g){
@@ -3423,7 +3747,7 @@ function mvTile(x){
   const html=`<article class="game mv-tile s-${g.state}${g.state!=='post'&&topPlay(p)?' top':g.state!=='post'&&valuePlay(p,x.lg)?' val':''}" data-mvid="${x.id}">
     ${head}
     <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
-    ${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${modelHTML(g,p)}
+    ${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${bowlHTML(g,S.league,p)}${modelHTML(g,p)}
     <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
     ${(()=>{const sb=slipBtn(x.lg,g);return sb?`<div class="g-acts">${sb}</div>`:'';})()}
   </article>`;
@@ -4798,7 +5122,7 @@ function homeRow(x){
   const day=g.state==='pre'&&ymd(g.date)!==ymd(new Date())?g.date.toLocaleDateString([], {weekday:'short'})+' ':'';
   const sc=g.state==='pre'?'':` <span class="hm-sc">${esc(g.away.score)}–${esc(g.home.score)}</span>`;
   const r=p&&g.state==='post'?grade(g,p).su:null;
-  const tags=[p&&p.best?'<span class="hm-tag star">★</span>':'',p&&p.bestOld?'<span class="hm-tag good">✓ Best</span>':'',p&&g.state!=='post'&&topPlay(p)?'<span class="hm-tag good">Top play</span>':'',p&&g.state!=='post'&&valuePlay(p,lg)?'<span class="hm-tag pur">Best payout</span>':'',p&&upsetPick(g,p)?'<span class="hm-tag warn">\u{1F436} Upset</span>':'',r?`<span class="hm-tag ${r==='win'?'good':'bad'}">${r==='win'?'W':'L'}</span>`:''].join('');
+  const tags=[p&&bowlHold(g,lg,p)?'<span class="hm-tag warn">⏸ opt-outs?</span>':'',p&&p.best?'<span class="hm-tag star">★</span>':'',p&&p.bestOld?'<span class="hm-tag good">✓ Best</span>':'',p&&g.state!=='post'&&topPlay(p)?'<span class="hm-tag good">Top play</span>':'',p&&g.state!=='post'&&valuePlay(p,lg)?'<span class="hm-tag pur">Best payout</span>':'',p&&upsetPick(g,p)?'<span class="hm-tag warn">\u{1F436} Upset</span>':'',r?`<span class="hm-tag ${r==='win'?'good':'bad'}">${r==='win'?'W':'L'}</span>`:''].join('');
   return `<button class="hm-row${g.state==='in'?' live':''}" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)}</b>${sc}${p?`<span class="hm-pk">${x.up&&upsetPick(g,p)?(u=>`Model gives ${esc(u.team)} +${u.pts} a ${u.win}% chance`)(upsetPick(g,p)):(p.best&&p.value&&!x.bp?`\u2605 ${esc(p.value.side)} · ${p.value.gap} pts off the line`:`Pick: ${esc(p.pick)} ${p.win}%`)}</span>`:''}</span><span class="hm-r">${tags}<span class="hm-t">${esc(day+t)}</span></span></button>`;
 }
 /* Dec 12 2026: "Today's plays" = only what has cleared a rule that's beaten the line: ★ value picks (model 5+ pts off the
@@ -4808,7 +5132,7 @@ function todaysPlays(todays){
   for(const x of todays){ const {lg,g,p}=x; if(!p) continue;
     const t=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.state==='in'?(g.detail||'Live'):'Final';
     const r=g.state==='post'?grade(g,p):null;
-    if(p.best&&p.value){ const ru=R[lg], rec=ru&&ru.ats?`rule ${ru.ats.w}–${ru.ats.l} ATS${ru.status==='testing'?', testing':''}`:'rule testing';
+    if(p.best&&p.value&&!bowlHold(g,lg,p)){ const ru=R[lg], rec=ru&&ru.ats?`rule ${ru.ats.w}–${ru.ats.l} ATS${ru.status==='testing'?', testing':''}`:'rule testing';
       const res=r&&r.ats?`<span class="hm-tag ${r.ats==='W'?'good':r.ats==='L'?'bad':''}">${r.ats==='W'?'✓ covered':r.ats==='L'?'✗':'push'}</span>`:'';
       out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>★ ${esc(p.value.side)}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Model ${p.value.gap} pts off the line · ${rec}</span></span><span class="hm-r">${res}</span></button>`}); }
     if(lg==='cbb'&&p.lean&&p.total&&p.fTotal!=null&&Math.abs(p.fTotal-p.total)>=6){ const d=Math.abs(p.fTotal-p.total).toFixed(1), ou=r&&r.ou;
@@ -4931,6 +5255,7 @@ function renderHome(){
     <div class="hm-sum">${S.home.t?`${todays.length} game${todays.length===1?'':'s'} today across the sports${live.length?` · <b class="hm-livet">${live.length} live now</b>`:''}${plays.length?` · <b>${plays.length} play${plays.length===1?'':'s'}</b>`:''}`:'Loading…'}</div></div><a class="hm-sbtn" href="https://kfarris85.github.io/streak-board/" target="_blank" rel="noopener">\u{1F525} Streak board ↗</a></div>
   ${gameOfNight(todays)}
   ${sports}
+  ${favHome(all)}
   ${sec('\u{1F3AF} Today’s plays',plays.length?'only rules that have beaten the line':'',plays.length?`<div class="hm-list hm-plays">${plays.slice(0,10).map(x=>x.h).join('')}</div><button class="hm-more" type="button" data-l="stars">All ★ picks →</button>`:(loading||'<p class="muted">Nothing cleared a rule that has paid today. College hoops picks post around 9:30–10:30 AM.</p>'))}
   ${(()=>{ const bp=todays.filter(x=>x.p&&x.p.bestOld).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
      if(!bp.length) return ''; const done=bp.filter(x=>x.g.state==='post').map(x=>grade(x.g,x.p).su), w=done.filter(r=>r==='win').length, l=done.filter(r=>r==='loss').length;
@@ -5201,7 +5526,7 @@ function renderParlay(){
     ${legs.length?`<div class="pb-sum"><div><b>${amTxt(T.am)}</b><span>parlay odds</span></div><div><b>$${pay.toFixed(2)}</b><span>pays on $<input id="pbStake" type="text" inputmode="decimal" value="${esc(String(S.pb.stake))}" aria-label="Stake"></span></div>
       <div><b class="${T.mP!=null&&T.mP>T.q?'good':''}">${T.mP==null?'—':(T.mP*100).toFixed(T.mP<.1?1:0)+'%'}</b><span>model chance<br><small>book implies ${T.q?(T.q*100).toFixed(T.q<.1?1:0):'—'}%</small></span></div>
       <div><b class="${T.ev==null?'':T.ev>0?'good':'bad'}">${T.ev==null?'—':(T.ev>0?'+':'')+Math.round(T.ev*100)+'%'}</b><span>expected return</span></div></div>`:''}
-    <div class="pb-act">${legs.some(L=>L.kind!=='ml')?'<button class="btn" type="button" data-pbbest="1" title="Each line moved to its best value while the model keeps a 55%+ chance">✨ Best value lines</button><button class="btn" type="button" data-pbroi="1" title="Each line moved to the highest expected return (ROI): the model keeps a 40%+ chance and lines stay within 6 points (props 25%) of the main number">\u{1F4B0} Best return (ROI)</button>':''}
+    <div class="pb-act">${legs.length?'<button class="btn" type="button" data-pblog="1">\u{1F9FE} Log this parlay</button>':''}${legs.some(L=>L.kind!=='ml')?'<button class="btn" type="button" data-pbbest="1" title="Each line moved to its best value while the model keeps a 55%+ chance">✨ Best value lines</button><button class="btn" type="button" data-pbroi="1" title="Each line moved to the highest expected return (ROI): the model keeps a 40%+ chance and lines stay within 6 points (props 25%) of the main number">\u{1F4B0} Best return (ROI)</button>':''}
       <span class="pb-qp"><b>Quick pick</b><button class="btn ghost" type="button" data-pbquick="3">3</button><button class="btn ghost" type="button" data-pbquick="5">5</button><button class="btn ghost" type="button" data-pbquick="7">7</button></span>
       ${legs.length?'<button class="linkbtn" type="button" data-pbclear="1">Clear</button>':''}</div>
     <p class="lc-note">Main lines use DraftKings prices from ESPN; moved lines show an <i>est.</i> price (normal curve, with the extra margin books charge on alternate lines). Quick pick uses main lines only — type your book’s odds in a leg to use them. Best value keeps every leg at 55%+; Best return goes for the highest expected ROI with each leg at 40%+ and within 6 points (props 25%) of the main line, so it pays more but hits less. (Unlimited, ROI always points to long-shot alt lines, where these price estimates are least trustworthy.) Model % is your model blended with the market (moneylines 60/40; spreads and totals 50/50, since they’ve graded near break-even), because raw model %s are more confident than results support and that overconfidence multiplies across legs; legs without a model pick show —. Legs are treated as independent. Statistical output, not betting advice.</p></div>`;
