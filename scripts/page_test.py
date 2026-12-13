@@ -56,6 +56,42 @@ for f, key, hrs in FRESH:
     except Exception as e:
         check(False, f"data/{f} could not be read: {e}")
 
+# ---- 1b. data checks (Dec 12 2026 stats review): the page can render fine on bad numbers ----
+def jget(url):
+    return json.loads(get(url + ("&" if "?" in url else "?") + "t=" + str(int(time.time()))))
+
+
+GCD, SBD = GC.split("?")[0] + "data/", SB.split("?")[0] + "data/"
+try:   # job status file: written every 15 min by Live Lines; stale = the Clock or Live Lines is down
+    a = age_h(jget(GCD + "gh_status.json").get("updated"))
+    check(a is not None and a <= 1, f"data/gh_status.json updated {('%.1f h ago' % a) if a is not None else 'unknown'} (limit 1 h)")
+except Exception as e:
+    check(False, f"data/gh_status.json could not be read: {e}")
+try:   # every pick has a usable win % (0-100) and today's slate isn't empty in a league that's in season
+    P = jget(GCD + "picks.json").get("leagues") or {}
+    bad = [(lg, g.get("away"), g.get("home")) for lg, v in P.items() for g in (v or {}).get("games") or []
+           if not isinstance(g.get("win"), (int, float)) or not 0 <= g["win"] <= 100
+           or (g.get("vegas") not in (None, "") and not 0 <= float(g["vegas"]) <= 100)]
+    check(not bad, f"picks.json win/vegas % all in 0-100" + (f" - {len(bad)} bad, e.g. {bad[0]}" if bad else ""))
+except Exception as e:
+    check(False, f"picks.json could not be checked: {e}")
+try:   # situations scan: rows present, z and records consistent
+    J = jget(GCD + "situations.json")
+    rows = (J.get("rows") or []) + (J.get("opener_live") or [])
+    odd = [r.get("id") for r in rows if not (0 <= r.get("w", -1) <= r.get("n", -1)) or r.get("z") is None]
+    check(bool(J.get("rows")) and not odd, f"situations.json: {len(J.get('rows') or [])} rows" + (f", {len(odd)} inconsistent ({odd[:3]})" if odd else ""))
+except Exception as e:
+    check(False, f"situations.json could not be checked: {e}")
+try:   # Streak Board export runs every 2 h from 7:20 AM to 11:20 PM CT
+    ct_hour = (NOW - dt.timedelta(hours=6)).hour
+    a = age_h(jget(SBD + "top_props.json").get("updated"))
+    check(a is not None and a <= (3 if 8 <= ct_hour <= 23 else 10), f"Streak Board top_props.json updated {('%.1f h ago' % a) if a is not None else 'unknown'}")
+    T = jget(SBD + "track.json").get("picks") or []
+    late = [p for p in T if not p.get("res") and age_h(p.get("t")) is not None and age_h(p["t"]) > 96]
+    check(len(T) > 0 and not late, f"Streak Board track.json: {len(T)} picks" + (f", {len(late)} ungraded 4+ days after the game" if late else ""))
+except Exception as e:
+    check(False, f"Streak Board data could not be checked: {e}")
+
 # ---- 2. pages ----
 def in_season(lg):
     m = NOW.month

@@ -950,7 +950,7 @@ details.panel>.dbody{padding:0 14px 12px}
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-12-early1';
+const BUILD='2026-12-12-stats1';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -3443,8 +3443,11 @@ async function loadStatus(){
       const d=await r.json(); const t=Date.parse(d.updated||d.asof||''); return {name,path,maxH,lg,t:isNaN(t)?null:t}; }catch(e){ return {name,path,maxH,lg,err:'unreadable'}; } }));
   // Dec 12 2026: data/gh_status.json (written every 15 min by Live Lines & Alerts) has the latest run of EVERY
   // workflow in both repos. The old GitHub call only saw the newest 60 runs, mostly live lines and Pages builds.
-  let runs=null, runErr=null, sbRuns=null;
+  // Dec 12 2026 (stats review): the status file is written by a Clock-started job, so if the Clock dies the file just
+  // stops updating and every job looks fine. A file older than 45 min is now flagged red as its own problem.
+  let runs=null, runErr=null, sbRuns=null; S.stStale=null;
   try{ const r=await fetch('data/gh_status.json',{cache:'no-cache'}); if(r.ok){ const d=await r.json(); const t=Date.parse(d.updated);
+      if(!isNaN(t)&&Date.now()-t>45*6e4) S.stStale=t;
       if(Date.now()-t<3*36e5){ const map=x=>({name:x.name,file:x.file,status:x.status,concl:x.concl,t:Date.parse(x.t),url:x.url,event:x.event,manual:x.manual,none:!x.t});
         runs=(d.repos.dashboard||[]).map(map); sbRuns=(d.repos['streak-board']||[]).map(map); S.stSnap=t; } } }catch(e){}
   if(!runs) try{ const r=await fetch('https://api.github.com/repos/kfarris85/dashboard/actions/runs?per_page=60',{cache:'no-cache'});
@@ -3452,7 +3455,7 @@ async function loadStatus(){
       for(const x of d.workflow_runs||[]){ if(seen[x.name]) continue; seen[x.name]=1; runs.push({name:x.name,status:x.status,concl:x.conclusion,t:Date.parse(x.updated_at||x.created_at),url:x.html_url,event:x.event}); } }
     else runErr=r.status===403?'GitHub rate limit, try again in a bit':'HTTP '+r.status; }catch(e){ runErr='offline'; }
   S.stData={files,runs,runErr,sbRuns}; S.stAt=Date.now(); S.stBusy=false;
-  const lv=[...files.map(stFileLevel),...(runs||[]).map(stRunLevel),...(sbRuns||[]).map(stRunLevel)];
+  const lv=[...files.map(stFileLevel),...(runs||[]).map(stRunLevel),...(sbRuns||[]).map(stRunLevel),...(S.stStale?['bad']:[])];
   S.stWorst=lv.includes('bad')?'bad':lv.includes('warn')?'warn':'ok';
   renderStatus();
 }
@@ -3480,7 +3483,7 @@ function renderStatus(){
   box.innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">System status</h3>
     <div class="st-sum"><span class="st-dot ${S.stWorst}"></span>${esc(lab)}</div>
     <p class="sub" style="margin:0 0 6px">Green = fine. Yellow = older than usual (some files only change when there’s something new). Red = a run failed or data is well past due.</p>
-    <h4 style="margin:12px 0 2px">Automatic jobs (GitHub Actions)</h4>${S.stSnap?`<p class="sub" style="margin:0 0 4px">Every job’s latest run as of ${esc(stAge(S.stSnap))}.</p>`:''}${runRows}${sbRows}
+    <h4 style="margin:12px 0 2px">Automatic jobs (GitHub Actions)</h4>${S.stStale?`<p class="sub" style="margin:0 0 4px"><b class="bad">⚠️ The job status file hasn’t updated in ${esc(stAge(S.stStale).replace(' ago',''))}.</b> It’s written every 15 min by Live Lines, which the Clock starts, so the Clock may be down. The job list below may be out of date.</p>`:''}${S.stSnap?`<p class="sub" style="margin:0 0 4px">Every job’s latest run as of ${esc(stAge(S.stSnap))}.</p>`:''}${runRows}${sbRows}
     <h4 style="margin:14px 0 2px">Data the dashboard reads</h4>${fileRows}
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
@@ -5952,6 +5955,8 @@ function oppIntro(){
     const row=(lab,x)=>x?`<tr><td>${lab}</td><td>${x.n}</td><td><b>${Math.round(x.a*100)}%</b></td><td>${Math.round(x.w*100)}%</td><td>${Math.round(x.v*100)}%</td></tr>`:'';
     t=`<div class="tbl"><table class="btable"><thead><tr><th>Model vs Vegas</th><th>Picks</th><th>Won</th><th>Model</th><th>Vegas</th></tr></thead><tbody>${row('10+ pts higher',g(10,99))}${row('5–10 higher',g(5,10))}${row('2–5 higher',g(2,5))}${row('About even',g(-2,2))}${row('Lower than Vegas',g(-99,-2))}</tbody></table></div>`; }
   return `<p class="sub" style="margin:0 0 8px">Today’s moneyline picks (next ${BO_HOURS} h), ranked by expected return at the real price. The chance used starts from the market’s no-vig number and adds only as much of the model’s disagreement as has actually shown up in its graded picks. When the model and Vegas disagree, Vegas has been closer:</p>${t}
+    <p class="lc-note" style="margin:6px 0 0">Vegas % is the no-vig chance where a moneyline exists. College hoops games mostly have only a spread, so their Vegas % is converted from the spread; over ${I?I.rows.filter(x=>x.lg==='cbb'&&x.v!=null).length.toLocaleString():'—'} graded college picks it ran about ${(()=>{ const r=I?I.rows.filter(x=>x.lg==='cbb'&&x.v!=null):[]; return r.length?(r.reduce((a,x)=>a+x.v,0)/r.length-100*r.filter(x=>x.ok).length/r.length).toFixed(1):'—'; })()} pts above results.${(()=>{ const r=I?I.rows.filter(x=>x.v!=null):[]; if(!r.length) return ''; const br=f=>r.reduce((a,x)=>a+(f(x)-(x.ok?1:0))**2,0)/r.length;
+      return ` Accuracy over all ${r.length.toLocaleString()} graded picks with a Vegas number (Brier score, lower = better): model ${br(x=>x.w/100).toFixed(3)}, Vegas ${br(x=>x.v/100).toFixed(3)}, half-and-half ${br(x=>(x.w+x.v)/200).toFixed(3)}.`; })()}</p>
     <p class="sub" style="margin:8px 0 0">So most days nothing clears the bar here. That’s the honest answer, and it updates by itself as more picks are graded. The rules that <i>have</i> beaten the line are in ★ Value picks and Today’s plays. Spreads and totals left out (near break-even). Statistical output, not betting advice.</p>`; }
 /* situations (scripts/situations.py, every publish): proven spots tag today's picks; the rest is shown as tested */
 S.sit=null;
@@ -5973,30 +5978,39 @@ function sitHTML(){
     for(const {lg,g} of pbGames()){ const p=findPick(g,lg); if(!p) continue; for(const r of J.proven){ const m=sitMatch(r,lg,p); if(m) hits.push({lg,g,r,m}); } }
     today=`<h4 style="margin:10px 0 4px">Today’s picks in a proven spot</h4>${hits.length?`<div class="hm-list">${hits.slice(0,12).map(h=>`<button class="hm-row" type="button" data-hgo="${h.lg}|${h.g.id}|${ymd(h.g.date)}"><span class="hm-lg">${esc(HLG[h.lg])}</span><span class="hm-m"><b>${esc(h.m)}</b><span class="muted">${esc(h.g.away.abbr||'')} @ ${esc(h.g.home.abbr||'')} · ${esc(h.r.label)} (${h.r.w}–${h.r.n-h.r.w}, ${pc(h.r.pct)})</span></span></button>`).join('')}</div>`:'<p class="muted" style="margin:0">None on today’s slate.</p>'}`; }
   const show=J.rows.filter(r=>r.status).slice(0,12);
-  const row=r=>`<tr><td>${r.status==='proven'?'✅ ':''}${esc(lgN(r.lg))} · ${esc(r.label)} <small class="muted">${r.market==='ats'?'spread':'total'}</small></td><td>${r.w}–${r.n-r.w}</td><td><b>${pc(r.pct)}</b></td><td>${r.z.toFixed(2)}</td><td>${pc(r.half1)} / ${pc(r.half2)}</td></tr>`;
+  const rng=r=>r.ci?`<small class="muted" style="display:block">${Math.round(r.ci[0])}–${Math.round(r.ci[1])}%</small>`:'';
+  const row=r=>`<tr><td>${r.status==='proven'?'✅ ':''}${esc(lgN(r.lg))} · ${esc(r.label)} <small class="muted">${r.market==='ats'?'spread':r.market==='open'?'backfill · look-ahead':'total'}</small></td><td>${r.w}–${r.n-r.w}</td><td><b>${pc(r.pct)}</b>${rng(r)}</td><td>${r.z.toFixed(2)}</td><td>${pc(r.half1)} / ${pc(r.half2)}</td></tr>`;
   return `<details class="panel hdeet"${J.proven&&J.proven.length?' open':''}><summary><div><h3>Situations tested (${J.tested})</h3><p class="sub">${J.proven&&J.proven.length?`<b>${J.proven.length} proven</b> · `:'None proven yet · '}spreads and totals in specific spots, vs the ${J.break_even}% break-even</p></div></summary><div class="dbody">
     <p class="sub" style="margin:0 0 6px">Every graded pick, split by things known before the game: underdog or favorite, home or road, spread size, rest days and back-to-backs, neutral site, ranked teams, and the size and side of the model’s total gap. With this many tests a few look good by luck, so a spot only counts as proven with ${esc(J.bar)}. These held up in both halves but aren’t proven:</p>
     ${today}<div class="tbl"><table class="btable"><thead><tr><th>Situation</th><th>Record</th><th>Win</th><th>z</th><th>1st / 2nd half</th></tr></thead><tbody>${show.map(row).join('')||'<tr><td colspan="5" class="muted">Nothing above break-even in both halves.</td></tr>'}</tbody></table></div>
-    <p class="lc-note">z = how far above break-even, in standard errors (1.0 happens by luck about 1 time in 6; 2.33 about 1 in 100). Rechecked every 30 min as games are graded.</p></div></details>`;
+    <p class="lc-note">z = how far above the ${J.break_even}% break-even, in standard errors (1.0 happens by luck about 1 time in 6; 2.33 about 1 in 100). Small number under Win = the 95% range for the true rate. With ${J.tested} spots tested, the best one would show a z of about ${J.luck_z!=null?J.luck_z.toFixed(1):'2.5'} from luck alone, so nothing near that means anything. Rechecked every 30 min as games are graded.</p></div></details>`;
 }
-/* Dec 12 2026 deep dive: the college hoops model's edge lives at the OPENING line (posted ~3-5 PM CT the day before).
-   The line moves toward the model 72% of the time when it's 3+ pts off; graded at the opener its side covers ~58% at 4+ pts,
-   ~54% at the close. Not proven yet (z ~1.1): shown with its running record, and the early ★ list shows whether each
-   number has already moved. */
+/* Dec 12 2026 deep dive: the college hoops model's edge may live at the OPENING line (posted ~3-5 PM CT the day before).
+   Stats review (same night): the backfill compared the 8 AM game-day model to the night-before opener, so it had a look-ahead;
+   it's shown labeled and can't be proven. The real test is the pre-registered night-before log (situations.json opener_live,
+   rule locked Dec 12): 3+ pts off, graded at the number when the alert goes out, vs 52.38%, final look at 1,160 games,
+   early count only at z >= 3.0, CLV t-stat as the early signal. */
 S.earlyF=S.earlyF||{};
 function loadEarly(d){ if(S.earlyF[d]!==undefined) return; S.earlyF[d]=null; fetch(`data/cbb/early/${d}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{ S.earlyF[d]=j||{}; boRerender(); }).catch(()=>{ S.earlyF[d]={}; }); }
 function earlyHTML(){
-  const J=S.sit, O=J&&J.opener?J.opener.filter(r=>r.lg==='cbb'):[]; const days=[ymd(new Date()),ymd(new Date(Date.now()+864e5))]; days.forEach(loadEarly);
-  const pc=x=>x==null?'—':Math.round(x)+'%';
-  const tbl=O.length?`<div class="tbl"><table class="btable"><thead><tr><th>Off by</th><th>Opener</th><th>Close</th><th>Line moved</th></tr></thead><tbody>${O.map(r=>`<tr><td>${r.status==='proven'?'✅ ':r.status==='watch'?'👀 ':''}${esc(r.label.replace('Model side vs the opening line, ',''))}</td><td><b>${r.w}–${r.n-r.w}</b> (${pc(r.pct)})</td><td>${pc(r.close_pct)}</td><td>${r.moved_toward}↗ ${r.moved_away}↘</td></tr>`).join('')}</tbody></table></div>`:'';
+  const J=S.sit, O=J&&J.opener?J.opener.filter(r=>r.lg==='cbb'):[], L=(J&&J.opener_live)||[], PR=(J&&J.prereg)||null; const days=[ymd(new Date()),ymd(new Date(Date.now()+864e5))]; days.forEach(loadEarly);
+  const pc=x=>x==null?'—':Math.round(x)+'%', rg=r=>r.ci?`<small class="muted" style="display:block">${Math.round(r.ci[0])}–${Math.round(r.ci[1])}%</small>`:'';
+  const ST={proven:'✅ proven',failed:'❌ failed',clv_positive:'📈 beats close',collecting:'collecting',exploratory:'shown only'};
+  const clvC=r=>r.clv_avg==null?'—':`${r.clv_avg>0?'+':''}${r.clv_avg.toFixed(2)} pts${r.clv_t!=null?`<small class="muted" style="display:block">t ${r.clv_t.toFixed(1)}</small>`:''}`;
+  const T3=L.find(r=>r.tested);
+  const live=L.length?`<div class="tbl"><table class="btable"><thead><tr><th>Night-before</th><th>At alert #</th><th>CLV</th><th>Status</th></tr></thead><tbody>${L.map(r=>`<tr><td>${r.tested?'<b>':''}${esc(r.label.replace(' the night-before line',''))}${r.tested?'</b> · the test':''}</td><td>${r.n?`<b>${r.w}–${r.n-r.w}</b> (${pc(r.pct)})${rg(r)}`:'<span class="muted">none graded yet</span>'}</td><td>${clvC(r)}</td><td>${esc(ST[r.status]||r.status)}</td></tr>`).join('')}</tbody></table></div>
+    ${PR&&T3?`<p class="lc-note">Test locked ${esc(PR.locked)} before any result: model side ${PR.gap}+ pts off, graded at the ${esc(PR.graded_at)}, vs ${PR.baseline}%. Final look at ${PR.final_n.toLocaleString()} games (${T3.to_final.toLocaleString()} to go); it counts early only at z ≥ ${PR.interim_z} (100+ games), because checking every day makes luck look real. CLV = closing-line value, how far the line moved toward the side after the alert. It’s the faster signal: a t of ${PR.clv_t}+ on ${PR.clv_min}+ games means it beats the close.</p>`:''}`:'';
+  const tbl=O.length?`<details class="hdeet" style="margin-top:8px"><summary><div><h4 style="margin:0">Backfill (look-ahead, reference only)</h4><p class="sub" style="margin:0">8 AM game-day model vs the night-before opener</p></div></summary><div class="dbody"><div class="tbl"><table class="btable"><thead><tr><th>Off by</th><th>Opener</th><th>Close</th><th>Line moved</th></tr></thead><tbody>${O.map(r=>`<tr><td>${esc(r.label.replace('Model side vs the opening line, ',''))}</td><td><b>${r.w}–${r.n-r.w}</b> (${pc(r.pct)})${rg(r)}</td><td>${pc(r.close_pct)}</td><td>${r.moved_toward}↗ ${r.moved_away}↘</td></tr>`).join('')}</tbody></table></div>
+    <p class="lc-note">The 8 AM model already knew the previous night’s results and news that the opener didn’t, so some of this is the model seeing what moved the line. vs ${J.break_even}% break-even the 3+ row is z ${O[0]?O[0].z.toFixed(1):'—'}. Kept for reference; it can’t be proven.</p></div></details>`:'';
   const items=[]; for(const d of days){ const E=S.earlyF[d]; for(const g of (E&&E.games)||[]) items.push(g); }
   const now=Date.now();
   const rows=items.map(g=>{ const m=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(g.side||''); const L=S.lines&&S.lines['cbb|'+g.id]; if(!m) return '';
     const team=m[1], was=parseFloat(m[2]), last=L&&L.s&&L.s.length?L.s[L.s.length-1][1]:null, cur=last==null?null:(team===g.home?last:-last);
     const st=L&&L.date&&Date.parse(L.date)<now?'<span class="muted">started</span>':cur==null?'<span class="muted">no line now</span>':cur===was?'<b class="good">still at the early number</b>':cur<was?`<b class="bad">now ${cur>0?'+':''}${cur}</b> <span class="muted">(moved ${(was-cur).toFixed(1)} toward the model)</span>`:`<b class="good">now ${cur>0?'+':''}${cur}</b> <span class="muted">(moved ${(cur-was).toFixed(1)} the other way: better number)</span>`;
     return `<div class="st-row"><span class="hm-lg">CBB</span><b>${esc(g.side)}</b><span class="muted" style="text-align:right">${esc(g.tip)} ${esc(g.date.slice(5))}</span><span class="muted">${esc(g.away)} @ ${esc(g.home)} · model ${g.gap} pts off the early line · ${st}</span></div>`; }).join('');
-  return `<div class="panel"><h3 style="margin:0 0 4px">⏰ Best lead: bet college hoops early</h3>
-    <p class="sub" style="margin:0 0 8px">The one place the model shows signs of an edge. When it’s 3+ pts off a college hoops opening line (posted ~3–5 PM CT the day before), the line moves toward the model about 72% of the time. Its side covered more often at the opener than at the close. Not proven yet; this table updates as games are graded (↗ = moved toward the model):</p>${tbl}
+  const tw=O[0]?Math.round(100*O[0].moved_toward/Math.max(1,O[0].moved_toward+O[0].moved_away)):null;
+  return `<div class="panel"><h3 style="margin:0 0 4px">⏰ Lead to test: college hoops early</h3>
+    <p class="sub" style="margin:0 0 8px">The one place the model shows signs of an edge${tw!=null?`: in the backfill, lines it was 3+ pts off moved toward it ${tw}% of the time`:''}. That backfill had a look-ahead, so the real test starts with the night-before runs (5:41 and 8:41 PM CT). Graded at the number in the alert, not the opener, since that’s what can actually be bet. Not proven:</p>${live}${tbl}
     <h4 style="margin:12px 0 2px">Early ★ (model 5+ pts off the night-before line)</h4>${rows||'<p class="muted" style="margin:0">None posted yet. The night-before runs are 5:41 PM and 8:41 PM CT, and they send a phone alert.</p>'}
     <p class="lc-note">“Still at the early number” = the value is still there. A line that has moved toward the model means the market agreed and the extra value is gone. Early numbers have lower limits and move fast. Statistical output, not betting advice.</p></div>`;
 }
