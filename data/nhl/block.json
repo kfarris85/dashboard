@@ -333,7 +333,7 @@
 "win": 52,
 "conf": "Toss-up",
 "best": false,
-"vegas": 56,
+"vegas": 54,
 "line": "NYR -1.5",
 "spreadPick": "CBJ +1.5",
 "cover": 69,
@@ -343,8 +343,8 @@
 3.12
 ],
 "fTotal": 6.14,
-"total": 5.5,
-"lean": "Over",
+"total": 6.5,
+"lean": "Under",
 "why": "power #24 vs #19; model goals 3.0–3.1; home ice"
 },
 {
@@ -356,7 +356,7 @@
 "win": 51,
 "conf": "Toss-up",
 "best": false,
-"vegas": 46,
+"vegas": 45,
 "line": "TOR -1.5",
 "spreadPick": "ANA +1.5",
 "cover": 70,
@@ -394,5 +394,5 @@
 "why": "power #20 vs #6; model goals 3.2–2.9; road team"
 }
 ],
-"updated": "2026-12-13T09:17:29-06:00"
+"updated": "2026-12-13T13:47:33-06:00"
 }
