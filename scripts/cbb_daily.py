@@ -739,8 +739,9 @@ def main():
     except Exception as e:
         # picks are already published and committed by now, so a tracker hiccup is a heads-up, not a failed run
         warnings.append(f'Season Tracker not updated: {e}')
-    # phone alert only on ★ days
-    if best:
+    # phone alert only on ★ days. Dec 12 2026 (evening): off by default - the one morning digest (live_tracker.py,
+    # ~10:30 AM) now carries the college ★ with their good-down-to numbers. CBB_PHONE_SUMMARY=1 turns this back on.
+    if best and os.environ.get('CBB_PHONE_SUMMARY') == '1':
         top = sorted(best, key=lambda p: -p['_value']['gap'])
         lines = [f"{p['Tip (CT)']} · {p['Away']} @ {p['Home']} → ★ **{p['_value']['side']}** · model {p['_value']['gap']} pts off the line ({p['Line']})" for p in top[:12]]
         if rule:

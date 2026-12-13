@@ -17,7 +17,7 @@
                     - new ★ picks posted after the morning digest, in one alert (Dec 4 2026)
 Every step is independent and never blanks an existing file. Statistical info, not betting advice.
 """
-import sys, os, json, re, time, datetime as dt, urllib.request
+import sys, os, json, re, math, time, datetime as dt, urllib.request
 
 ROOT = sys.argv[1]; D = os.path.join(ROOT, "data")
 OFF = sys.argv[sys.argv.index("--offline") + 1] if "--offline" in sys.argv else None
@@ -176,11 +176,17 @@ def side_of(name, g):
     if n in {norm(x) for x in g.get("away_names", [g["away"]])}: return "away"
     return None
 
-def ntfy(title, body, tags, prio="default"):
+def ntfy(title, body, tags, prio="default", click=None):
+    """click = where tapping the alert goes: a page ('stars', 'hist') or a game ('cbb|401917566|20261212')."""
     topic = os.environ.get("NTFY_TOPIC")
-    if NO_ALERTS or not topic or OFF: log("ALERT (not sent):", title, "|", body); return True
+    base = os.environ.get("DASH_URL", "https://kfarris85.github.io/dashboard/")
+    url = base
+    if click:
+        parts = click.split("|")
+        url = base + (f"?lg={parts[0]}&g={parts[1]}&d={parts[2]}" if len(parts) == 3 else f"?lg={parts[0]}")
+    if NO_ALERTS or not topic or OFF: log("ALERT (not sent):", title, "|", body, "|", url); return True
     req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode("utf-8"), method="POST",
-                                 headers={"Title": title.encode("ascii", "ignore").decode(), "Tags": tags, "Priority": prio, "Click": os.environ.get("DASH_URL", "")})
+                                 headers={"Title": title.encode("ascii", "ignore").decode(), "Tags": tags, "Priority": prio, "Click": url})
     try: urllib.request.urlopen(req, timeout=20); return True
     except Exception as e: log("ntfy failed", e); return False
 
@@ -194,9 +200,9 @@ def live_wp(lg, gid):
 
 def alerts(P, seen, lines, games, inj):
     sp = os.path.join(D, "alerts_state.json"); st = jload(sp, {}) or {}; sent = st.setdefault("sent", {})
-    def once(key, title, body, tags, prio="default"):
+    def once(key, title, body, tags, prio="default", click=None):
         if key in sent: return
-        if ntfy(title, body, tags, prio): sent[key] = TS
+        if ntfy(title, body, tags, prio, click): sent[key] = TS
     HLG = {"nfl": "NFL", "cfb": "CFB", "nba": "NBA", "cbb": "CBB", "mlb": "MLB"}
     for lg, b in P.items():
         for pk in (b or {}).get("games", []) or []:
@@ -204,9 +210,10 @@ def alerts(P, seen, lines, games, inj):
             g = match_game(lg, pk, games)
             if not g: continue
             k = pick_key(lg, pk); tag = f"{HLG.get(lg, lg)} {pk.get('away')} @ {pk.get('home')}"
-            # line movement toward the pick (spread, measured from the first snapshot after the pick appeared)
+            # line movement toward the pick: Dec 12 2026, no separate ping any more - the 45-minute pregame ping
+            # shows the current line against the "good down to" number instead.
             rec = lines.get(f"{lg}|{g['id']}")
-            if rec and g["state"] == "pre":
+            if False and rec and g["state"] == "pre":
                 ss = [s for s in rec["s"] if s[1] is not None and s[0] >= seen.get(k, 0) - 3600] or [s for s in rec["s"] if s[1] is not None]
                 if len(ss) >= 2:
                     side = side_of(pk.get("pick"), g)
@@ -221,9 +228,10 @@ def alerts(P, seen, lines, games, inj):
                     if lg in ("nfl", "cfb") and v["pos"].upper() not in KEY_POS: continue
                     if v["since"] <= seen.get(k, TS): continue
                     once(f"inj|{k}|{v['name']}|{v['status']}", f"⚠ Pick may be stale: {pk.get('pick')} ★",
-                         f"{tag}: {v['name']} ({v['team']} {v['pos']}) now {v['status']}, after the pick was made.", "warning", "high")
-            # upset watch
-            if g["state"] == "in":
+                         f"{tag}: {v['name']} ({v['team']} {v['pos']}) now {v['status']}, after the pick was made.", "warning", "high",
+                         f"{lg}|{g['id']}|{dday(g)}")
+            # upset watch: Dec 12 2026, off (a live sweat, nothing to act on)
+            if False and g["state"] == "in":
                 h = live_wp(lg, g["id"]); side = side_of(pk.get("pick"), g)
                 if h is not None and side:
                     pw = h if side == "home" else 1 - h
@@ -233,7 +241,7 @@ def alerts(P, seen, lines, games, inj):
             recent = False
             try: recent = (NOW - dt.datetime.fromisoformat(str(g["date"]).replace("Z", "+00:00"))).total_seconds() < 18 * 3600
             except Exception: pass
-            if g["state"] == "post" and g["completed"] and recent:
+            if False and g["state"] == "post" and g["completed"] and recent:   # Dec 12 2026: finals go in the nightly wrap
                 try:
                     hs, as_ = float(g["hs"]), float(g["as_"]); side = side_of(pk.get("pick"), g)
                     if side:
@@ -266,31 +274,82 @@ def alerts(P, seen, lines, games, inj):
                 if not side: continue
                 win = float(pk["win"]) if side == dog else 100 - float(pk["win"])
                 if win <= 40 or toward < 1: continue
+                if side != dog: continue        # Dec 12 2026: only when the underdog IS the model's pick
                 team = g[dog]; tag = f"{HLG.get(lg, lg)} {pk.get('away')} @ {pk.get('home')}"
                 once(f"dog|{k}", f"Upset alert: {team} +{pts:g} ({round(win)}%)",
                      f"{tag}: the model gives {team} a {round(win)}% chance as a {pts:g}-pt underdog, and the line has moved "
                      f"{toward:.1f} toward them ({first:+g} -> {now:+g} home). " + ("It's the model's pick." if side == dog else f"Model still picks {pk.get('pick')}, but closer than Vegas."),
-                     "dog", "high" if side == dog else "default")
+                     "dog", "high" if side == dog else "default", f"{lg}|{g['id']}|{dday(g)}")
             except Exception as e: log("upset alert skipped:", repr(e)[:120])
     digest(P, lines, games, inj, seen, st)
     new_stars(P, seen, st, sent)
+    pregame(P, lines, games, st, sent)
+    wrap(P, games, st)
     st["sent"] = {k: v for k, v in sent.items() if v >= TS - 14 * 86400}
     st["updated"] = NOW.isoformat(timespec="seconds"); jsave(sp, st)
 
 CT = dt.timezone(dt.timedelta(hours=-6))
+def dday(g):
+    try: return dt.datetime.fromisoformat(str(g["date"]).replace("Z", "+00:00")).astimezone(CT).strftime("%Y%m%d")
+    except Exception: return NOW.astimezone(CT).strftime("%Y%m%d")
+
+def side_line(txt):
+    m = re.match(r"^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$", str(txt or "").strip())
+    return (m.group(1), float(m.group(2))) if m else (None, None)
+
+def good_to(pk):
+    """Dec 12 2026: the worst number still worth taking for a ★ value pick (the rule's gap still clears)."""
+    v = pk.get("value") or {}
+    team, n = side_line(v.get("side"))
+    if team is None or v.get("gap") is None: return None
+    worst = math.ceil(2 * (n - (float(v["gap"]) - float(v.get("min") or 5))) - 1e-9) / 2
+    return team, n, worst
+
+def total_lean(lg, pk):
+    """College hoops total leans the dashboard shows (pace model 6+ pts off the total): (side, total, good-to)."""
+    try: f, t = float(pk.get("fTotal")), float(pk.get("total"))
+    except (TypeError, ValueError): return None
+    if lg != "cbb" or abs(f - t) < 6: return None
+    if f > t: return "Over", t, math.floor(2 * (f - 6) + 1e-9) / 2
+    return "Under", t, math.ceil(2 * (f + 6) - 1e-9) / 2
+
+def fmt_n(x): return f"{x:+g}" if x else "PK"
+
+def tip(g):
+    try: return dt.datetime.fromisoformat(str(g["date"]).replace("Z", "+00:00")).astimezone(CT).strftime("%-I:%M %p")
+    except Exception: return ""
+
+def cur_side_line(lines, lg, g, team):
+    """The value side's current spread from the 15-minute line log."""
+    rec = lines.get(f"{lg}|{g['id']}") or {}
+    ss = [x for x in rec.get("s", []) if x[1] is not None]
+    side = side_of(team, g)
+    if not ss or not side: return None
+    return ss[-1][1] if side == "home" else -ss[-1][1]
+
 def digest(P, lines, games, inj, seen, st):
-    """Morning digest, once a day on the first run between 10:30 and 1pm Central (after the college hoops picks publish)."""
+    """Morning digest, once a day on the first run between 10:30 and 1pm Central (after the morning picks publish).
+    Dec 12 2026: the one morning message - ★ value picks with their good-down-to numbers, college total leans,
+    the top ✓ best picks, line moves and stale-pick warnings. Tapping it opens Today's best."""
     now = NOW.astimezone(CT); day = now.strftime("%Y-%m-%d")
     if st.get("digest") == day or not (now.hour * 60 + now.minute >= 630 and now.hour < 13): return
-    HLG = {"nfl": "NFL", "cfb": "CFB", "nba": "NBA", "cbb": "CBB", "mlb": "MLB"}
+    HLG = {"nfl": "NFL", "cfb": "CFB", "nba": "NBA", "cbb": "CBB", "mlb": "MLB", "nhl": "NHL"}
     upto = (now + dt.timedelta(days=3)).strftime("%Y-%m-%d") if now.weekday() in (2, 3) else day   # Wed/Thu: include the weekend's football
-    stars, moves, stale = [], [], []
+    stars, leans, best, moves, stale = [], [], [], [], []
     for lg, b in P.items():
         for pk in (b or {}).get("games", []) or []:
-            if not pk.get("best") or not (day <= str(pk.get("date", "")) <= upto): continue
-            stars.append(f"{HLG.get(lg, lg)} {pk.get('pick')} {pk.get('win')}% ({pk.get('away')} @ {pk.get('home')})")
+            if not (day <= str(pk.get("date", "")) <= upto): continue
             g = match_game(lg, pk, games)
-            if not g: continue
+            if pk.get("best"):
+                gt = good_to(pk)
+                stars.append(f"{HLG.get(lg, lg)} {(pk.get('value') or {}).get('side') or pk.get('pick')}"
+                             + (f" (good to {fmt_n(gt[2])})" if gt else "") + (f" {tip(g)}" if g else ""))
+            tl = total_lean(lg, pk)
+            if tl: leans.append(f"{HLG.get(lg, lg)} {tl[0]} {tl[1]:g} (good to {tl[2]:g}) {pk.get('away')}@{pk.get('home')}")
+            if pk.get("bestOld"):
+                try: best.append((float(pk.get("win") or 0), f"{pk.get('pick')} {pk.get('win')}%"))
+                except ValueError: pass
+            if not g or not pk.get("best"): continue
             rec = lines.get(f"{lg}|{g['id']}"); side = side_of(pk.get("pick"), g)
             ss = [x for x in (rec or {}).get("s", []) if x[1] is not None]
             if side and len(ss) >= 2:
@@ -300,11 +359,93 @@ def digest(P, lines, games, inj, seen, st):
                 if v["team"] in (g["home"], g["away"]) and re.search(r"out|doubtful", v["status"], re.I) and v["since"] > seen.get(pick_key(lg, pk), TS) \
                    and (lg not in ("nfl", "cfb") or v["pos"].upper() in KEY_POS):
                     stale.append(f"{v['name']} ({v['team']}) {v['status']}")
-    if not stars: return
-    body = "★ " + "\n★ ".join(stars[:12]) + (f"\n+{len(stars)-12} more" if len(stars) > 12 else "")
+    if not stars and not leans: return          # quiet day: no ping (same rule as before: only days with something to play)
+    best.sort(reverse=True)
+    body = ""
+    if stars: body += "★ " + "\n★ ".join(stars[:10]) + (f"\n+{len(stars)-10} more ★" if len(stars) > 10 else "")
+    if leans: body += ("\n" if body else "") + "Totals: " + "; ".join(leans[:4]) + (f" +{len(leans)-4} more" if len(leans) > 4 else "")
+    if best: body += f"\n✓ Best picks ({len(best)}): " + ", ".join(x[1] for x in best[:5])
     if moves: body += "\nLines: " + "; ".join(moves[:6])
     if stale: body += "\n⚠ After the pick: " + "; ".join(stale[:4])
-    if ntfy(f"Today's ★ picks · {now.strftime('%a %b %-d')}", body, "sunrise"): st["digest"] = day; st["digest_ts"] = TS
+    title = f"Today · {len(stars)} ★ value" + (f" · {len(leans)} total leans" if leans else "") + f" · {now.strftime('%a %b %-d')}"
+    if ntfy(title, body, "sunrise", click="stars"): st["digest"] = day; st["digest_ts"] = TS
+
+def pregame(P, lines, games, st, sent):
+    """Dec 12 2026: one ping ~30-45 min before ★ value picks and college total leans start, with the current
+    number against the good-down-to number (still good / PASS). Games starting together share one ping."""
+    HLG = {"nfl": "NFL", "cfb": "CFB", "nba": "NBA", "cbb": "CBB", "mlb": "MLB", "nhl": "NHL"}
+    soon = []
+    for lg, b in P.items():
+        for pk in (b or {}).get("games", []) or []:
+            tl = total_lean(lg, pk)
+            if not pk.get("best") and not tl: continue
+            g = match_game(lg, pk, games)
+            if not g or g["state"] != "pre": continue
+            try: start = dt.datetime.fromisoformat(str(g["date"]).replace("Z", "+00:00"))
+            except Exception: continue
+            mins = (start - NOW).total_seconds() / 60
+            k = pick_key(lg, pk)
+            if not (0 < mins <= 45) or f"pre|{k}" in sent: continue
+            if pk.get("best"):
+                gt = good_to(pk)
+                cur = cur_side_line(lines, lg, g, gt[0]) if gt else None
+                verdict = "" if cur is None or not gt else (" → still good" if cur >= gt[2] else f" → PASS, past {fmt_n(gt[2])}")
+                soon.append((start, lg, g, k, f"★ {HLG.get(lg, lg)} {(pk.get('value') or {}).get('side')}"
+                             + (f" · now {fmt_n(cur)}" if cur is not None and gt else "") + (f" · good to {fmt_n(gt[2])}" if gt else "") + verdict + f" · {tip(g)}"))
+            else:
+                rec = lines.get(f"{lg}|{g['id']}") or {}
+                ss = [x for x in rec.get("s", []) if len(x) > 2 and x[2] is not None]
+                cur = ss[-1][2] if ss else None
+                ok = None if cur is None else (cur <= tl[2] if tl[0] == "Over" else cur >= tl[2])
+                soon.append((start, lg, g, k, f"{HLG.get(lg, lg)} {tl[0]} {tl[1]:g} ({pk.get('away')}@{pk.get('home')})"
+                             + (f" · now {cur:g}" if cur is not None else "") + f" · good to {tl[2]:g}"
+                             + ("" if ok is None else " → still good" if ok else " → PASS") + f" · {tip(g)}"))
+    if not soon: return
+    soon.sort(key=lambda x: x[0])
+    first = soon[0]
+    click = f"{first[1]}|{first[2]['id']}|{dday(first[2])}" if len(soon) == 1 else "stars"
+    title = "Starting soon: " + (soon[0][4].split(" · ")[0] if len(soon) == 1 else f"{len(soon)} plays")
+    if ntfy(title, "\n".join(x[4] for x in soon[:8]), "alarm_clock", click=click):
+        for x in soon: sent[f"pre|{x[3]}"] = TS
+
+def wrap(P, games, st):
+    """Dec 12 2026: one nightly results ping instead of one per game - ★ value picks against the spread at the pick's
+    number, ✓ best picks straight up, college total leans. Sent once everything is final, or at 11:30 PM."""
+    now = NOW.astimezone(CT); day = now.strftime("%Y-%m-%d")
+    if st.get("wrap") == day or now.hour < 21: return
+    val = [0, 0, 0]; bst = [0, 0]; tot = [0, 0, 0]; pending = 0; lines_out = []
+    for lg, b in P.items():
+        for pk in (b or {}).get("games", []) or []:
+            if str(pk.get("date", "")) != day: continue
+            tl = total_lean(lg, pk)
+            if not (pk.get("best") or pk.get("bestOld") or tl): continue
+            g = match_game(lg, pk, games)
+            if not g: continue
+            if g["state"] != "post":
+                pending += 1; continue
+            try: hs, as_ = float(g["hs"]), float(g["as_"])
+            except (TypeError, ValueError): continue
+            if pk.get("bestOld"):
+                side = side_of(pk.get("pick"), g)
+                if side: bst[0 if ((hs > as_) if side == "home" else (as_ > hs)) else 1] += 1
+            if pk.get("best"):
+                team, n = side_line((pk.get("value") or {}).get("side"))
+                side = side_of(team, g) if team else None
+                if side:
+                    m = (hs - as_ if side == "home" else as_ - hs) + n
+                    val[0 if m > 0 else 1 if m < 0 else 2] += 1
+                    lines_out.append(f"{'✅' if m > 0 else '❌' if m < 0 else '➖'} {team} {fmt_n(n)} ({g['away']} {g['as_']}-{g['home']} {g['hs']})")
+            if tl:
+                m = (hs + as_ - tl[1]) if tl[0] == "Over" else (tl[1] - hs - as_)
+                tot[0 if m > 0 else 1 if m < 0 else 2] += 1
+    if not (sum(val) + sum(bst) + sum(tot)): return
+    if pending and not (now.hour == 23 and now.minute >= 30): return
+    rec = lambda r: f"{r[0]}-{r[1]}" + (f"-{r[2]}" if len(r) > 2 and r[2] else "")
+    title = f"Tonight: ★ {rec(val)} ATS · ✓ {rec(bst)}" if sum(val) else f"Tonight: ✓ best picks {rec(bst)}"
+    body = "\n".join(lines_out[:10])
+    if sum(tot): body += ("\n" if body else "") + f"Total leans {rec(tot)}"
+    if pending: body += f"\n{pending} still going"
+    if ntfy(title, body or "All final.", "checkered_flag", "low", click="hist"): st["wrap"] = day
 
 def new_stars(P, seen, st, sent):
     """Dec 4 2026: one alert when new ★ picks post after the morning digest (the digest already lists
@@ -324,7 +465,7 @@ def new_stars(P, seen, st, sent):
     if not fresh: return
     body = "\n".join(f"★ {HLG.get(lg, lg)} {pk.get('pick')} {pk.get('win')}% ({pk.get('away')} @ {pk.get('home')}, {pk.get('date')})" for lg, pk, _ in fresh[:10])
     if len(fresh) > 10: body += f"\n+{len(fresh) - 10} more"
-    if ntfy(f"{len(fresh)} new ★ pick{'s' if len(fresh) != 1 else ''} posted", body, "star"):
+    if ntfy(f"{len(fresh)} new ★ pick{'s' if len(fresh) != 1 else ''} posted", body, "star", click="stars"):
         for _, _, k in fresh: sent[f"new|{k}"] = TS
 
 if __name__ == "__main__":
