@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T10:37:35-06:00",
+ "updated": "2026-12-13T17:07:38-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model 55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.",
  "leagues": {
@@ -139,13 +139,13 @@
    }
   },
   "nba": {
-   "n": 334,
-   "acc_model": 66.2,
-   "acc_market": 67.7,
-   "logloss_model": 0.6159,
-   "logloss_market": 0.5947,
-   "brier_model": 0.2138,
-   "brier_market": 0.205,
+   "n": 342,
+   "acc_model": 65.8,
+   "acc_market": 67.5,
+   "logloss_model": 0.616,
+   "logloss_market": 0.5953,
+   "brier_model": 0.2139,
+   "brier_market": 0.2053,
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
@@ -153,18 +153,18 @@
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 168,
-    "l": 166,
-    "pct": 50.3,
-    "z": -0.76
+    "w": 173,
+    "l": 169,
+    "pct": 50.6,
+    "z": -0.67
    },
    "clv": {
-    "n": 300,
-    "beat": 63,
-    "lost": 52,
-    "flat": 185,
-    "beat_pct": 54.8,
-    "z": 1.03,
+    "n": 308,
+    "beat": 65,
+    "lost": 53,
+    "flat": 190,
+    "beat_pct": 55.1,
+    "z": 1.1,
     "avg_pts": 0.06
    },
    "zones": {
@@ -175,13 +175,13 @@
     },
     "dog_40_50": {
      "w": 8,
-     "l": 8,
-     "roi": 7.5
+     "l": 9,
+     "roi": 1.2
     },
     "disagrees": {
      "w": 8,
-     "l": 13,
-     "roi": -18.1
+     "l": 14,
+     "roi": -21.8
     }
    },
    "gap_buckets": [
@@ -300,49 +300,56 @@
    }
   },
   "cbb": {
-   "n": 1388,
-   "acc_model": 73.0,
-   "acc_market": 73.6,
-   "logloss_model": 0.5042,
-   "logloss_market": 0.4751,
-   "brier_model": 0.172,
-   "brier_market": 0.1627,
+   "n": 1479,
+   "acc_model": 73.2,
+   "acc_market": 73.4,
+   "logloss_model": 0.502,
+   "logloss_market": 0.4749,
+   "brier_model": 0.171,
+   "brier_market": 0.1626,
    "blend_w": -0.15,
    "blend_ci90": [
-    -0.4,
-    0.0
+    -0.35,
+    0.1
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 714,
-    "l": 674,
-    "pct": 51.4,
-    "z": -0.7
+    "w": 761,
+    "l": 718,
+    "pct": 51.5,
+    "z": -0.71
    },
    "clv": {
-    "n": 1223,
-    "beat": 360,
-    "lost": 269,
-    "flat": 594,
-    "beat_pct": 57.2,
-    "z": 3.63,
-    "avg_pts": 0.18
+    "n": 1314,
+    "beat": 381,
+    "lost": 297,
+    "flat": 636,
+    "beat_pct": 56.2,
+    "z": 3.23,
+    "avg_pts": 0.17
+   },
+   "totals": {
+    "w": 4,
+    "l": 1,
+    "pct": 80.0,
+    "z": 1.24,
+    "since": "2026-12-12"
    },
    "zones": {
     "favorite_80": {
-     "w": 470,
-     "l": 39,
-     "roi": -2.1
+     "w": 499,
+     "l": 41,
+     "roi": -1.9
     },
     "dog_40_50": {
-     "w": 53,
-     "l": 56,
-     "roi": 9.2
+     "w": 59,
+     "l": 60,
+     "roi": 11.3
     },
     "disagrees": {
-     "w": 67,
-     "l": 75,
-     "roi": 13.0
+     "w": 75,
+     "l": 79,
+     "roi": 16.6
     }
    },
    "gap_buckets": [
@@ -479,13 +486,13 @@
    }
   },
   "nhl": {
-   "n": 105,
-   "acc_model": 68.6,
-   "acc_market": 70.5,
-   "logloss_model": 0.6181,
-   "logloss_market": 0.5949,
-   "brier_model": 0.214,
-   "brier_market": 0.2029,
+   "n": 118,
+   "acc_model": 67.8,
+   "acc_market": 69.5,
+   "logloss_model": 0.6292,
+   "logloss_market": 0.6018,
+   "brier_model": 0.2193,
+   "brier_market": 0.2061,
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
@@ -493,10 +500,17 @@
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 21,
-    "l": 25,
-    "pct": 45.7,
-    "z": -0.91
+    "w": 29,
+    "l": 30,
+    "pct": 49.2,
+    "z": -0.5
+   },
+   "totals": {
+    "w": 6,
+    "l": 7,
+    "pct": 46.2,
+    "z": -0.45,
+    "since": "2026-12-12"
    },
    "zones": {
     "favorite_80": null,
@@ -564,6 +578,12 @@
     "l": 510,
     "pct": 51.6,
     "z": -0.53
+   },
+   "live": {
+    "w": 7,
+    "l": 4,
+    "pct": 63.6,
+    "z": 0.75
    }
   }
  }
