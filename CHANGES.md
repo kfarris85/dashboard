@@ -334,3 +334,17 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Dropped the dot-matrix font, LED dot mask and glow. Same black panel and same info, in crisp Inter Tight + JetBrains Mono with tabular numbers, larger type, full-res logos.
 - RED ZONE is now a solid red tag with a soft pulse; red underline on that game's panel.
 - Menu toggle renamed "Scoreboard ticker". sw cache gc-v1147.
+
+## 2026-12-13 nx24 — Arena: more fun, more eye appeal
+- Play animation (football): last pass draws an arc, runs slide out from the line, the ball travels to its new spot. New plays only.
+- Celebrations: TOUCHDOWN / FIELD GOAL / GOAL / HOME RUN / RUN SCORES burst in the scoring team's colors with confetti; LEAD CHANGE for basketball; BIG PLAY (+20 yds), TURNOVER, SACK banners. Respects reduced motion.
+- Shot maps: team filter (both / away / home) and period filter (NBA, CBB, NHL, soccer); MLB "This at-bat / Pitcher's game" toggle with the pitcher's whole map and pitch mix (share, avg mph). New basketball Shot zones card (paint / mid / 3 by team) + hot hand (3+ straight makes).
+- Momentum chart: ESPN win % with team-color fill (home above, away below), period lines, scoring marks, biggest-swing callout.
+- Model tracker: cover meter vs the line, model projection vs now, scoring pace, % of game played. Stats only.
+- Team-color header: split gradient, team-color top stripe, big faded logos. Night lighting on outdoor fields after 5 pm.
+- Football drive chart: every drive as an arrow on a mini field, colored by result.
+- Hot players: 🔥 on leaders with big lines (300 pass yds, 100 rush/rec, 30 pts, 2 goals…). No player photos.
+- Red Zone mode: jumps to NFL/college red-zone trips (and MLB runners in scoring position, 7th+, within 2) and back to your game; "Back to …" button.
+- Score alerts: chime (vibrate on Android) when the game you're watching scores.
+- Fix: ticker team/score fonts were being overridden by the old ticker rule (light theme scores looked dim).
+- sw cache gc-v1148.
