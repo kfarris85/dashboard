@@ -1,0 +1,22 @@
+name: Send Test Phone Alert
+
+# Dec 12 2026: run this from the Actions tab (Run workflow) to check that alerts reach your phone.
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'What the test alert says'
+        required: false
+        default: 'Test alert from your Model Game Center. If you can read this, phone alerts work. Tap to open the dashboard.'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send it
+        env:
+          MSG: ${{ inputs.message }}
+        run: |
+          curl -s -m 20 -H "Title: Test alert" -H "Tags: white_check_mark" -H "Click: https://kfarris85.github.io/dashboard/" \
+            --data-binary "$MSG" "https://ntfy.sh/kfarris-models-47a9150568a2"
