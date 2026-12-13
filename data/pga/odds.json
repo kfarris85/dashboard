@@ -2,7 +2,7 @@
 "event_id": "401909147",
 "event": "PGA Tour Q-School presented by Korn Ferry",
 "start": "2026-12-10",
-"updated": "2026-12-13T10:23:20-06:00",
+"updated": "2026-12-13T12:23:27-06:00",
 "live": true,
 "round": 4,
 "cut": 65,
@@ -10,10 +10,10 @@
 "players": {
 "5076011": {
 "name": "Adrien Dumont de Chassart",
-"win": 33.6,
-"top5": 82.1,
-"top10": 94.5,
-"top20": 99.1,
+"win": 61.9,
+"top5": 99.4,
+"top10": 100.0,
+"top20": 100.0,
 "cut": 100.0,
 "skill": 1.76,
 "rounds": 174,
@@ -21,10 +21,10 @@
 },
 "11385": {
 "name": "Rico Hoey",
-"win": 35.4,
-"top5": 83.7,
-"top10": 95.3,
-"top20": 99.1,
+"win": 32.8,
+"top5": 96.4,
+"top10": 99.7,
+"top20": 100.0,
 "cut": 100.0,
 "skill": 1.93,
 "rounds": 293,
@@ -32,10 +32,10 @@
 },
 "5268628": {
 "name": "Matthew Watkins",
-"win": 2.7,
-"top5": 29.9,
-"top10": 59.6,
-"top20": 86.5,
+"win": 0.5,
+"top5": 61.6,
+"top10": 96.3,
+"top20": 100.0,
 "cut": 100.0,
 "skill": -0.43,
 "rounds": 2,
@@ -43,21 +43,10 @@
 },
 "5362051": {
 "name": "Luke Potter",
-"win": 2.0,
-"top5": 25.8,
-"top10": 53.9,
-"top20": 83.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5234018": {
-"name": "Thomas Ponder",
-"win": 2.2,
-"top5": 24.9,
-"top10": 53.2,
-"top20": 81.4,
+"win": 0.8,
+"top5": 55.6,
+"top10": 91.6,
+"top20": 99.4,
 "cut": 100.0,
 "skill": -1.0,
 "rounds": 0,
@@ -65,76 +54,43 @@
 },
 "9127": {
 "name": "Adam Svensson",
-"win": 7.9,
-"top5": 48.0,
-"top10": 74.0,
-"top20": 92.2,
+"win": 2.6,
+"top5": 66.9,
+"top10": 93.2,
+"top20": 99.3,
 "cut": 100.0,
 "skill": 1.17,
 "rounds": 268,
 "rank": 180
 },
-"5293234": {
-"name": "Filip Jakubcik",
-"win": 1.2,
-"top5": 16.7,
-"top10": 40.5,
-"top20": 72.2,
+"5234018": {
+"name": "Thomas Ponder",
+"win": 0.3,
+"top5": 27.0,
+"top10": 69.7,
+"top20": 93.8,
 "cut": 100.0,
-"skill": -0.6,
-"rounds": 4,
-"rank": 1146
+"skill": -1.0,
+"rounds": 0,
+"rank": null
 },
-"4408315": {
-"name": "Vince Whaley",
-"win": 3.7,
-"top5": 33.4,
-"top10": 62.1,
-"top20": 86.9,
+"4691933": {
+"name": "John Pak",
+"win": 0.6,
+"top5": 38.3,
+"top10": 79.4,
+"top20": 96.6,
 "cut": 100.0,
-"skill": 1.51,
-"rounds": 260,
-"rank": 145
-},
-"4683965": {
-"name": "Travis Trace",
-"win": 1.3,
-"top5": 17.9,
-"top10": 41.8,
-"top20": 72.9,
-"cut": 100.0,
-"skill": -0.46,
-"rounds": 4,
-"rank": 842
-},
-"11333": {
-"name": "Greyson Sigg",
-"win": 4.9,
-"top5": 37.5,
-"top10": 64.5,
-"top20": 87.9,
-"cut": 100.0,
-"skill": 1.71,
-"rounds": 170,
-"rank": 126
-},
-"10047": {
-"name": "Cole Hammer",
-"win": 2.0,
-"top5": 22.4,
-"top10": 47.9,
-"top20": 76.5,
-"cut": 100.0,
-"skill": 0.12,
-"rounds": 6,
-"rank": 394
+"skill": 0.93,
+"rounds": 84,
+"rank": 221
 },
 "5075652": {
 "name": "A.J. Ewart",
-"win": 0.3,
-"top5": 10.1,
-"top10": 36.9,
-"top20": 77.5,
+"win": 0.0,
+"top5": 0.1,
+"top10": 45.7,
+"top20": 100.0,
 "cut": 100.0,
 "skill": 1.8,
 "rounds": 95,
@@ -142,87 +98,65 @@
 },
 "4408319": {
 "name": "Danny Walker",
-"win": 0.2,
-"top5": 7.6,
-"top10": 31.7,
-"top20": 72.7,
+"win": 0.0,
+"top5": 0.1,
+"top10": 45.8,
+"top20": 100.0,
 "cut": 100.0,
 "skill": 0.99,
 "rounds": 151,
 "rank": 211
 },
+"5293234": {
+"name": "Filip Jakubcik",
+"win": 0.0,
+"top5": 6.1,
+"top10": 45.5,
+"top20": 90.5,
+"cut": 100.0,
+"skill": -0.6,
+"rounds": 4,
+"rank": 1146
+},
+"4408315": {
+"name": "Vince Whaley",
+"win": 0.0,
+"top5": 9.0,
+"top10": 54.2,
+"top20": 93.2,
+"cut": 100.0,
+"skill": 1.51,
+"rounds": 260,
+"rank": 145
+},
 "4904292": {
 "name": "Brandon Hoelzer",
-"win": 0.6,
-"top5": 9.8,
-"top10": 28.2,
-"top20": 59.6,
+"win": 0.1,
+"top5": 11.9,
+"top10": 47.1,
+"top20": 82.7,
 "cut": 100.0,
 "skill": -0.27,
 "rounds": 8,
 "rank": 589
 },
-"4691933": {
-"name": "John Pak",
-"win": 1.5,
-"top5": 17.3,
-"top10": 40.2,
-"top20": 70.5,
+"11333": {
+"name": "Greyson Sigg",
+"win": 0.3,
+"top5": 23.2,
+"top10": 61.1,
+"top20": 88.4,
 "cut": 100.0,
-"skill": 0.93,
-"rounds": 84,
-"rank": 221
-},
-"5075306": {
-"name": "Trent Phillips",
-"win": 0.0,
-"top5": 1.3,
-"top10": 10.6,
-"top20": 46.8,
-"cut": 100.0,
-"skill": 0.48,
-"rounds": 17,
-"rank": 299
-},
-"4565482": {
-"name": "Will Gordon",
-"win": 0.0,
-"top5": 2.5,
-"top10": 15.6,
-"top20": 52.6,
-"cut": 100.0,
-"skill": 1.12,
-"rounds": 152,
-"rank": 192
-},
-"10793": {
-"name": "Thomas Rosenmueller",
-"win": 0.2,
-"top5": 7.2,
-"top10": 25.1,
-"top20": 58.3,
-"cut": 100.0,
-"skill": 1.37,
-"rounds": 99,
-"rank": 160
-},
-"1626": {
-"name": "Bronson Burgoon",
-"win": 0.2,
-"top5": 5.9,
-"top10": 22.1,
-"top20": 55.1,
-"cut": 100.0,
-"skill": 0.97,
-"rounds": 47,
-"rank": 213
+"skill": 1.71,
+"rounds": 170,
+"rank": 126
 },
 "4618114": {
 "name": "Chandler Blanchet",
 "win": 0.0,
-"top5": 0.2,
-"top10": 2.5,
-"top20": 25.0,
+"top5": 0.0,
+"top10": 0.2,
+"top20": 90.3,
 "cut": 100.0,
 "skill": 1.13,
 "rounds": 94,
@@ -231,86 +165,185 @@
 "10990": {
 "name": "Jimmy Stanger",
 "win": 0.0,
-"top5": 0.1,
-"top10": 2.0,
-"top20": 21.0,
+"top5": 0.0,
+"top10": 0.2,
+"top20": 89.7,
 "cut": 100.0,
 "skill": 0.22,
 "rounds": 101,
 "rank": 359
 },
-"4361934": {
-"name": "John VanDerLaan",
+"4565482": {
+"name": "Will Gordon",
 "win": 0.0,
-"top5": 0.2,
-"top10": 2.8,
-"top20": 26.3,
+"top5": 0.0,
+"top10": 0.1,
+"top20": 90.1,
 "cut": 100.0,
-"skill": 1.5,
-"rounds": 79,
-"rank": 146
-},
-"9144": {
-"name": "Justin Lower",
-"win": 0.0,
-"top5": 0.4,
-"top10": 4.2,
-"top20": 29.1,
-"cut": 100.0,
-"skill": 1.3,
-"rounds": 256,
-"rank": 168
+"skill": 1.12,
+"rounds": 152,
+"rank": 192
 },
 "4638": {
 "name": "Ben Martin",
 "win": 0.0,
-"top5": 0.4,
-"top10": 4.5,
-"top20": 28.5,
+"top5": 0.0,
+"top10": 0.1,
+"top20": 90.1,
 "cut": 100.0,
 "skill": 1.16,
 "rounds": 150,
 "rank": 182
 },
-"5294238": {
-"name": "Anthony Delisanti",
+"5215039": {
+"name": "Luke Clanton",
 "win": 0.0,
-"top5": 0.1,
-"top10": 1.8,
-"top20": 17.5,
+"top5": 0.3,
+"top10": 13.1,
+"top20": 76.1,
 "cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
+"skill": 1.62,
+"rounds": 160,
+"rank": 133
+},
+"5203535": {
+"name": "Jackson Van Paris",
+"win": 0.0,
+"top5": 0.2,
+"top10": 11.4,
+"top20": 73.3,
+"cut": 100.0,
+"skill": 0.46,
+"rounds": 12,
+"rank": 304
+},
+"10793": {
+"name": "Thomas Rosenmueller",
+"win": 0.0,
+"top5": 1.4,
+"top10": 20.4,
+"top20": 72.0,
+"cut": 100.0,
+"skill": 1.37,
+"rounds": 99,
+"rank": 160
+},
+"5548": {
+"name": "Adam Hadwin",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 3.9,
+"cut": 100.0,
+"skill": 1.2,
+"rounds": 215,
+"rank": 178
 },
 "4570136": {
 "name": "Nicolo Galletti",
 "win": 0.0,
-"top5": 0.5,
-"top10": 3.7,
-"top20": 22.6,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 4.2,
 "cut": 100.0,
 "skill": -0.21,
 "rounds": 15,
 "rank": 540
 },
+"4361934": {
+"name": "John VanDerLaan",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 3.9,
+"cut": 100.0,
+"skill": 1.5,
+"rounds": 79,
+"rank": 146
+},
 "4410612": {
 "name": "Takumi Kanaya",
 "win": 0.0,
-"top5": 1.4,
-"top10": 8.5,
-"top20": 36.1,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 4.3,
 "cut": 100.0,
 "skill": 1.45,
 "rounds": 181,
 "rank": 153
 },
+"5136186": {
+"name": "Nick Gabrelcik",
+"win": 0.0,
+"top5": 0.0,
+"top10": 3.2,
+"top20": 29.5,
+"cut": 100.0,
+"skill": 0.24,
+"rounds": 12,
+"rank": 355
+},
+"1626": {
+"name": "Bronson Burgoon",
+"win": 0.0,
+"top5": 0.1,
+"top10": 3.8,
+"top20": 32.7,
+"cut": 100.0,
+"skill": 0.97,
+"rounds": 47,
+"rank": 213
+},
+"10058": {
+"name": "Davis Riley",
+"win": 0.0,
+"top5": 0.1,
+"top10": 3.7,
+"top20": 32.8,
+"cut": 100.0,
+"skill": 0.96,
+"rounds": 243,
+"rank": 216
+},
+"10047": {
+"name": "Cole Hammer",
+"win": 0.0,
+"top5": 1.3,
+"top10": 10.5,
+"top20": 36.9,
+"cut": 100.0,
+"skill": 0.12,
+"rounds": 6,
+"rank": 394
+},
+"11383": {
+"name": "Max McGreevy",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.98,
+"rounds": 197,
+"rank": 94
+},
+"5075306": {
+"name": "Trent Phillips",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.48,
+"rounds": 17,
+"rank": 299
+},
 "4372851": {
 "name": "Taylor Montgomery",
 "win": 0.0,
-"top5": 1.0,
-"top10": 6.8,
-"top20": 31.4,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
 "skill": 0.87,
 "rounds": 140,
@@ -319,277 +352,255 @@
 "5218150": {
 "name": "John Marshall Butler",
 "win": 0.0,
-"top5": 0.6,
-"top10": 4.8,
-"top20": 25.6,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
 "skill": 0.02,
 "rounds": 6,
 "rank": 436
 },
-"9951": {
-"name": "Carl Yuan",
+"4375973": {
+"name": "Tim Widing",
 "win": 0.0,
-"top5": 0.9,
-"top10": 6.2,
-"top20": 27.7,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 2.3,
 "cut": 100.0,
-"skill": 0.05,
-"rounds": 91,
-"rank": 420
-},
-"5203535": {
-"name": "Jackson Van Paris",
-"win": 0.0,
-"top5": 1.3,
-"top10": 6.9,
-"top20": 30.0,
-"cut": 100.0,
-"skill": 0.46,
-"rounds": 12,
-"rank": 304
+"skill": 0.38,
+"rounds": 54,
+"rank": 319
 },
 "5291810": {
 "name": "Drew Goodman",
 "win": 0.0,
-"top5": 0.7,
-"top10": 4.5,
-"top20": 21.1,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 2.1,
 "cut": 100.0,
 "skill": -1.0,
 "rounds": 0,
 "rank": null
 },
-"10058": {
-"name": "Davis Riley",
-"win": 0.0,
-"top5": 2.3,
-"top10": 10.6,
-"top20": 35.7,
-"cut": 100.0,
-"skill": 0.96,
-"rounds": 243,
-"rank": 216
-},
 "4339409": {
 "name": "Noah Goodwin",
 "win": 0.0,
-"top5": 2.7,
-"top10": 11.7,
-"top20": 35.7,
+"top5": 0.1,
+"top10": 1.2,
+"top20": 12.4,
 "cut": 100.0,
 "skill": 0.83,
 "rounds": 85,
 "rank": 232
 },
-"5482075": {
-"name": "Jackson Chandler",
+"9144": {
+"name": "Justin Lower",
 "win": 0.0,
 "top5": 0.0,
-"top10": 0.1,
-"top20": 3.3,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
+"skill": 1.3,
+"rounds": 256,
+"rank": 168
 },
 "5154188": {
 "name": "Caleb VanArragon",
 "win": 0.0,
 "top5": 0.0,
-"top10": 0.3,
-"top20": 6.1,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
 "skill": -0.29,
 "rounds": 8,
 "rank": 608
 },
+"5294238": {
+"name": "Anthony Delisanti",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
 "5289813": {
 "name": "Bryan Lee",
 "win": 0.0,
 "top5": 0.0,
-"top10": 0.1,
-"top20": 4.0,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
 "skill": -0.26,
 "rounds": 4,
 "rank": 586
 },
-"11383": {
-"name": "Max McGreevy",
-"win": 0.0,
-"top5": 0.1,
-"top10": 1.4,
-"top20": 14.9,
-"cut": 100.0,
-"skill": 1.98,
-"rounds": 197,
-"rank": 94
-},
-"5113382": {
-"name": "Brendon Jelley",
+"9951": {
+"name": "Carl Yuan",
 "win": 0.0,
 "top5": 0.0,
-"top10": 0.6,
-"top20": 7.6,
+"top10": 0.0,
+"top20": 0.1,
 "cut": 100.0,
-"skill": -0.43,
-"rounds": 4,
-"rank": 777
+"skill": 0.05,
+"rounds": 91,
+"rank": 420
 },
 "4364735": {
 "name": "Joey Savoie",
 "win": 0.0,
-"top5": 0.8,
-"top10": 4.0,
-"top20": 16.8,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.8,
 "cut": 100.0,
 "skill": -0.03,
 "rounds": 4,
 "rank": 461
+},
+"5364557": {
+"name": "Ryan Voois",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.1,
+"top20": 1.8,
+"cut": 100.0,
+"skill": -0.33,
+"rounds": 4,
+"rank": 651
+},
+"5289828": {
+"name": "Frankie Harris",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.89,
+"rounds": 4,
+"rank": 1270
+},
+"4844": {
+"name": "Harry Higgs",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.72,
+"rounds": 149,
+"rank": 259
+},
+"10588": {
+"name": "Jeremy Paul",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.61,
+"rounds": 121,
+"rank": 282
+},
+"6090": {
+"name": "Roger Sloan",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.38,
+"rounds": 82,
+"rank": 320
+},
+"5482073": {
+"name": "Ian Simon",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"11342": {
+"name": "Harrison Endycott",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.31,
+"rounds": 65,
+"rank": 338
+},
+"4047": {
+"name": "Ryo Ishikawa",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.04,
+"rounds": 14,
+"rank": 465
+},
+"4683965": {
+"name": "Travis Trace",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.6,
+"cut": 100.0,
+"skill": -0.46,
+"rounds": 4,
+"rank": 842
+},
+"5404309": {
+"name": "Daniel Svärd",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"4594413": {
+"name": "Jinichiro Kozuma",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.61,
+"rounds": 6,
+"rank": 281
+},
+"5482075": {
+"name": "Jackson Chandler",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
 },
 "11387": {
 "name": "Hank Lebioda",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 1.0,
+"top20": 0.0,
 "cut": 100.0,
 "skill": 1.1,
 "rounds": 84,
 "rank": 195
-},
-"5327842": {
-"name": "Quentin Debove",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.6,
-"cut": 100.0,
-"skill": -0.49,
-"rounds": 4,
-"rank": 966
-},
-"10588": {
-"name": "Jeremy Paul",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.3,
-"top20": 4.4,
-"cut": 100.0,
-"skill": 0.61,
-"rounds": 121,
-"rank": 282
-},
-"5270693": {
-"name": "Patrick Sheehan",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.2,
-"top20": 3.0,
-"cut": 100.0,
-"skill": -0.45,
-"rounds": 2,
-"rank": 827
-},
-"5878": {
-"name": "Tommy Cocha",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.2,
-"top20": 3.0,
-"cut": 100.0,
-"skill": -0.39,
-"rounds": 4,
-"rank": 712
-},
-"5548": {
-"name": "Adam Hadwin",
-"win": 0.0,
-"top5": 0.1,
-"top10": 1.2,
-"top20": 8.9,
-"cut": 100.0,
-"skill": 1.2,
-"rounds": 215,
-"rank": 178
-},
-"4047": {
-"name": "Ryo Ishikawa",
-"win": 0.0,
-"top5": 0.1,
-"top10": 0.6,
-"top20": 5.3,
-"cut": 100.0,
-"skill": -0.04,
-"rounds": 14,
-"rank": 465
-},
-"4423323": {
-"name": "Dylan Wu",
-"win": 0.0,
-"top5": 0.1,
-"top10": 1.3,
-"top20": 9.1,
-"cut": 100.0,
-"skill": 1.27,
-"rounds": 212,
-"rank": 173
-},
-"5215039": {
-"name": "Luke Clanton",
-"win": 0.0,
-"top5": 0.2,
-"top10": 2.2,
-"top20": 13.2,
-"cut": 100.0,
-"skill": 1.62,
-"rounds": 160,
-"rank": 133
-},
-"4375973": {
-"name": "Tim Widing",
-"win": 0.0,
-"top5": 0.2,
-"top10": 1.2,
-"top20": 7.9,
-"cut": 100.0,
-"skill": 0.38,
-"rounds": 54,
-"rank": 319
-},
-"5144000": {
-"name": "Ryan Cole",
-"win": 0.0,
-"top5": 0.1,
-"top10": 0.9,
-"top20": 6.4,
-"cut": 100.0,
-"skill": -0.47,
-"rounds": 2,
-"rank": 893
-},
-"4935264": {
-"name": "Mitchell Meissner",
-"win": 0.0,
-"top5": 0.2,
-"top10": 1.3,
-"top20": 8.2,
-"cut": 100.0,
-"skill": 0.21,
-"rounds": 4,
-"rank": 366
-},
-"5364557": {
-"name": "Ryan Voois",
-"win": 0.0,
-"top5": 0.2,
-"top10": 1.1,
-"top20": 6.7,
-"cut": 100.0,
-"skill": -0.33,
-"rounds": 4,
-"rank": 651
 },
 "5310546": {
 "name": "Brett Roberts",
@@ -602,115 +613,71 @@
 "rounds": 0,
 "rank": null
 },
-"5724": {
-"name": "Chan Kim",
+"5007905": {
+"name": "Logan McAllister",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 0.1,
+"top20": 0.0,
 "cut": 100.0,
-"skill": 1.58,
-"rounds": 213,
-"rank": 139
-},
-"5289828": {
-"name": "Frankie Harris",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.2,
-"cut": 100.0,
-"skill": -0.89,
-"rounds": 4,
-"rank": 1270
-},
-"4594413": {
-"name": "Jinichiro Kozuma",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.3,
-"cut": 100.0,
-"skill": 0.61,
+"skill": -0.53,
 "rounds": 6,
-"rank": 281
+"rank": 1055
 },
-"5296630": {
-"name": "Carson Bacha",
+"5145590": {
+"name": "Yusaku Hosono",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 0.4,
+"top20": 0.0,
 "cut": 100.0,
-"skill": -0.19,
+"skill": 0.67,
 "rounds": 4,
-"rank": 535
+"rank": 268
 },
-"6090": {
-"name": "Roger Sloan",
+"5144000": {
+"name": "Ryan Cole",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 1.0,
+"top20": 0.0,
 "cut": 100.0,
-"skill": 0.38,
-"rounds": 82,
-"rank": 320
+"skill": -0.47,
+"rounds": 2,
+"rank": 893
 },
-"10933": {
-"name": "Trevor Cone",
+"4423323": {
+"name": "Dylan Wu",
 "win": 0.0,
 "top5": 0.0,
-"top10": 0.2,
-"top20": 2.2,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
-"skill": 1.05,
-"rounds": 77,
-"rank": 202
+"skill": 1.27,
+"rounds": 212,
+"rank": 173
 },
-"11342": {
-"name": "Harrison Endycott",
+"11105": {
+"name": "Kyle Westmoreland",
 "win": 0.0,
 "top5": 0.0,
-"top10": 0.1,
-"top20": 2.3,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
-"skill": 0.31,
-"rounds": 65,
-"rank": 338
+"skill": -0.25,
+"rounds": 18,
+"rank": 572
 },
-"5482073": {
-"name": "Ian Simon",
+"4426186": {
+"name": "Patrick Flavin",
 "win": 0.0,
 "top5": 0.0,
-"top10": 0.1,
-"top20": 1.4,
+"top10": 0.0,
+"top20": 0.0,
 "cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5136186": {
-"name": "Nick Gabrelcik",
-"win": 0.0,
-"top5": 0.1,
-"top10": 0.5,
-"top20": 3.5,
-"cut": 100.0,
-"skill": 0.24,
-"rounds": 12,
-"rank": 355
-},
-"5482071": {
-"name": "William Love",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.2,
-"top20": 1.8,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
+"skill": -0.33,
+"rounds": 4,
+"rank": 648
 },
 "4832045": {
 "name": "Cameron Tankersley",
@@ -723,6 +690,39 @@
 "rounds": 6,
 "rank": 188
 },
+"10933": {
+"name": "Trevor Cone",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.05,
+"rounds": 77,
+"rank": 202
+},
+"5327842": {
+"name": "Quentin Debove",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.49,
+"rounds": 4,
+"rank": 966
+},
+"5724": {
+"name": "Chan Kim",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.58,
+"rounds": 213,
+"rank": 139
+},
 "5369407": {
 "name": "Justin Biwer",
 "win": 0.0,
@@ -734,60 +734,60 @@
 "rounds": 0,
 "rank": null
 },
-"4426186": {
-"name": "Patrick Flavin",
+"9600": {
+"name": "Paul Peterson",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 0.2,
+"top20": 0.0,
 "cut": 100.0,
-"skill": -0.33,
+"skill": 1.41,
+"rounds": 127,
+"rank": 159
+},
+"4375977": {
+"name": "Pontus Nyholm",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.61,
+"rounds": 79,
+"rank": 279
+},
+"4935264": {
+"name": "Mitchell Meissner",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.21,
 "rounds": 4,
-"rank": 648
+"rank": 366
 },
-"4844": {
-"name": "Harry Higgs",
+"10562": {
+"name": "Hayden Springer",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 0.8,
+"top20": 0.0,
 "cut": 100.0,
-"skill": 0.72,
-"rounds": 149,
-"rank": 259
+"skill": 1.69,
+"rounds": 218,
+"rank": 129
 },
-"7156": {
-"name": "Jorge Fernández Valdés",
+"4358083": {
+"name": "Patrick Fishburn",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 0.4,
+"top20": 0.0,
 "cut": 100.0,
-"skill": -0.29,
-"rounds": 4,
-"rank": 603
-},
-"5289820": {
-"name": "Sebastian Moss",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.1,
-"top20": 0.8,
-"cut": 100.0,
-"skill": 0.09,
-"rounds": 4,
-"rank": 403
-},
-"11105": {
-"name": "Kyle Westmoreland",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.7,
-"cut": 100.0,
-"skill": -0.25,
-"rounds": 18,
-"rank": 572
+"skill": 1.58,
+"rounds": 243,
+"rank": 138
 },
 "4643749": {
 "name": "Daniel Wetterich",
@@ -811,30 +811,8 @@
 "rounds": 4,
 "rank": 419
 },
-"5258822": {
-"name": "Owen Stamper",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.03,
-"rounds": 8,
-"rank": 460
-},
-"5692": {
-"name": "Peter Malnati",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.1,
-"cut": 100.0,
-"skill": 1.02,
-"rounds": 221,
-"rank": 208
-},
-"5404309": {
-"name": "Daniel Svärd",
+"4700155": {
+"name": "Sanghun Shin",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
@@ -844,38 +822,49 @@
 "rounds": 0,
 "rank": null
 },
-"4633": {
-"name": "Tyson Alexander",
+"5289820": {
+"name": "Sebastian Moss",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 0.1,
+"top20": 0.0,
 "cut": 100.0,
-"skill": -0.06,
-"rounds": 84,
-"rank": 478
-},
-"10562": {
-"name": "Hayden Springer",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.6,
-"cut": 100.0,
-"skill": 1.69,
-"rounds": 218,
-"rank": 129
-},
-"5145590": {
-"name": "Yusaku Hosono",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.4,
-"cut": 100.0,
-"skill": 0.67,
+"skill": 0.09,
 "rounds": 4,
-"rank": 268
+"rank": 403
+},
+"5296630": {
+"name": "Carson Bacha",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.19,
+"rounds": 4,
+"rank": 535
+},
+"5113382": {
+"name": "Brendon Jelley",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.43,
+"rounds": 4,
+"rank": 777
+},
+"10596": {
+"name": "Matthieu Pavon",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.42,
+"rounds": 231,
+"rank": 158
 },
 "5076005": {
 "name": "Andrew Beckler",
@@ -899,16 +888,16 @@
 "rounds": 8,
 "rank": 385
 },
-"4700155": {
-"name": "Sanghun Shin",
+"5258822": {
+"name": "Owen Stamper",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
+"skill": -0.03,
+"rounds": 8,
+"rank": 460
 },
 "10996": {
 "name": "Will Cannon",
@@ -932,71 +921,38 @@
 "rounds": 90,
 "rank": 179
 },
-"7083": {
-"name": "K.H. Lee",
+"5351630": {
+"name": "William Sides",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": 0.06,
-"rounds": 115,
-"rank": 416
+"skill": -0.29,
+"rounds": 4,
+"rank": 601
 },
-"9600": {
-"name": "Paul Peterson",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.1,
-"cut": 100.0,
-"skill": 1.41,
-"rounds": 127,
-"rank": 159
-},
-"5362052": {
-"name": "Jase Summy",
+"5692": {
+"name": "Peter Malnati",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
+"skill": 1.02,
+"rounds": 221,
+"rank": 208
 },
-"5007905": {
-"name": "Logan McAllister",
+"5878": {
+"name": "Tommy Cocha",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -0.53,
-"rounds": 6,
-"rank": 1055
-},
-"4375977": {
-"name": "Pontus Nyholm",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.1,
-"cut": 100.0,
-"skill": 0.61,
-"rounds": 79,
-"rank": 279
-},
-"5454888": {
-"name": "Seonghyeon An",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.29,
-"rounds": 2,
-"rank": 1340
+"skill": -0.39,
+"rounds": 4,
+"rank": 712
 },
 "9569": {
 "name": "Tyler Duncan",
@@ -1020,17 +976,6 @@
 "rounds": 180,
 "rank": 260
 },
-"4358083": {
-"name": "Patrick Fishburn",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 1.58,
-"rounds": 243,
-"rank": 138
-},
 "4904295": {
 "name": "Jay Card III",
 "win": 0.0,
@@ -1053,16 +998,16 @@
 "rounds": 2,
 "rank": 929
 },
-"5293151": {
-"name": "Sangha Park",
+"7083": {
+"name": "K.H. Lee",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -0.45,
-"rounds": 2,
-"rank": 812
+"skill": 0.06,
+"rounds": 115,
+"rank": 416
 },
 "3683": {
 "name": "Rafael Campos",
@@ -1075,49 +1020,16 @@
 "rounds": 208,
 "rank": 224
 },
-"4699329": {
-"name": "Jesper Svensson",
+"4633": {
+"name": "Tyson Alexander",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": 1.53,
-"rounds": 169,
-"rank": 144
-},
-"4358081": {
-"name": "Alejandro Tosti",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 0.81,
-"rounds": 205,
-"rank": 235
-},
-"5147936": {
-"name": "Chad Sewell",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 0.01,
-"rounds": 4,
-"rank": 443
-},
-"5351630": {
-"name": "William Sides",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.29,
-"rounds": 4,
-"rank": 601
+"skill": -0.06,
+"rounds": 84,
+"rank": 478
 },
 "5007595": {
 "name": "Kevin Velo",
@@ -1130,6 +1042,17 @@
 "rounds": 67,
 "rank": 323
 },
+"5293151": {
+"name": "Sangha Park",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.45,
+"rounds": 2,
+"rank": 812
+},
 "5902": {
 "name": "Joseph Bramlett",
 "win": 0.0,
@@ -1141,261 +1064,8 @@
 "rounds": 149,
 "rank": 241
 },
-"10596": {
-"name": "Matthieu Pavon",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 1.42,
-"rounds": 231,
-"rank": 158
-},
-"3793": {
-"name": "Kevin Tway",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 0.32,
-"rounds": 78,
-"rank": 334
-},
-"2283": {
-"name": "Brice Garnett",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 1.31,
-"rounds": 194,
-"rank": 167
-},
-"5291812": {
-"name": "Charlie Nikitas",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5125010": {
-"name": "Joey Vrzich",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.47,
-"rounds": 2,
-"rank": 882
-},
-"5326067": {
-"name": "Jake Peacock",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.34,
-"rounds": 8,
-"rank": 662
-},
-"6066": {
-"name": "Luke Guthrie",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.59,
-"rounds": 10,
-"rank": 1137
-},
-"3980": {
-"name": "Patton Kizzire",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 1.08,
-"rounds": 202,
-"rank": 198
-},
-"5044433": {
-"name": "Santiago de la Fuente",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.19,
-"rounds": 24,
-"rank": 534
-},
-"5070143": {
-"name": "Christiaan Maas",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 1.22,
-"rounds": 4,
-"rank": 175
-},
-"5154191": {
-"name": "Derek Hitchner",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.16,
-"rounds": 8,
-"rank": 523
-},
-"5482074": {
-"name": "Alejandro Alonso",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5482077": {
-"name": "Paul Chang",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5221288": {
-"name": "Barend Botha",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.31,
-"rounds": 10,
-"rank": 622
-},
-"5196947": {
-"name": "Brandon Berry",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.37,
-"rounds": 12,
-"rank": 694
-},
-"10138": {
-"name": "Corey Pereira",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.32,
-"rounds": 4,
-"rank": 635
-},
-"5132256": {
-"name": "Ben Carr",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.19,
-"rounds": 8,
-"rank": 531
-},
-"9531": {
-"name": "Robby Shelton",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 0.12,
-"rounds": 99,
-"rank": 393
-},
-"11214": {
-"name": "Drew Nesbitt",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.45,
-"rounds": 6,
-"rank": 822
-},
-"5482076": {
-"name": "Ethan Tseng",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5223194": {
-"name": "Jack Lundin",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5113338": {
-"name": "Davis Chatfield",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": 1.11,
-"rounds": 79,
-"rank": 193
-},
-"16": {
-"name": "Aaron Baddeley",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -0.12,
-"rounds": 127,
-"rank": 502
-},
-"10411": {
-"name": "Esteban Jaramillo",
+"5362052": {
+"name": "Jase Summy",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
@@ -1416,16 +1086,280 @@
 "rounds": 2,
 "rank": 588
 },
-"5277550": {
-"name": "Robbie Higgins",
+"6066": {
+"name": "Luke Guthrie",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -1.02,
-"rounds": 6,
-"rank": 1301
+"skill": -0.59,
+"rounds": 10,
+"rank": 1137
+},
+"5326067": {
+"name": "Jake Peacock",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.34,
+"rounds": 8,
+"rank": 662
+},
+"4699329": {
+"name": "Jesper Svensson",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.53,
+"rounds": 169,
+"rank": 144
+},
+"5044433": {
+"name": "Santiago de la Fuente",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.19,
+"rounds": 24,
+"rank": 534
+},
+"7156": {
+"name": "Jorge Fernández Valdés",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.29,
+"rounds": 4,
+"rank": 603
+},
+"5291812": {
+"name": "Charlie Nikitas",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"5454888": {
+"name": "Seonghyeon An",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.29,
+"rounds": 2,
+"rank": 1340
+},
+"3793": {
+"name": "Kevin Tway",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.32,
+"rounds": 78,
+"rank": 334
+},
+"5196947": {
+"name": "Brandon Berry",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.37,
+"rounds": 12,
+"rank": 694
+},
+"5113338": {
+"name": "Davis Chatfield",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.11,
+"rounds": 79,
+"rank": 193
+},
+"5147936": {
+"name": "Chad Sewell",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.01,
+"rounds": 4,
+"rank": 443
+},
+"5270693": {
+"name": "Patrick Sheehan",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.45,
+"rounds": 2,
+"rank": 827
+},
+"5482071": {
+"name": "William Love",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"5070143": {
+"name": "Christiaan Maas",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.22,
+"rounds": 4,
+"rank": 175
+},
+"9531": {
+"name": "Robby Shelton",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.12,
+"rounds": 99,
+"rank": 393
+},
+"2283": {
+"name": "Brice Garnett",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 1.31,
+"rounds": 194,
+"rank": 167
+},
+"5482077": {
+"name": "Paul Chang",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"4358081": {
+"name": "Alejandro Tosti",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.81,
+"rounds": 205,
+"rank": 235
+},
+"5221288": {
+"name": "Barend Botha",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.31,
+"rounds": 10,
+"rank": 622
+},
+"5125010": {
+"name": "Joey Vrzich",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.47,
+"rounds": 2,
+"rank": 882
+},
+"5132256": {
+"name": "Ben Carr",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.19,
+"rounds": 8,
+"rank": 531
+},
+"10411": {
+"name": "Esteban Jaramillo",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"5223194": {
+"name": "Jack Lundin",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"5154191": {
+"name": "Derek Hitchner",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.16,
+"rounds": 8,
+"rank": 523
+},
+"5482076": {
+"name": "Ethan Tseng",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
 },
 "5215038": {
 "name": "Jackson Buchanan",
@@ -1438,27 +1372,49 @@
 "rounds": 12,
 "rank": 346
 },
-"6015": {
-"name": "Adam Long",
+"11214": {
+"name": "Drew Nesbitt",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -0.91,
-"rounds": 40,
-"rank": 1274
+"skill": -0.45,
+"rounds": 6,
+"rank": 822
 },
-"4683800": {
-"name": "James Nicholas",
+"10138": {
+"name": "Corey Pereira",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": 0.02,
-"rounds": 15,
-"rank": 437
+"skill": -0.32,
+"rounds": 4,
+"rank": 635
+},
+"4870467": {
+"name": "Chris Korte",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": 0.05,
+"rounds": 18,
+"rank": 421
+},
+"5350271": {
+"name": "Seungtaek Oh",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
 },
 "4701571": {
 "name": "Abel Gallegos",
@@ -1471,8 +1427,19 @@
 "rounds": 0,
 "rank": null
 },
-"5482072": {
-"name": "Mesa Falleur",
+"5277550": {
+"name": "Robbie Higgins",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.02,
+"rounds": 6,
+"rank": 1301
+},
+"5482074": {
+"name": "Alejandro Alonso",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
@@ -1482,27 +1449,16 @@
 "rounds": 0,
 "rank": null
 },
-"5196948": {
-"name": "Felipe Alvarez",
+"3980": {
+"name": "Patton Kizzire",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
-"5350271": {
-"name": "Seungtaek Oh",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
+"skill": 1.08,
+"rounds": 202,
+"rank": 198
 },
 "5078202": {
 "name": "Nathan Petronzio",
@@ -1526,16 +1482,49 @@
 "rounds": 60,
 "rank": 458
 },
-"4870467": {
-"name": "Chris Korte",
+"16": {
+"name": "Aaron Baddeley",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": 0.05,
-"rounds": 18,
-"rank": 421
+"skill": -0.12,
+"rounds": 127,
+"rank": 502
+},
+"5482072": {
+"name": "Mesa Falleur",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"6015": {
+"name": "Adam Long",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -0.91,
+"rounds": 40,
+"rank": 1274
+},
+"5174454": {
+"name": "Ford Clegg",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
 },
 "5109769": {
 "name": "Yuta Sugiura",
@@ -1559,19 +1548,19 @@
 "rounds": 0,
 "rank": null
 },
-"5174454": {
-"name": "Ford Clegg",
+"4683800": {
+"name": "James Nicholas",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
 "top20": 0.0,
 "cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
+"skill": 0.02,
+"rounds": 15,
+"rank": 437
 },
-"5344444": {
-"name": "Alex Price",
+"5196948": {
+"name": "Felipe Alvarez",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
@@ -1592,6 +1581,17 @@
 "rounds": 4,
 "rank": 542
 },
+"5344444": {
+"name": "Alex Price",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
 "5027435": {
 "name": "Blaine Hale Jr.",
 "win": 0.0,
@@ -1603,17 +1603,6 @@
 "rounds": 63,
 "rank": 545
 },
-"5191436": {
-"name": "Mark Goetz",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
-},
 "7158": {
 "name": "Zack Fischer",
 "win": 0.0,
@@ -1624,17 +1613,6 @@
 "skill": -0.16,
 "rounds": 10,
 "rank": 522
-},
-"5482070": {
-"name": "Ethan Evans",
-"win": 0.0,
-"top5": 0.0,
-"top10": 0.0,
-"top20": 0.0,
-"cut": 100.0,
-"skill": -1.0,
-"rounds": 0,
-"rank": null
 },
 "5215041": {
 "name": "Wells Williams",
@@ -1649,6 +1627,28 @@
 },
 "5960": {
 "name": "Bryan Bigley",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"5482070": {
+"name": "Ethan Evans",
+"win": 0.0,
+"top5": 0.0,
+"top10": 0.0,
+"top20": 0.0,
+"cut": 100.0,
+"skill": -1.0,
+"rounds": 0,
+"rank": null
+},
+"5191436": {
+"name": "Mark Goetz",
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
@@ -1685,7 +1685,7 @@
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.1,
-"top20": 0.6,
+"top20": 0.4,
 "cut": 100.0,
 "skill": 0.43,
 "rounds": 69,
@@ -1696,7 +1696,7 @@
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.0,
-"top20": 0.1,
+"top20": 0.0,
 "cut": 100.0,
 "skill": 1.11,
 "rounds": 98,
@@ -1727,9 +1727,9 @@
 "3449": {
 "name": "Chris Kirk",
 "win": 0.1,
-"top5": 0.7,
-"top10": 1.8,
-"top20": 5.2,
+"top5": 0.8,
+"top10": 2.0,
+"top20": 4.4,
 "cut": 100.0,
 "skill": 2.1,
 "rounds": 239,
@@ -1738,9 +1738,9 @@
 "5209442": {
 "name": "Neal Shipley",
 "win": 0.0,
-"top5": 0.1,
+"top5": 0.2,
 "top10": 0.5,
-"top20": 1.4,
+"top20": 1.2,
 "cut": 100.0,
 "skill": 1.89,
 "rounds": 124,
@@ -1751,7 +1751,7 @@
 "win": 0.0,
 "top5": 0.0,
 "top10": 0.1,
-"top20": 0.3,
+"top20": 0.2,
 "cut": 100.0,
 "skill": 0.99,
 "rounds": 67,
