@@ -1,19 +1,19 @@
 {
  "date": "2026-12-13",
- "updated": "2026-12-13 17:34",
- "by": "news",
+ "updated": "2026-12-13 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:30PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910102": {
    "winner": "SA",
    "win": 84.0,
    "proj": [
-    104,
-    116
+    103,
+    115
    ],
-   "spread_pick": "SA -10.5",
+   "spread_pick": "SA -9.5",
    "why": "SA lineup +7.0 pts; SA team form +3.7; home court +2.1; Bradley Beal (LAC) out; Jordan Miller (LAC) out; De'Aaron Fox (SA) out; Dylan Harper (SA) out; Keldon Johnson (SA) out",
    "was": {
     "winner": "SA",
