@@ -30,6 +30,10 @@ on:
         type: choice
         options: [auto, pm, am, late]
         default: auto
+      force:
+        description: 'late only: re-price even if a late update was already saved today (used by the news trigger)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -61,7 +65,8 @@ jobs:
         run: |
           mode="${{ inputs.mode || env.MODE }}"; flag=""; [ "$mode" = "shadow" ] && flag="--shadow"
           run="${{ inputs.run }}"; rflag=""; [ -n "$run" ] && [ "$run" != "auto" ] && rflag="--run $run"
-          python3 -I scripts/nba_daily.py . "$RUNNER_TEMP/hoopr" $flag $rflag
+          fflag=""; [ "${{ inputs.force }}" = "true" ] && fflag="--force"
+          python3 -I scripts/nba_daily.py . "$RUNNER_TEMP/hoopr" $flag $rflag $fflag
       - name: Commit and push
         if: always() && (inputs.mode || env.MODE) == 'live'
         run: |

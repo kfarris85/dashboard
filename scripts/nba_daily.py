@@ -53,6 +53,7 @@ DRIVE = 'https://www.googleapis.com/drive/v3/files'
 
 # automatic run: GitHub's schedule, or the Dashboard Clock (it starts jobs as github-actions[bot]); a run started by hand always runs
 AUTO_RUN = os.environ.get('GITHUB_EVENT_NAME') == 'schedule' or (os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' and os.environ.get('GITHUB_ACTOR') == 'github-actions[bot]')
+FORCE = '--force' in sys.argv   # Dec 13 2026: news-triggered late re-price (scripts/nba_news_trigger.py) re-runs even if today's late file exists
 
 def log(*a):
     print(*a, flush=True)
@@ -648,6 +649,11 @@ def late_update(sheet, path):
     """Display-only re-price: what changed since the 3 PM picks (late scratches, the newest official report)."""
     old = {r['Game ID']: r for r in picks_for(TODAY) or []}
     games, flips = {}, []
+    try:   # Dec 13 2026: re-prices can run several times a night; alert only on flips not already sent
+        prev = {k: v.get('winner') for k, v in json.load(open(path)).get('games', {}).items()}
+    except Exception:
+        prev = {}
+    new_flips = []
     for s in sheet:
         o = old.get(str(s['Game ID']))
         win, was = float(s['Win %']), None
@@ -658,6 +664,8 @@ def late_update(sheet, path):
             moved = win - ow if same else win - (100 - ow)   # change in the 3 PM pick's chance, from its side
             if not same:
                 flips.append(f"{s['Away']} @ {s['Home']}: now {s['Probable Winner']} {win:.0f}% (3 PM: {o['Probable Winner']} {ow:.0f}%)")
+                if prev.get(str(s['Game ID'])) != s['Probable Winner']:
+                    new_flips.append(flips[-1])
         games[str(s['Game ID'])] = {'winner': s['Probable Winner'], 'win': win, 'proj': [s['Proj Away'], s['Proj Home']],
                                     'spread_pick': s['Spread Pick'], 'why': s['Why'], 'was': was,
                                     'moved': None if not o else round(moved, 1)}
@@ -665,16 +673,16 @@ def late_update(sheet, path):
     if SHADOW:
         return log(f'[late] {len(games)} games re-priced; flips: {flips or "none"}')
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump({'date': str(TODAY), 'updated': upd, 'notes': notes, 'games': games}, open(path, 'w'), indent=1)
+    json.dump({'date': str(TODAY), 'updated': upd, 'by': 'news' if FORCE else 'clock', 'notes': notes, 'games': games}, open(path, 'w'), indent=1)
     big = [g for g in games.values() if g['moved'] is not None and abs(g['moved']) >= 5]
     log(f'late update: {len(games)} games re-priced, {len(big)} moved 5+ pts, {len(flips)} flipped')
-    if flips:
+    if new_flips:
         topic = os.environ.get('NTFY_TOPIC')
         if topic:
-            body = '\n'.join(flips) + '\nDisplay only: the 3 PM picks are still the graded picks.'
+            body = '\n'.join(new_flips) + '\nDisplay only: the 3 PM picks are still the graded picks.'
             try:
                 urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode(),
-                                       headers={'Title': f'NBA late update: {len(flips)} pick(s) flipped', 'Tags': 'basketball'}), timeout=20)
+                                       headers={'Title': f'NBA late update: {len(new_flips)} pick(s) flipped', 'Tags': 'basketball'}), timeout=20)
             except Exception as e:
                 notes.append(f'late alert not sent: {e}')
 
@@ -684,7 +692,8 @@ def main():
     if not (TODAY.month >= 10 or TODAY.month <= 6):
         return log('offseason')
     late_path = os.path.join(OUT, 'late', f'{TODAY}.json')
-    if RUN == 'late' and AUTO_RUN and os.path.exists(late_path):
+    if RUN == 'late' and AUTO_RUN and not FORCE and os.path.exists(late_path) and \
+            (json.load(open(late_path)).get('by') != 'news'):   # a news re-price earlier tonight doesn't cancel the 5:47 PM run
         return log('late update already saved - nothing to do')
     if RUN != 'late' and not SHADOW and AUTO_RUN and \
             os.path.exists(os.path.join(OUT, 'picks', f'{TODAY}{SUFFIX.replace(" ", "_")}.csv')):

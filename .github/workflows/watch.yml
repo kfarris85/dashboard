@@ -3,6 +3,8 @@ name: Second Opinion + Bowl Watch
 # Dec 12 2026.
 #  * Second opinion: captures ESPN's pregame win % (BPI / FPI) for every ★ value pick and ✓ best pick,
 #    then grades "ESPN agrees" vs "ESPN disagrees" (data/bpi/). Display only.
+#    Dec 13 2026: captures every pick (not just ★/✓) and scores a blend test in data/bpi/summary.json
+#    ("blend": log loss of market, model, ESPN and 50/50 mixes).
 #  * Bowl watch (December and January): ESPN headlines about opt-outs, the transfer portal, coaching
 #    changes and injuries for every bowl / playoff team (data/cfb/bowl_watch.json).
 on:

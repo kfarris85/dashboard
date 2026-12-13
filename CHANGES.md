@@ -1,3 +1,8 @@
+# NBA news-triggered re-price + ESPN blend test: Dec 13, 2026
+
+1. **NBA re-price on news:** every 15-minute Live Lines run (3:20 PM CT to the last tip) compares tonight's injury statuses with the last check. When a rotation player (20+ minutes a game over his last 10) is ruled out, upgraded or drops off the list, it starts the NBA Model with run=late, force=true right away instead of waiting for 5:47 PM. Display only (data/nba/late/), the 3 PM picks stay graded, at most one re-price every 20 minutes, and phone alerts only for flips not already sent. The 5:47 PM run still happens. State: data/nba/news_state.json.
+2. **Blend test (Second Opinion job):** ESPN's pregame win % (BPI/FPI) is now captured for every pick, with the model's own % and the market's. data/bpi/summary.json "blend" scores market, model, ESPN, model+ESPN and market+ESPN by log loss, overall and per league. Read it at 300+ games a league.
+
 # Cards: Kalshi net and Price rows removed: Dec 13, 2026
 
 Kyle's call: the Kalshi after-fee row (added this morning) and the ✓ best-pick "Price" row (fair price / worth it at) are off the cards. "Good to" on ★ value picks and the Kalshi % row stay.

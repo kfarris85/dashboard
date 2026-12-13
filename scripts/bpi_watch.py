@@ -104,7 +104,8 @@ def capture(log):
     keep = {(today + timedelta(days=i)).isoformat() for i in (-1, 0, 1, 2)}
     jobs = []
     for lg in PATH:
-        games = [g for g in (P.get(lg) or {}).get('games', []) if (g.get('best') or g.get('bestOld')) and g.get('date') in keep]
+        # Dec 13 2026: every pick, not just ★/✓, so the blend test (model vs ESPN vs market) has a real sample
+        games = [g for g in (P.get(lg) or {}).get('games', []) if g.get('pick') and g.get('date') in keep]
         if not games:
             continue
         evs = None
@@ -146,6 +147,12 @@ def row_for(lg, gid, g, pr):
            'espn_pick_pct': round(home_pct if pick_home else 100 - home_pct, 1),
            'best': bool(g.get('bestOld')), 'value': bool(g.get('best') and g.get('value')),
            'at': NOW.astimezone(CT).isoformat(timespec='minutes')}
+    for f, keys in (('model_pct', ('pm', 'win')), ('mkt_pct', ('mkt', 'vegas'))):   # Dec 13 2026: for the blend test
+        v = next((g.get(x) for x in keys if g.get(x) is not None), None)
+        try:
+            row[f] = round(float(v), 1)
+        except (TypeError, ValueError):
+            pass
     if row['value']:
         vt = side_team(g['value'].get('side'))
         mkt = g.get('mkt', g.get('vegas'))
@@ -199,6 +206,35 @@ def rec(rows, field):
     return {'w': w, 'l': l, 'pct': round(100 * w / (w + l), 1) if w + l else None}
 
 
+def blend_scores(rows):
+    """Dec 13 2026: does mixing ESPN's number in beat the model alone? Log loss and Brier for the pick winning,
+    on games with all three numbers captured pregame (not backfilled). Lower is better. Display only."""
+    import math
+    cand = {'market': lambda r: r['mkt_pct'], 'model': lambda r: r['model_pct'], 'espn': lambda r: r['espn_pick_pct'],
+            'model+espn': lambda r: (r['model_pct'] + r['espn_pick_pct']) / 2,
+            'market+espn': lambda r: (r['mkt_pct'] + r['espn_pick_pct']) / 2}
+    def score(rs):
+        out = {'n': len(rs)}
+        if not rs:
+            return out
+        for name, f in cand.items():
+            ll = br = 0.0
+            for r in rs:
+                q = min(.99, max(.01, f(r) / 100)); y = 1.0 if r['su'] == '✓' else 0.0
+                ll -= y * math.log(q) + (1 - y) * math.log(1 - q); br += (q - y) ** 2
+            out[name] = {'logloss': round(ll / len(rs), 4), 'brier': round(br / len(rs), 4)}
+        out['best'] = min(cand, key=lambda k: out[k]['logloss'])
+        return out
+    ok = [r for r in rows if r.get('su') in ('✓', '✗') and not r.get('backfill')
+          and all(r.get(f) is not None for f in ('model_pct', 'mkt_pct', 'espn_pick_pct'))]
+    res = {'how': 'Win chance for the pick from the market, the model, ESPN (BPI/FPI), and 50/50 mixes. Log loss: lower is better. '
+                  'Read it once a league has 300+ games; a mix that keeps beating "model" is a candidate for the monthly review.',
+           'all': score(ok), 'by_lg': {}}
+    for lg in sorted({r['lg'] for r in ok}):
+        res['by_lg'][lg] = score([r for r in ok if r['lg'] == lg])
+    return res
+
+
 def grade(log):
     H = jload(os.path.join(DATA, 'history.json'), {}).get('rows', [])
     by = {}
@@ -225,9 +261,11 @@ def grade(log):
            'logged': len(log),
            'best': {'agree': rec(best_a, 'su'), 'disagree': rec(best_d, 'su')},
            'value': {'agree': rec(val_a, 'ats'), 'disagree': rec(val_d, 'ats')},
-           'by_lg': {lg: {'agree': rec(v['a'], 'su'), 'disagree': rec(v['d'], 'su')} for lg, v in per.items()}}
+           'by_lg': {lg: {'agree': rec(v['a'], 'su'), 'disagree': rec(v['d'], 'su')} for lg, v in per.items()},
+           'blend': blend_scores(list(log.values()))}
     print('best picks: agree', out['best']['agree'], 'disagree', out['best']['disagree'])
     print('value picks: agree', out['value']['agree'], 'disagree', out['value']['disagree'])
+    b = out['blend']['all']; print('blend test:', b.get('n'), 'graded games', {k: v['logloss'] for k, v in b.items() if isinstance(v, dict)})
     return out
 
 
