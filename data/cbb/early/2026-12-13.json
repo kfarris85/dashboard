@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-13",
+ "captured": "2026-12-12 20:41",
+ "games": [
+  {
+   "id": "401920432",
+   "date": "2026-12-13",
+   "tip": "11:00 AM",
+   "away": "WCU",
+   "home": "UVA",
+   "side": "WCU +28.5",
+   "gap": 8.8,
+   "line": "UVA -28.5",
+   "status": "testing",
+   "captured": "2026-12-12 20:41"
+  },
+  {
+   "id": "401929360",
+   "date": "2026-12-13",
+   "tip": "4:00 PM",
+   "away": "UTA",
+   "home": "ARK",
+   "side": "UTA +23.5",
+   "gap": 6.7,
+   "line": "ARK -23.5",
+   "status": "testing",
+   "captured": "2026-12-12 20:41"
+  },
+  {
+   "id": "401920729",
+   "date": "2026-12-13",
+   "tip": "5:00 PM",
+   "away": "WIU",
+   "home": "IOWA",
+   "side": "WIU +32.5",
+   "gap": 5.6,
+   "line": "IOWA -32.5",
+   "status": "testing",
+   "captured": "2026-12-12 20:41"
+  }
+ ]
+}
