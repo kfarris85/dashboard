@@ -130,6 +130,32 @@ The dashboard shows Kalshi prices while ★ picks are based on Vegas, so both co
 - Bürgi, Deng and Whelan, *Makers and Takers: the economics of the Kalshi prediction market*.
 - Dixon and Coles (1997): the standard soccer goal model.
 
+## 6. Alignment audit (Dec 13, 2026)
+
+Your live models and dashboard compared against this playbook. ✓ = already matches · Fixed = corrected today · Test = goes to the monthly review (promoted only if it beats the backtest) · Open = not built yet.
+
+| Area | Playbook | Your setup now | Status |
+| --- | --- | --- | --- |
+| Market as baseline | Blend model with market | Dashboard win % = market moved toward model by a fitted weight (about 0 in every league right now) | ✓ |
+| Grade on CLV | CLV is the #1 metric | CLV logs for NFL, NCAAF, NBA, NCAAB, MLB; ★ rule needs the line to move toward the model 55%+ | ✓ |
+| Calibration | Brier / log loss vs market | Model eval scores every league; NFL spread SD raised to 15.5 for calibration | ✓ |
+| Bet sizing | 1/4 to 1/2 Kelly | Quarter Kelly, capped 2% (proven) / 0.5% (testing) | ✓ |
+| Kalshi fees + longshots | Fee 0.07·P·(1−P); bigger cushion under 25¢ | Kalshi net row on ★ / ✓ cards | Fixed |
+| NFL home field | 1.5 to 2 pts | Fitted 2.09 (sim 2.1) | Test 1.7 |
+| NFL key numbers | Price off the margin distribution (3 and 7) | Cover % uses a smooth normal curve | Test |
+| NFL rest / travel | Bye edge mostly gone | Tested and rejected Oct 2026 | ✓ |
+| NBA back-to-back | About 1 to 2 pts, mostly priced in | Rest days are a model input | ✓ |
+| NBA availability | Re-price off the expected lineup | Model uses the game-day injury report | ✓ |
+| MLB starters | SIERA / xFIP / xERA over ERA | FIP blended with RA9 | Test xFIP or SIERA |
+| MLB bullpen | Rate by xFIP + recent usage | Tested Oct 22, rejected (overfit) | ✓ |
+| MLB weather / park | Wind and temperature for totals | Not in the model | Open (totals only) |
+| CFB home field | Model's own value | Live model 3.5 FBS; season sim and weekly report were 2.5 | Fixed (Sunday opening-lines task needs your OK) |
+| CFB priors | Last year + returning production + talent | Returning-production and talent priors in params | ✓ |
+| CBB | Adj. efficiency, \~3 pt home court, tempo totals | Efficiency ratings, home court 3.6, pace totals model | ✓ |
+| NHL | xG share + GSAx, confirm starter | Goals/shots Poisson + shrunk goalie save % | Test xG |
+| Soccer | Dixon-Coles on xG | No model yet (scores tab only) | Open |
+| UFC / PGA | Market as prior / not researched | Not audited | Open |
+
 ## Sources
 
 - [Rotowire: Q&A with Rufus Peabody](https://www.rotowire.com/football/article.php?id=40172)
