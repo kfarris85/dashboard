@@ -1,3 +1,18 @@
+# New design preview (soft launch): Dec 13, 2026
+
+Open either site with `?new=1` to turn it on for that browser (both sites share the switch), `?new=0` or the link at the bottom of the menu to go back. With it off, nothing changes. Kyle approved the "blend" mockup: sidebar menu from Midnight Pro, page layout from Graphite Signal.
+
+1. **Look:** navy / gold / sky blue, Inter type, dark by default with Light and Auto in the menu.
+2. **Menu:** Game Center ↔ Streak Board switch, Home and Multiview (with count) on top, Sports, Tools, then a closed "Record & system" group (Track record, My bets, System status; the dot shows system health). Phone: tab bar with Home, last sport, Multiview, Streaks, Menu.
+3. **League tabs** across the top of every page; a red dot marks sports with live games.
+4. **Home is sports first:** featured game (live: the closest live game; otherwise My team, ★ value pick or strongest pick up next) with its Streak Board props, then a table per sport with time or live score, line, spread pick and cover %, total, model confidence, + Multiview and a details button. Today's plays, best picks, saved props, spotlight and the folds stay below under "More for today"; the 7-day record moved off Home.
+5. **Line-move badge:** spread movement since the open, toward or away from the model's side (gold for college hoops 2+ pts toward). On Home rows and game cards.
+6. **My teams pinned:** ★ teams get their own section on Home and sort first on sport pages.
+7. **Search across both sites:** Game Center search also lists today's games in other sports and Streak Board props; Streak Board search lists Game Center games.
+8. **Multiview "Add games":** pick games from a checklist right on the Multiview page.
+9. **Streak Board:** same sidebar and tab bar, Sports list with game counts, Record tucked under "Record & calibration", featured cards for the longest streak and the highest chance.
+10. **Fix (both designs):** Home could freeze in a tight re-render loop while the Streak Board streaks file was loading (also guarded on Player props and Parlay builder).
+
 # Dashboard + Streak Board upgrades: Dec 12, 2026 (afternoon)
 
 1. **Market test (Streak Board):** every prop with a Kalshi price is logged at 10:30 AM (~700 a day) and graded (`data/mlog/`). The Record page compares the model with Kalshi on all of them, not just the board's picks.
