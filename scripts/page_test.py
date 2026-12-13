@@ -78,7 +78,7 @@ except Exception as e:
 try:   # situations scan: rows present, z and records consistent
     J = jget(GCD + "situations.json")
     rows = (J.get("rows") or []) + (J.get("opener_live") or [])
-    odd = [r.get("id") for r in rows if not (0 <= r.get("w", -1) <= r.get("n", -1)) or r.get("z") is None]
+    odd = [r.get("id") for r in rows if not (0 <= r.get("w", -1) <= r.get("n", -1)) or (r.get("n") and r.get("z") is None)]
     check(bool(J.get("rows")) and not odd, f"situations.json: {len(J.get('rows') or [])} rows" + (f", {len(odd)} inconsistent ({odd[:3]})" if odd else ""))
 except Exception as e:
     check(False, f"situations.json could not be checked: {e}")
