@@ -109,7 +109,11 @@ def nfl():
           os.path.join(d, f'play_by_play_{season}.parquet'))
     out = os.path.join(TMP, 'nfl_dsplits.json')
     run(os.path.join(SCRIPTS, 'nfl_dsplits.py'), d, out, str(season))
-    wk, _ = espn_week('nfl')
+    wk, stype = espn_week('nfl')
+    # Dec 13 2026: in the playoffs ESPN restarts week numbers at 1 (season type 3), so the week check would fail
+    # against the regular season's final week. Skip it then; the team count check still runs.
+    if str(stype) == '3':
+        wk = None
 
     def chk(j):
         if j['n'] != 32:
@@ -158,7 +162,11 @@ def nba():
 def cfb():
     if not (M >= 9 or M == 1 or (M == 8 and TODAY.day >= 20)):
         return log('CFB: offseason, skip')
-    wk, _ = espn_week('college-football')
+    wk, stype = espn_week('college-football')
+    # Dec 13 2026: bowl season is ESPN season type 3 with weeks restarting at 1, which failed the week check
+    # ("through_week 15 vs current CFB week 1"). In the postseason the week check is skipped.
+    if str(stype) == '3':
+        wk = None
     cur = None
     if exists('cfb_dsplits.json'):
         try:
