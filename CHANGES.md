@@ -1,3 +1,13 @@
+# Arena: every sport (Dec 13, 2026)
+
+Arena now covers NFL, college football, NBA, college basketball, NHL, Premier League, MLS and MLB, with sport tabs (red count = live games) and a game strip (live first, then today, then recent finals; 30 shown with "+N more").
+- **Basketball:** full court shot chart, each team on the half it shoots at (filled = made, ring = missed, the newest shot pulses; free throws left off the chart), shooting table from the play by play (FG, FG %, 3s, FTs), current scoring run when it's 6-0 or more, ESPN win %.
+- **Hockey:** rink with shots on goal, misses, blocks (✕) and goals (G); teams switch ends each period in ESPN's data, so each team is drawn shooting at one end for the whole game. Shots / attempts / hits / penalties table.
+- **Soccer:** pitch with shots on / off target, blocks, corners and goals (dotted line to the goal), from ESPN's commentary positions. Shots, on target, corners, fouls, cards.
+- **Baseball:** spray chart of every ball in play (filled = hit, ring = out, HR marked), runners on base, the current at-bat's pitches in the strike zone (numbered, colored ball / strike / foul / in play, speed and pitch type), balls-strikes-outs. Built and checked on a September game; first live check is opening day.
+- Every sport keeps the scoreboard, model picks live, and play by play (newest first, refreshed every 12 s while live; other sports' scores every 30-60 s).
+The away team is always drawn attacking right; it's a chart convention, not the real end. The ▶ Arena button now shows in every Arena sport's quick panel, and the Home / menu / phone-bar live counts include all of them.
+
 # Arena in the phone bottom bar (Dec 13, 2026)
 
 The phone bar is now Home · sport · Multiview · **Arena** (red count of live football games) · Streaks · Menu.
