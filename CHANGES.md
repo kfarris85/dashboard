@@ -380,3 +380,15 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-13 nx30 — ticker opens the Arena
 - Tapping a game on the ticker opens it in the Arena (NFL, college FB, NBA, college BB, NHL, EPL, MLS, MLB). Other sports keep the old jump to their game card. sw cache gc-v1154.
+
+## 2026-12-13 nx31 — PGA tab redesign + Home Multiview rows
+- PGA (new design): header with round tag (Round 3 · Moving day / Final round), live badge, TV, leader card (total, today, holes left, ties).
+- Leaderboard rows: position, ▲▼ movement since the round began, flag + name, big to-par total, today with a holes-done ring (* = started on 10), model win / top-10 %, R1–R4, and an 18-square strip of this round (eagle, birdie, par, bogey, double+). Legend on top.
+- Projected cut line (top N & ties, N from the model file, default 65) in rounds 1–2 with bubble players marked; "Missed the cut" divider after.
+- ★ pins players into a "Your players" card (saved per browser).
+- Tap a player: real scorecard for any round (R1–R4 tabs): par row (worked out from the field, per round so multi-course events are right), circles / double circles for birdie / eagle, squares / double squares for bogey / double, Out / In / Tot, plus counts.
+- Side: "On the course" feed built from hole changes between refreshes (first load shows each top-25 player's latest notable hole), model odds bars (win + top 10 on the cover-% color ramp), race chart of the top 10 to par hole by hole.
+- Fix: "Today" used to show only the last hole's score (ESPN's hole scoreType is per hole, not running). Now the sum of the round's holes. Hole numbers now come from ESPN (back-nine starters).
+- Motion: totals and today roll on change, rows glide on reorder, strip squares pop in.
+- Home's My Multiview now uses the same live rows as the Multiview tab (tap to expand the full card on Home).
+- sw cache gc-v1155.

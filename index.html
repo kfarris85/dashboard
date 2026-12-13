@@ -686,6 +686,7 @@ button.al-more{border:0;background:none;padding:2px 4px;text-align:left;color:va
 @keyframes arConf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 160px)) rotate(var(--rt));opacity:0}}
 @media (prefers-reduced-motion:reduce){.ar-celc{animation:none}.ar-rzbar>i,.ar-dcr.lv .br{animation:none}}
 /* Dec 13 2026: Multiview live rows / cards (after SuperFan Sports) */
+.mvl-home{padding:0 0 6px}
 .mvr.m2{position:relative;border-radius:14px;border-left-width:4px}
 .mvr.m2 .mvx{position:absolute;top:8px;right:6px;z-index:2}
 .mvr.m2.rzg{box-shadow:inset 0 0 0 1px rgba(239,68,68,.45)}
@@ -770,6 +771,70 @@ span.mo-flip,b.mo-flip,em.mo-flip{display:inline-block}
   .tk-i.lt.in .lt-st b.lv::before,.m2-st b.lv::before,.ar-hc b.lv::before,.ar-chip .ar-ct b.lv::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px;animation:moRing 1.8s ease-out infinite}
   .ar-fire,.ar-hot b{animation:moFire 1.6s ease-in-out infinite}
 }
+/* Dec 13 2026: PGA tab, new design */
+.pg2{display:flex;flex-direction:column;gap:14px;padding:12px 0 30px}
+.pg2-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,#166534 32%,var(--panel)),var(--panel) 55%)}
+.pg2-ht h2{margin:6px 0 4px;font:800 22px/1.15 var(--f-display);letter-spacing:-.01em}.pg2-ht p{margin:0;font-size:12.5px;color:var(--muted)}
+.pg2-tag{display:inline-block;padding:3px 8px;border-radius:6px;background:var(--panel2);font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pg2-lv{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font:700 11px var(--f-body);color:var(--live);text-transform:uppercase;letter-spacing:.08em}.pg2-lv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pg2-lc{min-width:220px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.pg2-lc .k{font:700 10px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.pg2-ln{display:flex;align-items:center;gap:8px;margin:6px 0 4px}.pg2-ln img{width:20px;height:14px;object-fit:cover;border-radius:2px}.pg2-ln b{font:700 15px var(--f-body)}
+.pg2-ls{display:flex;align-items:baseline;gap:10px}.pg2-ls b{font-size:30px;font-weight:800}.pg2-ls span{font-size:12px;color:var(--muted)}
+.under{color:#ef4444}html.nx .pg2 .under{color:#f87171}
+.pg2-grid{display:grid;gap:14px;align-items:start}
+@media (min-width:1100px){.pg2-grid{grid-template-columns:minmax(0,1fr) minmax(300px,380px)}}
+.pg2-main,.pg2-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pg2-board{display:flex;flex-direction:column}
+.pg2-row{display:grid;grid-template-columns:38px 30px minmax(0,1fr) 54px 74px auto;grid-template-areas:"pos mv nm tot td rd" ". . strip strip strip strip";align-items:center;gap:4px 8px;padding:9px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:8px}
+.pg2-board.odds .pg2-row{grid-template-columns:38px 30px minmax(0,1fr) 54px 74px 66px auto;grid-template-areas:"pos mv nm tot td od rd" ". . strip strip strip strip strip"}
+.pg2-row:hover{background:var(--nx-hi)}.pg2-row.open{background:var(--nx-hi)}
+.pg2-head .pg2-tot,.pg2-head .pg2-td,.pg2-head .pg2-pos{font:inherit}.pg2-head{cursor:default;font:700 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0;padding-top:4px}.pg2-head:hover{background:none}
+.pg2-pos{grid-area:pos;font-weight:700;font-size:13px}.pg2-row.lead .pg2-pos{color:var(--accent)}
+.pg2-mv{grid-area:mv;font:700 10.5px var(--f-mono)}.pg2-mv.up{color:var(--good)}.pg2-mv.dn{color:var(--bad)}
+.pg2-nm{grid-area:nm;display:flex;align-items:center;gap:8px;min-width:0}.pg2-nm img{width:20px;height:14px;object-fit:cover;border-radius:2px;flex:none}.pg2-nm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg2-star{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:0 2px;opacity:.5}.pg2-row:hover .pg2-star,.pg2-star.on{opacity:1}.pg2-star.on{color:var(--accent)}
+.pg2-tot{grid-area:tot;font-size:17px;text-align:right}
+.pg2-td{grid-area:td;display:flex;align-items:center;gap:6px;justify-content:flex-end}.pg2-td>span{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.pg2-td b{font-size:13px}.pg2-td small{font-size:10.5px;color:var(--muted)}
+.pg2-ring{width:20px;height:20px;flex:none}.pg2-ring circle{fill:none;stroke-width:3}.pg2-ring .bg{stroke:var(--line)}.pg2-ring .fg{stroke:var(--good);stroke-linecap:round}
+.pg2-od{grid-area:od;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.pg2-od b{font-size:13px}.pg2-od small{font-size:10px;color:var(--muted)}
+.pg2-rd{grid-area:rd;display:flex;gap:2px}.pg2-rd i{font-style:normal;width:26px;text-align:center;font-size:11.5px;color:var(--muted)}
+.pg2-strip{grid-area:strip;display:flex;gap:2px}.pg2-strip i{flex:1;max-width:16px;height:6px;border-radius:2px;background:var(--line);opacity:.55}.pg2-strip i.t{margin-right:4px}
+.pg2-strip i.par{background:#64748b;opacity:.8}.pg2-strip i.bir{background:#ef4444;opacity:1}.pg2-strip i.eag{background:#facc15;opacity:1}.pg2-strip i.bog{background:#38bdf8;opacity:1}.pg2-strip i.dbl{background:#1d4ed8;opacity:1}
+.pg2-head .pg2-strip{display:none}
+.pg2-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 4px;font-size:11px;color:var(--muted)}.pg2-leg span{display:inline-flex;align-items:center;gap:5px}.pg2-leg i{width:12px;height:6px;border-radius:2px;display:inline-block}.pg2-leg i.par{background:#64748b}.pg2-leg i.bir{background:#ef4444}.pg2-leg i.eag{background:#facc15}.pg2-leg i.bog{background:#38bdf8}.pg2-leg i.dbl{background:#1d4ed8}
+.pg2-row.mc{opacity:.6}.pg2-row.bub{box-shadow:inset 3px 0 0 #f59e0b}.pg2-row.pin .pg2-nm b{color:var(--accent)}
+.pg2-cut{position:relative;margin:6px 0;text-align:center}.pg2-cut::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #f59e0b}.pg2-cut span{position:relative;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid #f59e0b;font:700 10.5px var(--f-body);color:#f59e0b;letter-spacing:.05em;text-transform:uppercase}
+.pg2-cut.mc::before{border-top-color:var(--muted)}.pg2-cut.mc span{border-color:var(--line);color:var(--muted)}
+@media (max-width:700px){.pg2-rd,.pg2-od{display:none!important}.pg2-row,.pg2-board.odds .pg2-row{grid-template-columns:34px minmax(0,1fr) 46px 70px;grid-template-areas:"pos nm tot td" "mv strip strip strip";gap:3px 8px}.pg2-head .pg2-mv{display:none}.pg2-hd{grid-template-columns:1fr}.pg2-lc{min-width:0}.pg2-ht h2{font-size:19px}}
+/* scorecard */
+.pg2-card{margin:4px 0 10px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.pg2-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px}
+.pg2-tw{overflow-x:auto;scrollbar-width:thin}
+.pg2-tbl{border-collapse:collapse;font:600 12px var(--f-mono);min-width:640px;width:100%}
+.pg2-tbl th,.pg2-tbl td{padding:5px 2px;text-align:center;border-bottom:1px solid var(--line)}
+.pg2-tbl thead th{color:var(--muted);font-weight:600}.pg2-tbl tbody th{text-align:left;padding-right:8px;font-family:var(--f-body);white-space:nowrap}
+.pg2-tbl .par td{color:var(--muted)}.pg2-tbl .t{background:var(--panel2);font-weight:800}
+.pg2-sc{display:inline-grid;place-items:center;width:22px;height:22px;font-style:normal;font-weight:700}
+.pg2-sc.bir{border:1.5px solid #ef4444;border-radius:50%;color:#f87171}
+.pg2-sc.eag{border:1.5px solid #facc15;border-radius:50%;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #facc15;color:#facc15}
+.pg2-sc.bog{border:1.5px solid #38bdf8;color:#7dd3fc}
+.pg2-sc.dbl{border:1.5px solid #3b82f6;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #3b82f6;color:#93c5fd}
+.pg2-cl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:11.5px;color:var(--muted)}.pg2-cl span{display:inline-flex;align-items:center;gap:6px}.pg2-cl .pg2-sc{transform:scale(.8)}
+/* odds + race + feed */
+.pg2-or{display:grid;grid-template-columns:86px minmax(0,1fr) 40px 40px;align-items:center;gap:8px;padding:5px 0;font-size:12.5px}
+.pg2-or .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.pg2-or small{color:var(--muted);text-align:right}.pg2-or b{text-align:right}
+.pg2-or .bars{display:flex;flex-direction:column;gap:3px}.pg2-or .bars i{display:block;height:6px;border-radius:3px}.pg2-or .bars i.w{background:var(--accent)}.pg2-or .bars i.t{height:4px;opacity:.9}
+.pg2-rc{position:relative;margin-top:8px;padding-right:86px}
+.pg2-rc svg{display:block;width:100%;height:220px;background:var(--bg);border-radius:8px}
+.pg2-rc path{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.85;stroke-linejoin:round}.pg2-rc path.ld{stroke-width:3;opacity:1}
+.pg2-rc .rl{stroke:var(--line);stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.pg2-rc .z{stroke:var(--muted);opacity:.5;vector-effect:non-scaling-stroke}
+.pg2-rl{position:absolute;right:0;transform:translateY(-50%);font:700 10.5px var(--f-mono);white-space:nowrap;width:84px}
+.pg2-rx{position:relative;height:16px;margin-right:86px;font:600 10px var(--f-mono);color:var(--muted)}.pg2-rx span{position:absolute;transform:translateX(-50%)}
+.pg2-fe{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}.pg2-fe p{margin:0}.pg2-fe em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.pg2-fe .pg2-sc{width:14px;height:14px}
+.pg2-note{margin:8px 2px 0;font-size:11.5px;color:var(--muted)}
+.pg2-none h2{margin:0 0 10px;font:700 17px var(--f-display)}.pg2-cal{display:grid;gap:8px}.pg2-cal div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.pg2-cal span{color:var(--muted)}
 /* Dec 13 2026: scoreboard ticker (nx23: HD — crisp type, no dot mask or glow, per Kyle) */
 .nx-tg{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 13.5px var(--f-body);cursor:pointer}.nx-tg .ms{font:700 11px var(--f-mono);color:var(--muted)}.nx-tg[aria-pressed="true"] .ms{color:var(--good)}
 .tick.led{background:#07090c;border-top:1px solid #1b2028;border-bottom:1px solid #000;margin-bottom:0;-webkit-mask-image:none;mask-image:none}
@@ -1763,7 +1828,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx30';
+const BUILD='2026-12-13-nx31';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -4668,8 +4733,9 @@ function mvStrip(x,g){
   return { html:'', tag:'' };
 }
 function mvLastTxt(g){ const lp=(g.situation||{}).lastPlay; const t=lp&&lp.text; return g.state==='in'&&t?t:''; }
-function mvRow2(x){
-  const k=x.lg+'|'+x.id, g=S.mvEv[k], open=S.mvOpen.has(k);
+function mvRow2(x,o){
+  const k=x.lg+'|'+x.id, g=(o&&o.g)||S.mvEv[k], open=S.mvOpen.has(k), OA=o&&o.home?'data-mvhopen':'data-mvopen';
+  if(o&&o.g&&!S.mvEv[k]) S.mvEv[k]=o.g;
   const X=`<button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button>`;
   if(!g) return `<div class="mvr m2"><div class="mvr-h m2h"><div class="m2-t"><div class="muted">Loading ${esc(HLG[x.lg]||x.lg)} game…</div></div></div>${X}</div>`;
   const savedLg=S.league; S.league=x.lg; const p=findPick(g,x.lg); S.league=savedLg;
@@ -4687,7 +4753,7 @@ function mvRow2(x){
     else if(post){ const r=grade(g,p).su; m=`<span class="m2-pick ${r==='win'?'w':r==='loss'?'l':''}"><b>${pk}</b> ${r==='win'?'✓ hit':r==='loss'?'✗ miss':r==='push'?'push':''}</span>`; }
     else m=`<span class="m2-pick"><b>${pk}</b> ${p.win}%${p.best?' ★':''}${p.spreadPick?`<em>${esc(nxAbbrPick(p.spreadPick,g))}</em>`:''}</span>`; }
   const cls=`mvr m2 s-${g.state}${!post&&topPlay(p)?' top':!post&&valuePlay(p,x.lg)?' val':''}${si.isRedZone?' rzg':''}`;
-  return `<div class="${cls}"><div class="mvr-h m2h" role="button" tabindex="0" data-mvopen="${k}" aria-expanded="${open}">
+  return `<div class="${cls}"><div class="mvr-h m2h" role="button" tabindex="0" ${OA}="${k}" aria-expanded="${open}">
     <div class="m2-t">${tr(g.away)}${tr(g.home)}</div>
     <div class="m2-st"><span class="m2-lg">${esc(HLG[x.lg]||x.lg)}</span><b class="${g.state==='in'?'lv':''}">${esc(clk)}</b>${sub.map(s=>`<span>${esc(s)}</span>`).join('')}${strip.tag?`<span class="m2-tag">${strip.tag}</span>`:''}</div>
     ${strip.html?`<div class="m2-strip">${strip.html}</div>`:''}
@@ -7069,6 +7135,7 @@ function pgaCard(r,i){
     <span class="pg-rd">${r.rounds.map(v=>`<i>${v??''}</i>`).join('')}</span></button>${card}`;
 }
 function renderPGA(){
+  if(NX) return renderPGA2();
   const el=$('hist'); const D=S.pga;
   if(!D){ el.innerHTML=`<div class="empty" style="margin-top:14px">${S.pgErr?esc(S.pgErr):'Loading the PGA Tour leaderboard…'}</div>`; return; }
   const ev=(D.events||[])[0];
@@ -7088,6 +7155,141 @@ function renderPGA(){
   <p class="sub muted" style="margin:10px 2px 24px">Tap a player for the hole-by-hole card. Scores update every 45 seconds; model odds every 2 hours during play. Backtest on 93 events (2025–26): calibrated for top-10 and win odds, but not yet compared with sportsbook odds — informational, not betting advice.</p>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(!b) return; S.pgOpen=S.pgOpen===b.dataset.pg?null:b.dataset.pg; renderPGA(); });
+/* Dec 13 2026 (Kyle: "do this"): PGA tab, new design.
+   Header with the leader card · model odds bars (win + top 10) · race chart of the top 10 through the event ·
+   leaderboard rows (position, movement since the round began, total, today with a holes-done ring, odds, rounds,
+   an 18-square strip of this round) · projected cut line in rounds 1–2, missed-cut divider after · starred players
+   pinned on top · tap a player for a real scorecard (par row, circles/squares, out/in, every round) · a live feed
+   built from hole changes between refreshes. ESPN's hole scoreType is that hole vs par (not running), holes are listed
+   in the order played (back-nine starters begin at 10), and the pars can differ by round (multi-course events). */
+S.pgPin=new Set((()=>{ try{ return JSON.parse(store.get('pgpin')||'[]'); }catch(e){ return []; } })());
+S.pgFeed=S.pgFeed||[]; S.pgPrev=S.pgPrev||null; S.pgRd=S.pgRd||{};
+function pg2Prep(ev){
+  const c=(ev.competitions||[])[0]||{}, st=c.status||{}, per=+st.period||1, state=(st.type||{}).state;
+  const parV={};   // round → hole → {par: count}
+  const rows=(c.competitors||[]).map(x=>{
+    const A=x.athlete||{}, ls=(x.linescores||[]).filter(l=>l&&l.period!=null);
+    const rounds={};
+    for(const l of ls){ const hs=(l.linescores||[]).filter(h=>h&&h.value!=null).map(h=>({h:+h.period,s:+h.value,r:toPar(h.scoreType&&h.scoreType.displayValue)}));
+      rounds[+l.period]={v:l.value!=null&&hs.length>=18?Math.round(l.value):null,dv:toPar(l.displayValue),holes:hs};
+      for(const z of hs) if(z.r!=null&&z.h){ const pv=z.s-z.r, m=(parV[l.period]||(parV[l.period]={}))[z.h]||((parV[l.period][z.h])={}); m[pv]=(m[pv]||0)+1; } }
+    const cur=rounds[per]||{holes:[]}, today=cur.holes.length?cur.holes.reduce((a,z)=>a+(z.r||0),0):null;
+    const nR=Object.keys(rounds).length;
+    return {id:String(x.id),name:A.displayName||'',short:A.shortName||A.displayName||'',flag:(A.flag||{}).href||'',tot:toPar(x.score),order:+x.order||999,
+      rounds,per,today,thru:cur.holes.length,start:cur.holes.length?cur.holes[0].h:null,nR};
+  });
+  const pars={}; for(const r in parV){ pars[r]={}; for(const h in parV[r]){ const m=parV[r][h]; pars[r][h]=+Object.keys(m).sort((a,b)=>m[b]-m[a])[0]; } }
+  // missed cut: after round 2, players without a round-3 score sink below the line
+  const mc=r=>per>=3&&r.nR<3;
+  rows.sort((a,b)=>mc(a)-mc(b)||(a.tot??999)-(b.tot??999)||a.order-b.order);
+  const posOf=(list,val)=>{ const first=list.findIndex(z=>z===val); const n=list.filter(z=>z===val).length; return (n>1?'T':'')+(first+1); };
+  const live=rows.filter(r=>!mc(r)), totals=live.map(r=>r.tot);
+  rows.forEach(r=>{ r.mc=mc(r); r.pos=r.tot==null?'—':r.mc?'MC':posOf(totals,r.tot); r.posN=r.mc||r.tot==null?999:totals.indexOf(r.tot)+1; });
+  // movement since the round started
+  if(per>1){ const prev=live.map(r=>r.tot==null?null:r.tot-(r.today||0)).slice().sort((a,b)=>(a??999)-(b??999));
+    live.forEach(r=>{ if(r.tot==null) return; const pt=r.tot-(r.today||0), pp=prev.indexOf(pt)+1; r.move=r.thru?pp-r.posN:0; }); }
+  return {rows,per,state,status:st,pars,c};
+}
+const PG_RD=['','Round 1','Round 2','Round 3 · Moving day','Final round'];
+const pgRel=d=>d==null?'':d<=-2?'eag':d===-1?'bir':d===1?'bog':d>=2?'dbl':'par';
+function pg2Strip(r){
+  const cur=(r.rounds[r.per]||{holes:[]}).holes, by={}; for(const z of cur) by[z.h]=z;
+  return `<span class="pg2-strip" aria-hidden="true">${Array.from({length:18},(_,i)=>{ const z=by[i+1]; return `<i class="${z?pgRel(z.r):''}${i===8?' t':''}"></i>`; }).join('')}</span>`;
+}
+function pg2Ring(n){ const f=Math.min(1,n/18), C=2*Math.PI*8; return `<svg class="pg2-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" class="bg"/><circle cx="10" cy="10" r="8" class="fg" stroke-dasharray="${(f*C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 10 10)"/></svg>`; }
+function pg2Card(r,D){
+  const rd=S.pgRd[r.id]||r.per, R=r.rounds[rd]||{holes:[]}, P=D.pars[rd]||{}, by={}; for(const z of R.holes) by[z.h]=z;
+  const tabs=[1,2,3,4].filter(n=>r.rounds[n]).map(n=>`<button type="button" data-pgrd="${esc(r.id)}|${n}" aria-pressed="${n===rd}">R${n}</button>`).join('');
+  const half=(a,b,lab)=>{ let ps=0,ss=0,sc=0; const hs=[]; for(let h=a;h<=b;h++){ hs.push(h); if(P[h]) ps+=P[h]; if(by[h]){ ss+=by[h].s; sc++; } } return {hs,ps,ss,sc,lab}; };
+  const F=half(1,9,'Out'), B=half(10,18,'In');
+  const cell=h=>{ const z=by[h]; return z?`<td><span class="pg2-sc ${pgRel(z.r)}">${z.s}</span></td>`:'<td></td>'; };
+  const tbl=`<div class="pg2-tw"><table class="pg2-tbl"><thead><tr><th>Hole</th>${F.hs.map(h=>`<th>${h}</th>`).join('')}<th class="t">Out</th>${B.hs.map(h=>`<th>${h}</th>`).join('')}<th class="t">In</th><th class="t">Tot</th></tr></thead>
+    <tbody><tr class="par"><th>Par</th>${F.hs.map(h=>`<td>${P[h]||''}</td>`).join('')}<td class="t">${F.ps||''}</td>${B.hs.map(h=>`<td>${P[h]||''}</td>`).join('')}<td class="t">${B.ps||''}</td><td class="t">${F.ps+B.ps||''}</td></tr>
+    <tr><th>${esc(r.short)}</th>${F.hs.map(cell).join('')}<td class="t">${F.sc?F.ss:''}</td>${B.hs.map(cell).join('')}<td class="t">${B.sc?B.ss:''}</td><td class="t">${F.sc+B.sc?F.ss+B.ss:''}</td></tr></tbody></table></div>`;
+  const rel=R.holes.length?R.holes.reduce((a,z)=>a+(z.r||0),0):null, cnt=k=>R.holes.filter(z=>pgRel(z.r)===k).length;
+  return `<div class="pg2-card"><div class="pg2-ch"><div class="ar-seg" role="group" aria-label="Round">${tabs}</div><span class="mono">${R.holes.length?`${parTxt(rel)} · ${R.holes.length===18?'F':'thru '+R.holes.length}`:'not started'}</span></div>${tbl}
+    <div class="pg2-cl"><span><i class="pg2-sc eag">3</i>Eagle ${cnt('eag')}</span><span><i class="pg2-sc bir">3</i>Birdie ${cnt('bir')}</span><span><i class="pg2-sc par">4</i>Par ${cnt('par')}</span><span><i class="pg2-sc bog">5</i>Bogey ${cnt('bog')}</span><span><i class="pg2-sc dbl">6</i>Double+ ${cnt('dbl')}</span></div></div>`;
+}
+function pg2Row(r,D,O){
+  const open=S.pgOpen===r.id, pin=S.pgPin.has(r.id), o=O&&O.players[r.id], pc=v=>v==null?'—':v>=99.5?'>99%':v<0.5&&v>0?'<1%':Math.round(v)+'%';
+  const mv=r.move?`<span class="pg2-mv ${r.move>0?'up':'dn'}" title="${r.move>0?'Up':'Down'} ${Math.abs(r.move)} since the round started">${r.move>0?'▲':'▼'}${Math.abs(r.move)}</span>`:'<span class="pg2-mv"></span>';
+  const td=r.thru?`<span class="pg2-td">${pg2Ring(r.thru)}<span><b class="mono ${r.today<0?'under':r.today>0?'over':''}">${parTxt(r.today)}</b><small>${r.thru>=18?'F':'thru '+r.thru}${r.start===10&&r.thru<18?'*':''}</small></span></span>`:`<span class="pg2-td"><small>${r.mc?'cut':'—'}</small></span>`;
+  const rds=[1,2,3,4].map(n=>{ const x=r.rounds[n]; return `<i>${x&&x.v!=null?x.v:''}</i>`; }).join('');
+  return `<div class="pg2-row${open?' open':''}${pin?' pin':''}${r.bub?' bub':''}${r.mc?' mc':''}${r.posN===1?' lead':''}" data-pg="${esc(r.id)}" role="button" tabindex="0" aria-expanded="${open}">
+    <span class="pg2-pos mono">${esc(r.pos)}</span>${mv}
+    <span class="pg2-nm">${r.flag?`<img src="${esc(r.flag)}" alt="" loading="lazy">`:''}<b>${esc(innerWidth<520?r.short:r.name)}</b><button type="button" class="pg2-star${pin?' on':''}" data-pgpin="${esc(r.id)}" aria-pressed="${pin}" aria-label="${pin?'Unpin':'Pin'} ${esc(r.name)}">${pin?'★':'☆'}</button></span>
+    <b class="pg2-tot mono ${r.tot<0?'under':r.tot>0?'over':''}">${parTxt(r.tot)}</b>${td}
+    ${O?`<span class="pg2-od">${o?`<b class="mono">${pc(o.win)}</b><small>${pc(o.top10)} top 10</small>`:'<small>—</small>'}</span>`:''}
+    <span class="pg2-rd mono">${rds}</span>${pg2Strip(r)}
+  </div>${open?pg2Card(r,D):''}`;
+}
+function pg2Race(D){
+  const top=D.rows.filter(r=>!r.mc&&r.tot!=null).slice(0,10); if(!top.length) return '';
+  const series=top.map(r=>{ const pts=[0]; let c=0; for(let n=1;n<=4;n++){ const R=r.rounds[n]; if(!R) break; for(const z of R.holes){ c+=z.r||0; pts.push(c); } } return {r,pts}; });
+  const N=Math.max(18,...series.map(s=>s.pts.length-1)), lo=Math.min(0,...series.flatMap(s=>s.pts)), hi=Math.max(2,...series.flatMap(s=>s.pts));
+  const W=600,H=220, X=i=>i/N*W, Y=v=>8+(v-lo)/(hi-lo||1)*(H-16);
+  const COL=['#F5B544','#5CC8FF','#22C55E','#F472B6','#A78BFA','#FB923C','#2DD4BF','#E879F9','#94A3B8','#FACC15'];
+  let grid=''; for(let k=18;k<N;k+=18) grid+=`<line x1="${X(k).toFixed(1)}" y1="0" x2="${X(k).toFixed(1)}" y2="${H}" class="rl"/>`;
+  const zero=`<line x1="0" y1="${Y(0).toFixed(1)}" x2="${W}" y2="${Y(0).toFixed(1)}" class="z"/>`;
+  const lines=series.map((s,i)=>`<path d="${s.pts.map((v,j)=>(j?'L':'M')+X(j).toFixed(1)+','+Y(v).toFixed(1)).join('')}" style="stroke:${COL[i]}" class="${i===0?'ld':''}"/>`).join('');
+  const labs=series.map((s,i)=>({i,y:Y(s.pts[s.pts.length-1])/H*100,x:X(s.pts.length-1)/W*100,t:`${s.r.short.split(' ').slice(-1)[0]} ${parTxt(s.r.tot)}`}));
+  labs.sort((a,b)=>a.y-b.y); for(let k=1;k<labs.length;k++) if(labs[k].y-labs[k-1].y<6.5) labs[k].y=labs[k-1].y+6.5;
+  const rl=[]; for(let k=0;k<Math.ceil(N/18);k++) rl.push(`<span style="left:${(X(k*18+9)/W*100).toFixed(1)}%">R${k+1}</span>`);
+  return `<section class="nx-card pg2-race"><div class="ar-h"><span>Race · top 10 to par, hole by hole</span><em>lower is better</em></div>
+    <div class="pg2-rc"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Top 10 players' scores to par through the event">${grid}${zero}${lines}</svg>${labs.map(l=>`<span class="pg2-rl" style="top:${Math.min(97,l.y).toFixed(1)}%;color:${COL[l.i]}">${esc(l.t)}</span>`).join('')}</div>
+    <div class="pg2-rx">${rl.join('')}</div></section>`;
+}
+function pg2Odds(O,D){
+  if(!O) return ''; const L=Object.entries(O.players).map(([id,v])=>({id,...v})).sort((a,b)=>b.win-a.win).slice(0,10); if(!L.length) return '';
+  const mx=Math.max(...L.map(v=>v.win),1), k=v=>v>=80?5:v>=60?4:v>=40?3:v>=25?2:v>=10?1:0, pc=v=>v>=99.5?'>99%':v<0.5&&v>0?'<1%':Math.round(v)+'%';
+  return `<section class="nx-card pg2-odds"><div class="ar-h"><span>Model odds${O.live?' · live':' · before round 1'}</span><em>win · top 10</em></div>${L.map(v=>`<div class="pg2-or"><span class="nm">${esc(v.name.split(' ').slice(-1)[0])}</span><div class="bars"><i class="w" style="width:${(v.win/mx*100).toFixed(1)}%"></i><i class="t" style="width:${Math.min(100,v.top10).toFixed(1)}%;background:${NX_RAMP[k(v.top10)]}"></i></div><b class="mono">${pc(v.win)}</b><small class="mono">${pc(v.top10)}</small></div>`).join('')}
+    <p class="pg2-note">${O.sims?esc(O.sims)+' ':''}Simulations from each player's strokes-vs-field rating${O.updated?` · run ${new Date(O.updated).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:''}. Stats only.</p></section>`;
+}
+function pg2FeedUpd(D){
+  const now=Date.now(), cur={};
+  for(const r of D.rows){ const R=r.rounds[r.per]; if(R) cur[r.id]={n:R.holes.length,last:R.holes[R.holes.length-1],r}; }
+  if(S.pgPrev&&S.pgPrev.per===D.per){ for(const id in cur){ const c=cur[id], p=S.pgPrev.m[id]; if(!p||c.n<=p.n) continue;
+      const R=c.r.rounds[c.r.per]; for(const z of R.holes.slice(p.n)) if(z.r&&z.r!==0) S.pgFeed.unshift({t:now,id,name:c.r.name,h:z.h,k:pgRel(z.r),tot:c.r.tot,pos:c.r.pos}); } S.pgFeed=S.pgFeed.slice(0,40); }
+  else if(!S.pgFeed.length){ // first look: the latest notable hole for the top 25
+    for(const r of D.rows.slice(0,25)){ const c=cur[r.id]; if(c&&c.last&&c.last.r&&c.r.thru<18) S.pgFeed.push({t:0,id:r.id,name:r.name,h:c.last.h,k:pgRel(c.last.r),tot:r.tot,pos:r.pos}); } }
+  S.pgPrev={per:D.per,m:Object.fromEntries(Object.entries(cur).map(([k,v])=>[k,{n:v.n}]))};
+}
+function pg2Feed(D){
+  if(D.state!=='in'||!S.pgFeed.length) return '';
+  const W={eag:'eagles',bir:'birdies',bog:'bogeys',dbl:'makes double+ on'};
+  return `<section class="nx-card pg2-feed"><div class="ar-h"><span>On the course</span><em>${S.pgFeed.some(f=>f.t)?'newest first':'latest hole'}</em></div>${S.pgFeed.slice(0,10).map(f=>`<div class="pg2-fe ${f.k}"><i class="pg2-sc ${f.k}"></i><p><b>${esc(f.name.split(' ').slice(-1)[0])}</b> ${W[f.k]||'plays'} ${f.h} → <b class="mono">${parTxt(f.tot)}</b>, ${esc(f.pos)}</p>${f.t?`<em class="mono">${new Date(f.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</em>`:''}</div>`).join('')}</section>`;
+}
+function renderPGA2(){
+  const el=$('hist'), Dj=S.pga;
+  if(!Dj){ el.innerHTML=`<div class="empty" style="margin-top:14px">${S.pgErr?esc(S.pgErr):'Loading the PGA Tour leaderboard…'}</div>`; return; }
+  const ev=(Dj.events||[])[0];
+  if(!ev){ const cal=((Dj.leagues||[])[0]||{}).calendar||[], nx=cal.filter(c=>new Date(c.endDate)>new Date()).slice(0,4);
+    el.innerHTML=`<section class="nx-card pg2-none"><h2>No PGA Tour event this week</h2>${nx.length?`<div class="pg2-cal">${nx.map(c=>`<div><b>${esc(c.label)}</b><span>${new Date(c.startDate).toLocaleDateString([], {month:'short',day:'numeric'})} – ${new Date(c.endDate).toLocaleDateString([], {month:'short',day:'numeric'})}</span></div>`).join('')}</div>`:''}</section>`; return; }
+  const D=pg2Prep(ev), t=D.status.type||{}, live=D.state==='in', fin=D.state==='post';
+  const OD=S.pgOdds&&String(S.pgOdds.event_id)===String(ev.id)?S.pgOdds:null;
+  pg2FeedUpd(D);
+  // projected cut (rounds 1–2)
+  const cutN=(OD&&OD.cut)||65; let cutAt=-1;
+  if(D.per<=2&&!fin){ const L=D.rows.filter(r=>r.tot!=null); if(L.length>cutN){ const cs=L[cutN-1].tot; cutAt=D.rows.findIndex(r=>r.tot!=null&&r.tot>cs)-1; D.rows.forEach(r=>{ if(r.tot!=null&&Math.abs(r.tot-cs)<=1) r.bub=true; }); D.cutScore=cs; } }
+  const lead=D.rows[0], ties=D.rows.filter(r=>r.tot===lead.tot&&!r.mc).length;
+  const tv=[...new Set(((D.c.broadcasts)||[]).flatMap(b=>b.names||[]))].join(', ');
+  const d1=new Date(ev.date), d2=new Date(ev.endDate||ev.date);
+  const hd=`<section class="pg2-hd"><div class="pg2-ht"><span class="pg2-tag">${esc(fin?'Final':PG_RD[D.per]||('Round '+D.per))}</span>${live?'<span class="pg2-lv">Live</span>':''}<h2>${esc(ev.name)}</h2><p>${d1.toLocaleDateString([], {month:'short',day:'numeric'})} – ${d2.toLocaleDateString([], {month:'short',day:'numeric'})}${tv?` · ${esc(tv)}`:''} · ${D.rows.length} players${S.pgErr?` · <span class="muted">${esc(S.pgErr)}</span>`:''}</p></div>
+    ${lead?`<div class="pg2-lc"><span class="k">${fin?'Winner':ties>1?`Leaders (${ties} tied)`:'Leader'}</span><div class="pg2-ln">${lead.flag?`<img src="${esc(lead.flag)}" alt="" loading="lazy">`:''}<b>${esc(lead.name)}</b></div><div class="pg2-ls"><b class="mono ${lead.tot<0?'under':''}">${parTxt(lead.tot)}</b><span>${lead.thru?`Today ${parTxt(lead.today)} · ${lead.thru>=18?'finished':(18-lead.thru)+' to play'}`:fin?'':'not started'}</span></div></div>`:''}</section>`;
+  const pins=D.rows.filter(r=>S.pgPin.has(r.id));
+  const head=`<div class="pg2-row pg2-head"><span class="pg2-pos">Pos</span><span class="pg2-mv"></span><span class="pg2-nm">Player</span><span class="pg2-tot">Total</span><span class="pg2-td">Today</span>${OD?'<span class="pg2-od">Win</span>':''}<span class="pg2-rd mono"><i>R1</i><i>R2</i><i>R3</i><i>R4</i></span></div>`;
+  let body=''; D.rows.forEach((r,i)=>{ if(i>0&&r.mc&&!D.rows[i-1].mc) body+=`<div class="pg2-cut mc"><span>Missed the cut</span></div>`; body+=pg2Row(r,D,OD); if(i===cutAt) body+=`<div class="pg2-cut"><span>Projected cut · ${parTxt(D.cutScore)} (top ${cutN} & ties)</span></div>`; });
+  el.innerHTML=`<div class="pg2">${hd}
+    <div class="pg2-grid"><div class="pg2-main">${pins.length?`<section class="nx-card pg2-pins"><div class="ar-h"><span>Your players</span><em>★ to pin</em></div><div class="pg2-board${OD?' odds':''}">${pins.map(r=>pg2Row(r,D,OD)).join('')}</div></section>`:''}
+      <section class="nx-card pg2-lb"><div class="ar-h"><span>Leaderboard</span><em>tap a player for the scorecard · * started on 10</em></div><div class="pg2-leg"><span><i class="eag"></i>Eagle</span><span><i class="bir"></i>Birdie</span><span><i class="par"></i>Par</span><span><i class="bog"></i>Bogey</span><span><i class="dbl"></i>Double+</span><span>▲▼ moves this round</span></div><div class="pg2-board${OD?' odds':''}">${head}${body}</div></section></div>
+      <div class="pg2-side">${pg2Feed(D)}${pg2Odds(OD,D)}${pg2Race(D)}</div></div>
+    <p class="pg2-note">Scores update every 45 seconds during play; model odds every 2 hours. Stats only.</p></div>`;
+}
+document.addEventListener('click',e=>{
+  const pn=e.target.closest('[data-pgpin]'); if(pn){ e.stopPropagation(); const id=pn.dataset.pgpin; if(S.pgPin.has(id)) S.pgPin.delete(id); else S.pgPin.add(id); store.set('pgpin',JSON.stringify([...S.pgPin])); renderPGA(); return; }
+  const rd=e.target.closest('[data-pgrd]'); if(rd){ e.stopPropagation(); const [id,n]=rd.dataset.pgrd.split('|'); S.pgRd[id]=+n; renderPGA(); return; }
+},true);
+document.addEventListener('keydown',e=>{ const r=e.target.closest&&e.target.closest('.pg2-row[data-pg]'); if(r&&(e.key==='Enter'||e.key===' ')&&e.target===r){ e.preventDefault(); r.click(); } });
 const UFC_SB=API+'mma/ufc/scoreboard';
 const etYmd=d=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d); const g=t=>p.find(x=>x.type===t).value; return g('year')+g('month')+g('day'); };
 async function loadUFC(){
@@ -8174,15 +8376,12 @@ function nxMyMV(){
   const hd=`<div class="nx-sh"><h2>My Multiview</h2><span class="s">${mv.length?`${mv.length} game${mv.length===1?'':'s'}`:''}</span><button class="go" type="button" data-l="mv">Open →</button></div>`;
   if(!mv.length) return `<section class="nx-mymv">${hd}<div class="nx-empty">No games picked yet. Add the games you want to follow and they’ll sit here at the top.<div style="margin-top:10px"><button class="nx-btn pri" type="button" data-nxaddmv="1">+ Add games</button></div></div></section>`;
   const ord=x=>x?(x.g.state==='in'?0:x.g.state==='pre'?1:2):3;
-  const cards=items.map((x,i)=>x||{missing:mv[i]}).sort((a,b)=>ord(a.g?a:null)-ord(b.g?b:null)||((a.g&&b.g)?a.g.date-b.g.date:0)).map(x=>{
-    if(x.missing) return `<div class="mm-c"><div class="mm-h"><span>${esc(HLG[x.missing.lg]||'')}</span><span>Loading…</span></div></div>`;
-    const {lg,g,p}=x, pre=g.state==='pre', as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), r=p&&sc?grade(g,p):{};
-    const tm=(t,side,me,op)=>`<div class="mm-t${sc&&me<op?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:`<span class="ab">${esc(t.abbr||'')}</span>`}<span class="nm">${esc(t.short||t.name||t.abbr||'')}</span><b class="sc">${sc?esc(t.score):pre&&p&&p.proj?`<span class="pj">${esc(side==='away'?p.proj[0]:p.proj[1])}</span>`:''}</b></div>`;
-    const st=g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
-    const res=g.state==='in'?(r.ats==='win'?'<span class="mm-r w">covering</span>':r.ats==='loss'?'<span class="mm-r l">not covering</span>':''):g.state==='post'?(r.ats==='win'?'<span class="mm-r w">✓ covered</span>':r.ats==='loss'?'<span class="mm-r l">✗ missed</span>':''):'';
-    return `<div class="mm-c s-${g.state}"><button type="button" class="mm-main" data-nxtile="${lg}|${g.id}|${ymd(g.date)}"><div class="mm-h"><span>${esc(HLG[lg]||'')}</span><span>${st}</span></div>${tm(g.away,'away',as,hs)}${tm(g.home,'home',hs,as)}<div class="mm-p">${p&&p.spreadPick?`<b>${esc(nxAbbrPick(p.spreadPick,g))}</b>${p.cover&&g.state!=='post'?nxHeat(p.cover):''}${res}`:'<span class="nx-mu" style="margin:0">No model pick</span>'}</div></button><button type="button" class="mm-x" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-label="Remove from Multiview">✕</button></div>`; }).join('');
-  return `<section class="nx-mymv" aria-label="My Multiview">${hd}<div class="mm-grid">${cards}</div></section>`;
+  /* Dec 13 2026 (Kyle): Home's Multiview uses the same live rows as the Multiview tab */
+  const rows=items.map((x,i)=>x?{x:{lg:x.lg,id:x.g.id},g:x.g}:{x:mv[i],g:null}).sort((a,b)=>ord(a.g?a:null)-ord(b.g?b:null)||((a.g&&b.g)?a.g.date-b.g.date:0)).map(r=>mvRow2(r.x,{g:r.g,home:true})).join('');
+  return `<section class="nx-mymv" aria-label="My Multiview">${hd}<div class="mvl mvl-home">${rows}</div></section>`;
 }
+document.addEventListener('click',e=>{ const h=e.target.closest('[data-mvhopen]'); if(!h||e.target.closest('.mvx')) return; const k=h.dataset.mvhopen; if(S.mvOpen.has(k)) S.mvOpen.delete(k); else S.mvOpen.add(k); if(S.league==='home') renderHome(); });
+document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.closest('[data-mvhopen]'); if(h&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); h.click(); } });
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
 /* Home: highlights only. Every game lives on its sport's page. */
 function nxHomeTop(){
@@ -8386,12 +8585,15 @@ render();
 </script>
 <script>
 window.__MO_CFG={
-  keys:['data-gk','data-id','data-mvid','data-mvopen','data-hgo','data-nxtile','data-tkjump','data-arena','data-arsel','data-ardr'],
+  keys:['data-gk','data-pg','data-id','data-mvid','data-mvopen','data-mvhopen','data-hgo','data-nxtile','data-tkjump','data-arena','data-arsel','data-ardr'],
   page:()=>{ const t=document.querySelector('#tabs .tab[aria-selected="true"]'); return t?t.dataset.l:''; },
   root:'#games,#hist',
   card:'.nx-tl,.mm-c,.mvr,.game,.ar-hd,.tk-i,.ar-chip',
   score:'.lt-sc,.m2-tr .sc,.mm-t .sc,.ar-cs b,.tl-s b,.trow .score>span:last-child,.ar-hsc>b',
-  enter:'.nx-tl,.mm-c,.mvr,.game,.ar-hd,#hist .nx-card,.ar-chip',
+  enter:'.nx-tl,.mm-c,.mvr,.game,.ar-hd,#hist .nx-card,.ar-chip,.pg2-row',
+  scoreAny:'.pg2-tot,.pg2-td b',
+  seq:['.pg2-strip'],
+  flip:[{list:'.pg2-lb .pg2-board',item:'.pg2-row'}],
   pct:'.tl-c,.nx-heat',
   fill:'.wp .track>div,.mvr-m .bar i,.ar-zb i,.ar-prog i,.m2-wpb i,.ar-mixr i',
   tween:[{sel:'.wp .track>div,.m2-wpb i,.mvr-m .bar i,.ar-prog i',props:['width']},{sel:'.m2-ball,.m2-fd,.ar-meter .pin',props:['left']},{sel:'.m2-arr,.ar-dcr.lv .br',props:['left','width']}],
@@ -8451,6 +8653,8 @@ window.__MO_CFG={
     // scores
     if(C.score) for(const [k,el] of keyed(C.score)){ if(el.closest('.mo-od')) continue; const v=el.textContent.trim(), pv=P.sc.get(k); P.sc.set(k,v);
       if(!rm&&pv!=null&&pv!==v&&!pageChg){ const a=num(pv), b=num(v); if(a!=null&&b!=null&&b>a) roll(el,pv,v); } }
+    if(C.scoreAny) for(const [k,el] of keyed(C.scoreAny)){ if(el.closest('.mo-od')) continue; const v=el.textContent.trim(), pv=P.sc.get(k); P.sc.set(k,v);
+      if(!rm&&pv!=null&&pv!==v&&!pageChg) roll(el,pv,v); }
     // glide: bars / markers to new values
     if(C.tween) for(const t of C.tween) for(const [k,el] of keyed(t.sel)){ for(const pr of t.props){ const kk=k+'.'+pr, v=el.style[pr], pv=P.tw.get(kk); P.tw.set(kk,v);
       if(!rm&&pv&&v&&pv!==v&&!pageChg){ el.style.transition='none'; el.style[pr]=pv; void el.offsetWidth; el.style.transition=pr+' .75s cubic-bezier(.2,.7,.2,1)'; el.style[pr]=v; setTimeout(()=>{ el.style.transition=''; },900); } } }
