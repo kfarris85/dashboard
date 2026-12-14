@@ -1,0 +1,15 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NCAAB,2026-27,401920432,2026-12-13,11:00 AM,WCU,UVA,eve,2026-12-12 20:41,ESPN scoreboard,UVA,96.7,★,WCU,28.5,,,8.8,hoopR-mbb-raw pickcenter,25.5,2700,3.5,3.0,,✓,WCU 54–UVA 92,✗
+NCAAB,2026-27,401918983,2026-12-13,12:00 PM,ECU,APP,eve,2026-12-12 20:41,ESPN scoreboard,APP,80.9,,APP,-5.5,,,3.9,hoopR-mbb-raw pickcenter,-4.5,-220,65.8,-1.0,,✗,ECU 62–APP 89,✓
+NCAAB,2026-27,401926832,2026-12-13,1:00 PM,MONM,RMU,eve,2026-12-12 20:41,ESPN scoreboard,RMU,51.2,,RMU,1.5,,,1.9,hoopR-mbb-raw pickcenter,1.5,100,47.8,0.0,,=,MONM 57–RMU 76,✓
+NCAAB,2026-27,401921136,2026-12-13,1:00 PM,USC,TTU,eve,2026-12-12 20:41,ESPN scoreboard,TTU,58.4,,USC,5.5,,,3.2,hoopR-mbb-raw pickcenter,6.5,226,29.4,-1.0,,✗,USC 69–TTU 63,✓
+NCAAB,2026-27,401917972,2026-12-13,2:00 PM,ACU,UTAH,eve,2026-12-12 20:41,ESPN scoreboard,UTAH,76.2,★,ACU,11.5,,,3.9,hoopR-mbb-raw pickcenter,12.5,588,14.0,-1.0,,✗,ACU 96–UTAH 100,✓
+NCAAB,2026-27,401921705,2026-12-13,2:30 PM,LSU,HOU,eve,2026-12-12 20:41,ESPN scoreboard,HOU,78.5,★,LSU,11.5,,,3.1,hoopR-mbb-raw pickcenter,10.5,482,16.6,1.0,,✓,LSU 76–HOU 63,✓
+NCAAB,2026-27,401917572,2026-12-13,3:00 PM,EWU,PORT,eve,2026-12-12 20:41,ESPN scoreboard,PORT,74.7,,PORT,-3.5,,,3.6,hoopR-mbb-raw pickcenter,-3.5,-164,59.3,0.0,,=,EWU 89–PORT 72,✗
+NCAAB,2026-27,401921421,2026-12-13,3:30 PM,TXST,UNT,eve,2026-12-12 20:41,ESPN scoreboard,TXST,69.8,,TXST,-2.5,,,3.0,hoopR-mbb-raw pickcenter,-3.5,-177,61.1,1.0,,✓,TXST 83–UNT 73,✓
+NCAAB,2026-27,401929360,2026-12-13,4:00 PM,UTA,ARK,eve,2026-12-12 20:41,ESPN scoreboard,ARK,94.2,★,UTA,23.5,,,6.7,hoopR-mbb-raw pickcenter,24.5,2500,3.8,-1.0,,✗,UTA 71–ARK 101,✗
+NCAAB,2026-27,401927376,2026-12-13,4:00 PM,NDSU,ILST,eve,2026-12-12 20:41,ESPN scoreboard,ILST,90.5,★,ILST,-12.5,,,1.5,hoopR-mbb-raw pickcenter,-14.5,-1100,88.6,2.0,,✓,NDSU 73–ILST 94,✓
+NCAAB,2026-27,401920352,2026-12-13,4:00 PM,PEPP,SAC,eve,2026-12-12 20:41,ESPN scoreboard,PEPP,60.9,,SAC,4.5,,,1.6,hoopR-mbb-raw pickcenter,3.5,143,39.4,1.0,,✓,PEPP 76–SAC 63,✗
+NCAAB,2026-27,401920729,2026-12-13,5:00 PM,WIU,IOWA,eve,2026-12-12 20:41,ESPN scoreboard,IOWA,99.4,★,WIU,32.5,,,5.6,hoopR-mbb-raw pickcenter,31.5,,,1.0,,✓,WIU 49–IOWA 76,✓
+NCAAB,2026-27,401917571,2026-12-13,6:00 PM,LMU,MCN,eve,2026-12-12 20:41,ESPN scoreboard,MCN,59.2,,LMU,2.5,,,0.1,hoopR-mbb-raw pickcenter,-3.5,-185,62.1,6.0,,✓,LMU 75–MCN 56,✓
+NCAAB,2026-27,401921890,2026-12-13,7:00 PM,UCLA,WASH,eve,2026-12-12 20:41,ESPN scoreboard,UCLA,79.0,★,WASH,9.5,,,0.8,hoopR-mbb-raw pickcenter,9.5,376,20.2,0.0,,=,UCLA 91–WASH 78,✗
