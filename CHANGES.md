@@ -1,3 +1,7 @@
+# MLS expected goals (Dec 14, 2026)
+
+MLS game details → Game tab now has an expected-goals table from American Soccer Analysis (free public API): xG difference, xG for and against per game (with ranks), goals and shots per game, shot share, goals minus xG (running hot or cold), and points vs. expected points. Regular season; in the offseason it shows the finished season. data/asa_mls.json, built by scripts/team_sources.py in the Team Stats Sources job.
+
 # NFL and NBA team-stat sources (Dec 14, 2026)
 
 Game details → Game tab now has an advanced team-stats table for the NFL and NBA too (college hoops, NHL and college football already had one):

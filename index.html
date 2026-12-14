@@ -1844,7 +1844,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-14-nx36';
+const BUILD='2026-12-14-nx37';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -3172,7 +3172,21 @@ function nba4HTML(g){
     {lab:'Free throws per FGA',a:v(A,'ftr'),h:v(H,'ftr'),b:'hi',f:p1},{lab:'Opp. free throws per FGA',a:v(A,'ftrD'),h:v(H,'ftrD'),b:'lo',f:p1},
     {lab:'3-point attempt rate',a:v(A,'p3a'),h:v(H,'p3a'),f:pc}]);
 }
-function srcHTML(g){ return S.league==='cbb'?torvikHTML(g):S.league==='nhl'?mpHTML(g):S.league==='cfb'?cfbdHTML(g):S.league==='nfl'?nflvHTML(g):S.league==='nba'?nba4HTML(g):''; }
+/* Dec 14 2026 (Kyle: "Add MLS"): expected goals from American Soccer Analysis (data/asa_mls.json, scripts/team_sources.py). */
+function mlsHTML(g){
+  const D=loadSrc('asa_mls'); if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
+  const v=(t,k)=>t?t[k]:null, p2=x=>x.toFixed(2), sg=x=>(x>0?'+':'')+x.toFixed(2), pc=x=>x.toFixed(1)+'%';
+  return srcTable(g,'Expected goals · MLS '+D.season,'https://app.americansocceranalysis.com/','American Soccer Analysis',[
+    {lab:'xG difference',tip:'per game',a:v(A,'xgd'),h:v(H,'xgd'),ra:v(A,'xgdRk'),rh:v(H,'xgdRk'),b:'hi',f:sg},
+    {lab:'xG for',tip:'per game',a:v(A,'xgf'),h:v(H,'xgf'),ra:v(A,'xgfRk'),rh:v(H,'xgfRk'),b:'hi',f:p2},
+    {lab:'xG against',tip:'per game',a:v(A,'xga'),h:v(H,'xga'),ra:v(A,'xgaRk'),rh:v(H,'xgaRk'),b:'lo',f:p2},
+    {lab:'Goals for',tip:'per game',a:v(A,'gf'),h:v(H,'gf'),b:'hi',f:p2},{lab:'Goals against',tip:'per game',a:v(A,'ga'),h:v(H,'ga'),b:'lo',f:p2},
+    {lab:'Shots for',tip:'per game',a:v(A,'sf'),h:v(H,'sf'),b:'hi',f:x=>x.toFixed(1)},{lab:'Shots against',tip:'per game',a:v(A,'sa'),h:v(H,'sa'),b:'lo',f:x=>x.toFixed(1)},
+    {lab:'Shot share',a:v(A,'tsr'),h:v(H,'tsr'),b:'hi',f:pc},
+    {lab:'Goal diff. minus xG diff.',tip:'per game; + = running hot',a:v(A,'luck'),h:v(H,'luck'),f:sg},
+    {lab:'Points per game',a:v(A,'ppg'),h:v(H,'ppg'),b:'hi',f:p2},{lab:'Expected points per game',a:v(A,'xppg'),h:v(H,'xppg'),b:'hi',f:p2}]);
+}
+function srcHTML(g){ return S.league==='cbb'?torvikHTML(g):S.league==='nhl'?mpHTML(g):S.league==='cfb'?cfbdHTML(g):S.league==='nfl'?nflvHTML(g):S.league==='nba'?nba4HTML(g):S.league==='mls'?mlsHTML(g):''; }
 function detailTab(g,p,s,L,cur){
   const out=[];
   if(cur==='model'){

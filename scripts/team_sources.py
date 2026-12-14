@@ -15,6 +15,8 @@
                             success rate, explosive plays, 3rd down, sacks, turnovers, TD drives; offense and defense)
   nba4       NBA            hoopR team box scores (GitHub, free) -> data/nba4.json  (offensive / defensive / net rating per
                             100 possessions, pace, four factors, net rating over the last 10)
+  mls        MLS            American Soccer Analysis public API (free, no key) -> data/asa_mls.json  (xG for / against / difference
+                            per game, shots, shot share, goals minus xG, points vs expected points)
 Each source is independent: one failing keeps its old file and doesn't stop the others.
 Team names are matched to ESPN's team list; anything unmatched is printed so the alias table can be fixed.
 """
@@ -23,7 +25,7 @@ import sys, os, re, json, csv, io, time, difflib, unicodedata, datetime as dt, u
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 # T-Rank answers GitHub's servers with 403 Forbidden (Dec 14 2026 run), so it is off by default; run it by name
 # (`... team_sources.py . torvik`) if Bart Torvik allows it. College hoops goes to CollegeBasketballData instead (same key as CFBD).
-ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd', 'nflverse', 'nba4'}
+ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd', 'nflverse', 'nba4', 'mls'}
 DATA = os.path.join(ROOT, 'data')
 UA = 'Mozilla/5.0 (compatible; kfarris85-dashboard/1.0; +https://kfarris85.github.io/dashboard/)'
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -357,9 +359,56 @@ def nba4():
     if len(teams) < 30: raise RuntimeError('fewer than 30 NBA teams; keeping the old file')
     write('nba4.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'hoopR (ESPN box scores)', 'teams': teams})
 
+# ---------------------------------------------------------------- American Soccer Analysis (MLS; Dec 14 2026)
+def mls():
+    """Team expected goals from American Soccer Analysis' public API (the one their app uses; free, no key).
+    Regular season only. In the offseason (Dec - Feb) it shows the finished season."""
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6)))
+    season = now.year if now.month >= 3 else now.year - 1
+    base = 'https://app.americansocceranalysis.com/api/v1/mls'
+    asa = json.loads(get(f'{base}/teams'))
+    xg = json.loads(get(f'{base}/teams/xgoals?season_name={season}&stage_name=Regular%20Season'))
+    if xg: print('asa xgoals fields', sorted(xg[0].keys()))
+    names = {t['team_id']: t for t in asa}
+    find = matcher(espn_teams('soccer/usa.1'), {'St. Louis City SC': 'St. Louis CITY SC', 'Minnesota United': 'Minnesota United FC',
+                                               'Inter Miami': 'Inter Miami CF', 'LAFC': 'LAFC', 'Los Angeles FC': 'LAFC'})
+    def fld(r, *ks):
+        for k in ks:
+            if r.get(k) is not None: return num(r[k])
+        return None
+    teams, miss = {}, []
+    for r in xg:
+        t = names.get(r.get('team_id'), {})
+        nm = t.get('team_name') or r.get('team_id')
+        tid = None
+        for cand in (t.get('team_name'), t.get('team_short_name'), t.get('team_abbreviation')):
+            if cand:
+                tid = find(cand)[0]
+                if tid: break
+        if not tid: miss.append(nm); continue
+        gp = fld(r, 'count_games') or 0
+        if not gp: continue
+        pg = lambda v: None if v is None else rnd(v / gp, 2)
+        xgf, xga = fld(r, 'xgoals_for'), fld(r, 'xgoals_against')
+        gf, ga = fld(r, 'goals_for'), fld(r, 'goals_against')
+        sf, sa = fld(r, 'shots_for'), fld(r, 'shots_against')
+        teams[tid] = {'name': nm, 'abbr': t.get('team_abbreviation'), 'gp': int(gp),
+                      'xgf': pg(xgf), 'xga': pg(xga), 'xgd': pg(fld(r, 'xgoal_difference') if fld(r, 'xgoal_difference') is not None else (xgf or 0) - (xga or 0)),
+                      'gf': pg(gf), 'ga': pg(ga), 'sf': pg(sf), 'sa': pg(sa),
+                      'tsr': rnd(100 * sf / (sf + sa)) if sf and sa else None,
+                      'luck': pg(fld(r, 'goal_difference_minus_xgoal_difference')),
+                      'ppg': pg(fld(r, 'points')), 'xppg': pg(fld(r, 'xpoints'))}
+    for key, hi in (('xgd', True), ('xgf', True), ('xga', False)):
+        vals = [k for k in teams if teams[k][key] is not None]
+        for i, k in enumerate(sorted(vals, key=lambda k: teams[k][key] * (-1 if hi else 1))): teams[k][key + 'Rk'] = i + 1
+    print(f'asa mls {season}: {len(xg)} teams, matched {len(teams)}, unmatched {miss}')
+    if len(teams) < 25: raise RuntimeError('too few MLS teams matched; keeping the old file')
+    write('asa_mls.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'American Soccer Analysis',
+                           'stage': 'Regular Season', 'teams': teams})
+
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True); bad = []
-    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd), ('nflverse', nflverse), ('nba4', nba4)):
+    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd), ('nflverse', nflverse), ('nba4', nba4), ('mls', mls)):
         if name not in ONLY: continue
         try: fn()
         except Exception as e: bad.append(name); print(f'{name} FAILED: {type(e).__name__}: {e}')
