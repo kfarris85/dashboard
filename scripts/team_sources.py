@@ -234,7 +234,37 @@ def cbbd():
     rat = api(f'/ratings/adjusted?season={season}')
     print('cbbd ratings', len(rat), json.dumps(shape(rat[:1]))[:900])
     st = api(f'/stats/team/season?season={season}')
-    print('cbbd team stats', len(st), json.dumps(shape(st[:1]))[:1500])
+    ffs = (st[0].get('teamStats') or {}).get('fourFactors') if st else None
+    print('cbbd fourFactors keys', list((ffs or {}).keys()), '3pt keys', list(((st[0].get('teamStats') or {}).get('threePointFieldGoals') or {}).keys()) if st else None)
+    def pick(ff, *pats):
+        for k, v in (ff or {}).items():
+            if any(re.search(p, k, re.I) for p in pats) and isinstance(v, (int, float)): return v
+        return None
+    pct = lambda v: None if v is None else rnd(v * 100 if v <= 1.5 else v)
+    find = matcher(espn_teams('basketball/mens-college-basketball'), TV_ALIAS)
+    stats = {}
+    for x in st:
+        if x.get('seasonLabel') and 'post' in str(x.get('seasonLabel')).lower(): continue
+        stats[x['team']] = x
+    teams, miss = {}, []
+    for r in rat:
+        tid, how = find(r['team'])
+        if not tid: miss.append(r['team']); continue
+        rk = r.get('rankings') or {}
+        t = {'name': r['team'], 'conf': r.get('conference'), 'rank': rk.get('net'), 'net': rnd(r.get('netRating')),
+             'adjoe': rnd(r.get('offensiveRating')), 'adjoeRk': rk.get('offense'), 'adjde': rnd(r.get('defensiveRating')), 'adjdeRk': rk.get('defense')}
+        x = stats.get(r['team'])
+        if x:
+            T, O = x.get('teamStats') or {}, x.get('opponentStats') or {}
+            f, g = T.get('fourFactors') or {}, O.get('fourFactors') or {}
+            t.update({'record': f"{x.get('wins', 0)}-{x.get('losses', 0)}", 'adjt': rnd(x.get('pace'))})
+            t['ff'] = {'efg': pct(pick(f, r'effective')), 'efgD': pct(pick(g, r'effective')), 'tov': pct(pick(f, r'turnover')), 'tovD': pct(pick(g, r'turnover')),
+                       'orb': pct(pick(f, r'offensiveRebound')), 'orbD': pct(pick(g, r'offensiveRebound')), 'ftr': pct(pick(f, r'freeThrowRate', r'ftRate')),
+                       'p3': pct(pick(T.get('threePointFieldGoals') or {}, r'pct', r'percent'))}
+        teams[tid] = t
+    print(f'cbbd {season}: ratings {len(rat)}, matched {len(teams)}, unmatched {len(miss)}', miss[:30])
+    if len(teams) < 300: raise RuntimeError('too few CBBD teams matched; keeping the old file')
+    write('cbbd.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'CollegeBasketballData.com', 'teams': teams})
 
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True); bad = []
