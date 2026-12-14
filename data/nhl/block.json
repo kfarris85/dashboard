@@ -126,7 +126,7 @@
 "win": 51,
 "conf": "Toss-up",
 "best": false,
-"vegas": 45,
+"vegas": 47,
 "line": "FLA -1.5",
 "spreadPick": "PHI +1.5",
 "cover": 71,
@@ -172,7 +172,7 @@
 "win": 61,
 "conf": "Solid",
 "best": false,
-"vegas": 57,
+"vegas": 58,
 "line": "COL -1.5",
 "spreadPick": "UTA +1.5",
 "cover": 60,
@@ -195,7 +195,7 @@
 "win": 61,
 "conf": "Solid",
 "best": true,
-"vegas": 64,
+"vegas": 66,
 "line": "SJ -1.5",
 "spreadPick": "VAN +1.5",
 "cover": 61,
@@ -210,5 +210,5 @@
 "why": "power #28 vs #32; model goals 3.0–3.6; home ice"
 }
 ],
-"updated": "2026-12-14T09:17:37-06:00"
+"updated": "2026-12-14T13:47:29-06:00"
 }

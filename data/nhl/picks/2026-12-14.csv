@@ -1,6 +1,6 @@
 Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
 401892926,2026-12-14,1:00 PM,BUF,OTT,2.78,3.42,OTT,61,Solid,150,-180,62,★,OTT -1.5,BUF +1.5,61,6.2,5.5,Over,59,power #4 vs #15; model goals 2.8–3.4; home ice
-401892927,2026-12-14,6:00 PM,FLA,PHI,3.0,3.05,PHI,51,Toss-up,-135,114,45,,FLA -1.5,PHI +1.5,71,6.05,5.5,Over,56,power #17 vs #11; model goals 3.0–3.1; home ice; Vegas favors FLA — lower confidence
+401892927,2026-12-14,6:00 PM,FLA,PHI,3.0,3.05,PHI,51,Toss-up,-122,102,47,,FLA -1.5,PHI +1.5,71,6.05,5.5,Over,56,power #17 vs #11; model goals 3.0–3.1; home ice; Vegas favors FLA — lower confidence
 401892928,2026-12-14,6:30 PM,EDM,MTL,3.11,3.24,MTL,52,Toss-up,-105,-115,51,,MTL -1.5,EDM +1.5,68,6.36,6.5,Under,45,power #13 vs #12; model goals 3.1–3.2; home ice
-401892929,2026-12-14,8:00 PM,UTA,COL,2.95,3.6,COL,61,Solid,124,-148,57,,COL -1.5,UTA +1.5,60,6.55,6.5,Under,48,power #2 vs #9; model goals 2.9–3.6; home ice
-401892930,2026-12-14,9:00 PM,VAN,SJ,2.96,3.6,SJ,61,Solid,170,-205,64,★,SJ -1.5,VAN +1.5,61,6.56,6.5,Under,48,power #28 vs #32; model goals 3.0–3.6; home ice
+401892929,2026-12-14,8:00 PM,UTA,COL,2.95,3.6,COL,61,Solid,130,-155,58,,COL -1.5,UTA +1.5,60,6.55,6.5,Under,48,power #2 vs #9; model goals 2.9–3.6; home ice
+401892930,2026-12-14,9:00 PM,VAN,SJ,2.96,3.6,SJ,61,Solid,180,-218,66,★,SJ -1.5,VAN +1.5,61,6.56,6.5,Under,48,power #28 vs #32; model goals 3.0–3.6; home ice
