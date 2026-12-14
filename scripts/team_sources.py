@@ -17,7 +17,9 @@ Team names are matched to ESPN's team list; anything unmatched is printed so the
 import sys, os, re, json, csv, io, time, difflib, unicodedata, datetime as dt, urllib.request
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
-ONLY = set(sys.argv[2:]) or {'torvik', 'moneypuck', 'cfbd'}
+# T-Rank answers GitHub's servers with 403 Forbidden (Dec 14 2026 run), so it is off by default; run it by name
+# (`... team_sources.py . torvik`) if Bart Torvik allows it. College hoops goes to CollegeBasketballData instead (same key as CFBD).
+ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd'}
 DATA = os.path.join(ROOT, 'data')
 UA = 'Mozilla/5.0 (compatible; kfarris85-dashboard/1.0; +https://kfarris85.github.io/dashboard/)'
 NOW = dt.datetime.now(dt.timezone.utc)
