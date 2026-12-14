@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-13T16:33:09-06:00",
+ "updated": "2026-12-13T18:33:12-06:00",
  "how": "ESPN pregame win % (BPI/FPI) captured before each game. Best picks: agree = ESPN has the same favorite (graded straight up). Value picks: agree = ESPN gives the value side a better chance than the market (graded against the spread, 52.4% breaks even).",
  "logged": 61,
  "best": {
   "agree": {
-   "w": 0,
-   "l": 0,
-   "pct": null
+   "w": 5,
+   "l": 1,
+   "pct": 83.3
   },
   "disagree": {
    "w": 0,
@@ -26,7 +26,20 @@
    "pct": null
   }
  },
- "by_lg": {},
+ "by_lg": {
+  "cbb": {
+   "agree": {
+    "w": 5,
+    "l": 1,
+    "pct": 83.3
+   },
+   "disagree": {
+    "w": 0,
+    "l": 0,
+    "pct": null
+   }
+  }
+ },
  "blend": {
   "how": "Win chance for the pick from the market, the model, ESPN (BPI/FPI), and 50/50 mixes. Log loss: lower is better. Read it once a league has 300+ games; a mix that keeps beating \"model\" is a candidate for the monthly review.",
   "all": {
