@@ -1,0 +1,4837 @@
+{
+ "updated": "2026-12-14T12:19:45+00:00",
+ "season": 2026,
+ "source": "CollegeFootballData.com",
+ "teams": {
+  "2005": {
+   "school": "Air Force",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.195,
+    "sr": 48.7,
+    "expl": 1.064,
+    "ppo": 4.59,
+    "start": 70.6,
+    "havoc": 7.3,
+    "rush": 0.226,
+    "pass": 0.113,
+    "ppaRk": 33
+   },
+   "def": {
+    "ppa": 0.07,
+    "sr": 40.4,
+    "expl": 1.283,
+    "ppo": 4.04,
+    "start": 72.4,
+    "havoc": 14.2,
+    "rush": 0.034,
+    "pass": 0.158,
+    "ppaRk": 51
+   },
+   "sp": {
+    "rating": 3.4,
+    "rank": 56,
+    "off": 28.8,
+    "offRk": 49,
+    "def": 26,
+    "defRk": 71,
+    "st": 0.6
+   }
+  },
+  "2006": {
+   "school": "Akron",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.042,
+    "sr": 41.3,
+    "expl": 1.163,
+    "ppo": 3.34,
+    "start": 73.2,
+    "havoc": 18.7,
+    "rush": 0.045,
+    "pass": 0.061,
+    "ppaRk": 108
+   },
+   "def": {
+    "ppa": 0.213,
+    "sr": 43.7,
+    "expl": 1.392,
+    "ppo": 3.94,
+    "start": 70.1,
+    "havoc": 14.0,
+    "rush": 0.146,
+    "pass": 0.384,
+    "ppaRk": 126
+   },
+   "sp": {
+    "rating": -24.7,
+    "rank": 134,
+    "off": 14.6,
+    "offRk": 130,
+    "def": 37.6,
+    "defRk": 134,
+    "st": -1.7
+   }
+  },
+  "333": {
+   "school": "Alabama",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.211,
+    "sr": 45.2,
+    "expl": 1.267,
+    "ppo": 4.48,
+    "start": 67.6,
+    "havoc": 16.2,
+    "rush": 0.091,
+    "pass": 0.371,
+    "ppaRk": 28
+   },
+   "def": {
+    "ppa": -0.033,
+    "sr": 38.1,
+    "expl": 1.218,
+    "ppo": 2.98,
+    "start": 73.1,
+    "havoc": 17.6,
+    "rush": -0.062,
+    "pass": 0.048,
+    "ppaRk": 12
+   },
+   "sp": {
+    "rating": 23.8,
+    "rank": 6,
+    "off": 36.7,
+    "offRk": 17,
+    "def": 14.4,
+    "defRk": 11,
+    "st": 1.5
+   }
+  },
+  "2026": {
+   "school": "App State",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.069,
+    "sr": 40.6,
+    "expl": 1.246,
+    "ppo": 3.27,
+    "start": 70.9,
+    "havoc": 17.6,
+    "rush": -0.051,
+    "pass": 0.243,
+    "ppaRk": 93
+   },
+   "def": {
+    "ppa": 0.082,
+    "sr": 40.7,
+    "expl": 1.149,
+    "ppo": 3.36,
+    "start": 71,
+    "havoc": 14.6,
+    "rush": 0.031,
+    "pass": 0.191,
+    "ppaRk": 56
+   },
+   "sp": {
+    "rating": -4.8,
+    "rank": 90,
+    "off": 20.9,
+    "offRk": 102,
+    "def": 25.6,
+    "defRk": 64,
+    "st": -0.1
+   }
+  },
+  "12": {
+   "school": "Arizona",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.218,
+    "sr": 44.6,
+    "expl": 1.321,
+    "ppo": 4.29,
+    "start": 72.3,
+    "havoc": 14.3,
+    "rush": 0.077,
+    "pass": 0.363,
+    "ppaRk": 25
+   },
+   "def": {
+    "ppa": 0.004,
+    "sr": 37.9,
+    "expl": 1.334,
+    "ppo": 3.22,
+    "start": 72,
+    "havoc": 16.8,
+    "rush": 0.069,
+    "pass": -0.019,
+    "ppaRk": 21
+   },
+   "sp": {
+    "rating": 17.8,
+    "rank": 17,
+    "off": 37.9,
+    "offRk": 11,
+    "def": 21.1,
+    "defRk": 41,
+    "st": 1
+   }
+  },
+  "9": {
+   "school": "Arizona State",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.06,
+    "sr": 41.8,
+    "expl": 1.186,
+    "ppo": 3.56,
+    "start": 71,
+    "havoc": 17.1,
+    "rush": 0.03,
+    "pass": 0.133,
+    "ppaRk": 98
+   },
+   "def": {
+    "ppa": 0.06,
+    "sr": 41.4,
+    "expl": 1.212,
+    "ppo": 3.3,
+    "start": 70.5,
+    "havoc": 17.4,
+    "rush": -0.029,
+    "pass": 0.168,
+    "ppaRk": 44
+   },
+   "sp": {
+    "rating": -0.3,
+    "rank": 72,
+    "off": 24.9,
+    "offRk": 82,
+    "def": 25.3,
+    "defRk": 59,
+    "st": 0.2
+   }
+  },
+  "8": {
+   "school": "Arkansas",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.01,
+    "sr": 41.2,
+    "expl": 1.103,
+    "ppo": 2.71,
+    "start": 71.8,
+    "havoc": 18.1,
+    "rush": -0.069,
+    "pass": 0.154,
+    "ppaRk": 120
+   },
+   "def": {
+    "ppa": 0.171,
+    "sr": 44.1,
+    "expl": 1.198,
+    "ppo": 4.35,
+    "start": 70.7,
+    "havoc": 12.9,
+    "rush": 0.22,
+    "pass": 0.192,
+    "ppaRk": 112
+   },
+   "sp": {
+    "rating": -6,
+    "rank": 96,
+    "off": 21.9,
+    "offRk": 99,
+    "def": 27.6,
+    "defRk": 85,
+    "st": -0.3
+   }
+  },
+  "2032": {
+   "school": "Arkansas State",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.094,
+    "sr": 45.3,
+    "expl": 1.144,
+    "ppo": 3.57,
+    "start": 69.4,
+    "havoc": 16.8,
+    "rush": 0.039,
+    "pass": 0.188,
+    "ppaRk": 87
+   },
+   "def": {
+    "ppa": 0.164,
+    "sr": 43.8,
+    "expl": 1.27,
+    "ppo": 3.69,
+    "start": 71.3,
+    "havoc": 12.2,
+    "rush": 0.123,
+    "pass": 0.321,
+    "ppaRk": 108
+   },
+   "sp": {
+    "rating": -9,
+    "rank": 103,
+    "off": 22.5,
+    "offRk": 92,
+    "def": 30.5,
+    "defRk": 105,
+    "st": -1
+   }
+  },
+  "349": {
+   "school": "Army",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.25,
+    "sr": 47.1,
+    "expl": 1.158,
+    "ppo": 4.21,
+    "start": 70.7,
+    "havoc": 7.6,
+    "rush": 0.297,
+    "pass": 0.101,
+    "ppaRk": 17
+   },
+   "def": {
+    "ppa": 0.211,
+    "sr": 47.2,
+    "expl": 1.234,
+    "ppo": 3.76,
+    "start": 73.3,
+    "havoc": 11.0,
+    "rush": 0.153,
+    "pass": 0.385,
+    "ppaRk": 125
+   },
+   "sp": {
+    "rating": -1.8,
+    "rank": 77,
+    "off": 28.3,
+    "offRk": 55,
+    "def": 30.4,
+    "defRk": 104,
+    "st": 0.4
+   }
+  },
+  "2": {
+   "school": "Auburn",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.163,
+    "sr": 42.5,
+    "expl": 1.295,
+    "ppo": 3.85,
+    "start": 71.2,
+    "havoc": 16.3,
+    "rush": 0.132,
+    "pass": 0.211,
+    "ppaRk": 52
+   },
+   "def": {
+    "ppa": 0.082,
+    "sr": 41.0,
+    "expl": 1.211,
+    "ppo": 3.52,
+    "start": 72,
+    "havoc": 17.9,
+    "rush": 0.064,
+    "pass": 0.184,
+    "ppaRk": 57
+   },
+   "sp": {
+    "rating": 10.6,
+    "rank": 30,
+    "off": 28.8,
+    "offRk": 49,
+    "def": 19.4,
+    "defRk": 28,
+    "st": 1.2
+   }
+  },
+  "2050": {
+   "school": "Ball State",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.082,
+    "sr": 38.9,
+    "expl": 1.291,
+    "ppo": 3.19,
+    "start": 72.6,
+    "havoc": 16.9,
+    "rush": 0.083,
+    "pass": 0.128,
+    "ppaRk": 92
+   },
+   "def": {
+    "ppa": 0.222,
+    "sr": 43.6,
+    "expl": 1.326,
+    "ppo": 4.5,
+    "start": 74.1,
+    "havoc": 13.2,
+    "rush": 0.171,
+    "pass": 0.338,
+    "ppaRk": 130
+   },
+   "sp": {
+    "rating": -21.6,
+    "rank": 130,
+    "off": 16.1,
+    "offRk": 124,
+    "def": 36.7,
+    "defRk": 132,
+    "st": -1
+   }
+  },
+  "239": {
+   "school": "Baylor",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.108,
+    "sr": 38.9,
+    "expl": 1.379,
+    "ppo": 3.44,
+    "start": 68.6,
+    "havoc": 15.5,
+    "rush": 0.078,
+    "pass": 0.156,
+    "ppaRk": 76
+   },
+   "def": {
+    "ppa": -0.0,
+    "sr": 37.3,
+    "expl": 1.227,
+    "ppo": 2.59,
+    "start": 72.3,
+    "havoc": 19.6,
+    "rush": 0.008,
+    "pass": 0.016,
+    "ppaRk": 19
+   },
+   "sp": {
+    "rating": 8.7,
+    "rank": 40,
+    "off": 27.6,
+    "offRk": 63,
+    "def": 19.1,
+    "defRk": 25,
+    "st": 0.2
+   }
+  },
+  "68": {
+   "school": "Boise State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.331,
+    "sr": 49.4,
+    "expl": 1.307,
+    "ppo": 4.83,
+    "start": 73,
+    "havoc": 8.8,
+    "rush": 0.208,
+    "pass": 0.524,
+    "ppaRk": 4
+   },
+   "def": {
+    "ppa": 0.127,
+    "sr": 40.5,
+    "expl": 1.478,
+    "ppo": 3.59,
+    "start": 71.4,
+    "havoc": 16.4,
+    "rush": 0.161,
+    "pass": 0.153,
+    "ppaRk": 86
+   },
+   "sp": {
+    "rating": 14.7,
+    "rank": 22,
+    "off": 39,
+    "offRk": 6,
+    "def": 25.6,
+    "defRk": 64,
+    "st": 1.4
+   }
+  },
+  "103": {
+   "school": "Boston College",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.022,
+    "sr": 38.9,
+    "expl": 1.259,
+    "ppo": 2.87,
+    "start": 71.8,
+    "havoc": 18.9,
+    "rush": 0.074,
+    "pass": 0.049,
+    "ppaRk": 115
+   },
+   "def": {
+    "ppa": 0.147,
+    "sr": 44.7,
+    "expl": 1.21,
+    "ppo": 3.63,
+    "start": 68.6,
+    "havoc": 14.5,
+    "rush": 0.106,
+    "pass": 0.256,
+    "ppaRk": 99
+   },
+   "sp": {
+    "rating": -11.5,
+    "rank": 115,
+    "off": 19.4,
+    "offRk": 106,
+    "def": 29.5,
+    "defRk": 95,
+    "st": -1.3
+   }
+  },
+  "189": {
+   "school": "Bowling Green",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": -0.026,
+    "sr": 37.1,
+    "expl": 1.15,
+    "ppo": 2.49,
+    "start": 72.3,
+    "havoc": 19.1,
+    "rush": -0.124,
+    "pass": 0.179,
+    "ppaRk": 131
+   },
+   "def": {
+    "ppa": 0.095,
+    "sr": 40.1,
+    "expl": 1.315,
+    "ppo": 3.36,
+    "start": 69.5,
+    "havoc": 16.6,
+    "rush": 0.102,
+    "pass": 0.143,
+    "ppaRk": 69
+   },
+   "sp": {
+    "rating": -17.9,
+    "rank": 127,
+    "off": 13.2,
+    "offRk": 133,
+    "def": 30.1,
+    "defRk": 102,
+    "st": -1
+   }
+  },
+  "2084": {
+   "school": "Buffalo",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.057,
+    "sr": 37.3,
+    "expl": 1.251,
+    "ppo": 3.88,
+    "start": 70.3,
+    "havoc": 16.5,
+    "rush": 0.1,
+    "pass": 0.05,
+    "ppaRk": 101
+   },
+   "def": {
+    "ppa": 0.061,
+    "sr": 39.8,
+    "expl": 1.138,
+    "ppo": 3.03,
+    "start": 72.5,
+    "havoc": 16.2,
+    "rush": 0.021,
+    "pass": 0.183,
+    "ppaRk": 46
+   },
+   "sp": {
+    "rating": -5.7,
+    "rank": 93,
+    "off": 19.2,
+    "offRk": 110,
+    "def": 25.2,
+    "defRk": 58,
+    "st": 0.2
+   }
+  },
+  "252": {
+   "school": "BYU",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.225,
+    "sr": 45.1,
+    "expl": 1.254,
+    "ppo": 4.55,
+    "start": 70.9,
+    "havoc": 11.0,
+    "rush": 0.195,
+    "pass": 0.291,
+    "ppaRk": 22
+   },
+   "def": {
+    "ppa": 0.045,
+    "sr": 38.1,
+    "expl": 1.192,
+    "ppo": 3.2,
+    "start": 72.9,
+    "havoc": 17.2,
+    "rush": 0.031,
+    "pass": 0.089,
+    "ppaRk": 39
+   },
+   "sp": {
+    "rating": 20.5,
+    "rank": 12,
+    "off": 34.4,
+    "offRk": 22,
+    "def": 15.3,
+    "defRk": 14,
+    "st": 1.4
+   }
+  },
+  "25": {
+   "school": "California",
+   "conf": "ACC",
+   "off": {
+    "ppa": -0.01,
+    "sr": 36.6,
+    "expl": 1.272,
+    "ppo": 2.86,
+    "start": 72.8,
+    "havoc": 17.5,
+    "rush": -0.054,
+    "pass": 0.085,
+    "ppaRk": 127
+   },
+   "def": {
+    "ppa": 0.166,
+    "sr": 41.2,
+    "expl": 1.366,
+    "ppo": 3.92,
+    "start": 69.3,
+    "havoc": 12.6,
+    "rush": 0.233,
+    "pass": 0.163,
+    "ppaRk": 110
+   },
+   "sp": {
+    "rating": -13.9,
+    "rank": 119,
+    "off": 18.9,
+    "offRk": 114,
+    "def": 31.4,
+    "defRk": 107,
+    "st": -1.4
+   }
+  },
+  "2117": {
+   "school": "Central Michigan",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.083,
+    "sr": 41.4,
+    "expl": 1.16,
+    "ppo": 3.69,
+    "start": 72.4,
+    "havoc": 11.6,
+    "rush": 0.168,
+    "pass": 0.003,
+    "ppaRk": 91
+   },
+   "def": {
+    "ppa": 0.141,
+    "sr": 43.8,
+    "expl": 1.113,
+    "ppo": 3.47,
+    "start": 69.6,
+    "havoc": 14.2,
+    "rush": 0.213,
+    "pass": 0.063,
+    "ppaRk": 92
+   },
+   "sp": {
+    "rating": -12.2,
+    "rank": 116,
+    "off": 16.9,
+    "offRk": 123,
+    "def": 27.6,
+    "defRk": 85,
+    "st": -1.5
+   }
+  },
+  "2429": {
+   "school": "Charlotte",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": -0.002,
+    "sr": 35.4,
+    "expl": 1.305,
+    "ppo": 2.95,
+    "start": 71.7,
+    "havoc": 18.1,
+    "rush": -0.06,
+    "pass": 0.096,
+    "ppaRk": 125
+   },
+   "def": {
+    "ppa": 0.183,
+    "sr": 49.0,
+    "expl": 1.157,
+    "ppo": 4.35,
+    "start": 68.4,
+    "havoc": 13.7,
+    "rush": 0.133,
+    "pass": 0.333,
+    "ppaRk": 117
+   },
+   "sp": {
+    "rating": -24.8,
+    "rank": 135,
+    "off": 15.2,
+    "offRk": 125,
+    "def": 40.3,
+    "defRk": 137,
+    "st": 0.3
+   }
+  },
+  "2132": {
+   "school": "Cincinnati",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.218,
+    "sr": 48.1,
+    "expl": 1.278,
+    "ppo": 3.99,
+    "start": 71.6,
+    "havoc": 11.7,
+    "rush": 0.147,
+    "pass": 0.301,
+    "ppaRk": 26
+   },
+   "def": {
+    "ppa": 0.247,
+    "sr": 48.0,
+    "expl": 1.3,
+    "ppo": 4.03,
+    "start": 73.8,
+    "havoc": 15.0,
+    "rush": 0.201,
+    "pass": 0.397,
+    "ppaRk": 132
+   },
+   "sp": {
+    "rating": -2.2,
+    "rank": 79,
+    "off": 31.5,
+    "offRk": 32,
+    "def": 33.7,
+    "defRk": 117,
+    "st": -0.1
+   }
+  },
+  "228": {
+   "school": "Clemson",
+   "conf": "ACC",
+   "off": {
+    "ppa": -0.017,
+    "sr": 35.4,
+    "expl": 1.25,
+    "ppo": 2.61,
+    "start": 69.6,
+    "havoc": 17.8,
+    "rush": 0.032,
+    "pass": 0.007,
+    "ppaRk": 128
+   },
+   "def": {
+    "ppa": 0.029,
+    "sr": 39.0,
+    "expl": 1.166,
+    "ppo": 2.52,
+    "start": 74.3,
+    "havoc": 20.1,
+    "rush": 0.078,
+    "pass": 0.035,
+    "ppaRk": 32
+   },
+   "sp": {
+    "rating": 2.6,
+    "rank": 61,
+    "off": 19.3,
+    "offRk": 109,
+    "def": 17.9,
+    "defRk": 22,
+    "st": 1.1
+   }
+  },
+  "324": {
+   "school": "Coastal Carolina",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.051,
+    "sr": 39.4,
+    "expl": 1.286,
+    "ppo": 3.08,
+    "start": 71.7,
+    "havoc": 19.6,
+    "rush": -0.044,
+    "pass": 0.212,
+    "ppaRk": 105
+   },
+   "def": {
+    "ppa": 0.12,
+    "sr": 46.0,
+    "expl": 1.129,
+    "ppo": 3.33,
+    "start": 70.1,
+    "havoc": 13.6,
+    "rush": 0.042,
+    "pass": 0.274,
+    "ppaRk": 84
+   },
+   "sp": {
+    "rating": -10.5,
+    "rank": 110,
+    "off": 22,
+    "offRk": 98,
+    "def": 33.2,
+    "defRk": 115,
+    "st": 0.8
+   }
+  },
+  "38": {
+   "school": "Colorado",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.108,
+    "sr": 42.0,
+    "expl": 1.329,
+    "ppo": 3.04,
+    "start": 73.7,
+    "havoc": 16.4,
+    "rush": -0.005,
+    "pass": 0.306,
+    "ppaRk": 77
+   },
+   "def": {
+    "ppa": 0.105,
+    "sr": 42.8,
+    "expl": 1.188,
+    "ppo": 3.67,
+    "start": 69.5,
+    "havoc": 18.4,
+    "rush": -0.055,
+    "pass": 0.324,
+    "ppaRk": 75
+   },
+   "sp": {
+    "rating": -2.7,
+    "rank": 82,
+    "off": 26.4,
+    "offRk": 71,
+    "def": 27.8,
+    "defRk": 87,
+    "st": -1.3
+   }
+  },
+  "36": {
+   "school": "Colorado State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.27,
+    "sr": 46.4,
+    "expl": 1.447,
+    "ppo": 4.51,
+    "start": 71.3,
+    "havoc": 14.9,
+    "rush": 0.242,
+    "pass": 0.349,
+    "ppaRk": 11
+   },
+   "def": {
+    "ppa": 0.464,
+    "sr": 58.4,
+    "expl": 1.286,
+    "ppo": 4.96,
+    "start": 69,
+    "havoc": 10.4,
+    "rush": 0.429,
+    "pass": 0.637,
+    "ppaRk": 138
+   },
+   "sp": {
+    "rating": -14.6,
+    "rank": 120,
+    "off": 29.1,
+    "offRk": 45,
+    "def": 43.6,
+    "defRk": 138,
+    "st": -0.2
+   }
+  },
+  "48": {
+   "school": "Delaware",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.19,
+    "sr": 45.2,
+    "expl": 1.288,
+    "ppo": 4.13,
+    "start": 70.5,
+    "havoc": 15.4,
+    "rush": -0.002,
+    "pass": 0.364,
+    "ppaRk": 36
+   },
+   "def": {
+    "ppa": 0.144,
+    "sr": 43.9,
+    "expl": 1.296,
+    "ppo": 3.44,
+    "start": 71,
+    "havoc": 15.8,
+    "rush": 0.132,
+    "pass": 0.213,
+    "ppaRk": 96
+   },
+   "sp": {
+    "rating": -7.6,
+    "rank": 100,
+    "off": 27.5,
+    "offRk": 64,
+    "def": 33.9,
+    "defRk": 119,
+    "st": -1.2
+   }
+  },
+  "150": {
+   "school": "Duke",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.191,
+    "sr": 41.4,
+    "expl": 1.324,
+    "ppo": 3.99,
+    "start": 71.1,
+    "havoc": 15.1,
+    "rush": 0.154,
+    "pass": 0.231,
+    "ppaRk": 35
+   },
+   "def": {
+    "ppa": 0.069,
+    "sr": 40.2,
+    "expl": 1.16,
+    "ppo": 2.86,
+    "start": 73.8,
+    "havoc": 15.5,
+    "rush": -0.055,
+    "pass": 0.234,
+    "ppaRk": 50
+   },
+   "sp": {
+    "rating": 6.6,
+    "rank": 46,
+    "off": 28.1,
+    "offRk": 59,
+    "def": 21,
+    "defRk": 38,
+    "st": -0.5
+   }
+  },
+  "151": {
+   "school": "East Carolina",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.027,
+    "sr": 38.9,
+    "expl": 1.2,
+    "ppo": 3,
+    "start": 71,
+    "havoc": 17.5,
+    "rush": -0.007,
+    "pass": 0.107,
+    "ppaRk": 113
+   },
+   "def": {
+    "ppa": 0.019,
+    "sr": 37.8,
+    "expl": 1.242,
+    "ppo": 3.17,
+    "start": 72.3,
+    "havoc": 19.0,
+    "rush": 0.023,
+    "pass": 0.038,
+    "ppaRk": 27
+   },
+   "sp": {
+    "rating": -4.7,
+    "rank": 89,
+    "off": 18.5,
+    "offRk": 116,
+    "def": 23.9,
+    "defRk": 49,
+    "st": 0.6
+   }
+  },
+  "2199": {
+   "school": "Eastern Michigan",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": -0.003,
+    "sr": 37.9,
+    "expl": 1.177,
+    "ppo": 3.63,
+    "start": 73.1,
+    "havoc": 15.8,
+    "rush": 0.059,
+    "pass": 0.034,
+    "ppaRk": 126
+   },
+   "def": {
+    "ppa": 0.139,
+    "sr": 43.0,
+    "expl": 1.208,
+    "ppo": 3.37,
+    "start": 71.8,
+    "havoc": 15.1,
+    "rush": 0.045,
+    "pass": 0.29,
+    "ppaRk": 90
+   },
+   "sp": {
+    "rating": -17.3,
+    "rank": 126,
+    "off": 15,
+    "offRk": 126,
+    "def": 32.2,
+    "defRk": 111,
+    "st": -0.1
+   }
+  },
+  "57": {
+   "school": "Florida",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.158,
+    "sr": 44.4,
+    "expl": 1.169,
+    "ppo": 4.15,
+    "start": 68.2,
+    "havoc": 13.6,
+    "rush": 0.079,
+    "pass": 0.268,
+    "ppaRk": 56
+   },
+   "def": {
+    "ppa": 0.061,
+    "sr": 42.7,
+    "expl": 1.167,
+    "ppo": 4,
+    "start": 72.7,
+    "havoc": 18.5,
+    "rush": -0.004,
+    "pass": 0.189,
+    "ppaRk": 47
+   },
+   "sp": {
+    "rating": 10,
+    "rank": 35,
+    "off": 29.7,
+    "offRk": 43,
+    "def": 21.4,
+    "defRk": 42,
+    "st": 1.7
+   }
+  },
+  "2226": {
+   "school": "Florida Atlantic",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.21,
+    "sr": 46.0,
+    "expl": 1.316,
+    "ppo": 4.37,
+    "start": 69.4,
+    "havoc": 13.4,
+    "rush": 0.014,
+    "pass": 0.379,
+    "ppaRk": 29
+   },
+   "def": {
+    "ppa": 0.199,
+    "sr": 40.4,
+    "expl": 1.612,
+    "ppo": 3.8,
+    "start": 73.2,
+    "havoc": 14.9,
+    "rush": 0.211,
+    "pass": 0.28,
+    "ppaRk": 122
+   },
+   "sp": {
+    "rating": 3.5,
+    "rank": 54,
+    "off": 33.3,
+    "offRk": 26,
+    "def": 30.8,
+    "defRk": 106,
+    "st": 0.9
+   }
+  },
+  "2229": {
+   "school": "Florida International",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.06,
+    "sr": 40.2,
+    "expl": 1.239,
+    "ppo": 3.03,
+    "start": 70.8,
+    "havoc": 15.4,
+    "rush": -0.003,
+    "pass": 0.149,
+    "ppaRk": 99
+   },
+   "def": {
+    "ppa": 0.07,
+    "sr": 40.7,
+    "expl": 1.194,
+    "ppo": 3.49,
+    "start": 69,
+    "havoc": 15.5,
+    "rush": 0.046,
+    "pass": 0.119,
+    "ppaRk": 52
+   },
+   "sp": {
+    "rating": -9.8,
+    "rank": 107,
+    "off": 18.1,
+    "offRk": 119,
+    "def": 26.3,
+    "defRk": 72,
+    "st": -1.6
+   }
+  },
+  "52": {
+   "school": "Florida State",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.106,
+    "sr": 42.4,
+    "expl": 1.272,
+    "ppo": 3.96,
+    "start": 72.3,
+    "havoc": 14.9,
+    "rush": 0.122,
+    "pass": 0.156,
+    "ppaRk": 79
+   },
+   "def": {
+    "ppa": 0.159,
+    "sr": 41.2,
+    "expl": 1.339,
+    "ppo": 3.42,
+    "start": 70.2,
+    "havoc": 15.2,
+    "rush": 0.11,
+    "pass": 0.255,
+    "ppaRk": 105
+   },
+   "sp": {
+    "rating": 2.2,
+    "rank": 66,
+    "off": 27.7,
+    "offRk": 62,
+    "def": 26.3,
+    "defRk": 72,
+    "st": 0.8
+   }
+  },
+  "278": {
+   "school": "Fresno State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.131,
+    "sr": 40.1,
+    "expl": 1.368,
+    "ppo": 3.89,
+    "start": 68.7,
+    "havoc": 14.3,
+    "rush": -0.054,
+    "pass": 0.371,
+    "ppaRk": 65
+   },
+   "def": {
+    "ppa": 0.129,
+    "sr": 45.1,
+    "expl": 1.191,
+    "ppo": 3.27,
+    "start": 75,
+    "havoc": 14.5,
+    "rush": 0.061,
+    "pass": 0.234,
+    "ppaRk": 87
+   },
+   "sp": {
+    "rating": 0.9,
+    "rank": 69,
+    "off": 28.1,
+    "offRk": 59,
+    "def": 27.2,
+    "defRk": 80,
+    "st": 0.1
+   }
+  },
+  "61": {
+   "school": "Georgia",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.311,
+    "sr": 51.8,
+    "expl": 1.168,
+    "ppo": 4.89,
+    "start": 68.6,
+    "havoc": 11.5,
+    "rush": 0.204,
+    "pass": 0.489,
+    "ppaRk": 5
+   },
+   "def": {
+    "ppa": -0.062,
+    "sr": 35.0,
+    "expl": 1.206,
+    "ppo": 2.73,
+    "start": 73.6,
+    "havoc": 19.0,
+    "rush": -0.124,
+    "pass": 0.015,
+    "ppaRk": 9
+   },
+   "sp": {
+    "rating": 36,
+    "rank": 1,
+    "off": 42.3,
+    "offRk": 1,
+    "def": 7,
+    "defRk": 1,
+    "st": 0.8
+   }
+  },
+  "290": {
+   "school": "Georgia Southern",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.217,
+    "sr": 46.0,
+    "expl": 1.238,
+    "ppo": 4.07,
+    "start": 71.5,
+    "havoc": 13.7,
+    "rush": 0.082,
+    "pass": 0.338,
+    "ppaRk": 27
+   },
+   "def": {
+    "ppa": -0.039,
+    "sr": 37.1,
+    "expl": 1.111,
+    "ppo": 2.46,
+    "start": 72.7,
+    "havoc": 20.2,
+    "rush": -0.082,
+    "pass": 0.09,
+    "ppaRk": 10
+   },
+   "sp": {
+    "rating": 9.7,
+    "rank": 37,
+    "off": 31.6,
+    "offRk": 31,
+    "def": 21,
+    "defRk": 38,
+    "st": -0.9
+   }
+  },
+  "2247": {
+   "school": "Georgia State",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.186,
+    "sr": 43.1,
+    "expl": 1.358,
+    "ppo": 4.09,
+    "start": 70.6,
+    "havoc": 12.5,
+    "rush": 0.158,
+    "pass": 0.324,
+    "ppaRk": 38
+   },
+   "def": {
+    "ppa": 0.129,
+    "sr": 41.6,
+    "expl": 1.301,
+    "ppo": 4.03,
+    "start": 68.8,
+    "havoc": 17.7,
+    "rush": 0.118,
+    "pass": 0.192,
+    "ppaRk": 88
+   },
+   "sp": {
+    "rating": -8.4,
+    "rank": 101,
+    "off": 27.2,
+    "offRk": 67,
+    "def": 34.6,
+    "defRk": 122,
+    "st": -0.9
+   }
+  },
+  "59": {
+   "school": "Georgia Tech",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.096,
+    "sr": 41.2,
+    "expl": 1.25,
+    "ppo": 3.35,
+    "start": 72.8,
+    "havoc": 17.0,
+    "rush": 0.119,
+    "pass": 0.109,
+    "ppaRk": 84
+   },
+   "def": {
+    "ppa": 0.232,
+    "sr": 46.2,
+    "expl": 1.215,
+    "ppo": 4.19,
+    "start": 68.2,
+    "havoc": 13.2,
+    "rush": 0.188,
+    "pass": 0.341,
+    "ppaRk": 131
+   },
+   "sp": {
+    "rating": -11.3,
+    "rank": 112,
+    "off": 22.7,
+    "offRk": 91,
+    "def": 32.9,
+    "defRk": 113,
+    "st": -1.1
+   }
+  },
+  "62": {
+   "school": "Hawai'i",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.026,
+    "sr": 40.7,
+    "expl": 1.101,
+    "ppo": 3,
+    "start": 72.5,
+    "havoc": 17.2,
+    "rush": -0.056,
+    "pass": 0.08,
+    "ppaRk": 114
+   },
+   "def": {
+    "ppa": 0.132,
+    "sr": 40.6,
+    "expl": 1.196,
+    "ppo": 3.71,
+    "start": 72.8,
+    "havoc": 14.0,
+    "rush": 0.076,
+    "pass": 0.211,
+    "ppaRk": 89
+   },
+   "sp": {
+    "rating": -11.3,
+    "rank": 112,
+    "off": 14.9,
+    "offRk": 127,
+    "def": 25.5,
+    "defRk": 62,
+    "st": -0.7
+   }
+  },
+  "248": {
+   "school": "Houston",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.279,
+    "sr": 50.7,
+    "expl": 1.179,
+    "ppo": 4.11,
+    "start": 69.9,
+    "havoc": 10.5,
+    "rush": 0.135,
+    "pass": 0.455,
+    "ppaRk": 8
+   },
+   "def": {
+    "ppa": 0.188,
+    "sr": 44.5,
+    "expl": 1.306,
+    "ppo": 4.39,
+    "start": 76.1,
+    "havoc": 17.5,
+    "rush": 0.148,
+    "pass": 0.26,
+    "ppaRk": 120
+   },
+   "sp": {
+    "rating": 13.2,
+    "rank": 27,
+    "off": 37.4,
+    "offRk": 13,
+    "def": 25.6,
+    "defRk": 64,
+    "st": 1.4
+   }
+  },
+  "356": {
+   "school": "Illinois",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.128,
+    "sr": 44.7,
+    "expl": 1.327,
+    "ppo": 3.59,
+    "start": 74,
+    "havoc": 13.6,
+    "rush": 0.068,
+    "pass": 0.185,
+    "ppaRk": 66
+   },
+   "def": {
+    "ppa": 0.201,
+    "sr": 45.3,
+    "expl": 1.197,
+    "ppo": 3.34,
+    "start": 69.1,
+    "havoc": 13.9,
+    "rush": 0.13,
+    "pass": 0.281,
+    "ppaRk": 123
+   },
+   "sp": {
+    "rating": 3.7,
+    "rank": 52,
+    "off": 27.3,
+    "offRk": 66,
+    "def": 24.7,
+    "defRk": 54,
+    "st": 1.1
+   }
+  },
+  "84": {
+   "school": "Indiana",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.257,
+    "sr": 43.1,
+    "expl": 1.341,
+    "ppo": 4.12,
+    "start": 70.7,
+    "havoc": 13.2,
+    "rush": 0.097,
+    "pass": 0.467,
+    "ppaRk": 14
+   },
+   "def": {
+    "ppa": -0.019,
+    "sr": 35.8,
+    "expl": 1.282,
+    "ppo": 2.57,
+    "start": 73.4,
+    "havoc": 19.1,
+    "rush": -0.042,
+    "pass": 0.011,
+    "ppaRk": 14
+   },
+   "sp": {
+    "rating": 22.9,
+    "rank": 10,
+    "off": 33.9,
+    "offRk": 25,
+    "def": 10.4,
+    "defRk": 2,
+    "st": -0.6
+   }
+  },
+  "2294": {
+   "school": "Iowa",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.161,
+    "sr": 46.7,
+    "expl": 1.128,
+    "ppo": 3.77,
+    "start": 69.2,
+    "havoc": 12.8,
+    "rush": 0.136,
+    "pass": 0.288,
+    "ppaRk": 54
+   },
+   "def": {
+    "ppa": -0.037,
+    "sr": 37.0,
+    "expl": 1.084,
+    "ppo": 2.47,
+    "start": 75.1,
+    "havoc": 17.3,
+    "rush": -0.203,
+    "pass": 0.144,
+    "ppaRk": 11
+   },
+   "sp": {
+    "rating": 20.3,
+    "rank": 13,
+    "off": 30.8,
+    "offRk": 36,
+    "def": 11.2,
+    "defRk": 5,
+    "st": 0.8
+   }
+  },
+  "66": {
+   "school": "Iowa State",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.167,
+    "sr": 40.7,
+    "expl": 1.404,
+    "ppo": 4.21,
+    "start": 72,
+    "havoc": 16.6,
+    "rush": 0.155,
+    "pass": 0.196,
+    "ppaRk": 49
+   },
+   "def": {
+    "ppa": 0.169,
+    "sr": 45.6,
+    "expl": 1.25,
+    "ppo": 3.67,
+    "start": 69.6,
+    "havoc": 14.4,
+    "rush": 0.109,
+    "pass": 0.263,
+    "ppaRk": 111
+   },
+   "sp": {
+    "rating": -1,
+    "rank": 75,
+    "off": 28.6,
+    "offRk": 53,
+    "def": 29.5,
+    "defRk": 95,
+    "st": -0.1
+   }
+  },
+  "55": {
+   "school": "Jacksonville State",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.154,
+    "sr": 46.7,
+    "expl": 1.192,
+    "ppo": 3.49,
+    "start": 72.4,
+    "havoc": 13.7,
+    "rush": 0.096,
+    "pass": 0.239,
+    "ppaRk": 59
+   },
+   "def": {
+    "ppa": 0.056,
+    "sr": 41.2,
+    "expl": 1.13,
+    "ppo": 3.09,
+    "start": 72,
+    "havoc": 15.5,
+    "rush": 0.114,
+    "pass": 0.044,
+    "ppaRk": 41
+   },
+   "sp": {
+    "rating": 5.5,
+    "rank": 48,
+    "off": 28.4,
+    "offRk": 54,
+    "def": 23.9,
+    "defRk": 49,
+    "st": 1
+   }
+  },
+  "256": {
+   "school": "James Madison",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.224,
+    "sr": 46.3,
+    "expl": 1.187,
+    "ppo": 4.76,
+    "start": 67.1,
+    "havoc": 11.2,
+    "rush": 0.172,
+    "pass": 0.343,
+    "ppaRk": 23
+   },
+   "def": {
+    "ppa": 0.022,
+    "sr": 38.5,
+    "expl": 1.226,
+    "ppo": 3.2,
+    "start": 73.3,
+    "havoc": 15.6,
+    "rush": -0.027,
+    "pass": 0.107,
+    "ppaRk": 29
+   },
+   "sp": {
+    "rating": 14.1,
+    "rank": 24,
+    "off": 34.1,
+    "offRk": 23,
+    "def": 20.9,
+    "defRk": 37,
+    "st": 0.9
+   }
+  },
+  "2305": {
+   "school": "Kansas",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.121,
+    "sr": 42.0,
+    "expl": 1.302,
+    "ppo": 3.35,
+    "start": 72,
+    "havoc": 14.5,
+    "rush": 0.171,
+    "pass": 0.11,
+    "ppaRk": 70
+   },
+   "def": {
+    "ppa": 0.084,
+    "sr": 39.5,
+    "expl": 1.281,
+    "ppo": 3.44,
+    "start": 70.6,
+    "havoc": 17.8,
+    "rush": 0.034,
+    "pass": 0.212,
+    "ppaRk": 59
+   },
+   "sp": {
+    "rating": 3.2,
+    "rank": 57,
+    "off": 28.7,
+    "offRk": 51,
+    "def": 25.3,
+    "defRk": 59,
+    "st": -0.3
+   }
+  },
+  "2306": {
+   "school": "Kansas State",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.106,
+    "sr": 43.3,
+    "expl": 1.206,
+    "ppo": 3.91,
+    "start": 72,
+    "havoc": 13.7,
+    "rush": 0.042,
+    "pass": 0.165,
+    "ppaRk": 80
+   },
+   "def": {
+    "ppa": 0.182,
+    "sr": 39.1,
+    "expl": 1.482,
+    "ppo": 3.99,
+    "start": 71.1,
+    "havoc": 17.3,
+    "rush": 0.18,
+    "pass": 0.225,
+    "ppaRk": 116
+   },
+   "sp": {
+    "rating": 2.4,
+    "rank": 62,
+    "off": 28.1,
+    "offRk": 59,
+    "def": 26.7,
+    "defRk": 75,
+    "st": 1
+   }
+  },
+  "338": {
+   "school": "Kennesaw State",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.108,
+    "sr": 42.2,
+    "expl": 1.185,
+    "ppo": 4.06,
+    "start": 70.8,
+    "havoc": 13.1,
+    "rush": 0.102,
+    "pass": 0.149,
+    "ppaRk": 78
+   },
+   "def": {
+    "ppa": 0.103,
+    "sr": 43.0,
+    "expl": 1.169,
+    "ppo": 3.7,
+    "start": 71.3,
+    "havoc": 14.3,
+    "rush": 0.101,
+    "pass": 0.137,
+    "ppaRk": 71
+   },
+   "sp": {
+    "rating": -5.9,
+    "rank": 94,
+    "off": 24.4,
+    "offRk": 86,
+    "def": 29.6,
+    "defRk": 99,
+    "st": -0.6
+   }
+  },
+  "2309": {
+   "school": "Kent State",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": -0.055,
+    "sr": 33.5,
+    "expl": 1.356,
+    "ppo": 2.06,
+    "start": 74.1,
+    "havoc": 18.8,
+    "rush": -0.151,
+    "pass": 0.112,
+    "ppaRk": 135
+   },
+   "def": {
+    "ppa": 0.093,
+    "sr": 42.0,
+    "expl": 1.196,
+    "ppo": 3.99,
+    "start": 68.9,
+    "havoc": 15.2,
+    "rush": 0.061,
+    "pass": 0.162,
+    "ppaRk": 68
+   },
+   "sp": {
+    "rating": -23.2,
+    "rank": 132,
+    "off": 10.4,
+    "offRk": 136,
+    "def": 31.8,
+    "defRk": 109,
+    "st": -1.8
+   }
+  },
+  "96": {
+   "school": "Kentucky",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.128,
+    "sr": 47.5,
+    "expl": 1.065,
+    "ppo": 3.84,
+    "start": 70.4,
+    "havoc": 14.7,
+    "rush": 0.116,
+    "pass": 0.171,
+    "ppaRk": 67
+   },
+   "def": {
+    "ppa": 0.116,
+    "sr": 45.4,
+    "expl": 1.204,
+    "ppo": 3.74,
+    "start": 71.4,
+    "havoc": 16.2,
+    "rush": 0.098,
+    "pass": 0.182,
+    "ppaRk": 80
+   },
+   "sp": {
+    "rating": 6.8,
+    "rank": 45,
+    "off": 30,
+    "offRk": 40,
+    "def": 23,
+    "defRk": 45,
+    "st": -0.2
+   }
+  },
+  "2335": {
+   "school": "Liberty",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.272,
+    "sr": 52.5,
+    "expl": 1.176,
+    "ppo": 4.45,
+    "start": 68.3,
+    "havoc": 12.2,
+    "rush": 0.215,
+    "pass": 0.407,
+    "ppaRk": 10
+   },
+   "def": {
+    "ppa": 0.001,
+    "sr": 36.4,
+    "expl": 1.295,
+    "ppo": 3.03,
+    "start": 73.3,
+    "havoc": 17.7,
+    "rush": -0.013,
+    "pass": 0.074,
+    "ppaRk": 20
+   },
+   "sp": {
+    "rating": 18.6,
+    "rank": 16,
+    "off": 35,
+    "offRk": 18,
+    "def": 17.2,
+    "defRk": 20,
+    "st": 0.9
+   }
+  },
+  "309": {
+   "school": "Louisiana",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.161,
+    "sr": 45.8,
+    "expl": 1.16,
+    "ppo": 3.87,
+    "start": 67.3,
+    "havoc": 12.5,
+    "rush": 0.218,
+    "pass": 0.138,
+    "ppaRk": 55
+   },
+   "def": {
+    "ppa": -0.002,
+    "sr": 42.5,
+    "expl": 1.184,
+    "ppo": 3.45,
+    "start": 73.6,
+    "havoc": 17.0,
+    "rush": -0.03,
+    "pass": 0.097,
+    "ppaRk": 18
+   },
+   "sp": {
+    "rating": 6.2,
+    "rank": 47,
+    "off": 32.3,
+    "offRk": 30,
+    "def": 25.8,
+    "defRk": 69,
+    "st": -0.3
+   }
+  },
+  "2348": {
+   "school": "Louisiana Tech",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.157,
+    "sr": 43.3,
+    "expl": 1.276,
+    "ppo": 3.67,
+    "start": 67,
+    "havoc": 16.4,
+    "rush": 0.006,
+    "pass": 0.361,
+    "ppaRk": 57
+   },
+   "def": {
+    "ppa": 0.006,
+    "sr": 38.9,
+    "expl": 1.323,
+    "ppo": 2.82,
+    "start": 73.2,
+    "havoc": 21.1,
+    "rush": 0.052,
+    "pass": -0.015,
+    "ppaRk": 24
+   },
+   "sp": {
+    "rating": 1.1,
+    "rank": 68,
+    "off": 28.2,
+    "offRk": 57,
+    "def": 25.9,
+    "defRk": 70,
+    "st": -1.2
+   }
+  },
+  "97": {
+   "school": "Louisville",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.278,
+    "sr": 49.0,
+    "expl": 1.315,
+    "ppo": 4.04,
+    "start": 68.2,
+    "havoc": 14.6,
+    "rush": 0.232,
+    "pass": 0.331,
+    "ppaRk": 9
+   },
+   "def": {
+    "ppa": 0.046,
+    "sr": 39.6,
+    "expl": 1.205,
+    "ppo": 3.11,
+    "start": 72.1,
+    "havoc": 16.7,
+    "rush": -0.004,
+    "pass": 0.174,
+    "ppaRk": 40
+   },
+   "sp": {
+    "rating": 17.2,
+    "rank": 20,
+    "off": 38.9,
+    "offRk": 8,
+    "def": 20.7,
+    "defRk": 35,
+    "st": -1.1
+   }
+  },
+  "99": {
+   "school": "LSU",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.181,
+    "sr": 47.7,
+    "expl": 1.172,
+    "ppo": 3.72,
+    "start": 71.5,
+    "havoc": 15.1,
+    "rush": 0.115,
+    "pass": 0.291,
+    "ppaRk": 42
+   },
+   "def": {
+    "ppa": -0.07,
+    "sr": 34.6,
+    "expl": 1.188,
+    "ppo": 3.07,
+    "start": 70.4,
+    "havoc": 21.9,
+    "rush": -0.068,
+    "pass": -0.063,
+    "ppaRk": 5
+   },
+   "sp": {
+    "rating": 20,
+    "rank": 14,
+    "off": 34.1,
+    "offRk": 23,
+    "def": 12.6,
+    "defRk": 6,
+    "st": -1.5
+   }
+  },
+  "276": {
+   "school": "Marshall",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.067,
+    "sr": 42.9,
+    "expl": 1.141,
+    "ppo": 2.73,
+    "start": 70.8,
+    "havoc": 15.5,
+    "rush": 0.044,
+    "pass": 0.114,
+    "ppaRk": 94
+   },
+   "def": {
+    "ppa": 0.18,
+    "sr": 43.4,
+    "expl": 1.321,
+    "ppo": 3.8,
+    "start": 71.4,
+    "havoc": 15.3,
+    "rush": 0.132,
+    "pass": 0.322,
+    "ppaRk": 115
+   },
+   "sp": {
+    "rating": -9.8,
+    "rank": 107,
+    "off": 22.5,
+    "offRk": 92,
+    "def": 32.5,
+    "defRk": 112,
+    "st": 0.2
+   }
+  },
+  "120": {
+   "school": "Maryland",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.095,
+    "sr": 40.4,
+    "expl": 1.315,
+    "ppo": 3.36,
+    "start": 68.8,
+    "havoc": 14.6,
+    "rush": 0.054,
+    "pass": 0.167,
+    "ppaRk": 85
+   },
+   "def": {
+    "ppa": 0.139,
+    "sr": 43.4,
+    "expl": 1.243,
+    "ppo": 4.5,
+    "start": 71.2,
+    "havoc": 15.8,
+    "rush": 0.088,
+    "pass": 0.196,
+    "ppaRk": 91
+   },
+   "sp": {
+    "rating": -2.9,
+    "rank": 83,
+    "off": 26.3,
+    "offRk": 73,
+    "def": 28.3,
+    "defRk": 90,
+    "st": -0.9
+   }
+  },
+  "113": {
+   "school": "Massachusetts",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.097,
+    "sr": 40.4,
+    "expl": 1.243,
+    "ppo": 3.32,
+    "start": 71.8,
+    "havoc": 17.0,
+    "rush": 0.109,
+    "pass": 0.149,
+    "ppaRk": 83
+   },
+   "def": {
+    "ppa": 0.035,
+    "sr": 38.9,
+    "expl": 1.203,
+    "ppo": 2.83,
+    "start": 70.4,
+    "havoc": 14.7,
+    "rush": 0.057,
+    "pass": 0.052,
+    "ppaRk": 34
+   },
+   "sp": {
+    "rating": -9.9,
+    "rank": 109,
+    "off": 18.3,
+    "offRk": 117,
+    "def": 28.1,
+    "defRk": 88,
+    "st": -0.1
+   }
+  },
+  "235": {
+   "school": "Memphis",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.242,
+    "sr": 49.2,
+    "expl": 1.252,
+    "ppo": 4.58,
+    "start": 73.2,
+    "havoc": 13.7,
+    "rush": 0.163,
+    "pass": 0.43,
+    "ppaRk": 18
+   },
+   "def": {
+    "ppa": 0.116,
+    "sr": 39.4,
+    "expl": 1.397,
+    "ppo": 3.74,
+    "start": 72.1,
+    "havoc": 15.7,
+    "rush": 0.221,
+    "pass": 0.011,
+    "ppaRk": 81
+   },
+   "sp": {
+    "rating": 8.8,
+    "rank": 38,
+    "off": 37.3,
+    "offRk": 15,
+    "def": 28.3,
+    "defRk": 90,
+    "st": -0.2
+   }
+  },
+  "2390": {
+   "school": "Miami",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.368,
+    "sr": 51.2,
+    "expl": 1.297,
+    "ppo": 4.89,
+    "start": 70.9,
+    "havoc": 9.5,
+    "rush": 0.149,
+    "pass": 0.564,
+    "ppaRk": 3
+   },
+   "def": {
+    "ppa": 0.111,
+    "sr": 40.6,
+    "expl": 1.297,
+    "ppo": 3.81,
+    "start": 72.8,
+    "havoc": 15.0,
+    "rush": -0.017,
+    "pass": 0.191,
+    "ppaRk": 77
+   },
+   "sp": {
+    "rating": 24.7,
+    "rank": 5,
+    "off": 42.2,
+    "offRk": 2,
+    "def": 18.4,
+    "defRk": 24,
+    "st": 0.9
+   }
+  },
+  "193": {
+   "school": "Miami (OH)",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.176,
+    "sr": 41.2,
+    "expl": 1.382,
+    "ppo": 3.55,
+    "start": 68.8,
+    "havoc": 14.8,
+    "rush": 0.211,
+    "pass": 0.223,
+    "ppaRk": 44
+   },
+   "def": {
+    "ppa": 0.091,
+    "sr": 40.8,
+    "expl": 1.228,
+    "ppo": 3.8,
+    "start": 74.4,
+    "havoc": 14.3,
+    "rush": 0.039,
+    "pass": 0.209,
+    "ppaRk": 64
+   },
+   "sp": {
+    "rating": -1.8,
+    "rank": 77,
+    "off": 24.6,
+    "offRk": 83,
+    "def": 25.6,
+    "defRk": 64,
+    "st": -0.8
+   }
+  },
+  "130": {
+   "school": "Michigan",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": -0.001,
+    "sr": 38.2,
+    "expl": 1.174,
+    "ppo": 2.57,
+    "start": 72.8,
+    "havoc": 18.3,
+    "rush": -0.017,
+    "pass": 0.048,
+    "ppaRk": 123
+   },
+   "def": {
+    "ppa": -0.017,
+    "sr": 36.6,
+    "expl": 1.185,
+    "ppo": 2.78,
+    "start": 70.1,
+    "havoc": 15.2,
+    "rush": -0.09,
+    "pass": 0.088,
+    "ppaRk": 15
+   },
+   "sp": {
+    "rating": 2.4,
+    "rank": 62,
+    "off": 18.8,
+    "offRk": 115,
+    "def": 14.9,
+    "defRk": 12,
+    "st": -1.5
+   }
+  },
+  "127": {
+   "school": "Michigan State",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": -0.019,
+    "sr": 41.1,
+    "expl": 1.095,
+    "ppo": 2.89,
+    "start": 69.4,
+    "havoc": 16.0,
+    "rush": -0.094,
+    "pass": 0.097,
+    "ppaRk": 129
+   },
+   "def": {
+    "ppa": 0.151,
+    "sr": 43.1,
+    "expl": 1.214,
+    "ppo": 3.86,
+    "start": 70.5,
+    "havoc": 15.0,
+    "rush": 0.079,
+    "pass": 0.22,
+    "ppaRk": 101
+   },
+   "sp": {
+    "rating": -4.6,
+    "rank": 88,
+    "off": 19.4,
+    "offRk": 106,
+    "def": 25.3,
+    "defRk": 59,
+    "st": 1.3
+   }
+  },
+  "2393": {
+   "school": "Middle Tennessee",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.155,
+    "sr": 42.5,
+    "expl": 1.27,
+    "ppo": 3.94,
+    "start": 69.6,
+    "havoc": 14.8,
+    "rush": 0.104,
+    "pass": 0.235,
+    "ppaRk": 58
+   },
+   "def": {
+    "ppa": 0.146,
+    "sr": 47.0,
+    "expl": 1.167,
+    "ppo": 4.17,
+    "start": 72.7,
+    "havoc": 10.8,
+    "rush": 0.163,
+    "pass": 0.172,
+    "ppaRk": 98
+   },
+   "sp": {
+    "rating": -9.4,
+    "rank": 106,
+    "off": 24.6,
+    "offRk": 83,
+    "def": 35,
+    "defRk": 127,
+    "st": 1.1
+   }
+  },
+  "135": {
+   "school": "Minnesota",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.007,
+    "sr": 35.0,
+    "expl": 1.247,
+    "ppo": 2.85,
+    "start": 68.5,
+    "havoc": 17.5,
+    "rush": -0.112,
+    "pass": 0.116,
+    "ppaRk": 121
+   },
+   "def": {
+    "ppa": 0.107,
+    "sr": 40.9,
+    "expl": 1.303,
+    "ppo": 3.75,
+    "start": 72.4,
+    "havoc": 18.4,
+    "rush": 0.111,
+    "pass": 0.214,
+    "ppaRk": 76
+   },
+   "sp": {
+    "rating": -3,
+    "rank": 84,
+    "off": 19,
+    "offRk": 113,
+    "def": 23.4,
+    "defRk": 46,
+    "st": 1.4
+   }
+  },
+  "344": {
+   "school": "Mississippi State",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.064,
+    "sr": 41.5,
+    "expl": 1.249,
+    "ppo": 3.25,
+    "start": 71,
+    "havoc": 18.3,
+    "rush": 0.044,
+    "pass": 0.135,
+    "ppaRk": 96
+   },
+   "def": {
+    "ppa": 0.153,
+    "sr": 43.8,
+    "expl": 1.17,
+    "ppo": 3.99,
+    "start": 70,
+    "havoc": 16.2,
+    "rush": -0.012,
+    "pass": 0.296,
+    "ppaRk": 103
+   },
+   "sp": {
+    "rating": 2.3,
+    "rank": 64,
+    "off": 27,
+    "offRk": 69,
+    "def": 25.7,
+    "defRk": 68,
+    "st": 0.9
+   }
+  },
+  "142": {
+   "school": "Missouri",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.17,
+    "sr": 40.5,
+    "expl": 1.343,
+    "ppo": 3.56,
+    "start": 69,
+    "havoc": 16.0,
+    "rush": -0.015,
+    "pass": 0.394,
+    "ppaRk": 48
+   },
+   "def": {
+    "ppa": 0.039,
+    "sr": 40.5,
+    "expl": 1.23,
+    "ppo": 3.49,
+    "start": 72.6,
+    "havoc": 18.7,
+    "rush": -0.015,
+    "pass": 0.135,
+    "ppaRk": 37
+   },
+   "sp": {
+    "rating": 10.3,
+    "rank": 32,
+    "off": 30.3,
+    "offRk": 38,
+    "def": 19.3,
+    "defRk": 27,
+    "st": -0.6
+   }
+  },
+  "2623": {
+   "school": "Missouri State",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.057,
+    "sr": 39.3,
+    "expl": 1.251,
+    "ppo": 3.71,
+    "start": 73.6,
+    "havoc": 16.2,
+    "rush": -0.023,
+    "pass": 0.172,
+    "ppaRk": 102
+   },
+   "def": {
+    "ppa": 0.213,
+    "sr": 45.3,
+    "expl": 1.26,
+    "ppo": 3.69,
+    "start": 68.8,
+    "havoc": 14.4,
+    "rush": 0.133,
+    "pass": 0.302,
+    "ppaRk": 127
+   },
+   "sp": {
+    "rating": -15.4,
+    "rank": 122,
+    "off": 19.2,
+    "offRk": 110,
+    "def": 33.7,
+    "defRk": 117,
+    "st": -0.8
+   }
+  },
+  "2426": {
+   "school": "Navy",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.198,
+    "sr": 47.9,
+    "expl": 1.188,
+    "ppo": 4.12,
+    "start": 73.3,
+    "havoc": 12.6,
+    "rush": 0.191,
+    "pass": 0.372,
+    "ppaRk": 31
+   },
+   "def": {
+    "ppa": 0.22,
+    "sr": 42.6,
+    "expl": 1.377,
+    "ppo": 4.19,
+    "start": 69.9,
+    "havoc": 11.9,
+    "rush": 0.111,
+    "pass": 0.394,
+    "ppaRk": 129
+   },
+   "sp": {
+    "rating": -2.4,
+    "rank": 80,
+    "off": 31.1,
+    "offRk": 35,
+    "def": 33.2,
+    "defRk": 115,
+    "st": -0.3
+   }
+  },
+  "152": {
+   "school": "NC State",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.175,
+    "sr": 43.5,
+    "expl": 1.25,
+    "ppo": 3.93,
+    "start": 72.9,
+    "havoc": 14.0,
+    "rush": 0.028,
+    "pass": 0.341,
+    "ppaRk": 46
+   },
+   "def": {
+    "ppa": 0.177,
+    "sr": 43.9,
+    "expl": 1.306,
+    "ppo": 3.9,
+    "start": 72.7,
+    "havoc": 14.6,
+    "rush": 0.129,
+    "pass": 0.275,
+    "ppaRk": 114
+   },
+   "sp": {
+    "rating": -2.4,
+    "rank": 80,
+    "off": 27.1,
+    "offRk": 68,
+    "def": 30,
+    "defRk": 101,
+    "st": 0.6
+   }
+  },
+  "158": {
+   "school": "Nebraska",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.176,
+    "sr": 45.3,
+    "expl": 1.247,
+    "ppo": 4.22,
+    "start": 71.5,
+    "havoc": 14.1,
+    "rush": 0.19,
+    "pass": 0.177,
+    "ppaRk": 45
+   },
+   "def": {
+    "ppa": 0.008,
+    "sr": 36.6,
+    "expl": 1.307,
+    "ppo": 2.95,
+    "start": 72,
+    "havoc": 19.1,
+    "rush": -0.019,
+    "pass": 0.024,
+    "ppaRk": 26
+   },
+   "sp": {
+    "rating": 12.9,
+    "rank": 28,
+    "off": 29.9,
+    "offRk": 42,
+    "def": 16.2,
+    "defRk": 16,
+    "st": -0.8
+   }
+  },
+  "2440": {
+   "school": "Nevada",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.028,
+    "sr": 36.8,
+    "expl": 1.299,
+    "ppo": 3.52,
+    "start": 72.3,
+    "havoc": 16.4,
+    "rush": 0.077,
+    "pass": -0.0,
+    "ppaRk": 112
+   },
+   "def": {
+    "ppa": 0.068,
+    "sr": 38.2,
+    "expl": 1.174,
+    "ppo": 3.61,
+    "start": 70.2,
+    "havoc": 16.8,
+    "rush": 0.079,
+    "pass": 0.117,
+    "ppaRk": 49
+   },
+   "sp": {
+    "rating": -3.7,
+    "rank": 86,
+    "off": 18.3,
+    "offRk": 117,
+    "def": 23.4,
+    "defRk": 46,
+    "st": 1.5
+   }
+  },
+  "167": {
+   "school": "New Mexico",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.111,
+    "sr": 42.0,
+    "expl": 1.296,
+    "ppo": 3.82,
+    "start": 65.3,
+    "havoc": 14.4,
+    "rush": 0.133,
+    "pass": 0.135,
+    "ppaRk": 74
+   },
+   "def": {
+    "ppa": -0.124,
+    "sr": 30.1,
+    "expl": 1.432,
+    "ppo": 2.35,
+    "start": 73.2,
+    "havoc": 23.6,
+    "rush": -0.162,
+    "pass": -0.038,
+    "ppaRk": 2
+   },
+   "sp": {
+    "rating": 14.5,
+    "rank": 23,
+    "off": 28.2,
+    "offRk": 57,
+    "def": 13.8,
+    "defRk": 8,
+    "st": 0.1
+   }
+  },
+  "166": {
+   "school": "New Mexico State",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": -0.019,
+    "sr": 38.7,
+    "expl": 1.327,
+    "ppo": 3.49,
+    "start": 72.5,
+    "havoc": 16.7,
+    "rush": 0.038,
+    "pass": 0.011,
+    "ppaRk": 130
+   },
+   "def": {
+    "ppa": 0.143,
+    "sr": 43.3,
+    "expl": 1.28,
+    "ppo": 3.94,
+    "start": 68.9,
+    "havoc": 14.5,
+    "rush": 0.054,
+    "pass": 0.24,
+    "ppaRk": 94
+   },
+   "sp": {
+    "rating": -18.6,
+    "rank": 129,
+    "off": 17.5,
+    "offRk": 121,
+    "def": 34.6,
+    "defRk": 122,
+    "st": -1.6
+   }
+  },
+  "153": {
+   "school": "North Carolina",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.167,
+    "sr": 46.9,
+    "expl": 1.177,
+    "ppo": 3.81,
+    "start": 71.4,
+    "havoc": 14.3,
+    "rush": 0.076,
+    "pass": 0.269,
+    "ppaRk": 50
+   },
+   "def": {
+    "ppa": 0.08,
+    "sr": 44.3,
+    "expl": 1.091,
+    "ppo": 3.47,
+    "start": 70.1,
+    "havoc": 11.7,
+    "rush": 0.074,
+    "pass": 0.133,
+    "ppaRk": 55
+   },
+   "sp": {
+    "rating": 3.5,
+    "rank": 54,
+    "off": 28.7,
+    "offRk": 51,
+    "def": 23.5,
+    "defRk": 48,
+    "st": -1.6
+   }
+  },
+  "2449": {
+   "school": "North Dakota State",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.109,
+    "sr": 39.3,
+    "expl": 1.316,
+    "ppo": 3.76,
+    "start": 71.4,
+    "havoc": 14.9,
+    "rush": 0.06,
+    "pass": 0.202,
+    "ppaRk": 75
+   },
+   "def": {
+    "ppa": -0.115,
+    "sr": 36.1,
+    "expl": 1.153,
+    "ppo": 2.26,
+    "start": 70.4,
+    "havoc": 20.0,
+    "rush": -0.109,
+    "pass": -0.083,
+    "ppaRk": 3
+   },
+   "sp": {
+    "rating": 10.3,
+    "rank": 32,
+    "off": 26.5,
+    "offRk": 70,
+    "def": 16.6,
+    "defRk": 19,
+    "st": 0.4
+   }
+  },
+  "2459": {
+   "school": "Northern Illinois",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": -0.034,
+    "sr": 39.4,
+    "expl": 1.205,
+    "ppo": 2.8,
+    "start": 72.9,
+    "havoc": 18.1,
+    "rush": -0.013,
+    "pass": 0.028,
+    "ppaRk": 133
+   },
+   "def": {
+    "ppa": 0.282,
+    "sr": 48.4,
+    "expl": 1.273,
+    "ppo": 4.12,
+    "start": 69.3,
+    "havoc": 11.3,
+    "rush": 0.255,
+    "pass": 0.387,
+    "ppaRk": 135
+   },
+   "sp": {
+    "rating": -27.4,
+    "rank": 137,
+    "off": 14.2,
+    "offRk": 131,
+    "def": 39.9,
+    "defRk": 136,
+    "st": -1.7
+   }
+  },
+  "249": {
+   "school": "North Texas",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.259,
+    "sr": 45.9,
+    "expl": 1.35,
+    "ppo": 4.33,
+    "start": 69.2,
+    "havoc": 11.7,
+    "rush": 0.144,
+    "pass": 0.418,
+    "ppaRk": 13
+   },
+   "def": {
+    "ppa": 0.101,
+    "sr": 41.6,
+    "expl": 1.326,
+    "ppo": 3.96,
+    "start": 70.6,
+    "havoc": 17.4,
+    "rush": -0.031,
+    "pass": 0.319,
+    "ppaRk": 70
+   },
+   "sp": {
+    "rating": 3,
+    "rank": 59,
+    "off": 34.8,
+    "offRk": 20,
+    "def": 31.4,
+    "defRk": 107,
+    "st": -0.4
+   }
+  },
+  "77": {
+   "school": "Northwestern",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.251,
+    "sr": 47.3,
+    "expl": 1.274,
+    "ppo": 4.09,
+    "start": 71.7,
+    "havoc": 16.2,
+    "rush": 0.216,
+    "pass": 0.285,
+    "ppaRk": 16
+   },
+   "def": {
+    "ppa": 0.084,
+    "sr": 43.9,
+    "expl": 1.146,
+    "ppo": 3.08,
+    "start": 72.5,
+    "havoc": 16.2,
+    "rush": 0.06,
+    "pass": 0.116,
+    "ppaRk": 60
+   },
+   "sp": {
+    "rating": 10.5,
+    "rank": 31,
+    "off": 31.3,
+    "offRk": 34,
+    "def": 20.4,
+    "defRk": 33,
+    "st": -0.5
+   }
+  },
+  "87": {
+   "school": "Notre Dame",
+   "conf": "FBS Independents",
+   "off": {
+    "ppa": 0.38,
+    "sr": 51.4,
+    "expl": 1.217,
+    "ppo": 4.84,
+    "start": 70.7,
+    "havoc": 9.1,
+    "rush": 0.275,
+    "pass": 0.485,
+    "ppaRk": 2
+   },
+   "def": {
+    "ppa": -0.064,
+    "sr": 35.7,
+    "expl": 1.213,
+    "ppo": 2.53,
+    "start": 74,
+    "havoc": 19.3,
+    "rush": -0.124,
+    "pass": 0.042,
+    "ppaRk": 8
+   },
+   "sp": {
+    "rating": 25.4,
+    "rank": 2,
+    "off": 39,
+    "offRk": 6,
+    "def": 15.1,
+    "defRk": 13,
+    "st": 1.5
+   }
+  },
+  "195": {
+   "school": "Ohio",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.199,
+    "sr": 45.7,
+    "expl": 1.177,
+    "ppo": 3.99,
+    "start": 72.8,
+    "havoc": 14.9,
+    "rush": 0.161,
+    "pass": 0.255,
+    "ppaRk": 30
+   },
+   "def": {
+    "ppa": 0.103,
+    "sr": 41.3,
+    "expl": 1.265,
+    "ppo": 3.59,
+    "start": 71,
+    "havoc": 16.9,
+    "rush": 0.115,
+    "pass": 0.147,
+    "ppaRk": 72
+   },
+   "sp": {
+    "rating": -1.6,
+    "rank": 76,
+    "off": 25.6,
+    "offRk": 79,
+    "def": 27.3,
+    "defRk": 82,
+    "st": 0.1
+   }
+  },
+  "194": {
+   "school": "Ohio State",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.254,
+    "sr": 49.1,
+    "expl": 1.249,
+    "ppo": 4.63,
+    "start": 69.8,
+    "havoc": 13.3,
+    "rush": 0.135,
+    "pass": 0.409,
+    "ppaRk": 15
+   },
+   "def": {
+    "ppa": 0.036,
+    "sr": 36.5,
+    "expl": 1.335,
+    "ppo": 3.31,
+    "start": 71.4,
+    "havoc": 18.7,
+    "rush": -0.071,
+    "pass": 0.138,
+    "ppaRk": 36
+   },
+   "sp": {
+    "rating": 25.1,
+    "rank": 4,
+    "off": 38.7,
+    "offRk": 10,
+    "def": 13.8,
+    "defRk": 8,
+    "st": 0.1
+   }
+  },
+  "201": {
+   "school": "Oklahoma",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.058,
+    "sr": 40.9,
+    "expl": 1.118,
+    "ppo": 3.41,
+    "start": 72.3,
+    "havoc": 14.9,
+    "rush": -0.091,
+    "pass": 0.247,
+    "ppaRk": 100
+   },
+   "def": {
+    "ppa": -0.067,
+    "sr": 35.5,
+    "expl": 1.26,
+    "ppo": 3.04,
+    "start": 70.5,
+    "havoc": 19.4,
+    "rush": -0.037,
+    "pass": 0.012,
+    "ppaRk": 6
+   },
+   "sp": {
+    "rating": 10,
+    "rank": 35,
+    "off": 24.3,
+    "offRk": 87,
+    "def": 15.4,
+    "defRk": 15,
+    "st": 1.1
+   }
+  },
+  "197": {
+   "school": "Oklahoma State",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.228,
+    "sr": 48.8,
+    "expl": 1.234,
+    "ppo": 4.47,
+    "start": 70.9,
+    "havoc": 13.4,
+    "rush": 0.114,
+    "pass": 0.376,
+    "ppaRk": 20
+   },
+   "def": {
+    "ppa": 0.144,
+    "sr": 41.8,
+    "expl": 1.367,
+    "ppo": 3.78,
+    "start": 71.1,
+    "havoc": 14.8,
+    "rush": 0.084,
+    "pass": 0.239,
+    "ppaRk": 97
+   },
+   "sp": {
+    "rating": 14.1,
+    "rank": 24,
+    "off": 40.2,
+    "offRk": 5,
+    "def": 27,
+    "defRk": 77,
+    "st": 0.9
+   }
+  },
+  "295": {
+   "school": "Old Dominion",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": -0.12,
+    "sr": 35.3,
+    "expl": 1.221,
+    "ppo": 2.11,
+    "start": 73.4,
+    "havoc": 24.9,
+    "rush": -0.128,
+    "pass": -0.059,
+    "ppaRk": 138
+   },
+   "def": {
+    "ppa": 0.004,
+    "sr": 38.6,
+    "expl": 1.184,
+    "ppo": 3.21,
+    "start": 66.7,
+    "havoc": 17.0,
+    "rush": -0.094,
+    "pass": 0.169,
+    "ppaRk": 22
+   },
+   "sp": {
+    "rating": -17.1,
+    "rank": 125,
+    "off": 12.7,
+    "offRk": 134,
+    "def": 28.1,
+    "defRk": 88,
+    "st": -1.8
+   }
+  },
+  "145": {
+   "school": "Ole Miss",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.239,
+    "sr": 49.0,
+    "expl": 1.214,
+    "ppo": 4.54,
+    "start": 71.9,
+    "havoc": 13.7,
+    "rush": 0.165,
+    "pass": 0.341,
+    "ppaRk": 19
+   },
+   "def": {
+    "ppa": 0.148,
+    "sr": 41.6,
+    "expl": 1.284,
+    "ppo": 3.34,
+    "start": 71.1,
+    "havoc": 18.3,
+    "rush": 0.152,
+    "pass": 0.15,
+    "ppaRk": 100
+   },
+   "sp": {
+    "rating": 17.6,
+    "rank": 19,
+    "off": 36.9,
+    "offRk": 16,
+    "def": 20.7,
+    "defRk": 35,
+    "st": 1.5
+   }
+  },
+  "2483": {
+   "school": "Oregon",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.14,
+    "sr": 41.4,
+    "expl": 1.299,
+    "ppo": 4.16,
+    "start": 68.1,
+    "havoc": 15.3,
+    "rush": 0.022,
+    "pass": 0.26,
+    "ppaRk": 63
+   },
+   "def": {
+    "ppa": 0.025,
+    "sr": 37.7,
+    "expl": 1.285,
+    "ppo": 3.17,
+    "start": 72.7,
+    "havoc": 17.4,
+    "rush": -0.014,
+    "pass": 0.081,
+    "ppaRk": 31
+   },
+   "sp": {
+    "rating": 19.3,
+    "rank": 15,
+    "off": 35,
+    "offRk": 18,
+    "def": 16.5,
+    "defRk": 18,
+    "st": 0.8
+   }
+  },
+  "204": {
+   "school": "Oregon State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.267,
+    "sr": 49.3,
+    "expl": 1.26,
+    "ppo": 4.57,
+    "start": 73,
+    "havoc": 12.5,
+    "rush": 0.149,
+    "pass": 0.361,
+    "ppaRk": 12
+   },
+   "def": {
+    "ppa": 0.175,
+    "sr": 43.7,
+    "expl": 1.221,
+    "ppo": 3.72,
+    "start": 71.4,
+    "havoc": 15.2,
+    "rush": 0.105,
+    "pass": 0.25,
+    "ppaRk": 113
+   },
+   "sp": {
+    "rating": 7.4,
+    "rank": 44,
+    "off": 34.7,
+    "offRk": 21,
+    "def": 27,
+    "defRk": 77,
+    "st": -0.3
+   }
+  },
+  "213": {
+   "school": "Penn State",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.164,
+    "sr": 40.5,
+    "expl": 1.317,
+    "ppo": 4.08,
+    "start": 69.3,
+    "havoc": 12.9,
+    "rush": 0.046,
+    "pass": 0.354,
+    "ppaRk": 51
+   },
+   "def": {
+    "ppa": 0.067,
+    "sr": 37.9,
+    "expl": 1.292,
+    "ppo": 3.72,
+    "start": 73.7,
+    "havoc": 18.6,
+    "rush": 0.129,
+    "pass": 0.046,
+    "ppaRk": 48
+   },
+   "sp": {
+    "rating": 11.1,
+    "rank": 29,
+    "off": 29.6,
+    "offRk": 44,
+    "def": 18.2,
+    "defRk": 23,
+    "st": -0.3
+   }
+  },
+  "221": {
+   "school": "Pittsburgh",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.053,
+    "sr": 39.9,
+    "expl": 1.222,
+    "ppo": 3.45,
+    "start": 70.6,
+    "havoc": 13.9,
+    "rush": 0.065,
+    "pass": 0.085,
+    "ppaRk": 103
+   },
+   "def": {
+    "ppa": 0.007,
+    "sr": 35.1,
+    "expl": 1.458,
+    "ppo": 3.04,
+    "start": 70.1,
+    "havoc": 18.7,
+    "rush": -0.193,
+    "pass": 0.2,
+    "ppaRk": 25
+   },
+   "sp": {
+    "rating": 3.6,
+    "rank": 53,
+    "off": 24.6,
+    "offRk": 83,
+    "def": 21.8,
+    "defRk": 44,
+    "st": 0.7
+   }
+  },
+  "2509": {
+   "school": "Purdue",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.142,
+    "sr": 41.9,
+    "expl": 1.282,
+    "ppo": 3.41,
+    "start": 72,
+    "havoc": 15.1,
+    "rush": 0.056,
+    "pass": 0.252,
+    "ppaRk": 62
+   },
+   "def": {
+    "ppa": 0.309,
+    "sr": 48.4,
+    "expl": 1.366,
+    "ppo": 4.43,
+    "start": 73,
+    "havoc": 12.5,
+    "rush": 0.262,
+    "pass": 0.458,
+    "ppaRk": 137
+   },
+   "sp": {
+    "rating": -8.5,
+    "rank": 102,
+    "off": 24.3,
+    "offRk": 87,
+    "def": 34.1,
+    "defRk": 120,
+    "st": 1.2
+   }
+  },
+  "242": {
+   "school": "Rice",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.049,
+    "sr": 41.8,
+    "expl": 1.206,
+    "ppo": 3.48,
+    "start": 75.8,
+    "havoc": 15.4,
+    "rush": 0.127,
+    "pass": -0.092,
+    "ppaRk": 106
+   },
+   "def": {
+    "ppa": 0.194,
+    "sr": 42.7,
+    "expl": 1.351,
+    "ppo": 3.95,
+    "start": 67.8,
+    "havoc": 15.4,
+    "rush": 0.192,
+    "pass": 0.202,
+    "ppaRk": 121
+   },
+   "sp": {
+    "rating": -16.8,
+    "rank": 124,
+    "off": 19.4,
+    "offRk": 106,
+    "def": 34.7,
+    "defRk": 124,
+    "st": -1.5
+   }
+  },
+  "164": {
+   "school": "Rutgers",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.066,
+    "sr": 40.0,
+    "expl": 1.367,
+    "ppo": 3.48,
+    "start": 71.6,
+    "havoc": 18.1,
+    "rush": 0.025,
+    "pass": 0.159,
+    "ppaRk": 95
+   },
+   "def": {
+    "ppa": 0.249,
+    "sr": 48.1,
+    "expl": 1.273,
+    "ppo": 4.08,
+    "start": 70.8,
+    "havoc": 12.5,
+    "rush": 0.15,
+    "pass": 0.413,
+    "ppaRk": 133
+   },
+   "sp": {
+    "rating": -11.3,
+    "rank": 112,
+    "off": 22.3,
+    "offRk": 95,
+    "def": 34.7,
+    "defRk": 124,
+    "st": 1.1
+   }
+  },
+  "16": {
+   "school": "Sacramento State",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": -0.098,
+    "sr": 34.7,
+    "expl": 1.111,
+    "ppo": 2.8,
+    "start": 72.4,
+    "havoc": 17.7,
+    "rush": -0.15,
+    "pass": -0.035,
+    "ppaRk": 137
+   },
+   "def": {
+    "ppa": 0.092,
+    "sr": 39.5,
+    "expl": 1.303,
+    "ppo": 3.7,
+    "start": 71.4,
+    "havoc": 12.5,
+    "rush": 0.067,
+    "pass": 0.186,
+    "ppaRk": 66
+   },
+   "sp": {
+    "rating": -26.4,
+    "rank": 136,
+    "off": 8.8,
+    "offRk": 138,
+    "def": 34.1,
+    "defRk": 120,
+    "st": -1.1
+   }
+  },
+  "2534": {
+   "school": "Sam Houston",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": -0.054,
+    "sr": 35.6,
+    "expl": 1.323,
+    "ppo": 2.44,
+    "start": 72.5,
+    "havoc": 21.1,
+    "rush": -0.095,
+    "pass": -0.001,
+    "ppaRk": 134
+   },
+   "def": {
+    "ppa": 0.085,
+    "sr": 40.7,
+    "expl": 1.237,
+    "ppo": 3.61,
+    "start": 70.9,
+    "havoc": 18.7,
+    "rush": 0.173,
+    "pass": 0.038,
+    "ppaRk": 61
+   },
+   "sp": {
+    "rating": -22.8,
+    "rank": 131,
+    "off": 11.6,
+    "offRk": 135,
+    "def": 32.9,
+    "defRk": 113,
+    "st": -1.5
+   }
+  },
+  "21": {
+   "school": "San Diego State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.052,
+    "sr": 38.2,
+    "expl": 1.291,
+    "ppo": 3.56,
+    "start": 70.6,
+    "havoc": 16.2,
+    "rush": 0.097,
+    "pass": 0.034,
+    "ppaRk": 104
+   },
+   "def": {
+    "ppa": 0.103,
+    "sr": 46.5,
+    "expl": 1.102,
+    "ppo": 3.78,
+    "start": 70,
+    "havoc": 11.6,
+    "rush": 0.068,
+    "pass": 0.177,
+    "ppaRk": 73
+   },
+   "sp": {
+    "rating": -5.5,
+    "rank": 92,
+    "off": 21.6,
+    "offRk": 100,
+    "def": 28.6,
+    "defRk": 92,
+    "st": 1.4
+   }
+  },
+  "23": {
+   "school": "San José State",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.039,
+    "sr": 36.1,
+    "expl": 1.211,
+    "ppo": 3,
+    "start": 69.6,
+    "havoc": 17.4,
+    "rush": -0.047,
+    "pass": 0.162,
+    "ppaRk": 109
+   },
+   "def": {
+    "ppa": 0.058,
+    "sr": 43.6,
+    "expl": 1.116,
+    "ppo": 3.18,
+    "start": 71.5,
+    "havoc": 14.2,
+    "rush": 0.072,
+    "pass": 0.106,
+    "ppaRk": 43
+   },
+   "sp": {
+    "rating": -13.3,
+    "rank": 118,
+    "off": 14.9,
+    "offRk": 127,
+    "def": 27.5,
+    "defRk": 84,
+    "st": -0.6
+   }
+  },
+  "2567": {
+   "school": "SMU",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.198,
+    "sr": 47.1,
+    "expl": 1.269,
+    "ppo": 3.91,
+    "start": 68.9,
+    "havoc": 14.2,
+    "rush": 0.038,
+    "pass": 0.392,
+    "ppaRk": 32
+   },
+   "def": {
+    "ppa": 0.165,
+    "sr": 43.4,
+    "expl": 1.247,
+    "ppo": 4.32,
+    "start": 73.1,
+    "havoc": 15.6,
+    "rush": 0.185,
+    "pass": 0.185,
+    "ppaRk": 109
+   },
+   "sp": {
+    "rating": 7.7,
+    "rank": 42,
+    "off": 32.5,
+    "offRk": 29,
+    "def": 24.6,
+    "defRk": 52,
+    "st": -0.2
+   }
+  },
+  "6": {
+   "school": "South Alabama",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.183,
+    "sr": 41.5,
+    "expl": 1.364,
+    "ppo": 3.97,
+    "start": 70.6,
+    "havoc": 15.2,
+    "rush": 0.172,
+    "pass": 0.282,
+    "ppaRk": 39
+   },
+   "def": {
+    "ppa": 0.201,
+    "sr": 47.0,
+    "expl": 1.311,
+    "ppo": 3.81,
+    "start": 70.4,
+    "havoc": 14.4,
+    "rush": 0.166,
+    "pass": 0.28,
+    "ppaRk": 124
+   },
+   "sp": {
+    "rating": -9,
+    "rank": 103,
+    "off": 26.4,
+    "offRk": 71,
+    "def": 34.9,
+    "defRk": 126,
+    "st": -0.5
+   }
+  },
+  "2579": {
+   "school": "South Carolina",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.125,
+    "sr": 41.9,
+    "expl": 1.279,
+    "ppo": 3.93,
+    "start": 72.6,
+    "havoc": 15.0,
+    "rush": 0.177,
+    "pass": 0.109,
+    "ppaRk": 69
+   },
+   "def": {
+    "ppa": 0.142,
+    "sr": 41.9,
+    "expl": 1.19,
+    "ppo": 3.9,
+    "start": 72.5,
+    "havoc": 12.7,
+    "rush": -0.024,
+    "pass": 0.356,
+    "ppaRk": 93
+   },
+   "sp": {
+    "rating": 8.5,
+    "rank": 41,
+    "off": 29.1,
+    "offRk": 45,
+    "def": 21.7,
+    "defRk": 43,
+    "st": 1.2
+   }
+  },
+  "2572": {
+   "school": "Southern Miss",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.014,
+    "sr": 39.7,
+    "expl": 1.286,
+    "ppo": 3.4,
+    "start": 71.9,
+    "havoc": 14.3,
+    "rush": 0.105,
+    "pass": 0.015,
+    "ppaRk": 118
+   },
+   "def": {
+    "ppa": 0.152,
+    "sr": 43.9,
+    "expl": 1.199,
+    "ppo": 3.75,
+    "start": 70.5,
+    "havoc": 15.5,
+    "rush": 0.141,
+    "pass": 0.229,
+    "ppaRk": 102
+   },
+   "sp": {
+    "rating": -15.6,
+    "rank": 123,
+    "off": 21.6,
+    "offRk": 100,
+    "def": 35.6,
+    "defRk": 130,
+    "st": -1.6
+   }
+  },
+  "58": {
+   "school": "South Florida",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.1,
+    "sr": 43.6,
+    "expl": 1.162,
+    "ppo": 3.99,
+    "start": 69.4,
+    "havoc": 15.1,
+    "rush": 0.091,
+    "pass": 0.13,
+    "ppaRk": 82
+   },
+   "def": {
+    "ppa": 0.088,
+    "sr": 41.6,
+    "expl": 1.163,
+    "ppo": 3.21,
+    "start": 72.9,
+    "havoc": 16.5,
+    "rush": -0.025,
+    "pass": 0.205,
+    "ppaRk": 63
+   },
+   "sp": {
+    "rating": 1.2,
+    "rank": 67,
+    "off": 25.4,
+    "offRk": 80,
+    "def": 25.5,
+    "defRk": 62,
+    "st": 1.3
+   }
+  },
+  "24": {
+   "school": "Stanford",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.188,
+    "sr": 41.7,
+    "expl": 1.285,
+    "ppo": 3.76,
+    "start": 71.9,
+    "havoc": 13.1,
+    "rush": 0.099,
+    "pass": 0.281,
+    "ppaRk": 37
+   },
+   "def": {
+    "ppa": 0.272,
+    "sr": 46.4,
+    "expl": 1.355,
+    "ppo": 4.91,
+    "start": 70.2,
+    "havoc": 12.3,
+    "rush": 0.239,
+    "pass": 0.344,
+    "ppaRk": 134
+   },
+   "sp": {
+    "rating": -7.1,
+    "rank": 97,
+    "off": 25.8,
+    "offRk": 78,
+    "def": 31.9,
+    "defRk": 110,
+    "st": -1
+   }
+  },
+  "183": {
+   "school": "Syracuse",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.087,
+    "sr": 42.3,
+    "expl": 1.249,
+    "ppo": 3.34,
+    "start": 70.9,
+    "havoc": 14.9,
+    "rush": 0.076,
+    "pass": 0.17,
+    "ppaRk": 89
+   },
+   "def": {
+    "ppa": 0.159,
+    "sr": 41.9,
+    "expl": 1.335,
+    "ppo": 3.73,
+    "start": 72.5,
+    "havoc": 17.0,
+    "rush": 0.16,
+    "pass": 0.165,
+    "ppaRk": 106
+   },
+   "sp": {
+    "rating": -7.2,
+    "rank": 99,
+    "off": 23.9,
+    "offRk": 90,
+    "def": 29.8,
+    "defRk": 100,
+    "st": -1.3
+   }
+  },
+  "2628": {
+   "school": "TCU",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.048,
+    "sr": 40.1,
+    "expl": 1.261,
+    "ppo": 3.09,
+    "start": 71.1,
+    "havoc": 15.7,
+    "rush": -0.078,
+    "pass": 0.175,
+    "ppaRk": 107
+   },
+   "def": {
+    "ppa": 0.02,
+    "sr": 37.1,
+    "expl": 1.202,
+    "ppo": 3.15,
+    "start": 73,
+    "havoc": 15.6,
+    "rush": -0.107,
+    "pass": 0.155,
+    "ppaRk": 28
+   },
+   "sp": {
+    "rating": 2.3,
+    "rank": 64,
+    "off": 22.4,
+    "offRk": 94,
+    "def": 19.8,
+    "defRk": 32,
+    "st": -0.3
+   }
+  },
+  "218": {
+   "school": "Temple",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.135,
+    "sr": 41.7,
+    "expl": 1.277,
+    "ppo": 3.28,
+    "start": 72.6,
+    "havoc": 12.2,
+    "rush": 0.198,
+    "pass": 0.077,
+    "ppaRk": 64
+   },
+   "def": {
+    "ppa": 0.185,
+    "sr": 47.9,
+    "expl": 1.158,
+    "ppo": 3.86,
+    "start": 72.1,
+    "havoc": 10.8,
+    "rush": 0.156,
+    "pass": 0.288,
+    "ppaRk": 119
+   },
+   "sp": {
+    "rating": -10.7,
+    "rank": 111,
+    "off": 24,
+    "offRk": 89,
+    "def": 35.5,
+    "defRk": 129,
+    "st": 0.8
+   }
+  },
+  "2633": {
+   "school": "Tennessee",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.103,
+    "sr": 43.2,
+    "expl": 1.08,
+    "ppo": 4.17,
+    "start": 68.3,
+    "havoc": 14.7,
+    "rush": 0.148,
+    "pass": 0.069,
+    "ppaRk": 81
+   },
+   "def": {
+    "ppa": -0.143,
+    "sr": 35.6,
+    "expl": 1.101,
+    "ppo": 2.33,
+    "start": 72.5,
+    "havoc": 22.1,
+    "rush": -0.073,
+    "pass": -0.164,
+    "ppaRk": 1
+   },
+   "sp": {
+    "rating": 23.7,
+    "rank": 8,
+    "off": 33,
+    "offRk": 27,
+    "def": 10.9,
+    "defRk": 3,
+    "st": 1.6
+   }
+  },
+  "251": {
+   "school": "Texas",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.03,
+    "sr": 40.6,
+    "expl": 1.208,
+    "ppo": 4.49,
+    "start": 70.7,
+    "havoc": 19.1,
+    "rush": -0.015,
+    "pass": 0.164,
+    "ppaRk": 111
+   },
+   "def": {
+    "ppa": -0.014,
+    "sr": 34.9,
+    "expl": 1.126,
+    "ppo": 2.26,
+    "start": 71.7,
+    "havoc": 18.2,
+    "rush": -0.095,
+    "pass": 0.074,
+    "ppaRk": 17
+   },
+   "sp": {
+    "rating": 23,
+    "rank": 9,
+    "off": 32.8,
+    "offRk": 28,
+    "def": 11.1,
+    "defRk": 4,
+    "st": 1.3
+   }
+  },
+  "245": {
+   "school": "Texas A&M",
+   "conf": "SEC",
+   "off": {
+    "ppa": -0.001,
+    "sr": 39.0,
+    "expl": 1.129,
+    "ppo": 3.62,
+    "start": 70.6,
+    "havoc": 15.1,
+    "rush": 0.03,
+    "pass": -0.007,
+    "ppaRk": 124
+   },
+   "def": {
+    "ppa": 0.06,
+    "sr": 38.7,
+    "expl": 1.226,
+    "ppo": 3.08,
+    "start": 71.5,
+    "havoc": 15.0,
+    "rush": -0.069,
+    "pass": 0.287,
+    "ppaRk": 45
+   },
+   "sp": {
+    "rating": 4.1,
+    "rank": 50,
+    "off": 22.2,
+    "offRk": 96,
+    "def": 19.6,
+    "defRk": 30,
+    "st": 1.5
+   }
+  },
+  "326": {
+   "school": "Texas State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.281,
+    "sr": 50.6,
+    "expl": 1.267,
+    "ppo": 3.96,
+    "start": 72.8,
+    "havoc": 12.6,
+    "rush": 0.222,
+    "pass": 0.396,
+    "ppaRk": 7
+   },
+   "def": {
+    "ppa": 0.157,
+    "sr": 43.1,
+    "expl": 1.278,
+    "ppo": 4.12,
+    "start": 70.5,
+    "havoc": 14.1,
+    "rush": -0.014,
+    "pass": 0.325,
+    "ppaRk": 104
+   },
+   "sp": {
+    "rating": 7.5,
+    "rank": 43,
+    "off": 37.8,
+    "offRk": 12,
+    "def": 28.6,
+    "defRk": 92,
+    "st": -1.6
+   }
+  },
+  "2641": {
+   "school": "Texas Tech",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.183,
+    "sr": 43.0,
+    "expl": 1.332,
+    "ppo": 4.18,
+    "start": 68.2,
+    "havoc": 17.2,
+    "rush": 0.128,
+    "pass": 0.334,
+    "ppaRk": 40
+   },
+   "def": {
+    "ppa": 0.005,
+    "sr": 37.2,
+    "expl": 1.37,
+    "ppo": 3.2,
+    "start": 74.1,
+    "havoc": 17.5,
+    "rush": -0.101,
+    "pass": 0.14,
+    "ppaRk": 23
+   },
+   "sp": {
+    "rating": 21.1,
+    "rank": 11,
+    "off": 38.8,
+    "offRk": 9,
+    "def": 19.4,
+    "defRk": 28,
+    "st": 1.6
+   }
+  },
+  "2649": {
+   "school": "Toledo",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.163,
+    "sr": 42.2,
+    "expl": 1.265,
+    "ppo": 3.55,
+    "start": 68.6,
+    "havoc": 13.8,
+    "rush": 0.075,
+    "pass": 0.29,
+    "ppaRk": 53
+   },
+   "def": {
+    "ppa": -0.067,
+    "sr": 33.3,
+    "expl": 1.388,
+    "ppo": 2.95,
+    "start": 71.3,
+    "havoc": 20.4,
+    "rush": -0.092,
+    "pass": 0.021,
+    "ppaRk": 7
+   },
+   "sp": {
+    "rating": 4.7,
+    "rank": 49,
+    "off": 26,
+    "offRk": 76,
+    "def": 21,
+    "defRk": 38,
+    "st": -0.3
+   }
+  },
+  "2653": {
+   "school": "Troy",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": -0.028,
+    "sr": 36.4,
+    "expl": 1.232,
+    "ppo": 2.83,
+    "start": 74.1,
+    "havoc": 18.4,
+    "rush": 0.021,
+    "pass": -0.036,
+    "ppaRk": 132
+   },
+   "def": {
+    "ppa": 0.082,
+    "sr": 39.6,
+    "expl": 1.301,
+    "ppo": 3.52,
+    "start": 67.9,
+    "havoc": 16.8,
+    "rush": 0.053,
+    "pass": 0.186,
+    "ppaRk": 58
+   },
+   "sp": {
+    "rating": -17.9,
+    "rank": 127,
+    "off": 13.7,
+    "offRk": 132,
+    "def": 30.1,
+    "defRk": 102,
+    "st": -1.5
+   }
+  },
+  "2655": {
+   "school": "Tulane",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.095,
+    "sr": 36.3,
+    "expl": 1.447,
+    "ppo": 2.85,
+    "start": 71.8,
+    "havoc": 18.6,
+    "rush": 0.09,
+    "pass": 0.136,
+    "ppaRk": 86
+   },
+   "def": {
+    "ppa": 0.122,
+    "sr": 43.1,
+    "expl": 1.202,
+    "ppo": 3.6,
+    "start": 70.1,
+    "havoc": 14.3,
+    "rush": 0.108,
+    "pass": 0.19,
+    "ppaRk": 85
+   },
+   "sp": {
+    "rating": -9.1,
+    "rank": 105,
+    "off": 19.6,
+    "offRk": 104,
+    "def": 29.5,
+    "defRk": 95,
+    "st": 0.8
+   }
+  },
+  "202": {
+   "school": "Tulsa",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.192,
+    "sr": 41.3,
+    "expl": 1.346,
+    "ppo": 4.28,
+    "start": 70.3,
+    "havoc": 15.8,
+    "rush": 0.167,
+    "pass": 0.254,
+    "ppaRk": 34
+   },
+   "def": {
+    "ppa": 0.029,
+    "sr": 37.5,
+    "expl": 1.298,
+    "ppo": 2.86,
+    "start": 72.1,
+    "havoc": 13.3,
+    "rush": -0.007,
+    "pass": 0.127,
+    "ppaRk": 33
+   },
+   "sp": {
+    "rating": 4.1,
+    "rank": 50,
+    "off": 30.1,
+    "offRk": 39,
+    "def": 25,
+    "defRk": 57,
+    "st": -1
+   }
+  },
+  "5": {
+   "school": "UAB",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.014,
+    "sr": 40.3,
+    "expl": 1.165,
+    "ppo": 3.02,
+    "start": 70.7,
+    "havoc": 18.3,
+    "rush": 0.057,
+    "pass": 0.002,
+    "ppaRk": 119
+   },
+   "def": {
+    "ppa": -0.017,
+    "sr": 39.0,
+    "expl": 1.038,
+    "ppo": 3.24,
+    "start": 69.8,
+    "havoc": 14.1,
+    "rush": 0.044,
+    "pass": -0.075,
+    "ppaRk": 16
+   },
+   "sp": {
+    "rating": -5.2,
+    "rank": 91,
+    "off": 18.1,
+    "offRk": 119,
+    "def": 24.6,
+    "defRk": 52,
+    "st": 1.2
+   }
+  },
+  "2116": {
+   "school": "UCF",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.093,
+    "sr": 42.4,
+    "expl": 1.191,
+    "ppo": 4.2,
+    "start": 68.5,
+    "havoc": 17.5,
+    "rush": 0.016,
+    "pass": 0.193,
+    "ppaRk": 88
+   },
+   "def": {
+    "ppa": 0.092,
+    "sr": 43.2,
+    "expl": 1.14,
+    "ppo": 3.6,
+    "start": 70.7,
+    "havoc": 13.7,
+    "rush": 0.008,
+    "pass": 0.223,
+    "ppaRk": 67
+   },
+   "sp": {
+    "rating": 0.5,
+    "rank": 71,
+    "off": 27.4,
+    "offRk": 65,
+    "def": 27.2,
+    "defRk": 80,
+    "st": 0.3
+   }
+  },
+  "26": {
+   "school": "UCLA",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.085,
+    "sr": 43.1,
+    "expl": 1.187,
+    "ppo": 3.26,
+    "start": 67.6,
+    "havoc": 16.6,
+    "rush": 0.04,
+    "pass": 0.174,
+    "ppaRk": 90
+   },
+   "def": {
+    "ppa": -0.107,
+    "sr": 35.5,
+    "expl": 1.142,
+    "ppo": 2.86,
+    "start": 72.6,
+    "havoc": 19.0,
+    "rush": -0.103,
+    "pass": -0.082,
+    "ppaRk": 4
+   },
+   "sp": {
+    "rating": 15.5,
+    "rank": 21,
+    "off": 29.1,
+    "offRk": 45,
+    "def": 14,
+    "defRk": 10,
+    "st": 0.4
+   }
+  },
+  "41": {
+   "school": "UConn",
+   "conf": "FBS Independents",
+   "off": {
+    "ppa": 0.222,
+    "sr": 46.0,
+    "expl": 1.354,
+    "ppo": 4.08,
+    "start": 71.4,
+    "havoc": 13.2,
+    "rush": 0.209,
+    "pass": 0.292,
+    "ppaRk": 24
+   },
+   "def": {
+    "ppa": 0.115,
+    "sr": 43.8,
+    "expl": 1.126,
+    "ppo": 3.64,
+    "start": 72.4,
+    "havoc": 14.4,
+    "rush": 0.095,
+    "pass": 0.185,
+    "ppaRk": 79
+   },
+   "sp": {
+    "rating": -0.4,
+    "rank": 73,
+    "off": 30,
+    "offRk": 40,
+    "def": 29.5,
+    "defRk": 95,
+    "st": -0.9
+   }
+  },
+  "2433": {
+   "school": "UL Monroe",
+   "conf": "Sun Belt",
+   "off": {
+    "ppa": 0.002,
+    "sr": 41.6,
+    "expl": 1.101,
+    "ppo": 2.98,
+    "start": 73.8,
+    "havoc": 16.4,
+    "rush": 0.046,
+    "pass": 0.014,
+    "ppaRk": 122
+   },
+   "def": {
+    "ppa": 0.184,
+    "sr": 45.1,
+    "expl": 1.159,
+    "ppo": 3.82,
+    "start": 68.4,
+    "havoc": 13.3,
+    "rush": 0.214,
+    "pass": 0.182,
+    "ppaRk": 118
+   },
+   "sp": {
+    "rating": -23.7,
+    "rank": 133,
+    "off": 14.7,
+    "offRk": 129,
+    "def": 36.6,
+    "defRk": 131,
+    "st": -1.8
+   }
+  },
+  "2439": {
+   "school": "UNLV",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.114,
+    "sr": 40.2,
+    "expl": 1.304,
+    "ppo": 3.38,
+    "start": 70.8,
+    "havoc": 15.7,
+    "rush": 0.037,
+    "pass": 0.264,
+    "ppaRk": 73
+   },
+   "def": {
+    "ppa": 0.085,
+    "sr": 40.8,
+    "expl": 1.24,
+    "ppo": 3.42,
+    "start": 71.9,
+    "havoc": 14.8,
+    "rush": 0.167,
+    "pass": 0.057,
+    "ppaRk": 62
+   },
+   "sp": {
+    "rating": 0.6,
+    "rank": 70,
+    "off": 26,
+    "offRk": 76,
+    "def": 26.5,
+    "defRk": 74,
+    "st": 1
+   }
+  },
+  "30": {
+   "school": "USC",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.228,
+    "sr": 51.2,
+    "expl": 1.131,
+    "ppo": 4.08,
+    "start": 70.1,
+    "havoc": 12.2,
+    "rush": 0.077,
+    "pass": 0.373,
+    "ppaRk": 21
+   },
+   "def": {
+    "ppa": 0.113,
+    "sr": 41.0,
+    "expl": 1.263,
+    "ppo": 3.71,
+    "start": 72.9,
+    "havoc": 14.4,
+    "rush": -0.007,
+    "pass": 0.349,
+    "ppaRk": 78
+   },
+   "sp": {
+    "rating": 17.7,
+    "rank": 18,
+    "off": 37.4,
+    "offRk": 13,
+    "def": 19.7,
+    "defRk": 31,
+    "st": 0
+   }
+  },
+  "254": {
+   "school": "Utah",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.29,
+    "sr": 48.8,
+    "expl": 1.359,
+    "ppo": 4.31,
+    "start": 70.1,
+    "havoc": 16.4,
+    "rush": 0.245,
+    "pass": 0.378,
+    "ppaRk": 6
+   },
+   "def": {
+    "ppa": 0.043,
+    "sr": 36.9,
+    "expl": 1.37,
+    "ppo": 3.39,
+    "start": 73.7,
+    "havoc": 16.7,
+    "rush": 0.053,
+    "pass": 0.038,
+    "ppaRk": 38
+   },
+   "sp": {
+    "rating": 23.8,
+    "rank": 6,
+    "off": 41.4,
+    "offRk": 3,
+    "def": 17.5,
+    "defRk": 21,
+    "st": -0.1
+   }
+  },
+  "328": {
+   "school": "Utah State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.032,
+    "sr": 39.3,
+    "expl": 1.228,
+    "ppo": 2.83,
+    "start": 70.3,
+    "havoc": 15.6,
+    "rush": 0.007,
+    "pass": 0.075,
+    "ppaRk": 110
+   },
+   "def": {
+    "ppa": 0.057,
+    "sr": 40.5,
+    "expl": 1.18,
+    "ppo": 3.59,
+    "start": 74.4,
+    "havoc": 15.4,
+    "rush": -0.056,
+    "pass": 0.172,
+    "ppaRk": 42
+   },
+   "sp": {
+    "rating": -7.1,
+    "rank": 97,
+    "off": 19.1,
+    "offRk": 112,
+    "def": 24.8,
+    "defRk": 55,
+    "st": -1.4
+   }
+  },
+  "2638": {
+   "school": "UTEP",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": -0.088,
+    "sr": 33.5,
+    "expl": 1.361,
+    "ppo": 2.14,
+    "start": 72.3,
+    "havoc": 21.6,
+    "rush": -0.012,
+    "pass": -0.122,
+    "ppaRk": 136
+   },
+   "def": {
+    "ppa": 0.216,
+    "sr": 46.6,
+    "expl": 1.249,
+    "ppo": 4.19,
+    "start": 69.4,
+    "havoc": 12.3,
+    "rush": 0.074,
+    "pass": 0.434,
+    "ppaRk": 128
+   },
+   "sp": {
+    "rating": -29.6,
+    "rank": 138,
+    "off": 9.8,
+    "offRk": 137,
+    "def": 37.9,
+    "defRk": 135,
+    "st": -1.6
+   }
+  },
+  "2636": {
+   "school": "UTSA",
+   "conf": "American Athletic",
+   "off": {
+    "ppa": 0.181,
+    "sr": 43.1,
+    "expl": 1.269,
+    "ppo": 3.49,
+    "start": 70.7,
+    "havoc": 14.7,
+    "rush": 0.17,
+    "pass": 0.202,
+    "ppaRk": 43
+   },
+   "def": {
+    "ppa": 0.091,
+    "sr": 39.6,
+    "expl": 1.288,
+    "ppo": 3.81,
+    "start": 72.5,
+    "havoc": 15.8,
+    "rush": 0.075,
+    "pass": 0.177,
+    "ppaRk": 65
+   },
+   "sp": {
+    "rating": 3.1,
+    "rank": 58,
+    "off": 30.7,
+    "offRk": 37,
+    "def": 27.3,
+    "defRk": 82,
+    "st": -0.2
+   }
+  },
+  "238": {
+   "school": "Vanderbilt",
+   "conf": "SEC",
+   "off": {
+    "ppa": 0.021,
+    "sr": 37.0,
+    "expl": 1.333,
+    "ppo": 2.97,
+    "start": 70.6,
+    "havoc": 17.8,
+    "rush": 0.005,
+    "pass": 0.118,
+    "ppaRk": 116
+   },
+   "def": {
+    "ppa": 0.104,
+    "sr": 43.6,
+    "expl": 1.144,
+    "ppo": 3.92,
+    "start": 72.1,
+    "havoc": 14.3,
+    "rush": 0.022,
+    "pass": 0.207,
+    "ppaRk": 74
+   },
+   "sp": {
+    "rating": -3,
+    "rank": 84,
+    "off": 22.2,
+    "offRk": 96,
+    "def": 26.9,
+    "defRk": 76,
+    "st": 1.7
+   }
+  },
+  "258": {
+   "school": "Virginia",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.182,
+    "sr": 43.8,
+    "expl": 1.123,
+    "ppo": 3.86,
+    "start": 70.2,
+    "havoc": 12.2,
+    "rush": 0.157,
+    "pass": 0.27,
+    "ppaRk": 41
+   },
+   "def": {
+    "ppa": 0.079,
+    "sr": 39.8,
+    "expl": 1.254,
+    "ppo": 3.5,
+    "start": 73.8,
+    "havoc": 16.8,
+    "rush": 0.101,
+    "pass": 0.147,
+    "ppaRk": 54
+   },
+   "sp": {
+    "rating": 8.8,
+    "rank": 38,
+    "off": 28.3,
+    "offRk": 55,
+    "def": 20.4,
+    "defRk": 33,
+    "st": 0.8
+   }
+  },
+  "259": {
+   "school": "Virginia Tech",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.12,
+    "sr": 41.4,
+    "expl": 1.336,
+    "ppo": 4.27,
+    "start": 70.6,
+    "havoc": 15.6,
+    "rush": 0.031,
+    "pass": 0.245,
+    "ppaRk": 71
+   },
+   "def": {
+    "ppa": 0.119,
+    "sr": 41.7,
+    "expl": 1.24,
+    "ppo": 3.46,
+    "start": 69.3,
+    "havoc": 19.8,
+    "rush": 0.085,
+    "pass": 0.198,
+    "ppaRk": 82
+   },
+   "sp": {
+    "rating": -0.4,
+    "rank": 73,
+    "off": 26.3,
+    "offRk": 73,
+    "def": 27,
+    "defRk": 77,
+    "st": 0.4
+   }
+  },
+  "154": {
+   "school": "Wake Forest",
+   "conf": "ACC",
+   "off": {
+    "ppa": 0.403,
+    "sr": 52.1,
+    "expl": 1.322,
+    "ppo": 5.09,
+    "start": 69.8,
+    "havoc": 9.8,
+    "rush": 0.326,
+    "pass": 0.506,
+    "ppaRk": 1
+   },
+   "def": {
+    "ppa": 0.023,
+    "sr": 38.9,
+    "expl": 1.145,
+    "ppo": 2.78,
+    "start": 73.8,
+    "havoc": 15.2,
+    "rush": -0.06,
+    "pass": 0.101,
+    "ppaRk": 30
+   },
+   "sp": {
+    "rating": 25.4,
+    "rank": 2,
+    "off": 40.4,
+    "offRk": 4,
+    "def": 16.4,
+    "defRk": 17,
+    "st": 1.4
+   }
+  },
+  "264": {
+   "school": "Washington",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.127,
+    "sr": 41.9,
+    "expl": 1.234,
+    "ppo": 4.32,
+    "start": 73.6,
+    "havoc": 15.7,
+    "rush": 0.037,
+    "pass": 0.251,
+    "ppaRk": 68
+   },
+   "def": {
+    "ppa": 0.035,
+    "sr": 39.4,
+    "expl": 1.235,
+    "ppo": 3.13,
+    "start": 71.5,
+    "havoc": 17.5,
+    "rush": -0.028,
+    "pass": 0.165,
+    "ppaRk": 35
+   },
+   "sp": {
+    "rating": 10.1,
+    "rank": 34,
+    "off": 29,
+    "offRk": 48,
+    "def": 19.1,
+    "defRk": 25,
+    "st": 0.3
+   }
+  },
+  "265": {
+   "school": "Washington State",
+   "conf": "Pac-12",
+   "off": {
+    "ppa": 0.021,
+    "sr": 39.9,
+    "expl": 1.151,
+    "ppo": 3.57,
+    "start": 72.4,
+    "havoc": 16.5,
+    "rush": 0.123,
+    "pass": -0.062,
+    "ppaRk": 117
+   },
+   "def": {
+    "ppa": 0.143,
+    "sr": 41.2,
+    "expl": 1.351,
+    "ppo": 3.83,
+    "start": 70.3,
+    "havoc": 14.3,
+    "rush": 0.152,
+    "pass": 0.163,
+    "ppaRk": 95
+   },
+   "sp": {
+    "rating": -13,
+    "rank": 117,
+    "off": 17.3,
+    "offRk": 122,
+    "def": 28.7,
+    "defRk": 94,
+    "st": -1.6
+   }
+  },
+  "98": {
+   "school": "Western Kentucky",
+   "conf": "Conference USA",
+   "off": {
+    "ppa": 0.061,
+    "sr": 41.5,
+    "expl": 1.212,
+    "ppo": 3.62,
+    "start": 72.5,
+    "havoc": 16.1,
+    "rush": 0.112,
+    "pass": 0.039,
+    "ppaRk": 97
+   },
+   "def": {
+    "ppa": 0.161,
+    "sr": 43.4,
+    "expl": 1.378,
+    "ppo": 4.23,
+    "start": 70.9,
+    "havoc": 14.8,
+    "rush": 0.031,
+    "pass": 0.279,
+    "ppaRk": 107
+   },
+   "sp": {
+    "rating": -14.6,
+    "rank": 120,
+    "off": 20.8,
+    "offRk": 103,
+    "def": 35.3,
+    "defRk": 128,
+    "st": -0.1
+   }
+  },
+  "2711": {
+   "school": "Western Michigan",
+   "conf": "Mid-American",
+   "off": {
+    "ppa": 0.143,
+    "sr": 43.8,
+    "expl": 1.164,
+    "ppo": 4.1,
+    "start": 71.2,
+    "havoc": 12.7,
+    "rush": 0.153,
+    "pass": 0.162,
+    "ppaRk": 61
+   },
+   "def": {
+    "ppa": 0.078,
+    "sr": 41.6,
+    "expl": 1.202,
+    "ppo": 3.26,
+    "start": 73.3,
+    "havoc": 14.5,
+    "rush": 0.082,
+    "pass": 0.101,
+    "ppaRk": 53
+   },
+   "sp": {
+    "rating": 2.7,
+    "rank": 60,
+    "off": 25.2,
+    "offRk": 81,
+    "def": 24,
+    "defRk": 51,
+    "st": 1.4
+   }
+  },
+  "277": {
+   "school": "West Virginia",
+   "conf": "Big 12",
+   "off": {
+    "ppa": 0.175,
+    "sr": 42.0,
+    "expl": 1.319,
+    "ppo": 4.55,
+    "start": 74.2,
+    "havoc": 13.1,
+    "rush": 0.146,
+    "pass": 0.289,
+    "ppaRk": 47
+   },
+   "def": {
+    "ppa": 0.297,
+    "sr": 46.8,
+    "expl": 1.374,
+    "ppo": 3.97,
+    "start": 71.1,
+    "havoc": 13.6,
+    "rush": 0.109,
+    "pass": 0.555,
+    "ppaRk": 136
+   },
+   "sp": {
+    "rating": -5.9,
+    "rank": 94,
+    "off": 31.4,
+    "offRk": 33,
+    "def": 37.3,
+    "defRk": 133,
+    "st": 0.1
+   }
+  },
+  "275": {
+   "school": "Wisconsin",
+   "conf": "Big Ten",
+   "off": {
+    "ppa": 0.144,
+    "sr": 40.5,
+    "expl": 1.364,
+    "ppo": 3.55,
+    "start": 70.7,
+    "havoc": 15.4,
+    "rush": 0.126,
+    "pass": 0.199,
+    "ppaRk": 60
+   },
+   "def": {
+    "ppa": -0.033,
+    "sr": 37.5,
+    "expl": 1.048,
+    "ppo": 2.74,
+    "start": 73,
+    "havoc": 16.5,
+    "rush": -0.009,
+    "pass": -0.002,
+    "ppaRk": 13
+   },
+   "sp": {
+    "rating": 13.9,
+    "rank": 26,
+    "off": 26.3,
+    "offRk": 73,
+    "def": 13.6,
+    "defRk": 7,
+    "st": 1.2
+   }
+  },
+  "2751": {
+   "school": "Wyoming",
+   "conf": "Mountain West",
+   "off": {
+    "ppa": 0.117,
+    "sr": 45.2,
+    "expl": 1.086,
+    "ppo": 3.44,
+    "start": 69.8,
+    "havoc": 13.7,
+    "rush": 0.127,
+    "pass": 0.127,
+    "ppaRk": 72
+   },
+   "def": {
+    "ppa": 0.119,
+    "sr": 43.3,
+    "expl": 1.155,
+    "ppo": 3.34,
+    "start": 71.8,
+    "havoc": 15.6,
+    "rush": 0.16,
+    "pass": 0.125,
+    "ppaRk": 83
+   },
+   "sp": {
+    "rating": -4.1,
+    "rank": 87,
+    "off": 19.5,
+    "offRk": 105,
+    "def": 24.9,
+    "defRk": 56,
+    "st": 1.2
+   }
+  }
+ }
+}
