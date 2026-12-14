@@ -371,7 +371,8 @@ def mls():
     if xg: print('asa xgoals fields', sorted(xg[0].keys()))
     names = {t['team_id']: t for t in asa}
     find = matcher(espn_teams('soccer/usa.1'), {'St. Louis City SC': 'St. Louis CITY SC', 'Minnesota United': 'Minnesota United FC',
-                                               'Inter Miami': 'Inter Miami CF', 'LAFC': 'LAFC', 'Los Angeles FC': 'LAFC'})
+                                               'Inter Miami': 'Inter Miami CF', 'LAFC': 'LAFC', 'Los Angeles FC': 'LAFC',
+                                               'New York Red Bulls': 'Red Bull New York', 'NY Red Bulls': 'Red Bull New York'})
     def fld(r, *ks):
         for k in ks:
             if r.get(k) is not None: return num(r[k])
