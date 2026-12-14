@@ -73,7 +73,6 @@
   "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Jaren Jackson Jr.": "Out",
   "UTAH|Josh Green": "Out",
-  "WSH|Kyshawn George": "Day-To-Day",
   "WSH|Tristan Vukcevic": "Out",
   "WSH|Justin Champagnie": "Out",
   "WSH|Jamir Watkins": "Out"
@@ -194,5 +193,8 @@
     "DAL Kyrie Irving (32 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "WSH Kyshawn George (35 mpg): Day-To-Day -> off the list"
  ]
 }
