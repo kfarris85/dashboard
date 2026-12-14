@@ -428,3 +428,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Browser / phone back and forward step through the pages visited (pushState; same-page updates replace instead of stacking), and each page comes back at the scroll spot you left it (kept for the tab session).
 - New ‹ Back button left of the title once there's somewhere to go back to; after scrolling down it floats at the bottom-left (above the phone tab bar). Alt+← works too (browser default).
 - sw cache gc-v1159.
+
+## 2026-12-14 nx36 — drive chart newest first
+- Arena drive chart lists the current / most recent drive on top. sw cache gc-v1160.
