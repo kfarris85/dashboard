@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:44:20+00:00",
+ "updated": "2026-12-14T12:46:31+00:00",
  "season": 2026,
  "source": "American Soccer Analysis",
  "stage": "Regular Season",
@@ -20,7 +20,7 @@
    "ppg": 1.53,
    "xppg": 1.53,
    "xgdRk": 8,
-   "xgfRk": 5,
+   "xgfRk": 6,
    "xgaRk": 12
   },
   "189": {
@@ -38,8 +38,8 @@
    "luck": 0.43,
    "ppg": 1.71,
    "xppg": 1.27,
-   "xgdRk": 18,
-   "xgfRk": 21,
+   "xgdRk": 19,
+   "xgfRk": 22,
    "xgaRk": 15
   },
   "10739": {
@@ -76,8 +76,8 @@
    "luck": -0.51,
    "ppg": 0.76,
    "xppg": 1.19,
-   "xgdRk": 26,
-   "xgfRk": 25,
+   "xgdRk": 27,
+   "xgfRk": 26,
    "xgaRk": 22
   },
   "193": {
@@ -95,8 +95,8 @@
    "luck": -0.42,
    "ppg": 0.97,
    "xppg": 1.22,
-   "xgdRk": 22,
-   "xgfRk": 20,
+   "xgdRk": 23,
+   "xgfRk": 21,
    "xgaRk": 23
   },
   "18418": {
@@ -114,8 +114,8 @@
    "luck": -0.41,
    "ppg": 0.97,
    "xppg": 1.33,
-   "xgdRk": 16,
-   "xgfRk": 18,
+   "xgdRk": 17,
+   "xgfRk": 19,
    "xgaRk": 16
   },
   "21300": {
@@ -133,8 +133,8 @@
    "luck": 0.59,
    "ppg": 1.59,
    "xppg": 1.36,
-   "xgdRk": 17,
-   "xgfRk": 14,
+   "xgdRk": 18,
+   "xgfRk": 15,
    "xgaRk": 24
   },
   "18267": {
@@ -152,8 +152,8 @@
    "luck": -0.23,
    "ppg": 1.35,
    "xppg": 1.44,
-   "xgdRk": 13,
-   "xgfRk": 7,
+   "xgdRk": 14,
+   "xgfRk": 8,
    "xgaRk": 21
   },
   "17606": {
@@ -171,8 +171,8 @@
    "luck": 0.07,
    "ppg": 1.24,
    "xppg": 1.39,
-   "xgdRk": 14,
-   "xgfRk": 22,
+   "xgdRk": 15,
+   "xgfRk": 23,
    "xgaRk": 10
   },
   "9723": {
@@ -190,8 +190,8 @@
    "luck": 0.1,
    "ppg": 1.35,
    "xppg": 1.33,
-   "xgdRk": 19,
-   "xgfRk": 16,
+   "xgdRk": 20,
+   "xgfRk": 17,
    "xgaRk": 20
   },
   "182": {
@@ -228,8 +228,8 @@
    "luck": 0.44,
    "ppg": 1.5,
    "xppg": 1.2,
-   "xgdRk": 24,
-   "xgfRk": 28,
+   "xgdRk": 25,
+   "xgfRk": 29,
    "xgaRk": 11
   },
   "186": {
@@ -247,9 +247,9 @@
    "luck": -0.38,
    "ppg": 0.76,
    "xppg": 1.01,
-   "xgdRk": 28,
-   "xgfRk": 27,
-   "xgaRk": 27
+   "xgdRk": 29,
+   "xgfRk": 28,
+   "xgaRk": 28
   },
   "4771": {
    "name": "Real Salt Lake",
@@ -266,9 +266,28 @@
    "luck": -0.01,
    "ppg": 1.32,
    "xppg": 1.34,
-   "xgdRk": 15,
-   "xgfRk": 15,
+   "xgdRk": 16,
+   "xgfRk": 16,
    "xgaRk": 14
+  },
+  "190": {
+   "name": "New York Red Bulls",
+   "abbr": "NYRB",
+   "gp": 34,
+   "xgf": 1.96,
+   "xga": 1.91,
+   "xgd": 0.06,
+   "gf": 1.32,
+   "ga": 1.74,
+   "sf": 14.26,
+   "sa": 13.15,
+   "tsr": 52.0,
+   "luck": -0.47,
+   "ppg": 1.24,
+   "xppg": 1.42,
+   "xgdRk": 13,
+   "xgfRk": 5,
+   "xgaRk": 26
   },
   "18966": {
    "name": "Los Angeles FC",
@@ -286,7 +305,7 @@
    "ppg": 1.38,
    "xppg": 1.61,
    "xgdRk": 7,
-   "xgfRk": 10,
+   "xgfRk": 11,
    "xgaRk": 2
   },
   "20906": {
@@ -304,9 +323,9 @@
    "luck": 0.29,
    "ppg": 1.0,
    "xppg": 0.91,
-   "xgdRk": 29,
-   "xgfRk": 29,
-   "xgaRk": 28
+   "xgdRk": 30,
+   "xgfRk": 30,
+   "xgaRk": 29
   },
   "9726": {
    "name": "Seattle Sounders FC",
@@ -323,8 +342,8 @@
    "luck": 0.13,
    "ppg": 1.35,
    "xppg": 1.27,
-   "xgdRk": 21,
-   "xgfRk": 23,
+   "xgdRk": 22,
+   "xgfRk": 24,
    "xgaRk": 18
   },
   "12011": {
@@ -342,9 +361,9 @@
    "luck": 0.17,
    "ppg": 1.35,
    "xppg": 1.12,
-   "xgdRk": 27,
-   "xgfRk": 13,
-   "xgaRk": 29
+   "xgdRk": 28,
+   "xgfRk": 14,
+   "xgaRk": 30
   },
   "7318": {
    "name": "Toronto FC",
@@ -361,8 +380,8 @@
    "luck": -0.11,
    "ppg": 1.15,
    "xppg": 1.17,
-   "xgdRk": 25,
-   "xgfRk": 26,
+   "xgdRk": 26,
+   "xgfRk": 27,
    "xgaRk": 17
   },
   "17362": {
@@ -381,7 +400,7 @@
    "ppg": 1.29,
    "xppg": 1.54,
    "xgdRk": 10,
-   "xgfRk": 6,
+   "xgfRk": 7,
    "xgaRk": 13
   },
   "187": {
@@ -399,9 +418,9 @@
    "luck": 0.1,
    "ppg": 1.29,
    "xppg": 1.17,
-   "xgdRk": 23,
-   "xgfRk": 17,
-   "xgaRk": 26
+   "xgdRk": 24,
+   "xgfRk": 18,
+   "xgaRk": 27
   },
   "9727": {
    "name": "Vancouver Whitecaps FC",
@@ -438,7 +457,7 @@
    "ppg": 1.71,
    "xppg": 1.62,
    "xgdRk": 4,
-   "xgfRk": 8,
+   "xgfRk": 9,
    "xgaRk": 5
   },
   "183": {
@@ -457,7 +476,7 @@
    "ppg": 1.38,
    "xppg": 1.39,
    "xgdRk": 12,
-   "xgfRk": 24,
+   "xgfRk": 25,
    "xgaRk": 4
   },
   "184": {
@@ -476,7 +495,7 @@
    "ppg": 1.26,
    "xppg": 1.44,
    "xgdRk": 11,
-   "xgfRk": 19,
+   "xgfRk": 20,
    "xgaRk": 7
   },
   "18986": {
@@ -495,7 +514,7 @@
    "ppg": 2.26,
    "xppg": 1.6,
    "xgdRk": 5,
-   "xgfRk": 9,
+   "xgfRk": 10,
    "xgaRk": 3
   },
   "21812": {
@@ -514,7 +533,7 @@
    "ppg": 1.59,
    "xppg": 1.56,
    "xgdRk": 9,
-   "xgfRk": 12,
+   "xgfRk": 13,
    "xgaRk": 9
   },
   "22529": {
@@ -532,8 +551,8 @@
    "luck": -0.04,
    "ppg": 1.12,
    "xppg": 1.4,
-   "xgdRk": 20,
-   "xgfRk": 11,
+   "xgdRk": 21,
+   "xgfRk": 12,
    "xgaRk": 25
   },
   "20232": {
