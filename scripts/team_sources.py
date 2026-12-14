@@ -148,10 +148,11 @@ def moneypuck():
         A, E, PP, PK = S.get('all'), S.get('5on5'), S.get('5on4'), S.get('4on5')
         if not A or not E: continue
         f = lambda R, k: num(R.get(k)) if R else None
+        share = lambda R, kf, ka: rnd(100 * f(R, kf) / (f(R, kf) + f(R, ka))) if R and f(R, kf) is not None and f(R, ka) is not None and (f(R, kf) + f(R, ka)) else None
         per60 = lambda R, k: (f(R, k) / f(R, 'iceTime') * 3600) if R and f(R, k) is not None and f(R, 'iceTime') else None
         t = {'gp': int(f(A, 'games_played') or 0),
-             'xgPct': rnd((f(A, 'xGoalsPercentage') or 0) * 100), 'xgPct5': rnd((f(E, 'xGoalsPercentage') or 0) * 100),
-             'cfPct5': rnd((f(E, 'corsiPercentage') or 0) * 100),
+             'xgPct': share(A, 'xGoalsFor', 'xGoalsAgainst'), 'xgPct5': share(E, 'xGoalsFor', 'xGoalsAgainst'),
+             'cfPct5': share(E, 'shotAttemptsFor', 'shotAttemptsAgainst'),
              'xgf60': rnd(per60(E, 'xGoalsFor'), 2), 'xga60': rnd(per60(E, 'xGoalsAgainst'), 2),
              'hdf60': rnd(per60(E, 'highDangerShotsFor'), 1), 'hda60': rnd(per60(E, 'highDangerShotsAgainst'), 1),
              'ppxg60': rnd(per60(PP, 'xGoalsFor'), 2), 'pkxga60': rnd(per60(PK, 'xGoalsAgainst'), 2),

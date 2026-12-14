@@ -399,3 +399,12 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - NFL/CFB passing yards differ on purpose: Fox is net of sack yards (the NFL's official team figure), ESPN's pre-game number is gross. Shown as "ESPN 222.6 gross", not counted as a disagreement. NBA turnovers matched as ESPN total minus team turnovers (Fox counts player turnovers).
 - PIT @ JAX check: points, rush yards, points allowed and rush yards allowed all match; only passing yards differ (sacks).
 - sw cache gc-v1156.
+
+## 2026-12-14 nx33 — more team-stat sources (T-Rank, MoneyPuck, CollegeFootballData)
+- scripts/team_sources.py runs in the same job as Fox (workflow renamed "Team Stats Sources"; fox.yml):
+  - MoneyPuck (NHL): season team file from their download page -> data/moneypuck.json: xG share (all, 5v5), 5v5 shot-attempt share, 5v5 xG for/against per 60, high-danger shots per 60, PP xG/60, PK xG against/60, goalie saves above expected, finishing (goals minus xG). Credited in the table.
+  - CollegeFootballData (college FB): SP+ (overall/off/def), EPA per play off/def with ranks, success rate, explosiveness, points per scoring chance, havoc, field position -> data/cfbd.json. Needs the free key in the CFBD_API_KEY repo secret; skips quietly until then; once a day (free tier is 1,000 calls a month).
+  - T-Rank (college hoops): barttorvik.com answers GitHub's servers with 403 Forbidden, so it's off by default (code kept; torvikHTML shows nothing without the file). Plan: college hoops from CollegeBasketballData (same company and key as CFBD) once the key is in.
+- Game details → Game tab: "MoneyPuck · expected goals" (NHL), "Advanced · college football" (CFB), "T-Rank" (CBB) tables, away vs home, better side in green, ranks where the source has them.
+- Workflow fix: the commit step now adds only files that exist (one missing file had made git add skip all of them).
+- sw cache gc-v1157.
