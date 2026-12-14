@@ -843,6 +843,13 @@ span.mo-flip,b.mo-flip,em.mo-flip{display:inline-block}
 .fx-st td{font-size:11px;color:var(--muted)}
 .sx td small{margin-left:4px;font-size:10px;color:var(--muted)}.sx td.sx-b b{color:var(--good)}
 .fx-chk{margin:6px 0 0;font-size:11.5px;color:var(--muted)}.fx-chk b{font-size:11.5px}
+.nx-back{display:inline-flex;align-items:center;gap:4px;flex:none;height:36px;padding:0 12px 0 8px;margin-right:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--f-body);cursor:pointer}
+.nx-back[hidden]{display:none}.nx-back svg{width:18px;height:18px}.nx-back:hover{border-color:var(--muted)}
+html.navb .brand .ttl{margin-right:auto}
+html.navb.navfl .nx-back{position:fixed;z-index:70;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);left:12px;height:42px;border-radius:999px;padding:0 14px 0 10px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+html.navb.navfl .nx-back span{display:inline}
+@media(min-width:1000px){html.navb.navfl .nx-back{bottom:20px;left:20px}html.navb.navfl:not(.sbh) .nx-back{left:280px}}
+@media (max-width:520px){.nx-back span{display:none}.nx-back{padding:0 8px;margin-right:8px}}
 /* Dec 13 2026: scoreboard ticker (nx23: HD — crisp type, no dot mask or glow, per Kyle) */
 .nx-tg{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 13.5px var(--f-body);cursor:pointer}.nx-tg .ms{font:700 11px var(--f-mono);color:var(--muted)}.nx-tg[aria-pressed="true"] .ms{color:var(--good)}
 .tick.led{background:#07090c;border-top:1px solid #1b2028;border-bottom:1px solid #000;margin-bottom:0;-webkit-mask-image:none;mask-image:none}
@@ -1793,6 +1800,7 @@ html.nx .nxlg{display:none!important}
 <div class="top">
   <div class="wrap">
     <div class="brand">
+      <button id="navback" class="nx-back" type="button" hidden aria-label="Back" title="Back (Alt+←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
       <button id="sbshow" class="nx-sbshow" type="button" data-sbh="1" aria-label="Show the menu" title="Show the menu ( [ )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6 H20 M4 12 H20 M4 18 H20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <div class="ttl"><h1>Model <span>Game Center</span></h1><span id="upd" class="updt">Loading…</span></div>
       <div class="upd"><button id="refresh" type="button" aria-label="Refresh" title="Refresh">↻</button><button id="qbtn" type="button" aria-label="Search players or teams" aria-expanded="false" title="Search">Search</button></div>
@@ -1888,7 +1896,12 @@ const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48
 
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
 const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga','bets','arena'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
-S.league='home'; // Dec 4 2026: the dashboard always opens on Home
+S.league='home'; // Dec 4 2026: the dashboard opens on Home …
+/* Dec 14 2026 (Kyle): … unless the address says which page. Every page change writes #/<page> (Arena adds the game),
+   so a refresh stays put, the browser / phone back gesture steps back through pages, and links can be bookmarked. */
+const NAV_OK=l=>!!LEAGUES[l]||['home','hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga','bets','arena','parlay'].includes(l);
+function navParse(h){ const m=/^#\/([a-z0-9]+)(?:\/(.+))?$/.exec(h||''); return m?{lg:m[1],sub:m[2]?decodeURIComponent(m[2]):null}:null; }
+{ const r=navParse(location.hash); if(r&&NAV_OK(r.lg)){ S.league=r.lg; if(r.lg==='arena'&&r.sub) store.set('arsel',r.sub); } }
 // Deep link (Dec 12 2026): ?lg=nba&g=<ESPN id>[&d=YYYYMMDD] opens that sport with the game's card open (used by the Streak Board).
 const DEEP=(()=>{ try{ const q=new URLSearchParams(location.search), lg=q.get('lg'), g=q.get('g'); return lg&&g&&LEAGUES[lg]?{lg,g,d:q.get('d')}:null; }catch(e){ return null; } })();
 { try{ const q=new URLSearchParams(location.search), lg=q.get('lg'); if(lg&&!q.get('g')&&['home','stars','hist','bets','parlay'].includes(lg)){ S.league=lg; history.replaceState(null,'',location.pathname); } }catch(e){} }
@@ -2232,7 +2245,32 @@ function matchGame(g,q){
 }
 function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g);
   switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'fav':return isFav(S.league,g.away)||isFav(S.league,g.home);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
+/* Dec 14 2026: page history (see NAV_OK above) */
+function navScr(){ if(!S.navScroll){ try{ S.navScroll=JSON.parse(sessionStorage.getItem('mgc_navscroll')||'{}'); }catch(e){ S.navScroll={}; } } return S.navScroll; }
+function navRoute(){ return '#/'+S.league+(S.league==='arena'&&S.ar&&S.ar.sel?'/'+encodeURIComponent(S.ar.sel):''); }
+function navBackBtn(){ const b=$('navback'); if(!b) return; const d=(history.state&&history.state.d)||0; b.hidden=!d; document.documentElement.classList.toggle('navb',!!d); }
+function navSync(){
+  if(S.navLock||S.league==='team') return; const r=navRoute(), st=history.state||{};
+  if(location.hash===r){ if(!st.r){ try{ history.replaceState({r,d:0},'',r); }catch(e){} } navBackBtn(); return; }
+  const same=st.r&&st.r.split('/')[1]===r.split('/')[1];
+  try{ if(!S.navInit||same) history.replaceState({r,d:st.d||0},'',r);
+    else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); } }catch(e){}
+  S.navInit=true; navBackBtn();
+}
+window.addEventListener('popstate',()=>{
+  const r=navParse(location.hash); if(!r||!NAV_OK(r.lg)) return;
+  S.navLock=true; setMenu(false);
+  if(r.lg==='arena'&&r.sub&&S.ar){ S.ar.sel=r.sub; store.set('arsel',r.sub); }
+  if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  else if(r.lg==='arena'){ renderArena(); loadArena(true); }
+  S.navLock=false; navBackBtn();
+  const y=navScr()[location.hash]||0; window.scrollTo(0,0); if(y) [80,400,900,1600].forEach(t=>setTimeout(()=>{ if(Math.abs(window.scrollY-y)>40&&document.documentElement.scrollHeight>y) window.scrollTo(0,y); },t));   // content may still be loading
+});
+document.addEventListener('click',e=>{ if(e.target.closest('#navback')){ e.preventDefault(); history.back(); } });
+window.addEventListener('scroll',()=>{ const on=window.scrollY>140; if(on!==S.navFl){ S.navFl=on; document.documentElement.classList.toggle('navfl',on); }
+  if(on){ let top=12; for(const el of document.querySelectorAll('#ticker,header.bar,.bar')){ const r=el.getBoundingClientRect(); if(r.height&&r.top<=1&&r.bottom>top-8&&getComputedStyle(el).position.match(/sticky|fixed/)) top=Math.max(top,r.bottom+8); } document.documentElement.style.setProperty('--navtop',Math.round(top)+'px'); } },{passive:true});
 function render(){
+  navSync();
   { const fc=document.querySelector('[data-f="fav"]'); if(fc) fc.hidden=!Object.keys(S.fav||{}).length; if(S.league==='cfb'||S.league==='home'||S.league==='stars') loadBowl(); }
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
@@ -8471,6 +8509,7 @@ function arStep(d){
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-arstep]'); if(t&&!t.disabled) arStep(+t.dataset.arstep); });
 document.addEventListener('keydown',e=>{ if(S.league!=='arena'||e.altKey||e.ctrlKey||e.metaKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')) return; const a=document.activeElement; if(a&&(/^(input|textarea|select)$/i.test(a.tagName)||a.isContentEditable)) return; e.preventDefault(); arStep(e.key==='ArrowLeft'?-1:1); });
 function renderArena(){
+  if(S.league==='arena') navSync();
   const el=$('hist');
   const any=AR_LG.some(l=>((S.home.ev||{})[l]||[]).length);
   if(!any){ el.innerHTML=`<div class="ar-wrap"><div class="nx-sh"><h2>Arena</h2></div><div class="nx-empty">${S.ar.t?'No games today in the sports Arena covers.':'Loading games…'}</div></div>`; return; }

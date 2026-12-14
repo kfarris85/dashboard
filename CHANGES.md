@@ -422,3 +422,9 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - College hoops game details now show "Adjusted efficiency · college hoops" from CBBD (T-Rank used only if CBBD's file is missing).
 - CFB table: drive start shown as own yard line (CFBD gives yards to goal).
 - Manual runs of the job force the once-a-day CFBD/CBBD pull. sw cache gc-v1158.
+
+## 2026-12-14 nx35 — navigation
+- Every page change writes the page into the address (#/nfl, #/arena/nfl|<game>, #/pga …). Refresh stays on the page (and the Arena game) instead of going Home; pages can be bookmarked.
+- Browser / phone back and forward step through the pages visited (pushState; same-page updates replace instead of stacking), and each page comes back at the scroll spot you left it (kept for the tab session).
+- New ‹ Back button left of the title once there's somewhere to go back to; after scrolling down it floats at the bottom-left (above the phone tab bar). Alt+← works too (browser default).
+- sw cache gc-v1159.
