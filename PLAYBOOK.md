@@ -151,7 +151,7 @@ Your live models and dashboard compared against this playbook. ✓ = already mat
 | CFB home field | Model's own value | Live model 3.5 FBS; season sim and weekly report were 2.5 | Fixed (Sunday opening-lines task needs your OK) |
 | CFB priors | Last year + returning production + talent | Returning-production and talent priors in params | ✓ |
 | CBB | Adj. efficiency, \~3 pt home court, tempo totals | Efficiency ratings, home court 3.6, pace totals model | ✓ |
-| NHL | xG share + GSAx, confirm starter | 0.25 goals + 0.75 xG since Dec 12 (better in all 3 holdout seasons); starting-goalie term tested and dropped (tiny gain even with known starters) | ✓ |
+| NHL | xG share + GSAx, confirm starter | 0.25 goals + 0.75 xG since Dec 12 (better in all 3 holdout seasons); starting-goalie term tested and dropped (tiny gain even with known starters); MoneyPuck xG tested Dec 14 and rejected (worse in all 3 holdout seasons) | ✓ |
 | Soccer | Dixon-Coles on xG | No model yet (scores tab only) | Open |
 | UFC / PGA | Market as prior / not researched | Not audited | Open |
 
