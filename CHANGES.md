@@ -450,3 +450,8 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-14 nx37 — floating Back removed
 - Back button stays in the header only; no floating pill on scroll. sw cache gc-v1161.
+
+## 2026-12-14 nx38 — expanded card cleanup (option A)
+- Open card = verdict strip (pick, model vs Vegas/Kalshi, edge or no edge), tabs Model/Stats/Players/Injuries (with count), compact model table, 'What changed since the pick', one action row (Line check · Simulate · Log bet). Old model block, line charts, power trend, rest etc. under 'Full model detail'.
+- Fixed: a second sitHTML() (Situations tested table) shadowed the live down-and-distance on every card and Multiview; renamed sitTestHTML.
+- sw cache gc-v1162.
