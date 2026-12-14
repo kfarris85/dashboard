@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:44:01+00:00",
+ "updated": "2026-12-14T23:44:02+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1412,27 +1412,27 @@
     [
      "GPG",
      "2.5",
-     "3.1"
+     "3.0"
     ],
     [
      "SPG",
      "27.8",
-     "27.0"
+     "26.2"
     ],
     [
      "SV",
      "898",
-     "790"
+     "797"
     ],
     [
      "A",
      "4.3",
-     "5.4"
+     "5.2"
     ],
     [
      "GAA",
      "3.6",
-     "3.3"
+     "3.2"
     ]
    ]
   },
@@ -2021,6 +2021,48 @@
      "PPG Allowed",
      "94.5",
      "65.7"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "267557",
+   "date": "2026-12-16",
+   "slug": "northern-arizona-lumberjacks-vs-west-virginia-mountaineers-dec-16-2026",
+   "url": "https://www.foxsports.com/college-basketball/northern-arizona-lumberjacks-vs-west-virginia-mountaineers-dec-16-2026-game-boxscore-267557",
+   "teams": [
+    "NAU",
+    "WVU"
+   ],
+   "standing": [
+    "5TH BIG SKY",
+    "7TH BIG 12"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "72.9",
+     "81.1"
+    ],
+    [
+     "RPG",
+     "29.8",
+     "33.6"
+    ],
+    [
+     "APG",
+     "13.2",
+     "13.9"
+    ],
+    [
+     "TPG",
+     "12.8",
+     "9.2"
+    ],
+    [
+     "PPG Allowed",
+     "76.9",
+     "61.0"
     ]
    ]
   },
