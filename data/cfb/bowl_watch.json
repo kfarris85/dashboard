@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T10:33:13-06:00",
+ "updated": "2026-12-14T16:33:19-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874403": {
@@ -195,6 +195,13 @@
      "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
      "d": "2026-12-10",
      "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
+    },
+    {
+     "team": "TTU",
+     "kind": "portal",
+     "h": "Texas Tech QB Will Hammond to enter transfer portal, agent says",
+     "d": "2026-12-14",
+     "link": "https://www.espn.com/college-football/story/_/id/50783138/texas-tech-qb-hammond-enter-transfer-portal-agent-says"
     },
     {
      "team": "MIA",
