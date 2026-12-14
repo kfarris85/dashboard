@@ -1,3 +1,8 @@
+# Model tests: MoneyPuck xG for the NHL, SP+ / CBBD in the blend test (Dec 14, 2026)
+
+- **NHL backtest (report only):** scripts/nhl_mp_bt.py, started by hand from the "NHL MoneyPuck xG Backtest" workflow. It runs the same walk-forward as the Dec 12 xG test with MoneyPuck's expected goals (plain, score/venue-adjusted, flurry-adjusted) in place of fastRhockey's. A source only replaces fastR if it has lower holdout log loss overall and in 2 of 3 seasons. data/nhl/mp_xg_backtest.json.
+- **Blend test (Second Opinion job):** college football picks now also log SP+ (CollegeFootballData) and college hoops picks the CBBD adjusted rating, turned into a pregame win %. data/bpi/summary.json "blend" → "rating" scores market / model / ESPN / rating / model+rating / model+ESPN+rating per league. Read it at 300+ games.
+
 # Fewer boxes in the Game tab + UFC and golf stats (Dec 14, 2026)
 
 - **ESPN + Fox combined:** the separate Fox Sports table is gone. Both sites print the same official numbers, so averaging them adds nothing; Fox is now a one-line check under ESPN's Team stats ("✓ Fox Sports agrees on all N numbers", or the numbers that differ).

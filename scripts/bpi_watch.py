@@ -75,7 +75,7 @@ def predictor(lg, gid):
     cs = comp.get('competitors') or []
     home = next((c.get('team') or {} for c in cs if c.get('homeAway') == 'home'), {})
     away = next((c.get('team') or {} for c in cs if c.get('homeAway') == 'away'), {})
-    return {'home_pct': round(h, 1), 'state': st, 'home': home, 'away': away}
+    return {'home_pct': round(h, 1), 'state': st, 'home': home, 'away': away, 'neutral': bool(comp.get('neutralSite'))}
 
 
 def scoreboard_ids(lg, dates):
@@ -137,6 +137,35 @@ def capture(log):
     print(f'captured {n} pregame ESPN projections')
 
 
+ALT = {}
+
+
+def alt_home_pct(lg, pr):
+    """Home win % from a public rating, captured pregame like ESPN's (Dec 14 2026). College football: SP+ rating gap
+    + 2.5 home field, SD 15.25 (the live NCAA model's game SD). College hoops: CollegeBasketballData adjusted net
+    rating (pts per 100) times the two teams' average pace / 100, + 3 home court, SD 10.7 (the live CBB model's).
+    Rough conversions, the same for every game, so the test compares like with like."""
+    if lg not in ('cfb', 'cbb'):
+        return None
+    f = 'cfbd.json' if lg == 'cfb' else 'cbbd.json'
+    if f not in ALT:
+        ALT[f] = jload(os.path.join(DATA, f), {}).get('teams', {})
+    T = ALT[f]
+    H, A = T.get(str((pr.get('home') or {}).get('id'))), T.get(str((pr.get('away') or {}).get('id')))
+    if not H or not A:
+        return None
+    try:
+        if lg == 'cfb':
+            m = H['sp']['rating'] - A['sp']['rating'] + (0 if pr.get('neutral') else 2.5); sd = 15.25
+        else:
+            pace = ((H.get('adjt') or 68) + (A.get('adjt') or 68)) / 2
+            m = (H['net'] - A['net']) * pace / 100 + (0 if pr.get('neutral') else 3.0); sd = 10.7
+    except (KeyError, TypeError):
+        return None
+    import math
+    return round(100 * 0.5 * (1 + math.erf(m / sd / math.sqrt(2))), 1)
+
+
 def row_for(lg, gid, g, pr):
     h = pr['home_pct']
     # which side of ESPN's game is the sheet's home team (neutral sites can be listed the other way round)
@@ -147,6 +176,11 @@ def row_for(lg, gid, g, pr):
            'espn_pick_pct': round(home_pct if pick_home else 100 - home_pct, 1),
            'best': bool(g.get('bestOld')), 'value': bool(g.get('best') and g.get('value')),
            'at': NOW.astimezone(CT).isoformat(timespec='minutes')}
+    alt = alt_home_pct(lg, pr)   # Dec 14 2026: SP+ (college football) / CBBD adjusted ratings (college hoops) as a third opinion
+    if alt is not None:
+        ah = 100 - alt if flip else alt
+        row['alt_pick_pct'] = round(ah if pick_home else 100 - ah, 1)
+        row['alt_src'] = 'SP+' if lg == 'cfb' else 'CBBD'
     for f, keys in (('model_pct', ('pm', 'win')), ('mkt_pct', ('mkt', 'vegas'))):   # Dec 13 2026: for the blend test
         v = next((g.get(x) for x in keys if g.get(x) is not None), None)
         try:
@@ -213,25 +247,31 @@ def blend_scores(rows):
     cand = {'market': lambda r: r['mkt_pct'], 'model': lambda r: r['model_pct'], 'espn': lambda r: r['espn_pick_pct'],
             'model+espn': lambda r: (r['model_pct'] + r['espn_pick_pct']) / 2,
             'market+espn': lambda r: (r['mkt_pct'] + r['espn_pick_pct']) / 2}
-    def score(rs):
+    def score(rs, C=None):
+        C = C or cand
         out = {'n': len(rs)}
         if not rs:
             return out
-        for name, f in cand.items():
+        for name, f in C.items():
             ll = br = 0.0
             for r in rs:
                 q = min(.99, max(.01, f(r) / 100)); y = 1.0 if r['su'] == '✓' else 0.0
                 ll -= y * math.log(q) + (1 - y) * math.log(1 - q); br += (q - y) ** 2
             out[name] = {'logloss': round(ll / len(rs), 4), 'brier': round(br / len(rs), 4)}
-        out['best'] = min(cand, key=lambda k: out[k]['logloss'])
+        out['best'] = min(C, key=lambda k: out[k]['logloss'])
         return out
     ok = [r for r in rows if r.get('su') in ('✓', '✗') and not r.get('backfill')
           and all(r.get(f) is not None for f in ('model_pct', 'mkt_pct', 'espn_pick_pct'))]
+    okA = [r for r in ok if r.get('alt_pick_pct') is not None]
+    cand_alt = {**cand, 'rating': lambda r: r['alt_pick_pct'], 'model+rating': lambda r: (r['model_pct'] + r['alt_pick_pct']) / 2,
+                'model+espn+rating': lambda r: (r['model_pct'] + r['espn_pick_pct'] + r['alt_pick_pct']) / 3}
     res = {'how': 'Win chance for the pick from the market, the model, ESPN (BPI/FPI), and 50/50 mixes. Log loss: lower is better. '
                   'Read it once a league has 300+ games; a mix that keeps beating "model" is a candidate for the monthly review.',
-           'all': score(ok), 'by_lg': {}}
+           'all': score(ok), 'by_lg': {}, 'rating': {}}
     for lg in sorted({r['lg'] for r in ok}):
         res['by_lg'][lg] = score([r for r in ok if r['lg'] == lg])
+    for lg in sorted({r['lg'] for r in okA}):   # 'rating' = SP+ for college football, CBBD for college hoops
+        res['rating'][lg] = score([r for r in okA if r['lg'] == lg], cand_alt)
     return res
 
 
