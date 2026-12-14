@@ -408,3 +408,10 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Game details → Game tab: "MoneyPuck · expected goals" (NHL), "Advanced · college football" (CFB), "T-Rank" (CBB) tables, away vs home, better side in green, ranks where the source has them.
 - Workflow fix: the commit step now adds only files that exist (one missing file had made git add skip all of them).
 - sw cache gc-v1157.
+
+## 2026-12-14 nx34 — CFBD key in; college hoops from CollegeBasketballData
+- CFBD_API_KEY added by Kyle. cfbd.json: 138 FBS teams, all matched to ESPN (CFBD ids are ESPN ids).
+- New cbbd source in scripts/team_sources.py (same key): adjusted offense / defense / net ratings with ranks, pace, four factors, 3P% -> data/cbbd.json (363 of 365 matched; St. Thomas-Minnesota and New Orleans unmatched).
+- College hoops game details now show "Adjusted efficiency · college hoops" from CBBD (T-Rank used only if CBBD's file is missing).
+- CFB table: drive start shown as own yard line (CFBD gives yards to goal).
+- Manual runs of the job force the once-a-day CFBD/CBBD pull. sw cache gc-v1158.

@@ -1836,7 +1836,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-14-nx33';
+const BUILD='2026-12-14-nx34';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -3057,10 +3057,11 @@ function srcTable(g,title,link,credit,rows){
   return `<div class="fx sx"><h4>${esc(title)} ${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(credit)} ↗</a>`:''}</h4><table class="fx-t"><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${tr}</tbody></table></div>`;
 }
 function torvikHTML(g){
-  const D=loadSrc('torvik'); if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
+  const C=loadSrc('cbbd'), T0=C?null:loadSrc('torvik'), D=C||T0; if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
   const v=(t,k)=>t?t[k]:null, f=(t,k)=>t&&t.ff?t.ff[k]:null, p1=x=>x.toFixed(1), pc=x=>x.toFixed(1)+'%';
-  return srcTable(g,'T-Rank · college hoops','https://barttorvik.com/','barttorvik.com',[
-    {lab:'T-Rank',a:v(A,'rank'),h:v(H,'rank'),b:'lo',f:x=>'#'+x},
+  return srcTable(g,C?'Adjusted efficiency · college hoops':'T-Rank · college hoops',C?'https://collegebasketballdata.com/':'https://barttorvik.com/',C?'CollegeBasketballData.com':'barttorvik.com',[
+    {lab:C?'Rank (net rating)':'T-Rank',a:v(A,'rank'),h:v(H,'rank'),b:'lo',f:x=>'#'+x},
+    {lab:'Net rating',tip:'pts / 100 vs average',a:v(A,'net'),h:v(H,'net'),b:'hi',f:x=>(x>0?'+':'')+x.toFixed(1)},
     {lab:'Adj. offense',tip:'pts / 100 poss',a:v(A,'adjoe'),h:v(H,'adjoe'),ra:v(A,'adjoeRk'),rh:v(H,'adjoeRk'),b:'hi',f:p1},
     {lab:'Adj. defense',tip:'pts allowed / 100',a:v(A,'adjde'),h:v(H,'adjde'),ra:v(A,'adjdeRk'),rh:v(H,'adjdeRk'),b:'lo',f:p1},
     {lab:'Tempo',tip:'poss / 40 min',a:v(A,'adjt'),h:v(H,'adjt'),f:p1},
@@ -3096,7 +3097,7 @@ function cfbdHTML(g){
     {lab:'Explosiveness',a:o(A,'expl'),h:o(H,'expl'),b:'hi',f:p3},
     {lab:'Points per scoring chance',a:o(A,'ppo'),h:o(H,'ppo'),b:'hi',f:p3},{lab:'Points allowed per chance',a:d(A,'ppo'),h:d(H,'ppo'),b:'lo',f:p3},
     {lab:'Defensive havoc rate',a:d(A,'havoc'),h:d(H,'havoc'),b:'hi',f:pc},
-    {lab:'Avg. starting field position',tip:'own yard line',a:o(A,'start'),h:o(H,'start'),f:p1}]);
+    {lab:'Avg. drive start',tip:'own yard line',a:o(A,'start')!=null?100-o(A,'start'):null,h:o(H,'start')!=null?100-o(H,'start'):null,b:'hi',f:x=>'own '+Math.round(x)}]);
 }
 function srcHTML(g){ return S.league==='cbb'?torvikHTML(g):S.league==='nhl'?mpHTML(g):S.league==='cfb'?cfbdHTML(g):''; }
 function detailTab(g,p,s,L,cur){
