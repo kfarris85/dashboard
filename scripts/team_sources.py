@@ -19,7 +19,7 @@ import sys, os, re, json, csv, io, time, difflib, unicodedata, datetime as dt, u
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 # T-Rank answers GitHub's servers with 403 Forbidden (Dec 14 2026 run), so it is off by default; run it by name
 # (`... team_sources.py . torvik`) if Bart Torvik allows it. College hoops goes to CollegeBasketballData instead (same key as CFBD).
-ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd'}
+ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd'}
 DATA = os.path.join(ROOT, 'data')
 UA = 'Mozilla/5.0 (compatible; kfarris85-dashboard/1.0; +https://kfarris85.github.io/dashboard/)'
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -218,9 +218,27 @@ def cfbd():
     if len(teams) < 100: raise RuntimeError('too few CFBD teams matched; keeping the old file')
     write('cfbd.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'CollegeFootballData.com', 'teams': teams})
 
+# ---------------------------------------------------------------- CollegeBasketballData (college hoops; same key as CFBD)
+def shape(x, d=0):
+    if isinstance(x, dict): return {k: shape(v, d + 1) for k, v in list(x.items())[:40]} if d < 3 else '{..}'
+    if isinstance(x, list): return [shape(x[0], d + 1)] if x else []
+    return type(x).__name__
+
+def cbbd():
+    key = os.environ.get('CFBD_API_KEY', '').strip()
+    if not key: print('cbbd: no key; skipped'); return
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6)))
+    season = now.year + 1 if now.month >= 10 else now.year
+    H = {'Authorization': 'Bearer ' + key, 'Accept': 'application/json'}
+    api = lambda p: json.loads(get('https://api.collegebasketballdata.com' + p, H))
+    rat = api(f'/ratings/adjusted?season={season}')
+    print('cbbd ratings', len(rat), json.dumps(shape(rat[:1]))[:900])
+    st = api(f'/stats/team/season?season={season}')
+    print('cbbd team stats', len(st), json.dumps(shape(st[:1]))[:1500])
+
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True); bad = []
-    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd)):
+    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd)):
         if name not in ONLY: continue
         try: fn()
         except Exception as e: bad.append(name); print(f'{name} FAILED: {type(e).__name__}: {e}')
