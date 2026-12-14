@@ -434,6 +434,8 @@ def ufcstats():
         h = get(u); time.sleep(1)
         for href, nm in re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/fighter-details/[0-9a-f]+)"[^>]*>\s*([^<]+?)\s*<', h):
             links.setdefault(norm(nm), href)
+    print(f'ufcstats: upcoming page {len(up)} chars, {len(evs)} event pages, {len(links)} fighter links on them; first event {evs[:1]}')
+    if not links: print('ufcstats: upcoming page starts:', re.sub(r'\s+', ' ', up[:400]))
     def lookup(name):
         k = norm(name)
         if k in links: return links[k]
