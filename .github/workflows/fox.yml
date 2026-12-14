@@ -1,7 +1,11 @@
-name: Fox Sports Team Stats
+name: Team Stats Sources
 
-# Dec 14 2026 (Kyle): Fox Sports' pre-game team stats as a second source next to ESPN.
-# scripts/fox_stats.py reads the public game pages for the next few days -> data/fox_stats.json.
+# Dec 14 2026 (Kyle): team stats from sources beyond ESPN, for game details.
+#   scripts/fox_stats.py      Fox Sports pre-game team stats panel     -> data/fox_stats.json
+#   scripts/team_sources.py   T-Rank (college hoops)                  -> data/torvik.json
+#                             MoneyPuck (NHL)                         -> data/moneypuck.json
+#                             CollegeFootballData (college FB, once a day, needs the CFBD_API_KEY secret) -> data/cfbd.json
+# Each step is independent; a failed one keeps its old file.
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
     # clock: '41 12,16,20,23 * * *'      # 6:41 AM, 10:41 AM, 2:41 PM, 5:41 PM CT
@@ -24,20 +28,31 @@ jobs:
         with:
           python-version: '3.12'
       - name: Read Fox Sports game pages
+        id: fox
+        continue-on-error: true
         run: python3 -I scripts/fox_stats.py .
+      - name: T-Rank, MoneyPuck, CollegeFootballData
+        id: src
+        continue-on-error: true
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: python3 -I scripts/team_sources.py .
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/fox_stats.json 2>/dev/null || true
+          git add data/fox_stats.json data/torvik.json data/moneypuck.json data/cfbd.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "Fox team stats ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          git commit -m "Team stats sources ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
             git rebase --abort 2>/dev/null || true
             sleep 10
           done
           exit 1
+      - name: Fail the run if a source failed (GitHub emails, phone alert below)
+        if: steps.fox.outcome == 'failure' || steps.src.outcome == 'failure'
+        run: exit 1
       - name: Phone alert if this run failed
         if: failure()
         run: |
