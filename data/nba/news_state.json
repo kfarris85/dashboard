@@ -16,8 +16,7 @@
   "CHA|Kon Knueppel": "Out",
   "CHI|Leonard Miller": "Out",
   "CHI|Caleb Wilson": "Out",
-  "DAL|Moussa Cisse": "Day-To-Day",
-  "DAL|Kyrie Irving": "Day-To-Day",
+  "DAL|Kyrie Irving": "Out",
   "DAL|Sergio de Larrea": "Out",
   "DAL|Jett Howard": "Day-To-Day",
   "DAL|Dereck Lively II": "Out",
@@ -181,12 +180,18 @@
   "WSH|Jamir Watkins": "27",
   "SA|Luke Kornet": "24"
  },
- "last_trigger": 1797288555,
+ "last_trigger": 1797290352,
  "triggers": [
   {
    "at": "16:49",
    "why": [
     "TOR Collin Murray-Boyles (25 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "17:19",
+   "why": [
+    "DAL Kyrie Irving (32 mpg): Day-To-Day -> Out"
    ]
   }
  ]
