@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-15",
+ "captured": "2026-12-14 17:41",
+ "games": [
+  {
+   "id": "401920206",
+   "date": "2026-12-15",
+   "tip": "6:00 PM",
+   "away": "CCSU",
+   "home": "VCU",
+   "side": "CCSU +27.5",
+   "gap": 7.1,
+   "line": "VCU -27.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401920418",
+   "date": "2026-12-15",
+   "tip": "6:00 PM",
+   "away": "NCCU",
+   "home": "HPU",
+   "side": "NCCU +31.5",
+   "gap": 7.0,
+   "line": "HPU -31.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401920754",
+   "date": "2026-12-15",
+   "tip": "6:00 PM",
+   "away": "YSU",
+   "home": "MISS",
+   "side": "YSU +28.5",
+   "gap": 7.1,
+   "line": "MISS -28.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401920689",
+   "date": "2026-12-15",
+   "tip": "6:00 PM",
+   "away": "DSU",
+   "home": "CONN",
+   "side": "DSU +42.5",
+   "gap": 12.1,
+   "line": "CONN -42.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401909570",
+   "date": "2026-12-15",
+   "tip": "6:00 PM",
+   "away": "CAM",
+   "home": "DUKE",
+   "side": "CAM +35.5",
+   "gap": 10.3,
+   "line": "DUKE -35.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401921137",
+   "date": "2026-12-15",
+   "tip": "6:30 PM",
+   "away": "UIW",
+   "home": "TTU",
+   "side": "UIW +35.5",
+   "gap": 8.0,
+   "line": "TTU -35.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401906798",
+   "date": "2026-12-15",
+   "tip": "6:30 PM",
+   "away": "MVSU",
+   "home": "MSST",
+   "side": "MVSU +32.5",
+   "gap": 7.1,
+   "line": "MSST -32.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401909499",
+   "date": "2026-12-15",
+   "tip": "7:00 PM",
+   "away": "MSM",
+   "home": "CREI",
+   "side": "MSM +33.5",
+   "gap": 9.4,
+   "line": "CREI -33.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401911258",
+   "date": "2026-12-15",
+   "tip": "7:00 PM",
+   "away": "FAMU",
+   "home": "SLU",
+   "side": "FAMU +40.5",
+   "gap": 7.8,
+   "line": "SLU -40.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401916300",
+   "date": "2026-12-15",
+   "tip": "7:00 PM",
+   "away": "MORG",
+   "home": "MD",
+   "side": "MORG +31.5",
+   "gap": 9.0,
+   "line": "MD -31.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401921744",
+   "date": "2026-12-15",
+   "tip": "8:00 PM",
+   "away": "WEB",
+   "home": "BYU",
+   "side": "WEB +34.5",
+   "gap": 7.0,
+   "line": "BYU -34.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  },
+  {
+   "id": "401924900",
+   "date": "2026-12-15",
+   "tip": "8:00 PM",
+   "away": "MER",
+   "home": "UNM",
+   "side": "MER +23.5",
+   "gap": 8.6,
+   "line": "UNM -23.5",
+   "status": "testing",
+   "captured": "2026-12-14 17:41"
+  }
+ ]
+}
