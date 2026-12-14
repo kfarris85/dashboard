@@ -1,3 +1,10 @@
+# NFL and NBA team-stat sources (Dec 14, 2026)
+
+Game details → Game tab now has an advanced team-stats table for the NFL and NBA too (college hoops, NHL and college football already had one):
+- **NFL, from nflverse play-by-play:** net / offense / defense EPA per play with ranks, pass and rush EPA, success rate, explosive plays, 3rd down, TD drives, sacks, giveaways and takeaways. Garbage time left out (4th quarter at <5% or >95% win chance). data/nflverse.json.
+- **NBA, from hoopR box scores:** net, offensive and defensive rating per 100 possessions (with ranks), net rating over the last 10, pace, and the four factors for both sides. data/nba4.json.
+Both are free GitHub-hosted feeds, built by scripts/team_sources.py in the Team Stats Sources job (4 times a day). Build nx35.
+
 # Gamecast look for every sport (Dec 13, 2026)
 
 Basketball, hockey, soccer and baseball now get the same treatment as football: the chart sits in a titled card with the game status; markers use each team's own colors (fixed sky / amber on the dark court and pitch where navy or black team colors would vanish; the light court in light mode and the white rink always use team colors); the home team's logo sits faded at center court / center ice; a **Last play** box with ESPN's win % where ESPN has one (NFL, college football, NBA, college hoops). Soccer adds ESPN's goal-scorer strip under the score (own goals listed for the team they count for, as ESPN files them) and a **Match timeline** (shots and corners per 5 minutes, goals and cards marked). Baseball adds R / H / E to the line score, the at-bat line (count, outs, runners, batter and pitcher) and a numbered pitch list (type, mph, result). Final scores get ESPN's winner arrow; game leaders show jersey numbers.

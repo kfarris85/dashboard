@@ -1836,7 +1836,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-14-nx34';
+const BUILD='2026-12-14-nx35';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -3099,7 +3099,42 @@ function cfbdHTML(g){
     {lab:'Defensive havoc rate',a:d(A,'havoc'),h:d(H,'havoc'),b:'hi',f:pc},
     {lab:'Avg. drive start',tip:'own yard line',a:o(A,'start')!=null?100-o(A,'start'):null,h:o(H,'start')!=null?100-o(H,'start'):null,b:'hi',f:x=>'own '+Math.round(x)}]);
 }
-function srcHTML(g){ return S.league==='cbb'?torvikHTML(g):S.league==='nhl'?mpHTML(g):S.league==='cfb'?cfbdHTML(g):''; }
+/* Dec 14 2026 (Kyle: "add sources for the best team stats"): NFL from nflverse play-by-play (data/nflverse.json) and NBA
+   possession-based ratings + four factors from hoopR box scores (data/nba4.json), both built by scripts/team_sources.py. */
+function nflvHTML(g){
+  const D=loadSrc('nflverse'); if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
+  const o=(t,k)=>t?t.off[k]:null, d=(t,k)=>t?t.def[k]:null, p3=x=>(x>0?'+':'')+x.toFixed(2), pc=x=>x.toFixed(1)+'%';
+  return srcTable(g,'EPA · NFL'+(D.through_week?' (thru wk '+D.through_week+')':''),'https://github.com/nflverse','nflverse',[
+    {lab:'Net EPA / play',tip:'offense − defense',a:A&&A.net,h:H&&H.net,ra:A&&A.netRk,rh:H&&H.netRk,b:'hi',f:p3},
+    {lab:'Offense EPA / play',a:o(A,'epa'),h:o(H,'epa'),ra:o(A,'epaRk'),rh:o(H,'epaRk'),b:'hi',f:p3},
+    {lab:'Defense EPA / play',tip:'allowed',a:d(A,'epa'),h:d(H,'epa'),ra:d(A,'epaRk'),rh:d(H,'epaRk'),b:'lo',f:p3},
+    {lab:'Pass EPA / dropback',a:o(A,'pass'),h:o(H,'pass'),ra:o(A,'passRk'),rh:o(H,'passRk'),b:'hi',f:p3},
+    {lab:'Pass EPA allowed',a:d(A,'pass'),h:d(H,'pass'),ra:d(A,'passRk'),rh:d(H,'passRk'),b:'lo',f:p3},
+    {lab:'Rush EPA / carry',a:o(A,'rush'),h:o(H,'rush'),ra:o(A,'rushRk'),rh:o(H,'rushRk'),b:'hi',f:p3},
+    {lab:'Rush EPA allowed',a:d(A,'rush'),h:d(H,'rush'),ra:d(A,'rushRk'),rh:d(H,'rushRk'),b:'lo',f:p3},
+    {lab:'Success rate',a:o(A,'sr'),h:o(H,'sr'),b:'hi',f:pc},{lab:'Success rate allowed',a:d(A,'sr'),h:d(H,'sr'),b:'lo',f:pc},
+    {lab:'Explosive play rate',tip:'20+ pass, 10+ run',a:o(A,'expl'),h:o(H,'expl'),b:'hi',f:pc},
+    {lab:'3rd-down conversion',a:o(A,'d3'),h:o(H,'d3'),b:'hi',f:pc},{lab:'3rd down allowed',a:d(A,'d3'),h:d(H,'d3'),b:'lo',f:pc},
+    {lab:'Drives ending in a TD',a:o(A,'tdDrive'),h:o(H,'tdDrive'),b:'hi',f:pc},{lab:'TD drives allowed',a:d(A,'tdDrive'),h:d(H,'tdDrive'),b:'lo',f:pc},
+    {lab:'Sacks taken',tip:'per dropback',a:o(A,'sack'),h:o(H,'sack'),b:'lo',f:pc},{lab:'Sack rate (defense)',a:d(A,'sack'),h:d(H,'sack'),b:'hi',f:pc},
+    {lab:'Giveaways',tip:'per play',a:o(A,'to'),h:o(H,'to'),b:'lo',f:x=>x.toFixed(2)+'%'},{lab:'Takeaways',tip:'per play',a:d(A,'to'),h:d(H,'to'),b:'hi',f:x=>x.toFixed(2)+'%'}]);
+}
+function nba4HTML(g){
+  const D=loadSrc('nba4'); if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
+  const v=(t,k)=>t?t[k]:null, p1=x=>x.toFixed(1), sg=x=>(x>0?'+':'')+x.toFixed(1), pc=x=>x.toFixed(1)+'%';
+  return srcTable(g,'Four factors · NBA','https://github.com/sportsdataverse/hoopR-nba-data','hoopR / ESPN box scores',[
+    {lab:'Net rating',tip:'pts / 100 poss',a:v(A,'net'),h:v(H,'net'),ra:v(A,'netRk'),rh:v(H,'netRk'),b:'hi',f:sg},
+    {lab:'Net rating, last 10',a:v(A,'net10'),h:v(H,'net10'),ra:v(A,'net10Rk'),rh:v(H,'net10Rk'),b:'hi',f:sg},
+    {lab:'Offensive rating',a:v(A,'ortg'),h:v(H,'ortg'),ra:v(A,'ortgRk'),rh:v(H,'ortgRk'),b:'hi',f:p1},
+    {lab:'Defensive rating',tip:'allowed',a:v(A,'drtg'),h:v(H,'drtg'),ra:v(A,'drtgRk'),rh:v(H,'drtgRk'),b:'lo',f:p1},
+    {lab:'Pace',tip:'poss / game',a:v(A,'pace'),h:v(H,'pace'),f:p1},
+    {lab:'Effective FG%',a:v(A,'efg'),h:v(H,'efg'),b:'hi',f:pc},{lab:'Opp. effective FG%',a:v(A,'efgD'),h:v(H,'efgD'),b:'lo',f:pc},
+    {lab:'Turnover rate',a:v(A,'tov'),h:v(H,'tov'),b:'lo',f:pc},{lab:'Forced turnover rate',a:v(A,'tovD'),h:v(H,'tovD'),b:'hi',f:pc},
+    {lab:'Off. rebound rate',a:v(A,'orb'),h:v(H,'orb'),b:'hi',f:pc},{lab:'Opp. off. rebound rate',a:v(A,'orbD'),h:v(H,'orbD'),b:'lo',f:pc},
+    {lab:'Free throws per FGA',a:v(A,'ftr'),h:v(H,'ftr'),b:'hi',f:p1},{lab:'Opp. free throws per FGA',a:v(A,'ftrD'),h:v(H,'ftrD'),b:'lo',f:p1},
+    {lab:'3-point attempt rate',a:v(A,'p3a'),h:v(H,'p3a'),f:pc}]);
+}
+function srcHTML(g){ return S.league==='cbb'?torvikHTML(g):S.league==='nhl'?mpHTML(g):S.league==='cfb'?cfbdHTML(g):S.league==='nfl'?nflvHTML(g):S.league==='nba'?nba4HTML(g):''; }
 function detailTab(g,p,s,L,cur){
   const out=[];
   if(cur==='model'){

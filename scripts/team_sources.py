@@ -11,6 +11,10 @@
   cfbd       college FB     api.collegefootballdata.com (free key in the CFBD_API_KEY secret; 3 calls a run, once
                             a day) -> data/cfbd.json  (SP+, EPA per play, success rate, explosiveness, havoc,
                             points per scoring opportunity, field position), keyed by ESPN team id
+  nflverse   NFL            nflverse play-by-play (GitHub release, free) -> data/nflverse.json  (EPA per play, pass / rush EPA,
+                            success rate, explosive plays, 3rd down, sacks, turnovers, TD drives; offense and defense)
+  nba4       NBA            hoopR team box scores (GitHub, free) -> data/nba4.json  (offensive / defensive / net rating per
+                            100 possessions, pace, four factors, net rating over the last 10)
 Each source is independent: one failing keeps its old file and doesn't stop the others.
 Team names are matched to ESPN's team list; anything unmatched is printed so the alias table can be fixed.
 """
@@ -19,7 +23,7 @@ import sys, os, re, json, csv, io, time, difflib, unicodedata, datetime as dt, u
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 # T-Rank answers GitHub's servers with 403 Forbidden (Dec 14 2026 run), so it is off by default; run it by name
 # (`... team_sources.py . torvik`) if Bart Torvik allows it. College hoops goes to CollegeBasketballData instead (same key as CFBD).
-ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd'}
+ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd', 'nflverse', 'nba4'}
 DATA = os.path.join(ROOT, 'data')
 UA = 'Mozilla/5.0 (compatible; kfarris85-dashboard/1.0; +https://kfarris85.github.io/dashboard/)'
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -266,9 +270,96 @@ def cbbd():
     if len(teams) < 300: raise RuntimeError('too few CBBD teams matched; keeping the old file')
     write('cbbd.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'CollegeBasketballData.com', 'teams': teams})
 
+# ---------------------------------------------------------------- nflverse (NFL; Dec 14 2026: "add sources for the best team stats")
+NFLV_ESPN = {'LA': 'LAR', 'WAS': 'WSH'}
+
+def nflverse():
+    """EPA / success rate / explosive plays from nflverse play-by-play (free, on GitHub, updated nightly in season).
+    Garbage time left out the way most public EPA tables do it: 4th-quarter plays with win chance under 5% or over 95%."""
+    import pandas as pd, tempfile
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6)))
+    season = now.year if now.month >= 3 else now.year - 1
+    tmp = os.path.join(tempfile.gettempdir(), f'pbp_{season}.parquet')
+    req = urllib.request.Request(f'https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{season}.parquet', headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=180) as r, open(tmp, 'wb') as f: f.write(r.read())
+    cols = ['season_type', 'week', 'game_id', 'posteam', 'defteam', 'play_type', 'epa', 'success', 'pass', 'rush', 'yards_gained', 'wp', 'qtr',
+            'down', 'first_down', 'touchdown', 'sack', 'interception', 'fumble_lost', 'drive', 'fixed_drive_result']
+    P = pd.read_parquet(tmp, columns=cols)
+    P = P[(P.season_type == 'REG') & P.play_type.isin(['pass', 'run']) & P.epa.notna() & P.posteam.notna()]
+    P = P[~((P.qtr >= 4) & ((P.wp < .05) | (P.wp > .95)))]
+    P['expl'] = ((P['pass'] == 1) & (P.yards_gained >= 20)) | ((P['rush'] == 1) & (P.yards_gained >= 10))
+    P['to'] = (P.interception == 1) | (P.fumble_lost == 1)
+    espn = {t['abbr']: t['id'] for t in espn_teams('football/nfl')}
+    def side(g):
+        pa, ru, d3 = g[g['pass'] == 1], g[g['rush'] == 1], g[g.down == 3]
+        drives = g.groupby(['game_id', 'drive']).fixed_drive_result.first()
+        return {'plays': int(len(g)), 'epa': rnd(g.epa.mean(), 3), 'sr': rnd(100 * g.success.mean()),
+                'pass': rnd(pa.epa.mean(), 3), 'rush': rnd(ru.epa.mean(), 3), 'expl': rnd(100 * g.expl.mean()),
+                'd3': rnd(100 * ((d3.first_down == 1) | (d3.touchdown == 1)).mean()) if len(d3) else None,
+                'sack': rnd(100 * pa.sack.mean()) if len(pa) else None, 'to': rnd(100 * g.to.mean(), 2),
+                'tdDrive': rnd(100 * (drives == 'Touchdown').mean()) if len(drives) else None}
+    teams = {}
+    for ab in sorted(P.posteam.unique()):
+        tid = espn.get(NFLV_ESPN.get(ab, ab))
+        if not tid: print('nflverse unmatched', ab); continue
+        teams[tid] = {'abbr': NFLV_ESPN.get(ab, ab), 'gp': int(P[P.posteam == ab].game_id.nunique()),
+                      'off': side(P[P.posteam == ab]), 'def': side(P[P.defteam == ab])}
+    for k in teams: teams[k]['net'] = rnd(teams[k]['off']['epa'] - teams[k]['def']['epa'], 3)
+    for side_, key, hi in (('off', 'epa', True), ('def', 'epa', False), ('off', 'pass', True), ('def', 'pass', False), ('off', 'rush', True), ('def', 'rush', False)):
+        order = sorted(teams, key=lambda k: teams[k][side_][key] * (-1 if hi else 1))
+        for i, k in enumerate(order): teams[k][side_][key + 'Rk'] = i + 1
+    for i, k in enumerate(sorted(teams, key=lambda k: -teams[k]['net'])): teams[k]['netRk'] = i + 1
+    wk = int(P.week.max()) if len(P) else 0
+    print(f'nflverse {season}: {len(teams)} teams through week {wk}, {len(P)} plays')
+    if len(teams) < 32: raise RuntimeError('fewer than 32 NFL teams; keeping the old file')
+    write('nflverse.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'through_week': wk,
+                            'source': 'nflverse play-by-play', 'garbage': '4th-quarter plays at <5% or >95% win chance left out', 'teams': teams})
+
+# ---------------------------------------------------------------- NBA four factors (hoopR team box scores; Dec 14 2026)
+def nba4():
+    """Possession-based ratings and Dean Oliver's four factors from hoopR's ESPN team box scores (free, on GitHub,
+    updated daily). Regular season and NBA Cup games; All-Star and exhibitions are left out."""
+    import pandas as pd
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6)))
+    season = now.year + 1 if now.month >= 8 else now.year
+    req = urllib.request.Request(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/team_box/parquet/team_box_{season}.parquet', headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=120) as r: buf = io.BytesIO(r.read())
+    T = pd.read_parquet(buf)
+    T = T[T.season_type == 2]
+    ids = {t['id'] for t in espn_teams('basketball/nba')}
+    T = T[T.team_id.astype(str).isin(ids) & T.opponent_team_id.astype(str).isin(ids)].copy()
+    T['poss'] = T.field_goals_attempted - T.offensive_rebounds + T.total_turnovers + 0.44 * T.free_throws_attempted
+    O = T[['game_id', 'team_id', 'poss', 'team_score', 'field_goals_made', 'field_goals_attempted', 'three_point_field_goals_made',
+           'free_throws_made', 'free_throws_attempted', 'offensive_rebounds', 'defensive_rebounds', 'total_turnovers']].rename(
+        columns=lambda c: 'o_' + c if c not in ('game_id',) else c).rename(columns={'o_team_id': 'opponent_team_id'})
+    T = T.merge(O, on=['game_id', 'opponent_team_id'], how='inner')
+    T = T.sort_values('game_date')
+    def agg(g):
+        s = g.sum(numeric_only=True)
+        poss = (s.poss + s.o_poss) / 2
+        ortg, drtg = 100 * s.team_score / poss, 100 * s.o_team_score / poss
+        return {'gp': int(len(g)), 'ortg': rnd(ortg), 'drtg': rnd(drtg), 'net': rnd(ortg - drtg), 'pace': rnd(poss / len(g)),
+                'efg': rnd(100 * (s.field_goals_made + .5 * s.three_point_field_goals_made) / s.field_goals_attempted),
+                'efgD': rnd(100 * (s.o_field_goals_made + .5 * s.o_three_point_field_goals_made) / s.o_field_goals_attempted),
+                'tov': rnd(100 * s.total_turnovers / s.poss), 'tovD': rnd(100 * s.o_total_turnovers / s.o_poss),
+                'orb': rnd(100 * s.offensive_rebounds / (s.offensive_rebounds + s.o_defensive_rebounds)),
+                'orbD': rnd(100 * s.o_offensive_rebounds / (s.o_offensive_rebounds + s.defensive_rebounds)),
+                'ftr': rnd(100 * s.free_throws_made / s.field_goals_attempted), 'ftrD': rnd(100 * s.o_free_throws_made / s.o_field_goals_attempted),
+                'p3a': rnd(100 * s.three_point_field_goals_attempted / s.field_goals_attempted)}
+    teams = {}
+    for tid, g in T.groupby('team_id'):
+        t = agg(g); t['abbr'] = g.team_abbreviation.iloc[-1]
+        l10 = agg(g.tail(10)); t['net10'] = l10['net']
+        teams[str(tid)] = t
+    for key, hi in (('ortg', True), ('drtg', False), ('net', True), ('net10', True)):
+        for i, k in enumerate(sorted(teams, key=lambda k: teams[k][key] * (-1 if hi else 1))): teams[k][key + 'Rk'] = i + 1
+    print(f'nba four factors {season}: {len(teams)} teams, {T.game_id.nunique()} games')
+    if len(teams) < 30: raise RuntimeError('fewer than 30 NBA teams; keeping the old file')
+    write('nba4.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'hoopR (ESPN box scores)', 'teams': teams})
+
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True); bad = []
-    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd)):
+    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd), ('nflverse', nflverse), ('nba4', nba4)):
         if name not in ONLY: continue
         try: fn()
         except Exception as e: bad.append(name); print(f'{name} FAILED: {type(e).__name__}: {e}')

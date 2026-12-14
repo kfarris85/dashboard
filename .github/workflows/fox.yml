@@ -5,6 +5,8 @@ name: Team Stats Sources
 #   scripts/team_sources.py   T-Rank (college hoops)                  -> data/torvik.json
 #                             MoneyPuck (NHL)                         -> data/moneypuck.json
 #                             CollegeFootballData (college FB, once a day, needs the CFBD_API_KEY secret) -> data/cfbd.json
+#                             nflverse play-by-play EPA (NFL)         -> data/nflverse.json   (Dec 14 2026)
+#                             hoopR four factors + ratings (NBA)      -> data/nba4.json
 # Each step is independent; a failed one keeps its old file.
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
@@ -31,7 +33,9 @@ jobs:
         id: fox
         continue-on-error: true
         run: python3 -I scripts/fox_stats.py .
-      - name: T-Rank, MoneyPuck, CollegeFootballData
+      - name: Install pandas + pyarrow (nflverse and NBA files are parquet)
+        run: pip install -q pandas pyarrow
+      - name: T-Rank, MoneyPuck, CollegeFootballData, nflverse, NBA four factors
         id: src
         continue-on-error: true
         env:
@@ -42,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in data/fox_stats.json data/torvik.json data/moneypuck.json data/cfbd.json data/cbbd.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/fox_stats.json data/torvik.json data/moneypuck.json data/cfbd.json data/cbbd.json data/nflverse.json data/nba4.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Team stats sources ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
