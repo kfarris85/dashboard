@@ -392,3 +392,10 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Motion: totals and today roll on change, rows glide on reorder, strip squares pop in.
 - Home's My Multiview now uses the same live rows as the Multiview tab (tap to expand the full card on Home).
 - sw cache gc-v1155.
+
+## 2026-12-14 nx32 — Fox Sports as a second team-stats source
+- New job: scripts/fox_stats.py (workflow fox.yml, started by the Dashboard Clock at 6:41 AM, 10:41 AM, 2:41 PM, 5:41 PM CT). Reads Fox Sports' public game pages for the next 3 days (NFL, college FB, NBA, college BB, NHL) and keeps the pre-game team stats panel -> data/fox_stats.json. Server-rendered HTML only, no API keys, 1.2 s between pages. First run: 68 games (NBA 26, NHL 20, CBB 18, CFB 3, NFL 1).
+- Game details → Game tab (upcoming games): "Season stats · Fox Sports" table next to ESPN, ✓ where the two agree, ESPN's number shown where they don't, plus Fox's standing line (NBA/NHL/CBB) and a link to the Fox game page.
+- NFL/CFB passing yards differ on purpose: Fox is net of sack yards (the NFL's official team figure), ESPN's pre-game number is gross. Shown as "ESPN 222.6 gross", not counted as a disagreement. NBA turnovers matched as ESPN total minus team turnovers (Fox counts player turnovers).
+- PIT @ JAX check: points, rush yards, points allowed and rush yards allowed all match; only passing yards differ (sacks).
+- sw cache gc-v1156.

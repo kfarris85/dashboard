@@ -835,6 +835,13 @@ span.mo-flip,b.mo-flip,em.mo-flip{display:inline-block}
 .pg2-fe .pg2-sc{width:14px;height:14px}
 .pg2-note{margin:8px 2px 0;font-size:11.5px;color:var(--muted)}
 .pg2-none h2{margin:0 0 10px;font:700 17px var(--f-display)}.pg2-cal{display:grid;gap:8px}.pg2-cal div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.pg2-cal span{color:var(--muted)}
+.fx h4 a{font-weight:500;font-size:11.5px;margin-left:6px;color:var(--muted)}
+.fx-t{width:100%;border-collapse:collapse;font-size:12.5px}.fx-t th,.fx-t td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+.fx-t th:first-child{text-align:left;font-weight:500;color:var(--muted)}.fx-t thead th{font:700 11px var(--f-body,system-ui);color:var(--muted);text-align:right}
+.fx-t small{font-size:10.5px;opacity:.8}.fx-t td b{font-size:13px}
+.fx-ok{color:var(--good);font-size:11px}.fx-def{color:var(--muted);font-size:10.5px}.fx-no{color:var(--warn,#f59e0b);font-size:10.5px}
+.fx-st td{font-size:11px;color:var(--muted)}
+.fx-chk{margin:6px 0 0;font-size:11.5px;color:var(--muted)}.fx-chk b{font-size:11.5px}
 /* Dec 13 2026: scoreboard ticker (nx23: HD — crisp type, no dot mask or glow, per Kyle) */
 .nx-tg{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 13.5px var(--f-body);cursor:pointer}.nx-tg .ms{font:700 11px var(--f-mono);color:var(--muted)}.nx-tg[aria-pressed="true"] .ms{color:var(--good)}
 .tick.led{background:#07090c;border-top:1px solid #1b2028;border-bottom:1px solid #000;margin-bottom:0;-webkit-mask-image:none;mask-image:none}
@@ -1828,7 +1835,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-13-nx31';
+const BUILD='2026-12-14-nx32';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -2984,6 +2991,55 @@ function sbPropsHTML(g){
   const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book&&r.price!=null?`${esc(r.book)} ${am(r.price)}`:r.book?`${esc(r.book)} line · live, no price`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
   return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}?game=${encodeURIComponent(S.league+'|'+g.id)}#board" target="_blank" rel="noopener">All props for this game on the Streak Board ↗</a></div>`;
 }
+/* Dec 14 2026 (Kyle): Fox Sports as a second source for pre-game team stats (data/fox_stats.json, built on GitHub
+   by scripts/fox_stats.py from Fox's public game pages). Shown next to ESPN's season numbers with a check mark
+   when the two agree and a flag when they don't. Fox's NFL passing yards are net of sack yards (the league's
+   official team figure); ESPN's pre-game passing yards are before sacks, so those two rows differ by design. */
+S.fox={data:null,at:0,busy:false};
+async function loadFox(){ const c=S.fox; if(c.busy||Date.now()-c.at<6e5) return; c.busy=true;
+  try{ const d=await getJSON('data/fox_stats.json?t='+Math.floor(Date.now()/6e5)); if(d&&d.games){ c.data=d; S.open.forEach(id=>repaint(id)); } }catch(e){}
+  c.at=Date.now(); c.busy=false; }
+const foxSlug=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.'&]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function foxFind(lg,g){
+  const D=S.fox.data; if(!D) return null;
+  const a=foxSlug(g.away.full), h=foxSlug(g.home.full), A=String(g.away.abbr||'').toUpperCase(), H=String(g.home.abbr||'').toUpperCase();
+  const near=x=>{ const d=new Date(x.date+'T12:00:00'); return Math.abs(d-g.date)<2.2*864e5; };
+  for(const x of D.games){ if(x.lg!==lg||!near(x)) continue;
+    const ia=a?x.slug.indexOf(a):-1, ih=h?x.slug.indexOf(h):-1;
+    if(ia>=0&&ih>=0&&ia!==ih) return {x,flip:ia>ih};
+    const T=(x.teams||[]).map(t=>String(t).toUpperCase());
+    if(T.length===2&&T.includes(A)&&T.includes(H)&&A!==H) return {x,flip:T[0]===H}; }
+  return null;
+}
+const FOX_ESPN={
+  nfl:{'PTS/G':'totalPointsPerGame','PASS YARDS':'passingYardsPerGame','RUSH YARDS':'rushingYardsPerGame','OPP PTS/G':'totalPointsPerGameAllowed','OPP PASS YARDS':'passingYardsPerGameAllowed','OPP RUSH YARDS':'rushingYardsPerGameAllowed'},
+  nba:{'PPG':'avgPoints','RPG':'avgRebounds','APG':'avgAssists','TPG':'avgTotalTurnovers-avgTeamTurnovers','PPG Allowed':'avgPointsAgainst'},
+  nhl:{'GPG':'avgGoals','SPG':'avgShots','GAA':'avgGoalsAgainst'}
+};
+FOX_ESPN.cfb=FOX_ESPN.nfl; FOX_ESPN.cbb=FOX_ESPN.nba;
+const FOX_LAB={'PTS/G':'Points / game','PASS YARDS':'Pass yards / game','RUSH YARDS':'Rush yards / game','OPP PTS/G':'Points allowed / game','OPP PASS YARDS':'Pass yards allowed','OPP RUSH YARDS':'Rush yards allowed',
+  'PPG':'Points / game','RPG':'Rebounds / game','APG':'Assists / game','TPG':'Turnovers / game','PPG Allowed':'Points allowed / game','GPG':'Goals / game','SPG':'Shots / game','SV':'Saves','A':'Assists / game','GAA':'Goals against avg'};
+function foxStatsHTML(g,s){
+  if(!['nfl','cfb','nba','cbb','nhl'].includes(S.league)) return '';
+  loadFox(); const f=foxFind(S.league,g); if(!f) return '';
+  const x=f.x, M=FOX_ESPN[S.league]||{};
+  const es={a:{},h:{}};
+  if(s&&s.stats&&s.stats.length===2){ for(const t of s.stats){ const side=String(t.id)===String(g.away.id)||t.abbr===g.away.abbr?'a':'h'; for(const st of t.stats) es[side][st.k]=st.v; } }
+  const n=v=>{ const z=parseFloat(String(v).replace(/,/g,'')); return isNaN(z)?null:z; };
+  const same=(p,q)=>{ const a=n(p), b=n(q); if(a==null||b==null) return null; return Math.abs(a-b)<=Math.max(0.06,Math.abs(b)*0.006); };
+  let agree=0, diff=0;
+  const ev=(side,k)=>{ if(!k) return null; if(k.includes('-')){ const [p,q]=k.split('-'), A=n(es[side][p]), B=n(es[side][q]); return A==null||B==null?null:(A-B).toFixed(1); } return es[side][k]??null; };
+  const byDef=lab=>(S.league==='nfl'||S.league==='cfb')&&/PASS YARDS/.test(lab);   // Fox net of sacks, ESPN gross: different on purpose
+  let defn=0;
+  const rows=x.stats.map(([lab,l,r])=>{ const fa=f.flip?r:l, fh=f.flip?l:r, k=M[lab], ea=ev('a',k), eh=ev('h',k), dz=byDef(lab);
+    const ca=ea!=null?same(ea,fa):null, ch=eh!=null?same(eh,fh):null;
+    if(!dz) [ca,ch].forEach(c=>{ if(c===true) agree++; else if(c===false) diff++; }); else if(ea!=null||eh!=null) defn++;
+    const cell=(fv,ev,c)=>`<td><b class="mono">${esc(fv)}</b>${ev!=null?` <span class="fx-${dz&&!c?'def':c?'ok':'no'}" title="ESPN ${esc(ev)}">${c?'✓':'ESPN '+esc(ev)+(dz?' gross':'')}</span>`:''}</td>`;
+    return `<tr><th>${esc(FOX_LAB[lab]||lab)}${/PASS YARDS/.test(lab)&&(S.league==='nfl'||S.league==='cfb')?' <small>(net of sacks)</small>':''}</th>${cell(fa,ea,ca)}${cell(fh,eh,ch)}</tr>`; }).join('');
+  const st=x.standing&&x.standing.length===2?`<tr class="fx-st"><th>Standing</th><td>${esc(f.flip?x.standing[1]:x.standing[0])}</td><td>${esc(f.flip?x.standing[0]:x.standing[1])}</td></tr>`:'';
+  const chk=agree+diff+defn?`<p class="fx-chk">${diff?`<b class="fx-no">${diff} number${diff===1?' differs':'s differ'} from ESPN</b>`:'<b class="fx-ok">✓ ESPN and Fox agree</b>'}${agree?` · ${agree} match${agree===1?'es':''}`:''}${defn?'. Passing yards: Fox takes sack yards out (the NFL’s official team number), ESPN’s pre-game number doesn’t, so those rows differ on purpose.':''}</p>`:'';
+  return `<div class="fx"><h4>Season stats · Fox Sports <a href="${esc(x.url)}" target="_blank" rel="noopener">game page ↗</a></h4><table class="fx-t"><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${rows}${st}</tbody></table>${chk}</div>`;
+}
 function detailTab(g,p,s,L,cur){
   const out=[];
   if(cur==='model'){
@@ -2995,7 +3051,7 @@ function detailTab(g,p,s,L,cur){
   if(!s) return ['<div class="sk">Loading game detail…</div>'];
   if(cur==='game'){
     if(s.wp&&s.wp.length>1) out.push(`<div><h4>Win probability · ${esc(g.home.abbr)} (home)</h4>${spark(s.wp)}</div>`);
-    out.push(statsVisHTML(g,s,L)); out.push(rankHTML(g)); out.push(h2hHTML(g));
+    out.push(statsVisHTML(g,s,L)); if(g.state==='pre') out.push(foxStatsHTML(g,s)); out.push(rankHTML(g)); out.push(h2hHTML(g));
     return out;
   }
   if(cur==='inj'){
