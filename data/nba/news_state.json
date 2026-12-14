@@ -69,7 +69,7 @@
   "PHX|Luke Kennard": "Out",
   "PHX|Khaman Maluach": "Day-To-Day",
   "PHX|Mark Williams": "Out",
-  "TOR|Collin Murray-Boyles": "Day-To-Day",
+  "TOR|Collin Murray-Boyles": "Out",
   "TOR|RJ Barrett": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Jaren Jackson Jr.": "Out",
@@ -181,6 +181,13 @@
   "WSH|Jamir Watkins": "27",
   "SA|Luke Kornet": "24"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797288555,
+ "triggers": [
+  {
+   "at": "16:49",
+   "why": [
+    "TOR Collin Murray-Boyles (25 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
