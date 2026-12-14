@@ -53,7 +53,6 @@
   "NO|Karlo Matkovic": "Out",
   "NY|Miles McBride": "Out",
   "NY|Andre Drummond": "Day-To-Day",
-  "NY|Jalen Brunson": "Day-To-Day",
   "NY|Jordan Clarkson": "Out",
   "ORL|Franz Wagner": "Out",
   "ORL|Izaiyah Nelson": "Out",
@@ -61,7 +60,6 @@
   "ORL|Jonathan Isaac": "Out",
   "ORL|Paolo Banchero": "Out",
   "PHI|Jaylen Brown": "Out",
-  "PHI|Joel Embiid": "Day-To-Day",
   "PHI|Dean Wade": "Out",
   "PHI|Ariel Hukporti": "Out",
   "PHX|Luke Kennard": "Out",
@@ -178,7 +176,7 @@
   "WSH|Jamir Watkins": "27",
   "SA|Luke Kornet": "24"
  },
- "last_trigger": 1797290352,
+ "last_trigger": 1797292153,
  "triggers": [
   {
    "at": "16:49",
@@ -191,9 +189,14 @@
    "why": [
     "DAL Kyrie Irving (32 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "17:49",
+   "why": [
+    "NY Jalen Brunson (36 mpg): Day-To-Day -> off the list",
+    "PHI Joel Embiid (32 mpg): Day-To-Day -> off the list",
+    "WSH Kyshawn George (35 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "WSH Kyshawn George (35 mpg): Day-To-Day -> off the list"
  ]
 }
