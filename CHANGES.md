@@ -435,3 +435,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-14 nx36 — drive chart newest first
 - Arena drive chart lists the current / most recent drive on top. sw cache gc-v1160.
+
+## 2026-12-14 nx37 — floating Back removed
+- Back button stays in the header only; no floating pill on scroll. sw cache gc-v1161.
