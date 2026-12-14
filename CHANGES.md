@@ -1,3 +1,10 @@
+# Fewer boxes in the Game tab + UFC and golf stats (Dec 14, 2026)
+
+- **ESPN + Fox combined:** the separate Fox Sports table is gone. Both sites print the same official numbers, so averaging them adds nothing; Fox is now a one-line check under ESPN's Team stats ("✓ Fox Sports agrees on all N numbers", or the numbers that differ).
+- **Advanced tables fold up:** EPA / four factors / expected goals / SP+ tables show their title and headline row (for example "Net rating: BOS +8.7 · NYK +5.1"); tap to open the full table. Stays open once opened.
+- **UFC:** tale of the tape adds strikes absorbed per minute, strike differential, striking defense and takedown defense from UFCStats.com (raw career numbers). data/ufcstats.json.
+- **PGA:** an opened player row shows ESPN season stats: scoring average, birdies per round, driving distance and accuracy, greens in regulation, putts per GIR, sand saves, events / cuts / top 10s / wins, with tour ranks. data/pga_stats.json.
+
 # MLS expected goals (Dec 14, 2026)
 
 MLS game details → Game tab now has an expected-goals table from American Soccer Analysis (free public API): xG difference, xG for and against per game (with ranks), goals and shots per game, shot share, goals minus xG (running hot or cold), and points vs. expected points. Regular season; in the offseason it shows the finished season. data/asa_mls.json, built by scripts/team_sources.py in the Team Stats Sources job.

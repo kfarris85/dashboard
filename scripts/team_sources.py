@@ -20,12 +20,12 @@
 Each source is independent: one failing keeps its old file and doesn't stop the others.
 Team names are matched to ESPN's team list; anything unmatched is printed so the alias table can be fixed.
 """
-import sys, os, re, json, csv, io, time, difflib, unicodedata, datetime as dt, urllib.request
+import sys, os, re, json, csv, io, time, difflib, unicodedata, datetime as dt, urllib.request, urllib.parse
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 # T-Rank answers GitHub's servers with 403 Forbidden (Dec 14 2026 run), so it is off by default; run it by name
 # (`... team_sources.py . torvik`) if Bart Torvik allows it. College hoops goes to CollegeBasketballData instead (same key as CFBD).
-ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd', 'nflverse', 'nba4', 'mls'}
+ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd', 'nflverse', 'nba4', 'mls', 'ufcstats', 'pgastats'}
 DATA = os.path.join(ROOT, 'data')
 UA = 'Mozilla/5.0 (compatible; kfarris85-dashboard/1.0; +https://kfarris85.github.io/dashboard/)'
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -407,9 +407,108 @@ def mls():
     write('asa_mls.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'American Soccer Analysis',
                            'stage': 'Regular Season', 'teams': teams})
 
+# ---------------------------------------------------------------- UFCStats (UFC fighters; Dec 14 2026: "UFC defensive stats")
+def ufcstats():
+    """Career strike / grappling numbers from UFCStats.com (the UFC's official stats site) for every fighter on the
+    upcoming cards in data/ufc.json, keyed by ESPN athlete id: SLpM, SApM, striking accuracy and defense, takedowns,
+    takedown accuracy and defense, submission attempts. These are raw career numbers (ESPN's on the cards are shrunk)."""
+    path = os.path.join(DATA, 'ufcstats.json')
+    U = json.load(open(os.path.join(DATA, 'ufc.json')))
+    want = {}
+    for ev in U.get('events', []):
+        for f in ev.get('fights', []):
+            if f.get('state') == 'post': continue
+            for k in ('a', 'b'):
+                x = f.get(k) or {}
+                if x.get('id') and x.get('name'): want[str(x['id'])] = x['name']
+    try: old = json.load(open(path))
+    except Exception: old = {}
+    if want and set(want) <= set(old.get('fighters', {})) and old.get('updated') and \
+            (NOW - dt.datetime.fromisoformat(old['updated'])).total_seconds() < 6 * 3600 and os.environ.get('FORCE') != '1':
+        print('ufcstats: same fighters, updated in the last 6 hours; skipped'); return
+    BASE = 'https://www.ufcstats.com'
+    links = {}   # normalized name -> fighter-details url, from the upcoming events' pages
+    up = get(f'{BASE}/statistics/events/upcoming')
+    evs = list(dict.fromkeys(re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/event-details/[0-9a-f]+)"', up)))[:4]
+    for u in evs:
+        h = get(u); time.sleep(1)
+        for href, nm in re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/fighter-details/[0-9a-f]+)"[^>]*>\s*([^<]+?)\s*<', h):
+            links.setdefault(norm(nm), href)
+    def lookup(name):
+        k = norm(name)
+        if k in links: return links[k]
+        parts = name.split()
+        q = urllib.parse.quote(parts[-1] if parts else name)   # not on the event pages: the site search, full-name match only
+        try:
+            h = get(f'{BASE}/statistics/fighters/search?query={q}'); time.sleep(1)
+        except Exception: return None
+        rows = re.findall(r'<tr class="b-statistics__table-row">(.*?)</tr>', h, re.S)
+        for r in rows:
+            a = re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/fighter-details/[0-9a-f]+)"[^>]*>\s*([^<]*?)\s*<', r)
+            if len(a) >= 2 and norm(a[0][1] + a[1][1]) == k: return a[0][0]
+        return None
+    lab = {'SLpM': 'slpm', 'Str. Acc.': 'acc', 'SApM': 'sapm', 'Str. Def': 'sdef', 'TD Avg.': 'td', 'TD Acc.': 'tdacc', 'TD Def.': 'tddef', 'Sub. Avg.': 'sub'}
+    out, miss = {}, []
+    for aid, name in want.items():
+        u = lookup(name)
+        if not u: miss.append(name); continue
+        try: h = get(u); time.sleep(1)
+        except Exception as e: miss.append(name + ' (page)'); continue
+        st = {}
+        for t, v in re.findall(r'<i class="b-list__box-item-title[^"]*">\s*([^<:]+?):?\s*</i>\s*([^<]+?)\s*</li>', h):
+            t = t.strip().rstrip(':')
+            if t in lab:
+                st[lab[t]] = num(v.replace('%', '').strip())
+        if not st: miss.append(name + ' (no stats)'); continue
+        if st.get('slpm') is not None and st.get('sapm') is not None: st['diff'] = rnd(st['slpm'] - st['sapm'], 2)
+        st['url'] = u
+        out[aid] = st
+    print(f'ufcstats: {len(want)} fighters on upcoming cards, found {len(out)}, missing {len(miss)}', miss[:20])
+    if want and len(out) < 0.5 * len(want): raise RuntimeError('found fewer than half the fighters; keeping the old file')
+    write('ufcstats.json', {'updated': NOW.isoformat(timespec='seconds'), 'source': 'UFCStats.com', 'fighters': out})
+
+# ---------------------------------------------------------------- ESPN golf season stats (PGA field; Dec 14 2026)
+def pgastats():
+    """Season stats from ESPN's golf API for everyone in this week's field (data/pga/odds.json): driving distance and
+    accuracy, greens in regulation, putts per GIR, sand saves, birdies per round, scoring average (with tour ranks)."""
+    from concurrent.futures import ThreadPoolExecutor
+    path = os.path.join(DATA, 'pga_stats.json')
+    O = json.load(open(os.path.join(DATA, 'pga', 'odds.json')))
+    ids = list((O.get('players') or {}).keys())
+    try: old = json.load(open(path))
+    except Exception: old = {}
+    if old.get('event_id') == O.get('event_id') and old.get('updated') and \
+            (NOW - dt.datetime.fromisoformat(old['updated'])).total_seconds() < 20 * 3600 and os.environ.get('FORCE') != '1':
+        print('pga stats: same event, updated in the last 20 hours; skipped'); return
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6)))
+    keys = {'yardsPerDrive': 'dist', 'driveAccuracyPct': 'fwy', 'greensInRegPct': 'gir', 'puttsGirAvg': 'pgir', 'savePct': 'sand',
+            'birdiesPerRound': 'bird', 'scoringAverage': 'avg', 'adjustedScoringAverage': 'adj', 'tournamentsPlayed': 'ev',
+            'cutsMade': 'cuts', 'topTenFinishes': 'top10', 'wins': 'wins'}
+    def one(aid):
+        for yr in (now.year + 1, now.year, now.year - 1):
+            try: j = json.loads(get(f'https://sports.core.api.espn.com/v2/sports/golf/leagues/pga/seasons/{yr}/types/2/athletes/{aid}/statistics', tries=2))
+            except Exception: continue
+            st = {}
+            for c in ((j.get('splits') or {}).get('categories') or []):
+                for x in c.get('stats') or []:
+                    k = keys.get(x.get('name'))
+                    if k and x.get('value') is not None:
+                        st[k] = rnd(x['value'], 3 if k == 'pgir' else 1)
+                        if x.get('rank'): st[k + 'Rk'] = x['rank']
+            if st.get('ev'): st['season'] = yr; return aid, st
+        return aid, None
+    out = {}
+    with ThreadPoolExecutor(6) as ex:
+        for aid, st in ex.map(one, ids):
+            if st: out[aid] = st
+    print(f"pga stats {O.get('event')}: field {len(ids)}, with ESPN season stats {len(out)}")
+    if ids and len(out) < 0.3 * len(ids): raise RuntimeError('too few players with stats; keeping the old file')
+    write('pga_stats.json', {'updated': NOW.isoformat(timespec='seconds'), 'event_id': O.get('event_id'), 'event': O.get('event'),
+                             'source': 'ESPN', 'players': out})
+
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True); bad = []
-    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd), ('nflverse', nflverse), ('nba4', nba4), ('mls', mls)):
+    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd), ('nflverse', nflverse), ('nba4', nba4), ('mls', mls), ('ufcstats', ufcstats), ('pgastats', pgastats)):
         if name not in ONLY: continue
         try: fn()
         except Exception as e: bad.append(name); print(f'{name} FAILED: {type(e).__name__}: {e}')
