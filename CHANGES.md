@@ -1,6 +1,6 @@
 # Model tests: MoneyPuck xG for the NHL, SP+ / CBBD in the blend test (Dec 14, 2026)
 
-- **NHL backtest (report only):** scripts/nhl_mp_bt.py, started by hand from the "NHL MoneyPuck xG Backtest" workflow. It runs the same walk-forward as the Dec 12 xG test with MoneyPuck's expected goals (plain, score/venue-adjusted, flurry-adjusted) in place of fastRhockey's. A source only replaces fastR if it has lower holdout log loss overall and in 2 of 3 seasons. data/nhl/mp_xg_backtest.json.
+- **NHL backtest (report only):** scripts/nhl_mp_bt.py, started by hand from the "NHL MoneyPuck xG Backtest" workflow. It runs the same walk-forward as the Dec 12 xG test with MoneyPuck's expected goals (plain, score/venue-adjusted, flurry-adjusted) in place of fastRhockey's. A source only replaces fastR if it has lower holdout log loss overall and in 2 of 3 seasons. data/nhl/mp_xg_backtest.json. **Result (Dec 14): keep fastR.** Holdout log loss fastR 0.6722, MoneyPuck 0.6743, score/venue-adjusted 0.6751, flurry-adjusted 0.6744; fastR was better in all 3 seasons. Tested and rejected.
 - **Blend test (Second Opinion job):** college football picks now also log SP+ (CollegeFootballData) and college hoops picks the CBBD adjusted rating, turned into a pregame win %. data/bpi/summary.json "blend" → "rating" scores market / model / ESPN / rating / model+rating / model+ESPN+rating per league. Read it at 300+ games.
 
 # Fewer boxes in the Game tab + UFC and golf stats (Dec 14, 2026)
