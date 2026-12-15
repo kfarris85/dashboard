@@ -27,11 +27,6 @@
   "WSH|Tristan Vukcevic": "Out",
   "WSH|Justin Champagnie": "Out",
   "WSH|Jamir Watkins": "Out",
-  "ATL|Jalen Johnson": "Out",
-  "ATL|Mouhamed Gueye": "Out",
-  "ATL|Asa Newell": "Out",
-  "ATL|CJ McCollum": "Out",
-  "ATL|Henri Veesaar": "Out",
   "CHI|Leonard Miller": "Out",
   "CHI|Caleb Wilson": "Out",
   "DAL|Kyrie Irving": "Out",
@@ -42,10 +37,6 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
-  "HOU|Alperen Sengun": "Out",
-  "HOU|Fred VanVleet": "Out",
-  "LAL|Bronny James": "Out",
-  "LAL|Luka Doncic": "Out",
   "MEM|Karim Lopez": "Out",
   "MEM|Ty Jerome": "Out",
   "MEM|Cameron Boozer": "Out",
@@ -54,6 +45,15 @@
   "MIL|Kyle Kuzma": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
   "MIL|Myles Turner": "Out",
+  "ATL|Jalen Johnson": "Out",
+  "ATL|Mouhamed Gueye": "Out",
+  "ATL|Asa Newell": "Out",
+  "ATL|CJ McCollum": "Out",
+  "ATL|Henri Veesaar": "Out",
+  "HOU|Alperen Sengun": "Out",
+  "HOU|Fred VanVleet": "Out",
+  "LAL|Bronny James": "Out",
+  "LAL|Luka Doncic": "Out",
   "MIN|Jaylen Clark": "Out",
   "MIN|Terrence Shannon Jr.": "Out",
   "MIN|Donte DiVincenzo": "Out",
@@ -64,7 +64,6 @@
   "NY|Jordan Clarkson": "Out",
   "PHX|Luke Kennard": "Out",
   "PHX|Koa Peat": "Out",
-  "PHX|Khaman Maluach": "Day-To-Day",
   "PHX|Mark Williams": "Out",
   "UTAH|Jaren Jackson Jr.": "Out",
   "UTAH|Josh Green": "Out"
@@ -172,7 +171,7 @@
   "SA|Luke Kornet": "24",
   "PHX|Koa Peat": "21"
  },
- "last_trigger": 1797294855,
+ "last_trigger": 1797296655,
  "triggers": [
   {
    "at": "16:49",
@@ -200,10 +199,14 @@
     "ATL Luguentz Dort (24 mpg): Out -> off the list",
     "GS Draymond Green (25 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "19:04",
+   "why": [
+    "HOU Alperen Sengun (32 mpg): Day-To-Day -> Out",
+    "MIN LaMelo Ball (30 mpg): Out -> off the list",
+    "PHX Khaman Maluach (21 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "HOU Alperen Sengun (32 mpg): Day-To-Day -> Out",
-  "MIN LaMelo Ball (30 mpg): Out -> off the list"
  ]
 }
