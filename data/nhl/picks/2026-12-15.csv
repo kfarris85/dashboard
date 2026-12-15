@@ -1,12 +1,12 @@
 Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
-401892931,2026-12-15,6:00 PM,FLA,BOS,3.31,3.17,FLA,52,Toss-up,-115,-105,51,,FLA -1.5,BOS +1.5,68,6.48,6.5,Under,47,power #23 vs #11; model goals 3.3–3.2; road team
-401892932,2026-12-15,6:00 PM,CGY,BUF,2.75,3.76,BUF,67,Strong,136,-162,59,,BUF -1.5,CGY +1.5,55,6.51,6.5,Under,48,power #15 vs #30; model goals 2.8–3.8; home ice
+401892931,2026-12-15,6:00 PM,FLA,BOS,3.31,3.17,FLA,52,Toss-up,-120,100,52,,FLA -1.5,BOS +1.5,68,6.48,6.5,Under,47,power #23 vs #11; model goals 3.3–3.2; road team
+401892932,2026-12-15,6:00 PM,CGY,BUF,2.75,3.76,BUF,67,Strong,130,-155,58,,BUF -1.5,CGY +1.5,55,6.51,6.5,Under,48,power #15 vs #30; model goals 2.8–3.8; home ice
 401892934,2026-12-15,6:00 PM,NYR,NJ,2.68,3.68,NJ,67,Strong,195,-238,68,★,NJ -1.5,NYR +1.5,55,6.36,6.5,Under,45,power #3 vs #24; model goals 2.7–3.7; home ice
-401892935,2026-12-15,6:00 PM,TB,PIT,3.24,3.07,TB,53,Toss-up,-130,110,54,,TB -1.5,PIT +1.5,68,6.31,6.5,Under,44,power #14 vs #6; model goals 3.2–3.1; road team
+401892935,2026-12-15,6:00 PM,TB,PIT,3.24,3.07,TB,53,Toss-up,-142,120,56,,TB -1.5,PIT +1.5,68,6.31,5.5,Over,60,power #14 vs #6; model goals 3.2–3.1; road team
 401892936,2026-12-15,6:00 PM,CAR,CBJ,3.82,2.67,CAR,69,Strong,-265,215,70,★,CAR -1.5,CBJ +1.5,53,6.48,6.5,Under,47,power #20 vs #1; model goals 3.8–2.7; road team
-401892933,2026-12-15,6:30 PM,LA,DET,2.87,2.94,DET,51,Toss-up,-108,-112,50,,DET -1.5,LA +1.5,70,5.81,5.5,Over,52,power #19 vs #16; model goals 2.9–2.9; home ice
-401892937,2026-12-15,7:00 PM,WPG,STL,3.05,3.31,STL,55,Lean,110,-130,54,,STL -1.5,WPG +1.5,66,6.36,6.5,Under,45,power #21 vs #25; model goals 3.1–3.3; home ice
+401892933,2026-12-15,6:30 PM,LA,DET,2.87,2.94,DET,51,Toss-up,-108,-112,50,,DET -1.5,LA +1.5,70,5.81,6.5,Under,36,power #19 vs #16; model goals 2.9–2.9; home ice
+401892937,2026-12-15,7:00 PM,WPG,STL,3.05,3.31,STL,55,Lean,-105,-115,51,,STL -1.5,WPG +1.5,66,6.36,6.5,Under,45,power #21 vs #25; model goals 3.1–3.3; home ice
 401892938,2026-12-15,7:00 PM,SEA,NSH,2.68,3.52,NSH,65,Strong,180,-218,66,★,NSH -1.5,SEA +1.5,58,6.2,6.5,Under,43,power #18 vs #29; model goals 2.7–3.5; home ice
 401892939,2026-12-15,7:00 PM,TOR,MIN,2.64,3.51,MIN,65,Strong,160,-192,63,★,MIN -1.5,TOR +1.5,57,6.15,5.5,Over,58,power #9 vs #27; model goals 2.6–3.5; home ice
-401892940,2026-12-15,8:00 PM,NYI,UTA,2.85,3.63,UTA,63,Solid,105,-125,53,,UTA -1.5,NYI +1.5,59,6.48,6.5,Under,47,power #8 vs #26; model goals 2.8–3.6; home ice
+401892940,2026-12-15,8:00 PM,NYI,UTA,2.85,3.63,UTA,63,Solid,-105,-115,51,,UTA -1.5,NYI +1.5,59,6.48,6.5,Under,47,power #8 vs #26; model goals 2.8–3.6; home ice
 401892941,2026-12-15,8:30 PM,WSH,DAL,3.05,3.22,DAL,53,Toss-up,100,-120,52,,DAL -1.5,WSH +1.5,68,6.26,6.5,Under,44,power #10 vs #7; model goals 3.0–3.2; home ice
