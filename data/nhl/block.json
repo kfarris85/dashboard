@@ -149,7 +149,7 @@
 "win": 67,
 "conf": "Strong",
 "best": false,
-"vegas": 58,
+"vegas": 55,
 "line": "BUF -1.5",
 "spreadPick": "CGY +1.5",
 "cover": 55,
@@ -172,7 +172,7 @@
 "win": 67,
 "conf": "Strong",
 "best": true,
-"vegas": 68,
+"vegas": 69,
 "line": "NJ -1.5",
 "spreadPick": "NYR +1.5",
 "cover": 55,
@@ -242,9 +242,9 @@
 "conf": "Toss-up",
 "best": false,
 "vegas": 50,
-"line": "DET -1.5",
-"spreadPick": "LA +1.5",
-"cover": 70,
+"line": "LA -1.5",
+"spreadPick": "DET +1.5",
+"cover": 72,
 "agrees": true,
 "proj": [
 2.87,
@@ -356,7 +356,7 @@
 "win": 53,
 "conf": "Toss-up",
 "best": false,
-"vegas": 52,
+"vegas": 54,
 "line": "DAL -1.5",
 "spreadPick": "WSH +1.5",
 "cover": 68,
@@ -371,5 +371,5 @@
 "why": "power #10 vs #7; model goals 3.0–3.2; home ice"
 }
 ],
-"updated": "2026-12-15T13:47:24-06:00"
+"updated": "2026-12-15T16:17:35-06:00"
 }
