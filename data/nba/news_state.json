@@ -10,7 +10,7 @@
   "POR|Toumani Camara": "Day-To-Day",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out",
-  "SA|Dylan Harper": "Day-To-Day",
+  "SA|Dylan Harper": "Out",
   "SA|Luke Kornet": "Out",
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
@@ -121,6 +121,13 @@
   "MIL|Nate Ament": "15",
   "MIA|Nikola Jovic": "14"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797378563,
+ "triggers": [
+  {
+   "at": "17:49",
+   "why": [
+    "SA Dylan Harper (29 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
