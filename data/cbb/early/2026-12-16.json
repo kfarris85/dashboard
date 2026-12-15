@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-16",
+ "captured": "2026-12-15 17:41",
+ "games": [
+  {
+   "id": "401906788",
+   "date": "2026-12-16",
+   "tip": "5:00 PM",
+   "away": "WGA",
+   "home": "UGA",
+   "side": "WGA +31.5",
+   "gap": 8.1,
+   "line": "UGA -31.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  },
+  {
+   "id": "401902285",
+   "date": "2026-12-16",
+   "tip": "6:00 PM",
+   "away": "UPST",
+   "home": "BTLR",
+   "side": "UPST +24.5",
+   "gap": 5.3,
+   "line": "BTLR -24.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  },
+  {
+   "id": "401906766",
+   "date": "2026-12-16",
+   "tip": "6:00 PM",
+   "away": "ALA",
+   "home": "USF",
+   "side": "USF +7.5",
+   "gap": 7.0,
+   "line": "ALA -7.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  },
+  {
+   "id": "401920199",
+   "date": "2026-12-16",
+   "tip": "6:00 PM",
+   "away": "UMES",
+   "home": "JOES",
+   "side": "UMES +28.5",
+   "gap": 6.2,
+   "line": "JOES -28.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  },
+  {
+   "id": "401906857",
+   "date": "2026-12-16",
+   "tip": "7:00 PM",
+   "away": "MORE",
+   "home": "TENN",
+   "side": "MORE +32.5",
+   "gap": 8.7,
+   "line": "TENN -32.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  },
+  {
+   "id": "401917576",
+   "date": "2026-12-16",
+   "tip": "8:00 PM",
+   "away": "PORT",
+   "home": "UTAH",
+   "side": "PORT +11.5",
+   "gap": 5.5,
+   "line": "UTAH -11.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  },
+  {
+   "id": "401918953",
+   "date": "2026-12-16",
+   "tip": "8:00 PM",
+   "away": "LIU",
+   "home": "LOU",
+   "side": "LIU +33.5",
+   "gap": 9.6,
+   "line": "LOU -33.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  },
+  {
+   "id": "401926075",
+   "date": "2026-12-16",
+   "tip": "9:30 PM",
+   "away": "SOU",
+   "home": "ORE",
+   "side": "SOU +26.5",
+   "gap": 6.0,
+   "line": "ORE -26.5",
+   "status": "testing",
+   "captured": "2026-12-15 17:41"
+  }
+ ]
+}
