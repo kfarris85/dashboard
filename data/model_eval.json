@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:37:43-06:00",
+ "updated": "2026-12-15T17:07:38-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model 55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.",
  "leagues": {
@@ -139,33 +139,33 @@
    }
   },
   "nba": {
-   "n": 348,
-   "acc_model": 65.8,
-   "acc_market": 67.5,
-   "logloss_model": 0.6161,
-   "logloss_market": 0.5961,
-   "brier_model": 0.2139,
-   "brier_market": 0.2055,
+   "n": 359,
+   "acc_model": 65.7,
+   "acc_market": 67.4,
+   "logloss_model": 0.615,
+   "logloss_market": 0.5971,
+   "brier_model": 0.2133,
+   "brier_market": 0.2059,
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
-    0.0
+    0.05
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 174,
-    "l": 174,
-    "pct": 50.0,
-    "z": -0.89
+    "w": 182,
+    "l": 177,
+    "pct": 50.7,
+    "z": -0.64
    },
    "clv": {
-    "n": 314,
-    "beat": 68,
-    "lost": 54,
-    "flat": 192,
-    "beat_pct": 55.7,
-    "z": 1.27,
-    "avg_pts": 0.08
+    "n": 325,
+    "beat": 72,
+    "lost": 56,
+    "flat": 197,
+    "beat_pct": 56.2,
+    "z": 1.41,
+    "avg_pts": 0.09
    },
    "totals": {
     "w": 8,
@@ -176,19 +176,19 @@
    },
    "zones": {
     "favorite_80": {
-     "w": 42,
+     "w": 43,
      "l": 8,
-     "roi": -1.2
+     "roi": -0.5
     },
     "dog_40_50": {
-     "w": 8,
-     "l": 9,
-     "roi": 1.2
+     "w": 9,
+     "l": 10,
+     "roi": 2.2
     },
     "disagrees": {
-     "w": 8,
-     "l": 14,
-     "roi": -21.8
+     "w": 9,
+     "l": 15,
+     "roi": -19.1
     }
    },
    "gap_buckets": [
@@ -327,13 +327,13 @@
    }
   },
   "cbb": {
-   "n": 1507,
-   "acc_model": 73.2,
+   "n": 1518,
+   "acc_model": 73.1,
    "acc_market": 73.4,
-   "logloss_model": 0.5009,
-   "logloss_market": 0.4744,
-   "brier_model": 0.1706,
-   "brier_market": 0.1625,
+   "logloss_model": 0.5014,
+   "logloss_market": 0.4751,
+   "brier_model": 0.1708,
+   "brier_market": 0.1628,
    "blend_w": -0.1,
    "blend_ci90": [
     -0.35,
@@ -341,42 +341,42 @@
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 772,
-    "l": 735,
-    "pct": 51.2,
-    "z": -0.9
+    "w": 781,
+    "l": 737,
+    "pct": 51.4,
+    "z": -0.73
    },
    "clv": {
-    "n": 1342,
-    "beat": 391,
-    "lost": 303,
-    "flat": 648,
-    "beat_pct": 56.3,
-    "z": 3.34,
-    "avg_pts": 0.17
+    "n": 1353,
+    "beat": 395,
+    "lost": 304,
+    "flat": 654,
+    "beat_pct": 56.5,
+    "z": 3.44,
+    "avg_pts": 0.18
    },
    "totals": {
-    "w": 6,
+    "w": 7,
     "l": 1,
-    "pct": 85.7,
-    "z": 1.77,
+    "pct": 87.5,
+    "z": 1.99,
     "since": "2026-12-12"
    },
    "zones": {
     "favorite_80": {
-     "w": 509,
-     "l": 41,
-     "roi": -1.9
+     "w": 512,
+     "l": 42,
+     "roi": -2.0
     },
     "dog_40_50": {
-     "w": 60,
-     "l": 60,
-     "roi": 12.2
+     "w": 61,
+     "l": 61,
+     "roi": 12.1
     },
     "disagrees": {
-     "w": 76,
-     "l": 79,
-     "roi": 17.3
+     "w": 77,
+     "l": 81,
+     "roi": 16.5
     }
    },
    "gap_buckets": [
@@ -565,13 +565,13 @@
    }
   },
   "nhl": {
-   "n": 131,
-   "acc_model": 69.5,
-   "acc_market": 68.7,
-   "logloss_model": 0.6284,
-   "logloss_market": 0.6053,
-   "brier_model": 0.219,
-   "brier_market": 0.208,
+   "n": 136,
+   "acc_model": 69.1,
+   "acc_market": 67.6,
+   "logloss_model": 0.6325,
+   "logloss_market": 0.6101,
+   "brier_model": 0.221,
+   "brier_market": 0.2103,
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
@@ -579,29 +579,29 @@
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 32,
-    "l": 31,
-    "pct": 50.8,
-    "z": -0.25
+    "w": 35,
+    "l": 33,
+    "pct": 51.5,
+    "z": -0.15
    },
    "totals": {
-    "w": 7,
-    "l": 10,
-    "pct": 41.2,
-    "z": -0.92,
+    "w": 11,
+    "l": 11,
+    "pct": 50.0,
+    "z": -0.22,
     "since": "2026-12-12"
    },
    "zones": {
     "favorite_80": null,
     "dog_40_50": {
-     "w": 5,
+     "w": 6,
      "l": 4,
-     "roi": 16.5
+     "roi": 25.6
     },
     "disagrees": {
-     "w": 5,
+     "w": 6,
      "l": 4,
-     "roi": 16.5
+     "roi": 25.6
     }
    }
   },
