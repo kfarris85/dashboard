@@ -21,15 +21,17 @@
   "TOR|Collin Murray-Boyles": "Out",
   "TOR|RJ Barrett": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
+  "BOS|Mitchell Robinson": "Out",
+  "BOS|Payton Pritchard": "Out",
+  "BOS|Jayson Tatum": "Out",
+  "WSH|Tristan Vukcevic": "Out",
+  "WSH|Justin Champagnie": "Out",
+  "WSH|Jamir Watkins": "Out",
   "ATL|Jalen Johnson": "Out",
-  "ATL|Luguentz Dort": "Out",
   "ATL|Mouhamed Gueye": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|CJ McCollum": "Out",
   "ATL|Henri Veesaar": "Out",
-  "BOS|Mitchell Robinson": "Out",
-  "BOS|Payton Pritchard": "Out",
-  "BOS|Jayson Tatum": "Out",
   "CHI|Leonard Miller": "Out",
   "CHI|Caleb Wilson": "Out",
   "DAL|Kyrie Irving": "Out",
@@ -37,7 +39,6 @@
   "DAL|Jett Howard": "Day-To-Day",
   "DAL|Dereck Lively II": "Out",
   "DAL|Tarik Biberovic": "Out",
-  "GS|Draymond Green": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
@@ -63,15 +64,12 @@
   "NO|Karlo Matkovic": "Out",
   "NY|Miles McBride": "Out",
   "NY|Jordan Clarkson": "Out",
+  "PHX|Koa Peat": "Out",
   "PHX|Luke Kennard": "Out",
-  "PHX|Koa Peat": "Day-To-Day",
   "PHX|Khaman Maluach": "Day-To-Day",
   "PHX|Mark Williams": "Out",
   "UTAH|Jaren Jackson Jr.": "Out",
-  "UTAH|Josh Green": "Out",
-  "WSH|Tristan Vukcevic": "Out",
-  "WSH|Justin Champagnie": "Out",
-  "WSH|Jamir Watkins": "Out"
+  "UTAH|Josh Green": "Out"
  },
  "tid": {
   "ATL|Luguentz Dort": "1",
@@ -176,7 +174,7 @@
   "SA|Luke Kornet": "24",
   "PHX|Koa Peat": "21"
  },
- "last_trigger": 1797292153,
+ "last_trigger": 1797294855,
  "triggers": [
   {
    "at": "16:49",
@@ -196,6 +194,13 @@
     "NY Jalen Brunson (36 mpg): Day-To-Day -> off the list",
     "PHI Joel Embiid (32 mpg): Day-To-Day -> off the list",
     "WSH Kyshawn George (35 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "18:34",
+   "why": [
+    "ATL Luguentz Dort (24 mpg): Out -> off the list",
+    "GS Draymond Green (25 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
