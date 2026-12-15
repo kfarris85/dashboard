@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:33:19-06:00",
+ "updated": "2026-12-14T18:33:13-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874403": {
@@ -752,7 +752,22 @@
     "abbr": "MISS",
     "name": "Ole Miss Rebels"
    },
-   "items": []
+   "items": [
+    {
+     "team": "USC",
+     "kind": "optout",
+     "h": "USC LT Elijah Paige, a potential 1st-round pick, declares for NFL draft",
+     "d": "2026-12-14",
+     "link": "https://www.espn.com/college-football/story/_/id/50783461/usc-lt-paige-potential-1st-round-pick-enter-nfl-draft"
+    },
+    {
+     "team": "USC",
+     "kind": "coach",
+     "h": "USC OC Luke Huard headed to Purdue as co-OC, QB coach",
+     "d": "2026-12-14",
+     "link": "https://www.espn.com/college-football/story/_/id/50782304/sources-usc-oc-huard-headed-purdue-co-oc-qb-coach"
+    }
+   ]
   },
   "401874431": {
    "name": "Kinder's Texas Bowl",

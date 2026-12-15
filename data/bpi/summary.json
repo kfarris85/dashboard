@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-14T16:33:17-06:00",
+ "updated": "2026-12-14T18:33:10-06:00",
  "how": "ESPN pregame win % (BPI/FPI) captured before each game. Best picks: agree = ESPN has the same favorite (graded straight up). Value picks: agree = ESPN gives the value side a better chance than the market (graded against the spread, 52.4% breaks even).",
  "logged": 88,
  "best": {
   "agree": {
-   "w": 5,
-   "l": 1,
-   "pct": 83.3
+   "w": 20,
+   "l": 3,
+   "pct": 87.0
   },
   "disagree": {
    "w": 0,
@@ -16,9 +16,9 @@
  },
  "value": {
   "agree": {
-   "w": 0,
-   "l": 0,
-   "pct": null
+   "w": 1,
+   "l": 7,
+   "pct": 12.5
   },
   "disagree": {
    "w": 0,
@@ -29,9 +29,21 @@
  "by_lg": {
   "cbb": {
    "agree": {
-    "w": 5,
+    "w": 19,
+    "l": 2,
+    "pct": 90.5
+   },
+   "disagree": {
+    "w": 0,
+    "l": 0,
+    "pct": null
+   }
+  },
+  "nba": {
+   "agree": {
+    "w": 1,
     "l": 1,
-    "pct": 83.3
+    "pct": 50.0
    },
    "disagree": {
     "w": 0,
@@ -43,9 +55,79 @@
  "blend": {
   "how": "Win chance for the pick from the market, the model, ESPN (BPI/FPI), and 50/50 mixes. Log loss: lower is better. Read it once a league has 300+ games; a mix that keeps beating \"model\" is a candidate for the monthly review.",
   "all": {
-   "n": 0
+   "n": 31,
+   "market": {
+    "logloss": 0.4811,
+    "brier": 0.1701
+   },
+   "model": {
+    "logloss": 0.4741,
+    "brier": 0.1652
+   },
+   "espn": {
+    "logloss": 0.4731,
+    "brier": 0.1634
+   },
+   "model+espn": {
+    "logloss": 0.4706,
+    "brier": 0.1637
+   },
+   "market+espn": {
+    "logloss": 0.4752,
+    "brier": 0.166
+   },
+   "best": "model+espn"
   },
-  "by_lg": {},
+  "by_lg": {
+   "cbb": {
+    "n": 28,
+    "market": {
+     "logloss": 0.4477,
+     "brier": 0.1579
+    },
+    "model": {
+     "logloss": 0.4451,
+     "brier": 0.1537
+    },
+    "espn": {
+     "logloss": 0.4405,
+     "brier": 0.151
+    },
+    "model+espn": {
+     "logloss": 0.4396,
+     "brier": 0.1517
+    },
+    "market+espn": {
+     "logloss": 0.4422,
+     "brier": 0.1538
+    },
+    "best": "model+espn"
+   },
+   "nba": {
+    "n": 3,
+    "market": {
+     "logloss": 0.7931,
+     "brier": 0.2837
+    },
+    "model": {
+     "logloss": 0.7453,
+     "brier": 0.2718
+    },
+    "espn": {
+     "logloss": 0.7769,
+     "brier": 0.2788
+    },
+    "model+espn": {
+     "logloss": 0.7601,
+     "brier": 0.2751
+    },
+    "market+espn": {
+     "logloss": 0.7839,
+     "brier": 0.2802
+    },
+    "best": "model"
+   }
+  },
   "rating": {}
  }
 }
