@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:07:49-06:00",
+ "updated": "2026-12-15T09:07:40-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model 55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.",
  "leagues": {
@@ -377,59 +377,59 @@
    "gap_buckets": [
     {
      "gap": "0-2",
-     "n": 288,
+     "n": 292,
      "ats": {
-      "w": 141,
-      "l": 147,
+      "w": 143,
+      "l": 149,
       "pct": 49.0,
-      "z": -1.16
+      "z": -1.17
      },
      "clv": {
-      "n": 288,
-      "beat": 57,
+      "n": 292,
+      "beat": 59,
       "lost": 69,
-      "flat": 162,
-      "beat_pct": 45.2,
-      "z": -1.07,
-      "avg_pts": -0.02
+      "flat": 164,
+      "beat_pct": 46.1,
+      "z": -0.88,
+      "avg_pts": -0.01
      }
     },
     {
      "gap": "2-4",
-     "n": 221,
+     "n": 224,
      "ats": {
-      "w": 102,
+      "w": 105,
       "l": 119,
-      "pct": 46.2,
-      "z": -1.85
+      "pct": 46.9,
+      "z": -1.65
      },
      "clv": {
-      "n": 221,
+      "n": 224,
       "beat": 53,
-      "lost": 56,
-      "flat": 112,
-      "beat_pct": 48.6,
-      "z": -0.29,
-      "avg_pts": 0.09
+      "lost": 57,
+      "flat": 114,
+      "beat_pct": 48.2,
+      "z": -0.38,
+      "avg_pts": 0.08
      }
     },
     {
      "gap": "4-7",
-     "n": 86,
+     "n": 90,
      "ats": {
-      "w": 40,
+      "w": 44,
       "l": 46,
-      "pct": 46.5,
-      "z": -1.09
+      "pct": 48.9,
+      "z": -0.66
      },
      "clv": {
-      "n": 86,
-      "beat": 22,
+      "n": 90,
+      "beat": 24,
       "lost": 22,
-      "flat": 42,
-      "beat_pct": 50.0,
-      "z": 0.0,
-      "avg_pts": 0.26
+      "flat": 44,
+      "beat_pct": 52.2,
+      "z": 0.29,
+      "avg_pts": 0.29
      }
     },
     {
@@ -454,52 +454,52 @@
    ],
    "early_line": {
     "line": "night before (~8:40 PM)",
-    "n": 14,
+    "n": 25,
     "ats": {
-     "w": 9,
-     "l": 5,
-     "pct": 64.3,
-     "z": 0.89
+     "w": 17,
+     "l": 8,
+     "pct": 68.0,
+     "z": 1.56
     },
     "clv": {
-     "n": 14,
-     "beat": 7,
-     "lost": 4,
-     "flat": 3,
-     "beat_pct": 63.6,
-     "z": 0.9,
-     "avg_pts": 0.79
+     "n": 25,
+     "beat": 10,
+     "lost": 7,
+     "flat": 8,
+     "beat_pct": 58.8,
+     "z": 0.73,
+     "avg_pts": 0.4
     },
     "by_gap": {
      "2": {
-      "w": 6,
+      "w": 11,
       "l": 3,
-      "pct": 66.7,
-      "z": 0.86
+      "pct": 78.6,
+      "z": 1.96
      },
      "3": {
-      "w": 6,
+      "w": 10,
       "l": 3,
-      "pct": 66.7,
-      "z": 0.86
+      "pct": 76.9,
+      "z": 1.77
      },
      "4": {
-      "w": 1,
+      "w": 5,
       "l": 2,
-      "pct": 33.3,
-      "z": -0.66
+      "pct": 71.4,
+      "z": 1.01
      },
      "5": {
-      "w": 1,
+      "w": 4,
       "l": 2,
-      "pct": 33.3,
-      "z": -0.66
+      "pct": 66.7,
+      "z": 0.7
      },
      "7": {
-      "w": 0,
+      "w": 1,
       "l": 1,
-      "pct": 0.0,
-      "z": -1.05
+      "pct": 50.0,
+      "z": -0.07
      },
      "10": null
     }
@@ -629,16 +629,16 @@
  "rules": {
   "cbb": {
    "league": "cbb",
-   "gap_min": 7,
+   "gap_min": 5,
    "ats": {
-    "w": 33,
-    "l": 28,
-    "pct": 54.1,
-    "z": 0.27
+    "w": 58,
+    "l": 51,
+    "pct": 53.2,
+    "z": 0.17
    },
-   "moved_toward_pct": 65.8,
+   "moved_toward_pct": 63.5,
    "status": "testing",
-   "basis": "61 graded games at the pick-time line since the CLV log began",
+   "basis": "109 graded games at the pick-time line since the CLV log began",
    "past": {
     "w": 489,
     "l": 466,
@@ -648,10 +648,10 @@
     "line": "close (DraftKings)"
    },
    "with_past": {
-    "w": 522,
-    "l": 494,
+    "w": 547,
+    "l": 517,
     "pct": 51.4,
-    "z": -0.64
+    "z": -0.63
    },
    "live": {
     "w": 8,
