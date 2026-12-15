@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:33:13-06:00",
+ "updated": "2026-12-15T10:33:12-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874403": {
@@ -300,7 +300,15 @@
     "abbr": "WASH",
     "name": "Washington Huskies"
    },
-   "items": []
+   "items": [
+    {
+     "team": "ASU",
+     "kind": "coach",
+     "h": "Arizona State hires Sean Brophy as offensive coordinator",
+     "d": "2026-12-15",
+     "link": "https://www.espn.com/college-football/story/_/id/50784916/arizona-state-hires-sean-brophy-offensive-coordinator"
+    }
+   ]
   },
   "401874412": {
    "name": "AWM New Orleans Bowl",
@@ -647,6 +655,13 @@
     "name": "Oregon Ducks"
    },
    "items": [
+    {
+     "team": "ORE",
+     "kind": "optout",
+     "h": "QB Dante Moore returning to Oregon for 2027, reunites with OC Chip Kelly",
+     "d": "2026-12-15",
+     "link": "https://www.espn.com/college-football/story/_/id/50784427/qb-dante-moore-returning-oregon-ducks-2027-season"
+    },
     {
      "team": "HOU",
      "kind": "injury",
