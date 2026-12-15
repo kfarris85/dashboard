@@ -1,56 +1,11 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-14 19:04",
+ "updated": "2026-12-14 19:34",
  "by": "news",
  "notes": [
-  "official report 08:00PM ET"
+  "official report 08:30PM ET"
  ],
  "games": {
-  "401910108": {
-   "winner": "MIA",
-   "win": 70.0,
-   "proj": [
-    120,
-    114
-   ],
-   "spread_pick": "CHI +8.5",
-   "why": "MIA lineup +3.8 pts; MIA team form +1.8; home court +2.1; CHI on back-to-back; Caleb Wilson (CHI) out",
-   "was": {
-    "winner": "MIA",
-    "win": 70.0
-   },
-   "moved": 0.0
-  },
-  "401910109": {
-   "winner": "DAL",
-   "win": 73.0,
-   "proj": [
-    113,
-    120
-   ],
-   "spread_pick": "MIL +7.5",
-   "why": "DAL lineup +1.0 pts; DAL team form +4.3; home court +2.1; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Myles Turner (MIL) out; Kyrie Irving (DAL) out",
-   "was": {
-    "winner": "DAL",
-    "win": 73.0
-   },
-   "moved": 0.0
-  },
-  "401910110": {
-   "winner": "MEM",
-   "win": 60.0,
-   "proj": [
-    110,
-    113
-   ],
-   "spread_pick": "MEM -1.5",
-   "why": "MEM team form +2.1; home court +2.1; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Cameron Boozer (MEM) out; Ty Jerome (MEM) out",
-   "was": {
-    "winner": "MEM",
-    "win": 60.0
-   },
-   "moved": 0.0
-  },
   "401910111": {
    "winner": "HOU",
    "win": 53.0,
@@ -83,18 +38,18 @@
   },
   "401910113": {
    "winner": "MIN",
-   "win": 70.0,
+   "win": 69.0,
    "proj": [
     117,
     111
    ],
-   "spread_pick": "UTAH +6.5",
-   "why": "MIN lineup +5.6 pts; MIN team form +2.7; home court +2.1; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Jaren Jackson Jr. (UTAH) 50% to play",
+   "spread_pick": "MIN -5.5",
+   "why": "MIN lineup +5.5 pts; MIN team form +2.7; home court +2.1; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out",
    "was": {
     "winner": "MIN",
     "win": 69.0
    },
-   "moved": 1.0
+   "moved": 0.0
   },
   "401910114": {
    "winner": "LAL",
