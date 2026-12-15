@@ -45,13 +45,15 @@
   "MIL|Kyle Kuzma": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
   "MIL|Myles Turner": "Out",
+  "HOU|Alperen Sengun": "Out",
+  "HOU|Fred VanVleet": "Out",
+  "NY|Miles McBride": "Out",
+  "NY|Jordan Clarkson": "Out",
   "ATL|Jalen Johnson": "Out",
   "ATL|Mouhamed Gueye": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|CJ McCollum": "Out",
   "ATL|Henri Veesaar": "Out",
-  "HOU|Alperen Sengun": "Out",
-  "HOU|Fred VanVleet": "Out",
   "LAL|Bronny James": "Out",
   "LAL|Luka Doncic": "Out",
   "MIN|Jaylen Clark": "Out",
@@ -60,8 +62,6 @@
   "MIN|Anthony Edwards": "Out",
   "NO|Bennedict Mathurin": "Out",
   "NO|Karlo Matkovic": "Out",
-  "NY|Miles McBride": "Out",
-  "NY|Jordan Clarkson": "Out",
   "PHX|Luke Kennard": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out",
@@ -172,7 +172,7 @@
   "POR|Toumani Camara": "22",
   "TOR|Allen Graves": "28"
  },
- "last_trigger": 1797296655,
+ "last_trigger": 1797298455,
  "triggers": [
   {
    "at": "16:49",
@@ -208,9 +208,12 @@
     "MIN LaMelo Ball (30 mpg): Out -> off the list",
     "PHX Khaman Maluach (21 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "19:34",
+   "why": [
+    "UTAH Jaren Jackson Jr. (26 mpg): Out -> off the list"
+   ]
   }
- ],
- "pending": [
-  "UTAH Jaren Jackson Jr. (26 mpg): Out -> off the list"
  ]
 }
