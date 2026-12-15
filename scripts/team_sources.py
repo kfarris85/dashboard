@@ -429,6 +429,12 @@ def ufcstats():
     BASE = 'https://www.ufcstats.com'
     links = {}   # normalized name -> fighter-details url, from the upcoming events' pages
     up = get(f'{BASE}/statistics/events/upcoming')
+    # Dec 14 2026: UFCStats answers automated requests with a JavaScript "Checking your browser" bot check. We don't
+    # work around bot checks: log it, keep the last file, and let the UFC cards use ESPN's numbers. Resumes on its own
+    # if the site drops the check.
+    if 'Checking your browser' in up or ('requires JavaScript' in up and 'event-details' not in up):
+        print('ufcstats: the site is showing a bot check to automated requests; skipped (old file kept, cards use ESPN stats)')
+        return
     evs = list(dict.fromkeys(re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/event-details/[0-9a-f]+)"', up)))[:4]
     for u in evs:
         h = get(u); time.sleep(1)
