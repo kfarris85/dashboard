@@ -1,26 +1,11 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-14 18:34",
+ "updated": "2026-12-14 19:04",
  "by": "news",
  "notes": [
-  "official report 07:30PM ET"
+  "official report 08:00PM ET"
  ],
  "games": {
-  "401910107": {
-   "winner": "BOS",
-   "win": 80.0,
-   "proj": [
-    101,
-    111
-   ],
-   "spread_pick": "BOS -7.5",
-   "why": "BOS lineup +8.1 pts; BOS team form +3.0; home court +2.1; BOS on back-to-back; Justin Champagnie (WSH) out; Jamir Watkins (WSH) out; Payton Pritchard (BOS) out; Mitchell Robinson (BOS) out; Jayson Tatum (BOS) out",
-   "was": {
-    "winner": "BOS",
-    "win": 80.0
-   },
-   "moved": 0.0
-  },
   "401910108": {
    "winner": "MIA",
    "win": 70.0,
@@ -53,27 +38,27 @@
   },
   "401910110": {
    "winner": "MEM",
-   "win": 62.0,
+   "win": 60.0,
    "proj": [
     110,
-    114
+    113
    ],
-   "spread_pick": "MEM +1.5",
-   "why": "MEM team form +2.1; home court +2.1; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Cameron Boozer (MEM) out; Ty Jerome (MEM) out; Vegas favors GS \u2014 lower confidence",
+   "spread_pick": "MEM -1.5",
+   "why": "MEM team form +2.1; home court +2.1; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Cameron Boozer (MEM) out; Ty Jerome (MEM) out",
    "was": {
     "winner": "MEM",
     "win": 60.0
    },
-   "moved": 2.0
+   "moved": 0.0
   },
   "401910111": {
    "winner": "HOU",
    "win": 53.0,
    "proj": [
-    108,
-    109
+    107,
+    108
    ],
-   "spread_pick": "NY +2.5",
+   "spread_pick": "NY +1.5",
    "why": "NY lineup +2.0 pts; HOU team form +2.9; home court +2.1; HOU on back-to-back; Miles McBride (NY) out; Alperen Sengun (HOU) out; Fred VanVleet (HOU) out",
    "was": {
     "winner": "HOU",
@@ -82,34 +67,34 @@
    "moved": -3.0
   },
   "401910112": {
-   "winner": "ATL",
-   "win": 51.0,
+   "winner": "PHX",
+   "win": 50.0,
    "proj": [
     111,
     111
    ],
    "spread_pick": "ATL +1.5",
-   "why": "ATL lineup +0.7 pts; ATL team form +1.7; home court +2.1; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Mark Williams (PHX) out; Khaman Maluach (PHX) 50% to play; Vegas favors PHX \u2014 lower confidence",
+   "why": "ATL lineup +0.8 pts; ATL team form +1.7; home court +2.1; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Mark Williams (PHX) out",
    "was": {
     "winner": "ATL",
     "win": 51.0
    },
-   "moved": 0.0
+   "moved": 1.0
   },
   "401910113": {
    "winner": "MIN",
-   "win": 69.0,
+   "win": 70.0,
    "proj": [
-    118,
-    112
+    117,
+    111
    ],
-   "spread_pick": "MIN -5.5",
-   "why": "MIN lineup +5.3 pts; MIN team form +2.7; home court +2.1; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; LaMelo Ball (MIN) 50% to play; Jaren Jackson Jr. (UTAH) 50% to play",
+   "spread_pick": "UTAH +6.5",
+   "why": "MIN lineup +5.6 pts; MIN team form +2.7; home court +2.1; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Jaren Jackson Jr. (UTAH) 50% to play",
    "was": {
     "winner": "MIN",
     "win": 69.0
    },
-   "moved": 0.0
+   "moved": 1.0
   },
   "401910114": {
    "winner": "LAL",
