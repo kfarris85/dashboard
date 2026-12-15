@@ -64,6 +64,7 @@
   "NY|Miles McBride": "Out",
   "NY|Jordan Clarkson": "Out",
   "PHX|Luke Kennard": "Out",
+  "PHX|Koa Peat": "Day-To-Day",
   "PHX|Khaman Maluach": "Day-To-Day",
   "PHX|Mark Williams": "Out",
   "UTAH|Jaren Jackson Jr.": "Out",
@@ -172,7 +173,8 @@
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
-  "SA|Luke Kornet": "24"
+  "SA|Luke Kornet": "24",
+  "PHX|Koa Peat": "21"
  },
  "last_trigger": 1797292153,
  "triggers": [
