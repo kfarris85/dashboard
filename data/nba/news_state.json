@@ -65,7 +65,6 @@
   "PHX|Luke Kennard": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out",
-  "UTAH|Jaren Jackson Jr.": "Out",
   "UTAH|Josh Green": "Out"
  },
  "tid": {
@@ -169,7 +168,9 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
   "SA|Luke Kornet": "24",
-  "PHX|Koa Peat": "21"
+  "PHX|Koa Peat": "21",
+  "POR|Toumani Camara": "22",
+  "TOR|Allen Graves": "28"
  },
  "last_trigger": 1797296655,
  "triggers": [
@@ -208,5 +209,8 @@
     "PHX Khaman Maluach (21 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "UTAH Jaren Jackson Jr. (26 mpg): Out -> off the list"
  ]
 }
