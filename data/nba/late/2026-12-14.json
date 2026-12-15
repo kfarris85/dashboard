@@ -1,56 +1,11 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-14 17:49",
+ "updated": "2026-12-14 18:34",
  "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:30PM ET"
  ],
  "games": {
-  "401910104": {
-   "winner": "TOR",
-   "win": 50.0,
-   "proj": [
-    106,
-    106
-   ],
-   "spread_pick": "CHA +1.5",
-   "why": "TOR lineup +1.6 pts; TOR team form +2.6; home court +2.1; TOR on back-to-back; RJ Barrett (TOR) out; Kawhi Leonard (TOR) out; Collin Murray-Boyles (TOR) out; Kon Knueppel (CHA) out",
-   "was": {
-    "winner": "TOR",
-    "win": 50.0
-   },
-   "moved": 0.0
-  },
-  "401910105": {
-   "winner": "DET",
-   "win": 79.0,
-   "proj": [
-    101,
-    111
-   ],
-   "spread_pick": "DET -8.5",
-   "why": "DET lineup +5.5 pts; DET team form +2.1; home court +2.1; Trey Murphy III (BKN) out; Nolan Traore (BKN) out; Cade Cunningham (DET) out; Jalen Duren (DET) out",
-   "was": {
-    "winner": "DET",
-    "win": 79.0
-   },
-   "moved": 0.0
-  },
-  "401910106": {
-   "winner": "ORL",
-   "win": 57.0,
-   "proj": [
-    104,
-    106
-   ],
-   "spread_pick": "ORL +2.5",
-   "why": "PHI lineup +0.7 pts; ORL team form +1.0; home court +2.1; Jaylen Brown (PHI) out; Dean Wade (PHI) out; Paolo Banchero (ORL) out; Franz Wagner (ORL) out; Vegas favors PHI \u2014 lower confidence",
-   "was": {
-    "winner": "ORL",
-    "win": 58.0
-   },
-   "moved": -1.0
-  },
   "401910107": {
    "winner": "BOS",
    "win": 80.0,
@@ -85,11 +40,11 @@
    "winner": "DAL",
    "win": 73.0,
    "proj": [
-    112,
+    113,
     120
    ],
-   "spread_pick": "DAL -7.5",
-   "why": "DAL lineup +1.2 pts; DAL team form +4.3; home court +2.1; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Myles Turner (MIL) out; Kyrie Irving (DAL) 15% to play",
+   "spread_pick": "MIL +7.5",
+   "why": "DAL lineup +1.0 pts; DAL team form +4.3; home court +2.1; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Myles Turner (MIL) out; Kyrie Irving (DAL) out",
    "was": {
     "winner": "DAL",
     "win": 73.0
@@ -98,33 +53,33 @@
   },
   "401910110": {
    "winner": "MEM",
-   "win": 60.0,
+   "win": 62.0,
    "proj": [
-    111,
+    110,
     114
    ],
-   "spread_pick": "MEM -1.5",
-   "why": "MEM team form +2.1; home court +2.1; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Draymond Green (GS) 50% to play; Cameron Boozer (MEM) out; Ty Jerome (MEM) out",
+   "spread_pick": "MEM +1.5",
+   "why": "MEM team form +2.1; home court +2.1; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Cameron Boozer (MEM) out; Ty Jerome (MEM) out; Vegas favors GS \u2014 lower confidence",
    "was": {
     "winner": "MEM",
     "win": 60.0
    },
-   "moved": 0.0
+   "moved": 2.0
   },
   "401910111": {
    "winner": "HOU",
-   "win": 54.0,
+   "win": 53.0,
    "proj": [
     108,
     109
    ],
    "spread_pick": "NY +2.5",
-   "why": "NY lineup +1.7 pts; HOU team form +2.9; home court +2.1; HOU on back-to-back; Miles McBride (NY) out; Fred VanVleet (HOU) out; Alperen Sengun (HOU) 50% to play",
+   "why": "NY lineup +2.0 pts; HOU team form +2.9; home court +2.1; HOU on back-to-back; Miles McBride (NY) out; Alperen Sengun (HOU) out; Fred VanVleet (HOU) out",
    "was": {
     "winner": "HOU",
     "win": 56.0
    },
-   "moved": -2.0
+   "moved": -3.0
   },
   "401910112": {
    "winner": "ATL",
@@ -145,8 +100,8 @@
    "winner": "MIN",
    "win": 69.0,
    "proj": [
-    117,
-    111
+    118,
+    112
    ],
    "spread_pick": "MIN -5.5",
    "why": "MIN lineup +5.3 pts; MIN team form +2.7; home court +2.1; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; LaMelo Ball (MIN) 50% to play; Jaren Jackson Jr. (UTAH) 50% to play",
