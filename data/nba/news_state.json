@@ -42,8 +42,8 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
+  "HOU|Alperen Sengun": "Out",
   "HOU|Fred VanVleet": "Out",
-  "HOU|Alperen Sengun": "Day-To-Day",
   "LAL|Bronny James": "Out",
   "LAL|Luka Doncic": "Out",
   "MEM|Karim Lopez": "Out",
@@ -56,16 +56,14 @@
   "MIL|Myles Turner": "Out",
   "MIN|Jaylen Clark": "Out",
   "MIN|Terrence Shannon Jr.": "Out",
-  "MIN|LaMelo Ball": "Out",
-  "MIN|Joan Beringer": "Day-To-Day",
   "MIN|Donte DiVincenzo": "Out",
   "MIN|Anthony Edwards": "Out",
   "NO|Bennedict Mathurin": "Out",
   "NO|Karlo Matkovic": "Out",
   "NY|Miles McBride": "Out",
   "NY|Jordan Clarkson": "Out",
-  "PHX|Koa Peat": "Out",
   "PHX|Luke Kennard": "Out",
+  "PHX|Koa Peat": "Out",
   "PHX|Khaman Maluach": "Day-To-Day",
   "PHX|Mark Williams": "Out",
   "UTAH|Jaren Jackson Jr.": "Out",
@@ -203,5 +201,9 @@
     "GS Draymond Green (25 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "HOU Alperen Sengun (32 mpg): Day-To-Day -> Out",
+  "MIN LaMelo Ball (30 mpg): Out -> off the list"
  ]
 }
