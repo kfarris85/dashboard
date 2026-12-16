@@ -455,3 +455,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - Open card = verdict strip (pick, model vs Vegas/Kalshi, edge or no edge), tabs Model/Stats/Players/Injuries (with count), compact model table, 'What changed since the pick', one action row (Line check · Simulate · Log bet). Old model block, line charts, power trend, rest etc. under 'Full model detail'.
 - Fixed: a second sitHTML() (Situations tested table) shadowed the live down-and-distance on every card and Multiview; renamed sitTestHTML.
 - sw cache gc-v1162.
+
+## 2026-12-15 nx39 — league labels on Today heatmap
+- Every Today tile shows its league (NFL, CFB, NBA, CBB, NHL…), including live and final tiles. sw cache gc-v1163.

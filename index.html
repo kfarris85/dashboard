@@ -1603,7 +1603,7 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 .nx-tl.s-in{box-shadow:inset 3px 0 0 #FFFFFF}
 .nx-tl.s-post{opacity:.78}
 .tl-h{display:flex;justify-content:space-between;align-items:center;font:600 10.5px/1 var(--f-mono)}
-.tl-h>span:first-child{opacity:.8}
+.tl-h>span:first-child{opacity:.8}.tl-lg{opacity:1!important;font-weight:700;letter-spacing:.06em;padding:2px 5px;border-radius:4px;background:rgba(10,15,28,.28)}  /* Dec 15 2026 (Kyle): league label on every tile, live and final too */
 .tl-b{padding:2px 5px;border-radius:4px;background:rgba(10,15,28,.35);font-size:9.5px;white-space:nowrap}
 .s-in .tl-b{background:var(--live);color:#fff}
 .tl-m{font:600 10.5px/1.2 var(--f-mono);opacity:.85}
@@ -1871,7 +1871,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-14-nx38';
+const BUILD='2026-12-15-nx39';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -7943,10 +7943,10 @@ function nxTile(x){
   if(W){ const mk=ml?esc(ml.ab):(p&&p.pick?esc(p.pick):'No pick yet'), su=r.su==='win'?'✓':r.su==='loss'?'✗':r.su==='push'?'=':'';
     const wb=sc?`<span class="tl-s"><span>${A}</span><b>${esc(g.away.score)}</b></span><span class="tl-s"><span>${H}</span><b>${esc(g.home.score)}</b></span><span class="tl-p">ML ${mk} ${su}</span>`
       :`<span class="tl-m">${A} @ ${H}</span><span class="tl-k">${mk}</span>${ml?`<span class="tl-w"><span class="tl-c">${Math.round(ml.m)}%</span>${ml.v!=null?`<span class="tl-v${ml.d>=5?' hi':''}">V ${Math.round(ml.v)}</span>`:''}</span>`:''}`;
-    return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${ml?`, model gives ${esc(ml.ab)} ${Math.round(ml.m)} percent to win${ml.v!=null?', Vegas '+Math.round(ml.v):''}`:''}"><span class="tl-h"><span>${sc?'':esc(HLG[lg]||'')}</span><span class="tl-b">${badge}</span></span>${wb}</button>`; }
+    return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${ml?`, model gives ${esc(ml.ab)} ${Math.round(ml.m)} percent to win${ml.v!=null?', Vegas '+Math.round(ml.v):''}`:''}"><span class="tl-h"><span class="tl-lg">${esc(HLG[lg]||String(lg).toUpperCase())}</span><span class="tl-b">${badge}</span></span>${wb}</button>`; }
   const body=sc?`<span class="tl-s"><span>${A}</span><b>${esc(g.away.score)}</b></span><span class="tl-s"><span>${H}</span><b>${esc(g.home.score)}</b></span><span class="tl-p">${pk} ${res}</span>`
     :`<span class="tl-m">${A} @ ${H}</span><span class="tl-k">${pk}</span>${p&&p.cover?`<span class="tl-c">${Math.round(p.cover)}%</span>`:''}`;
-  return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${p&&p.spreadPick?', pick '+esc(p.spreadPick)+(p.cover?' '+Math.round(p.cover)+' percent':''):''}"><span class="tl-h"><span>${sc?'':esc(HLG[lg]||'')}</span><span class="tl-b">${badge}</span></span>${body}</button>`;
+  return `<button type="button" class="nx-tl s-${g.state}" data-nxtile="${lg}|${g.id}|${ymd(g.date)}" style="background:${bg};color:${fg}" aria-label="${A} at ${H}${p&&p.spreadPick?', pick '+esc(p.spreadPick)+(p.cover?' '+Math.round(p.cover)+' percent':''):''}"><span class="tl-h"><span class="tl-lg">${esc(HLG[lg]||String(lg).toUpperCase())}</span><span class="tl-b">${badge}</span></span>${body}</button>`;
 }
 function nxTodayHTML(){
   const all=nxTodayGames(); if(!S.home.t) return `<section class="nx-today"><div class="nx-sh"><h2>Today</h2></div><div class="nx-empty">Loading today’s games…</div></section>`;
