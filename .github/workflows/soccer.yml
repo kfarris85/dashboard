@@ -1,0 +1,61 @@
+name: Soccer Models
+# Built Dec 16, 2026: Premier League and MLS match models, entirely on GitHub (no Claude, no Drive).
+# Dixon-Coles ratings from ESPN results -> data/soccer/<league>/ (history, picks, results, block.json, ratings.json).
+# The Dashboard Data Publish workflow starts right after this one and puts each block.json into picks.json.
+# Run by hand with "backtest" to re-tune the model and rebuild data/soccer/<league>/backtest.json (walk-forward,
+# against Pinnacle closing odds from football-data.co.uk). scripts/soccer_model.py has the details.
+env:
+  NTFY_TOPIC: kfarris-models-47a9150568a2
+on:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+    # clock: '40 11 * * *'    # 5:40 AM CT, before the 6:30 AM CT Premier League kickoffs
+    # clock: '40 18 * * *'    # 12:40 PM CT, line refresh for the afternoon / MLS evening games
+  workflow_dispatch:
+    inputs:
+      backtest:
+        description: 'Re-tune and rebuild the backtest (takes several minutes)'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: soccer
+  cancel-in-progress: false
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy scipy
+      - name: Premier League
+        run: |
+          if [ "${{ github.event.inputs.backtest }}" = "true" ]; then python3 -I scripts/soccer_model.py . epl --backtest; fi
+          python3 -I scripts/soccer_model.py . epl
+      - name: MLS
+        if: always()
+        run: |
+          if [ "${{ github.event.inputs.backtest }}" = "true" ]; then python3 -I scripts/soccer_model.py . mls --backtest; fi
+          python3 -I scripts/soccer_model.py . mls
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/soccer
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Soccer models ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Phone alert if it failed
+        if: failure()
+        run: |
+          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
+            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/${NTFY_TOPIC}" || true
