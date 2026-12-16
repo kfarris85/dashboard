@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:33:16-06:00",
+ "updated": "2026-12-16T16:33:16-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401932016": {
@@ -872,13 +872,6 @@
     "name": "Wisconsin Badgers"
    },
    "items": [
-    {
-     "team": "WIS",
-     "kind": "injury",
-     "h": "Wisconsin safety Matt Jung to have season-ending ankle surgery",
-     "d": "2026-11-16",
-     "link": "https://www.espn.com/college-football/story/_/id/50503973/wisconsin-safety-matt-jung-season-ending-ankle-surgery"
-    },
     {
      "team": "OU",
      "kind": "coach",
