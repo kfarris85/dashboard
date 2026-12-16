@@ -1603,7 +1603,7 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 .nx-tl.s-in{box-shadow:inset 3px 0 0 #FFFFFF}
 .nx-tl.s-post{opacity:.78}
 .tl-h{display:flex;justify-content:space-between;align-items:center;font:600 10.5px/1 var(--f-mono)}
-.tl-h>span:first-child{opacity:.8}.tl-lg{opacity:1!important;font-weight:700;letter-spacing:.06em;padding:2px 5px;border-radius:4px;background:rgba(10,15,28,.28)}  /* Dec 15 2026 (Kyle): league label on every tile, live and final too */
+.tl-h>span:first-child{opacity:.8}.tl-lg{opacity:1!important;font-weight:800;letter-spacing:.06em;padding:2px 5px;border-radius:4px;background:#FFFFFF;color:#0A0F1C}  /* Dec 15 2026 (Kyle): league label on every tile, live and final too */
 .tl-b{padding:2px 5px;border-radius:4px;background:rgba(10,15,28,.35);font-size:9.5px;white-space:nowrap}
 .s-in .tl-b{background:var(--live);color:#fff}
 .tl-m{font:600 10.5px/1.2 var(--f-mono);opacity:.85}
@@ -1871,7 +1871,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-15-nx40';
+const BUILD='2026-12-15-nx41';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;

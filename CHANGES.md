@@ -461,3 +461,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx40 — Multiview sync for the Android widget
 - Multiview list (teams, start time, model pick) posts to ntfy.sh topic mgc-mv-4rjygvdfruerc6 on change, after Multiview loads, and every 6 h. The 'Multiview Games' Claude widget reads it and pulls scores from ESPN's core API. sw cache gc-v1164.
+
+## 2026-12-15 nx41 — heatmap league chips readable
+- League label on Today tiles is a white chip with dark text. sw cache gc-v1165.
