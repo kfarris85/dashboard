@@ -1,7 +1,7 @@
 {
 "sheet": "MLS model (GitHub)",
 "url": "",
-"updated": "2026-12-16T08:20:50-06:00",
+"updated": "2026-12-16T08:23:11-06:00",
 "games": [
 {
 "id": "401938809",
@@ -9,12 +9,12 @@
 "away": "NE",
 "home": "VAN",
 "pick": "VAN",
-"win": 56.8,
-"draw": 22.3,
+"win": 55.1,
+"draw": 22.0,
 "probs": [
-20.9,
-22.3,
-56.8
+22.8,
+22.0,
+55.1
 ],
 "conf": "Lean",
 "best": false,
@@ -22,13 +22,13 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.01,
-1.83
+1.04,
+1.77
 ],
 "fTotal": 2.8,
 "total": 2.5,
 "lean": "Over",
-"why": "power #7 NE vs #1 VAN; expected goals 1.0–1.8; draw 22%; home field"
+"why": "power #6 NE vs #1 VAN; expected goals 1.0–1.8; draw 22%; home field"
 }
 ]
 }

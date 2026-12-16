@@ -1,8 +1,8 @@
 {
  "league": "MLS",
- "built": "2026-12-16T08:19:49-06:00",
+ "built": "2026-12-16T08:22:54-06:00",
  "params": {
-  "half_life": 120,
+  "half_life": 60,
   "ridge": 5.0,
   "tuned_on": 2024
  },
@@ -10,12 +10,12 @@
  "seasons": {
   "2025": {
    "matches": 540,
-   "log_loss_model": 1.0423,
-   "accuracy_model": 49.1,
-   "pick_hit_pct": 49.1,
+   "log_loss_model": 1.0499,
+   "accuracy_model": 47.2,
+   "pick_hit_pct": 47.2,
    "draws_pct": 25.0,
    "market_matched": 506,
-   "log_loss_model_same": 1.0447,
+   "log_loss_model_same": 1.0532,
    "log_loss_market": 1.0272,
    "best_blend": {
     "log_loss": 1.0272,
@@ -25,12 +25,12 @@
   },
   "2026": {
    "matches": 538,
-   "log_loss_model": 1.0389,
-   "accuracy_model": 49.1,
-   "pick_hit_pct": 49.1,
+   "log_loss_model": 1.0409,
+   "accuracy_model": 48.9,
+   "pick_hit_pct": 48.9,
    "draws_pct": 24.5,
    "market_matched": 503,
-   "log_loss_model_same": 1.0348,
+   "log_loss_model_same": 1.0359,
    "log_loss_market": 1.0122,
    "best_blend": {
     "log_loss": 1.0122,
