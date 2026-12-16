@@ -7,6 +7,7 @@
   "CHA|Kon Knueppel": "Out",
   "CHI|Caleb Wilson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
+  "DAL|Tobi Lawal": "Out",
   "DAL|Jett Howard": "Out",
   "DAL|Sergio de Larrea": "Out",
   "DAL|P.J. Washington": "Out",
@@ -33,6 +34,7 @@
   "LAC|Jordan Miller": "Out",
   "LAL|Bronny James": "Out",
   "LAL|Luka Doncic": "Day-To-Day",
+  "MEM|Quinten Post": "Day-To-Day",
   "MEM|Karim Lopez": "Out",
   "MEM|Lawson Lovering": "Day-To-Day",
   "MEM|Ty Jerome": "Out",
@@ -188,7 +190,9 @@
   "UTAH|Josh Green": "26",
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "DAL|Tobi Lawal": "6",
+  "MEM|Quinten Post": "29"
  },
  "last_trigger": 1797457754,
  "triggers": [
