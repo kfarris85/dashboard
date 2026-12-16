@@ -467,3 +467,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx42 — Arena drive chart: defensive TDs
 - A pick-six / fumble-return / return TD on a drive now shows as a turnover (purple, short bar) instead of a TD drive for the team that lost the ball. Seen on BUFF vs UNT (Frisco Football Classic). sw cache gc-v1166.
+
+## 2026-12-15 nx43 — update keeps your page
+- Tapping 'New version ready' reloads to the same page (#/arena etc.) instead of Home. sw cache gc-v1167.

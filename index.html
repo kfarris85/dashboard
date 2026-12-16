@@ -1871,17 +1871,17 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-15-nx42';
+const BUILD='2026-12-15-nx43';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
     const m=/const BUILD='([^']+)'/.exec(await r.text()); if(!m||m[1]===BUILD) return false;
     // reopened after a while away: just load the new version (it opens on Home) instead of asking
-    if(auto){ location.replace(location.pathname+'?v='+Date.now()); return true; }
+    if(auto){ location.replace(location.pathname+'?v='+Date.now()+location.hash); return true; }
     if(document.getElementById('upbar')) return false;
     const b=document.createElement('button'); b.id='upbar'; b.type='button'; b.textContent='New version of the dashboard is ready — tap to update';
     b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:90;border:0;box-shadow:0 4px 16px rgba(0,0,0,.35);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 14px;background:var(--accent);color:var(--panel);font:700 15px/1.2 var(--f-body);cursor:pointer';
-    b.onclick=()=>location.replace(location.pathname+'?v='+Date.now()); document.body.appendChild(b);
+    b.onclick=()=>location.replace(location.pathname+'?v='+Date.now()+location.hash); document.body.appendChild(b);
   }catch(e){}
 }
 setTimeout(checkBuild,4000);
