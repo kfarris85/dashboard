@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T12:44:34+00:00",
+ "updated": "2026-12-16T16:44:25+00:00",
  "season": 2027,
  "source": "CollegeBasketballData.com",
  "teams": {
@@ -3686,17 +3686,17 @@
    "adjoeRk": 259,
    "adjde": 104,
    "adjdeRk": 95,
-   "record": "7-4",
-   "adjt": 66.1,
+   "record": "8-4",
+   "adjt": 66,
    "ff": {
-    "efg": 48.5,
+    "efg": 49.9,
     "efgD": 47.2,
     "tov": 18.0,
     "tovD": 21.0,
-    "orb": 34.3,
-    "orbD": 29.7,
+    "orb": 33.1,
+    "orbD": 30.3,
     "ftr": 32.2,
-    "p3": 28
+    "p3": 27.9
    }
   },
   "2032": {
