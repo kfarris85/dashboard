@@ -439,7 +439,7 @@ def backtest():
 
     def ll(rows):
         return -sum(math.log(max([x[1]['ph'], x[1]['pd'], x[1]['pa']][x[2]], 1e-9)) for x in rows) / len(rows) if rows else None
-    grid = [(hl, rg) for hl in (120, 240, 365, 540) for rg in (0.5, 2.0, 5.0)]
+    grid = [(hl, rg) for hl in (60, 120, 240, 365, 540) for rg in (0.5, 2.0, 5.0, 10.0, 20.0)]
     scores = []
     for hl, rg in grid:
         rows = run(tune_season, hl, rg)
