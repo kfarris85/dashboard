@@ -803,7 +803,7 @@ function modelHTML(g,p){
   const rows=[];
   // Dec 12 2026: the % is the market's no-vig % nudged by the model (the market has been the better forecaster in
   // every league); the model's own % sits next to it.
-  rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.pm!=null&&Math.abs(+p.pm-+p.win)>=0.5?` <span class="muted">· model ${Math.round(+p.pm)}%</span>`:''}${p.pmRaw!=null&&Math.abs(+p.pmRaw-+p.pm)>=0.5?` <span class="muted" title="Corrected by the model's own track record (Dec 16 self-check)">(raw ${Math.round(+p.pmRaw)}%)</span>`:''}${p.conf?` <span class="muted">· ${esc(p.conf)}</span>`:''}`,res(r.su)]);
+  rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.pm!=null&&Math.abs(+p.pm-+p.win)>=0.5?` <span class="muted">· model ${Math.round(+p.pm)}%</span>`:''}${p.draw!=null?` <span class="muted">· draw ${Math.round(+p.draw)}%</span>`:''}${p.pmRaw!=null&&Math.abs(+p.pmRaw-+p.pm)>=0.5?` <span class="muted" title="Corrected by the model's own track record (Dec 16 self-check)">(raw ${Math.round(+p.pmRaw)}%)</span>`:''}${p.conf?` <span class="muted">· ${esc(p.conf)}</span>`:''}`,res(r.su)]);
   if(p.best&&p.value) rows.push(['\u2605 Value',`<b>${esc(p.value.side)}</b> <span class="muted">· model ${p.value.gap} pts off the line${p.value.status==='proven'?'':' · rule still testing'}</span>`,res(r.ats)]);
   rows.push(...priceRows(g,p,S.league));   // Dec 12 2026: good-down-to numbers, fair price, stake
   // Spread & total moved to Details (Dec 2026): ~48-50% ATS and no totals edge in every backtest, so they are info only.
@@ -3432,6 +3432,7 @@ function fmtSpread(M,away,home){
   return esc(M>0?home:away)+' -'+a.toFixed(1);
 }
 function modelLine(g,p){
+  if(LEAGUES[S.league]&&LEAGUES[S.league].soccer) return null;   // Dec 16 2026: soccer is priced 3-way (home/draw/away), no point spread
   const M=modelMargin(g,p); if(M==null) return null;
   const away=(p&&p.away)||g.away.abbr||g.away.short||'', home=(p&&p.home)||g.home.abbr||g.home.short||'';
   let mk=parseLine(p&&p.line,g); if(mk==null) mk=parseLine((g.odds||{}).details,g);
