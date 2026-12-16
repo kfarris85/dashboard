@@ -1,9 +1,9 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-16 15:49",
+ "updated": "2026-12-16 17:04",
  "by": "news",
  "notes": [
-  "official report 04:45PM ET"
+  "official report 06:00PM ET"
  ],
  "games": {
   "401910117": {
@@ -23,55 +23,55 @@
   },
   "401910118": {
    "winner": "CHA",
-   "win": 56.0,
+   "win": 57.0,
    "proj": [
     104,
     106
    ],
-   "spread_pick": "LAC +3.5",
+   "spread_pick": "LAC +4.5",
    "why": "LAC team form +0.5; home court +2.1; Bradley Beal (LAC) out; Jordan Miller (LAC) out; Kon Knueppel (CHA) out",
    "was": {
     "winner": "CHA",
     "win": 56.0
    },
-   "moved": 0.0
+   "moved": 1.0
   },
   "401910119": {
    "winner": "DET",
-   "win": 69.0,
+   "win": 67.0,
    "proj": [
-    104,
+    105,
     110
    ],
-   "spread_pick": "DET -5.5",
-   "why": "DET lineup +2.4 pts; DET team form +1.4; home court +2.1; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Cade Cunningham (DET) out; Jalen Duren (DET) 50% to play; Isaiah Joe (DET) 50% to play",
+   "spread_pick": "PHX +5.5",
+   "why": "DET lineup +2.0 pts; DET team form +1.4; home court +2.1; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Cade Cunningham (DET) out; Isaiah Joe (DET) out",
    "was": {
     "winner": "DET",
     "win": 70.0
    },
-   "moved": -1.0
+   "moved": -3.0
   },
   "401910120": {
    "winner": "IND",
-   "win": 62.0,
+   "win": 64.0,
    "proj": [
     111,
-    115
+    116
    ],
-   "spread_pick": "GS +5.5",
+   "spread_pick": "GS +6.5",
    "why": "IND lineup +2.0 pts; GS team form +0.4; home court +2.1; Jimmy Butler III (GS) out; Stephen Curry (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Draymond Green (GS) 50% to play; Johnny Furphy (IND) out; Tyrese Haliburton (IND) 50% to play",
    "was": {
     "winner": "IND",
     "win": 58.0
    },
-   "moved": 4.0
+   "moved": 6.0
   },
   "401910121": {
    "winner": "ORL",
    "win": 64.0,
    "proj": [
-    108,
-    112
+    109,
+    113
    ],
    "spread_pick": "ORL -2.5",
    "why": "CLE lineup +2.2 pts; ORL team form +3.4; home court +2.1; CLE on back-to-back; Paolo Banchero (ORL) out; Franz Wagner (ORL) out",
@@ -113,25 +113,25 @@
   },
   "401910124": {
    "winner": "CHI",
-   "win": 54.0,
+   "win": 58.0,
    "proj": [
     118,
-    119
+    120
    ],
-   "spread_pick": "CHI +1.5",
-   "why": "CHI lineup +1.4 pts; UTAH team form +1.1; home court +2.1; Darryn Peterson (UTAH) out; Caleb Wilson (CHI) out; Vegas favors UTAH \u2014 lower confidence",
+   "spread_pick": "CHI -1.5",
+   "why": "CHI lineup +1.4 pts; UTAH team form +1.1; home court +2.1; Darryn Peterson (UTAH) out; Caleb Wilson (CHI) out",
    "was": {
     "winner": "CHI",
     "win": 58.0
    },
-   "moved": -4.0
+   "moved": 0.0
   },
   "401910125": {
    "winner": "MEM",
    "win": 53.0,
    "proj": [
-    113,
-    114
+    114,
+    115
    ],
    "spread_pick": "MEM +1.5",
    "why": "MIA lineup +1.9 pts; MEM team form +1.8; home court +2.1; Cameron Boozer (MEM) out; Ty Jerome (MEM) out; Vegas favors MIA \u2014 lower confidence",
