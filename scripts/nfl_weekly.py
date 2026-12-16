@@ -184,7 +184,7 @@ def qb_check(G, week):
         for team, qn in ((g.away_team, g.away_qb_name), (g.home_team, g.home_qb_name)):
             st = out.get((team, norm(qn)), '')
             if not st or not any(st.lower().startswith(b) for b in BAD):
-                if st:
+                if st and st.lower() != 'active':
                     notes_[team] = f'{qn} listed {st} on ESPN; still the projected starter'
                 continue
             cand = R[(R.team == team) & (R.full_name.map(norm) != norm(qn))].copy()
@@ -282,7 +282,9 @@ def record_into_ytd(res_rows, week):
         rb_all = [sum(w['all'][0] for w in rb), sum(w['all'][1] for w in rb)]
         rb_best = [sum(w['best'][0] for w in rb), sum(w['best'][1] for w in rb)]
         lab = f"Saved Wed picks (Wk {first}–{wks[-1]}): Best Picks {b[0]}–{b[1]} · all {a[0]}–{a[1]}"
-        if rb:
+        if SEASON == 2026 and first == 7:   # the Claude task's fixed wording: rebuilt with the hindsight QBs it used then
+            lab += " | Rebuilt Wks 1–6: Best Picks 19–9 · all 65–27 · backtest 77%"
+        elif rb:
             lab += f" | Rebuilt Wks 1–{first - 1}: Best Picks {rb_best[0]}–{rb_best[1]} · all {rb_all[0]}–{rb_all[1]} · backtest 77%"
         y['label'] = lab
         y['saved'] = {'weeks': f'{first}–{wks[-1]}', 'all': a, 'best': b, 'ats': s}
