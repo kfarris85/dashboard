@@ -473,3 +473,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx44 — pick-six drive bar ends where the ball was lost
 - sw cache gc-v1168.
+
+## 2026-12-15 nx45 — line to gain on goal-to-go
+- '& Goal' downs draw the yellow line on the goal line (Arena field, old Arena field, Multiview mini field) instead of hiding it. sw cache gc-v1169.

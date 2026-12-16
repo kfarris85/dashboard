@@ -1871,7 +1871,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-15-nx44';
+const BUILD='2026-12-15-nx45';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -5064,7 +5064,7 @@ function mvStrip(x,g){
     let arr=''; const dv=lp.drive, lpt=lp.team&&String(lp.team.id);
     if(ball!=null&&dv&&dv.start&&dv.start.yardLine!=null&&poss&&lpt===poss){ const s0=100-(+dv.start.yardLine), lo=Math.min(s0,ball), w=Math.abs(ball-s0);
       if(w>=1) arr=`<i class="m2-arr ${dir>0?'r':'l'}" style="left:${MV_FX(lo)};width:${(w*0.84).toFixed(2)}%;--c:${col}"></i>`; }
-    const fd=ball!=null&&si.distance!=null&&si.down>0&&!/goal/i.test(si.downDistanceText||'')?ball+dir*(+si.distance):null;
+    const fd=ball!=null&&si.distance!=null&&si.down>0?(/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dir>0?100:0):ball+dir*(+si.distance)):null;
     const rz=!!si.isRedZone&&poss;
     const ty=String(lp.type&&lp.type.text||''), tag=+lp.scoreValue>0||/touchdown|field goal/i.test(ty)?(/touchdown/i.test(ty)?'TOUCHDOWN':/field goal/i.test(ty)?'FIELD GOAL':/safety/i.test(ty)?'SAFETY':''):'';
     const ez=(t,side)=>`<span class="m2-ez ${side}" style="background:${arCol(t.color)}">${esc(t.abbr||'')}</span>`;
@@ -8103,10 +8103,10 @@ function arFieldHTML(x,sm){
   if(si.possession&&(pm||/^50$/.test(String(si.possessionText||'').trim()))){
     poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&pt.abbr&&pm[1].toUpperCase()===String(pt.abbr).toUpperCase();
     ball=abs(pm?(own?100-n2:n2):50,poss);
-    if(si.distance!=null&&si.down>0&&!/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')) fd=ball+dirOf(poss)*(+si.distance);
+    if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (Kyle): & Goal = line to gain on the goal line
   } else if(plays.length){ const lp=plays[plays.length-1], k=arKind(lp);
     if(lp.e){ poss=lp.e.team; ball=k==='td'?(dirOf(lp.s?lp.s.team:poss)>0?100:0):abs(lp.e.ytez,lp.e.team);
-      if(lp.e.down>0&&lp.e.dist!=null&&k!=='td'&&g.state==='in'&&!/goal/i.test(lp.e.sdd||'')) fd=ball+dirOf(poss)*(+lp.e.dist); } }
+      if(lp.e.down>0&&lp.e.dist!=null&&k!=='td'&&g.state==='in') fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
   if(fd!=null) fd=Math.max(0,Math.min(100,fd));
   const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20);
   const ez=(t,side)=>`<div class="ar-ez ${side}" style="background:${arCol(t.color)}"><span>${esc(t.abbr||'')}</span></div>`;
@@ -8365,9 +8365,9 @@ function arFieldCard(x,sm){
   if(si.possession&&(pm||/^50$/.test(String(si.possessionText||'').trim()))){
     poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&pt.abbr&&pm[1].toUpperCase()===String(pt.abbr).toUpperCase();
     ball=abs(pm?(own?100-n2:n2):50,poss);
-    if(si.distance!=null&&si.down>0&&!/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')) fd=ball+dirOf(poss)*(+si.distance);
+    if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (Kyle): & Goal = line to gain on the goal line
   } else if(plays.length&&g.state==='in'){ const lp=plays[plays.length-1], k=arKind(lp);
-    if(lp.e&&k!=='td'){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null&&!/goal/i.test(lp.e.sdd||'')) fd=ball+dirOf(poss)*(+lp.e.dist); } }
+    if(lp.e&&k!=='td'){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null) fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
   if(fd!=null) fd=Math.max(0,Math.min(100,fd));
   const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20);
   const ez=(t,side)=>`<div class="ar-ez ${side}" style="background:${arCol(t.color)}"><span>${esc(String(t.name||t.abbr||'').toUpperCase())}</span></div>`;
