@@ -1,3 +1,9 @@
+# Arena basketball court redesign (Dec 16, 2026)
+
+- **Court:** hardwood floor, keys and center circle painted in the home team's color, a team-colored apron with "◀ TEAM shoots" labels. Shots use team colors (arTC): made = filled disc with a white ring, missed = an X; the latest shot gets a dashed ring and a pulse.
+- **Hot zones view** (new Shots / Hot zones toggle): paint, mid-range and 3PT made/attempts and % for each team on its half, shaded red (5+ points above league average), blue (5+ below) or gray (near average or under 5 attempts). League averages in AR_ZAVG (NBA .58/.42/.36, college .55/.37/.34). Paint = inside the key (NBA 16 ft, college 12 ft wide), as NBA stats count it.
+- **Shooting table:** adds In the paint and Mid-range rows.
+
 # Page split into files + deploy by GitHub Action (Dec 15, 2026)
 
 - **Where the code lives now:** index.html is only the page markup (~14 KB). Styles are in **app.css**, the Game Center code in **app.js**, and the Arena in **arena.js**, which loads the first time the Arena opens. Edit app.js / app.css / arena.js, not index.html.

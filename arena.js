@@ -135,32 +135,59 @@ const arPreOv=x=>x.g.state==='pre'?`<div class="ar-pre"><b>${AR_START[AR_KIND[x.
 const arDot=(cx,cy,r,col,filled,extra,title)=>`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" style="fill:${filled?col:'none'};stroke:${filled?'#fff':col}" stroke-width="${filled?r*0.28:r*0.35}" ${extra||''}>${title?`<title>${esc(title)}</title>`:''}</circle>`;
 const arTeamLeg=(g,ac,extra)=>`<div class="ar-leg"><span><i class="c" style="background:${ac.a}"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:${ac.h}"></i>${esc(g.home.abbr||'')}</span><span><i class="c f"></i>${extra&&extra[0]||'Made'}</span><span><i class="c o"></i>${extra&&extra[1]||'Missed'}</span>${extra&&extra[2]?`<span class="mu">${extra[2]}</span>`:''}</div>`;
 /* ---------- basketball ---------- */
+/* Dec 16 2026 (Kyle): the court got a real look. Hardwood floor, painted keys and center circle in the home team's
+   color, a team-colored apron with the shooting directions, made shots as filled discs and misses as an X in team
+   colors, and a Hot zones view: paint, mid-range and 3s per team, shaded against the league's usual FG%. */
 const arFT=p=>/free ?throw/i.test(p.ty)||/free throw/i.test(p.txt)||p.pa===1;   // college tags every free throw 'MadeFreeThrow', made or not
-function arCourtSVG(college){
-  const key=college?'190 120':'170 160', ky=college?[190,120]:[170,160];
+const arZone=(p,college)=>{ if(p.pa===3||/three point|3-pt|3pt/i.test(p.txt)) return 't'; const w=college?6:8; return Math.abs(p.x-25)<=w&&p.y<=19?'p':'m'; };
+const AR_ZAVG={nba:{p:.58,m:.42,t:.36},cbb:{p:.55,m:.37,t:.34}};
+function arZoneStats(shots,college){ const z={p:[0,0],m:[0,0],t:[0,0]}; for(const p of shots){ const k=arZone(p,college); z[k][1]++; if(p.made) z[k][0]++; } return z; }
+function arCourtGeo(college){
+  const ky=college?[190,120]:[170,160];
   const three=college?'M0 33.5 L99.3 33.5 A221.5 221.5 0 0 1 99.3 466.5 L0 466.5':'M0 30 L142 30 A237.5 237.5 0 0 1 142 470 L0 470';
-  const half=`<rect x="0" y="${ky[0]}" width="190" height="${ky[1]}" class="pt"/><rect x="0" y="${ky[0]}" width="190" height="${ky[1]}"/><circle cx="190" cy="250" r="60"/><path d="${three}"/><path d="M52.5 210 A40 40 0 0 1 52.5 290"/><line x1="40" y1="220" x2="40" y2="280" class="bd"/><circle cx="52.5" cy="250" r="7.5" class="hp"/>`;
-  return `<rect x="0" y="0" width="940" height="500" class="cf"/><g class="ln">${half}<g transform="translate(940 500) rotate(180)">${half}</g><line x1="470" y1="0" x2="470" y2="500"/><circle cx="470" cy="250" r="60"/><rect x="0" y="0" width="940" height="500"/></g>`;
+  return {ky,three};
+}
+function arCourtSVG(college,logo){
+  const {ky,three}=arCourtGeo(college);
+  const half=`<rect x="0" y="${ky[0]}" width="190" height="${ky[1]}" class="pt"/><circle cx="190" cy="250" r="60" class="ftc"/><rect x="0" y="${ky[0]}" width="190" height="${ky[1]}"/><path d="${three}"/><path d="M52.5 210 A40 40 0 0 1 52.5 290"/><line x1="40" y1="220" x2="40" y2="280" class="bd"/><circle cx="52.5" cy="250" r="7.5" class="hp"/>`;
+  const wood=`<defs><pattern id="arWood" width="940" height="56" patternUnits="userSpaceOnUse"><rect width="940" height="56" class="w0"/><rect y="0" width="940" height="14" class="w1"/><rect y="28" width="940" height="14" class="w2"/><path d="M0 14H940M0 28H940M0 42H940" class="ws"/><path d="M180 0V14M610 14V28M330 28V42M820 42V56M90 42V56M470 0V14" class="ws"/></pattern><radialGradient id="arSheen" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient><clipPath id="arCC"><circle cx="470" cy="250" r="58"/></clipPath></defs>`;
+  return `${wood}<rect x="-44" y="-34" width="1028" height="568" rx="10" class="ap"/><rect x="0" y="0" width="940" height="500" fill="url(#arWood)"/><rect x="0" y="0" width="940" height="500" fill="url(#arSheen)"/><circle cx="470" cy="250" r="60" class="cc"/>${logo?`<image href="${esc(logo)}" x="422" y="202" width="96" height="96" clip-path="url(#arCC)" class="clg"/>`:''}<g class="ln">${half}<g transform="translate(940 500) rotate(180)">${half}</g><line x1="470" y1="0" x2="470" y2="500"/><circle cx="470" cy="250" r="60"/><rect x="0" y="0" width="940" height="500"/></g>`;
+}
+function arZonesSVG(x,shots){
+  const g=x.g, college=x.lg==='cbb', aid=String(g.away.id), {ky,three}=arCourtGeo(college), avg=AR_ZAVG[college?'cbb':'nba'];
+  const side=(tid,flip)=>{ const z=arZoneStats(shots.filter(p=>p.team===tid),college);
+    const tone=(k)=>{ const [m,a]=z[k]; if(a<5) return 'zn'; const d=m/a-avg[k]; return d>=.05?'zh':d<=-.05?'zc':'zn'; };
+    const inside=`${three} Z`, key=`M0 ${ky[0]}h190v${ky[1]}h-190Z`;
+    const lab=(k,cx,cy,nm)=>{ const [m,a]=z[k]; return `<g class="zl" transform="translate(${cx} ${cy})${flip?' rotate(180)':''}"><rect x="-86" y="-62" width="172" height="124" rx="18"/><text y="-26" class="zn1">${nm}</text><text y="18" class="zn2">${m}/${a}</text><text y="50" class="zn3">${a?Math.round(m/a*100)+'%':'—'}</text></g>`; };
+    const body=`<path d="M0 0H470V500H0Z ${inside}" fill-rule="evenodd" class="${tone('t')}"/><path d="${inside} ${key}" fill-rule="evenodd" class="${tone('m')}"/><path d="${key}" class="${tone('p')}"/>${lab('m',92,96,'MID')}${lab('p',105,250,'PAINT')}${lab('t',375,250,'3PT')}`;
+    return flip?`<g transform="translate(940 500) rotate(180)">${body}</g>`:body; };
+  const hid=String(g.home.id);
+  return `<g class="zones">${S.ar.sf!=='a'?side(hid,false):''}${S.ar.sf!=='h'?side(aid,true):''}</g>`;
 }
 function arBBHTML(x,sm){
-  const g=x.g, cl=g.home.logo?`<image href="${esc(g.home.logo)}" x="425" y="205" width="90" height="90" opacity=".28"/>`:'', aid=String(g.away.id), shots=sm&&sm.k==='bb'?sm.plays.filter(p=>p.shot&&p.x!=null&&!arFT(p)&&arF(p.team===aid?'a':'h',p.q)):[];
+  const g=x.g, aid=String(g.away.id), zones=S.ar.bv==='z';
+  const shots=sm&&sm.k==='bb'?sm.plays.filter(p=>p.shot&&p.x!=null&&!arFT(p)&&arF(p.team===aid?'a':'h',p.q)):[];
   const last=shots.length?shots[shots.length-1].id:null;
-  const m=shots.map(p=>{ const away=p.team===aid, X=away?940-p.y*10:p.y*10, Y=away?500-p.x*10:p.x*10, col=away?'var(--ca)':'var(--ch)', l=p.id===last;
-    return arDot(X,Y,l?13:9,col,p.made,l?'class="ar-new"':'',p.txt); }).join('');
-  const lab=`<text x="235" y="485" class="tl">${esc(g.home.abbr||'')} shoots ←</text><text x="705" y="485" class="tl">→ ${esc(g.away.abbr||'')} shoots</text>`;
-  return `<div class="ar-surf bb"><svg viewBox="0 0 940 500" role="img" aria-label="Shot chart: ${shots.length} shots">${arCourtSVG(x.lg==='cbb')}${cl}${m}${lab}</svg>${arPreOv(x)}</div>${arTeamLeg(g,{a:'var(--ca)',h:'var(--ch)'},['Made','Missed','Free throws not shown'])}`;
+  const m=zones?'':shots.map(p=>{ const away=p.team===aid, X=away?940-p.y*10:p.y*10, Y=away?500-p.x*10:p.x*10, col=away?'var(--ca)':'var(--ch)', l=p.id===last, r=l?13:9.5, t=`<title>${esc(p.txt)}</title>`;
+    const ring=l?`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r+9}" class="lr" style="stroke:${col}"/>`:'';
+    if(p.made) return `<g${l?' class="ar-new"':''}>${ring}<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r}" class="mk" style="fill:${col}"/>${t}</g>`;
+    const s=r*0.78, d=`M${(X-s).toFixed(1)} ${(Y-s).toFixed(1)}L${(X+s).toFixed(1)} ${(Y+s).toFixed(1)}M${(X-s).toFixed(1)} ${(Y+s).toFixed(1)}L${(X+s).toFixed(1)} ${(Y-s).toFixed(1)}`;
+    return `<g${l?' class="ar-new"':''}>${ring}<path d="${d}" class="mx0"/><path d="${d}" class="mx" style="stroke:${col}"/>${t}</g>`; }).join('');
+  const lab=`<text x="235" y="524" class="tl">◀ ${esc(g.home.abbr||'')} shoots</text><text x="705" y="524" class="tl">${esc(g.away.abbr||'')} shoots ▶</text>`;
+  const leg=`<div class="ar-leg"><span><i class="c" style="background:var(--ca)"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:var(--ch)"></i>${esc(g.home.abbr||'')}</span>${zones?`<span><i class="c zh"></i>Hot · above league avg</span><span><i class="c zc"></i>Cold · below</span><span><i class="c zg"></i>Near avg or few shots</span>`:`<span><i class="c f"></i>Made</span><span><b class="xk">✕</b>Missed</span>`}<span class="mu">Free throws not shown</span></div>`;
+  return `<div class="ar-surf bb${zones?' zv':''}"><svg viewBox="-44 -34 1028 568" role="img" aria-label="${zones?'Hot zones':'Shot chart'}: ${shots.length} shots">${arCourtSVG(x.lg==='cbb',g.home.logo)}${zones?arZonesSVG(x,shots):m}${lab}</svg>${arPreOv(x)}</div>${leg}`;
 }
-function arBBStats(g,sm){
+function arBBStats(g,sm,college){
   if(!sm||sm.k!=='bb') return ''; const aid=String(g.away.id), hid=String(g.home.id);
   const st=tid=>{ const s=sm.plays.filter(p=>p.shot&&p.team===tid&&!arFT(p)), m=s.filter(p=>p.made), t3=s.filter(p=>p.pa===3||/three point/i.test(p.txt)), m3=t3.filter(p=>p.made), ft=sm.plays.filter(p=>p.team===tid&&arFT(p)), mft=ft.filter(p=>p.made);
-    return {fg:`${m.length}-${s.length}`,fgp:s.length?Math.round(m.length/s.length*100)+'%':'—',t3:`${m3.length}-${t3.length}`,ft:`${mft.length}-${ft.length}`}; };
+    const z=arZoneStats(s.filter(p=>p.x!=null),college); return {fg:`${m.length}-${s.length}`,fgp:s.length?Math.round(m.length/s.length*100)+'%':'—',t3:`${m3.length}-${t3.length}`,ft:`${mft.length}-${ft.length}`,pt:`${z.p[0]}-${z.p[1]}`,md:`${z.m[0]}-${z.m[1]}`}; };
   const a=st(aid), h=st(hid);
   // current scoring run: points since the other team last scored
   let run=null; const sc=sm.plays.filter(p=>p.made&&p.val>0);
   if(sc.length){ const lt=sc[sc.length-1].team; let pts=0, opp=0, i=sc.length-1; while(i>=0&&sc[i].team===lt){ pts+=sc[i].val; i--; }
     if(pts>=6) run={t:lt===aid?g.away.abbr:g.home.abbr,pts}; }
   const row=(l,va,vh)=>`<tr><th>${l}</th><td class="mono">${va}</td><td class="mono">${vh}</td></tr>`;
-  return `<section class="nx-card ar-st"><div class="ar-h"><span>Shooting (from the play by play)</span>${run?`<em class="hot">${esc(run.t)} ${run.pts}-0 run</em>`:''}</div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Field goals',a.fg,h.fg)}${row('FG %',a.fgp,h.fgp)}${row('3-pointers',a.t3,h.t3)}${row('Free throws',a.ft,h.ft)}</tbody></table></section>`;
+  return `<section class="nx-card ar-st"><div class="ar-h"><span>Shooting (from the play by play)</span>${run?`<em class="hot">${esc(run.t)} ${run.pts}-0 run</em>`:''}</div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Field goals',a.fg,h.fg)}${row('FG %',a.fgp,h.fgp)}${row('In the paint',a.pt,h.pt)}${row('Mid-range',a.md,h.md)}${row('3-pointers',a.t3,h.t3)}${row('Free throws',a.ft,h.ft)}</tbody></table></section>`;
 }
 /* ---------- hockey ---------- */
 function arRinkSVG(){
@@ -517,10 +544,11 @@ function arFiltBar(x,sm){
   if(k==='bb'||k==='hk'||k==='sc'){ const reg=k==='sc'?2:k==='hk'?3:x.lg==='cbb'?2:4, n=Math.max(arMaxQ(sm),1);
     const lab=q=>k==='sc'?(q===1?'1H':q===2?'2H':'ET'):k==='hk'?(q<=3?'P'+q:q===4?'OT':'SO'):x.lg==='cbb'?(q<=2?(q===1?'1H':'2H'):'OT'):(q<=4?'Q'+q:'OT');
     pb=[0,...Array.from({length:Math.min(n,reg+3)},(_,i)=>i+1)].map(q=>`<button type="button" data-arsp="${q}" aria-pressed="${S.ar.sp===q}">${q?lab(q):'All'}</button>`).join(''); }
+  const bv=k==='bb'?`<div class="ar-seg" role="group" aria-label="Court shows"><button type="button" data-arbv="s" aria-pressed="${S.ar.bv!=='z'}">Shots</button><button type="button" data-arbv="z" aria-pressed="${S.ar.bv==='z'}">Hot zones</button></div>`:'';
   const zm=k==='bs'?`<div class="ar-seg" role="group" aria-label="Strike zone shows"><button type="button" data-arzm="ab" aria-pressed="${S.ar.zm!=='p'}">This at-bat</button><button type="button" data-arzm="p" aria-pressed="${S.ar.zm==='p'}">Pitcher's game</button></div>`:'';
-  return `<div class="ar-fb"><div class="ar-seg" role="group" aria-label="Team">${tb}</div>${pb?`<div class="ar-seg" role="group" aria-label="Period">${pb}</div>`:''}${zm}</div>`;
+  return `<div class="ar-fb"><div class="ar-seg" role="group" aria-label="Team">${tb}</div>${pb?`<div class="ar-seg" role="group" aria-label="Period">${pb}</div>`:''}${zm}${bv}</div>`;
 }
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-arsf],[data-arsp],[data-arzm]'); if(!t) return;
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-arsf],[data-arsp],[data-arzm],[data-arbv]'); if(!t) return; if(t.dataset.arbv) S.ar.bv=t.dataset.arbv;
   if(t.dataset.arsf) S.ar.sf=t.dataset.arsf; if(t.dataset.arsp!=null) S.ar.sp=+t.dataset.arsp; if(t.dataset.arzm) S.ar.zm=t.dataset.arzm; renderArena(); });
 
 /* ---------- basketball shot zones + hot hand ---------- */
@@ -728,7 +756,7 @@ function renderArena(){
     surf=`<section class="nx-card ar-fc ${k}${(k==='sc'||k==='bs')&&arNight(g)?' night':''}" style="--tca:${tc.a};--tch:${tc.h}"><div class="ar-ct2"><h3>${TT[k]}</h3><span>${esc(arStatusTxt(g))}</span></div>${arFiltBar(x,sm)}${dd?`<div class="ar-ab">${dd}</div>`:''}${k==='bb'?arBBHTML(x,sm):k==='hk'?arHKHTML(x,sm):k==='sc'?arSCHTML(x,sm):arBSHTML(x,sm)}${arLastCard(x,sm)}</section>${k==='sc'?arTimeline(x,sm):''}`; }
   let info='';
   if(k==='fb'){ const dvs=sm&&sm.k==='fb'&&(sm.cur||sm.drives[sm.drives.length-1]); if(dvs) info=`<section class="nx-card ar-drive"><div class="ar-h"><span>${sm.cur?'This drive':'Last drive'} · ${esc(dvs.ab)}</span><em>${esc(dvs.res&&!sm.cur?dvs.res:'')}</em></div><p class="mono">${esc(dvs.desc||`${dvs.plays.filter(p=>p.s&&!arNoBar(p.ty)).length} plays`)}</p></section>`; }
-  else if(k==='bb') info=arBBStats(g,sm); else if(k==='hk') info=arHKStats(g,sm); else if(k==='sc') info=arSCStats(g,sm);
+  else if(k==='bb') info=arBBStats(g,sm,x.lg==='cbb'); else if(k==='hk') info=arHKStats(g,sm); else if(k==='sc') info=arSCStats(g,sm);
   const pk0=el.querySelector('.ar-pick'), pkL=pk0?pk0.scrollLeft:0;
   el.innerHTML=`<div class="ar-wrap">${tabs}${arCtl()}${arRZBar()}${picker}${arHeader(x,sm)}
     <div class="ar ar2">
