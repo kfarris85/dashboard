@@ -18,6 +18,7 @@
   "DET|Javonte Green": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
+  "GS|De'Anthony Melton": "Day-To-Day",
   "GS|Stephen Curry": "Out",
   "GS|Draymond Green": "Day-To-Day",
   "GS|Moses Moody": "Out",
@@ -192,9 +193,10 @@
   "WSH|Jamir Watkins": "27",
   "DAL|Tobi Lawal": "6",
   "MEM|Quinten Post": "29",
-  "PHI|Dean Wade": "20"
+  "PHI|Dean Wade": "20",
+  "GS|De'Anthony Melton": "9"
  },
- "last_trigger": 1797462262,
+ "last_trigger": 1797464053,
  "triggers": [
   {
    "at": "15:49",
@@ -207,10 +209,14 @@
    "why": [
     "TOR Collin Murray-Boyles (25 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "17:34",
+   "why": [
+    "DET Isaiah Joe (31 mpg): Day-To-Day -> Out",
+    "GS De'Anthony Melton (25 mpg): not listed -> Day-To-Day",
+    "TOR Jamison Battle (23 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "DET Isaiah Joe (31 mpg): Day-To-Day -> Out",
-  "TOR Jamison Battle (23 mpg): Day-To-Day -> Out"
  ]
 }
