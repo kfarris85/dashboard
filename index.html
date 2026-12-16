@@ -1871,7 +1871,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-15-nx46';
+const BUILD='2026-12-15-nx47';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -8109,8 +8109,8 @@ function arFieldHTML(x,sm){
       if(lp.e.down>0&&lp.e.dist!=null&&k!=='td'&&g.state==='in') fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
   // Dec 15 2026 (Kyle): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
   // down and distance after the drive's last real play, so the yellow line stays on the field.
-  if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ const e=plays[i].e; if(!e) continue;
-    if(String(e.team)===poss&&e.down>0&&e.dist!=null) fd=/goal/i.test(e.sdd||e.dd||'')?(dirOf(poss)>0?100:0):abs(e.ytez,e.team)+dirOf(poss)*(+e.dist);
+  if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ if(/timeout|end of|official/i.test(plays[i].ty||'')) continue; const e=plays[i].e; if(!e||!(e.down>0)||e.dist==null) continue;   // timeouts carry no real down: skip them
+    if(String(e.team)===poss) fd=/goal/i.test(e.sdd||e.dd||'')?(dirOf(poss)>0?100:0):abs(e.ytez,e.team)+dirOf(poss)*(+e.dist);
     break; }
   if(fd!=null) fd=Math.max(0,Math.min(100,fd));
   const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20);
@@ -8375,8 +8375,8 @@ function arFieldCard(x,sm){
     if(lp.e&&k!=='td'){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null) fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
   // Dec 15 2026 (Kyle): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
   // down and distance after the drive's last real play, so the yellow line stays on the field.
-  if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ const e=plays[i].e; if(!e) continue;
-    if(String(e.team)===poss&&e.down>0&&e.dist!=null) fd=/goal/i.test(e.sdd||e.dd||'')?(dirOf(poss)>0?100:0):abs(e.ytez,e.team)+dirOf(poss)*(+e.dist);
+  if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ if(/timeout|end of|official/i.test(plays[i].ty||'')) continue; const e=plays[i].e; if(!e||!(e.down>0)||e.dist==null) continue;   // timeouts carry no real down: skip them
+    if(String(e.team)===poss) fd=/goal/i.test(e.sdd||e.dd||'')?(dirOf(poss)>0?100:0):abs(e.ytez,e.team)+dirOf(poss)*(+e.dist);
     break; }
   if(fd!=null) fd=Math.max(0,Math.min(100,fd));
   const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20);

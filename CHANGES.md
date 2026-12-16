@@ -479,3 +479,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx46 — line to gain survives timeouts
 - When ESPN's situation has no down & distance (timeouts, reviews, breaks), the yellow line comes from the drive's last real play. sw cache gc-v1170.
+
+## 2026-12-15 nx47 — line-to-gain fallback skips timeouts
+- sw cache gc-v1171.
