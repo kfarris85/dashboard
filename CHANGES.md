@@ -1,3 +1,12 @@
+# Page split into files + deploy by GitHub Action (Dec 15, 2026)
+
+- **Where the code lives now:** index.html is only the page markup (~14 KB). Styles are in **app.css**, the Game Center code in **app.js**, and the Arena in **arena.js**, which loads the first time the Arena opens. Edit app.js / app.css / arena.js, not index.html.
+- **Versioning:** BUILD is declared in index.html's `<head>`, and index.html loads `app.css?v=BUILD` and `app.js?v=BUILD`. Bump BUILD and both `?v=` values together (Page Test checks they match). arena.js uses BUILD automatically.
+- **Arena hand-off:** app.js keeps the Arena's state (S.ar), sport list (AR_LG), kinds (AR_KIND) and arCol because Home and Multiview use them, plus the `[data-arena]` click that opens the Arena from other pages. Everything else is in arena.js, which gets shared helpers from `window.__GC` and returns `window.__GC_AR = {renderArena, loadArena}`. A new helper used by the Arena must be added to the list in `arenaLoad()`.
+- **PC copy:** needs app.css, app.js and arena.js next to Sports Dashboard.html.
+- **Deploy:** .github/workflows/pages.yml publishes the site once Settings → Pages → Source is "GitHub Actions" (no 10-builds-an-hour limit). Person pushes start it; the Dashboard Clock starts it every 2 min when main has new bot commits. Until the setting is switched it checks and stops, and GitHub keeps building from the branch.
+- **Page Test:** now opens the Arena and up to 4 of its games, checks the asset versions, and can test another page first (`gc_url` input, no phone alert).
+
 # Model tests: MoneyPuck xG for the NHL, SP+ / CBBD in the blend test (Dec 14, 2026)
 
 - **NHL backtest (report only):** scripts/nhl_mp_bt.py, started by hand from the "NHL MoneyPuck xG Backtest" workflow. It runs the same walk-forward as the Dec 12 xG test with MoneyPuck's expected goals (plain, score/venue-adjusted, flurry-adjusted) in place of fastRhockey's. A source only replaces fastR if it has lower holdout log loss overall and in 2 of 3 seasons. data/nhl/mp_xg_backtest.json. **Result (Dec 14): keep fastR.** Holdout log loss fastR 0.6722, MoneyPuck 0.6743, score/venue-adjusted 0.6751, flurry-adjusted 0.6744; fastR was better in all 3 seasons. Tested and rejected.

@@ -7,7 +7,7 @@ games, or a data file that has gone stale.
 ESPN blocks browser requests from GitHub's servers, so ESPN calls are fetched here and handed to the page
 (same as the Streak Board's track_snapshot.py). Prints one line per check; exit 1 if any check failed.
 """
-import sys, json, time, urllib.request, datetime as dt
+import re, sys, json, time, urllib.request, datetime as dt
 from playwright.sync_api import sync_playwright
 
 GC = sys.argv[1] if len(sys.argv) > 1 else "https://kfarris85.github.io/dashboard/"
@@ -46,11 +46,12 @@ def age_h(iso):
 
 
 # ---- 1. data files are fresh (hours) ----
+GCD, SBD = GC.split("?")[0].rsplit("/", 1)[0] + "/data/", SB.split("?")[0].rsplit("/", 1)[0] + "/data/"   # works for .../dashboard/ and .../dashboard/next.html
 FRESH = [("picks.json", "updated", 30), ("model_eval.json", "updated", 48), ("lines.json", "updated", 3),
          ("ufc.json", "updated", 30), ("history.json", "updated", 30)]
 for f, key, hrs in FRESH:
     try:
-        d = json.loads(get(GC.split("?")[0] + "data/" + f + "?t=" + str(int(time.time()))))
+        d = json.loads(get(GCD + f + "?t=" + str(int(time.time()))))
         a = age_h(d.get(key))
         check(a is not None and a <= hrs, f"data/{f} updated {('%.1f h ago' % a) if a is not None else 'unknown'} (limit {hrs} h)")
     except Exception as e:
@@ -61,7 +62,6 @@ def jget(url):
     return json.loads(get(url + ("&" if "?" in url else "?") + "t=" + str(int(time.time()))))
 
 
-GCD, SBD = GC.split("?")[0].rsplit("/", 1)[0] + "/data/", SB.split("?")[0].rsplit("/", 1)[0] + "/data/"   # works for .../dashboard/ and .../dashboard/next.html
 try:   # job status file: written every 15 min by Live Lines; stale = the Clock or Live Lines is down
     a = age_h(jget(GCD + "gh_status.json").get("updated"))
     check(a is not None and a <= 1, f"data/gh_status.json updated {('%.1f h ago' % a) if a is not None else 'unknown'} (limit 1 h)")
@@ -91,6 +91,15 @@ try:   # Streak Board export runs every 2 h from 7:20 AM to 11:20 PM CT
     check(len(T) > 0 and not late, f"Streak Board track.json: {len(T)} picks" + (f", {len(late)} ungraded 4+ days after the game" if late else ""))
 except Exception as e:
     check(False, f"Streak Board data could not be checked: {e}")
+
+try:   # Dec 15 2026: index.html loads app.css/app.js with ?v=BUILD; a forgotten bump would serve old code for a while
+    page = get(GC.split("?")[0] + ("&" if "?" in GC else "?") + "t=" + str(int(time.time())))
+    page = page.decode("utf-8", "replace") if isinstance(page, bytes) else page
+    b = re.search(r"const BUILD='([^']+)'", page); vs = set(re.findall(r'(?:app\.css|app\.js)\?v=([^"\']+)', page))
+    if b and vs:
+        check(vs == {b.group(1)}, f"index.html asset versions match BUILD {b.group(1)}" + ("" if vs == {b.group(1)} else f" (found {sorted(vs)})"))
+except Exception as e:
+    check(False, f"index.html could not be checked: {e}")
 
 # ---- 2. pages ----
 def in_season(lg):
