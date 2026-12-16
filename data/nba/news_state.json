@@ -80,8 +80,8 @@
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
+  "TOR|Collin Murray-Boyles": "Out",
   "TOR|Jamison Battle": "Day-To-Day",
-  "TOR|Collin Murray-Boyles": "Day-To-Day",
   "TOR|Kawhi Leonard": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Darryn Peterson": "Out",
@@ -195,12 +195,18 @@
   "MEM|Quinten Post": "29",
   "PHI|Dean Wade": "20"
  },
- "last_trigger": 1797457754,
+ "last_trigger": 1797462262,
  "triggers": [
   {
    "at": "15:49",
    "why": [
     "GS Stephen Curry (28 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "17:04",
+   "why": [
+    "TOR Collin Murray-Boyles (25 mpg): Day-To-Day -> Out"
    ]
   }
  ]
