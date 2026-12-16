@@ -18,7 +18,7 @@
   "DET|Jalen Duren": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
-  "GS|Stephen Curry": "Day-To-Day",
+  "GS|Stephen Curry": "Out",
   "GS|Draymond Green": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
@@ -190,6 +190,13 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797457754,
+ "triggers": [
+  {
+   "at": "15:49",
+   "why": [
+    "GS Stephen Curry (28 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
