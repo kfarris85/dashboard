@@ -1,122 +1,7 @@
 {
-"sheet": "2026-27 NHL Picks (Dec 15)",
+"sheet": "2026-27 NHL Picks (Dec 16)",
 "url": "",
 "games": [
-{
-"id": "401892926",
-"date": "2026-12-14",
-"away": "BUF",
-"home": "OTT",
-"pick": "OTT",
-"win": 61,
-"conf": "Solid",
-"best": true,
-"vegas": 62,
-"line": "OTT -1.5",
-"spreadPick": "BUF +1.5",
-"cover": 61,
-"agrees": true,
-"proj": [
-2.78,
-3.42
-],
-"fTotal": 6.2,
-"total": 5.5,
-"lean": "Over",
-"why": "power #4 vs #15; model goals 2.8–3.4; home ice"
-},
-{
-"id": "401892927",
-"date": "2026-12-14",
-"away": "FLA",
-"home": "PHI",
-"pick": "PHI",
-"win": 51,
-"conf": "Toss-up",
-"best": false,
-"vegas": 47,
-"line": "FLA -1.5",
-"spreadPick": "PHI +1.5",
-"cover": 71,
-"agrees": false,
-"proj": [
-3.0,
-3.05
-],
-"fTotal": 6.05,
-"total": 5.5,
-"lean": "Over",
-"why": "power #17 vs #11; model goals 3.0–3.1; home ice; Vegas favors FLA — lower confidence"
-},
-{
-"id": "401892928",
-"date": "2026-12-14",
-"away": "EDM",
-"home": "MTL",
-"pick": "MTL",
-"win": 52,
-"conf": "Toss-up",
-"best": false,
-"vegas": 51,
-"line": "MTL -1.5",
-"spreadPick": "EDM +1.5",
-"cover": 68,
-"agrees": true,
-"proj": [
-3.11,
-3.24
-],
-"fTotal": 6.36,
-"total": 6.5,
-"lean": "Under",
-"why": "power #13 vs #12; model goals 3.1–3.2; home ice"
-},
-{
-"id": "401892929",
-"date": "2026-12-14",
-"away": "UTA",
-"home": "COL",
-"pick": "COL",
-"win": 61,
-"conf": "Solid",
-"best": false,
-"vegas": 58,
-"line": "COL -1.5",
-"spreadPick": "UTA +1.5",
-"cover": 60,
-"agrees": true,
-"proj": [
-2.95,
-3.6
-],
-"fTotal": 6.55,
-"total": 6.5,
-"lean": "Under",
-"why": "power #2 vs #9; model goals 2.9–3.6; home ice"
-},
-{
-"id": "401892930",
-"date": "2026-12-14",
-"away": "VAN",
-"home": "SJ",
-"pick": "SJ",
-"win": 61,
-"conf": "Solid",
-"best": true,
-"vegas": 66,
-"line": "SJ -1.5",
-"spreadPick": "VAN +1.5",
-"cover": 61,
-"agrees": true,
-"proj": [
-2.96,
-3.6
-],
-"fTotal": 6.56,
-"total": 6.5,
-"lean": "Under",
-"why": "power #28 vs #32; model goals 3.0–3.6; home ice"
-},
 {
 "id": "401892931",
 "date": "2026-12-15",
@@ -369,7 +254,99 @@
 "total": 6.5,
 "lean": "Under",
 "why": "power #10 vs #7; model goals 3.0–3.2; home ice"
+},
+{
+"id": "401892942",
+"date": "2026-12-16",
+"away": "NYR",
+"home": "PHI",
+"pick": "PHI",
+"win": 55,
+"conf": "Lean",
+"best": false,
+"vegas": 57,
+"line": "PHI -1.5",
+"spreadPick": "NYR +1.5",
+"cover": 67,
+"agrees": true,
+"proj": [
+2.82,
+3.1
+],
+"fTotal": 5.92,
+"total": 5.5,
+"lean": "Over",
+"why": "power #17 vs #20; model goals 2.8–3.1; home ice"
+},
+{
+"id": "401892943",
+"date": "2026-12-16",
+"away": "NYI",
+"home": "COL",
+"pick": "COL",
+"win": 69,
+"conf": "Strong",
+"best": true,
+"vegas": 70,
+"line": "COL -1.5",
+"spreadPick": "NYI +1.5",
+"cover": 53,
+"agrees": true,
+"proj": [
+2.61,
+3.76
+],
+"fTotal": 6.38,
+"total": 6.5,
+"lean": "Under",
+"why": "power #2 vs #26; model goals 2.6–3.8; home ice"
+},
+{
+"id": "401892944",
+"date": "2026-12-16",
+"away": "VAN",
+"home": "ANA",
+"pick": "ANA",
+"win": 67,
+"conf": "Strong",
+"best": true,
+"vegas": 70,
+"line": "ANA -1.5",
+"spreadPick": "VAN +1.5",
+"cover": 54,
+"agrees": true,
+"proj": [
+2.86,
+3.92
+],
+"fTotal": 6.77,
+"total": 6.5,
+"lean": "Over",
+"why": "power #23 vs #32; model goals 2.9–3.9; home ice"
+},
+{
+"id": "401892945",
+"date": "2026-12-16",
+"away": "SJ",
+"home": "VGK",
+"pick": "VGK",
+"win": 71,
+"conf": "Strong",
+"best": true,
+"vegas": 68,
+"line": "VGK -1.5",
+"spreadPick": "SJ +1.5",
+"cover": 51,
+"agrees": true,
+"proj": [
+2.71,
+3.98
+],
+"fTotal": 6.69,
+"total": 6.5,
+"lean": "Over",
+"why": "power #5 vs #28; model goals 2.7–4.0; home ice"
 }
 ],
-"updated": "2026-12-15T16:17:35-06:00"
+"updated": "2026-12-16T09:17:28-06:00"
 }
