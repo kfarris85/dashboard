@@ -1871,7 +1871,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-15-nx39';
+const BUILD='2026-12-15-nx40';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -4972,7 +4972,26 @@ document.addEventListener('change',e=>{ if(e.target&&e.target.id==='propStat') p
 /* ---------- Multiview: pin games from any sport into one live page ---------- */
 S.mv=(()=>{ try{ const a=JSON.parse(store.get('mv')||'[]'); const cut=ymd(new Date(Date.now()-36*36e5)); return Array.isArray(a)?a.filter(x=>x&&x.lg&&x.id&&LEAGUES[x.lg]&&x.d>=cut):[]; }catch(e){ return []; } })();
 S.mvEv={};
-function mvSave(){ store.set('mv',JSON.stringify(S.mv)); }
+function mvSave(){ store.set('mv',JSON.stringify(S.mv)); mvSyncSoon(); }
+/* Dec 15 2026 (Kyle): Multiview -> Android widget. The list (teams, start time, model pick; no scores) is posted to a
+   public ntfy.sh topic that only this dashboard and the widget use. Anyone with the topic name could read the game
+   list, nothing else. Posted when the list changes, when team names fill in, and every 6 h so ntfy's 12 h cache keeps it. */
+const MV_SYNC='https://ntfy.sh/mgc-mv-4rjygvdfruerc6';
+function mvGame(x){ return S.mvEv[x.lg+'|'+x.id]||(x.lg===S.league?S.events.find(g=>g.id===x.id):null)||((S.home&&S.home.ev&&S.home.ev[x.lg])||[]).find(g=>g.id===x.id)||null; }
+function mvSyncSoon(){ clearTimeout(S.mvSyncT); S.mvSyncT=setTimeout(mvSync,1500); }
+async function mvSync(){
+  try{
+    const games=S.mv.map(x=>{ const g=mvGame(x), L=LEAGUES[x.lg]; const o={lg:x.lg,id:x.id,d:x.d,p:L&&L.path};
+      if(g){ const tm=t=>({id:String(t.id||''),ab:t.abbr||t.short||'',nm:t.short||t.name||t.abbr||'',c:t.color||''});
+        o.t=+g.date; o.a=tm(g.away); o.h=tm(g.home); const pk=findPick(g,x.lg); if(pk&&pk.pick){ o.pk=pk.pick; o.pw=Math.round(+pk.win)||null; } }
+      return o; });
+    const body=JSON.stringify({v:1,games}), last=store.get('mvsync')||'', lastAt=+store.get('mvsyncat')||0;
+    if(body===last&&Date.now()-lastAt<6*36e5) return;
+    const r=await fetch(MV_SYNC,{method:'POST',body:JSON.stringify({v:1,at:Date.now(),games})});
+    if(r.ok){ store.set('mvsync',body); store.set('mvsyncat',String(Date.now())); }
+  }catch(e){}
+}
+setTimeout(mvSyncSoon,8000);
 function mvHas(lg,id){ return S.mv.some(x=>x.lg===lg&&x.id===id); }
 function mvBtn(lg,g){ const on=mvHas(lg,g.id); return `<button class="mvbtn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" title="${on?'Remove from':'Add to'} Multiview">${on?'✓ Multiview':'+ Multiview'}</button>`; }
 document.addEventListener('click',e=>{
@@ -4986,7 +5005,7 @@ document.addEventListener('click',e=>{
   if(S.league==='mv') renderMV(); else { const g=S.events.find(x=>x.id===id); if(g) repaint(id); }
   $('tabs').querySelector('[data-l="mv"]').innerHTML='▦ Multiview'+(S.mv.length?` <span class="mvn">${S.mv.length}</span>`:''); setCurLbl();
 });
-async function loadMV(force){
+async function loadMV(force){ setTimeout(mvSyncSoon,4000);
   if(S.mvFlight&&!force) return; S.mvFlight=true; clearTimeout(S.mvTimer);
   const groups=[...new Set(S.mv.map(x=>x.lg+'|'+x.d))];
   await Promise.all(groups.map(async k=>{ const [lg,d]=k.split('|'); const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); q.set('dates',d);

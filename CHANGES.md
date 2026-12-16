@@ -458,3 +458,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx39 — league labels on Today heatmap
 - Every Today tile shows its league (NFL, CFB, NBA, CBB, NHL…), including live and final tiles. sw cache gc-v1163.
+
+## 2026-12-15 nx40 — Multiview sync for the Android widget
+- Multiview list (teams, start time, model pick) posts to ntfy.sh topic mgc-mv-4rjygvdfruerc6 on change, after Multiview loads, and every 6 h. The 'Multiview Games' Claude widget reads it and pulls scores from ESPN's core API. sw cache gc-v1164.
