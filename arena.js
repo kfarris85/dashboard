@@ -190,52 +190,97 @@ function arBBStats(g,sm,college){
   return `<section class="nx-card ar-st"><div class="ar-h"><span>Shooting (from the play by play)</span>${run?`<em class="hot">${esc(run.t)} ${run.pts}-0 run</em>`:''}</div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Field goals',a.fg,h.fg)}${row('FG %',a.fgp,h.fgp)}${row('In the paint',a.pt,h.pt)}${row('Mid-range',a.md,h.md)}${row('3-pointers',a.t3,h.t3)}${row('Free throws',a.ft,h.ft)}</tbody></table></section>`;
 }
 /* ---------- hockey ---------- */
-function arRinkSVG(){
-  const fo=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="150" class="rd"/><circle cx="${cx}" cy="${cy}" r="10" class="rdf"/>`;
-  return `<rect x="5" y="5" width="1990" height="840" rx="280" class="ice"/><g class="rk"><line x1="110" y1="40" x2="110" y2="810" class="rd"/><line x1="1890" y1="40" x2="1890" y2="810" class="rd"/><line x1="750" y1="5" x2="750" y2="845" class="bl"/><line x1="1250" y1="5" x2="1250" y2="845" class="bl"/><line x1="1000" y1="5" x2="1000" y2="845" class="rdw"/><circle cx="1000" cy="425" r="150" class="bl2"/>${fo(310,205)}${fo(310,645)}${fo(1690,205)}${fo(1690,645)}<path d="M110 365 A60 60 0 0 1 110 485" class="cr"/><path d="M1890 365 A60 60 0 0 0 1890 485" class="cr"/><rect x="5" y="5" width="1990" height="840" rx="280" class="bd"/></g>`;
+/* Dec 16 2026 (Kyle): the rink got the basketball treatment. Boards in the home team's color, nets and painted creases,
+   the home logo in center ice, shots in team colors (on goal = disc, missed = X, blocked = small faded ring, goal = star),
+   and a Danger zones view: each team's attempts and goals from the slot ("home plate": goal posts, faceoff dots, top of
+   the circles), the perimeter and the point. NHL coordinates are feet from center ice, goal lines at x = +-89. */
+const arInSlot=(X,Y)=>X>=54&&X<=89&&Math.abs(Y)<=(X<=69?22:22-(X-69)*0.95);
+const arHKZone=(X,Y)=>arInSlot(X,Y)?'s':X<54?'p':'r';
+function arHKNorm(p,aid){ const away=p.team===aid; let X=p.x, Y=p.y; if((away&&X<0)||(!away&&X>0)){ X=-X; Y=-Y; } return {away,X,Y}; }   // away attacks right (X > 0), home left
+function arRinkSVG(logo){
+  const fo=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="150" class="rd"/><circle cx="${cx}" cy="${cy}" r="10" class="rdf"/><path d="M${cx-28} ${cy-150}v-22M${cx+28} ${cy-150}v-22M${cx-28} ${cy+150}v22M${cx+28} ${cy+150}v22" class="rd"/>`;
+  const nz=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="10" class="rdf"/>`;
+  const net=(x,dir)=>`<path d="M${x} 395 h${dir*-30} a12 12 0 0 ${dir>0?0:1} ${dir*-12} 12 v36 a12 12 0 0 ${dir>0?0:1} ${dir*12} 12 h${dir*30}" class="net"/>`;
+  return `<defs><radialGradient id="arIce" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE7F1"/></radialGradient><clipPath id="arRC"><rect x="5" y="5" width="1990" height="840" rx="280"/></clipPath><clipPath id="arCI"><circle cx="1000" cy="425" r="140"/></clipPath></defs>
+  <rect x="-40" y="-40" width="2080" height="930" rx="320" class="bdc"/><rect x="5" y="5" width="1990" height="840" rx="280" fill="url(#arIce)"/>${logo?`<image href="${esc(logo)}" x="880" y="305" width="240" height="240" clip-path="url(#arCI)" class="clg"/>`:''}
+  <g class="rk"><line x1="110" y1="30" x2="110" y2="820" class="rd"/><line x1="1890" y1="30" x2="1890" y2="820" class="rd"/><line x1="750" y1="5" x2="750" y2="845" class="bl"/><line x1="1250" y1="5" x2="1250" y2="845" class="bl"/><line x1="1000" y1="5" x2="1000" y2="845" class="rdw"/><circle cx="1000" cy="425" r="150" class="bl2"/><circle cx="1000" cy="425" r="10" class="bld"/>${fo(310,205)}${fo(310,645)}${fo(1690,205)}${fo(1690,645)}${nz(800,205)}${nz(800,645)}${nz(1200,205)}${nz(1200,645)}<path d="M110 365 A60 60 0 0 1 110 485" class="cr"/><path d="M1890 365 A60 60 0 0 0 1890 485" class="cr"/>${net(110,1)}${net(1890,-1)}<rect x="5" y="5" width="1990" height="840" rx="280" class="bd"/></g>`;
+}
+function arHKZoneStats(ev,aid,tid){ const z={s:[0,0,0],r:[0,0,0],p:[0,0,0]};   // [attempts, on goal, goals]
+  for(const p of ev){ if(p.team!==tid) continue; const {X,Y}=arHKNorm(p,aid), k=arHKZone(Math.abs(X),X<0?-Y:Y); z[k][0]++; if(/^(shot|goal)/i.test(p.ty)) z[k][1]++; if(/^goal/i.test(p.ty)) z[k][2]++; }
+  return z; }
+function arHKZonesSVG(x,ev){
+  const g=x.g, aid=String(g.away.id), hid=String(g.home.id);
+  const end=(tid,right)=>{ const z=arHKZoneStats(ev,aid,tid), tot=Math.max(1,z.s[0]+z.r[0]+z.p[0]), col=right?'var(--ca)':'var(--ch)';
+    const P=(X,Y)=>`${((right?X:-X)+100)*10} ${(42.5-(right?Y:-Y))*10}`;
+    const slot=`M${P(89,3)}L${P(69,22)}L${P(54,22)}L${P(54,-22)}L${P(69,-22)}L${P(89,-3)}Z`;
+    const pt=right?`M1250 0H1540V850H1250Z`:`M460 0H750V850H460Z`, rest=right?`M1540 0H2000V850H1540Z`:`M0 0H460V850H0Z`;
+    const op=k=>(0.18+0.6*z[k][0]/tot).toFixed(2);
+    const lab=(k,X,Y,nm)=>{ const [a,s,gl]=z[k], c=P(X,Y).split(' '); return `<g class="zl" transform="translate(${c[0]} ${c[1]})"><rect x="-150" y="-100" width="300" height="200" rx="34"/><text y="-44" class="zn1">${nm}</text><text y="30" class="zn2">${a}</text><text y="82" class="zn3">${gl?`${gl} goal${gl>1?'s':''}`:`${s} on goal`}</text></g>`; };
+    return `<g clip-path="url(#arRC)"><path d="${rest} ${slot}" fill-rule="evenodd" style="fill:${col};fill-opacity:${op('r')}"/><path d="${pt}" style="fill:${col};fill-opacity:${op('p')}"/><path d="${slot}" style="fill:${col};fill-opacity:${op('s')}" class="zs"/></g>${lab('s',73,0,'SLOT')}${lab('r',77,-29,'PERIMETER')}${lab('p',40,0,'POINT')}`; };
+  return `<g class="zones">${S.ar.sf!=='a'?end(hid,false):''}${S.ar.sf!=='h'?end(aid,true):''}</g>`;
 }
 function arHKHTML(x,sm){
-  const g=x.g, cl=g.home.logo?`<image href="${esc(g.home.logo)}" x="925" y="350" width="150" height="150" opacity=".3"/>`:'', aid=String(g.away.id), ev=sm&&sm.k==='hk'?sm.plays.filter(p=>p.x!=null&&/^(shot|goal|missed|blocked)/i.test(p.ty)&&arF(p.team===aid?'a':'h',p.q)):[];
+  const g=x.g, aid=String(g.away.id), zones=S.ar.hv==='z', ev=sm&&sm.k==='hk'?sm.plays.filter(p=>p.x!=null&&/^(shot|goal|missed|blocked)/i.test(p.ty)&&arF(p.team===aid?'a':'h',p.q)):[];
   const last=ev.length?ev[ev.length-1].id:null;
-  const m=ev.map(p=>{ const away=p.team===aid; let X=p.x, Y=p.y; if((away&&X<0)||(!away&&X>0)){ X=-X; Y=-Y; }
-    const cx=(X+100)*10, cy=(42.5-Y)*10, col=away?'var(--ca)':'var(--ch)', goal=/^goal/i.test(p.ty), l=p.id===last;
-    if(/^blocked/i.test(p.ty)) return `<g opacity=".7"><line x1="${cx-9}" y1="${cy-9}" x2="${cx+9}" y2="${cy+9}" style="stroke:${col}" stroke-width="5"/><line x1="${cx-9}" y1="${cy+9}" x2="${cx+9}" y2="${cy-9}" style="stroke:${col}" stroke-width="5"/><title>${esc(p.txt)}</title></g>`;
-    return arDot(cx,cy,goal?24:l?18:13,col,goal||/^shot/i.test(p.ty),(l?'class="ar-new" ':'')+(goal?'':''),p.txt)+(goal?`<text x="${cx}" y="${cy+8}" class="gl">G</text>`:''); }).join('');
-  const lab=`<text x="500" y="820" class="tl">${esc(g.home.abbr||'')} shoots ←</text><text x="1500" y="820" class="tl">→ ${esc(g.away.abbr||'')} shoots</text>`;
-  return `<div class="ar-surf hk"><svg viewBox="0 0 2000 850" role="img" aria-label="Rink: ${ev.length} shot attempts">${arRinkSVG()}${cl}${m}${lab}</svg>${arPreOv(x)}</div><div class="ar-leg"><span><i class="c" style="background:var(--ca)"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:var(--ch)"></i>${esc(g.home.abbr||'')}</span><span><i class="c f"></i>On goal</span><span><i class="c o"></i>Missed</span><span>✕ Blocked</span><span>Big G = goal</span></div>`;
+  const m=zones?'':ev.map(p=>{ const {away,X,Y}=arHKNorm(p,aid);
+    const cx=(X+100)*10, cy=(42.5-Y)*10, col=away?'var(--ca)':'var(--ch)', goal=/^goal/i.test(p.ty), l=p.id===last, t=`<title>${esc(p.txt)}</title>`;
+    const ring=l?`<circle cx="${cx}" cy="${cy}" r="${goal?40:30}" class="lr" style="stroke:${col}"/>`:'';
+    let mk;
+    if(goal){ const R=30, pts=Array.from({length:10},(_,i)=>{ const r=i%2?R*0.45:R, a=-Math.PI/2+i*Math.PI/5; return `${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`; }).join(' ');
+      mk=`<circle cx="${cx}" cy="${cy}" r="34" class="gk" style="fill:${col}"/><polygon points="${pts}" class="gs"/>`; }
+    else if(/^blocked/i.test(p.ty)) mk=`<circle cx="${cx}" cy="${cy}" r="11" class="bk" style="stroke:${col}"/>`;
+    else if(/^missed/i.test(p.ty)){ const s=13, d=`M${cx-s} ${cy-s}L${cx+s} ${cy+s}M${cx-s} ${cy+s}L${cx+s} ${cy-s}`; mk=`<path d="${d}" class="mx0"/><path d="${d}" class="mx" style="stroke:${col}"/>`; }
+    else mk=`<circle cx="${cx}" cy="${cy}" r="${l?20:16}" class="mk" style="fill:${col}"/>`;
+    return `<g${l?' class="ar-new"':''}>${ring}${mk}${t}</g>`; }).join('');
+  const lab=`<text x="500" y="890" class="tl">◀ ${esc(g.home.abbr||'')} shoots</text><text x="1500" y="890" class="tl">${esc(g.away.abbr||'')} shoots ▶</text>`;
+  const leg=zones?`<span class="mu">Darker = more of that team's attempts. Big number = shot attempts.</span>`:`<span><i class="c f"></i>On goal</span><span><b class="xk">✕</b>Missed</span><span><i class="c o"></i>Blocked</span><span><b class="xk">★</b>Goal</span>`;
+  return `<div class="ar-surf hk${zones?' zv':''}"><svg viewBox="-40 -40 2080 960" role="img" aria-label="${zones?'Danger zones':'Rink'}: ${ev.length} shot attempts">${arRinkSVG(g.home.logo)}${zones?arHKZonesSVG(x,ev):m}${lab}</svg>${arPreOv(x)}</div><div class="ar-leg"><span><i class="c" style="background:var(--ca)"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:var(--ch)"></i>${esc(g.home.abbr||'')}</span>${leg}</div>`;
 }
 function arHKStats(g,sm){
   if(!sm||sm.k!=='hk') return ''; const aid=String(g.away.id), hid=String(g.home.id);
   const c=(tid,re)=>sm.plays.filter(p=>p.team===tid&&re.test(p.ty)).length;
   const sog=t=>c(t,/^(shot|goal)/i), att=t=>c(t,/^(shot|goal|missed|blocked)/i), pim=t=>sm.plays.filter(p=>p.team===t&&!/^(shot|goal|missed|blocked|face off|hit|giveaway|takeaway|stoppage|period)/i.test(p.ty)&&/minutes|penalty|tripping|slashing|hooking|holding|interference|roughing|high-sticking|boarding|cross-checking|fighting|delay|too many/i.test(p.ty+' '+p.txt)).length;
+  const slot=t=>{ const z=arHKZoneStats(sm.plays.filter(p=>p.x!=null&&/^(shot|goal|missed|blocked)/i.test(p.ty)),aid,t); return `${z.s[0]} (${z.s[2]} G)`; };
   const goals=sm.plays.filter(p=>/^goal/i.test(p.ty)), lg=goals[goals.length-1];
   const row=(l,va,vh)=>`<tr><th>${l}</th><td class="mono">${va}</td><td class="mono">${vh}</td></tr>`;
-  return `<section class="nx-card ar-st"><div class="ar-h"><span>Shots (from the play by play)</span>${lg&&lg.str&&!/even/i.test(lg.str)?`<em>last goal: ${esc(lg.str)}</em>`:''}</div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Shots on goal',sog(aid),sog(hid))}${row('Shot attempts',att(aid),att(hid))}${row('Hits',c(aid,/^hit/i),c(hid,/^hit/i))}${row('Penalties',pim(aid),pim(hid))}</tbody></table></section>`;
+  return `<section class="nx-card ar-st"><div class="ar-h"><span>Shots (from the play by play)</span>${lg&&lg.str&&!/even/i.test(lg.str)?`<em>last goal: ${esc(lg.str)}</em>`:''}</div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Shots on goal',sog(aid),sog(hid))}${row('Shot attempts',att(aid),att(hid))}${row('From the slot',slot(aid),slot(hid))}${row('Hits',c(aid,/^hit/i),c(hid,/^hit/i))}${row('Penalties',pim(aid),pim(hid))}</tbody></table></section>`;
 }
 /* ---------- soccer ---------- */
-function arPitchSVG(){
-  const half=`<rect x="0" y="138.5" width="165" height="403"/><rect x="0" y="248.5" width="55" height="183"/><circle cx="110" cy="340" r="3" class="f"/><path d="M165 266.9 A91.5 91.5 0 0 1 165 413.1"/><line x1="0" y1="303.4" x2="0" y2="376.6" class="gp"/>`;
+/* Dec 16 2026 (Kyle): nets behind the goal lines, a home-colored border, the home crest in the center circle. Shot
+   markers are sized by where they came from (6-yard box biggest, then the penalty box, then outside), corners are off
+   by default (Corners switch), and every shot on target gets a faint line to the spot ESPN says it reached. ESPN
+   gives only the side-to-side spot in the goal, not the height, so there is no goal-mouth view. */
+const arSCZone=(x,y)=>x>=94.8&&y>=36.5&&y<=63.5?6:x>=84.3&&y>=20.4&&y<=79.6?18:0;   // ESPN 0-100 both ways, attacking toward x = 100
+function arPitchSVG(logo){
+  const half=`<rect x="0" y="138.5" width="165" height="403"/><rect x="0" y="248.5" width="55" height="183"/><circle cx="110" cy="340" r="3" class="f"/><path d="M165 266.9 A91.5 91.5 0 0 1 165 413.1"/><line x1="0" y1="303.4" x2="0" y2="376.6" class="gp"/><path d="M0 303.4 h-22 v73.2 h22" class="net"/><path d="M0 2 m0 10 a10 10 0 0 0 10 -10M0 678 m0 -10 a10 10 0 0 1 10 10"/>`;
   let st=''; for(let i=0;i<10;i++) st+=`<rect x="${i*105}" y="0" width="105" height="680" fill="${i%2?'#2A7530':'#2E7D32'}"/>`;
-  return `${st}<g class="pl">${half}<g transform="translate(1050 680) rotate(180)">${half}</g><line x1="525" y1="0" x2="525" y2="680"/><circle cx="525" cy="340" r="91.5"/><circle cx="525" cy="340" r="3" class="f"/><rect x="2" y="2" width="1046" height="676"/></g>`;
+  return `<defs><clipPath id="arPC"><circle cx="525" cy="340" r="88"/></clipPath></defs><rect x="-36" y="-28" width="1122" height="736" rx="14" class="ap"/>${st}${logo?`<image href="${esc(logo)}" x="465" y="280" width="120" height="120" clip-path="url(#arPC)" class="clg"/>`:''}<g class="pl">${half}<g transform="translate(1050 680) rotate(180)">${half}</g><line x1="525" y1="0" x2="525" y2="680"/><circle cx="525" cy="340" r="91.5"/><circle cx="525" cy="340" r="3" class="f"/><rect x="2" y="2" width="1046" height="676"/></g>`;
 }
 function arSCHTML(x,sm){
-  const g=x.g, isHome=tn=>teamIs(tn,g.home)||(!!tn&&(nrm(g.home.full)===nrm(tn))), isAway=tn=>teamIs(tn,g.away)||(!!tn&&(nrm(g.away.full)===nrm(tn)));
-  const ev=sm&&sm.k==='sc'?sm.ev.filter(e=>e.x!=null&&e.y!=null&&/goal|shot|corner/i.test(e.ty)&&!/disallow|cancel/i.test(e.ty)&&arF(isHome(e.tn)?'h':isAway(e.tn)?'a':'x',e.q)):[];
+  const g=x.g, isHome=tn=>teamIs(tn,g.home)||(!!tn&&(nrm(g.home.full)===nrm(tn))), isAway=tn=>teamIs(tn,g.away)||(!!tn&&(nrm(g.away.full)===nrm(tn))), cor=S.ar.scc==='on';
+  const ev=sm&&sm.k==='sc'?sm.ev.filter(e=>e.x!=null&&e.y!=null&&(cor?/goal|shot|corner/i:/goal|shot/i).test(e.ty)&&!/disallow|cancel/i.test(e.ty)&&arF(isHome(e.tn)?'h':isAway(e.tn)?'a':'x',e.q)):[];
+  const lastId=ev.filter(e=>!/corner/i.test(e.ty)).slice(-1).map(e=>e.id)[0];
   const m=ev.map(e=>{ let home=isHome(e.tn); if(!home&&!isAway(e.tn)) return ''; const og=/own goal/i.test(e.ty);   // ESPN files an own goal under the team it counts for
-    const X=home?e.x*10.5:(100-e.x)*10.5, Y=home?e.y*6.8:(100-e.y)*6.8, col=home?'var(--ch)':'var(--ca)', goal=/goal/i.test(e.ty);
-    if(/corner/i.test(e.ty)) return `<path d="M${X.toFixed(1)} ${(Y-9).toFixed(1)} L${(X+8).toFixed(1)} ${(Y+6).toFixed(1)} L${(X-8).toFixed(1)} ${(Y+6).toFixed(1)} Z" style="fill:${col}" opacity=".75"><title>${esc(e.txt)}</title></path>`;
-    const end=goal&&e.x2!=null?(()=>{ const X2=home?e.x2*10.5:(100-e.x2)*10.5, Y2=home?(e.y2??50)*6.8:(100-(e.y2??50))*6.8; return `<line x1="${X.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${X2.toFixed(1)}" y2="${Y2.toFixed(1)}" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/>`; })():'';
-    if(/blocked/i.test(e.ty)) return `<g opacity=".8"><line x1="${X-8}" y1="${Y-8}" x2="${X+8}" y2="${Y+8}" style="stroke:${col}" stroke-width="4"/><line x1="${X-8}" y1="${Y+8}" x2="${X+8}" y2="${Y-8}" style="stroke:${col}" stroke-width="4"/><title>${esc(e.txt)}</title></g>`;
-    return end+arDot(X,Y,goal?17:11,col,goal||/on target/i.test(e.ty),'',e.txt)+(goal?`<text x="${X.toFixed(1)}" y="${(Y+6).toFixed(1)}" class="gl">${og?'OG':'G'}</text>`:''); }).join('');
-  const lab=`<text x="262" y="665" class="tl">← ${esc(g.away.abbr||'')} attacks</text><text x="788" y="665" class="tl">${esc(g.home.abbr||'')} attacks →</text>`;
-  return `<div class="ar-surf sc"><svg viewBox="0 0 1050 680" role="img" aria-label="Pitch: ${ev.length} shots, goals and corners">${arPitchSVG()}${m}${lab}</svg>${arPreOv(x)}</div><div class="ar-leg"><span><i class="c" style="background:var(--ca)"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:var(--ch)"></i>${esc(g.home.abbr||'')}</span><span><i class="c f"></i>On target</span><span><i class="c o"></i>Off target</span><span>✕ Blocked</span><span>▲ Corner</span><span>G = goal</span></div>`;
+    const X=home?e.x*10.5:(100-e.x)*10.5, Y=home?e.y*6.8:(100-e.y)*6.8, col=home?'var(--ch)':'var(--ca)', goal=/goal/i.test(e.ty), on=goal||/on target/i.test(e.ty), l=e.id===lastId, t=`<title>${esc(e.txt)}</title>`;
+    if(/corner/i.test(e.ty)) return `<path d="M${X.toFixed(1)} ${(Y-9).toFixed(1)} L${(X+8).toFixed(1)} ${(Y+6).toFixed(1)} L${(X-8).toFixed(1)} ${(Y+6).toFixed(1)} Z" style="fill:${col}" opacity=".75">${t}</path>`;
+    const z=og?6:arSCZone(+e.x,+e.y), r=z===6?14:z===18?11:8;
+    const end=on&&e.x2!=null?(()=>{ const X2=home?e.x2*10.5:(100-e.x2)*10.5, Y2=home?(e.y2??50)*6.8:(100-(e.y2??50))*6.8; return `<line x1="${X.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${X2.toFixed(1)}" y2="${Y2.toFixed(1)}" class="${goal?'sl g':'sl'}"/>`; })():'';
+    const ring=l?`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(goal?17:r)+9}" class="lr" style="stroke:${col}"/>`:'';
+    let mk;
+    if(goal) mk=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="17" class="mk" style="fill:${col}"/><text x="${X.toFixed(1)}" y="${(Y+6).toFixed(1)}" class="gl">${og?'OG':'G'}</text>`;
+    else if(/blocked/i.test(e.ty)){ const s=r*0.7, d=`M${(X-s).toFixed(1)} ${(Y-s).toFixed(1)}L${(X+s).toFixed(1)} ${(Y+s).toFixed(1)}M${(X-s).toFixed(1)} ${(Y+s).toFixed(1)}L${(X+s).toFixed(1)} ${(Y-s).toFixed(1)}`; mk=`<path d="${d}" class="mx0"/><path d="${d}" class="mx" style="stroke:${col}"/>`; }
+    else mk=on?`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r}" class="mk" style="fill:${col}"/>`:`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r}" class="of" style="stroke:${col}"/>`;
+    return `<g${l?' class="ar-new"':''}>${end}${ring}${mk}${t}</g>`; }).join('');
+  const lab=`<text x="262" y="700" class="tl">◀ ${esc(g.away.abbr||'')} attacks</text><text x="788" y="700" class="tl">${esc(g.home.abbr||'')} attacks ▶</text>`;
+  return `<div class="ar-surf sc"><svg viewBox="-36 -28 1122 736" role="img" aria-label="Pitch: ${ev.length} shots${cor?', goals and corners':' and goals'}">${arPitchSVG(g.home.logo)}${m}${lab}</svg>${arPreOv(x)}</div><div class="ar-leg"><span><i class="c" style="background:var(--ca)"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:var(--ch)"></i>${esc(g.home.abbr||'')}</span><span><i class="c f"></i>On target</span><span><i class="c o"></i>Off target</span><span><b class="xk">✕</b>Blocked</span>${cor?'<span>▲ Corner</span>':''}<span>G = goal</span><span class="mu">Bigger dot = closer in (6-yard box, then the penalty box)</span></div>`;
 }
 function arSCStats(g,sm){
   if(!sm||sm.k!=='sc') return '';
   const side=tn=>teamIs(tn,g.away)||nrm(g.away.full)===nrm(tn)?'a':teamIs(tn,g.home)||nrm(g.home.full)===nrm(tn)?'h':null;
   const c=(s,re)=>sm.ev.filter(e=>side(e.tn)===s&&re.test(e.ty)&&!/cancel|disallow/i.test(e.ty)).length;
   const row=(l,re)=>`<tr><th>${l}</th><td class="mono">${c('a',re)}</td><td class="mono">${c('h',re)}</td></tr>`;
-  return `<section class="nx-card ar-st"><div class="ar-h"><span>Match stats (from the commentary)</span></div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Shots',/shot|^goal/i)}${row('On target',/on target|^goal/i)}${row('Corners',/corner/i)}<tr><th>Fouls</th><td class="mono">${sm.ev.filter(e=>side(e.tn)==='a'&&/^foul by/i.test(e.txt)).length}</td><td class="mono">${sm.ev.filter(e=>side(e.tn)==='h'&&/^foul by/i.test(e.txt)).length}</td></tr>${row('Yellow cards',/yellow/i)}${row('Red cards',/red card/i)}</tbody></table></section>`;
+  const box=t=>sm.ev.filter(e=>side(e.tn)===t&&/shot|goal/i.test(e.ty)&&!/own goal|cancel|disallow/i.test(e.ty)&&e.x!=null&&arSCZone(+e.x,+e.y)>0).length;
+  return `<section class="nx-card ar-st"><div class="ar-h"><span>Match stats (from the commentary)</span></div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Shots',/shot|^goal/i)}${row('On target',/on target|^goal/i)}<tr><th>Shots in the box</th><td class="mono">${box('a')}</td><td class="mono">${box('h')}</td></tr>${row('Corners',/corner/i)}<tr><th>Fouls</th><td class="mono">${sm.ev.filter(e=>side(e.tn)==='a'&&/^foul by/i.test(e.txt)).length}</td><td class="mono">${sm.ev.filter(e=>side(e.tn)==='h'&&/^foul by/i.test(e.txt)).length}</td></tr>${row('Yellow cards',/yellow/i)}${row('Red cards',/red card/i)}</tbody></table></section>`;
 }
 /* ---------- baseball ---------- */
 const AR_PITCH={ball:'#4ADE80',strike:'#F87171',foul:'#FBBF24',play:'#5CC8FF'};
@@ -545,10 +590,11 @@ function arFiltBar(x,sm){
     const lab=q=>k==='sc'?(q===1?'1H':q===2?'2H':'ET'):k==='hk'?(q<=3?'P'+q:q===4?'OT':'SO'):x.lg==='cbb'?(q<=2?(q===1?'1H':'2H'):'OT'):(q<=4?'Q'+q:'OT');
     pb=[0,...Array.from({length:Math.min(n,reg+3)},(_,i)=>i+1)].map(q=>`<button type="button" data-arsp="${q}" aria-pressed="${S.ar.sp===q}">${q?lab(q):'All'}</button>`).join(''); }
   const bv=k==='bb'?`<div class="ar-seg" role="group" aria-label="Court shows"><button type="button" data-arbv="s" aria-pressed="${S.ar.bv!=='z'}">Shots</button><button type="button" data-arbv="z" aria-pressed="${S.ar.bv==='z'}">Hot zones</button></div>`:'';
+  const hv=k==='hk'?`<div class="ar-seg" role="group" aria-label="Rink shows"><button type="button" data-arhv="s" aria-pressed="${S.ar.hv!=='z'}">Shots</button><button type="button" data-arhv="z" aria-pressed="${S.ar.hv==='z'}">Danger zones</button></div>`:k==='sc'?`<div class="ar-seg" role="group" aria-label="Corners"><button type="button" data-arscc="${S.ar.scc==='on'?'off':'on'}" aria-pressed="${S.ar.scc==='on'}">Corners</button></div>`:'';
   const zm=k==='bs'?`<div class="ar-seg" role="group" aria-label="Strike zone shows"><button type="button" data-arzm="ab" aria-pressed="${S.ar.zm!=='p'}">This at-bat</button><button type="button" data-arzm="p" aria-pressed="${S.ar.zm==='p'}">Pitcher's game</button></div>`:'';
-  return `<div class="ar-fb"><div class="ar-seg" role="group" aria-label="Team">${tb}</div>${pb?`<div class="ar-seg" role="group" aria-label="Period">${pb}</div>`:''}${zm}${bv}</div>`;
+  return `<div class="ar-fb"><div class="ar-seg" role="group" aria-label="Team">${tb}</div>${pb?`<div class="ar-seg" role="group" aria-label="Period">${pb}</div>`:''}${zm}${bv}${hv}</div>`;
 }
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-arsf],[data-arsp],[data-arzm],[data-arbv]'); if(!t) return; if(t.dataset.arbv) S.ar.bv=t.dataset.arbv;
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-arsf],[data-arsp],[data-arzm],[data-arbv],[data-arhv],[data-arscc]'); if(!t) return; if(t.dataset.arbv) S.ar.bv=t.dataset.arbv; if(t.dataset.arhv) S.ar.hv=t.dataset.arhv; if(t.dataset.arscc) S.ar.scc=t.dataset.arscc;
   if(t.dataset.arsf) S.ar.sf=t.dataset.arsf; if(t.dataset.arsp!=null) S.ar.sp=+t.dataset.arsp; if(t.dataset.arzm) S.ar.zm=t.dataset.arzm; renderArena(); });
 
 /* ---------- basketball shot zones + hot hand ---------- */

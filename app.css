@@ -1815,3 +1815,15 @@ html.nx .nxlg{display:none!important}
 .mm-p b{font-family:var(--f-mono);color:var(--nx-sky)}
 .mm-r{font:600 12px/1 var(--f-body)}.mm-r.w{color:var(--good)}.mm-r.l{color:var(--bad)}
 .mm-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
+
+/* Dec 16 2026: hockey rink + soccer pitch refresh */
+.hk .bdc{fill:color-mix(in srgb,var(--tch) 62%,#0B1220)}.hk .rk .bd{stroke:#fff;stroke-width:10}.hk .clg{opacity:.5}
+.hk .rk .net{fill:rgba(15,23,42,.12);stroke:#D62828;stroke-width:5}.hk .rk .bld{fill:#1D4ED8}
+.ar-surf.hk{background:transparent;border:0}.ar-surf.hk .tl{fill:#fff;fill-opacity:.9;font:800 40px var(--f-display);letter-spacing:.04em}
+.hk .mk{stroke:#fff;stroke-width:5}.hk .bk{fill:none;stroke-width:5;opacity:.6}.hk .mx0{stroke:rgba(15,23,42,.35);stroke-width:12;stroke-linecap:round;fill:none}.hk .mx{stroke-width:6.5;stroke-linecap:round;fill:none}
+.hk .gk{stroke:#fff;stroke-width:6}.hk .gs{fill:#fff}.hk .lr,.sc .lr{fill:none;stroke-width:4;stroke-dasharray:9 7}.sc .lr{stroke-width:3;stroke-dasharray:6 5}
+.hk .zl rect{fill:rgba(11,18,32,.84)}.hk .zl text{text-anchor:middle;fill:#fff;font-family:var(--f-display)}.hk .zl .zn1{font-size:42px;font-weight:700;fill-opacity:.75;letter-spacing:.08em}.hk .zl .zn2{font-size:92px;font-weight:800}.hk .zl .zn3{font-size:44px;font-weight:700;fill-opacity:.85}.hk .zones .zs{stroke:#fff;stroke-width:5}
+.sc .ap{fill:color-mix(in srgb,var(--tch) 55%,#0B1220)}.sc .clg{opacity:.35}.sc .pl .net{stroke:#fff;stroke-width:3;fill:rgba(255,255,255,.18)}
+.ar-surf.sc{background:transparent}.ar-surf.sc .tl{fill:#fff;fill-opacity:.9;font:800 19px var(--f-display);letter-spacing:.04em}
+.sc .mk{stroke:#fff;stroke-width:2.5}.sc .of{fill:rgba(10,15,28,.25);stroke-width:3.5}.sc .mx0{stroke:rgba(10,15,28,.45);stroke-width:7;stroke-linecap:round;fill:none}.sc .mx{stroke-width:4;stroke-linecap:round;fill:none}
+.sc .sl{stroke:#fff;stroke-opacity:.35;stroke-width:2}.sc .sl.g{stroke-opacity:.9;stroke-width:2.5;stroke-dasharray:6 5}

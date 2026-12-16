@@ -1,3 +1,8 @@
+# Arena hockey rink + soccer pitch refresh (Dec 16, 2026)
+
+- **Hockey:** boards in the home team's color, nets, neutral-zone dots and hash marks, home logo in center ice. Markers in team colors: on goal = disc, missed = X, blocked = faded ring, goal = star. New **Danger zones** view (Shots / Danger zones switch): each team's attempts in the slot (home plate: goal posts → faceoff dots → top of the circles), perimeter and point, shaded by share of that team's attempts, with goals or shots on goal under each number. Stats table adds "From the slot".
+- **Soccer:** home-colored border, nets, home crest in the center circle. Shot size by area (6-yard box > penalty box > outside), off target = ring, blocked = X, faint line from each on-target shot to its end spot. Corners hidden by default (Corners switch). Stats table adds "Shots in the box". No goal-mouth view: ESPN gives only side-to-side position (goalPositionY), not height.
+
 # Arena basketball court redesign (Dec 16, 2026)
 
 - **Court:** hardwood floor, keys and center circle painted in the home team's color, a team-colored apron with "◀ TEAM shoots" labels. Shots use team colors (arTC): made = filled disc with a white ring, missed = an X; the latest shot gets a dashed ring and a pulse.
