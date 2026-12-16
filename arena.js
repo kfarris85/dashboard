@@ -2,6 +2,10 @@
    opens; gets the Game Center's shared state and helpers from window.__GC and hands back renderArena/loadArena. */
 (function(){
 'use strict';
+/* Dec 15 2026 (Kyle): ESPN writes the yard line with a short code that can differ from the team abbreviation
+   ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
+function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
+  if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
 const {S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD}=window.__GC;
 /* Dec 13 2026: Arena (Kyle approved the mockup). Pick a game and watch it on its own surface, refreshed every 12 s
    while live. Football: ball spot, line to gain, red zone, the drive drawn play by play. Basketball: shot chart on a
@@ -106,7 +110,7 @@ function arFieldHTML(x,sm){
   let ball=null, fd=null, poss=null;
   const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim());
   if(si.possession&&(pm||/^50$/.test(String(si.possessionText||'').trim()))){
-    poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&pt.abbr&&pm[1].toUpperCase()===String(pt.abbr).toUpperCase();
+    poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&fbOwnSide(pm[1],pt,pt===A?H:A);
     ball=abs(pm?(own?100-n2:n2):50,poss);
     if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (Kyle): & Goal = line to gain on the goal line
   } else if(plays.length){ const lp=plays[plays.length-1], k=arKind(lp);
@@ -310,7 +314,7 @@ function arChip(x,on){
   const st=g.state==='in'?`<b class="lv">${esc(liveClock(g))}</b>`:g.state==='post'?'Final':esc(nxDay(g.date)+nxTime(g.date));
   let mini='', sub='';
   if(g.state==='in'&&AR_KIND[x.lg]==='fb'){ const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim()); const aid=String(g.away.id);
-    if(si.possession&&pm){ const poss=String(si.possession), pt=poss===aid?g.away:g.home, own=pm[1].toUpperCase()===String(pt.abbr||'').toUpperCase(), ytez=own?100-(+pm[2]):+pm[2], b=poss===aid?100-ytez:ytez; mini=`<span class="ar-mini"><i style="left:${b}%"></i></span>`; }
+    if(si.possession&&pm){ const poss=String(si.possession), pt=poss===aid?g.away:g.home, own=fbOwnSide(pm[1],pt,poss===aid?g.home:g.away), ytez=own?100-(+pm[2]):+pm[2], b=poss===aid?100-ytez:ytez; mini=`<span class="ar-mini"><i style="left:${b}%"></i></span>`; }
     if(si.shortDownDistanceText) sub=si.shortDownDistanceText+(si.possessionText?' · '+si.possessionText:''); }
   if(g.state==='in'&&AR_KIND[x.lg]==='bs'&&si.outs!=null) sub=`${si.balls}-${si.strikes}, ${si.outs} out${si.outs===1?'':'s'}`;
   const sc=t=>g.state==='pre'?'':esc(t.score);
@@ -373,7 +377,7 @@ function arFieldCard(x,sm){
   let ball=null, fd=null, poss=null;
   const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim());
   if(si.possession&&(pm||/^50$/.test(String(si.possessionText||'').trim()))){
-    poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&pt.abbr&&pm[1].toUpperCase()===String(pt.abbr).toUpperCase();
+    poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&fbOwnSide(pm[1],pt,pt===A?H:A);
     ball=abs(pm?(own?100-n2:n2):50,poss);
     if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (Kyle): & Goal = line to gain on the goal line
   } else if(plays.length&&g.state==='in'){ const lp=plays[plays.length-1], k=arKind(lp);

@@ -495,3 +495,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 ## 2026-12-15 nx49 — new pages open at the top; Sports button
 - Changing pages scrolls to the top (Back still returns you to where you were).
 - Phone bar: the sports button always reads 'Sports' with a trophy icon. sw cache gc-v1173.
+
+## 2026-12-15 nx50 — football ball spot when ESPN's yard-line code differs
+- ESPN writes 'BUF 41' while Buffalo's abbreviation is BUFF, so the ball and line to gain were drawn on the wrong half (UNT 41). fbOwnSide() matches the code to the closer team (Arena field, game picker mini bar, Multiview field). sw cache gc-v1174.

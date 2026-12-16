@@ -3190,7 +3190,7 @@ function mvStrip(x,g){
   const k=AR_KIND[x.lg], si=g.situation||{}, lp=si.lastPlay||{}, A=g.away, H=g.home, aid=String(A.id);
   if(k==='fb'){
     let ball=null; if(si.yardLine!=null&&!isNaN(+si.yardLine)) ball=100-(+si.yardLine);
-    else { const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim()); if(pm&&si.possession){ const pt=String(si.possession)===aid?A:H, own=pm[1].toUpperCase()===String(pt.abbr||'').toUpperCase(), ytez=own?100-(+pm[2]):+pm[2]; ball=String(si.possession)===aid?100-ytez:ytez; } else if(/^50$/.test(String(si.possessionText||'').trim())) ball=50; }
+    else { const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim()); if(pm&&si.possession){ const pt=String(si.possession)===aid?A:H, own=fbOwnSide(pm[1],pt,pt===A?H:A), ytez=own?100-(+pm[2]):+pm[2]; ball=String(si.possession)===aid?100-ytez:ytez; } else if(/^50$/.test(String(si.possessionText||'').trim())) ball=50; }
     const poss=si.possession!=null?String(si.possession):null, dir=poss===aid?1:-1, PT=poss?(poss===aid?A:H):null, col=PT?ledCol(PT):'#e2e8f0';
     let arr=''; const dv=lp.drive, lpt=lp.team&&String(lp.team.id);
     if(ball!=null&&dv&&dv.start&&dv.start.yardLine!=null&&poss&&lpt===poss){ const s0=100-(+dv.start.yardLine), lo=Math.min(s0,ball), w=Math.abs(ball-s0);
@@ -5918,6 +5918,10 @@ const NXI={
   chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   go:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
+/* Dec 15 2026 (Kyle): ESPN writes the yard line with a short code that can differ from the team abbreviation
+   ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
+function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
+  if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
 function nxTheme(){ try{ return localStorage.getItem('mgc_theme')||'dark'; }catch(e){ return 'dark'; } }
 function nxLastLg(){ const l=store.get('nxlast'); return LEAGUES[l]&&inSeason(l)?l:(NX_LG.find(inSeason)||'nfl'); }
 /* menu */
