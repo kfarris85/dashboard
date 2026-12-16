@@ -1,0 +1,57 @@
+name: NFL Model
+# Built Dec 16, 2026 to take over from the Claude scheduled tasks "Weekly NFL 25-Game Team Stats" (Wednesday)
+# and "Saturday NFL Picks Update". SHADOW until its picks match the Claude task's on Wednesday and Saturday:
+# runs the same Drive model scripts on the same nflverse data, builds the workbook and the 7-page briefing,
+# compares every game with the Claude task's saved picks sheet, and saves nothing (files are in the run's artifact).
+# scripts/nfl_weekly.py has the details.
+env:
+  MODE: shadow
+on:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+    # shadow: 30 min after each Claude run, so its sheet exists to compare with (Sep-Jan only)
+    # clock: '6 14 * 1,9-12 3'    # Wed 8:06 AM CT
+    # clock: '7 1 * 1,9-12 0'     # Sat 7:07 PM CT (Sunday 01:07 UTC)
+  workflow_dispatch:
+    inputs:
+      run:
+        description: 'wed = the week''s picks; sat = Saturday update (games not yet kicked off)'
+        type: choice
+        options: [auto, wed, sat]
+        default: auto
+permissions:
+  contents: read
+concurrency:
+  group: nfl
+  cancel-in-progress: false
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          pip install --quiet google-auth requests pandas numpy pyarrow scipy openpyxl reportlab pypdf playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-calc > /dev/null
+      - name: Model
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          RUN_INPUT: ${{ github.event.inputs.run }}
+        run: |
+          R="${RUN_INPUT:-auto}"
+          ARGS=""
+          if [ "$R" != "auto" ]; then ARGS="--run $R"; elif [ "$(TZ=America/Chicago date +%u)" = "6" ] || [ "$(TZ=America/Chicago date +%u)" = "7" ]; then ARGS="--run sat"; else ARGS="--run wed"; fi
+          if [ "$MODE" = "shadow" ]; then ARGS="$ARGS --shadow"; fi
+          python3 -I scripts/nfl_weekly.py . $ARGS
+      - name: Keep the run's files (workbook, briefing PDF, picks CSV)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-run
+          path: _nfl_run/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,559 @@
+"""NFL weekly model on GitHub Actions (built Dec 16, 2026 to replace the Claude scheduled tasks
+"Weekly NFL 25-Game Team Stats" (Wednesday) and "Saturday NFL Picks Update" once its shadow runs match).
+
+usage: python3 -I scripts/nfl_weekly.py <repo dir> --run wed|sat [--shadow]
+
+  1. model scripts from Drive ("NFL Weekly Model" -> scripts): byte size must equal Drive's, every .py must compile
+  2. nflverse data (play-by-play 2021-now, player stats, snaps, rosters, injuries, schedule with lines)
+  3. starting QBs: the schedule's projected starter, unless ESPN lists him Out / Doubtful / on IR (then the
+     team's QB with the most pass attempts this season who isn't); every change is printed and kept in
+     qb_overrides*.json, and names must match the roster exactly (the Claude task's GUARD 2)
+  4. teams.py -> players.py -> ratings_v2.py -> build.py exactly as the Claude task runs them, with its three guards
+  5. workbook recalculated with LibreOffice, then report.py's 5-page PDF + page 6 (pick record by win % range)
+     + page 7 (projected totals, the season PPG/PA formula)
+  6. shadow: compare every game with the Claude task's saved picks sheet for the same week/run and write nothing
+     except the run's files as a downloadable artifact
+Statistical model only - not betting advice.
+"""
+import sys, os, re, io, csv, json, time, glob, shutil, subprocess, tempfile, urllib.request, unicodedata, py_compile
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+import pandas as pd
+from google.oauth2 import service_account
+from google.auth.transport.requests import AuthorizedSession
+
+REPO = os.path.abspath(sys.argv[1])
+SHADOW = '--shadow' in sys.argv
+RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('sat' if datetime.now(ZoneInfo('America/Chicago')).weekday() == 5 else 'wed')
+CT, ET = ZoneInfo('America/Chicago'), ZoneInfo('America/New_York')
+NOW = datetime.now(CT)
+TODAY = NOW.date()
+SEASON = TODAY.year if TODAY.month >= 3 else TODAY.year - 1
+TMP = tempfile.mkdtemp(prefix='nfl_')
+DATA, OUT, SCR = (os.path.join(TMP, d) for d in ('data', 'out', 'scripts'))
+for d in (DATA, OUT, SCR):
+    os.makedirs(d)
+ART = os.path.join(REPO, '_nfl_run')   # the run's files, uploaded as a workflow artifact (never committed)
+os.makedirs(ART, exist_ok=True)
+SCRIPTS_FOLDER, WEEKLY_PICKS = '1gQfHq7PGykw4b6qNyLY-NFHfZEM6MVar', '1tMDXXQCmn09oB-xTy6r4bbZYFbQoN4DK'
+NAMES = ['model.py', 'teams.py', 'players.py', 'ratings_v2.py', 'build.py', 'report.py', 'model_v2.json', 'backtest_summary.json']
+NFLV = 'https://github.com/nflverse/nflverse-data/releases/download'
+ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl'
+ESPN2NFLV = {'WSH': 'WAS', 'LAR': 'LA'}
+problems, notes = [], []
+
+S = AuthorizedSession(service_account.Credentials.from_service_account_info(
+    json.loads(os.environ['GOOGLE_SA_JSON']), scopes=['https://www.googleapis.com/auth/drive.readonly',
+                                                      'https://www.googleapis.com/auth/spreadsheets.readonly']))
+DRIVE = 'https://www.googleapis.com/drive/v3/files'
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def get(url, tries=3, binary=False):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (nfl model)'})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                b = r.read()
+                return b if binary else json.loads(b)
+        except Exception as e:
+            if getattr(e, 'code', None) in (403, 404):
+                return None
+            if i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
+
+
+def ls(folder):
+    out, tok = [], None
+    while True:
+        p = {'q': f"'{folder}' in parents and trashed=false", 'pageSize': 1000,
+             'fields': 'nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,size,webViewLink)'}
+        if tok:
+            p['pageToken'] = tok
+        r = S.get(DRIVE, params=p); r.raise_for_status(); j = r.json()
+        out += j.get('files', []); tok = j.get('nextPageToken')
+        if not tok:
+            return out
+
+
+def newest(files, name):
+    c = [f for f in files if f['name'] == name]
+    return max(c, key=lambda f: f.get('modifiedTime') or f['createdTime']) if c else None
+
+
+def dl(f):
+    r = S.get(f"{DRIVE}/{f['id']}", params={'alt': 'media'}); r.raise_for_status()
+    if f.get('size') and int(f['size']) != len(r.content):
+        raise RuntimeError(f"{f['name']}: got {len(r.content)} bytes, Drive says {f['size']}")
+    return r.content
+
+
+def sheet_rows(fid):
+    r = S.get(f'https://sheets.googleapis.com/v4/spreadsheets/{fid}/values/A1:AZ'); r.raise_for_status()
+    v = r.json().get('values', [])
+    return [dict(zip(v[0], row + [''] * (len(v[0]) - len(row)))) for row in v[1:]] if v else []
+
+
+def run(*cmd, cwd=None):
+    log('$', ' '.join(str(c) for c in cmd))
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, cwd=cwd)
+    tail = '\n'.join((r.stdout + r.stderr).strip().splitlines()[-15:])
+    log(tail)
+    if r.returncode:
+        raise RuntimeError(f'{os.path.basename(str(cmd[2] if len(cmd) > 2 else cmd[0]))} failed: {tail[-500:]}')
+    return r.stdout
+
+
+def num(v):
+    try:
+        v = str(v).strip().replace('%', '').replace('+', '')
+        return None if v in ('', '—', 'nan', 'None') else float(v)
+    except ValueError:
+        return None
+
+
+def norm(n):
+    n = unicodedata.normalize('NFKD', str(n)).encode('ascii', 'ignore').decode().lower()
+    n = re.sub(r'[^a-z ]', '', n)
+    return ' '.join(w for w in n.split() if w not in ('jr', 'sr', 'ii', 'iii', 'iv', 'v'))
+
+
+# ---------- 1. scripts ----------
+def scripts():
+    files = ls(SCRIPTS_FOLDER)
+    for n in NAMES:
+        f = newest(files, n)
+        if not f:
+            raise RuntimeError(f'{n} missing from the NFL scripts folder')
+        open(os.path.join(SCR, n), 'wb').write(dl(f))   # dl() checks the byte size against Drive's
+        if n.endswith('.py'):
+            py_compile.compile(os.path.join(SCR, n), doraise=True)
+    for n in ('model_v2.json', 'backtest_summary.json'):
+        shutil.copy(os.path.join(SCR, n), OUT)
+    log(f'scripts: {len(NAMES)} files, sizes match Drive, all compile')
+
+
+# ---------- 2. data ----------
+def data():
+    want = [('schedules', 'games.csv')]
+    want += [('pbp', f'play_by_play_{y}.parquet') for y in range(2021, SEASON + 1)]
+    for y in (SEASON - 2, SEASON - 1, SEASON):
+        want += [('stats_player', f'stats_player_week_{y}.parquet'), ('snap_counts', f'snap_counts_{y}.parquet')]
+    want += [('rosters', f'roster_{y}.parquet') for y in (SEASON - 2, SEASON - 1)]
+    want += [('weekly_rosters', f'roster_weekly_{SEASON}.parquet'), ('injuries', f'injuries_{SEASON}.parquet')]
+    for tag, name in want:
+        b = get(f'{NFLV}/{tag}/{name}', binary=True)
+        if not b:
+            raise RuntimeError(f'nflverse {tag}/{name} could not be downloaded')
+        open(os.path.join(DATA, name), 'wb').write(b)
+    log(f'data: {len(want)} nflverse files')
+
+
+# ---------- 3. starting QBs ----------
+def qb_check(G, week):
+    """Projected starter = the schedule's, unless ESPN lists him Out/Doubtful/IR (Wednesday: also IR-type statuses)."""
+    inj = get(f'{ESPN}/injuries') or {}
+    out = {}   # (team, normalized name) -> status
+    for blk in inj.get('injuries') or []:
+        for it in blk.get('injuries') or []:
+            a = it.get('athlete') or {}
+            pos = ((a.get('position') or {}).get('abbreviation') or '').upper()
+            if pos != 'QB':
+                continue
+            t = ((a.get('team') or {}).get('abbreviation') or (blk.get('team') or {}).get('abbreviation') or '').upper()
+            out[(ESPN2NFLV.get(t, t), norm(a.get('displayName') or ''))] = it.get('status') or ''
+    if not inj.get('injuries'):
+        notes.append('ESPN injury feed empty or unreachable: starting QBs are the schedule\'s projections')
+    log(f'ESPN injury list: {len(out)} QBs listed')
+    R = pd.read_parquet(os.path.join(DATA, f'roster_weekly_{SEASON}.parquet'))
+    R = R[(R.season == SEASON) & (R.position == 'QB')]
+    R = R[R.week == R.week.max()]
+    P = pd.read_parquet(os.path.join(DATA, f'stats_player_week_{SEASON}.parquet'))
+    pcol = 'player_id' if 'player_id' in P.columns else 'gsis_id'
+    att = P[P.season == SEASON].groupby(pcol)['attempts'].sum() if 'attempts' in P.columns else pd.Series(dtype=float)
+    BAD = ('out', 'doubtful', 'injured reserve', 'ir', 'physically unable', 'suspension', 'reserve')
+    by_name, notes_ = {}, {}
+    wk = G[(G.season == SEASON) & (G.week == week) & (G.game_type == 'REG')]
+    for _, g in wk.iterrows():
+        if RUN == 'sat' and pd.notna(g.result):
+            continue
+        for team, qn in ((g.away_team, g.away_qb_name), (g.home_team, g.home_qb_name)):
+            st = out.get((team, norm(qn)), '')
+            if not st or not any(st.lower().startswith(b) for b in BAD):
+                if st:
+                    notes_[team] = f'{qn} listed {st} on ESPN; still the projected starter'
+                continue
+            cand = R[(R.team == team) & (R.full_name.map(norm) != norm(qn))].copy()
+            cand = cand[~cand.full_name.map(lambda n: any(out.get((team, norm(n)), '').lower().startswith(b) for b in BAD))]
+            if cand.empty:
+                notes_[team] = f'{qn} listed {st} on ESPN, but no other active QB found; kept'
+                continue
+            cand['att'] = cand.gsis_id.map(att).fillna(0)
+            pick = cand.sort_values('att', ascending=False).iloc[0]
+            by_name[team] = pick.full_name
+            notes_[team] = f'{qn} listed {st} on ESPN -> {pick.full_name} ({int(pick.att)} pass attempts this season)'
+    json.dump(by_name, open(os.path.join(OUT, 'qb_overrides_by_name.json'), 'w'), indent=1)
+    json.dump(notes_, open(os.path.join(OUT, 'qb_overrides.json'), 'w'), indent=1)
+    for t, n in notes_.items():
+        log(f'QB {t}: {n}')
+    # GUARD 2: every override must be an exact roster name (ratings_v2.py silently ignores anything else)
+    names = set(R.team + '|' + R.full_name)
+    bad = [f'{t}: {n}' for t, n in by_name.items() if f'{t}|{n}' not in names]
+    if bad:
+        raise RuntimeError('QB override names not on the roster: ' + ', '.join(bad))
+    return by_name, notes_
+
+
+# ---------- 5. extra PDF pages ----------
+def formula_totals(G, week):
+    """Dec 16 2026, matched to the Claude task's numbers on Week 15 (16 of 16): current season = every completed game
+    before this week (regular season + playoffs); last season = completed REGULAR-season games; avg = (n*cur + 4*last)/(n + 4)."""
+    def tab(x):
+        rows = []
+        for _, r in x.iterrows():
+            rows += [(r.away_team, r.away_score, r.home_score), (r.home_team, r.home_score, r.away_score)]
+        d = pd.DataFrame(rows, columns=['t', 'pf', 'pa'])
+        return d.groupby('t').agg(n=('pf', 'size'), pf=('pf', 'mean'), pa=('pa', 'mean'))
+    cur = tab(G[(G.season == SEASON) & G.result.notna() & (G.week < week)])
+    last = tab(G[(G.season == SEASON - 1) & G.result.notna() & (G.game_type == 'REG')])
+
+    def blend(t):
+        c = cur.loc[t] if t in cur.index else None
+        l = last.loc[t] if t in last.index else None
+        if c is None and l is None:
+            return None
+        if l is None:
+            return c.pf, c.pa
+        if c is None:
+            return l.pf, l.pa
+        n = c.n
+        return (n * c.pf + 4 * l.pf) / (n + 4), (n * c.pa + 4 * l.pa) / (n + 4)
+    res = {}
+    for _, g in G[(G.season == SEASON) & (G.week == week) & (G.game_type == 'REG')].iterrows():
+        a, h = blend(g.away_team), blend(g.home_team)
+        if not a or not h:
+            res[g.game_id] = None
+            continue
+        he, ae = (h[0] + a[1]) / 2, (a[0] + h[1]) / 2
+        ft = round(he + ae, 1)
+        mt = g.total_line if pd.notna(g.total_line) else None
+        diff = None if mt is None else round(ft - mt, 1)
+        res[g.game_id] = dict(apf=a[0], apa=a[1], hpf=h[0], hpa=h[1], ae=ae, he=he, ft=ft, mt=mt, diff=diff,
+                              lean='—' if not diff else ('Over' if diff > 0 else 'Under'))
+    return res
+
+
+def saved_results():
+    """Every saved (non-'rebuilt') '<SEASON> Week N Results' sheet -> rows with week number."""
+    files = ls(WEEKLY_PICKS)
+    out = []
+    for f in files:
+        m = re.match(rf'^{SEASON} Week (\d+) Results$', f['name'])
+        if m and f['mimeType'].endswith('spreadsheet'):
+            for r in sheet_rows(f['id']):
+                r['_week'] = int(m.group(1)); out.append(r)
+    return files, out
+
+
+def picks_sheet(files, week, sat=False):
+    pat = re.compile(rf'^{SEASON} Week {week} Picks — Saturday update \(' if sat else rf'^{SEASON} Week {week} Picks \(')
+    c = [f for f in files if pat.match(f['name']) and 'preliminary' not in f['name'].lower() and f['mimeType'].endswith('spreadsheet')]
+    return max(c, key=lambda f: f['createdTime']) if c else None
+
+
+def wl(rows, col, best=None):
+    sub = [r for r in rows if best is None or '★' in (r.get(best) or '')]
+    return [sum(1 for r in sub if (r.get(col) or '').strip() == '✓'), sum(1 for r in sub if (r.get(col) or '').strip() == '✗')]
+
+
+def record_into_ytd(res_rows, week):
+    y = json.load(open(os.path.join(OUT, 'ytd.json')))
+    if not res_rows:
+        y['label'] = 'Saved picks graded from Wk 7 on'
+    else:
+        wks = sorted({r['_week'] for r in res_rows})
+        a, b, s = wl(res_rows, 'Wed Win'), wl(res_rows, 'Wed Win', 'Wed Best Pick'), wl(res_rows, 'Wed ATS')
+        first = wks[0]
+        rb = [w for w in y.get('by_week', []) if w['week'] < first]
+        rb_all = [sum(w['all'][0] for w in rb), sum(w['all'][1] for w in rb)]
+        rb_best = [sum(w['best'][0] for w in rb), sum(w['best'][1] for w in rb)]
+        lab = f"Saved Wed picks (Wk {first}–{wks[-1]}): Best Picks {b[0]}–{b[1]} · all {a[0]}–{a[1]}"
+        if rb:
+            lab += f" | Rebuilt Wks 1–{first - 1}: Best Picks {rb_best[0]}–{rb_best[1]} · all {rb_all[0]}–{rb_all[1]} · backtest 77%"
+        y['label'] = lab
+        y['saved'] = {'weeks': f'{first}–{wks[-1]}', 'all': a, 'best': b, 'ats': s}
+    json.dump(y, open(os.path.join(OUT, 'ytd.json'), 'w'), indent=1)
+    log('record:', y['label'])
+    return y
+
+
+def winpct_rows(res_rows, files):
+    """(week, win %, ✓/✗, best) per graded saved Wednesday pick; win % from the Results sheet or that week's picks sheet."""
+    cache, out = {}, []
+    for r in res_rows:
+        res = (r.get('Wed Win') or '').strip()
+        if res not in ('✓', '✗'):
+            continue
+        wp = num(r.get('Wed Win %'))
+        if wp is None:
+            w = r['_week']
+            if w not in cache:
+                f = picks_sheet(files, w)
+                cache[w] = {(x.get('Away', '').replace(' *', '').strip(), x.get('Home', '').replace(' *', '').strip()): num(x.get('Win %'))
+                            for x in (sheet_rows(f['id']) if f else [])}
+            wp = cache[w].get(((r.get('Away') or '').replace(' *', '').strip(), (r.get('Home') or '').replace(' *', '').strip()))
+        if wp is None:
+            continue
+        if wp <= 1:
+            wp *= 100
+        out.append((r['_week'], wp, res == '✓', '★' in (r.get('Wed Best Pick') or '')))
+    return out
+
+
+def extra_pages(path, week, ft, G, wp_rows, ytd):
+    from reportlab.lib.pagesizes import letter, landscape
+    from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer, PageBreak
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.lib import colors
+    ss = getSampleStyleSheet(); H = ss['Heading2']; P = ss['BodyText']; P.fontSize = 8; P.leading = 10
+    ST = TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#1f2a44')), ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+                     ('FONTSIZE', (0, 0), (-1, -1), 9), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#d1d5db')),
+                     ('ALIGN', (1, 0), (-1, -1), 'CENTER'), ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f3f4f6')])])
+    bands = [('50–59%', 50, 60), ('60–69%', 60, 70), ('70–79%', 70, 80), ('80%+', 80, 101)]
+
+    def row(lab, xs):
+        if not xs:
+            return [lab, '0', '—', '—', '—', '—']
+        w = sum(1 for x in xs if x[2]); n = len(xs); hit = 100 * w / n; avg = sum(x[1] for x in xs) / n
+        return [lab, str(n), f'{w}–{n - w}', f'{hit:.0f}%', f'{avg:.0f}%', f'{hit - avg:+.0f}']
+    els = [Paragraph(f'Pick Record by Win % Range — {SEASON} saved picks', H)]
+    if wp_rows:
+        t = [['Win % range', 'Picks', 'W–L', 'Hit %', 'Avg model %', 'Gap (pts)']]
+        t += [row(l, [x for x in wp_rows if lo <= x[1] < hi]) for l, lo, hi in bands]
+        t += [row('All picks', wp_rows), row('Best Picks ★', [x for x in wp_rows if x[3]])]
+        els += [Table(t, style=ST, colWidths=[110, 60, 70, 60, 80, 70]), Spacer(1, 12)]
+        lw = max(x[0] for x in wp_rows)
+        last = [x for x in wp_rows if x[0] == lw]
+        t2 = [['Win % range', 'W–L']] + [[l, (lambda xs: f"{sum(1 for x in xs if x[2])}–{sum(1 for x in xs if not x[2])}" if xs else '—')(
+            [x for x in last if lo <= x[1] < hi])] for l, lo, hi in bands]
+        els += [Paragraph(f'Last week (Week {lw})', ss['Heading3']), Table(t2, style=ST, colWidths=[110, 70])]
+        saved = (ytd or {}).get('saved') or {}
+        allw = [sum(1 for x in wp_rows if x[2]), sum(1 for x in wp_rows if not x[2])]
+        if saved and saved.get('all') != allw:
+            notes.append(f"pick record page counts {allw[0]}–{allw[1]} but the saved record is {saved['all'][0]}–{saved['all'][1]} (a pick with no win % found)")
+    else:
+        els.append(Paragraph('No graded saved picks yet this season.', P))
+    els.append(Spacer(1, 10))
+    els.append(Paragraph('Saved Wednesday picks from Week 7 on. Week 7 win %s used the pre-Oct 22 scale (1–4 pts higher). A well-calibrated '
+                         'model wins about as often as its win % says; with 30+ picks in a range, a gap below −5 pts means the model is '
+                         'overconfident there; small samples swing a lot.', P))
+    els.append(PageBreak())
+    els.append(Paragraph('Projected Totals (season PPG/PA formula)', H))
+    t = [['Kickoff', 'Game', 'Away PPG/PA', 'Home PPG/PA', 'Away exp', 'Home exp', 'Formula Total', 'Market', 'Diff', 'Lean']]
+    wk = G[(G.season == SEASON) & (G.week == week) & (G.game_type == 'REG')].sort_values(['gameday', 'gametime'])
+    for _, g in wk.iterrows():
+        f = ft.get(g.game_id)
+        k = kickoff(g)
+        if not f:
+            t.append([k, f'{g.away_team} @ {g.home_team}'] + ['—'] * 8); continue
+        t.append([k, f'{g.away_team} @ {g.home_team}', f"{f['apf']:.1f} / {f['apa']:.1f}", f"{f['hpf']:.1f} / {f['hpa']:.1f}",
+                  f"{f['ae']:.1f}", f"{f['he']:.1f}", f"{f['ft']:.1f}", '—' if f['mt'] is None else f"{f['mt']:g}",
+                  '—' if f['diff'] is None else f"{f['diff']:+.1f}", f['lean']])
+    els.append(Table(t, style=ST, repeatRows=1))
+    els.append(Spacer(1, 8))
+    els.append(Paragraph('Simple average formula, informational only. Backtest (Oct 25, 2026): less accurate than the market\'s closing '
+                         'total (2026 Wks 1–7: 11.6 vs 10.5 pts avg miss; 2025: 10.7 vs 10.4); O/U leans hit 42–50% (break-even 52.4%).', P))
+    SimpleDocTemplate(path, pagesize=landscape(letter), leftMargin=36, rightMargin=36, topMargin=30, bottomMargin=30).build(els)
+
+
+def kickoff(g):
+    try:
+        t = datetime.strptime(f'{g.gameday} {g.gametime}', '%Y-%m-%d %H:%M').replace(tzinfo=ET).astimezone(CT)
+        return t.strftime('%a %-m/%-d %-I:%M %p')
+    except Exception:
+        return str(g.gameday)
+
+
+# ---------- 6. picks from the recalculated workbook ----------
+def picks_from_workbook(xlsx, ft, G, week):
+    from openpyxl import load_workbook
+    ws = load_workbook(xlsx, data_only=True)['Matchups']
+    hdr = [c.value for c in ws[7]]
+    wk = G[(G.season == SEASON) & (G.week == week) & (G.game_type == 'REG')].sort_values(['gameday', 'gametime'])
+    rows = []
+    for r in ws.iter_rows(min_row=8, values_only=True):
+        if not r[1]:
+            break
+        d = dict(zip(hdr, r))
+        rows.append(d)
+    if len(rows) != len(wk):
+        problems.append(f'workbook has {len(rows)} games, schedule has {len(wk)}')
+    out = []
+    for d, (_, g) in zip(rows, wk.iterrows()):
+        f = ft.get(g.game_id) or {}
+        pct = lambda v: '' if v is None else f'{round(float(v) * 100)}%'
+        out.append({'Kickoff': str(d['Kickoff (CT)'] or '').replace('\n', ' '), 'Away': d['Away'], 'Home': d['Home'],
+                    'Proj Away': round(float(d['Proj Away']), 1), 'Proj Home': round(float(d['Proj Home']), 1),
+                    'Probable Winner': d['Probable Winner'], 'Win %': pct(d['Win %']), 'Confidence': d['Confidence'],
+                    'Moneyline': str(d['Moneyline'] or '').replace('\n', ' / '), 'Vegas Win % (pick)': pct(d['Vegas Win % (pick)']),
+                    'Spread': d['Spread'], 'Spread Pick': d['Spread Pick'], 'Cover %': pct(d['Cover %']),
+                    'Model vs Vegas': d['Model vs Vegas'], 'Why': d['Why'],
+                    'Formula Total': f.get('ft', ''), 'Market Total': f.get('mt', '') if f.get('mt') is not None else '', 'Total Lean': f.get('lean', ''),
+                    '_gid': g.game_id, '_started': pd.notna(g.result) or kickoff_dt(g) <= NOW})
+    return out
+
+
+def kickoff_dt(g):
+    try:
+        return datetime.strptime(f'{g.gameday} {g.gametime}', '%Y-%m-%d %H:%M').replace(tzinfo=ET).astimezone(CT)
+    except Exception:
+        return NOW + timedelta(days=7)
+
+
+def compare(mine, sheet_file, label):
+    """Shadow check: every game against the Claude task's saved sheet."""
+    if not sheet_file:
+        notes.append(f'no Claude {label} sheet to compare with'); return None
+    key = lambda a, h: (str(a).replace(' *', '').strip(), str(h).replace(' *', '').strip())   # ' *' marks a backup / changed QB
+    theirs = {key(r.get('Away', ''), r.get('Home', '')): r for r in sheet_rows(sheet_file['id'])}
+    log(f"\n=== shadow vs Claude: {sheet_file['name']} ===")
+    n = same = 0; diffs = []
+    for m in mine:
+        t = theirs.get(key(m['Away'], m['Home']))
+        if not t:
+            continue
+        n += 1; d = []
+        if abs(m['Proj Away'] - (num(t.get('Proj Away')) or -99)) > 0.15 or abs(m['Proj Home'] - (num(t.get('Proj Home')) or -99)) > 0.15:
+            d.append(f"proj {m['Proj Away']}-{m['Proj Home']} vs {t.get('Proj Away')}-{t.get('Proj Home')}")
+        if str(m['Away']).strip() != str(t.get('Away', '')).strip() or str(m['Home']).strip() != str(t.get('Home', '')).strip():
+            d.append(f"QB marks {m['Away']} @ {m['Home']} vs {t.get('Away')} @ {t.get('Home')}")
+        for k in ('Probable Winner', 'Win %', 'Confidence', 'Spread Pick'):
+            if str(m[k]).strip() != str(t.get(k, '')).strip():
+                d.append(f"{k} {m[k]} vs {t.get(k)}")
+        if num(t.get('Formula Total')) is not None and m['Formula Total'] != '' and abs(float(m['Formula Total']) - num(t.get('Formula Total'))) > 0.15:
+            d.append(f"formula total {m['Formula Total']} vs {t.get('Formula Total')}")
+        if d:
+            diffs.append(f"{m['Away']} @ {m['Home']}: " + '; '.join(d))
+        else:
+            same += 1
+        log(f"{m['Away']:>14} @ {m['Home']:<14} " + ('MATCH' if not d else '; '.join(d)))
+    log(f'{same} of {n} games match')
+    return dict(sheet=sheet_file['name'], games=n, match=same, diffs=diffs)
+
+
+def main():
+    log(f'NFL {RUN} run, {"shadow" if SHADOW else "live"}, {NOW:%Y-%m-%d %H:%M} CT, season {SEASON}')
+    scripts()
+    data()
+    G = pd.read_csv(os.path.join(DATA, 'games.csv'))
+    reg = G[(G.season == SEASON) & (G.game_type == 'REG')]
+    left = reg[reg.result.isna()]
+    if left.empty:
+        log('regular season is over: nothing to do'); return
+    week = int(left.week.min())
+    if RUN == 'sat' and all(kickoff_dt(g) <= NOW for _, g in left[left.week == week].iterrows()):
+        log('every game this week has kicked off: nothing to update'); return
+    log(f'week {week}')
+    by_name, qbnotes = qb_check(G, week)
+    run(sys.executable, '-I', os.path.join(SCR, 'teams.py'), DATA, os.path.join(OUT, 'teams.csv'), os.path.join(OUT, 'team_games.csv'),
+        f'{SEASON - 2},{SEASON - 1},{SEASON}')
+    # GUARD 1: completed games with no play-by-play (this week's Thu/Sat games may legitimately lag)
+    dropped = [x for x in open(os.path.join(OUT, 'teams_dropped.txt')).read().split(',') if x.strip()]
+    earlier = [x for x in dropped if x.startswith(f'{SEASON}_') and int(x.split('_')[1]) < week]
+    if earlier:
+        raise RuntimeError('play-by-play missing for completed games: ' + ', '.join(earlier))
+    run(sys.executable, '-I', os.path.join(SCR, 'players.py'), DATA, OUT)
+    run(sys.executable, '-I', os.path.join(SCR, 'ratings_v2.py'), DATA, os.path.join(DATA, 'games.csv'), OUT, week,
+        os.path.join(OUT, 'qb_overrides_by_name.json'))
+    mv = pd.read_csv(os.path.join(OUT, 'matchups_v2.csv'))
+    for t, n in by_name.items():   # GUARD 2b: the overrides actually took
+        side = mv[(mv.game_id.str.contains(f'_{t}_') | mv.game_id.str.endswith(f'_{t}'))]
+        if not side.empty and n not in set(side.away_starter) | set(side.home_starter):
+            raise RuntimeError(f'QB override for {t} ({n}) did not reach matchups_v2.csv')
+    live = json.load(open(os.path.join(OUT, 'model_v2_live.json')))
+    if float(live.get('SD', 0)) < 15.5:   # GUARD 3
+        raise RuntimeError(f"model_v2_live.json SD is {live.get('SD')}, expected >= 15.5 (old model_v2.json?)")
+    files, res_rows = saved_results()
+    ytd = record_into_ytd(res_rows, week)
+    sfx = '_SatUpdate' if RUN == 'sat' else ''
+    xlsx = os.path.join(OUT, f'NFL_Team_Stats_Last25_{TODAY:%Y-%m-%d}{sfx}.xlsx')
+    long_asof = f"{NOW:%A, %B %-d, %Y}" + (f" ({NOW:%-I:%M %p} CT update — final Friday injury reports)" if RUN == 'sat' else '')
+    short_asof = f"{NOW:%b %-d, %Y}" + (' (Sat update)' if RUN == 'sat' else '')
+    run(sys.executable, '-I', os.path.join(SCR, 'build.py'), DATA, OUT, xlsx, long_asof, week, short_asof)
+    # LibreOffice recalculation (the workbook is all formulas; openpyxl writes no cached values)
+    lo = os.path.join(TMP, 'lo'); os.makedirs(os.path.join(lo, 'user'))
+    open(os.path.join(lo, 'user', 'registrymodifications.xcu'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?><oor:items xmlns:oor="http://openoffice.org/2001/registry" '
+        'xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+        '<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="OOXMLRecalcMode" oor:op="fuse"><value>0</value></prop></item>'
+        '</oor:items>')
+    rc = os.path.join(TMP, 'recalc'); os.makedirs(rc)
+    run('soffice', f'-env:UserInstallation=file://{lo}', '--headless', '--calc', '--convert-to', 'xlsx:Calc MS Excel 2007 XML', '--outdir', rc, xlsx)
+    xlsx_rc = os.path.join(rc, os.path.basename(xlsx))
+    from openpyxl import load_workbook
+    errs = sum(1 for ws in load_workbook(xlsx_rc, data_only=True) for row in ws.iter_rows(values_only=True)
+               for v in row if isinstance(v, str) and re.match(r'^#(REF|DIV/0|VALUE|NAME|N/A|NUM|NULL)', v))
+    if errs:
+        raise RuntimeError(f'{errs} formula errors after recalculation')
+    shutil.copy(xlsx_rc, xlsx)
+    report_asof = (f"Saturday update · final Friday injury reports · lines as of {NOW:%a %b %-d}" if RUN == 'sat'
+                   else f"Through Week {week - 1} · lines as of {NOW:%a %b %-d}")
+    pdf5 = os.path.join(OUT, 'report5.pdf')
+    run(sys.executable, '-I', os.path.join(SCR, 'report.py'), xlsx, OUT, pdf5, report_asof)
+    ft = formula_totals(G, week)
+    wp_rows = winpct_rows(res_rows, files)
+    extra = os.path.join(OUT, 'extra.pdf')
+    extra_pages(extra, week, ft, G, wp_rows, ytd)
+    from pypdf import PdfWriter, PdfReader
+    pdf = os.path.join(OUT, f'NFL_Week{week}_Briefing_{TODAY:%Y-%m-%d}{sfx}.pdf')
+    w_ = PdfWriter()
+    for p in (pdf5, extra):
+        for pg in PdfReader(p).pages:
+            w_.add_page(pg)
+    w_.write(pdf)
+    npages = len(PdfReader(pdf).pages)
+    if npages != 7:
+        problems.append(f'briefing has {npages} pages, expected 7')
+    picks = picks_from_workbook(xlsx, ft, G, week)
+    if RUN == 'sat':
+        picks = [p for p in picks if not p['_started']]
+    cols = ['Kickoff', 'Away', 'Home', 'Proj Away', 'Proj Home', 'Probable Winner', 'Win %', 'Confidence', 'Moneyline',
+            'Vegas Win % (pick)', 'Spread', 'Spread Pick', 'Cover %', 'Model vs Vegas', 'Why', 'Formula Total', 'Market Total', 'Total Lean']
+    pcsv = os.path.join(OUT, f'picks_{TODAY:%Y-%m-%d}_{RUN}.csv')
+    with open(pcsv, 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction='ignore'); w.writeheader(); w.writerows(picks)
+    for p in (pdf, xlsx, pcsv, os.path.join(OUT, 'qb_overrides.json'), os.path.join(OUT, 'ytd.json')):
+        shutil.copy(p, ART)
+    best = [f"{p['Probable Winner']} {p['Win %']}" for p in picks if '★' in str(p['Confidence'])]
+    log(f"\nBest Picks: {', '.join(best) or 'none'}")
+    summary = dict(run=RUN, week=week, games=len(picks), best=best, qb=qbnotes, problems=problems, notes=notes)
+    if SHADOW:
+        sheet = picks_sheet(files, week, sat=(RUN == 'sat'))
+        summary['compare'] = compare(picks, sheet, 'Saturday update' if RUN == 'sat' else 'Wednesday')
+        log('shadow run: nothing saved to the repo or Drive (files are in the run artifact)')
+    else:
+        raise RuntimeError('live mode is not switched on yet: run with --shadow')
+    json.dump(summary, open(os.path.join(ART, 'summary.json'), 'w'), indent=1, default=str)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        c = summary.get('compare') or {}
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as fh:
+            fh.write(f"### NFL Week {week} {RUN} ({'shadow' if SHADOW else 'live'})\n\n")
+            if c:
+                fh.write(f"vs Claude sheet **{c['sheet']}**: {c['match']} of {c['games']} games match\n\n")
+                fh.writelines(f'- {d}\n' for d in c['diffs'])
+            fh.write(f"\nBest Picks: {', '.join(best) or 'none'}\n\n")
+            fh.writelines(f'- QB {t}: {n}\n' for t, n in qbnotes.items())
+            fh.writelines(f'- note: {n}\n' for n in notes)
+            fh.writelines(f'- PROBLEM: {n}\n' for n in problems)
+    for n in notes:
+        log('note:', n)
+    if problems:
+        raise SystemExit('PROBLEMS: ' + '; '.join(problems))
+
+
+if __name__ == '__main__':
+    main()
