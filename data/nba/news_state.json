@@ -7,16 +7,15 @@
   "CHA|Kon Knueppel": "Out",
   "CHI|Caleb Wilson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
+  "DAL|P.J. Washington": "Out",
   "DAL|Tobi Lawal": "Out",
   "DAL|Jett Howard": "Out",
   "DAL|Sergio de Larrea": "Out",
-  "DAL|P.J. Washington": "Out",
   "DAL|Dereck Lively II": "Out",
   "DAL|Tarik Biberovic": "Out",
-  "DET|Isaiah Joe": "Day-To-Day",
+  "DET|Isaiah Joe": "Out",
   "DET|Paul Reed": "Out",
   "DET|Javonte Green": "Out",
-  "DET|Jalen Duren": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
   "GS|Stephen Curry": "Out",
@@ -80,8 +79,8 @@
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
+  "TOR|Jamison Battle": "Out",
   "TOR|Collin Murray-Boyles": "Out",
-  "TOR|Jamison Battle": "Day-To-Day",
   "TOR|Kawhi Leonard": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Darryn Peterson": "Out",
@@ -209,5 +208,9 @@
     "TOR Collin Murray-Boyles (25 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "DET Isaiah Joe (31 mpg): Day-To-Day -> Out",
+  "TOR Jamison Battle (23 mpg): Day-To-Day -> Out"
  ]
 }
