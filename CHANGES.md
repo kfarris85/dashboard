@@ -470,3 +470,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx43 — update keeps your page
 - Tapping 'New version ready' reloads to the same page (#/arena etc.) instead of Home. sw cache gc-v1167.
+
+## 2026-12-15 nx44 — pick-six drive bar ends where the ball was lost
+- sw cache gc-v1168.

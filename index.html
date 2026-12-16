@@ -1871,7 +1871,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-15-nx43';
+const BUILD='2026-12-15-nx44';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -8591,7 +8591,7 @@ function arDriveChart(x,sm){
   const rows=all.map(d=>{ const pl=d.plays.filter(p=>p.s&&!arNoBar(p.ty)); if(!pl.length) return '';
     const T=d.tid===aid?g.away:g.home, dir=d.tid===aid?1:-1, s=abs(pl[0].s.ytez,pl[0].s.team), c=cls(d);
     const lp=pl[pl.length-1]; let e=c==='td'?(dir>0?100:0):(lp.e?abs(lp.e.ytez,lp.e.team):s);
-    if(c==='to'&&lp.s) e=Math.max(0,Math.min(100,abs(lp.s.ytez,lp.s.team)+dir*(lp.sy||0)));
+    if(c==='to'&&lp.s) e=Math.max(0,Math.min(100,abs(lp.s.ytez,lp.s.team)+dir*(lp.sy||0))); if(c==='to'&&/touchdown/i.test(d.res||'')) e=s+dir*2;   // a pick-six: the drive ends where the ball was lost
     const P=a=>6+a*0.88, lo=P(Math.min(s,e)), w=Math.max(.8,Math.abs(e-s)*0.88);
     return `<div class="ar-dcr ${c}"><span class="ar-dct">${arLogo(T,'ar-xs')}<b>${esc(T.abbr||d.ab)}</b></span><div class="ar-dcf"><i class="ez l"></i><i class="ez r"></i><i class="mid"></i><i class="br" style="left:${lo}%;width:${w}%"></i><i class="hd ${dir>0?'r':'l'}" style="left:${P(e)}%"></i></div><span class="ar-dcres"><b>${esc(d.live?'In progress':(d.res||'—'))}</b><em class="mono">${esc((d.desc||'').replace(/ yards?/,' yd').replace(/ plays?/,' pl'))}</em></span></div>`; }).join('');
   if(!rows) return '';
