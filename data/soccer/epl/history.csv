@@ -1,1 +1,1291 @@
 id,date,season,hid,aid,home,away,hname,aname,hg,ag,neutral
+671031,2023-08-11,2023,379,382,BUR,MNC,Burnley,Manchester City,0,3,0
+671032,2023-08-12,2023,359,393,ARS,NFO,Arsenal,Nottingham Forest,2,1,0
+671033,2023-08-12,2023,349,371,BOU,WHU,AFC Bournemouth,West Ham United,1,1,0
+671034,2023-08-12,2023,331,301,BHA,LTN,Brighton & Hove Albion,Luton Town,4,1,0
+671035,2023-08-12,2023,368,370,EVE,FUL,Everton,Fulham,0,1,0
+671036,2023-08-12,2023,398,384,SHU,CRY,Sheffield United,Crystal Palace,0,1,0
+671037,2023-08-12,2023,361,362,NEW,AVL,Newcastle United,Aston Villa,5,1,0
+671038,2023-08-13,2023,337,367,BRE,TOT,Brentford,Tottenham Hotspur,2,2,0
+671039,2023-08-13,2023,363,364,CHE,LIV,Chelsea,Liverpool,1,1,0
+671040,2023-08-14,2023,360,380,MAN,WOL,Manchester United,Wolverhampton Wanderers,1,0,0
+671047,2023-08-18,2023,393,398,NFO,SHU,Nottingham Forest,Sheffield United,2,1,0
+671043,2023-08-19,2023,370,337,FUL,BRE,Fulham,Brentford,0,3,0
+671044,2023-08-19,2023,364,349,LIV,BOU,Liverpool,AFC Bournemouth,3,1,0
+671046,2023-08-19,2023,382,361,MNC,NEW,Manchester City,Newcastle United,1,0,0
+671048,2023-08-19,2023,367,360,TOT,MAN,Tottenham Hotspur,Manchester United,2,0,0
+671050,2023-08-19,2023,380,331,WOL,BHA,Wolverhampton Wanderers,Brighton & Hove Albion,1,4,0
+671041,2023-08-20,2023,362,368,AVL,EVE,Aston Villa,Everton,4,0,0
+671049,2023-08-20,2023,371,363,WHU,CHE,West Ham United,Chelsea,3,1,0
+671042,2023-08-21,2023,384,359,CRY,ARS,Crystal Palace,Arsenal,0,1,0
+671056,2023-08-25,2023,363,301,CHE,LTN,Chelsea,Luton Town,3,0,0
+671051,2023-08-26,2023,359,370,ARS,FUL,Arsenal,Fulham,2,2,0
+671052,2023-08-26,2023,349,367,BOU,TOT,AFC Bournemouth,Tottenham Hotspur,0,2,0
+671053,2023-08-26,2023,337,384,BRE,CRY,Brentford,Crystal Palace,1,1,0
+671054,2023-08-26,2023,331,371,BHA,WHU,Brighton & Hove Albion,West Ham United,1,3,0
+671057,2023-08-26,2023,368,380,EVE,WOL,Everton,Wolverhampton Wanderers,0,1,0
+671058,2023-08-26,2023,360,393,MAN,NFO,Manchester United,Nottingham Forest,3,2,0
+671055,2023-08-27,2023,361,364,NEW,LIV,Newcastle United,Liverpool,1,2,0
+671059,2023-08-27,2023,398,382,SHU,MNC,Sheffield United,Manchester City,1,2,0
+671060,2023-08-27,2023,379,362,BUR,AVL,Burnley,Aston Villa,1,3,0
+671070,2023-09-01,2023,301,371,LTN,WHU,Luton Town,West Ham United,1,2,0
+671061,2023-09-02,2023,379,367,BUR,TOT,Burnley,Tottenham Hotspur,2,5,0
+671062,2023-09-02,2023,363,393,CHE,NFO,Chelsea,Nottingham Forest,0,1,0
+671066,2023-09-02,2023,382,370,MNC,FUL,Manchester City,Fulham,5,1,0
+671067,2023-09-02,2023,398,368,SHU,EVE,Sheffield United,Everton,2,2,0
+671068,2023-09-02,2023,337,349,BRE,BOU,Brentford,AFC Bournemouth,2,2,0
+671069,2023-09-02,2023,331,361,BHA,NEW,Brighton & Hove Albion,Newcastle United,3,1,0
+671063,2023-09-03,2023,384,380,CRY,WOL,Crystal Palace,Wolverhampton Wanderers,3,2,0
+671064,2023-09-03,2023,364,362,LIV,AVL,Liverpool,Aston Villa,3,0,0
+671065,2023-09-03,2023,359,360,ARS,MAN,Arsenal,Manchester United,3,1,0
+671071,2023-09-16,2023,362,384,AVL,CRY,Aston Villa,Crystal Palace,3,1,0
+671074,2023-09-16,2023,370,301,FUL,LTN,Fulham,Luton Town,1,0,0
+671075,2023-09-16,2023,360,331,MAN,BHA,Manchester United,Brighton & Hove Albion,1,3,0
+671077,2023-09-16,2023,361,337,NEW,BRE,Newcastle United,Brentford,1,0,0
+671078,2023-09-16,2023,371,382,WHU,MNC,West Ham United,Manchester City,1,3,0
+671079,2023-09-16,2023,367,398,TOT,SHU,Tottenham Hotspur,Sheffield United,2,1,0
+671080,2023-09-16,2023,380,364,WOL,LIV,Wolverhampton Wanderers,Liverpool,1,3,0
+671072,2023-09-17,2023,349,363,BOU,CHE,AFC Bournemouth,Chelsea,0,0,0
+671073,2023-09-17,2023,368,359,EVE,ARS,Everton,Arsenal,0,1,0
+671076,2023-09-18,2023,393,379,NFO,BUR,Nottingham Forest,Burnley,1,1,0
+671081,2023-09-23,2023,382,393,MNC,NFO,Manchester City,Nottingham Forest,2,0,0
+671082,2023-09-23,2023,301,380,LTN,WOL,Luton Town,Wolverhampton Wanderers,1,1,0
+671086,2023-09-23,2023,337,368,BRE,EVE,Brentford,Everton,1,3,0
+671088,2023-09-23,2023,379,360,BUR,MAN,Burnley,Manchester United,0,1,0
+671089,2023-09-23,2023,384,370,CRY,FUL,Crystal Palace,Fulham,0,0,0
+671083,2023-09-24,2023,363,362,CHE,AVL,Chelsea,Aston Villa,0,1,0
+671084,2023-09-24,2023,398,361,SHU,NEW,Sheffield United,Newcastle United,0,8,0
+671085,2023-09-24,2023,359,367,ARS,TOT,Arsenal,Tottenham Hotspur,2,2,0
+671087,2023-09-24,2023,331,349,BHA,BOU,Brighton & Hove Albion,AFC Bournemouth,3,1,0
+671090,2023-09-24,2023,364,371,LIV,WHU,Liverpool,West Ham United,3,1,0
+671091,2023-09-30,2023,368,301,EVE,LTN,Everton,Luton Town,1,2,0
+671092,2023-09-30,2023,360,384,MAN,CRY,Manchester United,Crystal Palace,0,1,0
+671095,2023-09-30,2023,361,379,NEW,BUR,Newcastle United,Burnley,2,0,0
+671096,2023-09-30,2023,371,398,WHU,SHU,West Ham United,Sheffield United,2,0,0
+671097,2023-09-30,2023,380,382,WOL,MNC,Wolverhampton Wanderers,Manchester City,2,1,0
+671098,2023-09-30,2023,362,331,AVL,BHA,Aston Villa,Brighton & Hove Albion,6,1,0
+671099,2023-09-30,2023,349,359,BOU,ARS,AFC Bournemouth,Arsenal,0,4,0
+671100,2023-09-30,2023,367,364,TOT,LIV,Tottenham Hotspur,Liverpool,2,1,0
+671094,2023-10-01,2023,393,337,NFO,BRE,Nottingham Forest,Brentford,1,1,0
+671093,2023-10-02,2023,370,363,FUL,CHE,Fulham,Chelsea,0,2,0
+671045,2023-10-03,2023,301,379,LTN,BUR,Luton Town,Burnley,1,2,0
+671103,2023-10-07,2023,379,363,BUR,CHE,Burnley,Chelsea,1,4,0
+671104,2023-10-07,2023,384,393,CRY,NFO,Crystal Palace,Nottingham Forest,0,0,0
+671106,2023-10-07,2023,370,398,FUL,SHU,Fulham,Sheffield United,3,1,0
+671107,2023-10-07,2023,301,367,LTN,TOT,Luton Town,Tottenham Hotspur,0,1,0
+671108,2023-10-07,2023,360,337,MAN,BRE,Manchester United,Brentford,2,1,0
+671110,2023-10-07,2023,368,349,EVE,BOU,Everton,AFC Bournemouth,3,0,0
+671101,2023-10-08,2023,359,382,ARS,MNC,Arsenal,Manchester City,1,0,0
+671102,2023-10-08,2023,331,364,BHA,LIV,Brighton & Hove Albion,Liverpool,2,2,0
+671105,2023-10-08,2023,380,362,WOL,AVL,Wolverhampton Wanderers,Aston Villa,1,1,0
+671109,2023-10-08,2023,371,361,WHU,NEW,West Ham United,Newcastle United,2,2,0
+671111,2023-10-21,2023,337,379,BRE,BUR,Brentford,Burnley,3,0,0
+671112,2023-10-21,2023,349,380,BOU,WOL,AFC Bournemouth,Wolverhampton Wanderers,1,2,0
+671113,2023-10-21,2023,382,331,MNC,BHA,Manchester City,Brighton & Hove Albion,2,1,0
+671114,2023-10-21,2023,363,359,CHE,ARS,Chelsea,Arsenal,2,2,0
+671115,2023-10-21,2023,364,368,LIV,EVE,Liverpool,Everton,2,0,0
+671117,2023-10-21,2023,361,384,NEW,CRY,Newcastle United,Crystal Palace,4,0,0
+671118,2023-10-21,2023,393,301,NFO,LTN,Nottingham Forest,Luton Town,2,2,0
+671119,2023-10-21,2023,398,360,SHU,MAN,Sheffield United,Manchester United,1,2,0
+671120,2023-10-22,2023,362,371,AVL,WHU,Aston Villa,West Ham United,4,1,0
+671116,2023-10-23,2023,367,370,TOT,FUL,Tottenham Hotspur,Fulham,2,0,0
+671126,2023-10-27,2023,384,367,CRY,TOT,Crystal Palace,Tottenham Hotspur,1,2,0
+671122,2023-10-28,2023,359,398,ARS,SHU,Arsenal,Sheffield United,5,0,0
+671123,2023-10-28,2023,349,379,BOU,BUR,AFC Bournemouth,Burnley,2,1,0
+671125,2023-10-28,2023,380,361,WOL,NEW,Wolverhampton Wanderers,Newcastle United,2,2,0
+671130,2023-10-28,2023,363,337,CHE,BRE,Chelsea,Brentford,0,2,0
+671121,2023-10-29,2023,362,301,AVL,LTN,Aston Villa,Luton Town,3,1,0
+671124,2023-10-29,2023,331,370,BHA,FUL,Brighton & Hove Albion,Fulham,1,1,0
+671127,2023-10-29,2023,364,393,LIV,NFO,Liverpool,Nottingham Forest,3,0,0
+671128,2023-10-29,2023,360,382,MAN,MNC,Manchester United,Manchester City,0,3,0
+671129,2023-10-29,2023,371,368,WHU,EVE,West Ham United,Everton,0,1,0
+671131,2023-11-04,2023,370,360,FUL,MAN,Fulham,Manchester United,0,1,0
+671132,2023-11-04,2023,368,331,EVE,BHA,Everton,Brighton & Hove Albion,1,1,0
+671133,2023-11-04,2023,379,384,BUR,CRY,Burnley,Crystal Palace,0,2,0
+671134,2023-11-04,2023,337,371,BRE,WHU,Brentford,West Ham United,3,2,0
+671136,2023-11-04,2023,382,349,MNC,BOU,Manchester City,AFC Bournemouth,6,1,0
+671137,2023-11-04,2023,361,359,NEW,ARS,Newcastle United,Arsenal,1,0,0
+671140,2023-11-04,2023,398,380,SHU,WOL,Sheffield United,Wolverhampton Wanderers,2,1,0
+671135,2023-11-05,2023,301,364,LTN,LIV,Luton Town,Liverpool,1,1,0
+671138,2023-11-05,2023,393,362,NFO,AVL,Nottingham Forest,Aston Villa,2,0,0
+671139,2023-11-06,2023,367,363,TOT,CHE,Tottenham Hotspur,Chelsea,1,4,0
+671142,2023-11-11,2023,360,301,MAN,LTN,Manchester United,Luton Town,1,0,0
+671144,2023-11-11,2023,380,367,WOL,TOT,Wolverhampton Wanderers,Tottenham Hotspur,2,1,0
+671145,2023-11-11,2023,384,368,CRY,EVE,Crystal Palace,Everton,2,3,0
+671146,2023-11-11,2023,359,379,ARS,BUR,Arsenal,Burnley,3,1,0
+671148,2023-11-11,2023,349,361,BOU,NEW,AFC Bournemouth,Newcastle United,2,0,0
+671141,2023-11-12,2023,364,337,LIV,BRE,Liverpool,Brentford,3,0,0
+671143,2023-11-12,2023,371,393,WHU,NFO,West Ham United,Nottingham Forest,3,2,0
+671147,2023-11-12,2023,362,370,AVL,FUL,Aston Villa,Fulham,3,1,0
+671149,2023-11-12,2023,331,398,BHA,SHU,Brighton & Hove Albion,Sheffield United,1,1,0
+671150,2023-11-12,2023,363,382,CHE,MNC,Chelsea,Manchester City,4,4,0
+671152,2023-11-25,2023,393,331,NFO,BHA,Nottingham Forest,Brighton & Hove Albion,2,3,0
+671153,2023-11-25,2023,361,363,NEW,CHE,Newcastle United,Chelsea,4,1,0
+671154,2023-11-25,2023,382,364,MNC,LIV,Manchester City,Liverpool,1,1,0
+671155,2023-11-25,2023,301,384,LTN,CRY,Luton Town,Crystal Palace,2,1,0
+671156,2023-11-25,2023,379,371,BUR,WHU,Burnley,West Ham United,1,2,0
+671159,2023-11-25,2023,398,349,SHU,BOU,Sheffield United,AFC Bournemouth,1,3,0
+671160,2023-11-25,2023,337,359,BRE,ARS,Brentford,Arsenal,0,1,0
+671151,2023-11-26,2023,367,362,TOT,AVL,Tottenham Hotspur,Aston Villa,1,2,0
+671157,2023-11-26,2023,368,360,EVE,MAN,Everton,Manchester United,0,3,0
+671158,2023-11-27,2023,370,380,FUL,WOL,Fulham,Wolverhampton Wanderers,3,2,0
+671162,2023-12-02,2023,359,380,ARS,WOL,Arsenal,Wolverhampton Wanderers,2,1,0
+671164,2023-12-02,2023,393,368,NFO,EVE,Nottingham Forest,Everton,0,1,0
+671165,2023-12-02,2023,361,360,NEW,MAN,Newcastle United,Manchester United,1,0,0
+671169,2023-12-02,2023,379,398,BUR,SHU,Burnley,Sheffield United,5,0,0
+671170,2023-12-02,2023,337,301,BRE,LTN,Brentford,Luton Town,3,1,0
+671161,2023-12-03,2023,349,362,BOU,AVL,AFC Bournemouth,Aston Villa,2,2,0
+671163,2023-12-03,2023,363,331,CHE,BHA,Chelsea,Brighton & Hove Albion,3,2,0
+671166,2023-12-03,2023,382,367,MNC,TOT,Manchester City,Tottenham Hotspur,3,3,0
+671167,2023-12-03,2023,364,370,LIV,FUL,Liverpool,Fulham,4,3,0
+671168,2023-12-03,2023,371,384,WHU,CRY,West Ham United,Crystal Palace,1,1,0
+671175,2023-12-05,2023,301,359,LTN,ARS,Luton Town,Arsenal,3,4,0
+671177,2023-12-05,2023,380,379,WOL,BUR,Wolverhampton Wanderers,Burnley,1,0,0
+671171,2023-12-06,2023,331,337,BHA,BRE,Brighton & Hove Albion,Brentford,2,1,0
+671172,2023-12-06,2023,398,364,SHU,LIV,Sheffield United,Liverpool,0,2,0
+671173,2023-12-06,2023,362,382,AVL,MNC,Aston Villa,Manchester City,1,0,0
+671178,2023-12-06,2023,370,393,FUL,NFO,Fulham,Nottingham Forest,5,0,0
+671179,2023-12-06,2023,384,349,CRY,BOU,Crystal Palace,AFC Bournemouth,0,2,0
+671180,2023-12-06,2023,360,363,MAN,CHE,Manchester United,Chelsea,2,1,0
+671174,2023-12-07,2023,368,361,EVE,NEW,Everton,Newcastle United,3,0,0
+671176,2023-12-07,2023,367,371,TOT,WHU,Tottenham Hotspur,West Ham United,1,2,0
+671181,2023-12-09,2023,331,379,BHA,BUR,Brighton & Hove Albion,Burnley,1,1,0
+671182,2023-12-09,2023,384,364,CRY,LIV,Crystal Palace,Liverpool,1,2,0
+671183,2023-12-09,2023,398,337,SHU,BRE,Sheffield United,Brentford,1,0,0
+671184,2023-12-09,2023,360,349,MAN,BOU,Manchester United,AFC Bournemouth,0,3,0
+671186,2023-12-09,2023,380,393,WOL,NFO,Wolverhampton Wanderers,Nottingham Forest,1,1,0
+671188,2023-12-09,2023,362,359,AVL,ARS,Aston Villa,Arsenal,1,0,0
+671185,2023-12-10,2023,301,382,LTN,MNC,Luton Town,Manchester City,1,2,0
+671187,2023-12-10,2023,370,371,FUL,WHU,Fulham,West Ham United,5,0,0
+671189,2023-12-10,2023,367,361,TOT,NEW,Tottenham Hotspur,Newcastle United,4,1,0
+671190,2023-12-10,2023,368,363,EVE,CHE,Everton,Chelsea,2,0,0
+671197,2023-12-15,2023,393,367,NFO,TOT,Nottingham Forest,Tottenham Hotspur,0,2,0
+671191,2023-12-16,2023,363,398,CHE,SHU,Chelsea,Sheffield United,2,0,0
+671192,2023-12-16,2023,379,368,BUR,EVE,Burnley,Everton,0,2,0
+671198,2023-12-16,2023,361,370,NEW,FUL,Newcastle United,Fulham,3,0,0
+671199,2023-12-16,2023,382,384,MNC,CRY,Manchester City,Crystal Palace,2,2,0
+671193,2023-12-17,2023,337,362,BRE,AVL,Brentford,Aston Villa,1,2,0
+671195,2023-12-17,2023,364,360,LIV,MAN,Liverpool,Manchester United,0,0,0
+671196,2023-12-17,2023,371,380,WHU,WOL,West Ham United,Wolverhampton Wanderers,3,0,0
+671200,2023-12-17,2023,359,331,ARS,BHA,Arsenal,Brighton & Hove Albion,2,0,0
+671208,2023-12-21,2023,384,331,CRY,BHA,Crystal Palace,Brighton & Hove Albion,1,1,0
+671209,2023-12-22,2023,362,398,AVL,SHU,Aston Villa,Sheffield United,1,1,0
+671201,2023-12-23,2023,364,359,LIV,ARS,Liverpool,Arsenal,1,1,0
+671202,2023-12-23,2023,301,361,LTN,NEW,Luton Town,Newcastle United,1,0,0
+671204,2023-12-23,2023,393,349,NFO,BOU,Nottingham Forest,AFC Bournemouth,2,3,0
+671205,2023-12-23,2023,367,368,TOT,EVE,Tottenham Hotspur,Everton,2,1,0
+671206,2023-12-23,2023,371,360,WHU,MAN,West Ham United,Manchester United,2,0,0
+671210,2023-12-23,2023,370,379,FUL,BUR,Fulham,Burnley,0,2,0
+671207,2023-12-24,2023,380,363,WOL,CHE,Wolverhampton Wanderers,Chelsea,2,1,0
+671212,2023-12-26,2023,379,364,BUR,LIV,Burnley,Liverpool,0,2,0
+671215,2023-12-26,2023,360,362,MAN,AVL,Manchester United,Aston Villa,3,2,0
+671216,2023-12-26,2023,361,393,NEW,NFO,Newcastle United,Nottingham Forest,1,3,0
+671217,2023-12-26,2023,398,301,SHU,LTN,Sheffield United,Luton Town,2,3,0
+671219,2023-12-26,2023,349,370,BOU,FUL,AFC Bournemouth,Fulham,3,0,0
+671213,2023-12-27,2023,363,384,CHE,CRY,Chelsea,Crystal Palace,2,1,0
+671214,2023-12-27,2023,368,382,EVE,MNC,Everton,Manchester City,1,3,0
+671220,2023-12-27,2023,337,380,BRE,WOL,Brentford,Wolverhampton Wanderers,1,4,0
+671211,2023-12-28,2023,331,367,BHA,TOT,Brighton & Hove Albion,Tottenham Hotspur,4,2,0
+671218,2023-12-28,2023,359,371,ARS,WHU,Arsenal,West Ham United,0,2,0
+671222,2023-12-30,2023,380,368,WOL,EVE,Wolverhampton Wanderers,Everton,3,0,0
+671225,2023-12-30,2023,382,398,MNC,SHU,Manchester City,Sheffield United,2,0,0
+671226,2023-12-30,2023,384,337,CRY,BRE,Crystal Palace,Brentford,3,1,0
+671227,2023-12-30,2023,362,379,AVL,BUR,Aston Villa,Burnley,3,2,0
+671228,2023-12-30,2023,301,363,LTN,CHE,Luton Town,Chelsea,2,3,0
+671230,2023-12-30,2023,393,360,NFO,MAN,Nottingham Forest,Manchester United,2,1,0
+671221,2023-12-31,2023,370,359,FUL,ARS,Fulham,Arsenal,2,1,0
+671224,2023-12-31,2023,367,349,TOT,BOU,Tottenham Hotspur,AFC Bournemouth,3,1,0
+671229,2024-01-01,2023,364,361,LIV,NEW,Liverpool,Newcastle United,4,2,0
+671223,2024-01-02,2023,371,331,WHU,BHA,West Ham United,Brighton & Hove Albion,0,0,0
+671235,2024-01-12,2023,379,301,BUR,LTN,Burnley,Luton Town,1,1,0
+671236,2024-01-13,2023,363,370,CHE,FUL,Chelsea,Fulham,1,0,0
+671239,2024-01-13,2023,361,382,NEW,MNC,Newcastle United,Manchester City,2,3,0
+671237,2024-01-14,2023,368,362,EVE,AVL,Everton,Aston Villa,0,0,0
+671238,2024-01-14,2023,360,367,MAN,TOT,Manchester United,Tottenham Hotspur,2,2,0
+671231,2024-01-20,2023,359,384,ARS,CRY,Arsenal,Crystal Palace,5,0,0
+671233,2024-01-20,2023,337,393,BRE,NFO,Brentford,Nottingham Forest,3,2,0
+671232,2024-01-21,2023,349,364,BOU,LIV,AFC Bournemouth,Liverpool,0,4,0
+671240,2024-01-21,2023,398,371,SHU,WHU,Sheffield United,West Ham United,2,2,0
+671234,2024-01-22,2023,331,380,BHA,WOL,Brighton & Hove Albion,Wolverhampton Wanderers,0,0,0
+671241,2024-01-30,2023,362,361,AVL,NEW,Aston Villa,Newcastle United,1,3,0
+671244,2024-01-30,2023,370,368,FUL,EVE,Fulham,Everton,0,0,0
+671245,2024-01-30,2023,393,359,NFO,ARS,Nottingham Forest,Arsenal,1,2,0
+671247,2024-01-30,2023,301,331,LTN,BHA,Luton Town,Brighton & Hove Albion,4,0,0
+671248,2024-01-30,2023,384,398,CRY,SHU,Crystal Palace,Sheffield United,3,2,0
+671243,2024-01-31,2023,367,337,TOT,BRE,Tottenham Hotspur,Brentford,3,2,0
+671249,2024-01-31,2023,364,363,LIV,CHE,Liverpool,Chelsea,4,1,0
+671250,2024-01-31,2023,382,379,MNC,BUR,Manchester City,Burnley,3,1,0
+671242,2024-02-01,2023,371,349,WHU,BOU,West Ham United,AFC Bournemouth,1,1,0
+671246,2024-02-01,2023,380,360,WOL,MAN,Wolverhampton Wanderers,Manchester United,3,4,0
+671251,2024-02-03,2023,361,301,NEW,LTN,Newcastle United,Luton Town,4,4,0
+671253,2024-02-03,2023,368,367,EVE,TOT,Everton,Tottenham Hotspur,2,2,0
+671255,2024-02-03,2023,398,362,SHU,AVL,Sheffield United,Aston Villa,0,5,0
+671256,2024-02-03,2023,331,384,BHA,CRY,Brighton & Hove Albion,Crystal Palace,4,1,0
+671260,2024-02-03,2023,379,370,BUR,FUL,Burnley,Fulham,2,2,0
+671252,2024-02-04,2023,360,371,MAN,WHU,Manchester United,West Ham United,3,0,0
+671254,2024-02-04,2023,363,380,CHE,WOL,Chelsea,Wolverhampton Wanderers,2,4,0
+671258,2024-02-04,2023,349,393,BOU,NFO,AFC Bournemouth,Nottingham Forest,1,1,0
+671259,2024-02-04,2023,359,364,ARS,LIV,Arsenal,Liverpool,3,1,0
+671257,2024-02-05,2023,337,382,BRE,MNC,Brentford,Manchester City,1,3,0
+671262,2024-02-10,2023,367,331,TOT,BHA,Tottenham Hotspur,Brighton & Hove Albion,2,1,0
+671263,2024-02-10,2023,393,361,NFO,NEW,Nottingham Forest,Newcastle United,2,3,0
+671264,2024-02-10,2023,382,368,MNC,EVE,Manchester City,Everton,2,0,0
+671265,2024-02-10,2023,380,337,WOL,BRE,Wolverhampton Wanderers,Brentford,0,2,0
+671268,2024-02-10,2023,370,349,FUL,BOU,Fulham,AFC Bournemouth,3,1,0
+671269,2024-02-10,2023,364,379,LIV,BUR,Liverpool,Burnley,3,1,0
+671270,2024-02-10,2023,301,398,LTN,SHU,Luton Town,Sheffield United,1,3,0
+671261,2024-02-11,2023,371,359,WHU,ARS,West Ham United,Arsenal,0,6,0
+671266,2024-02-11,2023,362,360,AVL,MAN,Aston Villa,Manchester United,1,2,0
+671267,2024-02-12,2023,384,363,CRY,CHE,Crystal Palace,Chelsea,1,3,0
+671271,2024-02-17,2023,370,362,FUL,AVL,Fulham,Aston Villa,1,2,0
+671273,2024-02-17,2023,382,363,MNC,CHE,Manchester City,Chelsea,1,1,0
+671274,2024-02-17,2023,361,349,NEW,BOU,Newcastle United,AFC Bournemouth,2,2,0
+671275,2024-02-17,2023,393,371,NFO,WHU,Nottingham Forest,West Ham United,2,0,0
+671277,2024-02-17,2023,367,380,TOT,WOL,Tottenham Hotspur,Wolverhampton Wanderers,1,2,0
+671279,2024-02-17,2023,337,364,BRE,LIV,Brentford,Liverpool,1,4,0
+671280,2024-02-17,2023,379,359,BUR,ARS,Burnley,Arsenal,0,5,0
+671276,2024-02-18,2023,398,331,SHU,BHA,Sheffield United,Brighton & Hove Albion,0,5,0
+671278,2024-02-18,2023,301,360,LTN,MAN,Luton Town,Manchester United,1,2,0
+671272,2024-02-19,2023,368,384,EVE,CRY,Everton,Crystal Palace,1,1,0
+671203,2024-02-20,2023,382,337,MNC,BRE,Manchester City,Brentford,1,0,0
+671284,2024-02-21,2023,364,301,LIV,LTN,Liverpool,Luton Town,4,1,0
+671281,2024-02-24,2023,359,361,ARS,NEW,Arsenal,Newcastle United,4,1,0
+671283,2024-02-24,2023,384,379,CRY,BUR,Crystal Palace,Burnley,3,0,0
+671287,2024-02-24,2023,331,368,BHA,EVE,Brighton & Hove Albion,Everton,1,1,0
+671288,2024-02-24,2023,349,382,BOU,MNC,AFC Bournemouth,Manchester City,0,1,0
+671289,2024-02-24,2023,362,393,AVL,NFO,Aston Villa,Nottingham Forest,4,2,0
+671290,2024-02-24,2023,360,370,MAN,FUL,Manchester United,Fulham,1,2,0
+671286,2024-02-25,2023,380,398,WOL,SHU,Wolverhampton Wanderers,Sheffield United,1,0,0
+671285,2024-02-26,2023,371,337,WHU,BRE,West Ham United,Brentford,4,2,0
+671291,2024-03-02,2023,367,384,TOT,CRY,Tottenham Hotspur,Crystal Palace,3,1,0
+671293,2024-03-02,2023,368,371,EVE,WHU,Everton,West Ham United,1,3,0
+671295,2024-03-02,2023,337,363,BRE,CHE,Brentford,Chelsea,2,2,0
+671296,2024-03-02,2023,301,362,LTN,AVL,Luton Town,Aston Villa,2,3,0
+671297,2024-03-02,2023,370,331,FUL,BHA,Fulham,Brighton & Hove Albion,3,0,0
+671298,2024-03-02,2023,361,380,NEW,WOL,Newcastle United,Wolverhampton Wanderers,3,0,0
+671299,2024-03-02,2023,393,364,NFO,LIV,Nottingham Forest,Liverpool,0,1,0
+671292,2024-03-03,2023,382,360,MNC,MAN,Manchester City,Manchester United,3,1,0
+671294,2024-03-03,2023,379,349,BUR,BOU,Burnley,AFC Bournemouth,0,2,0
+671300,2024-03-04,2023,398,359,SHU,ARS,Sheffield United,Arsenal,0,6,0
+671303,2024-03-09,2023,349,398,BOU,SHU,AFC Bournemouth,Sheffield United,2,2,0
+671305,2024-03-09,2023,359,337,ARS,BRE,Arsenal,Brentford,2,1,0
+671306,2024-03-09,2023,380,370,WOL,FUL,Wolverhampton Wanderers,Fulham,2,1,0
+671308,2024-03-09,2023,360,368,MAN,EVE,Manchester United,Everton,2,0,0
+671310,2024-03-09,2023,384,301,CRY,LTN,Crystal Palace,Luton Town,1,1,0
+671302,2024-03-10,2023,371,379,WHU,BUR,West Ham United,Burnley,2,2,0
+671304,2024-03-10,2023,362,367,AVL,TOT,Aston Villa,Tottenham Hotspur,0,4,0
+671307,2024-03-10,2023,331,393,BHA,NFO,Brighton & Hove Albion,Nottingham Forest,1,0,0
+671309,2024-03-10,2023,364,382,LIV,MNC,Liverpool,Manchester City,1,1,0
+671301,2024-03-11,2023,363,361,CHE,NEW,Chelsea,Newcastle United,3,2,0
+671194,2024-03-13,2023,349,301,BOU,LTN,AFC Bournemouth,Luton Town,4,3,0
+671313,2024-03-16,2023,370,367,FUL,TOT,Fulham,Tottenham Hotspur,3,0,0
+671316,2024-03-16,2023,379,337,BUR,BRE,Burnley,Brentford,2,1,0
+671317,2024-03-16,2023,301,393,LTN,NFO,Luton Town,Nottingham Forest,1,1,0
+671320,2024-03-17,2023,371,362,WHU,AVL,West Ham United,Aston Villa,1,1,0
+671321,2024-03-30,2023,367,301,TOT,LTN,Tottenham Hotspur,Luton Town,2,1,0
+671323,2024-03-30,2023,363,379,CHE,BUR,Chelsea,Burnley,2,2,0
+671324,2024-03-30,2023,337,360,BRE,MAN,Brentford,Manchester United,1,1,0
+671325,2024-03-30,2023,362,380,AVL,WOL,Aston Villa,Wolverhampton Wanderers,2,0,0
+671327,2024-03-30,2023,361,371,NEW,WHU,Newcastle United,West Ham United,4,3,0
+671328,2024-03-30,2023,393,384,NFO,CRY,Nottingham Forest,Crystal Palace,1,1,0
+671329,2024-03-30,2023,398,370,SHU,FUL,Sheffield United,Fulham,3,3,0
+671330,2024-03-30,2023,349,368,BOU,EVE,AFC Bournemouth,Everton,2,1,0
+671322,2024-03-31,2023,364,331,LIV,BHA,Liverpool,Brighton & Hove Albion,2,1,0
+671326,2024-03-31,2023,382,359,MNC,ARS,Manchester City,Arsenal,0,0,0
+671332,2024-04-02,2023,349,384,BOU,CRY,AFC Bournemouth,Crystal Palace,1,0,0
+671334,2024-04-02,2023,379,380,BUR,WOL,Burnley,Wolverhampton Wanderers,1,1,0
+671335,2024-04-02,2023,393,370,NFO,FUL,Nottingham Forest,Fulham,3,1,0
+671336,2024-04-02,2023,371,367,WHU,TOT,West Ham United,Tottenham Hotspur,1,1,0
+671338,2024-04-02,2023,361,368,NEW,EVE,Newcastle United,Everton,1,1,0
+671331,2024-04-03,2023,359,301,ARS,LTN,Arsenal,Luton Town,2,0,0
+671333,2024-04-03,2023,337,331,BRE,BHA,Brentford,Brighton & Hove Albion,0,0,0
+671339,2024-04-03,2023,382,362,MNC,AVL,Manchester City,Aston Villa,4,1,0
+671337,2024-04-04,2023,363,360,CHE,MAN,Chelsea,Manchester United,4,3,0
+671340,2024-04-04,2023,364,398,LIV,SHU,Liverpool,Sheffield United,3,1,0
+671342,2024-04-06,2023,384,382,CRY,MNC,Crystal Palace,Manchester City,2,4,0
+671343,2024-04-06,2023,331,359,BHA,ARS,Brighton & Hove Albion,Arsenal,0,3,0
+671344,2024-04-06,2023,362,337,AVL,BRE,Aston Villa,Brentford,3,3,0
+671345,2024-04-06,2023,380,371,WOL,WHU,Wolverhampton Wanderers,West Ham United,1,2,0
+671346,2024-04-06,2023,301,349,LTN,BOU,Luton Town,AFC Bournemouth,2,1,0
+671349,2024-04-06,2023,368,379,EVE,BUR,Everton,Burnley,1,0,0
+671350,2024-04-06,2023,370,361,FUL,NEW,Fulham,Newcastle United,0,1,0
+671341,2024-04-07,2023,367,393,TOT,NFO,Tottenham Hotspur,Nottingham Forest,3,1,0
+671347,2024-04-07,2023,360,364,MAN,LIV,Manchester United,Liverpool,2,2,0
+671348,2024-04-07,2023,398,363,SHU,CHE,Sheffield United,Chelsea,2,2,0
+671351,2024-04-13,2023,337,398,BRE,SHU,Brentford,Sheffield United,2,0,0
+671352,2024-04-13,2023,349,360,BOU,MAN,AFC Bournemouth,Manchester United,2,2,0
+671356,2024-04-13,2023,382,301,MNC,LTN,Manchester City,Luton Town,5,1,0
+671357,2024-04-13,2023,361,367,NEW,TOT,Newcastle United,Tottenham Hotspur,4,0,0
+671358,2024-04-13,2023,393,380,NFO,WOL,Nottingham Forest,Wolverhampton Wanderers,2,2,0
+671360,2024-04-13,2023,379,331,BUR,BHA,Burnley,Brighton & Hove Albion,1,1,0
+671353,2024-04-14,2023,359,362,ARS,AVL,Arsenal,Aston Villa,0,2,0
+671355,2024-04-14,2023,364,384,LIV,CRY,Liverpool,Crystal Palace,0,1,0
+671359,2024-04-14,2023,371,370,WHU,FUL,West Ham United,Fulham,0,2,0
+671354,2024-04-15,2023,363,368,CHE,EVE,Chelsea,Everton,6,0,0
+671361,2024-04-20,2023,398,379,SHU,BUR,Sheffield United,Burnley,1,4,0
+671363,2024-04-20,2023,301,337,LTN,BRE,Luton Town,Brentford,1,5,0
+671369,2024-04-20,2023,380,359,WOL,ARS,Wolverhampton Wanderers,Arsenal,0,2,0
+671364,2024-04-21,2023,370,364,FUL,LIV,Fulham,Liverpool,1,3,0
+671366,2024-04-21,2023,384,371,CRY,WHU,Crystal Palace,West Ham United,5,2,0
+671368,2024-04-21,2023,362,349,AVL,BOU,Aston Villa,AFC Bournemouth,3,1,0
+671370,2024-04-21,2023,368,393,EVE,NFO,Everton,Nottingham Forest,2,0,0
+671312,2024-04-23,2023,359,363,ARS,CHE,Arsenal,Chelsea,5,0,0
+671311,2024-04-24,2023,360,398,MAN,SHU,Manchester United,Sheffield United,4,2,0
+671314,2024-04-24,2023,368,364,EVE,LIV,Everton,Liverpool,2,0,0
+671315,2024-04-24,2023,384,361,CRY,NEW,Crystal Palace,Newcastle United,2,0,0
+671319,2024-04-24,2023,380,349,WOL,BOU,Wolverhampton Wanderers,AFC Bournemouth,0,1,0
+671318,2024-04-25,2023,331,382,BHA,MNC,Brighton & Hove Albion,Manchester City,0,4,0
+671371,2024-04-27,2023,360,379,MAN,BUR,Manchester United,Burnley,1,1,0
+671372,2024-04-27,2023,361,398,NEW,SHU,Newcastle United,Sheffield United,5,1,0
+671374,2024-04-27,2023,380,301,WOL,LTN,Wolverhampton Wanderers,Luton Town,2,1,0
+671375,2024-04-27,2023,370,384,FUL,CRY,Fulham,Crystal Palace,1,1,0
+671376,2024-04-27,2023,368,337,EVE,BRE,Everton,Brentford,1,0,0
+671377,2024-04-27,2023,371,364,WHU,LIV,West Ham United,Liverpool,2,2,0
+671380,2024-04-27,2023,362,363,AVL,CHE,Aston Villa,Chelsea,2,2,0
+671373,2024-04-28,2023,393,382,NFO,MNC,Nottingham Forest,Manchester City,0,2,0
+671378,2024-04-28,2023,367,359,TOT,ARS,Tottenham Hotspur,Arsenal,2,3,0
+671379,2024-04-28,2023,349,331,BOU,BHA,AFC Bournemouth,Brighton & Hove Albion,3,0,0
+671282,2024-05-02,2023,363,367,CHE,TOT,Chelsea,Tottenham Hotspur,2,0,0
+671388,2024-05-03,2023,301,368,LTN,EVE,Luton Town,Everton,1,1,0
+671381,2024-05-04,2023,359,349,ARS,BOU,Arsenal,AFC Bournemouth,3,0,0
+671382,2024-05-04,2023,337,370,BRE,FUL,Brentford,Fulham,0,0,0
+671384,2024-05-04,2023,379,361,BUR,NEW,Burnley,Newcastle United,1,4,0
+671389,2024-05-04,2023,382,380,MNC,WOL,Manchester City,Wolverhampton Wanderers,5,1,0
+671390,2024-05-04,2023,398,393,SHU,NFO,Sheffield United,Nottingham Forest,1,3,0
+671383,2024-05-05,2023,331,362,BHA,AVL,Brighton & Hove Albion,Aston Villa,1,0,0
+671385,2024-05-05,2023,363,371,CHE,WHU,Chelsea,West Ham United,5,0,0
+671387,2024-05-05,2023,364,367,LIV,TOT,Liverpool,Tottenham Hotspur,4,2,0
+671386,2024-05-06,2023,384,360,CRY,MAN,Crystal Palace,Manchester United,4,0,0
+671392,2024-05-11,2023,349,337,BOU,BRE,AFC Bournemouth,Brentford,1,2,0
+671393,2024-05-11,2023,368,398,EVE,SHU,Everton,Sheffield United,1,0,0
+671394,2024-05-11,2023,370,382,FUL,MNC,Fulham,Manchester City,0,4,0
+671396,2024-05-11,2023,361,331,NEW,BHA,Newcastle United,Brighton & Hove Albion,1,1,0
+671397,2024-05-11,2023,393,363,NFO,CHE,Nottingham Forest,Chelsea,2,3,0
+671398,2024-05-11,2023,367,379,TOT,BUR,Tottenham Hotspur,Burnley,2,1,0
+671399,2024-05-11,2023,371,301,WHU,LTN,West Ham United,Luton Town,3,1,0
+671400,2024-05-11,2023,380,384,WOL,CRY,Wolverhampton Wanderers,Crystal Palace,1,3,0
+671395,2024-05-12,2023,360,359,MAN,ARS,Manchester United,Arsenal,0,1,0
+671391,2024-05-13,2023,362,364,AVL,LIV,Aston Villa,Liverpool,3,3,0
+671365,2024-05-14,2023,367,382,TOT,MNC,Tottenham Hotspur,Manchester City,0,2,0
+671362,2024-05-15,2023,360,361,MAN,NEW,Manchester United,Newcastle United,3,2,0
+671367,2024-05-15,2023,331,363,BHA,CHE,Brighton & Hove Albion,Chelsea,1,2,0
+671401,2024-05-19,2023,359,368,ARS,EVE,Arsenal,Everton,2,1,0
+671402,2024-05-19,2023,337,361,BRE,NEW,Brentford,Newcastle United,2,4,0
+671403,2024-05-19,2023,331,360,BHA,MAN,Brighton & Hove Albion,Manchester United,0,2,0
+671404,2024-05-19,2023,379,393,BUR,NFO,Burnley,Nottingham Forest,1,2,0
+671405,2024-05-19,2023,382,371,MNC,WHU,Manchester City,West Ham United,3,1,0
+671406,2024-05-19,2023,384,362,CRY,AVL,Crystal Palace,Aston Villa,5,0,0
+671407,2024-05-19,2023,364,380,LIV,WOL,Liverpool,Wolverhampton Wanderers,2,0,0
+671408,2024-05-19,2023,301,370,LTN,FUL,Luton Town,Fulham,2,4,0
+671409,2024-05-19,2023,398,367,SHU,TOT,Sheffield United,Tottenham Hotspur,0,3,0
+671410,2024-05-19,2023,363,349,CHE,BOU,Chelsea,AFC Bournemouth,2,1,0
+704279,2024-08-16,2024,360,370,MAN,FUL,Manchester United,Fulham,1,0,0
+704280,2024-08-17,2024,373,364,IPS,LIV,Ipswich Town,Liverpool,0,2,0
+704281,2024-08-17,2024,359,380,ARS,WOL,Arsenal,Wolverhampton Wanderers,2,0,0
+704282,2024-08-17,2024,368,331,EVE,BHA,Everton,Brighton & Hove Albion,0,3,0
+704283,2024-08-17,2024,361,376,NEW,SOU,Newcastle United,Southampton,1,0,0
+704284,2024-08-17,2024,393,349,NFO,BOU,Nottingham Forest,AFC Bournemouth,1,1,0
+704285,2024-08-17,2024,371,362,WHU,AVL,West Ham United,Aston Villa,1,2,0
+704286,2024-08-18,2024,337,384,BRE,CRY,Brentford,Crystal Palace,2,1,0
+704287,2024-08-18,2024,363,382,CHE,MNC,Chelsea,Manchester City,0,2,0
+704288,2024-08-19,2024,375,367,LEI,TOT,Leicester City,Tottenham Hotspur,1,1,0
+704289,2024-08-24,2024,362,359,AVL,ARS,Aston Villa,Arsenal,0,2,0
+704291,2024-08-24,2024,331,360,BHA,MAN,Brighton & Hove Albion,Manchester United,2,1,0
+704292,2024-08-24,2024,384,371,CRY,WHU,Crystal Palace,West Ham United,0,2,0
+704293,2024-08-24,2024,370,375,FUL,LEI,Fulham,Leicester City,2,1,0
+704295,2024-08-24,2024,382,373,MNC,IPS,Manchester City,Ipswich Town,4,1,0
+704296,2024-08-24,2024,376,393,SOU,NFO,Southampton,Nottingham Forest,0,1,0
+704297,2024-08-24,2024,367,368,TOT,EVE,Tottenham Hotspur,Everton,4,0,0
+704290,2024-08-25,2024,349,361,BOU,NEW,AFC Bournemouth,Newcastle United,1,1,0
+704294,2024-08-25,2024,364,337,LIV,BRE,Liverpool,Brentford,2,0,0
+704298,2024-08-25,2024,380,363,WOL,CHE,Wolverhampton Wanderers,Chelsea,2,6,0
+704299,2024-08-31,2024,359,331,ARS,BHA,Arsenal,Brighton & Hove Albion,1,1,0
+704300,2024-08-31,2024,337,376,BRE,SOU,Brentford,Southampton,3,1,0
+704302,2024-08-31,2024,368,349,EVE,BOU,Everton,AFC Bournemouth,2,3,0
+704303,2024-08-31,2024,393,380,NFO,WOL,Nottingham Forest,Wolverhampton Wanderers,1,1,0
+704304,2024-08-31,2024,375,362,LEI,AVL,Leicester City,Aston Villa,1,2,0
+704307,2024-08-31,2024,371,382,WHU,MNC,West Ham United,Manchester City,1,3,0
+704308,2024-08-31,2024,373,370,IPS,FUL,Ipswich Town,Fulham,1,1,0
+704301,2024-09-01,2024,363,384,CHE,CRY,Chelsea,Crystal Palace,1,1,0
+704305,2024-09-01,2024,360,364,MAN,LIV,Manchester United,Liverpool,0,3,0
+704306,2024-09-01,2024,361,367,NEW,TOT,Newcastle United,Tottenham Hotspur,2,1,0
+704309,2024-09-14,2024,362,368,AVL,EVE,Aston Villa,Everton,3,2,0
+704310,2024-09-14,2024,349,363,BOU,CHE,AFC Bournemouth,Chelsea,0,1,0
+704311,2024-09-14,2024,331,373,BHA,IPS,Brighton & Hove Albion,Ipswich Town,0,0,0
+704312,2024-09-14,2024,384,375,CRY,LEI,Crystal Palace,Leicester City,2,2,0
+704313,2024-09-14,2024,370,371,FUL,WHU,Fulham,West Ham United,1,1,0
+704314,2024-09-14,2024,364,393,LIV,NFO,Liverpool,Nottingham Forest,0,1,0
+704315,2024-09-14,2024,382,337,MNC,BRE,Manchester City,Brentford,2,1,0
+704316,2024-09-14,2024,376,360,SOU,MAN,Southampton,Manchester United,0,3,0
+704317,2024-09-15,2024,367,359,TOT,ARS,Tottenham Hotspur,Arsenal,0,1,0
+704318,2024-09-15,2024,380,361,WOL,NEW,Wolverhampton Wanderers,Newcastle United,1,2,0
+704319,2024-09-21,2024,362,380,AVL,WOL,Aston Villa,Wolverhampton Wanderers,3,1,0
+704321,2024-09-21,2024,384,360,CRY,MAN,Crystal Palace,Manchester United,0,0,0
+704322,2024-09-21,2024,370,361,FUL,NEW,Fulham,Newcastle United,3,1,0
+704323,2024-09-21,2024,375,368,LEI,EVE,Leicester City,Everton,1,1,0
+704324,2024-09-21,2024,364,349,LIV,BOU,Liverpool,AFC Bournemouth,3,0,0
+704326,2024-09-21,2024,376,373,SOU,IPS,Southampton,Ipswich Town,1,1,0
+704327,2024-09-21,2024,367,337,TOT,BRE,Tottenham Hotspur,Brentford,3,1,0
+704328,2024-09-21,2024,371,363,WHU,CHE,West Ham United,Chelsea,0,3,0
+704320,2024-09-22,2024,331,393,BHA,NFO,Brighton & Hove Albion,Nottingham Forest,2,2,0
+704325,2024-09-22,2024,382,359,MNC,ARS,Manchester City,Arsenal,2,2,0
+704329,2024-09-28,2024,359,375,ARS,LEI,Arsenal,Leicester City,4,2,0
+704331,2024-09-28,2024,337,371,BRE,WHU,Brentford,West Ham United,1,1,0
+704332,2024-09-28,2024,363,331,CHE,BHA,Chelsea,Brighton & Hove Albion,4,2,0
+704333,2024-09-28,2024,393,370,NFO,FUL,Nottingham Forest,Fulham,0,1,0
+704336,2024-09-28,2024,361,382,NEW,MNC,Newcastle United,Manchester City,1,1,0
+704337,2024-09-28,2024,380,364,WOL,LIV,Wolverhampton Wanderers,Liverpool,1,2,0
+704338,2024-09-28,2024,368,384,EVE,CRY,Everton,Crystal Palace,2,1,0
+704334,2024-09-29,2024,373,362,IPS,AVL,Ipswich Town,Aston Villa,2,2,0
+704335,2024-09-29,2024,360,367,MAN,TOT,Manchester United,Tottenham Hotspur,0,3,0
+704330,2024-09-30,2024,349,376,BOU,SOU,AFC Bournemouth,Southampton,3,1,0
+704339,2024-10-05,2024,375,349,LEI,BOU,Leicester City,AFC Bournemouth,1,0,0
+704340,2024-10-05,2024,368,361,EVE,NEW,Everton,Newcastle United,0,0,0
+704343,2024-10-05,2024,359,376,ARS,SOU,Arsenal,Southampton,3,1,0
+704344,2024-10-05,2024,371,373,WHU,IPS,West Ham United,Ipswich Town,4,1,0
+704345,2024-10-05,2024,384,364,CRY,LIV,Crystal Palace,Liverpool,0,1,0
+704346,2024-10-05,2024,337,380,BRE,WOL,Brentford,Wolverhampton Wanderers,5,3,0
+704348,2024-10-05,2024,382,370,MNC,FUL,Manchester City,Fulham,3,2,0
+704341,2024-10-06,2024,331,367,BHA,TOT,Brighton & Hove Albion,Tottenham Hotspur,3,2,0
+704342,2024-10-06,2024,363,393,CHE,NFO,Chelsea,Nottingham Forest,1,1,0
+704347,2024-10-06,2024,362,360,AVL,MAN,Aston Villa,Manchester United,0,0,0
+704349,2024-10-19,2024,376,375,SOU,LEI,Southampton,Leicester City,2,3,0
+704351,2024-10-19,2024,349,359,BOU,ARS,AFC Bournemouth,Arsenal,2,0,0
+704352,2024-10-19,2024,360,337,MAN,BRE,Manchester United,Brentford,2,1,0
+704353,2024-10-19,2024,367,371,TOT,WHU,Tottenham Hotspur,West Ham United,4,1,0
+704355,2024-10-19,2024,373,368,IPS,EVE,Ipswich Town,Everton,0,2,0
+704356,2024-10-19,2024,370,362,FUL,AVL,Fulham,Aston Villa,1,3,0
+704357,2024-10-19,2024,361,331,NEW,BHA,Newcastle United,Brighton & Hove Albion,0,1,0
+704354,2024-10-20,2024,364,363,LIV,CHE,Liverpool,Chelsea,2,1,0
+704358,2024-10-20,2024,380,382,WOL,MNC,Wolverhampton Wanderers,Manchester City,1,2,0
+704350,2024-10-21,2024,393,384,NFO,CRY,Nottingham Forest,Crystal Palace,1,0,0
+704362,2024-10-25,2024,375,393,LEI,NFO,Leicester City,Nottingham Forest,1,3,0
+704361,2024-10-26,2024,368,370,EVE,FUL,Everton,Fulham,1,1,0
+704363,2024-10-26,2024,382,376,MNC,SOU,Manchester City,Southampton,1,0,0
+704364,2024-10-26,2024,337,373,BRE,IPS,Brentford,Ipswich Town,4,3,0
+704365,2024-10-26,2024,331,380,BHA,WOL,Brighton & Hove Albion,Wolverhampton Wanderers,2,2,0
+704368,2024-10-26,2024,362,349,AVL,BOU,Aston Villa,AFC Bournemouth,1,1,0
+704359,2024-10-27,2024,363,361,CHE,NEW,Chelsea,Newcastle United,2,1,0
+704360,2024-10-27,2024,384,367,CRY,TOT,Crystal Palace,Tottenham Hotspur,1,0,0
+704366,2024-10-27,2024,371,360,WHU,MAN,West Ham United,Manchester United,2,1,0
+704367,2024-10-27,2024,359,364,ARS,LIV,Arsenal,Liverpool,2,2,0
+704370,2024-11-02,2024,376,368,SOU,EVE,Southampton,Everton,1,0,0
+704371,2024-11-02,2024,393,371,NFO,WHU,Nottingham Forest,West Ham United,3,0,0
+704372,2024-11-02,2024,361,359,NEW,ARS,Newcastle United,Arsenal,1,0,0
+704373,2024-11-02,2024,380,384,WOL,CRY,Wolverhampton Wanderers,Crystal Palace,2,2,0
+704374,2024-11-02,2024,364,331,LIV,BHA,Liverpool,Brighton & Hove Albion,2,1,0
+704375,2024-11-02,2024,373,375,IPS,LEI,Ipswich Town,Leicester City,1,1,0
+704377,2024-11-02,2024,349,382,BOU,MNC,AFC Bournemouth,Manchester City,2,1,0
+704369,2024-11-03,2024,367,362,TOT,AVL,Tottenham Hotspur,Aston Villa,4,1,0
+704378,2024-11-03,2024,360,363,MAN,CHE,Manchester United,Chelsea,1,1,0
+704376,2024-11-04,2024,370,337,FUL,BRE,Fulham,Brentford,2,1,0
+704379,2024-11-09,2024,384,370,CRY,FUL,Crystal Palace,Fulham,0,2,0
+704381,2024-11-09,2024,331,382,BHA,MNC,Brighton & Hove Albion,Manchester City,2,1,0
+704382,2024-11-09,2024,337,349,BRE,BOU,Brentford,AFC Bournemouth,3,2,0
+704384,2024-11-09,2024,371,368,WHU,EVE,West Ham United,Everton,0,0,0
+704385,2024-11-09,2024,380,376,WOL,SOU,Wolverhampton Wanderers,Southampton,2,0,0
+704388,2024-11-09,2024,364,362,LIV,AVL,Liverpool,Aston Villa,2,0,0
+704380,2024-11-10,2024,363,359,CHE,ARS,Chelsea,Arsenal,1,1,0
+704383,2024-11-10,2024,367,373,TOT,IPS,Tottenham Hotspur,Ipswich Town,1,2,0
+704386,2024-11-10,2024,360,375,MAN,LEI,Manchester United,Leicester City,3,0,0
+704387,2024-11-10,2024,393,361,NFO,NEW,Nottingham Forest,Newcastle United,1,3,0
+704390,2024-11-23,2024,370,380,FUL,WOL,Fulham,Wolverhampton Wanderers,1,4,0
+704391,2024-11-23,2024,368,337,EVE,BRE,Everton,Brentford,0,0,0
+704392,2024-11-23,2024,375,363,LEI,CHE,Leicester City,Chelsea,1,2,0
+704393,2024-11-23,2024,359,393,ARS,NFO,Arsenal,Nottingham Forest,3,0,0
+704394,2024-11-23,2024,362,384,AVL,CRY,Aston Villa,Crystal Palace,2,2,0
+704395,2024-11-23,2024,349,331,BOU,BHA,AFC Bournemouth,Brighton & Hove Albion,1,2,0
+704396,2024-11-23,2024,382,367,MNC,TOT,Manchester City,Tottenham Hotspur,0,4,0
+704389,2024-11-24,2024,373,360,IPS,MAN,Ipswich Town,Manchester United,1,1,0
+704397,2024-11-24,2024,376,364,SOU,LIV,Southampton,Liverpool,2,3,0
+704398,2024-11-25,2024,361,371,NEW,WHU,Newcastle United,West Ham United,0,2,0
+704408,2024-11-29,2024,331,376,BHA,SOU,Brighton & Hove Albion,Southampton,1,1,0
+704399,2024-11-30,2024,393,373,NFO,IPS,Nottingham Forest,Ipswich Town,1,0,0
+704400,2024-11-30,2024,371,359,WHU,ARS,West Ham United,Arsenal,2,5,0
+704402,2024-11-30,2024,337,375,BRE,LEI,Brentford,Leicester City,4,1,0
+704403,2024-11-30,2024,380,349,WOL,BOU,Wolverhampton Wanderers,AFC Bournemouth,2,4,0
+704405,2024-11-30,2024,384,361,CRY,NEW,Crystal Palace,Newcastle United,1,1,0
+704401,2024-12-01,2024,367,370,TOT,FUL,Tottenham Hotspur,Fulham,1,1,0
+704404,2024-12-01,2024,363,362,CHE,AVL,Chelsea,Aston Villa,3,0,0
+704406,2024-12-01,2024,364,382,LIV,MNC,Liverpool,Manchester City,2,0,0
+704407,2024-12-01,2024,360,368,MAN,EVE,Manchester United,Everton,4,0,0
+704411,2024-12-03,2024,375,371,LEI,WHU,Leicester City,West Ham United,3,1,0
+704412,2024-12-03,2024,373,384,IPS,CRY,Ipswich Town,Crystal Palace,0,1,0
+704409,2024-12-04,2024,362,337,AVL,BRE,Aston Villa,Brentford,3,1,0
+704410,2024-12-04,2024,359,360,ARS,MAN,Arsenal,Manchester United,2,0,0
+704415,2024-12-04,2024,368,380,EVE,WOL,Everton,Wolverhampton Wanderers,4,0,0
+704416,2024-12-04,2024,382,393,MNC,NFO,Manchester City,Nottingham Forest,3,0,0
+704417,2024-12-04,2024,361,364,NEW,LIV,Newcastle United,Liverpool,3,3,0
+704418,2024-12-04,2024,376,363,SOU,CHE,Southampton,Chelsea,1,5,0
+704413,2024-12-05,2024,370,331,FUL,BHA,Fulham,Brighton & Hove Albion,3,1,0
+704414,2024-12-05,2024,349,367,BOU,TOT,AFC Bournemouth,Tottenham Hotspur,1,0,0
+704419,2024-12-07,2024,360,393,MAN,NFO,Manchester United,Nottingham Forest,2,3,0
+704422,2024-12-07,2024,362,376,AVL,SOU,Aston Villa,Southampton,1,0,0
+704423,2024-12-07,2024,337,361,BRE,NEW,Brentford,Newcastle United,4,2,0
+704424,2024-12-07,2024,384,382,CRY,MNC,Crystal Palace,Manchester City,2,2,0
+704420,2024-12-08,2024,367,363,TOT,CHE,Tottenham Hotspur,Chelsea,3,4,0
+704421,2024-12-08,2024,370,359,FUL,ARS,Fulham,Arsenal,1,1,0
+704427,2024-12-08,2024,373,349,IPS,BOU,Ipswich Town,AFC Bournemouth,1,2,0
+704428,2024-12-08,2024,375,331,LEI,BHA,Leicester City,Brighton & Hove Albion,2,2,0
+704426,2024-12-09,2024,371,380,WHU,WOL,West Ham United,Wolverhampton Wanderers,2,1,0
+704429,2024-12-14,2024,359,368,ARS,EVE,Arsenal,Everton,0,0,0
+704433,2024-12-14,2024,380,373,WOL,IPS,Wolverhampton Wanderers,Ipswich Town,1,2,0
+704435,2024-12-14,2024,361,375,NEW,LEI,Newcastle United,Leicester City,4,0,0
+704436,2024-12-14,2024,393,362,NFO,AVL,Nottingham Forest,Aston Villa,2,1,0
+704438,2024-12-14,2024,364,370,LIV,FUL,Liverpool,Fulham,2,2,0
+704431,2024-12-15,2024,331,384,BHA,CRY,Brighton & Hove Albion,Crystal Palace,1,3,0
+704432,2024-12-15,2024,363,337,CHE,BRE,Chelsea,Brentford,2,1,0
+704434,2024-12-15,2024,382,360,MNC,MAN,Manchester City,Manchester United,1,2,0
+704437,2024-12-15,2024,376,367,SOU,TOT,Southampton,Tottenham Hotspur,0,5,0
+704430,2024-12-16,2024,349,371,BOU,WHU,AFC Bournemouth,West Ham United,1,1,0
+704442,2024-12-21,2024,373,361,IPS,NEW,Ipswich Town,Newcastle United,0,4,0
+704443,2024-12-21,2024,371,331,WHU,BHA,West Ham United,Brighton & Hove Albion,1,1,0
+704444,2024-12-21,2024,362,382,AVL,MNC,Aston Villa,Manchester City,2,1,0
+704445,2024-12-21,2024,337,393,BRE,NFO,Brentford,Nottingham Forest,0,2,0
+704446,2024-12-21,2024,384,359,CRY,ARS,Crystal Palace,Arsenal,1,5,0
+704439,2024-12-22,2024,367,364,TOT,LIV,Tottenham Hotspur,Liverpool,3,6,0
+704440,2024-12-22,2024,360,349,MAN,BOU,Manchester United,AFC Bournemouth,0,3,0
+704441,2024-12-22,2024,375,380,LEI,WOL,Leicester City,Wolverhampton Wanderers,0,3,0
+704447,2024-12-22,2024,368,363,EVE,CHE,Everton,Chelsea,0,0,0
+704448,2024-12-22,2024,370,376,FUL,SOU,Fulham,Southampton,0,0,0
+704449,2024-12-26,2024,363,370,CHE,FUL,Chelsea,Fulham,1,2,0
+704451,2024-12-26,2024,382,368,MNC,EVE,Manchester City,Everton,1,1,0
+704452,2024-12-26,2024,361,362,NEW,AVL,Newcastle United,Aston Villa,3,0,0
+704453,2024-12-26,2024,393,367,NFO,TOT,Nottingham Forest,Tottenham Hotspur,1,0,0
+704454,2024-12-26,2024,376,371,SOU,WHU,Southampton,West Ham United,0,1,0
+704455,2024-12-26,2024,380,360,WOL,MAN,Wolverhampton Wanderers,Manchester United,2,0,0
+704456,2024-12-26,2024,364,375,LIV,LEI,Liverpool,Leicester City,3,1,0
+704458,2024-12-26,2024,349,384,BOU,CRY,AFC Bournemouth,Crystal Palace,0,0,0
+704450,2024-12-27,2024,331,337,BHA,BRE,Brighton & Hove Albion,Brentford,0,0,0
+704457,2024-12-27,2024,359,373,ARS,IPS,Arsenal,Ipswich Town,1,0,0
+704460,2024-12-29,2024,370,349,FUL,BOU,Fulham,AFC Bournemouth,2,2,0
+704462,2024-12-29,2024,375,382,LEI,MNC,Leicester City,Manchester City,0,2,0
+704463,2024-12-29,2024,367,380,TOT,WOL,Tottenham Hotspur,Wolverhampton Wanderers,2,2,0
+704464,2024-12-29,2024,371,364,WHU,LIV,West Ham United,Liverpool,0,5,0
+704465,2024-12-29,2024,368,393,EVE,NFO,Everton,Nottingham Forest,0,2,0
+704466,2024-12-29,2024,384,376,CRY,SOU,Crystal Palace,Southampton,2,1,0
+704459,2024-12-30,2024,362,331,AVL,BHA,Aston Villa,Brighton & Hove Albion,2,2,0
+704461,2024-12-30,2024,373,363,IPS,CHE,Ipswich Town,Chelsea,2,0,0
+704468,2024-12-30,2024,360,361,MAN,NEW,Manchester United,Newcastle United,0,2,0
+704467,2025-01-01,2024,337,359,BRE,ARS,Brentford,Arsenal,1,3,0
+704469,2025-01-04,2024,349,368,BOU,EVE,AFC Bournemouth,Everton,1,0,0
+704470,2025-01-04,2024,362,375,AVL,LEI,Aston Villa,Leicester City,2,1,0
+704472,2025-01-04,2024,367,361,TOT,NEW,Tottenham Hotspur,Newcastle United,1,2,0
+704473,2025-01-04,2024,376,337,SOU,BRE,Southampton,Brentford,0,5,0
+704474,2025-01-04,2024,382,371,MNC,WHU,Manchester City,West Ham United,4,1,0
+704477,2025-01-04,2024,331,359,BHA,ARS,Brighton & Hove Albion,Arsenal,1,1,0
+704478,2025-01-04,2024,384,363,CRY,CHE,Crystal Palace,Chelsea,1,1,0
+704471,2025-01-05,2024,370,373,FUL,IPS,Fulham,Ipswich Town,2,2,0
+704475,2025-01-05,2024,364,360,LIV,MAN,Liverpool,Manchester United,2,2,0
+704476,2025-01-06,2024,380,393,WOL,NFO,Wolverhampton Wanderers,Nottingham Forest,0,3,0
+704482,2025-01-14,2024,337,382,BRE,MNC,Brentford,Manchester City,2,2,0
+704483,2025-01-14,2024,371,370,WHU,FUL,West Ham United,Fulham,3,2,0
+704484,2025-01-14,2024,393,364,NFO,LIV,Nottingham Forest,Liverpool,1,1,0
+704487,2025-01-14,2024,363,349,CHE,BOU,Chelsea,AFC Bournemouth,2,2,0
+704479,2025-01-15,2024,375,384,LEI,CRY,Leicester City,Crystal Palace,0,2,0
+704481,2025-01-15,2024,368,362,EVE,AVL,Everton,Aston Villa,0,1,0
+704485,2025-01-15,2024,359,367,ARS,TOT,Arsenal,Tottenham Hotspur,2,1,0
+704486,2025-01-15,2024,361,380,NEW,WOL,Newcastle United,Wolverhampton Wanderers,3,0,0
+704480,2025-01-16,2024,373,331,IPS,BHA,Ipswich Town,Brighton & Hove Albion,0,2,0
+704488,2025-01-16,2024,360,376,MAN,SOU,Manchester United,Southampton,3,1,0
+704491,2025-01-18,2024,371,384,WHU,CRY,West Ham United,Crystal Palace,0,2,0
+704493,2025-01-18,2024,359,362,ARS,AVL,Arsenal,Aston Villa,2,2,0
+704494,2025-01-18,2024,337,364,BRE,LIV,Brentford,Liverpool,0,2,0
+704496,2025-01-18,2024,361,349,NEW,BOU,Newcastle United,AFC Bournemouth,1,4,0
+704498,2025-01-18,2024,375,370,LEI,FUL,Leicester City,Fulham,0,2,0
+704489,2025-01-19,2024,368,367,EVE,TOT,Everton,Tottenham Hotspur,3,2,0
+704490,2025-01-19,2024,373,382,IPS,MNC,Ipswich Town,Manchester City,0,6,0
+704492,2025-01-19,2024,393,376,NFO,SOU,Nottingham Forest,Southampton,3,2,0
+704497,2025-01-19,2024,360,331,MAN,BHA,Manchester United,Brighton & Hove Albion,1,3,0
+704495,2025-01-20,2024,363,380,CHE,WOL,Chelsea,Wolverhampton Wanderers,3,1,0
+704501,2025-01-25,2024,376,361,SOU,NEW,Southampton,Newcastle United,1,3,0
+704502,2025-01-25,2024,382,363,MNC,CHE,Manchester City,Chelsea,3,1,0
+704504,2025-01-25,2024,380,359,WOL,ARS,Wolverhampton Wanderers,Arsenal,0,1,0
+704506,2025-01-25,2024,331,368,BHA,EVE,Brighton & Hove Albion,Everton,0,1,0
+704507,2025-01-25,2024,349,393,BOU,NFO,AFC Bournemouth,Nottingham Forest,5,0,0
+704508,2025-01-25,2024,364,373,LIV,IPS,Liverpool,Ipswich Town,4,1,0
+704499,2025-01-26,2024,362,371,AVL,WHU,Aston Villa,West Ham United,1,1,0
+704500,2025-01-26,2024,367,375,TOT,LEI,Tottenham Hotspur,Leicester City,1,2,0
+704503,2025-01-26,2024,370,360,FUL,MAN,Fulham,Manchester United,0,1,0
+704505,2025-01-26,2024,384,337,CRY,BRE,Crystal Palace,Brentford,1,2,0
+704509,2025-02-01,2024,368,375,EVE,LEI,Everton,Leicester City,4,0,0
+704510,2025-02-01,2024,373,376,IPS,SOU,Ipswich Town,Southampton,1,2,0
+704511,2025-02-01,2024,349,364,BOU,LIV,AFC Bournemouth,Liverpool,0,2,0
+704514,2025-02-01,2024,380,362,WOL,AVL,Wolverhampton Wanderers,Aston Villa,2,0,0
+704517,2025-02-01,2024,361,370,NEW,FUL,Newcastle United,Fulham,1,2,0
+704518,2025-02-01,2024,393,331,NFO,BHA,Nottingham Forest,Brighton & Hove Albion,7,0,0
+704512,2025-02-02,2024,337,367,BRE,TOT,Brentford,Tottenham Hotspur,0,2,0
+704515,2025-02-02,2024,359,382,ARS,MNC,Arsenal,Manchester City,5,1,0
+704516,2025-02-02,2024,360,384,MAN,CRY,Manchester United,Crystal Palace,0,2,0
+704513,2025-02-03,2024,363,371,CHE,WHU,Chelsea,West Ham United,2,1,0
+704425,2025-02-12,2024,368,364,EVE,LIV,Everton,Liverpool,2,2,0
+704526,2025-02-14,2024,331,363,BHA,CHE,Brighton & Hove Albion,Chelsea,3,0,0
+704519,2025-02-15,2024,370,393,FUL,NFO,Fulham,Nottingham Forest,2,1,0
+704520,2025-02-15,2024,375,359,LEI,ARS,Leicester City,Arsenal,0,2,0
+704522,2025-02-15,2024,382,361,MNC,NEW,Manchester City,Newcastle United,4,0,0
+704523,2025-02-15,2024,371,337,WHU,BRE,West Ham United,Brentford,0,1,0
+704525,2025-02-15,2024,384,368,CRY,EVE,Crystal Palace,Everton,1,2,0
+704527,2025-02-15,2024,362,373,AVL,IPS,Aston Villa,Ipswich Town,1,1,0
+704528,2025-02-15,2024,376,349,SOU,BOU,Southampton,AFC Bournemouth,1,3,0
+704521,2025-02-16,2024,364,380,LIV,WOL,Liverpool,Wolverhampton Wanderers,2,1,0
+704524,2025-02-16,2024,367,360,TOT,MAN,Tottenham Hotspur,Manchester United,1,0,0
+704567,2025-02-19,2024,362,364,AVL,LIV,Aston Villa,Liverpool,2,2,0
+704535,2025-02-21,2024,375,337,LEI,BRE,Leicester City,Brentford,0,4,0
+704529,2025-02-22,2024,349,380,BOU,WOL,AFC Bournemouth,Wolverhampton Wanderers,0,1,0
+704530,2025-02-22,2024,368,360,EVE,MAN,Everton,Manchester United,2,2,0
+704531,2025-02-22,2024,370,384,FUL,CRY,Fulham,Crystal Palace,0,2,0
+704532,2025-02-22,2024,373,367,IPS,TOT,Ipswich Town,Tottenham Hotspur,1,4,0
+704536,2025-02-22,2024,376,331,SOU,BHA,Southampton,Brighton & Hove Albion,0,4,0
+704537,2025-02-22,2024,362,363,AVL,CHE,Aston Villa,Chelsea,2,1,0
+704538,2025-02-22,2024,359,371,ARS,WHU,Arsenal,West Ham United,0,1,0
+704533,2025-02-23,2024,361,393,NEW,NFO,Newcastle United,Nottingham Forest,4,3,0
+704534,2025-02-23,2024,382,364,MNC,LIV,Manchester City,Liverpool,0,2,0
+704539,2025-02-25,2024,380,370,WOL,FUL,Wolverhampton Wanderers,Fulham,1,2,0
+704542,2025-02-25,2024,331,349,BHA,BOU,Brighton & Hove Albion,AFC Bournemouth,2,1,0
+704544,2025-02-25,2024,384,362,CRY,AVL,Crystal Palace,Aston Villa,4,1,0
+704547,2025-02-25,2024,363,376,CHE,SOU,Chelsea,Southampton,4,0,0
+704540,2025-02-26,2024,367,382,TOT,MNC,Tottenham Hotspur,Manchester City,0,1,0
+704541,2025-02-26,2024,393,359,NFO,ARS,Nottingham Forest,Arsenal,0,0,0
+704545,2025-02-26,2024,337,368,BRE,EVE,Brentford,Everton,1,1,0
+704546,2025-02-26,2024,360,373,MAN,IPS,Manchester United,Ipswich Town,3,2,0
+704548,2025-02-26,2024,364,361,LIV,NEW,Liverpool,Newcastle United,2,0,0
+704543,2025-02-27,2024,371,375,WHU,LEI,West Ham United,Leicester City,2,0,0
+704549,2025-03-08,2024,337,362,BRE,AVL,Brentford,Aston Villa,0,1,0
+704550,2025-03-08,2024,331,370,BHA,FUL,Brighton & Hove Albion,Fulham,2,1,0
+704551,2025-03-08,2024,380,368,WOL,EVE,Wolverhampton Wanderers,Everton,1,1,0
+704554,2025-03-08,2024,393,382,NFO,MNC,Nottingham Forest,Manchester City,1,0,0
+704556,2025-03-08,2024,364,376,LIV,SOU,Liverpool,Southampton,3,1,0
+704557,2025-03-08,2024,384,373,CRY,IPS,Crystal Palace,Ipswich Town,1,0,0
+704553,2025-03-09,2024,363,375,CHE,LEI,Chelsea,Leicester City,1,0,0
+704555,2025-03-09,2024,360,359,MAN,ARS,Manchester United,Arsenal,1,1,0
+704558,2025-03-09,2024,367,349,TOT,BOU,Tottenham Hotspur,AFC Bournemouth,2,2,0
+704552,2025-03-10,2024,371,361,WHU,NEW,West Ham United,Newcastle United,0,1,0
+704561,2025-03-15,2024,382,331,MNC,BHA,Manchester City,Brighton & Hove Albion,2,2,0
+704563,2025-03-15,2024,376,380,SOU,WOL,Southampton,Wolverhampton Wanderers,1,2,0
+704565,2025-03-15,2024,368,371,EVE,WHU,Everton,West Ham United,1,1,0
+704566,2025-03-15,2024,349,337,BOU,BRE,AFC Bournemouth,Brentford,1,2,0
+704568,2025-03-15,2024,373,393,IPS,NFO,Ipswich Town,Nottingham Forest,2,4,0
+704559,2025-03-16,2024,359,363,ARS,CHE,Arsenal,Chelsea,1,0,0
+704562,2025-03-16,2024,375,360,LEI,MAN,Leicester City,Manchester United,0,3,0
+704564,2025-03-16,2024,370,367,FUL,TOT,Fulham,Tottenham Hotspur,2,0,0
+704569,2025-04-01,2024,393,360,NFO,MAN,Nottingham Forest,Manchester United,1,0,0
+704572,2025-04-01,2024,359,370,ARS,FUL,Arsenal,Fulham,2,1,0
+704573,2025-04-01,2024,380,371,WOL,WHU,Wolverhampton Wanderers,West Ham United,1,0,0
+704570,2025-04-02,2024,349,373,BOU,IPS,AFC Bournemouth,Ipswich Town,1,2,0
+704571,2025-04-02,2024,331,362,BHA,AVL,Brighton & Hove Albion,Aston Villa,0,3,0
+704574,2025-04-02,2024,382,375,MNC,LEI,Manchester City,Leicester City,2,0,0
+704575,2025-04-02,2024,364,368,LIV,EVE,Liverpool,Everton,1,0,0
+704577,2025-04-02,2024,376,384,SOU,CRY,Southampton,Crystal Palace,1,1,0
+704578,2025-04-02,2024,361,337,NEW,BRE,Newcastle United,Brentford,2,1,0
+704576,2025-04-03,2024,363,367,CHE,TOT,Chelsea,Tottenham Hotspur,1,0,0
+704580,2025-04-05,2024,362,393,AVL,NFO,Aston Villa,Nottingham Forest,2,1,0
+704582,2025-04-05,2024,371,349,WHU,BOU,West Ham United,AFC Bournemouth,2,2,0
+704583,2025-04-05,2024,384,331,CRY,BHA,Crystal Palace,Brighton & Hove Albion,2,1,0
+704584,2025-04-05,2024,368,359,EVE,ARS,Everton,Arsenal,1,1,0
+704585,2025-04-05,2024,373,380,IPS,WOL,Ipswich Town,Wolverhampton Wanderers,1,2,0
+704579,2025-04-06,2024,337,363,BRE,CHE,Brentford,Chelsea,0,0,0
+704581,2025-04-06,2024,360,382,MAN,MNC,Manchester United,Manchester City,0,0,0
+704586,2025-04-06,2024,370,364,FUL,LIV,Fulham,Liverpool,3,2,0
+704587,2025-04-06,2024,367,376,TOT,SOU,Tottenham Hotspur,Southampton,3,1,0
+704588,2025-04-07,2024,375,361,LEI,NEW,Leicester City,Newcastle United,0,3,0
+704589,2025-04-12,2024,393,368,NFO,EVE,Nottingham Forest,Everton,0,1,0
+704591,2025-04-12,2024,382,384,MNC,CRY,Manchester City,Crystal Palace,5,2,0
+704592,2025-04-12,2024,376,362,SOU,AVL,Southampton,Aston Villa,0,3,0
+704595,2025-04-12,2024,359,337,ARS,BRE,Arsenal,Brentford,1,1,0
+704597,2025-04-12,2024,331,375,BHA,LEI,Brighton & Hove Albion,Leicester City,2,2,0
+704590,2025-04-13,2024,361,360,NEW,MAN,Newcastle United,Manchester United,4,1,0
+704593,2025-04-13,2024,380,367,WOL,TOT,Wolverhampton Wanderers,Tottenham Hotspur,4,2,0
+704594,2025-04-13,2024,364,371,LIV,WHU,Liverpool,West Ham United,2,1,0
+704598,2025-04-13,2024,363,373,CHE,IPS,Chelsea,Ipswich Town,2,2,0
+704596,2025-04-14,2024,349,370,BOU,FUL,AFC Bournemouth,Fulham,1,0,0
+704560,2025-04-16,2024,361,384,NEW,CRY,Newcastle United,Crystal Palace,5,0,0
+704603,2025-04-19,2024,371,376,WHU,SOU,West Ham United,Southampton,1,1,0
+704604,2025-04-19,2024,368,382,EVE,MNC,Everton,Manchester City,0,2,0
+704605,2025-04-19,2024,384,349,CRY,BOU,Crystal Palace,AFC Bournemouth,0,0,0
+704606,2025-04-19,2024,362,361,AVL,NEW,Aston Villa,Newcastle United,4,1,0
+704607,2025-04-19,2024,337,331,BRE,BHA,Brentford,Brighton & Hove Albion,4,2,0
+704600,2025-04-20,2024,360,380,MAN,WOL,Manchester United,Wolverhampton Wanderers,0,1,0
+704601,2025-04-20,2024,375,364,LEI,LIV,Leicester City,Liverpool,0,1,0
+704602,2025-04-20,2024,373,359,IPS,ARS,Ipswich Town,Arsenal,0,4,0
+704608,2025-04-20,2024,370,363,FUL,CHE,Fulham,Chelsea,1,2,0
+704599,2025-04-21,2024,367,393,TOT,NFO,Tottenham Hotspur,Nottingham Forest,1,2,0
+704615,2025-04-22,2024,382,362,MNC,AVL,Manchester City,Aston Villa,2,1,0
+704618,2025-04-23,2024,359,384,ARS,CRY,Arsenal,Crystal Palace,2,2,0
+704610,2025-04-26,2024,331,371,BHA,WHU,Brighton & Hove Albion,West Ham United,3,2,0
+704611,2025-04-26,2024,363,368,CHE,EVE,Chelsea,Everton,1,0,0
+704612,2025-04-26,2024,376,370,SOU,FUL,Southampton,Fulham,1,2,0
+704613,2025-04-26,2024,380,375,WOL,LEI,Wolverhampton Wanderers,Leicester City,3,0,0
+704614,2025-04-26,2024,361,373,NEW,IPS,Newcastle United,Ipswich Town,3,0,0
+704609,2025-04-27,2024,349,360,BOU,MAN,AFC Bournemouth,Manchester United,1,1,0
+704617,2025-04-27,2024,364,367,LIV,TOT,Liverpool,Tottenham Hotspur,5,1,0
+704616,2025-05-01,2024,393,337,NFO,BRE,Nottingham Forest,Brentford,0,2,0
+704627,2025-05-02,2024,382,380,MNC,WOL,Manchester City,Wolverhampton Wanderers,1,0,0
+704619,2025-05-03,2024,359,349,ARS,BOU,Arsenal,AFC Bournemouth,1,2,0
+704620,2025-05-03,2024,362,370,AVL,FUL,Aston Villa,Fulham,1,0,0
+704625,2025-05-03,2024,368,373,EVE,IPS,Everton,Ipswich Town,2,2,0
+704626,2025-05-03,2024,375,376,LEI,SOU,Leicester City,Southampton,2,0,0
+704621,2025-05-04,2024,337,360,BRE,MAN,Brentford,Manchester United,4,3,0
+704622,2025-05-04,2024,331,361,BHA,NEW,Brighton & Hove Albion,Newcastle United,1,1,0
+704623,2025-05-04,2024,363,364,CHE,LIV,Chelsea,Liverpool,3,1,0
+704628,2025-05-04,2024,371,367,WHU,TOT,West Ham United,Tottenham Hotspur,1,1,0
+704624,2025-05-05,2024,384,393,CRY,NFO,Crystal Palace,Nottingham Forest,1,1,0
+704629,2025-05-10,2024,349,362,BOU,AVL,AFC Bournemouth,Aston Villa,0,1,0
+704630,2025-05-10,2024,370,368,FUL,EVE,Fulham,Everton,1,3,0
+704631,2025-05-10,2024,373,337,IPS,BRE,Ipswich Town,Brentford,0,1,0
+704636,2025-05-10,2024,376,382,SOU,MNC,Southampton,Manchester City,0,0,0
+704638,2025-05-10,2024,380,331,WOL,BHA,Wolverhampton Wanderers,Brighton & Hove Albion,0,2,0
+704632,2025-05-11,2024,364,359,LIV,ARS,Liverpool,Arsenal,2,2,0
+704633,2025-05-11,2024,360,371,MAN,WHU,Manchester United,West Ham United,0,2,0
+704634,2025-05-11,2024,361,363,NEW,CHE,Newcastle United,Chelsea,2,0,0
+704635,2025-05-11,2024,393,375,NFO,LEI,Nottingham Forest,Leicester City,2,2,0
+704637,2025-05-11,2024,367,384,TOT,CRY,Tottenham Hotspur,Crystal Palace,0,2,0
+704640,2025-05-16,2024,362,367,AVL,TOT,Aston Villa,Tottenham Hotspur,2,0,0
+704643,2025-05-16,2024,363,360,CHE,MAN,Chelsea,Manchester United,1,0,0
+704639,2025-05-18,2024,359,361,ARS,NEW,Arsenal,Newcastle United,1,0,0
+704641,2025-05-18,2024,337,370,BRE,FUL,Brentford,Fulham,2,3,0
+704645,2025-05-18,2024,368,376,EVE,SOU,Everton,Southampton,2,0,0
+704646,2025-05-18,2024,375,373,LEI,IPS,Leicester City,Ipswich Town,2,0,0
+704648,2025-05-18,2024,371,393,WHU,NFO,West Ham United,Nottingham Forest,1,2,0
+704642,2025-05-19,2024,331,364,BHA,LIV,Brighton & Hove Albion,Liverpool,3,2,0
+704644,2025-05-20,2024,384,380,CRY,WOL,Crystal Palace,Wolverhampton Wanderers,4,2,0
+704647,2025-05-20,2024,382,349,MNC,BOU,Manchester City,AFC Bournemouth,3,1,0
+704649,2025-05-25,2024,349,375,BOU,LEI,AFC Bournemouth,Leicester City,2,0,0
+704650,2025-05-25,2024,370,382,FUL,MNC,Fulham,Manchester City,0,2,0
+704651,2025-05-25,2024,373,371,IPS,WHU,Ipswich Town,West Ham United,1,3,0
+704652,2025-05-25,2024,364,384,LIV,CRY,Liverpool,Crystal Palace,1,1,0
+704653,2025-05-25,2024,361,368,NEW,EVE,Newcastle United,Everton,0,1,0
+704654,2025-05-25,2024,380,337,WOL,BRE,Wolverhampton Wanderers,Brentford,1,1,0
+704655,2025-05-25,2024,393,363,NFO,CHE,Nottingham Forest,Chelsea,0,1,0
+704656,2025-05-25,2024,376,359,SOU,ARS,Southampton,Arsenal,1,2,0
+704657,2025-05-25,2024,367,331,TOT,BHA,Tottenham Hotspur,Brighton & Hove Albion,1,4,0
+704658,2025-05-25,2024,360,362,MAN,AVL,Manchester United,Aston Villa,2,0,0
+740596,2025-08-15,2025,364,349,LIV,BOU,Liverpool,AFC Bournemouth,4,2,0
+740597,2025-08-16,2025,362,361,AVL,NEW,Aston Villa,Newcastle United,0,0,0
+740598,2025-08-16,2025,331,370,BHA,FUL,Brighton & Hove Albion,Fulham,1,1,0
+740600,2025-08-16,2025,366,371,SUN,WHU,Sunderland,West Ham United,3,0,0
+740601,2025-08-16,2025,367,379,TOT,BUR,Tottenham Hotspur,Burnley,3,0,0
+740602,2025-08-16,2025,380,382,WOL,MNC,Wolverhampton Wanderers,Manchester City,0,4,0
+740599,2025-08-17,2025,393,337,NFO,BRE,Nottingham Forest,Brentford,3,1,0
+740603,2025-08-17,2025,363,384,CHE,CRY,Chelsea,Crystal Palace,0,0,0
+740604,2025-08-17,2025,360,359,MAN,ARS,Manchester United,Arsenal,0,1,0
+740605,2025-08-18,2025,357,368,LEE,EVE,Leeds United,Everton,1,0,0
+740615,2025-08-22,2025,371,363,WHU,CHE,West Ham United,Chelsea,1,5,0
+740606,2025-08-23,2025,359,357,ARS,LEE,Arsenal,Leeds United,5,0,0
+740607,2025-08-23,2025,349,380,BOU,WOL,AFC Bournemouth,Wolverhampton Wanderers,1,0,0
+740608,2025-08-23,2025,337,362,BRE,AVL,Brentford,Aston Villa,1,0,0
+740609,2025-08-23,2025,379,366,BUR,SUN,Burnley,Sunderland,2,0,0
+740613,2025-08-23,2025,382,367,MNC,TOT,Manchester City,Tottenham Hotspur,0,2,0
+740610,2025-08-24,2025,384,393,CRY,NFO,Crystal Palace,Nottingham Forest,1,1,0
+740611,2025-08-24,2025,368,331,EVE,BHA,Everton,Brighton & Hove Albion,2,0,0
+740612,2025-08-24,2025,370,360,FUL,MAN,Fulham,Manchester United,1,1,0
+740614,2025-08-25,2025,361,364,NEW,LIV,Newcastle United,Liverpool,2,3,0
+740618,2025-08-30,2025,363,370,CHE,FUL,Chelsea,Fulham,2,0,0
+740619,2025-08-30,2025,357,361,LEE,NEW,Leeds United,Newcastle United,0,0,0
+740620,2025-08-30,2025,367,349,TOT,BOU,Tottenham Hotspur,AFC Bournemouth,0,1,0
+740621,2025-08-30,2025,360,379,MAN,BUR,Manchester United,Burnley,3,2,0
+740623,2025-08-30,2025,366,337,SUN,BRE,Sunderland,Brentford,2,1,0
+740624,2025-08-30,2025,380,368,WOL,EVE,Wolverhampton Wanderers,Everton,2,3,0
+740616,2025-08-31,2025,362,384,AVL,CRY,Aston Villa,Crystal Palace,0,3,0
+740617,2025-08-31,2025,331,382,BHA,MNC,Brighton & Hove Albion,Manchester City,2,1,0
+740622,2025-08-31,2025,393,371,NFO,WHU,Nottingham Forest,West Ham United,0,3,0
+740625,2025-08-31,2025,364,359,LIV,ARS,Liverpool,Arsenal,1,0,0
+740626,2025-09-13,2025,371,367,WHU,TOT,West Ham United,Tottenham Hotspur,0,3,0
+740627,2025-09-13,2025,359,393,ARS,NFO,Arsenal,Nottingham Forest,3,0,0
+740628,2025-09-13,2025,384,366,CRY,SUN,Crystal Palace,Sunderland,0,0,0
+740629,2025-09-13,2025,361,380,NEW,WOL,Newcastle United,Wolverhampton Wanderers,1,0,0
+740631,2025-09-13,2025,370,357,FUL,LEE,Fulham,Leeds United,1,0,0
+740632,2025-09-13,2025,368,362,EVE,AVL,Everton,Aston Villa,0,0,0
+740634,2025-09-13,2025,337,363,BRE,CHE,Brentford,Chelsea,2,2,0
+740635,2025-09-13,2025,349,331,BOU,BHA,AFC Bournemouth,Brighton & Hove Albion,2,1,0
+740630,2025-09-14,2025,382,360,MNC,MAN,Manchester City,Manchester United,3,0,0
+740633,2025-09-14,2025,379,364,BUR,LIV,Burnley,Liverpool,0,1,0
+740636,2025-09-20,2025,331,367,BHA,TOT,Brighton & Hove Albion,Tottenham Hotspur,2,2,0
+740637,2025-09-20,2025,379,393,BUR,NFO,Burnley,Nottingham Forest,1,1,0
+740638,2025-09-20,2025,371,384,WHU,CRY,West Ham United,Crystal Palace,1,2,0
+740640,2025-09-20,2025,380,357,WOL,LEE,Wolverhampton Wanderers,Leeds United,1,3,0
+740641,2025-09-20,2025,364,368,LIV,EVE,Liverpool,Everton,2,1,0
+740642,2025-09-20,2025,370,337,FUL,BRE,Fulham,Brentford,3,1,0
+740645,2025-09-20,2025,360,363,MAN,CHE,Manchester United,Chelsea,2,1,0
+740639,2025-09-21,2025,366,362,SUN,AVL,Sunderland,Aston Villa,1,1,0
+740643,2025-09-21,2025,359,382,ARS,MNC,Arsenal,Manchester City,1,1,0
+740644,2025-09-21,2025,349,361,BOU,NEW,AFC Bournemouth,Newcastle United,0,0,0
+740646,2025-09-27,2025,367,380,TOT,WOL,Tottenham Hotspur,Wolverhampton Wanderers,1,1,0
+740647,2025-09-27,2025,384,364,CRY,LIV,Crystal Palace,Liverpool,2,1,0
+740648,2025-09-27,2025,363,331,CHE,BHA,Chelsea,Brighton & Hove Albion,1,3,0
+740649,2025-09-27,2025,337,360,BRE,MAN,Brentford,Manchester United,3,1,0
+740651,2025-09-27,2025,393,366,NFO,SUN,Nottingham Forest,Sunderland,0,1,0
+740654,2025-09-27,2025,382,379,MNC,BUR,Manchester City,Burnley,5,1,0
+740655,2025-09-27,2025,357,349,LEE,BOU,Leeds United,AFC Bournemouth,2,2,0
+740650,2025-09-28,2025,362,370,AVL,FUL,Aston Villa,Fulham,3,1,0
+740653,2025-09-28,2025,361,359,NEW,ARS,Newcastle United,Arsenal,1,2,0
+740652,2025-09-29,2025,368,371,EVE,WHU,Everton,West Ham United,1,1,0
+740658,2025-10-03,2025,349,370,BOU,FUL,AFC Bournemouth,Fulham,3,1,0
+740656,2025-10-04,2025,359,371,ARS,WHU,Arsenal,West Ham United,2,0,0
+740660,2025-10-04,2025,363,364,CHE,LIV,Chelsea,Liverpool,2,1,0
+740662,2025-10-04,2025,357,367,LEE,TOT,Leeds United,Tottenham Hotspur,1,2,0
+740663,2025-10-04,2025,360,366,MAN,SUN,Manchester United,Sunderland,2,0,0
+740657,2025-10-05,2025,362,379,AVL,BUR,Aston Villa,Burnley,2,1,0
+740659,2025-10-05,2025,337,382,BRE,MNC,Brentford,Manchester City,0,1,0
+740661,2025-10-05,2025,368,384,EVE,CRY,Everton,Crystal Palace,2,1,0
+740664,2025-10-05,2025,361,393,NEW,NFO,Newcastle United,Nottingham Forest,2,0,0
+740665,2025-10-05,2025,380,331,WOL,BHA,Wolverhampton Wanderers,Brighton & Hove Albion,1,1,0
+740666,2025-10-18,2025,331,361,BHA,NEW,Brighton & Hove Albion,Newcastle United,2,1,0
+740667,2025-10-18,2025,379,357,BUR,LEE,Burnley,Leeds United,2,0,0
+740668,2025-10-18,2025,384,349,CRY,BOU,Crystal Palace,AFC Bournemouth,3,3,0
+740669,2025-10-18,2025,370,359,FUL,ARS,Fulham,Arsenal,0,1,0
+740671,2025-10-18,2025,382,368,MNC,EVE,Manchester City,Everton,2,0,0
+740672,2025-10-18,2025,393,363,NFO,CHE,Nottingham Forest,Chelsea,0,3,0
+740673,2025-10-18,2025,366,380,SUN,WOL,Sunderland,Wolverhampton Wanderers,2,0,0
+740670,2025-10-19,2025,364,360,LIV,MAN,Liverpool,Manchester United,1,2,0
+740674,2025-10-19,2025,367,362,TOT,AVL,Tottenham Hotspur,Aston Villa,1,2,0
+740675,2025-10-20,2025,371,337,WHU,BRE,West Ham United,Brentford,0,2,0
+740682,2025-10-24,2025,357,371,LEE,WHU,Leeds United,West Ham United,2,1,0
+740679,2025-10-25,2025,337,364,BRE,LIV,Brentford,Liverpool,3,2,0
+740680,2025-10-25,2025,361,370,NEW,FUL,Newcastle United,Fulham,2,1,0
+740683,2025-10-25,2025,360,331,MAN,BHA,Manchester United,Brighton & Hove Albion,4,2,0
+740685,2025-10-25,2025,363,366,CHE,SUN,Chelsea,Sunderland,1,2,0
+740676,2025-10-26,2025,359,384,ARS,CRY,Arsenal,Crystal Palace,1,0,0
+740677,2025-10-26,2025,362,382,AVL,MNC,Aston Villa,Manchester City,1,0,0
+740678,2025-10-26,2025,349,393,BOU,NFO,AFC Bournemouth,Nottingham Forest,2,0,0
+740681,2025-10-26,2025,368,367,EVE,TOT,Everton,Tottenham Hotspur,0,3,0
+740684,2025-10-26,2025,380,379,WOL,BUR,Wolverhampton Wanderers,Burnley,2,3,0
+740686,2025-11-01,2025,331,357,BHA,LEE,Brighton & Hove Albion,Leeds United,3,0,0
+740687,2025-11-01,2025,379,359,BUR,ARS,Burnley,Arsenal,0,2,0
+740688,2025-11-01,2025,384,337,CRY,BRE,Crystal Palace,Brentford,2,0,0
+740689,2025-11-01,2025,370,380,FUL,WOL,Fulham,Wolverhampton Wanderers,3,0,0
+740690,2025-11-01,2025,367,363,TOT,CHE,Tottenham Hotspur,Chelsea,0,1,0
+740692,2025-11-01,2025,393,360,NFO,MAN,Nottingham Forest,Manchester United,2,2,0
+740694,2025-11-01,2025,364,362,LIV,AVL,Liverpool,Aston Villa,2,0,0
+740691,2025-11-02,2025,382,349,MNC,BOU,Manchester City,AFC Bournemouth,3,1,0
+740695,2025-11-02,2025,371,361,WHU,NEW,West Ham United,Newcastle United,3,1,0
+740693,2025-11-03,2025,366,368,SUN,EVE,Sunderland,Everton,1,1,0
+740696,2025-11-08,2025,371,379,WHU,BUR,West Ham United,Burnley,3,2,0
+740699,2025-11-08,2025,363,380,CHE,WOL,Chelsea,Wolverhampton Wanderers,3,0,0
+740701,2025-11-08,2025,368,370,EVE,FUL,Everton,Fulham,2,0,0
+740704,2025-11-08,2025,366,359,SUN,ARS,Sunderland,Arsenal,2,2,0
+740705,2025-11-08,2025,367,360,TOT,MAN,Tottenham Hotspur,Manchester United,2,2,0
+740697,2025-11-09,2025,362,349,AVL,BOU,Aston Villa,AFC Bournemouth,4,0,0
+740698,2025-11-09,2025,337,361,BRE,NEW,Brentford,Newcastle United,3,1,0
+740700,2025-11-09,2025,384,331,CRY,BHA,Crystal Palace,Brighton & Hove Albion,0,0,0
+740702,2025-11-09,2025,382,364,MNC,LIV,Manchester City,Liverpool,3,0,0
+740703,2025-11-09,2025,393,357,NFO,LEE,Nottingham Forest,Leeds United,3,1,0
+740706,2025-11-22,2025,331,337,BHA,BRE,Brighton & Hove Albion,Brentford,2,1,0
+740707,2025-11-22,2025,379,363,BUR,CHE,Burnley,Chelsea,0,2,0
+740708,2025-11-22,2025,370,366,FUL,SUN,Fulham,Sunderland,1,0,0
+740710,2025-11-22,2025,364,393,LIV,NFO,Liverpool,Nottingham Forest,0,3,0
+740712,2025-11-22,2025,361,382,NEW,MNC,Newcastle United,Manchester City,2,1,0
+740713,2025-11-22,2025,380,384,WOL,CRY,Wolverhampton Wanderers,Crystal Palace,0,2,0
+740715,2025-11-22,2025,349,371,BOU,WHU,AFC Bournemouth,West Ham United,2,2,0
+740709,2025-11-23,2025,357,362,LEE,AVL,Leeds United,Aston Villa,1,2,0
+740714,2025-11-23,2025,359,367,ARS,TOT,Arsenal,Tottenham Hotspur,4,1,0
+740711,2025-11-24,2025,360,368,MAN,EVE,Manchester United,Everton,0,1,0
+740717,2025-11-29,2025,382,357,MNC,LEE,Manchester City,Leeds United,3,2,0
+740718,2025-11-29,2025,337,379,BRE,BUR,Brentford,Burnley,3,1,0
+740720,2025-11-29,2025,367,370,TOT,FUL,Tottenham Hotspur,Fulham,1,2,0
+740721,2025-11-29,2025,368,361,EVE,NEW,Everton,Newcastle United,1,4,0
+740724,2025-11-29,2025,366,349,SUN,BOU,Sunderland,AFC Bournemouth,3,2,0
+740716,2025-11-30,2025,362,380,AVL,WOL,Aston Villa,Wolverhampton Wanderers,1,0,0
+740719,2025-11-30,2025,363,359,CHE,ARS,Chelsea,Arsenal,1,1,0
+740722,2025-11-30,2025,371,364,WHU,LIV,West Ham United,Liverpool,0,2,0
+740723,2025-11-30,2025,393,331,NFO,BHA,Nottingham Forest,Brighton & Hove Albion,0,2,0
+740725,2025-11-30,2025,384,360,CRY,MAN,Crystal Palace,Manchester United,1,2,0
+740729,2025-12-02,2025,361,367,NEW,TOT,Newcastle United,Tottenham Hotspur,2,2,0
+740730,2025-12-02,2025,370,382,FUL,MNC,Fulham,Manchester City,4,5,0
+740733,2025-12-02,2025,349,368,BOU,EVE,AFC Bournemouth,Everton,0,1,0
+740726,2025-12-03,2025,379,384,BUR,CRY,Burnley,Crystal Palace,0,1,0
+740727,2025-12-03,2025,331,362,BHA,AVL,Brighton & Hove Albion,Aston Villa,3,4,0
+740728,2025-12-03,2025,380,393,WOL,NFO,Wolverhampton Wanderers,Nottingham Forest,0,1,0
+740731,2025-12-03,2025,364,366,LIV,SUN,Liverpool,Sunderland,1,1,0
+740732,2025-12-03,2025,357,363,LEE,CHE,Leeds United,Chelsea,3,1,0
+740734,2025-12-03,2025,359,337,ARS,BRE,Arsenal,Brentford,2,0,0
+740735,2025-12-04,2025,360,371,MAN,WHU,Manchester United,West Ham United,1,1,0
+740736,2025-12-06,2025,382,366,MNC,SUN,Manchester City,Sunderland,3,0,0
+740739,2025-12-06,2025,368,393,EVE,NFO,Everton,Nottingham Forest,3,0,0
+740741,2025-12-06,2025,361,379,NEW,BUR,Newcastle United,Burnley,2,1,0
+740742,2025-12-06,2025,357,364,LEE,LIV,Leeds United,Liverpool,3,3,0
+740743,2025-12-06,2025,349,363,BOU,CHE,AFC Bournemouth,Chelsea,0,0,0
+740744,2025-12-06,2025,367,337,TOT,BRE,Tottenham Hotspur,Brentford,2,0,0
+740745,2025-12-06,2025,362,359,AVL,ARS,Aston Villa,Arsenal,2,1,0
+740738,2025-12-07,2025,370,384,FUL,CRY,Fulham,Crystal Palace,1,2,0
+740740,2025-12-07,2025,331,371,BHA,WHU,Brighton & Hove Albion,West Ham United,1,1,0
+740737,2025-12-08,2025,380,360,WOL,MAN,Wolverhampton Wanderers,Manchester United,1,4,0
+740746,2025-12-13,2025,359,380,ARS,WOL,Arsenal,Wolverhampton Wanderers,2,1,0
+740750,2025-12-13,2025,363,368,CHE,EVE,Chelsea,Everton,2,0,0
+740752,2025-12-13,2025,364,331,LIV,BHA,Liverpool,Brighton & Hove Albion,2,0,0
+740754,2025-12-13,2025,379,370,BUR,FUL,Burnley,Fulham,2,3,0
+740747,2025-12-14,2025,384,382,CRY,MNC,Crystal Palace,Manchester City,0,3,0
+740748,2025-12-14,2025,371,362,WHU,AVL,West Ham United,Aston Villa,2,3,0
+740749,2025-12-14,2025,366,361,SUN,NEW,Sunderland,Newcastle United,1,0,0
+740753,2025-12-14,2025,337,357,BRE,LEE,Brentford,Leeds United,1,1,0
+740755,2025-12-14,2025,393,367,NFO,TOT,Nottingham Forest,Tottenham Hotspur,3,0,0
+740751,2025-12-15,2025,360,349,MAN,BOU,Manchester United,AFC Bournemouth,4,4,0
+740756,2025-12-20,2025,331,366,BHA,SUN,Brighton & Hove Albion,Sunderland,0,0,0
+740757,2025-12-20,2025,368,359,EVE,ARS,Everton,Arsenal,0,1,0
+740759,2025-12-20,2025,357,384,LEE,CRY,Leeds United,Crystal Palace,4,1,0
+740760,2025-12-20,2025,382,371,MNC,WHU,Manchester City,West Ham United,3,0,0
+740761,2025-12-20,2025,380,337,WOL,BRE,Wolverhampton Wanderers,Brentford,0,2,0
+740762,2025-12-20,2025,367,364,TOT,LIV,Tottenham Hotspur,Liverpool,1,2,0
+740763,2025-12-20,2025,361,363,NEW,CHE,Newcastle United,Chelsea,2,2,0
+740764,2025-12-20,2025,349,379,BOU,BUR,AFC Bournemouth,Burnley,1,1,0
+740765,2025-12-21,2025,362,360,AVL,MAN,Aston Villa,Manchester United,2,1,0
+740758,2025-12-22,2025,370,393,FUL,NFO,Fulham,Nottingham Forest,1,0,0
+740769,2025-12-26,2025,360,361,MAN,NEW,Manchester United,Newcastle United,1,0,0
+740766,2025-12-27,2025,363,362,CHE,AVL,Chelsea,Aston Villa,1,2,0
+740768,2025-12-27,2025,371,370,WHU,FUL,West Ham United,Fulham,0,1,0
+740770,2025-12-27,2025,393,382,NFO,MNC,Nottingham Forest,Manchester City,1,2,0
+740772,2025-12-27,2025,359,331,ARS,BHA,Arsenal,Brighton & Hove Albion,2,1,0
+740773,2025-12-27,2025,379,368,BUR,EVE,Burnley,Everton,0,0,0
+740774,2025-12-27,2025,337,349,BRE,BOU,Brentford,AFC Bournemouth,4,1,0
+740775,2025-12-27,2025,364,380,LIV,WOL,Liverpool,Wolverhampton Wanderers,2,1,0
+740767,2025-12-28,2025,366,357,SUN,LEE,Sunderland,Leeds United,1,1,0
+740771,2025-12-28,2025,384,367,CRY,TOT,Crystal Palace,Tottenham Hotspur,0,1,0
+740776,2025-12-30,2025,359,362,ARS,AVL,Arsenal,Aston Villa,4,1,0
+740778,2025-12-30,2025,379,361,BUR,NEW,Burnley,Newcastle United,1,3,0
+740779,2025-12-30,2025,363,349,CHE,BOU,Chelsea,AFC Bournemouth,2,2,0
+740782,2025-12-30,2025,360,380,MAN,WOL,Manchester United,Wolverhampton Wanderers,1,1,0
+740783,2025-12-30,2025,393,368,NFO,EVE,Nottingham Forest,Everton,0,2,0
+740785,2025-12-30,2025,371,331,WHU,BHA,West Ham United,Brighton & Hove Albion,2,2,0
+740777,2026-01-01,2025,337,367,BRE,TOT,Brentford,Tottenham Hotspur,0,0,0
+740780,2026-01-01,2025,384,370,CRY,FUL,Crystal Palace,Fulham,1,1,0
+740781,2026-01-01,2025,364,357,LIV,LEE,Liverpool,Leeds United,0,0,0
+740784,2026-01-01,2025,366,382,SUN,MNC,Sunderland,Manchester City,0,0,0
+740787,2026-01-03,2025,380,371,WOL,WHU,Wolverhampton Wanderers,West Ham United,3,0,0
+740788,2026-01-03,2025,349,359,BOU,ARS,AFC Bournemouth,Arsenal,2,3,0
+740789,2026-01-03,2025,362,393,AVL,NFO,Aston Villa,Nottingham Forest,3,1,0
+740795,2026-01-03,2025,331,379,BHA,BUR,Brighton & Hove Albion,Burnley,2,0,0
+740786,2026-01-04,2025,367,366,TOT,SUN,Tottenham Hotspur,Sunderland,1,1,0
+740790,2026-01-04,2025,370,364,FUL,LIV,Fulham,Liverpool,2,2,0
+740791,2026-01-04,2025,357,360,LEE,MAN,Leeds United,Manchester United,1,1,0
+740792,2026-01-04,2025,382,363,MNC,CHE,Manchester City,Chelsea,1,1,0
+740793,2026-01-04,2025,361,384,NEW,CRY,Newcastle United,Crystal Palace,2,0,0
+740794,2026-01-04,2025,368,337,EVE,BRE,Everton,Brentford,2,4,0
+740801,2026-01-06,2025,371,393,WHU,NFO,West Ham United,Nottingham Forest,1,2,0
+740797,2026-01-07,2025,349,367,BOU,TOT,AFC Bournemouth,Tottenham Hotspur,3,2,0
+740798,2026-01-07,2025,337,366,BRE,SUN,Brentford,Sunderland,3,0,0
+740799,2026-01-07,2025,379,360,BUR,MAN,Burnley,Manchester United,2,2,0
+740800,2026-01-07,2025,368,380,EVE,WOL,Everton,Wolverhampton Wanderers,1,1,0
+740802,2026-01-07,2025,370,363,FUL,CHE,Fulham,Chelsea,2,1,0
+740803,2026-01-07,2025,382,331,MNC,BHA,Manchester City,Brighton & Hove Albion,1,1,0
+740804,2026-01-07,2025,361,357,NEW,LEE,Newcastle United,Leeds United,4,3,0
+740805,2026-01-07,2025,384,362,CRY,AVL,Crystal Palace,Aston Villa,0,0,0
+740796,2026-01-08,2025,359,364,ARS,LIV,Arsenal,Liverpool,0,0,0
+740808,2026-01-17,2025,363,337,CHE,BRE,Chelsea,Brentford,2,0,0
+740809,2026-01-17,2025,357,370,LEE,FUL,Leeds United,Fulham,1,0,0
+740810,2026-01-17,2025,364,379,LIV,BUR,Liverpool,Burnley,1,1,0
+740811,2026-01-17,2025,360,382,MAN,MNC,Manchester United,Manchester City,2,0,0
+740812,2026-01-17,2025,393,359,NFO,ARS,Nottingham Forest,Arsenal,0,0,0
+740813,2026-01-17,2025,366,384,SUN,CRY,Sunderland,Crystal Palace,2,1,0
+740814,2026-01-17,2025,367,371,TOT,WHU,Tottenham Hotspur,West Ham United,1,2,0
+740806,2026-01-18,2025,362,368,AVL,EVE,Aston Villa,Everton,0,1,0
+740815,2026-01-18,2025,380,361,WOL,NEW,Wolverhampton Wanderers,Newcastle United,0,0,0
+740807,2026-01-19,2025,331,349,BHA,BOU,Brighton & Hove Albion,AFC Bournemouth,1,1,0
+740817,2026-01-24,2025,349,364,BOU,LIV,AFC Bournemouth,Liverpool,3,2,0
+740819,2026-01-24,2025,379,367,BUR,TOT,Burnley,Tottenham Hotspur,2,2,0
+740822,2026-01-24,2025,370,331,FUL,BHA,Fulham,Brighton & Hove Albion,2,1,0
+740823,2026-01-24,2025,382,380,MNC,WOL,Manchester City,Wolverhampton Wanderers,2,0,0
+740825,2026-01-24,2025,371,366,WHU,SUN,West Ham United,Sunderland,3,1,0
+740816,2026-01-25,2025,359,360,ARS,MAN,Arsenal,Manchester United,2,3,0
+740818,2026-01-25,2025,337,393,BRE,NFO,Brentford,Nottingham Forest,0,2,0
+740820,2026-01-25,2025,384,363,CRY,CHE,Crystal Palace,Chelsea,1,3,0
+740824,2026-01-25,2025,361,362,NEW,AVL,Newcastle United,Aston Villa,0,2,0
+740821,2026-01-26,2025,368,357,EVE,LEE,Everton,Leeds United,1,1,0
+740827,2026-01-31,2025,380,349,WOL,BOU,Wolverhampton Wanderers,AFC Bournemouth,0,2,0
+740829,2026-01-31,2025,357,359,LEE,ARS,Leeds United,Arsenal,0,4,0
+740831,2026-01-31,2025,331,368,BHA,EVE,Brighton & Hove Albion,Everton,1,1,0
+740834,2026-01-31,2025,364,361,LIV,NEW,Liverpool,Newcastle United,4,1,0
+740835,2026-01-31,2025,363,371,CHE,WHU,Chelsea,West Ham United,3,2,0
+740826,2026-02-01,2025,362,337,AVL,BRE,Aston Villa,Brentford,0,1,0
+740828,2026-02-01,2025,367,382,TOT,MNC,Tottenham Hotspur,Manchester City,2,2,0
+740832,2026-02-01,2025,393,384,NFO,CRY,Nottingham Forest,Crystal Palace,1,1,0
+740833,2026-02-01,2025,360,370,MAN,FUL,Manchester United,Fulham,3,2,0
+740830,2026-02-02,2025,366,379,SUN,BUR,Sunderland,Burnley,3,0,0
+740841,2026-02-06,2025,357,393,LEE,NFO,Leeds United,Nottingham Forest,3,1,0
+740836,2026-02-07,2025,359,366,ARS,SUN,Arsenal,Sunderland,3,0,0
+740837,2026-02-07,2025,349,362,BOU,AVL,AFC Bournemouth,Aston Villa,1,1,0
+740839,2026-02-07,2025,379,371,BUR,WHU,Burnley,West Ham United,0,2,0
+740840,2026-02-07,2025,380,363,WOL,CHE,Wolverhampton Wanderers,Chelsea,1,3,0
+740842,2026-02-07,2025,370,368,FUL,EVE,Fulham,Everton,1,2,0
+740843,2026-02-07,2025,360,367,MAN,TOT,Manchester United,Tottenham Hotspur,2,0,0
+740844,2026-02-07,2025,361,337,NEW,BRE,Newcastle United,Brentford,2,3,0
+740838,2026-02-08,2025,331,384,BHA,CRY,Brighton & Hove Albion,Crystal Palace,0,1,0
+740845,2026-02-08,2025,364,382,LIV,MNC,Liverpool,Manchester City,1,2,0
+740848,2026-02-10,2025,363,357,CHE,LEE,Chelsea,Leeds United,2,2,0
+740852,2026-02-10,2025,368,349,EVE,BOU,Everton,AFC Bournemouth,1,2,0
+740854,2026-02-10,2025,367,361,TOT,NEW,Tottenham Hotspur,Newcastle United,1,2,0
+740855,2026-02-10,2025,371,360,WHU,MAN,West Ham United,Manchester United,1,1,0
+740846,2026-02-11,2025,362,331,AVL,BHA,Aston Villa,Brighton & Hove Albion,1,0,0
+740849,2026-02-11,2025,382,370,MNC,FUL,Manchester City,Fulham,3,0,0
+740850,2026-02-11,2025,393,380,NFO,WOL,Nottingham Forest,Wolverhampton Wanderers,0,0,0
+740851,2026-02-11,2025,384,379,CRY,BUR,Crystal Palace,Burnley,2,3,0
+740853,2026-02-11,2025,366,364,SUN,LIV,Sunderland,Liverpool,0,1,0
+740847,2026-02-12,2025,337,359,BRE,ARS,Brentford,Arsenal,1,1,0
+740901,2026-02-18,2025,380,359,WOL,ARS,Wolverhampton Wanderers,Arsenal,2,2,0
+740857,2026-02-21,2025,382,361,MNC,NEW,Manchester City,Newcastle United,2,1,0
+740858,2026-02-21,2025,337,331,BRE,BHA,Brentford,Brighton & Hove Albion,0,2,0
+740861,2026-02-21,2025,371,349,WHU,BOU,West Ham United,AFC Bournemouth,0,0,0
+740862,2026-02-21,2025,362,357,AVL,LEE,Aston Villa,Leeds United,1,1,0
+740864,2026-02-21,2025,363,379,CHE,BUR,Chelsea,Burnley,1,1,0
+740859,2026-02-22,2025,366,370,SUN,FUL,Sunderland,Fulham,1,3,0
+740860,2026-02-22,2025,384,380,CRY,WOL,Crystal Palace,Wolverhampton Wanderers,1,0,0
+740863,2026-02-22,2025,393,364,NFO,LIV,Nottingham Forest,Liverpool,0,1,0
+740865,2026-02-22,2025,367,359,TOT,ARS,Tottenham Hotspur,Arsenal,1,4,0
+740856,2026-02-23,2025,368,360,EVE,MAN,Everton,Manchester United,0,1,0
+740868,2026-02-27,2025,380,362,WOL,AVL,Wolverhampton Wanderers,Aston Villa,2,0,0
+740867,2026-02-28,2025,379,337,BUR,BRE,Burnley,Brentford,3,4,0
+740869,2026-02-28,2025,357,382,LEE,MNC,Leeds United,Manchester City,0,1,0
+740872,2026-02-28,2025,364,371,LIV,WHU,Liverpool,West Ham United,5,2,0
+740873,2026-02-28,2025,349,366,BOU,SUN,AFC Bournemouth,Sunderland,1,1,0
+740874,2026-02-28,2025,361,368,NEW,EVE,Newcastle United,Everton,2,3,0
+740866,2026-03-01,2025,331,393,BHA,NFO,Brighton & Hove Albion,Nottingham Forest,2,1,0
+740870,2026-03-01,2025,370,367,FUL,TOT,Fulham,Tottenham Hotspur,2,1,0
+740871,2026-03-01,2025,359,363,ARS,CHE,Arsenal,Chelsea,2,1,0
+740875,2026-03-01,2025,360,384,MAN,CRY,Manchester United,Crystal Palace,2,1,0
+740877,2026-03-03,2025,349,337,BOU,BRE,AFC Bournemouth,Brentford,0,0,0
+740879,2026-03-03,2025,368,379,EVE,BUR,Everton,Burnley,2,0,0
+740881,2026-03-03,2025,357,366,LEE,SUN,Leeds United,Sunderland,0,1,0
+740885,2026-03-03,2025,380,364,WOL,LIV,Wolverhampton Wanderers,Liverpool,2,1,0
+740876,2026-03-04,2025,362,363,AVL,CHE,Aston Villa,Chelsea,1,4,0
+740878,2026-03-04,2025,331,359,BHA,ARS,Brighton & Hove Albion,Arsenal,0,1,0
+740880,2026-03-04,2025,370,371,FUL,WHU,Fulham,West Ham United,0,1,0
+740882,2026-03-04,2025,382,393,MNC,NFO,Manchester City,Nottingham Forest,2,2,0
+740883,2026-03-04,2025,361,360,NEW,MAN,Newcastle United,Manchester United,2,1,0
+740884,2026-03-05,2025,367,384,TOT,CRY,Tottenham Hotspur,Crystal Palace,1,3,0
+740886,2026-03-14,2025,359,368,ARS,EVE,Arsenal,Everton,2,0,0
+740888,2026-03-14,2025,379,349,BUR,BOU,Burnley,AFC Bournemouth,0,0,0
+740889,2026-03-14,2025,363,361,CHE,NEW,Chelsea,Newcastle United,0,1,0
+740894,2026-03-14,2025,366,331,SUN,BHA,Sunderland,Brighton & Hove Albion,0,1,0
+740895,2026-03-14,2025,371,382,WHU,MNC,West Ham United,Manchester City,1,1,0
+740890,2026-03-15,2025,384,357,CRY,LEE,Crystal Palace,Leeds United,0,0,0
+740891,2026-03-15,2025,364,367,LIV,TOT,Liverpool,Tottenham Hotspur,1,1,0
+740892,2026-03-15,2025,360,362,MAN,AVL,Manchester United,Aston Villa,3,1,0
+740893,2026-03-15,2025,393,370,NFO,FUL,Nottingham Forest,Fulham,0,0,0
+740887,2026-03-16,2025,337,380,BRE,WOL,Brentford,Wolverhampton Wanderers,2,2,0
+740897,2026-03-20,2025,349,360,BOU,MAN,AFC Bournemouth,Manchester United,2,2,0
+740898,2026-03-21,2025,331,364,BHA,LIV,Brighton & Hove Albion,Liverpool,2,1,0
+740899,2026-03-21,2025,368,363,EVE,CHE,Everton,Chelsea,3,0,0
+740900,2026-03-21,2025,357,337,LEE,BRE,Leeds United,Brentford,0,0,0
+740905,2026-03-21,2025,370,379,FUL,BUR,Fulham,Burnley,3,1,0
+740896,2026-03-22,2025,362,371,AVL,WHU,Aston Villa,West Ham United,2,0,0
+740903,2026-03-22,2025,361,366,NEW,SUN,Newcastle United,Sunderland,1,2,0
+740904,2026-03-22,2025,367,393,TOT,NFO,Tottenham Hotspur,Nottingham Forest,0,3,0
+740913,2026-04-10,2025,371,380,WHU,WOL,West Ham United,Wolverhampton Wanderers,4,0,0
+740906,2026-04-11,2025,337,368,BRE,EVE,Brentford,Everton,2,2,0
+740907,2026-04-11,2025,379,331,BUR,BHA,Burnley,Brighton & Hove Albion,0,2,0
+740908,2026-04-11,2025,359,349,ARS,BOU,Arsenal,AFC Bournemouth,1,2,0
+740911,2026-04-11,2025,364,370,LIV,FUL,Liverpool,Fulham,2,0,0
+740909,2026-04-12,2025,363,382,CHE,MNC,Chelsea,Manchester City,0,3,0
+740910,2026-04-12,2025,384,361,CRY,NEW,Crystal Palace,Newcastle United,2,1,0
+740914,2026-04-12,2025,393,362,NFO,AVL,Nottingham Forest,Aston Villa,1,1,0
+740915,2026-04-12,2025,366,367,SUN,TOT,Sunderland,Tottenham Hotspur,1,0,0
+740912,2026-04-13,2025,360,357,MAN,LEE,Manchester United,Leeds United,1,2,0
+740918,2026-04-18,2025,361,349,NEW,BOU,Newcastle United,AFC Bournemouth,1,2,0
+740920,2026-04-18,2025,367,331,TOT,BHA,Tottenham Hotspur,Brighton & Hove Albion,2,2,0
+740921,2026-04-18,2025,337,370,BRE,FUL,Brentford,Fulham,0,0,0
+740922,2026-04-18,2025,363,360,CHE,MAN,Chelsea,Manchester United,0,1,0
+740924,2026-04-18,2025,357,380,LEE,WOL,Leeds United,Wolverhampton Wanderers,3,0,0
+740916,2026-04-19,2025,382,359,MNC,ARS,Manchester City,Arsenal,2,1,0
+740917,2026-04-19,2025,393,379,NFO,BUR,Nottingham Forest,Burnley,4,1,0
+740919,2026-04-19,2025,362,366,AVL,SUN,Aston Villa,Sunderland,4,3,0
+740925,2026-04-19,2025,368,364,EVE,LIV,Everton,Liverpool,1,2,0
+740923,2026-04-20,2025,384,371,CRY,WHU,Crystal Palace,West Ham United,0,0,0
+740928,2026-04-21,2025,331,363,BHA,CHE,Brighton & Hove Albion,Chelsea,3,0,0
+740926,2026-04-22,2025,349,357,BOU,LEE,AFC Bournemouth,Leeds United,2,2,0
+740929,2026-04-22,2025,379,382,BUR,MNC,Burnley,Manchester City,0,1,0
+740933,2026-04-24,2025,366,393,SUN,NFO,Sunderland,Nottingham Forest,0,5,0
+740927,2026-04-25,2025,364,384,LIV,CRY,Liverpool,Crystal Palace,3,1,0
+740930,2026-04-25,2025,371,368,WHU,EVE,West Ham United,Everton,2,1,0
+740931,2026-04-25,2025,359,361,ARS,NEW,Arsenal,Newcastle United,1,0,0
+740934,2026-04-25,2025,380,367,WOL,TOT,Wolverhampton Wanderers,Tottenham Hotspur,0,1,0
+740935,2026-04-25,2025,370,362,FUL,AVL,Fulham,Aston Villa,1,0,0
+740932,2026-04-27,2025,360,337,MAN,BRE,Manchester United,Brentford,2,1,0
+740942,2026-05-01,2025,357,379,LEE,BUR,Leeds United,Burnley,3,1,0
+740936,2026-05-02,2025,359,370,ARS,FUL,Arsenal,Fulham,3,0,0
+740939,2026-05-02,2025,337,371,BRE,WHU,Brentford,West Ham United,3,0,0
+740944,2026-05-02,2025,361,331,NEW,BHA,Newcastle United,Brighton & Hove Albion,3,1,0
+740945,2026-05-02,2025,380,366,WOL,SUN,Wolverhampton Wanderers,Sunderland,1,1,0
+740937,2026-05-03,2025,362,367,AVL,TOT,Aston Villa,Tottenham Hotspur,1,2,0
+740938,2026-05-03,2025,349,384,BOU,CRY,AFC Bournemouth,Crystal Palace,3,0,0
+740943,2026-05-03,2025,360,364,MAN,LIV,Manchester United,Liverpool,3,2,0
+740940,2026-05-04,2025,363,393,CHE,NFO,Chelsea,Nottingham Forest,1,3,0
+740941,2026-05-04,2025,368,382,EVE,MNC,Everton,Manchester City,3,3,0
+740946,2026-05-09,2025,331,380,BHA,WOL,Brighton & Hove Albion,Wolverhampton Wanderers,3,0,0
+740949,2026-05-09,2025,370,349,FUL,BOU,Fulham,AFC Bournemouth,0,1,0
+740950,2026-05-09,2025,364,363,LIV,CHE,Liverpool,Chelsea,1,1,0
+740951,2026-05-09,2025,382,337,MNC,BRE,Manchester City,Brentford,3,0,0
+740953,2026-05-09,2025,366,360,SUN,MAN,Sunderland,Manchester United,0,0,0
+740947,2026-05-10,2025,379,362,BUR,AVL,Burnley,Aston Villa,2,2,0
+740948,2026-05-10,2025,384,368,CRY,EVE,Crystal Palace,Everton,2,2,0
+740952,2026-05-10,2025,393,361,NFO,NEW,Nottingham Forest,Newcastle United,1,1,0
+740955,2026-05-10,2025,371,359,WHU,ARS,West Ham United,Arsenal,0,1,0
+740954,2026-05-11,2025,367,357,TOT,LEE,Tottenham Hotspur,Leeds United,1,1,0
+740902,2026-05-13,2025,382,384,MNC,CRY,Manchester City,Crystal Palace,3,0,0
+740957,2026-05-15,2025,362,364,AVL,LIV,Aston Villa,Liverpool,4,2,0
+740959,2026-05-17,2025,337,384,BRE,CRY,Brentford,Crystal Palace,2,2,0
+740961,2026-05-17,2025,368,366,EVE,SUN,Everton,Sunderland,1,3,0
+740962,2026-05-17,2025,357,331,LEE,BHA,Leeds United,Brighton & Hove Albion,1,0,0
+740963,2026-05-17,2025,360,393,MAN,NFO,Manchester United,Nottingham Forest,3,2,0
+740964,2026-05-17,2025,361,371,NEW,WHU,Newcastle United,West Ham United,3,1,0
+740965,2026-05-17,2025,380,370,WOL,FUL,Wolverhampton Wanderers,Fulham,1,1,0
+740956,2026-05-18,2025,359,379,ARS,BUR,Arsenal,Burnley,1,0,0
+740958,2026-05-19,2025,349,382,BOU,MNC,AFC Bournemouth,Manchester City,1,1,0
+740960,2026-05-19,2025,363,367,CHE,TOT,Chelsea,Tottenham Hotspur,2,1,0
+740966,2026-05-24,2025,331,360,BHA,MAN,Brighton & Hove Albion,Manchester United,0,3,0
+740967,2026-05-24,2025,379,380,BUR,WOL,Burnley,Wolverhampton Wanderers,1,1,0
+740968,2026-05-24,2025,384,359,CRY,ARS,Crystal Palace,Arsenal,1,2,0
+740969,2026-05-24,2025,370,361,FUL,NEW,Fulham,Newcastle United,2,0,0
+740970,2026-05-24,2025,382,362,MNC,AVL,Manchester City,Aston Villa,1,2,0
+740971,2026-05-24,2025,371,357,WHU,LEE,West Ham United,Leeds United,3,0,0
+740972,2026-05-24,2025,393,349,NFO,BOU,Nottingham Forest,AFC Bournemouth,1,1,0
+740973,2026-05-24,2025,366,363,SUN,CHE,Sunderland,Chelsea,2,1,0
+740974,2026-05-24,2025,367,368,TOT,EVE,Tottenham Hotspur,Everton,1,0,0
+740975,2026-05-24,2025,364,337,LIV,BRE,Liverpool,Brentford,1,1,0
+401879301,2026-08-21,2026,359,388,ARS,COV,Arsenal,Coventry City,3,0,0
+401879298,2026-08-22,2026,393,357,NFO,LEE,Nottingham Forest,Leeds United,0,1,0
+401879299,2026-08-22,2026,373,366,IPS,SUN,Ipswich Town,Sunderland,2,1,0
+401879300,2026-08-22,2026,368,384,EVE,CRY,Everton,Crystal Palace,2,0,0
+401879321,2026-08-22,2026,337,367,BRE,TOT,Brentford,Tottenham Hotspur,3,0,0
+401879322,2026-08-22,2026,306,360,HUL,MAN,Hull City,Manchester United,2,0,0
+401879297,2026-08-23,2026,331,362,BHA,AVL,Brighton & Hove Albion,Aston Villa,4,0,0
+401879319,2026-08-23,2026,361,364,NEW,LIV,Newcastle United,Liverpool,2,2,0
+401879320,2026-08-23,2026,382,349,MNC,BOU,Manchester City,AFC Bournemouth,2,1,0
+401879318,2026-08-24,2026,370,363,FUL,CHE,Fulham,Chelsea,2,3,0
+401879294,2026-08-28,2026,384,382,CRY,MNC,Crystal Palace,Manchester City,1,4,0
+401879296,2026-08-29,2026,349,368,BOU,EVE,AFC Bournemouth,Everton,1,1,0
+401879312,2026-08-29,2026,367,361,TOT,NEW,Tottenham Hotspur,Newcastle United,0,2,0
+401879314,2026-08-29,2026,364,393,LIV,NFO,Liverpool,Nottingham Forest,2,2,0
+401879316,2026-08-29,2026,388,306,COV,HUL,Coventry City,Hull City,0,1,0
+401879293,2026-08-30,2026,360,373,MAN,IPS,Manchester United,Ipswich Town,5,2,0
+401879313,2026-08-30,2026,366,370,SUN,FUL,Sunderland,Fulham,1,0,0
+401879315,2026-08-30,2026,357,337,LEE,BRE,Leeds United,Brentford,1,1,0
+401879317,2026-08-30,2026,363,331,CHE,BHA,Chelsea,Brighton & Hove Albion,4,3,0
+401879295,2026-08-31,2026,362,359,AVL,ARS,Aston Villa,Arsenal,0,1,0
+401879288,2026-09-04,2026,373,364,IPS,LIV,Ipswich Town,Liverpool,0,2,0
+401878780,2026-09-05,2026,393,367,NFO,TOT,Nottingham Forest,Tottenham Hotspur,0,0,0
+401878781,2026-09-05,2026,306,362,HUL,AVL,Hull City,Aston Villa,0,0,0
+401879286,2026-09-05,2026,361,349,NEW,BOU,Newcastle United,AFC Bournemouth,2,2,0
+401879287,2026-09-05,2026,382,388,MNC,COV,Manchester City,Coventry City,1,0,0
+401879289,2026-09-05,2026,370,384,FUL,CRY,Fulham,Crystal Palace,2,3,0
+401879290,2026-09-05,2026,331,357,BHA,LEE,Brighton & Hove Albion,Leeds United,1,1,0
+401879311,2026-09-05,2026,337,366,BRE,SUN,Brentford,Sunderland,1,1,0
+401879291,2026-09-06,2026,368,360,EVE,MAN,Everton,Manchester United,2,2,0
+401879292,2026-09-06,2026,359,363,ARS,CHE,Arsenal,Chelsea,2,1,0
+401878779,2026-09-12,2026,366,359,SUN,ARS,Sunderland,Arsenal,0,2,0
+401879277,2026-09-12,2026,367,368,TOT,EVE,Tottenham Hotspur,Everton,0,0,0
+401879279,2026-09-12,2026,364,370,LIV,FUL,Liverpool,Fulham,0,0,0
+401879281,2026-09-12,2026,384,373,CRY,IPS,Crystal Palace,Ipswich Town,2,3,0
+401879283,2026-09-12,2026,363,306,CHE,HUL,Chelsea,Hull City,2,2,0
+401879284,2026-09-12,2026,362,393,AVL,NFO,Aston Villa,Nottingham Forest,1,2,0
+401879285,2026-09-12,2026,349,337,BOU,BRE,AFC Bournemouth,Brentford,2,2,0
+401879278,2026-09-13,2026,360,382,MAN,MNC,Manchester United,Manchester City,0,1,0
+401879282,2026-09-13,2026,388,331,COV,BHA,Coventry City,Brighton & Hove Albion,0,5,0
+401879280,2026-09-14,2026,357,361,LEE,NEW,Leeds United,Newcastle United,4,1,0
+401879275,2026-09-18,2026,337,363,BRE,CHE,Brentford,Chelsea,3,0,0
+401878778,2026-09-19,2026,368,373,EVE,IPS,Everton,Ipswich Town,1,0,0
+401879269,2026-09-19,2026,367,362,TOT,AVL,Tottenham Hotspur,Aston Villa,2,3,0
+401879270,2026-09-19,2026,393,388,NFO,COV,Nottingham Forest,Coventry City,0,1,0
+401879271,2026-09-19,2026,361,306,NEW,HUL,Newcastle United,Hull City,2,1,0
+401879274,2026-09-19,2026,331,359,BHA,ARS,Brighton & Hove Albion,Arsenal,3,0,0
+401878777,2026-09-20,2026,370,360,FUL,MAN,Fulham,Manchester United,1,1,0
+401879272,2026-09-20,2026,382,366,MNC,SUN,Manchester City,Sunderland,5,3,0
+401879273,2026-09-20,2026,357,384,LEE,CRY,Leeds United,Crystal Palace,0,0,0
+401879276,2026-09-20,2026,349,364,BOU,LIV,AFC Bournemouth,Liverpool,0,1,0
+401878772,2026-10-10,2026,366,331,SUN,BHA,Sunderland,Brighton & Hove Albion,0,2,0
+401878773,2026-10-10,2026,360,367,MAN,TOT,Manchester United,Tottenham Hotspur,1,1,0
+401878775,2026-10-10,2026,363,349,CHE,BOU,Chelsea,AFC Bournemouth,5,1,0
+401878776,2026-10-10,2026,362,337,AVL,BRE,Aston Villa,Brentford,2,2,0
+401879265,2026-10-10,2026,373,370,IPS,FUL,Ipswich Town,Fulham,2,1,0
+401879268,2026-10-10,2026,359,357,ARS,LEE,Arsenal,Leeds United,2,1,0
+401878774,2026-10-11,2026,306,368,HUL,EVE,Hull City,Everton,2,2,0
+401879264,2026-10-11,2026,364,382,LIV,MNC,Liverpool,Manchester City,0,3,0
+401879266,2026-10-11,2026,384,393,CRY,NFO,Crystal Palace,Nottingham Forest,3,1,0
+401879267,2026-10-12,2026,388,361,COV,NEW,Coventry City,Newcastle United,4,1,0
+401878770,2026-10-17,2026,370,306,FUL,HUL,Fulham,Hull City,1,0,0
+401878771,2026-10-17,2026,368,363,EVE,CHE,Everton,Chelsea,0,2,0
+401879258,2026-10-17,2026,361,362,NEW,AVL,Newcastle United,Aston Villa,0,1,0
+401879259,2026-10-17,2026,382,373,MNC,IPS,Manchester City,Ipswich Town,3,2,0
+401879262,2026-10-17,2026,337,364,BRE,LIV,Brentford,Liverpool,1,2,0
+401878769,2026-10-18,2026,393,359,NFO,ARS,Nottingham Forest,Arsenal,0,1,0
+401879260,2026-10-18,2026,357,360,LEE,MAN,Leeds United,Manchester United,1,1,0
+401879261,2026-10-18,2026,331,384,BHA,CRY,Brighton & Hove Albion,Crystal Palace,5,0,0
+401879263,2026-10-18,2026,349,366,BOU,SUN,AFC Bournemouth,Sunderland,2,0,0
+401879257,2026-10-19,2026,367,388,TOT,COV,Tottenham Hotspur,Coventry City,3,1,0
+401879253,2026-10-23,2026,373,393,IPS,NFO,Ipswich Town,Nottingham Forest,1,1,0
+401878767,2026-10-24,2026,363,367,CHE,TOT,Chelsea,Tottenham Hotspur,0,2,0
+401878768,2026-10-24,2026,359,368,ARS,EVE,Arsenal,Everton,2,0,0
+401879255,2026-10-24,2026,388,370,COV,FUL,Coventry City,Fulham,0,1,0
+401879256,2026-10-24,2026,362,382,AVL,MNC,Aston Villa,Manchester City,2,1,0
+401878764,2026-10-25,2026,366,357,SUN,LEE,Sunderland,Leeds United,0,0,0
+401878765,2026-10-25,2026,364,331,LIV,BHA,Liverpool,Brighton & Hove Albion,2,0,0
+401878766,2026-10-25,2026,306,337,HUL,BRE,Hull City,Brentford,1,1,0
+401879252,2026-10-25,2026,360,349,MAN,BOU,Manchester United,AFC Bournemouth,0,3,0
+401879254,2026-10-25,2026,384,361,CRY,NEW,Crystal Palace,Newcastle United,0,2,0
+401878761,2026-10-31,2026,367,384,TOT,CRY,Tottenham Hotspur,Crystal Palace,2,0,0
+401878763,2026-10-31,2026,306,373,HUL,IPS,Hull City,Ipswich Town,2,2,0
+401879245,2026-10-31,2026,382,331,MNC,BHA,Manchester City,Brighton & Hove Albion,0,1,0
+401879247,2026-10-31,2026,388,366,COV,SUN,Coventry City,Sunderland,3,1,0
+401879248,2026-10-31,2026,363,360,CHE,MAN,Chelsea,Manchester United,2,0,0
+401879249,2026-10-31,2026,337,393,BRE,NFO,Brentford,Nottingham Forest,2,0,0
+401879250,2026-10-31,2026,362,370,AVL,FUL,Aston Villa,Fulham,1,1,0
+401879251,2026-10-31,2026,349,357,BOU,LEE,AFC Bournemouth,Leeds United,2,0,0
+401879246,2026-11-01,2026,364,359,LIV,ARS,Liverpool,Arsenal,0,1,0
+401878762,2026-11-02,2026,361,368,NEW,EVE,Newcastle United,Everton,0,1,0
+401879242,2026-11-06,2026,368,388,EVE,COV,Everton,Coventry City,3,1,0
+401878757,2026-11-07,2026,393,382,NFO,MNC,Nottingham Forest,Manchester City,3,1,0
+401878758,2026-11-07,2026,357,367,LEE,TOT,Leeds United,Tottenham Hotspur,1,0,0
+401878760,2026-11-07,2026,359,306,ARS,HUL,Arsenal,Hull City,1,0,0
+401879241,2026-11-07,2026,370,361,FUL,NEW,Fulham,Newcastle United,1,1,0
+401878759,2026-11-08,2026,373,349,IPS,BOU,Ipswich Town,AFC Bournemouth,1,2,0
+401879239,2026-11-08,2026,366,363,SUN,CHE,Sunderland,Chelsea,1,0,0
+401879240,2026-11-08,2026,360,362,MAN,AVL,Manchester United,Aston Villa,4,4,0
+401879243,2026-11-08,2026,384,364,CRY,LIV,Crystal Palace,Liverpool,1,3,0
+401879244,2026-11-08,2026,331,337,BHA,BRE,Brighton & Hove Albion,Brentford,2,0,0
+401878754,2026-11-21,2026,367,373,TOT,IPS,Tottenham Hotspur,Ipswich Town,2,0,0
+401878756,2026-11-21,2026,362,366,AVL,SUN,Aston Villa,Sunderland,0,0,0
+401879232,2026-11-21,2026,361,359,NEW,ARS,Newcastle United,Arsenal,2,2,0
+401879233,2026-11-21,2026,382,370,MNC,FUL,Manchester City,Fulham,1,1,0
+401879235,2026-11-21,2026,388,384,COV,CRY,Coventry City,Crystal Palace,3,2,0
+401879236,2026-11-21,2026,363,357,CHE,LEE,Chelsea,Leeds United,1,4,0
+401879238,2026-11-21,2026,349,393,BOU,NFO,AFC Bournemouth,Nottingham Forest,2,0,0
+401878755,2026-11-22,2026,364,360,LIV,MAN,Liverpool,Manchester United,4,0,0
+401879234,2026-11-22,2026,306,331,HUL,BHA,Hull City,Brighton & Hove Albion,2,0,0
+401879237,2026-11-23,2026,337,368,BRE,EVE,Brentford,Everton,4,0,0
+401879225,2026-11-27,2026,393,363,NFO,CHE,Nottingham Forest,Chelsea,3,2,0
+401878752,2026-11-28,2026,373,362,IPS,AVL,Ipswich Town,Aston Villa,2,2,0
+401879226,2026-11-28,2026,360,337,MAN,BRE,Manchester United,Brentford,0,4,0
+401879227,2026-11-28,2026,357,388,LEE,COV,Leeds United,Coventry City,3,0,0
+401878753,2026-11-29,2026,359,382,ARS,MNC,Arsenal,Manchester City,2,2,0
+401879224,2026-11-29,2026,366,367,SUN,TOT,Sunderland,Tottenham Hotspur,0,2,0
+401879228,2026-11-29,2026,370,349,FUL,BOU,Fulham,AFC Bournemouth,1,2,0
+401879229,2026-11-29,2026,368,364,EVE,LIV,Everton,Liverpool,1,1,0
+401879230,2026-11-29,2026,384,306,CRY,HUL,Crystal Palace,Hull City,2,3,0
+401879231,2026-11-29,2026,331,361,BHA,NEW,Brighton & Hove Albion,Newcastle United,0,1,0
+401879221,2026-12-01,2026,388,373,COV,IPS,Coventry City,Ipswich Town,2,0,0
+401878750,2026-12-02,2026,337,359,BRE,ARS,Brentford,Arsenal,1,1,0
+401878751,2026-12-02,2026,362,368,AVL,EVE,Aston Villa,Everton,2,1,0
+401879217,2026-12-02,2026,361,360,NEW,MAN,Newcastle United,Manchester United,2,1,0
+401879218,2026-12-02,2026,382,357,MNC,LEE,Manchester City,Leeds United,2,0,0
+401879219,2026-12-02,2026,364,366,LIV,SUN,Liverpool,Sunderland,2,1,0
+401879220,2026-12-02,2026,306,393,HUL,NFO,Hull City,Nottingham Forest,1,1,0
+401879222,2026-12-02,2026,363,384,CHE,CRY,Chelsea,Crystal Palace,2,1,0
+401879223,2026-12-02,2026,349,331,BOU,BHA,AFC Bournemouth,Brighton & Hove Albion,0,0,0
+401878749,2026-12-03,2026,367,370,TOT,FUL,Tottenham Hotspur,Fulham,1,1,0
+401878747,2026-12-05,2026,393,331,NFO,BHA,Nottingham Forest,Brighton & Hove Albion,0,0,0
+401879210,2026-12-05,2026,360,388,MAN,COV,Manchester United,Coventry City,3,1,0
+401879211,2026-12-05,2026,357,373,LEE,IPS,Leeds United,Ipswich Town,2,1,0
+401879213,2026-12-05,2026,363,364,CHE,LIV,Chelsea,Liverpool,3,0,0
+401879214,2026-12-05,2026,337,382,BRE,MNC,Brentford,Manchester City,1,1,0
+401879215,2026-12-05,2026,362,384,AVL,CRY,Aston Villa,Crystal Palace,3,3,0
+401879216,2026-12-05,2026,349,306,BOU,HUL,AFC Bournemouth,Hull City,0,2,0
+401878748,2026-12-06,2026,361,366,NEW,SUN,Newcastle United,Sunderland,0,1,0
+401879209,2026-12-06,2026,367,359,TOT,ARS,Tottenham Hotspur,Arsenal,1,1,0
+401879212,2026-12-06,2026,368,370,EVE,FUL,Everton,Fulham,2,2,0
+401878742,2026-12-12,2026,382,363,MNC,CHE,Manchester City,Chelsea,3,3,0
+401878743,2026-12-12,2026,364,357,LIV,LEE,Liverpool,Leeds United,0,0,0
+401878744,2026-12-12,2026,373,361,IPS,NEW,Ipswich Town,Newcastle United,0,3,0
+401879206,2026-12-12,2026,370,337,FUL,BRE,Fulham,Brentford,0,2,0
+401878741,2026-12-13,2026,366,393,SUN,NFO,Sunderland,Nottingham Forest,2,2,0
+401878745,2026-12-13,2026,331,368,BHA,EVE,Brighton & Hove Albion,Everton,2,1,0
+401878746,2026-12-13,2026,359,349,ARS,BOU,Arsenal,AFC Bournemouth,4,1,0
+401879207,2026-12-13,2026,384,360,CRY,MAN,Crystal Palace,Manchester United,2,1,0
+401879208,2026-12-13,2026,388,362,COV,AVL,Coventry City,Aston Villa,0,6,0
+401879205,2026-12-14,2026,306,367,HUL,TOT,Hull City,Tottenham Hotspur,2,0,0

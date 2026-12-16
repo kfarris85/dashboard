@@ -1,0 +1,42 @@
+{
+ "league": "MLS",
+ "built": "2026-12-16T08:19:49-06:00",
+ "params": {
+  "half_life": 120,
+  "ridge": 5.0,
+  "tuned_on": 2024
+ },
+ "how": "Walk-forward: each week is predicted by a model fit only on matches before that week. Market = Pinnacle closing odds (football-data.co.uk), vig removed. Log loss over home/draw/away (lower = better); uniform guess = 1.0986.",
+ "seasons": {
+  "2025": {
+   "matches": 540,
+   "log_loss_model": 1.0423,
+   "accuracy_model": 49.1,
+   "pick_hit_pct": 49.1,
+   "draws_pct": 25.0,
+   "market_matched": 506,
+   "log_loss_model_same": 1.0447,
+   "log_loss_market": 1.0272,
+   "best_blend": {
+    "log_loss": 1.0272,
+    "weight_on_model": 0.0
+   },
+   "accuracy_market": 49.6
+  },
+  "2026": {
+   "matches": 538,
+   "log_loss_model": 1.0389,
+   "accuracy_model": 49.1,
+   "pick_hit_pct": 49.1,
+   "draws_pct": 24.5,
+   "market_matched": 503,
+   "log_loss_model_same": 1.0348,
+   "log_loss_market": 1.0122,
+   "best_blend": {
+    "log_loss": 1.0122,
+    "weight_on_model": 0.0
+   },
+   "accuracy_market": 50.7
+  }
+ }
+}

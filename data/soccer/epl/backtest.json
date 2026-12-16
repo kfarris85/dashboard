@@ -1,0 +1,42 @@
+{
+ "league": "Premier League",
+ "built": "2026-12-16T08:18:47-06:00",
+ "params": {
+  "half_life": 365,
+  "ridge": 0.5,
+  "tuned_on": 2024
+ },
+ "how": "Walk-forward: each week is predicted by a model fit only on matches before that week. Market = Pinnacle closing odds (football-data.co.uk), vig removed. Log loss over home/draw/away (lower = better); uniform guess = 1.0986.",
+ "seasons": {
+  "2025": {
+   "matches": 377,
+   "log_loss_model": 1.0321,
+   "accuracy_model": 47.2,
+   "pick_hit_pct": 47.2,
+   "draws_pct": 27.6,
+   "market_matched": 377,
+   "log_loss_model_same": 1.0321,
+   "log_loss_market": 1.0153,
+   "best_blend": {
+    "log_loss": 1.0153,
+    "weight_on_model": 0.0
+   },
+   "accuracy_market": 48.5
+  },
+  "2026": {
+   "matches": 148,
+   "log_loss_model": 1.0297,
+   "accuracy_model": 48.6,
+   "pick_hit_pct": 48.6,
+   "draws_pct": 30.4,
+   "market_matched": 148,
+   "log_loss_model_same": 1.0297,
+   "log_loss_market": 1.0394,
+   "best_blend": {
+    "log_loss": 1.0245,
+    "weight_on_model": 0.5
+   },
+   "accuracy_market": 46.6
+  }
+ }
+}

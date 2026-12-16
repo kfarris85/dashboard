@@ -1,0 +1,277 @@
+{
+"sheet": "Premier League model (GitHub)",
+"url": "",
+"updated": "2026-12-16T08:19:48-06:00",
+"games": [
+{
+"id": "401878740",
+"date": "2026-12-19",
+"away": "COV",
+"home": "BOU",
+"pick": "BOU",
+"win": 71.8,
+"draw": 17.1,
+"probs": [
+11.0,
+17.1,
+71.8
+],
+"conf": "Strong",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+0.98,
+2.62
+],
+"fTotal": 3.6,
+"total": 3.5,
+"lean": "Over",
+"why": "power #23 COV vs #9 BOU; expected goals 1.0–2.6; draw 17%; home field"
+},
+{
+"id": "401879199",
+"date": "2026-12-19",
+"away": "HUL",
+"home": "MNC",
+"pick": "MNC",
+"win": 46.2,
+"draw": 29.1,
+"probs": [
+24.7,
+29.1,
+46.2
+],
+"conf": "Lean",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+0.99,
+1.44
+],
+"fTotal": 2.4,
+"total": 3.5,
+"lean": "Under",
+"why": "power #3 HUL vs #2 MNC; expected goals 1.0–1.4; draw 29%; home field"
+},
+{
+"id": "401879200",
+"date": "2026-12-19",
+"away": "TOT",
+"home": "LIV",
+"pick": "LIV",
+"win": 57.4,
+"draw": 24.2,
+"probs": [
+18.5,
+24.2,
+57.4
+],
+"conf": "Lean",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.0,
+1.9
+],
+"fTotal": 2.9,
+"total": 2.5,
+"lean": "Over",
+"why": "power #16 TOT vs #5 LIV; expected goals 1.0–1.9; draw 24%; home field"
+},
+{
+"id": "401879201",
+"date": "2026-12-19",
+"away": "FUL",
+"home": "LEE",
+"pick": "LEE",
+"win": 45.7,
+"draw": 30.7,
+"probs": [
+23.6,
+30.7,
+45.7
+],
+"conf": "Lean",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+0.88,
+1.33
+],
+"fTotal": 2.2,
+"total": 2.5,
+"lean": "Under",
+"why": "power #15 FUL vs #10 LEE; expected goals 0.9–1.3; draw 31%; home field"
+},
+{
+"id": "401879203",
+"date": "2026-12-19",
+"away": "NEW",
+"home": "BRE",
+"pick": "BRE",
+"win": 50.9,
+"draw": 25.2,
+"probs": [
+23.9,
+25.2,
+50.9
+],
+"conf": "Lean",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.19,
+1.81
+],
+"fTotal": 3.0,
+"total": 2.5,
+"lean": "Over",
+"why": "power #11 NEW vs #6 BRE; expected goals 1.2–1.8; draw 25%; home field"
+},
+{
+"id": "401878738",
+"date": "2026-12-20",
+"away": "CRY",
+"home": "SUN",
+"pick": "SUN",
+"win": 41.1,
+"draw": 29.9,
+"probs": [
+28.9,
+29.9,
+41.1
+],
+"conf": "Toss-up",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.08,
+1.33
+],
+"fTotal": 2.4,
+"total": 2.5,
+"lean": "Under",
+"why": "power #19 CRY vs #17 SUN; expected goals 1.1–1.3; draw 30%; home field"
+},
+{
+"id": "401878739",
+"date": "2026-12-20",
+"away": "IPS",
+"home": "BHA",
+"pick": "BHA",
+"win": 75.9,
+"draw": 15.9,
+"probs": [
+8.2,
+15.9,
+75.9
+],
+"conf": "Strong",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+0.8,
+2.64
+],
+"fTotal": 3.4,
+"total": 3.5,
+"lean": "Under",
+"why": "power #22 IPS vs #4 BHA; expected goals 0.8–2.6; draw 16%; home field"
+},
+{
+"id": "401879198",
+"date": "2026-12-20",
+"away": "EVE",
+"home": "NFO",
+"pick": "NFO",
+"win": 42.4,
+"draw": 30.7,
+"probs": [
+26.9,
+30.7,
+42.4
+],
+"conf": "Toss-up",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+0.98,
+1.29
+],
+"fTotal": 2.3,
+"total": 2.5,
+"lean": "Under",
+"why": "power #14 EVE vs #12 NFO; expected goals 1.0–1.3; draw 31%; home field"
+},
+{
+"id": "401879204",
+"date": "2026-12-20",
+"away": "MAN",
+"home": "ARS",
+"pick": "ARS",
+"win": 68.7,
+"draw": 20.2,
+"probs": [
+11.1,
+20.2,
+68.7
+],
+"conf": "Strong",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+0.78,
+2.18
+],
+"fTotal": 3.0,
+"total": 3.5,
+"lean": "Under",
+"why": "power #13 MAN vs #1 ARS; expected goals 0.8–2.2; draw 20%; home field"
+},
+{
+"id": "401879202",
+"date": "2026-12-21",
+"away": "AVL",
+"home": "CHE",
+"pick": "CHE",
+"win": 44.8,
+"draw": 24.2,
+"probs": [
+31.0,
+24.2,
+44.8
+],
+"conf": "Toss-up",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.54,
+1.87
+],
+"fTotal": 3.4,
+"total": 3.5,
+"lean": "Under",
+"why": "power #8 AVL vs #7 CHE; expected goals 1.5–1.9; draw 24%; home field"
+}
+]
+}
