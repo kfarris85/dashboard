@@ -61,7 +61,7 @@ def jget(url):
     return json.loads(get(url + ("&" if "?" in url else "?") + "t=" + str(int(time.time()))))
 
 
-GCD, SBD = GC.split("?")[0] + "data/", SB.split("?")[0] + "data/"
+GCD, SBD = GC.split("?")[0].rsplit("/", 1)[0] + "/data/", SB.split("?")[0].rsplit("/", 1)[0] + "/data/"   # works for .../dashboard/ and .../dashboard/next.html
 try:   # job status file: written every 15 min by Live Lines; stale = the Clock or Live Lines is down
     a = age_h(jget(GCD + "gh_status.json").get("updated"))
     check(a is not None and a <= 1, f"data/gh_status.json updated {('%.1f h ago' % a) if a is not None else 'unknown'} (limit 1 h)")

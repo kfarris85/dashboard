@@ -7,6 +7,11 @@ on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
     # clock: '13 2 * * *'    # 8:13 PM CT, when most games are live
   workflow_dispatch:
+    inputs:
+      gc_url:
+        description: 'Game Center page to test (default: the live site). Used to test a new build at another address first.'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency: { group: page-test, cancel-in-progress: true }
@@ -21,9 +26,11 @@ jobs:
       - name: Install headless browser
         run: pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
       - name: Test the live pages
-        run: python3 scripts/page_test.py
+        env:
+          GC_URL: ${{ github.event.inputs.gc_url }}
+        run: python3 scripts/page_test.py $GC_URL
       - name: Phone alert if a check failed
-        if: failure()
+        if: failure() && github.event.inputs.gc_url == ''   # no phone alert when testing a new build at another address
         run: |
           curl -s -m 20 -H "Title: Dashboard page test failed" -H "Priority: high" -H "Tags: warning" \
             -d "A page check failed. Open the run for which one: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
