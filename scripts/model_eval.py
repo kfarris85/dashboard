@@ -59,6 +59,56 @@ def brier(ps, ys):
     return sum((p - y) ** 2 for p, y in zip(ps, ys)) / len(ys)
 
 
+# ---- Dec 16 2026: self-correcting win % ----
+# Once a league has CAL_MIN graded picks, the model's own win % is re-scaled so it says what it actually wins:
+# logit(p_cal) = b * logit(p). One number per league; b < 1 pulls an overconfident model toward 50%, b > 1 pushes an
+# underconfident one out. It never flips a pick (b stays positive). It's only switched on if it beats the raw % on the
+# newest 30% of picks when fit on the older 70% (so it isn't graded on the games it learned from), then refit on all.
+CAL_MIN, CAL_LO, CAL_HI = 300, 0.5, 1.2
+
+
+def temper(p, b):
+    return 1 / (1 + math.exp(-b * logit(p)))
+
+
+def fit_temp(X):
+    ys = [x['y'] for x in X]
+    best = None
+    for k in range(int(CAL_LO * 200), int(CAL_HI * 200) + 1):
+        b = k / 200
+        v = loss([temper(x['pm'], b) for x in X], ys)
+        if best is None or v < best[1]:
+            best = (b, v)
+    return best[0]
+
+
+def calibrate(X):
+    X = sorted(X, key=lambda x: x['date'])
+    out = {'n': len(X), 'min_n': CAL_MIN, 'b': 1.0, 'applied': False}
+    bands = []
+    for lo, hi in ((0.5, 0.6), (0.6, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1.01)):
+        B = [x for x in X if lo <= max(x['pm'], 1 - x['pm']) < hi]
+        if B:
+            bands.append({'band': f'{int(lo * 100)}-{min(int(hi * 100), 100)}', 'n': len(B),
+                          'said': round(100 * sum(max(x['pm'], 1 - x['pm']) for x in B) / len(B), 1),
+                          'won': round(100 * sum((x['y'] == 1) == (x['pm'] >= 0.5) for x in B) / len(B), 1)})
+    out['bands'] = bands
+    if len(X) < CAL_MIN:
+        out['why'] = f'needs {CAL_MIN} graded picks, has {len(X)}'
+        return out
+    cut = int(len(X) * 0.7)
+    tr, te = X[:cut], X[cut:]
+    bt = fit_temp(tr)
+    ys = [x['y'] for x in te]
+    raw, cal = loss([x['pm'] for x in te], ys), loss([temper(x['pm'], bt) for x in te], ys)
+    out.update(holdout_n=len(te), holdout_b=bt, holdout_ll_raw=round(raw, 4), holdout_ll_cal=round(cal, 4))
+    if cal < raw - 1e-4:
+        out.update(b=fit_temp(X), applied=True, why='beats the raw % on the newest 30% of picks')
+    else:
+        out['why'] = 'the raw % already did as well on the newest 30% of picks'
+    return out
+
+
 def blend(X):
     """Weight on the model in logit space that predicts best: p = s((1-w) logit(market) + w logit(model))."""
     best = None
@@ -168,6 +218,11 @@ for lg in LGS:
          'acc_market': round(100 * sum((x['pv'] >= 0.5) == (x['y'] == 1) for x in X) / len(X), 1),
          'logloss_model': round(loss([x['pm'] for x in X], ys), 4), 'logloss_market': round(loss([x['pv'] for x in X], ys), 4),
          'brier_model': round(brier([x['pm'] for x in X], ys), 4), 'brier_market': round(brier([x['pv'] for x in X], ys), 4)}
+    e['cal'] = calibrate(X)
+    if e['cal']['applied']:   # the blend with the market is fit on the corrected % the dashboard will use
+        b = e['cal']['b']
+        X = [dict(x, pm=temper(x['pm'], b)) for x in X]
+        e['logloss_model_cal'] = round(loss([x['pm'] for x in X], ys), 4)
     w = blend(X)
     ws = sorted(blend([RNG.choice(X) for _ in X]) for _ in range(120)) if len(X) >= 40 else []
     e['blend_w'] = w

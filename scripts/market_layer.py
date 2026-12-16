@@ -90,9 +90,18 @@ def apply(lg, games, ev):
     E = (ev.get('leagues') or {}).get(lg, {})
     w = float(E.get('w_use') or 0.0)
     rule = (ev.get('rules') or {}).get(lg)
+    cal = E.get('cal') or {}
+    b = float(cal.get('b') or 1.0) if cal.get('applied') else None
     for g in games:
         if 'pm' not in g:
             g['pm'] = g.get('win')
+        # Dec 16 2026: the model's own % corrected by its track record (model_eval 'cal'); the raw % stays in pmRaw
+        if b and 'pmRaw' not in g and _num(g.get('pm')) is not None and 0 < _num(g['pm']) < 100:
+            raw = _num(g['pm'])
+            g['pmRaw'] = raw
+            g['pm'] = round(100 / (1 + math.exp(-b * math.log(raw / (100 - raw)))), 1)
+            if _num(g.get('vegas')) is None:
+                g['win'] = g['pm']
         if 'bestOld' not in g:
             g['bestOld'] = bool(g.get('best'))
         v = _num(g.get('vegas'))

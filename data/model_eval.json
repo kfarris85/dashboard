@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:07:38-06:00",
+ "updated": "2026-12-16T08:10:54-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model 55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.",
  "leagues": {
@@ -11,6 +11,39 @@
    "logloss_market": 0.578,
    "brier_model": 0.2078,
    "brier_market": 0.1972,
+   "cal": {
+    "n": 100,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 39,
+      "said": 54.7,
+      "won": 69.2
+     },
+     {
+      "band": "60-70",
+      "n": 40,
+      "said": 64.0,
+      "won": 72.5
+     },
+     {
+      "band": "70-80",
+      "n": 14,
+      "said": 73.5,
+      "won": 64.3
+     },
+     {
+      "band": "80-90",
+      "n": 7,
+      "said": 84.1,
+      "won": 100.0
+     }
+    ],
+    "why": "needs 300 graded picks, has 100"
+   },
    "blend_w": 0.0,
    "blend_ci90": [
     -0.5,
@@ -72,6 +105,45 @@
    "logloss_market": 0.5105,
    "brier_model": 0.1744,
    "brier_market": 0.171,
+   "cal": {
+    "n": 135,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 24,
+      "said": 55.5,
+      "won": 58.3
+     },
+     {
+      "band": "60-70",
+      "n": 22,
+      "said": 64.4,
+      "won": 68.2
+     },
+     {
+      "band": "70-80",
+      "n": 33,
+      "said": 75.4,
+      "won": 72.7
+     },
+     {
+      "band": "80-90",
+      "n": 35,
+      "said": 85.6,
+      "won": 80.0
+     },
+     {
+      "band": "90-100",
+      "n": 21,
+      "said": 95.0,
+      "won": 95.2
+     }
+    ],
+    "why": "needs 300 graded picks, has 135"
+   },
    "blend_w": 0.05,
    "blend_ci90": [
     -0.5,
@@ -146,6 +218,49 @@
    "logloss_market": 0.5971,
    "brier_model": 0.2133,
    "brier_market": 0.2059,
+   "cal": {
+    "n": 359,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 105,
+      "said": 54.6,
+      "won": 52.4
+     },
+     {
+      "band": "60-70",
+      "n": 112,
+      "said": 64.3,
+      "won": 66.1
+     },
+     {
+      "band": "70-80",
+      "n": 90,
+      "said": 74.2,
+      "won": 70.0
+     },
+     {
+      "band": "80-90",
+      "n": 47,
+      "said": 83.8,
+      "won": 83.0
+     },
+     {
+      "band": "90-100",
+      "n": 5,
+      "said": 91.2,
+      "won": 100.0
+     }
+    ],
+    "holdout_n": 108,
+    "holdout_b": 1.105,
+    "holdout_ll_raw": 0.6682,
+    "holdout_ll_cal": 0.6745,
+    "why": "the raw % already did as well on the newest 30% of picks"
+   },
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
@@ -334,6 +449,49 @@
    "logloss_market": 0.4751,
    "brier_model": 0.1708,
    "brier_market": 0.1628,
+   "cal": {
+    "n": 1518,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 371,
+      "said": 55.2,
+      "won": 53.9
+     },
+     {
+      "band": "60-70",
+      "n": 293,
+      "said": 64.8,
+      "won": 64.8
+     },
+     {
+      "band": "70-80",
+      "n": 289,
+      "said": 74.8,
+      "won": 69.6
+     },
+     {
+      "band": "80-90",
+      "n": 240,
+      "said": 84.8,
+      "won": 84.2
+     },
+     {
+      "band": "90-100",
+      "n": 325,
+      "said": 95.7,
+      "won": 97.5
+     }
+    ],
+    "holdout_n": 456,
+    "holdout_b": 1.01,
+    "holdout_ll_raw": 0.507,
+    "holdout_ll_cal": 0.5071,
+    "why": "the raw % already did as well on the newest 30% of picks"
+   },
    "blend_w": -0.1,
    "blend_ci90": [
     -0.35,
@@ -532,6 +690,27 @@
    "logloss_market": 0.6425,
    "brier_model": 0.2044,
    "brier_market": 0.2254,
+   "cal": {
+    "n": 4,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 3,
+      "said": 53.3,
+      "won": 66.7
+     },
+     {
+      "band": "60-70",
+      "n": 1,
+      "said": 64.8,
+      "won": 100.0
+     }
+    ],
+    "why": "needs 300 graded picks, has 4"
+   },
    "blend_w": 1.0,
    "blend_ci90": null,
    "w_use": 0.013,
@@ -572,6 +751,33 @@
    "logloss_market": 0.6101,
    "brier_model": 0.221,
    "brier_market": 0.2103,
+   "cal": {
+    "n": 136,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 76,
+      "said": 54.5,
+      "won": 65.8
+     },
+     {
+      "band": "60-70",
+      "n": 50,
+      "said": 62.9,
+      "won": 72.0
+     },
+     {
+      "band": "70-80",
+      "n": 10,
+      "said": 75.0,
+      "won": 80.0
+     }
+    ],
+    "why": "needs 300 graded picks, has 136"
+   },
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
@@ -613,6 +819,39 @@
    "logloss_market": 0.757,
    "brier_model": 0.298,
    "brier_market": 0.28,
+   "cal": {
+    "n": 18,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 6,
+      "said": 53.9,
+      "won": 50.0
+     },
+     {
+      "band": "60-70",
+      "n": 8,
+      "said": 65.1,
+      "won": 37.5
+     },
+     {
+      "band": "70-80",
+      "n": 3,
+      "said": 76.4,
+      "won": 33.3
+     },
+     {
+      "band": "80-90",
+      "n": 1,
+      "said": 80.0,
+      "won": 100.0
+     }
+    ],
+    "why": "needs 300 graded picks, has 18"
+   },
    "blend_w": 0.1,
    "blend_ci90": null,
    "w_use": 0.006,

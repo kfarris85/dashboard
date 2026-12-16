@@ -803,7 +803,7 @@ function modelHTML(g,p){
   const rows=[];
   // Dec 12 2026: the % is the market's no-vig % nudged by the model (the market has been the better forecaster in
   // every league); the model's own % sits next to it.
-  rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.pm!=null&&Math.abs(+p.pm-+p.win)>=0.5?` <span class="muted">· model ${Math.round(+p.pm)}%</span>`:''}${p.conf?` <span class="muted">· ${esc(p.conf)}</span>`:''}`,res(r.su)]);
+  rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.pm!=null&&Math.abs(+p.pm-+p.win)>=0.5?` <span class="muted">· model ${Math.round(+p.pm)}%</span>`:''}${p.pmRaw!=null&&Math.abs(+p.pmRaw-+p.pm)>=0.5?` <span class="muted" title="Corrected by the model's own track record (Dec 16 self-check)">(raw ${Math.round(+p.pmRaw)}%)</span>`:''}${p.conf?` <span class="muted">· ${esc(p.conf)}</span>`:''}`,res(r.su)]);
   if(p.best&&p.value) rows.push(['\u2605 Value',`<b>${esc(p.value.side)}</b> <span class="muted">· model ${p.value.gap} pts off the line${p.value.status==='proven'?'':' · rule still testing'}</span>`,res(r.ats)]);
   rows.push(...priceRows(g,p,S.league));   // Dec 12 2026: good-down-to numbers, fair price, stake
   // Spread & total moved to Details (Dec 2026): ~48-50% ATS and no totals edge in every backtest, so they are info only.
@@ -5381,7 +5381,7 @@ function boOpps(){
     const m=pbMarket(g), price=side==='home'?m.mlHome:m.mlAway, other=side==='home'?m.mlAway:m.mlHome; if(price==null) continue;
     if(price>1000||price<-2000) continue;   // a bad or extreme line: nothing to learn from history there
     const q1=amToProb(price), q2=amToProb(other), nv=q1!=null&&q2!=null?q1/(q1+q2):q1; if(nv==null) continue;
-    const w=+(p.pm!=null?p.pm:p.win), v=p.vegas==null||p.vegas===''?null:+p.vegas, Hh=boHist(lg,w,v); if(!Hh) return null;   // history not loaded yet
+    const w=+(p.pmRaw!=null?p.pmRaw:p.pm!=null?p.pm:p.win), v=p.vegas==null||p.vegas===''?null:+p.vegas, Hh=boHist(lg,w,v);   // history holds raw model % if(!Hh) return null;   // history not loaded yet
     // history-adjusted chance: start from the market's no-vig chance and add only the share of the model's disagreement
     // that has actually shown up in this league's results (boFit). Raw model %s ran 10-19 pts hot when they disagreed with Vegas.
     const F=boFit(lg), hr=Hh.at.n?Hh.at.w/Hh.at.n:null;
@@ -5426,6 +5426,9 @@ function oppIntro(){
   return `<p class="sub" style="margin:0 0 8px">Today’s moneyline picks (next ${BO_HOURS} h), ranked by expected return at the real price. The chance used starts from the market’s no-vig number and adds only as much of the model’s disagreement as has actually shown up in its graded picks. When the model and Vegas disagree, Vegas has been closer:</p>${t}
     <p class="lc-note" style="margin:6px 0 0">Vegas % is the no-vig chance where a moneyline exists. College hoops games mostly have only a spread, so their Vegas % is converted from the spread; over ${I?I.rows.filter(x=>x.lg==='cbb'&&x.v!=null).length.toLocaleString():'—'} graded college picks it ran about ${(()=>{ const r=I?I.rows.filter(x=>x.lg==='cbb'&&x.v!=null):[]; return r.length?(r.reduce((a,x)=>a+x.v,0)/r.length-100*r.filter(x=>x.ok).length/r.length).toFixed(1):'—'; })()} pts above results.${(()=>{ const r=I?I.rows.filter(x=>x.v!=null):[]; if(!r.length) return ''; const br=f=>r.reduce((a,x)=>a+(f(x)-(x.ok?1:0))**2,0)/r.length;
       return ` Accuracy over all ${r.length.toLocaleString()} graded picks with a Vegas number (Brier score, lower = better): model ${br(x=>x.w/100).toFixed(3)}, Vegas ${br(x=>x.v/100).toFixed(3)}, half-and-half ${br(x=>(x.w+x.v)/200).toFixed(3)}.`; })()}</p>
+    ${(()=>{ const L=(S.evalJson&&S.evalJson.leagues)||{}, NM={nfl:'NFL',cfb:'College FB',nba:'NBA',cbb:'College hoops',nhl:'NHL',ufc:'UFC',mlb:'MLB'};
+      const it=Object.keys(NM).filter(k=>L[k]&&L[k].cal).map(k=>{ const c=L[k].cal; return c.applied?`${NM[k]}: corrected (×${c.b.toFixed(2)})`:c.n>=c.min_n?`${NM[k]}: checked, already accurate`:`${NM[k]}: ${c.n}/${c.min_n}`; });
+      return it.length?`<p class="lc-note" style="margin:6px 0 0"><b>Win % self-check</b> (Dec 16): once a model has ${(Object.values(L).find(x=>x.cal)||{cal:{min_n:300}}).cal.min_n} graded picks, its win % is rescaled to match what it actually wins, but only if that beats the raw % on its newest 30% of picks. It never changes who the model picks. ${it.join(' · ')}.</p>`:''; })()}
     <p class="sub" style="margin:8px 0 0">So most days nothing clears the bar here. That’s the honest answer, and it updates by itself as more picks are graded. The rules that <i>have</i> beaten the line are in ★ Value picks and Today’s plays. Spreads and totals left out (near break-even). Statistical output, not betting advice.</p>`; }
 /* situations (scripts/situations.py, every publish): proven spots tag today's picks; the rest is shown as tested */
 S.sit=null;
