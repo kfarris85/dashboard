@@ -160,13 +160,24 @@ with sync_playwright() as p:
                     first.locator("[data-more]").first.click()
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
-    for view, name in (("hist", "Track record"), ("ufc", "UFC"), ("parlay", "Parlay builder")):
+    for view, name in (("hist", "Track record"), ("ufc", "UFC"), ("parlay", "Parlay builder"), ("arena", "Arena")):
         errs.clear()
         pg.evaluate("()=>{ const b=document.querySelector('.brand h1'); if(b) b.click(); }")
         pg.wait_for_timeout(800)
         open_view(view)
         pg.wait_for_timeout(7000)
         check(not errs, f"{name} loads without errors" + (f": {errs[0]}" if errs else ""))
+        if view == "arena":   # Dec 15 2026: the Arena draws its own page; check it rendered, and open each game it lists
+            check(pg.locator(".ar-wrap").count() > 0, "Arena shows its page")
+            tabs = pg.locator(".ar-wrap [data-arsel]")
+            for i in range(min(tabs.count(), 4)):
+                errs.clear()
+                try:
+                    tabs.nth(i).click(timeout=3000)
+                except Exception:
+                    continue
+                pg.wait_for_timeout(2500)
+                check(not errs, f"Arena game {i + 1} opens without errors" + (f": {errs[0]}" if errs else ""))
     pg.close()
 
     # --- Streak Board ---

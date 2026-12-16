@@ -1,0 +1,46 @@
+name: Deploy site
+# Dec 15 2026: the site is published by this workflow instead of GitHub's "deploy from a branch" build, which has a
+# soft limit of 10 builds an hour (it went over during busy hours and cancelled builds). Started by:
+#   - any push made by a person (Claude sessions, the GitHub website)
+#   - the Dashboard Clock every 2 min when main has a commit the site doesn't have yet. Bot pushes made with the
+#     job token don't start push workflows, and this also batches several data commits into one deploy.
+# It only deploys once Settings -> Pages -> Source is "GitHub Actions"; until then it checks and stops.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true   # the newest run includes everything older runs would have deployed
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - name: Is Pages set to GitHub Actions?
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bt=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo unknown)
+          echo "Pages build type: $bt"
+          echo "bt=$bt" >> "$GITHUB_OUTPUT"
+          if [ "$bt" != "workflow" ]; then echo "::notice::Pages still deploys from the branch; nothing to do until Source is switched to GitHub Actions."; fi
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.bt == 'workflow'
+      - uses: actions/configure-pages@v5
+        if: steps.mode.outputs.bt == 'workflow'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.bt == 'workflow'
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        id: dep
+        if: steps.mode.outputs.bt == 'workflow'

@@ -119,6 +119,26 @@ def heartbeat(now):
             alert("live", "Live Lines hasn't started in 45+ min",
                   f"Last run started {int((now - r['created']).total_seconds() // 60)} min ago. Lines, injuries and the job status file are going stale.")
 
+# ---- site deploy (Dec 15 2026) ----
+# The site is published by pages.yml. Bot pushes don't start it (pushes made with the job token never start push
+# workflows), so every 2 min the Clock checks whether main has a commit the site doesn't have and starts one deploy.
+# Several data commits in those 2 min go out together. Dashboard repo only.
+deployed = {"sha": None}
+
+def deploy_check(now):
+    r = subprocess.run(["gh", "api", f"repos/{REPO}/commits/main", "-q", ".sha"], capture_output=True, text=True)
+    sha = r.stdout.strip()
+    if r.returncode != 0 or not sha or sha == deployed["sha"]:
+        return
+    if deployed["sha"] is None:   # first look this Clock run: did the last deploy already build this commit?
+        q = subprocess.run(["gh", "api", f"repos/{REPO}/actions/workflows/pages.yml/runs?per_page=1",
+                            "-q", ".workflow_runs[0].head_sha"], capture_output=True, text=True)
+        if q.stdout.strip() == sha:
+            deployed["sha"] = sha
+            return
+    if dispatch("pages.yml", [], now):
+        deployed["sha"] = sha
+
 def main():
     start = dt.datetime.fromisoformat(DRY).replace(tzinfo=dt.timezone.utc) if DRY else dt.datetime.now(dt.timezone.utc)
     end = start + dt.timedelta(minutes=MINUTES); fired = set(); fails = 0
@@ -146,6 +166,11 @@ def main():
                     fired.add(k)
                     if not dispatch(wf, extra, slot): fails += 1
             last = slot; slot += dt.timedelta(minutes=1)
+        if not DRY and REPO == "kfarris85/dashboard" and now_slot.minute % 2 == 0:
+            try:
+                deploy_check(now_slot)
+            except Exception as e:   # a deploy check must never stop the Clock
+                print(f"deploy check failed: {e}", flush=True)
         if not DRY and now_slot.minute in (12, 42):
             try:
                 heartbeat(now_slot)
