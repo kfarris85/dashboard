@@ -1,6 +1,7 @@
 {
  "date": "2026-12-16",
  "seen": {
+  "BOS|Paul George": "Out",
   "BOS|Derrick White": "Out",
   "BKN|Moritz Wagner": "Out",
   "BKN|Nolan Traore": "Out",
@@ -18,9 +19,8 @@
   "DET|Javonte Green": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
-  "GS|De'Anthony Melton": "Day-To-Day",
+  "GS|De'Anthony Melton": "Out",
   "GS|Stephen Curry": "Out",
-  "GS|Draymond Green": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
@@ -194,7 +194,8 @@
   "DAL|Tobi Lawal": "6",
   "MEM|Quinten Post": "29",
   "PHI|Dean Wade": "20",
-  "GS|De'Anthony Melton": "9"
+  "GS|De'Anthony Melton": "9",
+  "BOS|Paul George": "2"
  },
  "last_trigger": 1797464053,
  "triggers": [
@@ -218,5 +219,10 @@
     "TOR Jamison Battle (23 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "BOS Paul George (31 mpg): not listed -> Out",
+  "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out",
+  "GS Draymond Green (25 mpg): Day-To-Day -> off the list"
  ]
 }
