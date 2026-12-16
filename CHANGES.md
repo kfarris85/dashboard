@@ -491,3 +491,7 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx47 — line-to-gain fallback skips timeouts
 - sw cache gc-v1171.
+
+## 2026-12-15 nx49 — new pages open at the top; Sports button
+- Changing pages scrolls to the top (Back still returns you to where you were).
+- Phone bar: the sports button always reads 'Sports' with a trophy icon. sw cache gc-v1173.

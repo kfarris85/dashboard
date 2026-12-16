@@ -412,7 +412,7 @@ function navSync(){
   if(location.hash===r){ if(!st.r){ try{ history.replaceState({r,d:0},'',r); }catch(e){} } navBackBtn(); return; }
   const same=st.r&&st.r.split('/')[1]===r.split('/')[1];
   try{ if(!S.navInit||same) history.replaceState({r,d:st.d||0},'',r);
-    else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); } }catch(e){}
+    else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); } }catch(e){}   // Dec 15 2026 (Kyle): a new page opens at its top
   S.navInit=true; navBackBtn();
 }
 window.addEventListener('popstate',()=>{
@@ -5911,6 +5911,7 @@ const NXI={
   arena:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 6v12M18 6v12M12 6v12"/></svg>',
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>',
   mv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>',
   games:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
   streak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -5960,7 +5961,7 @@ function nxChrome(){
   let bb=$('nxbb'); if(!bb){ bb=document.createElement('nav'); bb.id='nxbb'; bb.className='nxbb'; bb.setAttribute('aria-label','Main'); document.body.appendChild(bb); }
   const last=nxLastLg(), mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);   // Dec 13: Arena in the phone bar
   const bh=`<button type="button" data-l="home" aria-current="${S.league==='home'}">${NXI.home}Home</button>`
-    +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.games}${esc(LEAGUES[S.league]?(HLG[S.league]||'Sports'):S.league==='ufc'?'UFC':S.league==='pga'?'PGA':(HLG[last]||'Sports'))}</button>`
+    +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (Kyle): always "Sports" with a trophy */
     +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
     +`<button type="button" data-l="arena" aria-current="${S.league==='arena'}">${NXI.arena}Arena${arN?`<span class="nx-n lv">${arN}</span>`:''}</button>`
     +`<a href="${SB_URL}">${NXI.streak}Streaks</a>`
