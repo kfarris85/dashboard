@@ -1871,7 +1871,7 @@ html.nx .nxlg{display:none!important}
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-const BUILD='2026-12-15-nx41';
+const BUILD='2026-12-15-nx42';
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
   try{ const r=await fetch(location.pathname,{cache:'no-cache'}); /* revalidates: unchanged page = tiny 304 reply */ if(!r.ok) return false;
@@ -8587,7 +8587,7 @@ function arDriveChart(x,sm){
   if(!sm||sm.k!=='fb') return '';
   const g=x.g, aid=String(g.away.id), all=(sm.drives||[]).concat(sm.cur?[sm.cur]:[]).reverse();   // Dec 14 2026 (Kyle): newest drive on top
   const abs=(ytez,tid)=>String(tid)===aid?100-ytez:ytez;
-  const cls=d=>{ const r=(d.res||'')+' '+(d.desc||''); if(d.live) return 'lv'; if(/touchdown/i.test(r)) return 'td'; if(/field goal/i.test(d.res||'')&&!/miss|block/i.test(d.res||'')) return 'fg'; if(/punt/i.test(r)) return 'pt'; if(/interception|fumble|turnover|blocked/i.test(r)) return 'to'; if(/downs|missed|safety/i.test(r)) return 'dn'; return 'ot'; };
+  const cls=d=>{ const r=(d.res||'')+' '+(d.desc||''); if(d.live) return 'lv'; if(/(interception|fumble|blocked|punt|kickoff|safety).*touchdown|return touchdown/i.test(d.res||'')) return 'to'; if(/touchdown/i.test(r)) return 'td';   /* Dec 15 2026 (Kyle): a pick-six or fumble-return TD is the OTHER team's score: show it as a turnover, not a TD drive */ if(/field goal/i.test(d.res||'')&&!/miss|block/i.test(d.res||'')) return 'fg'; if(/punt/i.test(r)) return 'pt'; if(/interception|fumble|turnover|blocked/i.test(r)) return 'to'; if(/downs|missed|safety/i.test(r)) return 'dn'; return 'ot'; };
   const rows=all.map(d=>{ const pl=d.plays.filter(p=>p.s&&!arNoBar(p.ty)); if(!pl.length) return '';
     const T=d.tid===aid?g.away:g.home, dir=d.tid===aid?1:-1, s=abs(pl[0].s.ytez,pl[0].s.team), c=cls(d);
     const lp=pl[pl.length-1]; let e=c==='td'?(dir>0?100:0):(lp.e?abs(lp.e.ytez,lp.e.team):s);

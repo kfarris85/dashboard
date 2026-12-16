@@ -464,3 +464,6 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 
 ## 2026-12-15 nx41 — heatmap league chips readable
 - League label on Today tiles is a white chip with dark text. sw cache gc-v1165.
+
+## 2026-12-15 nx42 — Arena drive chart: defensive TDs
+- A pick-six / fumble-return / return TD on a drive now shows as a turnover (purple, short bar) instead of a TD drive for the team that lost the ball. Seen on BUFF vs UNT (Frisco Football Classic). sw cache gc-v1166.
