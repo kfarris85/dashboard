@@ -73,8 +73,18 @@ def season_of(d):
 
 # ---------- 1. results ----------
 def events(d1, d2):
-    j = get(f"{ESPN}?dates={d1:%Y%m%d}-{d2:%Y%m%d}&limit=1000") or {}
-    return j.get('events') or []
+    """ESPN's soccer scoreboard takes one date at a time (a date range is refused), so days are fetched in parallel."""
+    from concurrent.futures import ThreadPoolExecutor
+    days = [d1 + timedelta(days=i) for i in range((d2 - d1).days + 1)]
+    days = [d for d in days if d.month in CFG['months']]
+    with ThreadPoolExecutor(8) as ex:
+        js = list(ex.map(lambda d: get(f"{ESPN}?dates={d:%Y%m%d}") or {}, days))
+    seen, out = set(), []
+    for j in js:
+        for e in j.get('events') or []:
+            if e.get('id') not in seen:
+                seen.add(e.get('id')); out.append(e)
+    return out
 
 
 def parse(e):
@@ -95,7 +105,7 @@ def parse(e):
                 home=t['home']['team'].get('abbreviation') or t['home']['team'].get('shortDisplayName'),
                 away=t['away']['team'].get('abbreviation') or t['away']['team'].get('shortDisplayName'),
                 hname=t['home']['team'].get('displayName'), aname=t['away']['team'].get('displayName'),
-                hg=sc(t['home']), ag=sc(t['away']), odds=(c.get('odds') or [None])[0])
+                hg=sc(t['home']), ag=sc(t['away']), odds=next((o for o in (c.get('odds') or []) if o), None))
 
 
 HCOLS = ['id', 'date', 'season', 'hid', 'aid', 'home', 'away', 'hname', 'aname', 'hg', 'ag', 'neutral']
@@ -115,7 +125,7 @@ def update_hist():
     n0 = len(H)
     while d <= TODAY:
         e = min(d + timedelta(days=30), TODAY)
-        if d.month in CFG['months'] or e.month in CFG['months']:
+        if True:
             for ev in events(d, e):
                 p = parse(ev)
                 if p and p['done'] and p['hg'] is not None and p['ag'] is not None and 'SHOOTOUT' not in p['detail'].upper():
@@ -434,7 +444,7 @@ def backtest():
     for hl, rg in grid:
         rows = run(tune_season, hl, rg)
         scores.append((ll(rows), hl, rg, len(rows)))
-        log(f'tune {tune_season}: half-life {hl} ridge {rg}: log loss {scores[-1][0]:.4f} on {len(rows)}')
+        log(f'tune {tune_season}: half-life {hl} ridge {rg}: log loss {scores[-1][0] or float("nan"):.4f} on {len(rows)}')
     _, hl, rg, _ = min(s for s in scores if s[0] is not None)
     json.dump({'half_life': hl, 'ridge': rg, 'tuned_on': tune_season, 'tuned': TODAY.isoformat()}, open(PARAMS, 'w'), indent=1)
     MK = fd_closing(test_seasons)

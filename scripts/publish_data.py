@@ -665,6 +665,13 @@ if nhl and isinstance(nhl.get('games'), list):
     new_picks['leagues']['nhl'] = {k: nhl[k] for k in ('sheet', 'url', 'games')}
 elif existing['leagues'].get('nhl'):
     new_picks['leagues']['nhl'] = existing['leagues']['nhl']
+# Premier League + MLS (Dec 16 2026): built on GitHub by the "Soccer Models" workflow -> data/soccer/<lg>/block.json
+for _lg in ('epl', 'mls'):
+    _b = read_json(os.path.join('soccer', _lg, 'block.json'))
+    if _b and isinstance(_b.get('games'), list):
+        new_picks['leagues'][_lg] = {k: _b[k] for k in ('sheet', 'url', 'games')}
+    elif existing['leagues'].get(_lg):
+        new_picks['leagues'][_lg] = existing['leagues'][_lg]
 
 if SHADOW:  # side-by-side report against what the Claude task published
     for lg in new_picks['leagues']:

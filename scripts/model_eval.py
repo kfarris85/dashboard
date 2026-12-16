@@ -18,8 +18,8 @@ REPO = sys.argv[1] if len(sys.argv) > 1 else '.'
 DATA = os.path.join(REPO, 'data')
 BE = 110 / 210           # break-even win rate at -110
 RNG = random.Random(12)  # fixed seed: the same data always gives the same file
-LGS = ['NFL', 'NCAA', 'NBA', 'NCAAB', 'MLB', 'NHL', 'UFC']
-DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb', 'NHL': 'nhl', 'UFC': 'ufc'}
+LGS = ['NFL', 'NCAA', 'NBA', 'NCAAB', 'MLB', 'NHL', 'UFC', 'EPL', 'MLS']
+DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb', 'NHL': 'nhl', 'UFC': 'ufc', 'EPL': 'epl', 'MLS': 'mls'}
 # A gap rule earns a ★ only with this much evidence at the pick-time number (graded, pushes out):
 RULE_MIN_N, RULE_MIN_ATS, RULE_MIN_MOVED = 40, 0.53, 0.55
 PROVEN_N, PROVEN_Z = 150, 1.645          # one-sided 95% vs break-even
@@ -163,6 +163,12 @@ for f in sorted(glob.glob(os.path.join(DATA, 'nhl', 'results', '*.csv'))):
             rows.append(dict(lg='NHL', date=r['Date'], pm=float(r['Win %']) / 100, pv=float(r['Vegas %']) / 100,
                              y=1 if r['Result'] == '✓' else 0, best=bool((r.get('Best Pick') or '').strip()),
                              ats=None, clv=None, beat=None))   # puck-line ATS is a different bet (usually the other team)
+for lg_, d_ in (('EPL', 'epl'), ('MLS', 'mls')):   # Dec 16 2026: soccer picks = the more likely winner; a draw grades ✗
+    for f in sorted(glob.glob(os.path.join(DATA, 'soccer', d_, 'results', '*.csv'))):
+        for r in csv.DictReader(open(f, encoding='utf-8')):
+            if r.get('Result') in ('✓', '✗') and r.get('Vegas %') and r.get('Win %'):
+                rows.append(dict(lg=lg_, date=r['Date'], pm=float(r['Win %']) / 100, pv=float(r['Vegas %']) / 100,
+                                 y=1 if r['Result'] == '✓' else 0, best=False, ats=None, clv=None, beat=None))
 try:
     for r in json.load(open(os.path.join(DATA, 'ufc_history.json')))['rows']:
         if r.get('result') in ('✓', '✗') and r.get('vegas') not in (None, ''):

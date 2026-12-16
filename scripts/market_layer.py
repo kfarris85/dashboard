@@ -14,7 +14,7 @@ Pure functions; used by publish_data.py and the daily model wrappers. Test: pyth
 import os, re, sys, json, math
 
 CUTOVER = '2026-12-12'   # first day ★ means a value pick
-NO_GAP = {'nhl', 'ufc', 'mlb'}   # their "line" is a puck/run line or a moneyline, not a point spread
+NO_GAP = {'nhl', 'ufc', 'mlb', 'epl', 'mls'}   # soccer: a 3-way moneyline, no point spread   # their "line" is a puck/run line or a moneyline, not a point spread
 
 
 def load_eval(data_dir):
