@@ -12,7 +12,6 @@
   "POR|Damian Lillard": "Out",
   "POR|Yang Hansen": "Out",
   "POR|Jrue Holiday": "Out",
-  "POR|Toumani Camara": "Day-To-Day",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out"
  },
@@ -122,12 +121,18 @@
   "MIA|Nikola Jovic": "14",
   "BKN|Day'Ron Sharpe": "17"
  },
- "last_trigger": 1797378563,
+ "last_trigger": 1797392956,
  "triggers": [
   {
    "at": "17:49",
    "why": [
     "SA Dylan Harper (29 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "21:49",
+   "why": [
+    "POR Toumani Camara (34 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
