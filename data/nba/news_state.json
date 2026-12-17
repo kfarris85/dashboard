@@ -3,17 +3,8 @@
  "seen": {
   "BOS|Paul George": "Out",
   "BOS|Derrick White": "Out",
-  "BKN|Moritz Wagner": "Out",
-  "BKN|Nolan Traore": "Out",
   "CHA|Kon Knueppel": "Out",
-  "CHI|Caleb Wilson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
-  "DAL|P.J. Washington": "Out",
-  "DAL|Tobi Lawal": "Out",
-  "DAL|Jett Howard": "Out",
-  "DAL|Sergio de Larrea": "Out",
-  "DAL|Dereck Lively II": "Out",
-  "DAL|Tarik Biberovic": "Out",
   "DET|Isaiah Joe": "Out",
   "DET|Paul Reed": "Out",
   "DET|Javonte Green": "Out",
@@ -24,7 +15,6 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
-  "HOU|Alperen Sengun": "Day-To-Day",
   "IND|Tyrese Haliburton": "Day-To-Day",
   "IND|Johnny Furphy": "Out",
   "IND|Quenton Jackson": "Out",
@@ -32,6 +22,28 @@
   "LAC|Yanic Konan Niederhauser": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
+  "ORL|Noah Penda": "Out",
+  "ORL|Jonathan Isaac": "Out",
+  "ORL|Paolo Banchero": "Out",
+  "ORL|Franz Wagner": "Out",
+  "ORL|Izaiyah Nelson": "Out",
+  "PHX|Luke Kennard": "Out",
+  "PHX|Koa Peat": "Out",
+  "PHX|Collin Gillespie": "Out",
+  "PHX|Mark Williams": "Out",
+  "WSH|Tristan Vukcevic": "Out",
+  "WSH|Justin Champagnie": "Out",
+  "WSH|Jamir Watkins": "Out",
+  "BKN|Moritz Wagner": "Out",
+  "BKN|Nolan Traore": "Out",
+  "CHI|Caleb Wilson": "Out",
+  "DAL|P.J. Washington": "Out",
+  "DAL|Tobi Lawal": "Out",
+  "DAL|Jett Howard": "Out",
+  "DAL|Sergio de Larrea": "Out",
+  "DAL|Dereck Lively II": "Out",
+  "DAL|Tarik Biberovic": "Out",
+  "HOU|Alperen Sengun": "Day-To-Day",
   "LAL|Bronny James": "Out",
   "LAL|Luka Doncic": "Day-To-Day",
   "MEM|Quinten Post": "Day-To-Day",
@@ -55,28 +67,17 @@
   "NO|AJ Johnson": "Day-To-Day",
   "NO|Karlo Matkovic": "Out",
   "NO|Bennedict Mathurin": "Out",
-  "NY|Mohamed Diawara": "Out",
   "NY|Jordan Clarkson": "Out",
+  "NY|Mohamed Diawara": "Out",
   "NY|Miles McBride": "Out",
   "OKC|Isaiah Hartenstein": "Day-To-Day",
   "OKC|Jalen Williams": "Out",
   "OKC|Thomas Sorber": "Out",
   "OKC|Cason Wallace": "Out",
   "OKC|Chet Holmgren": "Out",
-  "ORL|Noah Penda": "Out",
-  "ORL|Jonathan Isaac": "Out",
-  "ORL|Paolo Banchero": "Out",
-  "ORL|Franz Wagner": "Out",
-  "ORL|Izaiyah Nelson": "Out",
-  "PHX|Luke Kennard": "Out",
-  "PHX|Koa Peat": "Out",
-  "PHX|Collin Gillespie": "Out",
-  "PHX|Mark Williams": "Out",
   "SAC|Ben Simmons": "Out",
   "SA|Luke Kornet": "Out",
   "SA|Tobias Harris": "Out",
-  "SA|Dylan Harper": "Day-To-Day",
-  "SA|Victor Wembanyama": "Day-To-Day",
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
@@ -85,10 +86,7 @@
   "TOR|Kawhi Leonard": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Darryn Peterson": "Out",
-  "UTAH|Josh Green": "Out",
-  "WSH|Tristan Vukcevic": "Out",
-  "WSH|Justin Champagnie": "Out",
-  "WSH|Jamir Watkins": "Out"
+  "UTAH|Josh Green": "Out"
  },
  "tid": {
   "ATL|Mouhamed Gueye": "1",
@@ -197,7 +195,7 @@
   "GS|De'Anthony Melton": "9",
   "BOS|Paul George": "2"
  },
- "last_trigger": 1797464053,
+ "last_trigger": 1797465863,
  "triggers": [
   {
    "at": "15:49",
@@ -218,11 +216,16 @@
     "GS De'Anthony Melton (25 mpg): not listed -> Day-To-Day",
     "TOR Jamison Battle (23 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "18:04",
+   "why": [
+    "BOS Paul George (31 mpg): not listed -> Out",
+    "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out",
+    "GS Draymond Green (25 mpg): Day-To-Day -> off the list",
+    "SA Dylan Harper (29 mpg): Day-To-Day -> off the list",
+    "SA Victor Wembanyama (35 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "BOS Paul George (31 mpg): not listed -> Out",
-  "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out",
-  "GS Draymond Green (25 mpg): Day-To-Day -> off the list"
  ]
 }
