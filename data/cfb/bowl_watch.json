@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-16T18:33:15-06:00",
+ "updated": "2026-12-17T10:33:40-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401932016": {
-   "name": "TransPerfect San Juan Bowl",
-   "date": "2026-12-17T00:30Z",
-   "away": {
-    "id": "6",
-    "abbr": "USA",
-    "name": "South Alabama Jaguars"
-   },
-   "home": {
-    "id": "278",
-    "abbr": "FRES",
-    "name": "Fresno State Bulldogs"
-   },
-   "items": []
-  },
   "401874405": {
    "name": "CURE Auto Insurance Boca Raton Bowl",
    "date": "2026-12-18T16:00Z",
@@ -748,8 +733,8 @@
     {
      "team": "MISS",
      "kind": "coach",
-     "h": "Sources: Ex-Giants HC Joe Judge leaves Ole Miss, rejoins Kiffin as LSU's new OC",
-     "d": "2026-12-16",
+     "h": "Sources: Ex-Giants coach Joe Judge leaves Ole Miss, rejoins Kiffin as LSU's OC",
+     "d": "2026-12-17",
      "link": "https://www.espn.com/college-football/story/_/id/50798513/sources-ex-giants-hc-joe-judge-rejoins-lane-kiffin-lsu"
     },
     {
@@ -936,8 +921,8 @@
     {
      "team": "LSU",
      "kind": "coach",
-     "h": "Sources: Ex-Giants HC Joe Judge leaves Ole Miss, rejoins Kiffin as LSU's new OC",
-     "d": "2026-12-16",
+     "h": "Sources: Ex-Giants coach Joe Judge leaves Ole Miss, rejoins Kiffin as LSU's OC",
+     "d": "2026-12-17",
      "link": "https://www.espn.com/college-football/story/_/id/50798513/sources-ex-giants-hc-joe-judge-rejoins-lane-kiffin-lsu"
     },
     {
