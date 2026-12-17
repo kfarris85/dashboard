@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-17",
+ "updated": "2026-12-17 17:34",
+ "by": "news",
+ "notes": [
+  "official report 06:30PM ET"
+ ],
+ "games": {
+  "401910130": {
+   "winner": "IND",
+   "win": 53.0,
+   "proj": [
+    113,
+    114
+   ],
+   "spread_pick": "IND +1.5",
+   "why": "IND lineup +2.1 pts; POR team form +0.2; home court +2.1; IND on back-to-back; Jrue Holiday (POR) out; Damian Lillard (POR) out; Johnny Furphy (IND) out; Tyrese Haliburton (IND) out; Vegas favors POR \u2014 lower confidence",
+   "was": {
+    "winner": "IND",
+    "win": 52.0
+   },
+   "moved": 1.0
+  },
+  "401910131": {
+   "winner": "PHI",
+   "win": 63.0,
+   "proj": [
+    111,
+    115
+   ],
+   "spread_pick": "DAL +8.5",
+   "why": "PHI lineup +2.7 pts; DAL team form +2.7; home court +2.1; DAL on back-to-back; Kyrie Irving (DAL) out; P.J. Washington (DAL) out",
+   "was": {
+    "winner": "PHI",
+    "win": 62.0
+   },
+   "moved": 1.0
+  },
+  "401910132": {
+   "winner": "DEN",
+   "win": 66.0,
+   "proj": [
+    115,
+    120
+   ],
+   "spread_pick": "DEN -4.5",
+   "why": "DEN lineup +4.8 pts; ATL team form +2.0; home court +2.1; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Rui Hachimura (DEN) out; Derrick Jones Jr. (DEN) out",
+   "was": {
+    "winner": "DEN",
+    "win": 66.0
+   },
+   "moved": 0.0
+  }
+ }
+}
