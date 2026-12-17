@@ -103,7 +103,7 @@
 "win": 53,
 "conf": "Toss-up",
 "best": false,
-"vegas": 54,
+"vegas": 58,
 "line": "BOS -1.5",
 "spreadPick": "STL +1.5",
 "cover": 68,
@@ -172,7 +172,7 @@
 "win": 61,
 "conf": "Solid",
 "best": true,
-"vegas": 64,
+"vegas": 62,
 "line": "WSH -1.5",
 "spreadPick": "DET +1.5",
 "cover": 60,
@@ -195,7 +195,7 @@
 "win": 62,
 "conf": "Solid",
 "best": true,
-"vegas": 62,
+"vegas": 63,
 "line": "CBJ -1.5",
 "spreadPick": "SEA +1.5",
 "cover": 60,
@@ -241,11 +241,11 @@
 "win": 50,
 "conf": "Toss-up",
 "best": false,
-"vegas": 50,
-"line": "DAL -1.5",
-"spreadPick": "EDM +1.5",
+"vegas": 48,
+"line": "EDM -1.5",
+"spreadPick": "DAL +1.5",
 "cover": 71,
-"agrees": true,
+"agrees": false,
 "proj": [
 2.95,
 2.94
@@ -253,7 +253,7 @@
 "fTotal": 5.89,
 "total": 5.5,
 "lean": "Over",
-"why": "power #12 vs #10; model goals 2.9–2.9; road team"
+"why": "power #12 vs #10; model goals 2.9–2.9; road team; Vegas favors EDM — lower confidence"
 },
 {
 "id": "401892953",
@@ -279,5 +279,5 @@
 "why": "power #9 vs #1; model goals 3.7–3.0; road team"
 }
 ],
-"updated": "2026-12-17T09:17:32-06:00"
+"updated": "2026-12-17T13:47:37-06:00"
 }
