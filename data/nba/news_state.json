@@ -46,7 +46,7 @@
   "HOU|Alperen Sengun": "Day-To-Day",
   "LAL|Bronny James": "Out",
   "LAL|Luka Doncic": "Day-To-Day",
-  "MEM|Quinten Post": "Day-To-Day",
+  "MEM|Quinten Post": "Out",
   "MEM|Karim Lopez": "Out",
   "MEM|Lawson Lovering": "Day-To-Day",
   "MEM|Ty Jerome": "Out",
@@ -193,7 +193,8 @@
   "MEM|Quinten Post": "29",
   "PHI|Dean Wade": "20",
   "GS|De'Anthony Melton": "9",
-  "BOS|Paul George": "2"
+  "BOS|Paul George": "2",
+  "BOS|Payton Pritchard": "2"
  },
  "last_trigger": 1797465863,
  "triggers": [
