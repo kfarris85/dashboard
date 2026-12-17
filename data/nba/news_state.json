@@ -22,7 +22,6 @@
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
   "PHI|Jabari Walker": "Out",
-  "PHI|Dean Wade": "Out",
   "PHI|Ariel Hukporti": "Out",
   "POR|Jrue Holiday": "Out",
   "POR|Yang Hansen": "Out",
@@ -159,5 +158,8 @@
     "PHI Jaylen Brown (31 mpg): Out -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "PHI Dean Wade (26 mpg): Out -> off the list"
  ]
 }
