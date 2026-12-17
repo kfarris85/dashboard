@@ -6,8 +6,8 @@
   "ATL|Jalen Johnson": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
+  "DAL|Tobi Lawal": "Out",
   "DAL|Sergio de Larrea": "Out",
-  "DAL|Tobi Lawal": "Day-To-Day",
   "DAL|Jett Howard": "Out",
   "DAL|Kyrie Irving": "Out",
   "DAL|P.J. Washington": "Out",
@@ -26,8 +26,8 @@
   "PHI|Jaylen Brown": "Out",
   "PHI|Dean Wade": "Out",
   "PHI|Ariel Hukporti": "Out",
-  "POR|Yang Hansen": "Out",
   "POR|Jrue Holiday": "Out",
+  "POR|Yang Hansen": "Out",
   "POR|Damian Lillard": "Out",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out"
@@ -148,7 +148,8 @@
   "WSH|Jamir Watkins": "27",
   "GS|Draymond Green": "9",
   "BOS|Baylor Scheierman": "2",
-  "CHA|Coby White": "30"
+  "CHA|Coby White": "30",
+  "SAC|Keegan Murray": "23"
  },
  "last_trigger": 0,
  "triggers": []
