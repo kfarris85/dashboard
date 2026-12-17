@@ -80,8 +80,8 @@
   "MIL|Myles Turner": "Out",
   "LAL|Cameron Carr": "Out",
   "LAL|Bronny James": "Out",
+  "MIN|Bones Hyland": "Out",
   "MIN|Terrence Shannon Jr.": "Out",
-  "MIN|Bones Hyland": "Day-To-Day",
   "MIN|Joan Beringer": "Out",
   "MIN|Donte DiVincenzo": "Out",
   "MIN|Anthony Edwards": "Out"
@@ -196,7 +196,7 @@
   "LAL|Cameron Carr": "13",
   "ORL|Wendell Carter Jr.": "19"
  },
- "last_trigger": 1797469454,
+ "last_trigger": 1797473076,
  "triggers": [
   {
    "at": "15:49",
@@ -240,6 +240,12 @@
     "HOU Alperen Sengun (32 mpg): Day-To-Day -> off the list",
     "LAL Luka Doncic (37 mpg): Day-To-Day -> off the list",
     "MIL Kyle Kuzma (28 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "20:04",
+   "why": [
+    "MIN Bones Hyland (24 mpg): Day-To-Day -> Out"
    ]
   }
  ]
