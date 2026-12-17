@@ -1,0 +1,4 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge
+NBA,2026-27,401910130,2026-12-17,6:00 PM,POR,IND,am,2026-12-17 10:07,ESPN scoreboard,IND,59,,IND,2.5,+109,45.9,5.5
+NBA,2026-27,401910131,2026-12-17,6:00 PM,DAL,PHI,am,2026-12-17 10:07,ESPN scoreboard,PHI,61,★,DAL,7.5,+243,28.0,4.5
+NBA,2026-27,401910132,2026-12-17,8:00 PM,ATL,DEN,am,2026-12-17 10:07,ESPN scoreboard,DEN,66,,DEN,-4.5,-178,61.5,0.5

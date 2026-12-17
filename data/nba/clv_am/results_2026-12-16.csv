@@ -1,0 +1,14 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NBA,2026-27,401910117,2026-12-16,6:00 PM,WSH,BOS,am,2026-12-16 10:07,ESPN scoreboard,BOS,88,★,BOS,-11.5,-543,81.1,2.5,hoopR-nba-raw pickcenter (DraftKings),-9.5,-374,75.8,-2.0,-5.3,✗,WSH 114–BOS 119,✗
+NBA,2026-27,401910118,2026-12-16,6:00 PM,LAC,CHA,am,2026-12-16 10:07,ESPN scoreboard,CHA,56,,LAC,3.5,+135,40.9,1.5,hoopR-nba-raw pickcenter (DraftKings),4.5,145,39.2,-1.0,-1.7,✗,LAC 86–CHA 109,✗
+NBA,2026-27,401910119,2026-12-16,6:00 PM,PHX,DET,am,2026-12-16 10:07,ESPN scoreboard,DET,71,,DET,-5.5,-202,64.2,1.5,hoopR-nba-raw pickcenter (DraftKings),-4.5,-190,62.9,-1.0,-1.3,✗,PHX 120–DET 108,✗
+NBA,2026-27,401910120,2026-12-16,6:00 PM,GS,IND,am,2026-12-16 10:07,ESPN scoreboard,IND,58,,GS,3.5,+136,40.7,0.5,hoopR-nba-raw pickcenter (DraftKings),7.5,205,31.5,-4.0,-9.2,✗,GS 106–IND 129,✗
+NBA,2026-27,401910121,2026-12-16,6:00 PM,CLE,ORL,am,2026-12-16 10:07,ESPN scoreboard,ORL,67,,ORL,-4.5,-172,60.7,0.5,hoopR-nba-raw pickcenter (DraftKings),-2.5,-130,54.3,-2.0,-6.4,✗,CLE 130–ORL 112,✗
+NBA,2026-27,401910122,2026-12-16,6:30 PM,DAL,BKN,am,2026-12-16 10:07,ESPN scoreboard,DAL,56,,BKN,3.5,+139,40.2,1.5,hoopR-nba-raw pickcenter (DraftKings),4.5,159,37.0,-1.0,-3.2,✗,DAL 124–BKN 118,✗
+NBA,2026-27,401910123,2026-12-16,6:30 PM,SA,TOR,am,2026-12-16 10:07,ESPN scoreboard,SA,61,,SA,1.5,-104,48.9,4.5,hoopR-nba-raw pickcenter (DraftKings),-2.5,-142,56.3,4.0,7.4,✓,SA 106–TOR 93,✓
+NBA,2026-27,401910124,2026-12-16,7:00 PM,UTAH,CHI,am,2026-12-16 10:07,ESPN scoreboard,CHI,58,,CHI,-1.5,-112,50.7,0.5,hoopR-nba-raw pickcenter (DraftKings),-1.5,-113,50.9,0.0,0.2,=,UTAH 96–CHI 131,✓
+NBA,2026-27,401910125,2026-12-16,7:00 PM,MIA,MEM,am,2026-12-16 10:07,ESPN scoreboard,MEM,56,,MEM,2.5,+110,45.7,4.5,hoopR-nba-raw pickcenter (DraftKings),1.5,107,46.3,1.0,0.6,✓,MIA 106–MEM 113,✓
+NBA,2026-27,401910126,2026-12-16,7:00 PM,NY,NO,am,2026-12-16 10:07,ESPN scoreboard,NY,72,,NY,-6.5,-242,67.9,0.5,hoopR-nba-raw pickcenter (DraftKings),-6.5,-254,68.9,0.0,1.0,=,NY 114–NO 113,✗
+NBA,2026-27,401910127,2026-12-16,7:00 PM,SAC,OKC,am,2026-12-16 10:07,ESPN scoreboard,OKC,86,★,SAC,14.5,+503,15.9,1.5,hoopR-nba-raw pickcenter (DraftKings),15.5,553,14.7,-1.0,-1.2,✗,SAC 102–OKC 113,✓
+NBA,2026-27,401910128,2026-12-16,7:30 PM,MIL,HOU,am,2026-12-16 10:07,ESPN scoreboard,HOU,88,★,MIL,14.5,+620,13.3,0.5,hoopR-nba-raw pickcenter (DraftKings),16.5,660,12.6,-2.0,-0.7,✗,MIL 111–HOU 122,✓
+NBA,2026-27,401910129,2026-12-16,8:30 PM,LAL,MIN,am,2026-12-16 10:07,ESPN scoreboard,MIN,63,,MIN,-3.5,-155,58.3,0.5,hoopR-nba-raw pickcenter (DraftKings),1.5,101,47.8,-5.0,-10.5,✗,LAL 121–MIN 118,✗
