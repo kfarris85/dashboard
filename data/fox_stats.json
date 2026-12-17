@@ -1,1029 +1,7 @@
 {
- "updated": "2026-12-16T23:44:18+00:00",
+ "updated": "2026-12-17T12:45:18+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
-  {
-   "lg": "cbb",
-   "fox": "265247",
-   "date": "2026-12-15",
-   "slug": "drexel-dragons-vs-pittsburgh-panthers-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/drexel-dragons-vs-pittsburgh-panthers-dec-15-2026-game-boxscore-265247",
-   "teams": [
-    "DREX",
-    "PITT"
-   ],
-   "standing": [
-    "7TH CAA",
-    "2ND ACC"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "66.7",
-     "79.2"
-    ],
-    [
-     "RPG",
-     "29.7",
-     "32.1"
-    ],
-    [
-     "APG",
-     "15.0",
-     "14.7"
-    ],
-    [
-     "TPG",
-     "12.5",
-     "10.8"
-    ],
-    [
-     "PPG Allowed",
-     "69.5",
-     "67.0"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "265376",
-   "date": "2026-12-15",
-   "slug": "morgan-state-bears-vs-maryland-terrapins-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/morgan-state-bears-vs-maryland-terrapins-dec-15-2026-game-boxscore-265376",
-   "teams": [
-    "MORG",
-    "MD"
-   ],
-   "standing": [
-    "3RD MEAC",
-    "13TH BIG TEN"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "73.1",
-     "78.3"
-    ],
-    [
-     "RPG",
-     "34.8",
-     "34.2"
-    ],
-    [
-     "APG",
-     "10.5",
-     "11.5"
-    ],
-    [
-     "TPG",
-     "14.3",
-     "11.8"
-    ],
-    [
-     "PPG Allowed",
-     "74.0",
-     "72.6"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "265439",
-   "date": "2026-12-15",
-   "slug": "incarnate-word-cardinals-vs-texas-tech-red-raiders-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/incarnate-word-cardinals-vs-texas-tech-red-raiders-dec-15-2026-game-boxscore-265439",
-   "teams": [
-    "IW",
-    "TTU"
-   ],
-   "standing": [
-    "12TH SLC",
-    "8TH BIG 12"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "68.0",
-     "75.6"
-    ],
-    [
-     "RPG",
-     "31.0",
-     "34.3"
-    ],
-    [
-     "APG",
-     "12.2",
-     "13.0"
-    ],
-    [
-     "TPG",
-     "14.2",
-     "11.1"
-    ],
-    [
-     "PPG Allowed",
-     "79.3",
-     "56.9"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "266843",
-   "date": "2026-12-15",
-   "slug": "delaware-state-hornets-vs-uconn-huskies-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/delaware-state-hornets-vs-uconn-huskies-dec-15-2026-game-boxscore-266843",
-   "teams": [
-    "DSU",
-    "UCONN"
-   ],
-   "standing": [
-    "2ND MEAC",
-    "9TH BIG EAST"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "73.9",
-     "82.1"
-    ],
-    [
-     "RPG",
-     "32.5",
-     "32.0"
-    ],
-    [
-     "APG",
-     "13.8",
-     "16.8"
-    ],
-    [
-     "TPG",
-     "12.0",
-     "9.4"
-    ],
-    [
-     "PPG Allowed",
-     "72.2",
-     "66.0"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "267626",
-   "date": "2026-12-15",
-   "slug": "weber-state-wildcats-vs-byu-cougars-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/weber-state-wildcats-vs-byu-cougars-dec-15-2026-game-boxscore-267626",
-   "teams": [
-    "WEB",
-    "BYU"
-   ],
-   "standing": [
-    "7TH BIG SKY",
-    "6TH BIG 12"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "77.1",
-     "89.6"
-    ],
-    [
-     "RPG",
-     "33.3",
-     "37.1"
-    ],
-    [
-     "APG",
-     "14.5",
-     "16.8"
-    ],
-    [
-     "TPG",
-     "12.4",
-     "12.3"
-    ],
-    [
-     "PPG Allowed",
-     "87.1",
-     "72.5"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "267785",
-   "date": "2026-12-15",
-   "slug": "youngstown-state-penguins-vs-ole-miss-rebels-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/youngstown-state-penguins-vs-ole-miss-rebels-dec-15-2026-game-boxscore-267785",
-   "teams": [
-    "YSU",
-    "MISS"
-   ],
-   "standing": [
-    "3RD HORIZON",
-    "5TH SEC"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "72.8",
-     "83.6"
-    ],
-    [
-     "RPG",
-     "30.7",
-     "31.9"
-    ],
-    [
-     "APG",
-     "13.6",
-     "19.1"
-    ],
-    [
-     "TPG",
-     "12.6",
-     "9.7"
-    ],
-    [
-     "PPG Allowed",
-     "75.5",
-     "61.5"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "268134",
-   "date": "2026-12-15",
-   "slug": "campbell-fighting-camels-vs-duke-blue-devils-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/campbell-fighting-camels-vs-duke-blue-devils-dec-15-2026-game-boxscore-268134",
-   "teams": [
-    "CAMP",
-    "DUKE"
-   ],
-   "standing": [
-    "8TH CAA",
-    "5TH ACC"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "74.0",
-     "81.9"
-    ],
-    [
-     "RPG",
-     "29.5",
-     "38.4"
-    ],
-    [
-     "APG",
-     "16.0",
-     "16.7"
-    ],
-    [
-     "TPG",
-     "9.6",
-     "13.0"
-    ],
-    [
-     "PPG Allowed",
-     "76.4",
-     "63.6"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "268187",
-   "date": "2026-12-15",
-   "slug": "stony-brook-seawolves-vs-ohio-state-buckeyes-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/stony-brook-seawolves-vs-ohio-state-buckeyes-dec-15-2026-game-boxscore-268187",
-   "teams": [
-    "STON",
-    "OSU"
-   ],
-   "standing": [
-    "2ND CAA",
-    "10TH BIG TEN"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "75.8",
-     "82.3"
-    ],
-    [
-     "RPG",
-     "34.2",
-     "32.8"
-    ],
-    [
-     "APG",
-     "14.7",
-     "15.9"
-    ],
-    [
-     "TPG",
-     "7.4",
-     "10.2"
-    ],
-    [
-     "PPG Allowed",
-     "56.2",
-     "73.6"
-    ]
-   ]
-  },
-  {
-   "lg": "cbb",
-   "fox": "269481",
-   "date": "2026-12-15",
-   "slug": "north-carolina-central-eagles-vs-high-point-panthers-dec-15-2026",
-   "url": "https://www.foxsports.com/college-basketball/north-carolina-central-eagles-vs-high-point-panthers-dec-15-2026-game-boxscore-269481",
-   "teams": [
-    "NCCU",
-    "HP"
-   ],
-   "standing": [
-    "7TH MEAC",
-    "1ST BIG SOUTH"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "70.4",
-     "83.3"
-    ],
-    [
-     "RPG",
-     "33.5",
-     "34.1"
-    ],
-    [
-     "APG",
-     "13.5",
-     "14.4"
-    ],
-    [
-     "TPG",
-     "12.7",
-     "11.5"
-    ],
-    [
-     "PPG Allowed",
-     "72.7",
-     "62.7"
-    ]
-   ]
-  },
-  {
-   "lg": "cfb",
-   "fox": "44489",
-   "date": "2026-12-15",
-   "slug": "salute-to-veterans-bowl-kennesaw-state-owls-vs-tulsa-golden-hurricane-dec-15-2026",
-   "url": "https://www.foxsports.com/college-football/salute-to-veterans-bowl-kennesaw-state-owls-vs-tulsa-golden-hurricane-dec-15-2026-game-boxscore-44489",
-   "teams": [
-    "KENN",
-    "TLSA"
-   ],
-   "standing": [],
-   "stats": [
-    [
-     "TOTAL YARDS",
-     "187",
-     "143"
-    ],
-    [
-     "TOTAL PLAYS",
-     "28",
-     "32"
-    ],
-    [
-     "YARDS PER PLAY",
-     "6.7",
-     "4.5"
-    ],
-    [
-     "PASS YARDS",
-     "186",
-     "69"
-    ],
-    [
-     "YARDS PER PASS",
-     "9.3",
-     "5.8"
-    ],
-    [
-     "RUSHING YARDS",
-     "1",
-     "74"
-    ],
-    [
-     "RUSH AVG",
-     "0.1",
-     "3.7"
-    ],
-    [
-     "TURNOVERS",
-     "0",
-     "0"
-    ]
-   ]
-  },
-  {
-   "lg": "cfb",
-   "fox": "44523",
-   "date": "2026-12-15",
-   "slug": "frisco-football-classic-buffalo-bulls-vs-north-texas-mean-green-dec-15-2026",
-   "url": "https://www.foxsports.com/college-football/frisco-football-classic-buffalo-bulls-vs-north-texas-mean-green-dec-15-2026-game-boxscore-44523",
-   "teams": [
-    "BUFF",
-    "UNT"
-   ],
-   "standing": [],
-   "stats": [
-    [
-     "PTS/G",
-     "24.3",
-     "38.7"
-    ],
-    [
-     "PASS YARDS",
-     "159.2",
-     "288.2"
-    ],
-    [
-     "RUSH YARDS",
-     "175.4",
-     "198.0"
-    ],
-    [
-     "OPP PTS/G",
-     "22.2",
-     "29.8"
-    ],
-    [
-     "OPP PASS YARDS",
-     "206.3",
-     "214.1"
-    ],
-    [
-     "OPP RUSH YARDS",
-     "156.5",
-     "159.8"
-    ]
-   ]
-  },
-  {
-   "lg": "nba",
-   "fox": "106882",
-   "date": "2026-12-15",
-   "slug": "san-antonio-spurs-vs-cleveland-cavaliers-dec-15-2026",
-   "url": "https://www.foxsports.com/nba/san-antonio-spurs-vs-cleveland-cavaliers-dec-15-2026-game-boxscore-106882",
-   "teams": [
-    "SAS",
-    "CLE"
-   ],
-   "standing": [
-    "1ST WEST",
-    "9TH EAST"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "117.2",
-     "114.9"
-    ],
-    [
-     "RPG",
-     "47.1",
-     "43.7"
-    ],
-    [
-     "APG",
-     "28.0",
-     "26.0"
-    ],
-    [
-     "TPG",
-     "12.2",
-     "13.9"
-    ],
-    [
-     "PPG Allowed",
-     "106.7",
-     "117.9"
-    ]
-   ]
-  },
-  {
-   "lg": "nba",
-   "fox": "106883",
-   "date": "2026-12-15",
-   "slug": "denver-nuggets-vs-portland-trail-blazers-dec-15-2026",
-   "url": "https://www.foxsports.com/nba/denver-nuggets-vs-portland-trail-blazers-dec-15-2026-game-boxscore-106883",
-   "teams": [
-    "DEN",
-    "POR"
-   ],
-   "standing": [
-    "8TH WEST",
-    "6TH WEST"
-   ],
-   "stats": [
-    [
-     "PPG",
-     "115.3",
-     "114.0"
-    ],
-    [
-     "RPG",
-     "41.0",
-     "46.4"
-    ],
-    [
-     "APG",
-     "27.7",
-     "24.8"
-    ],
-    [
-     "TPG",
-     "12.9",
-     "15.4"
-    ],
-    [
-     "PPG Allowed",
-     "116.1",
-     "110.6"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45089",
-   "date": "2026-12-15",
-   "slug": "los-angeles-kings-vs-detroit-red-wings-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/los-angeles-kings-vs-detroit-red-wings-dec-15-2026-game-boxscore-45089",
-   "teams": [
-    "LA",
-    "DET"
-   ],
-   "standing": [
-    "7TH WEST, PACIFIC",
-    "8TH EAST, ATLANTIC"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "3.0",
-     "2.5"
-    ],
-    [
-     "SPG",
-     "27.5",
-     "28.4"
-    ],
-    [
-     "SV",
-     "751",
-     "699"
-    ],
-    [
-     "A",
-     "5.0",
-     "4.3"
-    ],
-    [
-     "GAA",
-     "3.3",
-     "3.2"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45090",
-   "date": "2026-12-15",
-   "slug": "tampa-bay-lightning-vs-pittsburgh-penguins-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/tampa-bay-lightning-vs-pittsburgh-penguins-dec-15-2026-game-boxscore-45090",
-   "teams": [
-    "TB",
-    "PIT"
-   ],
-   "standing": [
-    "3RD EAST, ATLANTIC",
-    "8TH EAST, METROPOLITAN"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "3.2",
-     "2.9"
-    ],
-    [
-     "SPG",
-     "28.5",
-     "27.9"
-    ],
-    [
-     "SV",
-     "686",
-     "792"
-    ],
-    [
-     "A",
-     "5.2",
-     "5.2"
-    ],
-    [
-     "GAA",
-     "2.9",
-     "3.4"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45091",
-   "date": "2026-12-15",
-   "slug": "calgary-flames-vs-buffalo-sabres-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/calgary-flames-vs-buffalo-sabres-dec-15-2026-game-boxscore-45091",
-   "teams": [
-    "CGY",
-    "BUF"
-   ],
-   "standing": [
-    "6TH WEST, PACIFIC",
-    "6TH EAST, ATLANTIC"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "2.5",
-     "3.2"
-    ],
-    [
-     "SPG",
-     "27.8",
-     "26.8"
-    ],
-    [
-     "SV",
-     "898",
-     "799"
-    ],
-    [
-     "A",
-     "4.3",
-     "5.4"
-    ],
-    [
-     "GAA",
-     "3.6",
-     "3.3"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45092",
-   "date": "2026-12-15",
-   "slug": "carolina-hurricanes-vs-columbus-blue-jackets-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/carolina-hurricanes-vs-columbus-blue-jackets-dec-15-2026-game-boxscore-45092",
-   "teams": [
-    "CAR",
-    "CBJ"
-   ],
-   "standing": [
-    "1ST EAST, METROPOLITAN",
-    "7TH EAST, METROPOLITAN"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "4.1",
-     "2.5"
-    ],
-    [
-     "SPG",
-     "34.3",
-     "26.6"
-    ],
-    [
-     "SV",
-     "656",
-     "790"
-    ],
-    [
-     "A",
-     "6.9",
-     "4.4"
-    ],
-    [
-     "GAA",
-     "2.1",
-     "3.0"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45093",
-   "date": "2026-12-15",
-   "slug": "florida-panthers-vs-boston-bruins-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/florida-panthers-vs-boston-bruins-dec-15-2026-game-boxscore-45093",
-   "teams": [
-    "FLA",
-    "BOS"
-   ],
-   "standing": [
-    "2ND EAST, ATLANTIC",
-    "5TH EAST, ATLANTIC"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "3.3",
-     "3.4"
-    ],
-    [
-     "SPG",
-     "28.6",
-     "26.8"
-    ],
-    [
-     "SV",
-     "777",
-     "811"
-    ],
-    [
-     "A",
-     "5.4",
-     "5.9"
-    ],
-    [
-     "GAA",
-     "2.8",
-     "3.0"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45094",
-   "date": "2026-12-15",
-   "slug": "new-york-rangers-vs-new-jersey-devils-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/new-york-rangers-vs-new-jersey-devils-dec-15-2026-game-boxscore-45094",
-   "teams": [
-    "NYR",
-    "NJ"
-   ],
-   "standing": [
-    "3RD EAST, METROPOLITAN",
-    "2ND EAST, METROPOLITAN"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "2.8",
-     "4.2"
-    ],
-    [
-     "SPG",
-     "25.9",
-     "32.2"
-    ],
-    [
-     "SV",
-     "825",
-     "757"
-    ],
-    [
-     "A",
-     "5.0",
-     "6.7"
-    ],
-    [
-     "GAA",
-     "3.1",
-     "2.8"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45095",
-   "date": "2026-12-15",
-   "slug": "winnipeg-jets-vs-st-louis-blues-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/winnipeg-jets-vs-st-louis-blues-dec-15-2026-game-boxscore-45095",
-   "teams": [
-    "WPG",
-    "STL"
-   ],
-   "standing": [
-    "7TH WEST, CENTRAL",
-    "6TH WEST, CENTRAL"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "3.1",
-     "3.2"
-    ],
-    [
-     "SPG",
-     "26.7",
-     "25.8"
-    ],
-    [
-     "SV",
-     "899",
-     "910"
-    ],
-    [
-     "A",
-     "5.1",
-     "5.5"
-    ],
-    [
-     "GAA",
-     "3.2",
-     "3.3"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45096",
-   "date": "2026-12-15",
-   "slug": "toronto-maple-leafs-vs-minnesota-wild-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/toronto-maple-leafs-vs-minnesota-wild-dec-15-2026-game-boxscore-45096",
-   "teams": [
-    "TOR",
-    "MIN"
-   ],
-   "standing": [
-    "7TH EAST, ATLANTIC",
-    "1ST WEST, CENTRAL"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "3.0",
-     "3.5"
-    ],
-    [
-     "SPG",
-     "27.2",
-     "28.4"
-    ],
-    [
-     "SV",
-     "880",
-     "806"
-    ],
-    [
-     "A",
-     "5.2",
-     "5.9"
-    ],
-    [
-     "GAA",
-     "3.3",
-     "2.5"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45097",
-   "date": "2026-12-15",
-   "slug": "seattle-kraken-vs-nashville-predators-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/seattle-kraken-vs-nashville-predators-dec-15-2026-game-boxscore-45097",
-   "teams": [
-    "SEA",
-    "NSH"
-   ],
-   "standing": [
-    "5TH WEST, PACIFIC",
-    "4TH WEST, CENTRAL"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "3.2",
-     "3.2"
-    ],
-    [
-     "SPG",
-     "23.9",
-     "27.3"
-    ],
-    [
-     "SV",
-     "825",
-     "864"
-    ],
-    [
-     "A",
-     "5.3",
-     "5.5"
-    ],
-    [
-     "GAA",
-     "3.6",
-     "2.8"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45098",
-   "date": "2026-12-15",
-   "slug": "new-york-islanders-vs-utah-mammoth-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/new-york-islanders-vs-utah-mammoth-dec-15-2026-game-boxscore-45098",
-   "teams": [
-    "NYI",
-    "UTA"
-   ],
-   "standing": [
-    "4TH EAST, METROPOLITAN",
-    "5TH WEST, CENTRAL"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "2.8",
-     "3.3"
-    ],
-    [
-     "SPG",
-     "26.8",
-     "28.7"
-    ],
-    [
-     "SV",
-     "839",
-     "783"
-    ],
-    [
-     "A",
-     "4.6",
-     "5.7"
-    ],
-    [
-     "GAA",
-     "2.8",
-     "3.3"
-    ]
-   ]
-  },
-  {
-   "lg": "nhl",
-   "fox": "45099",
-   "date": "2026-12-15",
-   "slug": "washington-capitals-vs-dallas-stars-dec-15-2026",
-   "url": "https://www.foxsports.com/nhl/washington-capitals-vs-dallas-stars-dec-15-2026-game-boxscore-45099",
-   "teams": [
-    "WSH",
-    "DAL"
-   ],
-   "standing": [
-    "5TH EAST, METROPOLITAN",
-    "3RD WEST, CENTRAL"
-   ],
-   "stats": [
-    [
-     "GPG",
-     "3.7",
-     "3.1"
-    ],
-    [
-     "SPG",
-     "29.1",
-     "26.5"
-    ],
-    [
-     "SV",
-     "672",
-     "662"
-    ],
-    [
-     "A",
-     "6.1",
-     "5.5"
-    ],
-    [
-     "GAA",
-     "3.4",
-     "2.5"
-    ]
-   ]
-  },
   {
    "lg": "cbb",
    "fox": "264825",
@@ -2424,33 +1402,33 @@
    ],
    "standing": [
     "8TH WEST",
-    "10TH EAST"
+    "9TH EAST"
    ],
    "stats": [
     [
      "PPG",
      "113.8",
-     "113.3"
+     "113.9"
     ],
     [
      "RPG",
      "46.4",
-     "43.0"
+     "42.7"
     ],
     [
      "APG",
      "24.7",
-     "27.8"
+     "28.2"
     ],
     [
      "TPG",
      "15.5",
-     "13.1"
+     "13.4"
     ],
     [
      "PPG Allowed",
      "110.9",
-     "114.1"
+     "113.8"
     ]
    ]
   },
@@ -2466,17 +1444,17 @@
    ],
    "standing": [
     "6TH WEST",
-    "3RD EAST"
+    "2ND EAST"
    ],
    "stats": [
     [
      "PPG",
-     "113.0",
+     "113.4",
      "111.3"
     ],
     [
      "RPG",
-     "43.0",
+     "42.6",
      "41.5"
     ],
     [
@@ -2486,12 +1464,12 @@
     ],
     [
      "TPG",
-     "14.4",
+     "14.2",
      "11.6"
     ],
     [
      "PPG Allowed",
-     "111.6",
+     "111.9",
      "112.3"
     ]
    ]
@@ -2594,7 +1572,7 @@
    ],
    "standing": [
     "7TH WEST, PACIFIC",
-    "6TH EAST, METROPOLITAN"
+    "7TH EAST, METROPOLITAN"
    ],
    "stats": [
     [
@@ -3019,27 +1997,27 @@
    "stats": [
     [
      "PPG",
-     "72.3",
+     "72.4",
      "90.9"
     ],
     [
      "RPG",
-     "35.4",
+     "34.4",
      "38.3"
     ],
     [
      "APG",
-     "12.0",
+     "11.9",
      "17.9"
     ],
     [
      "TPG",
-     "11.4",
+     "10.8",
      "10.4"
     ],
     [
      "PPG Allowed",
-     "74.6",
+     "74.0",
      "62.1"
     ]
    ]
@@ -3271,34 +2249,34 @@
     "WAS"
    ],
    "standing": [
-    "7TH EAST",
+    "6TH EAST",
     "13TH EAST"
    ],
    "stats": [
     [
      "PPG",
-     "109.3",
-     "108.9"
+     "109.5",
+     "109.1"
     ],
     [
      "RPG",
-     "44.7",
+     "44.4",
      "42.8"
     ],
     [
      "APG",
-     "26.8",
+     "26.9",
      "24.5"
     ],
     [
      "TPG",
-     "12.5",
-     "13.3"
+     "12.6",
+     "13.4"
     ],
     [
      "PPG Allowed",
-     "106.3",
-     "115.8"
+     "106.5",
+     "115.9"
     ]
    ]
   },
@@ -3314,33 +2292,33 @@
    ],
    "standing": [
     "14TH WEST",
-    "2ND EAST"
+    "3RD EAST"
    ],
    "stats": [
     [
      "PPG",
-     "109.3",
-     "119.0"
+     "108.4",
+     "118.5"
     ],
     [
      "RPG",
-     "40.7",
-     "42.9"
+     "40.6",
+     "43.0"
     ],
     [
      "APG",
-     "26.0",
-     "29.3"
+     "25.7",
+     "29.2"
     ],
     [
      "TPG",
-     "16.1",
+     "15.9",
      "14.1"
     ],
     [
      "PPG Allowed",
-     "115.3",
-     "116.5"
+     "115.0",
+     "116.3"
     ]
    ]
   },
@@ -3355,34 +2333,34 @@
     "CHA"
    ],
    "standing": [
-    "10TH WEST",
+    "9TH WEST",
     "14TH EAST"
    ],
    "stats": [
     [
      "PPG",
      "113.2",
-     "102.7"
+     "103.0"
     ],
     [
      "RPG",
      "45.4",
-     "45.7"
+     "46.2"
     ],
     [
      "APG",
-     "23.1",
-     "22.3"
+     "23.2",
+     "22.2"
     ],
     [
      "TPG",
-     "11.4",
-     "16.4"
+     "11.5",
+     "16.3"
     ],
     [
      "PPG Allowed",
-     "110.7",
-     "109.5"
+     "110.3",
+     "108.5"
     ]
    ]
   },
@@ -3397,34 +2375,34 @@
     "BKN"
    ],
    "standing": [
-    "6TH EAST",
+    "7TH EAST",
     "12TH EAST"
    ],
    "stats": [
     [
      "PPG",
-     "109.3",
-     "110.9"
+     "109.4",
+     "111.2"
     ],
     [
      "RPG",
-     "44.3",
-     "41.3"
+     "44.1",
+     "41.2"
     ],
     [
      "APG",
      "26.6",
-     "25.0"
+     "24.9"
     ],
     [
      "TPG",
-     "15.5",
+     "15.4",
      "16.6"
     ],
     [
      "PPG Allowed",
-     "108.8",
-     "116.4"
+     "109.6",
+     "116.7"
     ]
    ]
   },
@@ -3439,24 +2417,24 @@
     "TOR"
    ],
    "standing": [
-    "9TH WEST",
-    "8TH EAST"
+    "10TH WEST",
+    "11TH EAST"
    ],
    "stats": [
     [
      "PPG",
-     "113.4",
-     "112.7"
+     "113.2",
+     "111.9"
     ],
     [
      "RPG",
-     "44.1",
-     "41.0"
+     "43.8",
+     "40.8"
     ],
     [
      "APG",
-     "28.1",
-     "28.0"
+     "27.9",
+     "27.9"
     ],
     [
      "TPG",
@@ -3465,8 +2443,8 @@
     ],
     [
      "PPG Allowed",
-     "113.0",
-     "111.9"
+     "113.6",
+     "111.7"
     ]
    ]
   },
@@ -3487,28 +2465,28 @@
    "stats": [
     [
      "PPG",
-     "110.6",
-     "112.3"
+     "110.0",
+     "112.6"
     ],
     [
      "RPG",
-     "43.8",
-     "44.4"
+     "43.6",
+     "44.5"
     ],
     [
      "APG",
-     "26.5",
-     "27.2"
+     "26.4",
+     "27.1"
     ],
     [
      "TPG",
      "16.7",
-     "14.1"
+     "14.3"
     ],
     [
      "PPG Allowed",
-     "115.9",
-     "102.8"
+     "116.4",
+     "103.2"
     ]
    ]
   },
@@ -3523,34 +2501,34 @@
     "DET"
    ],
    "standing": [
-    "11TH EAST",
+    "10TH EAST",
     "5TH EAST"
    ],
    "stats": [
     [
      "PPG",
-     "114.8",
-     "110.7"
+     "115.4",
+     "110.6"
     ],
     [
      "RPG",
-     "43.7",
+     "43.6",
      "41.2"
     ],
     [
      "APG",
      "26.0",
-     "27.4"
+     "27.5"
     ],
     [
      "TPG",
-     "14.0",
-     "13.5"
+     "13.9",
+     "13.6"
     ],
     [
      "PPG Allowed",
-     "117.9",
-     "106.3"
+     "117.7",
+     "106.8"
     ]
    ]
   },
@@ -3571,28 +2549,28 @@
    "stats": [
     [
      "PPG",
-     "106.3",
+     "106.1",
      "114.3"
     ],
     [
      "RPG",
-     "41.5",
-     "43.3"
+     "41.7",
+     "43.0"
     ],
     [
      "APG",
-     "24.3",
-     "23.4"
+     "24.2",
+     "23.2"
     ],
     [
      "TPG",
-     "15.6",
-     "14.8"
+     "15.8",
+     "14.6"
     ],
     [
      "PPG Allowed",
-     "118.6",
-     "120.0"
+     "118.4",
+     "119.8"
     ]
    ]
   },
@@ -3608,23 +2586,23 @@
    ],
    "standing": [
     "2ND WEST",
-    "3RD WEST"
+    "4TH WEST"
    ],
    "stats": [
     [
      "PPG",
-     "117.2",
+     "117.3",
      "116.0"
     ],
     [
      "RPG",
      "41.8",
-     "46.6"
+     "46.4"
     ],
     [
      "APG",
-     "24.4",
-     "25.3"
+     "24.3",
+     "25.6"
     ],
     [
      "TPG",
@@ -3633,8 +2611,8 @@
     ],
     [
      "PPG Allowed",
-     "111.7",
-     "107.2"
+     "111.9",
+     "107.7"
     ]
    ]
   },
@@ -3649,34 +2627,34 @@
     "MEM"
    ],
    "standing": [
-    "4TH WEST",
+    "3RD WEST",
     "5TH WEST"
    ],
    "stats": [
     [
      "PPG",
-     "117.8",
-     "116.3"
+     "118.0",
+     "116.2"
     ],
     [
      "RPG",
-     "44.9",
+     "45.0",
      "45.8"
     ],
     [
      "APG",
-     "28.8",
-     "26.8"
+     "29.0",
+     "27.0"
     ],
     [
      "TPG",
-     "13.5",
-     "14.6"
+     "13.6",
+     "14.7"
     ],
     [
      "PPG Allowed",
      "109.7",
-     "109.0"
+     "108.9"
     ]
    ]
   },
@@ -3697,28 +2675,28 @@
    "stats": [
     [
      "PPG",
-     "112.6",
+     "112.9",
      "110.0"
     ],
     [
      "RPG",
-     "40.8",
-     "44.5"
+     "41.0",
+     "44.4"
     ],
     [
      "APG",
-     "26.0",
+     "26.1",
      "25.5"
     ],
     [
      "TPG",
-     "13.3",
-     "15.3"
+     "13.2",
+     "15.4"
     ],
     [
      "PPG Allowed",
-     "114.7",
-     "120.6"
+     "114.4",
+     "120.7"
     ]
    ]
   },
@@ -3733,34 +2711,34 @@
     "SAS"
    ],
    "standing": [
-    "9TH EAST",
+    "8TH EAST",
     "1ST WEST"
    ],
    "stats": [
     [
      "PPG",
-     "114.5",
-     "117.2"
+     "115.1",
+     "116.8"
     ],
     [
      "RPG",
-     "42.5",
-     "46.9"
+     "42.8",
+     "47.0"
     ],
     [
      "APG",
-     "27.7",
-     "28.1"
+     "28.0",
+     "28.0"
     ],
     [
      "TPG",
-     "15.5",
-     "12.0"
+     "15.4",
+     "12.1"
     ],
     [
      "PPG Allowed",
-     "119.9",
-     "107.0"
+     "119.0",
+     "106.5"
     ]
    ]
   },
@@ -3776,7 +2754,7 @@
    ],
    "standing": [
     "8TH EAST, ATLANTIC",
-    "7TH EAST, METROPOLITAN"
+    "6TH EAST, METROPOLITAN"
    ],
    "stats": [
     [
@@ -3787,17 +2765,17 @@
     [
      "SPG",
      "28.5",
-     "25.0"
+     "25.1"
     ],
     [
      "SV",
      "729",
-     "844"
+     "869"
     ],
     [
      "A",
      "4.3",
-     "4.5"
+     "4.6"
     ],
     [
      "GAA",
@@ -3860,7 +2838,7 @@
    ],
    "standing": [
     "5TH WEST, PACIFIC",
-    "6TH EAST, METROPOLITAN"
+    "7TH EAST, METROPOLITAN"
    ],
    "stats": [
     [
@@ -3908,17 +2886,17 @@
     [
      "GPG",
      "3.2",
-     "2.9"
+     "2.8"
     ],
     [
      "SPG",
      "27.5",
-     "26.0"
+     "26.1"
     ],
     [
      "SV",
      "887",
-     "844"
+     "870"
     ],
     [
      "A",
@@ -3954,12 +2932,12 @@
     ],
     [
      "SPG",
-     "26.6",
+     "26.7",
      "28.9"
     ],
     [
      "SV",
-     "767",
+     "784",
      "818"
     ],
     [
@@ -3969,7 +2947,7 @@
     ],
     [
      "GAA",
-     "3.8",
+     "3.7",
      "2.5"
     ]
    ]
@@ -3997,12 +2975,12 @@
     [
      "SPG",
      "34.1",
-     "30.9"
+     "31.2"
     ],
     [
      "SV",
      "671",
-     "786"
+     "815"
     ],
     [
      "A",
@@ -4038,13 +3016,13 @@
     ],
     [
      "SPG",
-     "26.8",
-     "29.0"
+     "27.0",
+     "29.1"
     ],
     [
      "SV",
-     "866",
-     "776"
+     "903",
+     "791"
     ],
     [
      "A",
@@ -4097,6 +3075,888 @@
      "GAA",
      "3.9",
      "2.7"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "264559",
+   "date": "2026-12-19",
+   "slug": "depaul-blue-demons-vs-st-johns-red-storm-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/depaul-blue-demons-vs-st-johns-red-storm-dec-19-2026-game-boxscore-264559",
+   "teams": [
+    "DEP",
+    "SJU"
+   ],
+   "standing": [
+    "7TH BIG EAST",
+    "3RD BIG EAST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "76.1",
+     "87.8"
+    ],
+    [
+     "RPG",
+     "34.5",
+     "36.1"
+    ],
+    [
+     "APG",
+     "16.3",
+     "19.1"
+    ],
+    [
+     "TPG",
+     "10.9",
+     "10.3"
+    ],
+    [
+     "PPG Allowed",
+     "61.1",
+     "69.3"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "264806",
+   "date": "2026-12-19",
+   "slug": "providence-friars-vs-syracuse-orange-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/providence-friars-vs-syracuse-orange-dec-19-2026-game-boxscore-264806",
+   "teams": [
+    "PROV",
+    "SYR"
+   ],
+   "standing": [
+    "1ST BIG EAST",
+    "5TH ACC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "76.2",
+     "82.6"
+    ],
+    [
+     "RPG",
+     "33.3",
+     "32.6"
+    ],
+    [
+     "APG",
+     "16.5",
+     "16.7"
+    ],
+    [
+     "TPG",
+     "12.8",
+     "10.7"
+    ],
+    [
+     "PPG Allowed",
+     "65.3",
+     "63.8"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "264836",
+   "date": "2026-12-19",
+   "slug": "colorado-buffaloes-vs-purdue-boilermakers-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/colorado-buffaloes-vs-purdue-boilermakers-dec-19-2026-game-boxscore-264836",
+   "teams": [
+    "COLO",
+    "PUR"
+   ],
+   "standing": [
+    "14TH BIG 12",
+    "13TH BIG TEN"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "76.8",
+     "73.4"
+    ],
+    [
+     "RPG",
+     "31.1",
+     "33.1"
+    ],
+    [
+     "APG",
+     "16.5",
+     "16.8"
+    ],
+    [
+     "TPG",
+     "11.9",
+     "10.8"
+    ],
+    [
+     "PPG Allowed",
+     "69.6",
+     "67.1"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "265377",
+   "date": "2026-12-19",
+   "slug": "south-carolina-gamecocks-vs-maryland-terrapins-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/south-carolina-gamecocks-vs-maryland-terrapins-dec-19-2026-game-boxscore-265377",
+   "teams": [
+    "SCAR",
+    "MD"
+   ],
+   "standing": [
+    "7TH SEC",
+    "12TH BIG TEN"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "73.9",
+     "79.7"
+    ],
+    [
+     "RPG",
+     "30.9",
+     "35.6"
+    ],
+    [
+     "APG",
+     "11.9",
+     "12.3"
+    ],
+    [
+     "TPG",
+     "10.8",
+     "12.1"
+    ],
+    [
+     "PPG Allowed",
+     "63.6",
+     "70.8"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "265852",
+   "date": "2026-12-19",
+   "slug": "utah-state-aggies-vs-tulsa-golden-hurricane-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/utah-state-aggies-vs-tulsa-golden-hurricane-dec-19-2026-game-boxscore-265852",
+   "teams": [
+    "USU",
+    "TLSA"
+   ],
+   "standing": [
+    "2ND PAC-12",
+    "4TH AAC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "98.5",
+     "83.8"
+    ],
+    [
+     "RPG",
+     "36.3",
+     "37.3"
+    ],
+    [
+     "APG",
+     "21.9",
+     "16.1"
+    ],
+    [
+     "TPG",
+     "9.6",
+     "12.0"
+    ],
+    [
+     "PPG Allowed",
+     "69.5",
+     "63.5"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "265985",
+   "date": "2026-12-19",
+   "slug": "villanova-wildcats-vs-creighton-bluejays-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/villanova-wildcats-vs-creighton-bluejays-dec-19-2026-game-boxscore-265985",
+   "teams": [
+    "VILL",
+    "CREI"
+   ],
+   "standing": [
+    "9TH BIG EAST",
+    "4TH BIG EAST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "74.7",
+     "82.5"
+    ],
+    [
+     "RPG",
+     "37.8",
+     "32.8"
+    ],
+    [
+     "APG",
+     "15.8",
+     "17.6"
+    ],
+    [
+     "TPG",
+     "11.6",
+     "11.3"
+    ],
+    [
+     "PPG Allowed",
+     "66.2",
+     "73.7"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266051",
+   "date": "2026-12-19",
+   "slug": "seton-hall-pirates-vs-georgetown-hoyas-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/seton-hall-pirates-vs-georgetown-hoyas-dec-19-2026-game-boxscore-266051",
+   "teams": [
+    "HALL",
+    "GTWN"
+   ],
+   "standing": [
+    "2ND BIG EAST",
+    "5TH BIG EAST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "74.0",
+     "85.7"
+    ],
+    [
+     "RPG",
+     "33.1",
+     "32.8"
+    ],
+    [
+     "APG",
+     "15.3",
+     "18.9"
+    ],
+    [
+     "TPG",
+     "11.7",
+     "10.4"
+    ],
+    [
+     "PPG Allowed",
+     "60.6",
+     "74.6"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266097",
+   "date": "2026-12-19",
+   "slug": "quinnipiac-bobcats-vs-ucla-bruins-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/quinnipiac-bobcats-vs-ucla-bruins-dec-19-2026-game-boxscore-266097",
+   "teams": [
+    "QUIN",
+    "UCLA"
+   ],
+   "standing": [
+    "12TH METRO",
+    "5TH BIG TEN"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "70.5",
+     "89.3"
+    ],
+    [
+     "RPG",
+     "33.7",
+     "35.5"
+    ],
+    [
+     "APG",
+     "13.0",
+     "18.5"
+    ],
+    [
+     "TPG",
+     "10.6",
+     "8.7"
+    ],
+    [
+     "PPG Allowed",
+     "73.7",
+     "67.3"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266214",
+   "date": "2026-12-19",
+   "slug": "wisconsin-badgers-vs-auburn-tigers-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/wisconsin-badgers-vs-auburn-tigers-dec-19-2026-game-boxscore-266214",
+   "teams": [
+    "WIS",
+    "AUB"
+   ],
+   "standing": [
+    "11TH BIG TEN",
+    "11TH SEC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "71.5",
+     "82.9"
+    ],
+    [
+     "RPG",
+     "35.5",
+     "36.2"
+    ],
+    [
+     "APG",
+     "13.9",
+     "16.5"
+    ],
+    [
+     "TPG",
+     "10.6",
+     "10.6"
+    ],
+    [
+     "PPG Allowed",
+     "66.9",
+     "63.8"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266318",
+   "date": "2026-12-19",
+   "slug": "byu-cougars-vs-san-diego-state-aztecs-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/byu-cougars-vs-san-diego-state-aztecs-dec-19-2026-game-boxscore-266318",
+   "teams": [
+    "BYU",
+    "SDSU"
+   ],
+   "standing": [
+    "3RD BIG 12",
+    "4TH PAC-12"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "91.0",
+     "82.3"
+    ],
+    [
+     "RPG",
+     "37.7",
+     "32.8"
+    ],
+    [
+     "APG",
+     "17.3",
+     "16.2"
+    ],
+    [
+     "TPG",
+     "11.8",
+     "12.7"
+    ],
+    [
+     "PPG Allowed",
+     "71.3",
+     "68.3"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266407",
+   "date": "2026-12-19",
+   "slug": "baylor-bears-vs-washington-huskies-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/baylor-bears-vs-washington-huskies-dec-19-2026-game-boxscore-266407",
+   "teams": [
+    "BAY",
+    "WASH"
+   ],
+   "standing": [
+    "12TH BIG 12",
+    "17TH BIG TEN"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "83.8",
+     "78.0"
+    ],
+    [
+     "RPG",
+     "33.5",
+     "32.1"
+    ],
+    [
+     "APG",
+     "17.5",
+     "16.0"
+    ],
+    [
+     "TPG",
+     "10.9",
+     "10.8"
+    ],
+    [
+     "PPG Allowed",
+     "66.8",
+     "71.5"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266444",
+   "date": "2026-12-19",
+   "slug": "jacksonville-dolphins-vs-usc-trojans-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/jacksonville-dolphins-vs-usc-trojans-dec-19-2026-game-boxscore-266444",
+   "teams": [
+    "JAC",
+    "USC"
+   ],
+   "standing": [
+    "6TH A-SUN",
+    "2ND BIG TEN"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "77.5",
+     "83.6"
+    ],
+    [
+     "RPG",
+     "33.4",
+     "35.1"
+    ],
+    [
+     "APG",
+     "13.3",
+     "16.8"
+    ],
+    [
+     "TPG",
+     "9.8",
+     "12.6"
+    ],
+    [
+     "PPG Allowed",
+     "77.5",
+     "65.3"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266475",
+   "date": "2026-12-19",
+   "slug": "clemson-tigers-vs-cincinnati-bearcats-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/clemson-tigers-vs-cincinnati-bearcats-dec-19-2026-game-boxscore-266475",
+   "teams": [
+    "CLEM",
+    "CIN"
+   ],
+   "standing": [
+    "18TH ACC",
+    "2ND BIG 12"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "71.5",
+     "81.5"
+    ],
+    [
+     "RPG",
+     "30.4",
+     "32.5"
+    ],
+    [
+     "APG",
+     "14.0",
+     "17.6"
+    ],
+    [
+     "TPG",
+     "11.4",
+     "10.4"
+    ],
+    [
+     "PPG Allowed",
+     "68.6",
+     "64.7"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "266670",
+   "date": "2026-12-19",
+   "slug": "arkansas-razorbacks-vs-arizona-wildcats-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/arkansas-razorbacks-vs-arizona-wildcats-dec-19-2026-game-boxscore-266670",
+   "teams": [
+    "ARK",
+    "ARIZ"
+   ],
+   "standing": [
+    "10TH SEC",
+    "7TH BIG 12"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "83.9",
+     "89.9"
+    ],
+    [
+     "RPG",
+     "33.1",
+     "35.5"
+    ],
+    [
+     "APG",
+     "19.5",
+     "17.8"
+    ],
+    [
+     "TPG",
+     "9.9",
+     "11.2"
+    ],
+    [
+     "PPG Allowed",
+     "68.7",
+     "75.0"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "267240",
+   "date": "2026-12-19",
+   "slug": "north-carolina-tar-heels-vs-kentucky-wildcats-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/north-carolina-tar-heels-vs-kentucky-wildcats-dec-19-2026-game-boxscore-267240",
+   "teams": [
+    "UNC",
+    "UK"
+   ],
+   "standing": [
+    "14TH ACC",
+    "12TH SEC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "81.6",
+     "77.4"
+    ],
+    [
+     "RPG",
+     "35.5",
+     "31.9"
+    ],
+    [
+     "APG",
+     "13.3",
+     "16.0"
+    ],
+    [
+     "TPG",
+     "10.4",
+     "9.4"
+    ],
+    [
+     "PPG Allowed",
+     "71.8",
+     "70.1"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "267717",
+   "date": "2026-12-19",
+   "slug": "west-virginia-mountaineers-vs-wake-forest-demon-deacons-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/west-virginia-mountaineers-vs-wake-forest-demon-deacons-dec-19-2026-game-boxscore-267717",
+   "teams": [
+    "WVU",
+    "WAKE"
+   ],
+   "standing": [
+    "4TH BIG 12",
+    "12TH ACC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "81.2",
+     "84.1"
+    ],
+    [
+     "RPG",
+     "33.3",
+     "31.3"
+    ],
+    [
+     "APG",
+     "14.2",
+     "15.3"
+    ],
+    [
+     "TPG",
+     "9.1",
+     "10.7"
+    ],
+    [
+     "PPG Allowed",
+     "61.3",
+     "67.9"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "267786",
+   "date": "2026-12-19",
+   "slug": "nc-state-wolfpack-vs-ole-miss-rebels-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/nc-state-wolfpack-vs-ole-miss-rebels-dec-19-2026-game-boxscore-267786",
+   "teams": [
+    "NCST",
+    "MISS"
+   ],
+   "standing": [
+    "10TH ACC",
+    "4TH SEC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "83.0",
+     "84.5"
+    ],
+    [
+     "RPG",
+     "35.0",
+     "31.7"
+    ],
+    [
+     "APG",
+     "17.6",
+     "20.3"
+    ],
+    [
+     "TPG",
+     "9.7",
+     "9.4"
+    ],
+    [
+     "PPG Allowed",
+     "68.8",
+     "61.7"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "267900",
+   "date": "2026-12-19",
+   "slug": "georgia-tech-yellow-jackets-vs-butler-bulldogs-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/georgia-tech-yellow-jackets-vs-butler-bulldogs-dec-19-2026-game-boxscore-267900",
+   "teams": [
+    "GT",
+    "BUT"
+   ],
+   "standing": [
+    "17TH ACC",
+    "11TH BIG EAST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "82.3",
+     "82.3"
+    ],
+    [
+     "RPG",
+     "33.4",
+     "37.3"
+    ],
+    [
+     "APG",
+     "15.0",
+     "18.7"
+    ],
+    [
+     "TPG",
+     "13.2",
+     "13.9"
+    ],
+    [
+     "PPG Allowed",
+     "79.3",
+     "72.8"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "268188",
+   "date": "2026-12-19",
+   "slug": "kansas-jayhawks-vs-ohio-state-buckeyes-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/kansas-jayhawks-vs-ohio-state-buckeyes-dec-19-2026-game-boxscore-268188",
+   "teams": [
+    "KU",
+    "OSU"
+   ],
+   "standing": [
+    "5TH BIG 12",
+    "9TH BIG TEN"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "86.1",
+     "83.7"
+    ],
+    [
+     "RPG",
+     "38.9",
+     "32.6"
+    ],
+    [
+     "APG",
+     "17.7",
+     "16.4"
+    ],
+    [
+     "TPG",
+     "12.4",
+     "10.0"
+    ],
+    [
+     "PPG Allowed",
+     "68.4",
+     "73.8"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "268266",
+   "date": "2026-12-19",
+   "slug": "gonzaga-bulldogs-vs-michigan-state-spartans-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/gonzaga-bulldogs-vs-michigan-state-spartans-dec-19-2026-game-boxscore-268266",
+   "teams": [
+    "GONZ",
+    "MSU"
+   ],
+   "standing": [
+    "8TH PAC-12",
+    "4TH BIG TEN"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "86.7",
+     "81.5"
+    ],
+    [
+     "RPG",
+     "35.8",
+     "36.8"
+    ],
+    [
+     "APG",
+     "18.6",
+     "18.3"
+    ],
+    [
+     "TPG",
+     "10.0",
+     "11.6"
+    ],
+    [
+     "PPG Allowed",
+     "72.0",
+     "65.3"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "268776",
+   "date": "2026-12-19",
+   "slug": "murray-state-racers-vs-indiana-state-sycamores-dec-19-2026",
+   "url": "https://www.foxsports.com/college-basketball/murray-state-racers-vs-indiana-state-sycamores-dec-19-2026-game-boxscore-268776",
+   "teams": [
+    "MURR",
+    "INST"
+   ],
+   "standing": [
+    "3RD MVC",
+    "11TH MVC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "87.8",
+     "73.8"
+    ],
+    [
+     "RPG",
+     "36.3",
+     "29.7"
+    ],
+    [
+     "APG",
+     "16.6",
+     "15.8"
+    ],
+    [
+     "TPG",
+     "13.1",
+     "11.3"
+    ],
+    [
+     "PPG Allowed",
+     "68.0",
+     "67.8"
     ]
    ]
   },
@@ -4233,6 +4093,174 @@
    ]
   },
   {
+   "lg": "nba",
+   "fox": "106912",
+   "date": "2026-12-19",
+   "slug": "portland-trail-blazers-vs-charlotte-hornets-dec-19-2026",
+   "url": "https://www.foxsports.com/nba/portland-trail-blazers-vs-charlotte-hornets-dec-19-2026-game-boxscore-106912",
+   "teams": [
+    "POR",
+    "CHA"
+   ],
+   "standing": [
+    "8TH WEST",
+    "14TH EAST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "113.8",
+     "103.0"
+    ],
+    [
+     "RPG",
+     "46.4",
+     "46.2"
+    ],
+    [
+     "APG",
+     "24.7",
+     "22.2"
+    ],
+    [
+     "TPG",
+     "15.5",
+     "16.3"
+    ],
+    [
+     "PPG Allowed",
+     "110.9",
+     "108.5"
+    ]
+   ]
+  },
+  {
+   "lg": "nba",
+   "fox": "106913",
+   "date": "2026-12-19",
+   "slug": "orlando-magic-vs-atlanta-hawks-dec-19-2026",
+   "url": "https://www.foxsports.com/nba/orlando-magic-vs-atlanta-hawks-dec-19-2026-game-boxscore-106913",
+   "teams": [
+    "ORL",
+    "ATL"
+   ],
+   "standing": [
+    "7TH EAST",
+    "4TH EAST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "109.4",
+     "114.1"
+    ],
+    [
+     "RPG",
+     "44.1",
+     "45.3"
+    ],
+    [
+     "APG",
+     "26.6",
+     "29.2"
+    ],
+    [
+     "TPG",
+     "15.4",
+     "14.7"
+    ],
+    [
+     "PPG Allowed",
+     "109.6",
+     "112.2"
+    ]
+   ]
+  },
+  {
+   "lg": "nba",
+   "fox": "106914",
+   "date": "2026-12-19",
+   "slug": "chicago-bulls-vs-dallas-mavericks-dec-19-2026",
+   "url": "https://www.foxsports.com/nba/chicago-bulls-vs-dallas-mavericks-dec-19-2026-game-boxscore-106914",
+   "teams": [
+    "CHI",
+    "DAL"
+   ],
+   "standing": [
+    "8TH EAST",
+    "6TH WEST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "115.1",
+     "113.4"
+    ],
+    [
+     "RPG",
+     "42.8",
+     "42.6"
+    ],
+    [
+     "APG",
+     "28.0",
+     "26.6"
+    ],
+    [
+     "TPG",
+     "15.4",
+     "14.2"
+    ],
+    [
+     "PPG Allowed",
+     "119.0",
+     "111.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nba",
+   "fox": "106915",
+   "date": "2026-12-19",
+   "slug": "los-angeles-lakers-vs-denver-nuggets-dec-19-2026",
+   "url": "https://www.foxsports.com/nba/los-angeles-lakers-vs-denver-nuggets-dec-19-2026-game-boxscore-106915",
+   "teams": [
+    "LAL",
+    "DEN"
+   ],
+   "standing": [
+    "2ND WEST",
+    "7TH WEST"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "117.3",
+     "115.5"
+    ],
+    [
+     "RPG",
+     "41.8",
+     "40.8"
+    ],
+    [
+     "APG",
+     "24.3",
+     "27.5"
+    ],
+    [
+     "TPG",
+     "15.5",
+     "13.0"
+    ],
+    [
+     "PPG Allowed",
+     "111.9",
+     "115.9"
+    ]
+   ]
+  },
+  {
    "lg": "nfl",
    "fox": "11099",
    "date": "2026-12-19",
@@ -4317,6 +4345,912 @@
      "OPP RUSH YARDS",
      "107.5",
      "99.4"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45119",
+   "date": "2026-12-19",
+   "slug": "boston-bruins-vs-new-jersey-devils-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/boston-bruins-vs-new-jersey-devils-dec-19-2026-game-boxscore-45119",
+   "teams": [
+    "BOS",
+    "NJ"
+   ],
+   "standing": [
+    "5TH EAST, ATLANTIC",
+    "2ND EAST, METROPOLITAN"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.5",
+     "4.1"
+    ],
+    [
+     "SPG",
+     "27.1",
+     "31.8"
+    ],
+    [
+     "SV",
+     "839",
+     "785"
+    ],
+    [
+     "A",
+     "5.9",
+     "6.6"
+    ],
+    [
+     "GAA",
+     "3.0",
+     "2.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45120",
+   "date": "2026-12-19",
+   "slug": "calgary-flames-vs-florida-panthers-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/calgary-flames-vs-florida-panthers-dec-19-2026-game-boxscore-45120",
+   "teams": [
+    "CGY",
+    "FLA"
+   ],
+   "standing": [
+    "6TH WEST, PACIFIC",
+    "2ND EAST, ATLANTIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.5",
+     "3.3"
+    ],
+    [
+     "SPG",
+     "27.9",
+     "28.7"
+    ],
+    [
+     "SV",
+     "924",
+     "809"
+    ],
+    [
+     "A",
+     "4.3",
+     "5.4"
+    ],
+    [
+     "GAA",
+     "3.6",
+     "2.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45121",
+   "date": "2026-12-19",
+   "slug": "utah-mammoth-vs-edmonton-oilers-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/utah-mammoth-vs-edmonton-oilers-dec-19-2026-game-boxscore-45121",
+   "teams": [
+    "UTA",
+    "EDM"
+   ],
+   "standing": [
+    "4TH WEST, CENTRAL",
+    "1ST WEST, PACIFIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.3",
+     "3.6"
+    ],
+    [
+     "SPG",
+     "28.7",
+     "25.3"
+    ],
+    [
+     "SV",
+     "807",
+     "862"
+    ],
+    [
+     "A",
+     "5.7",
+     "5.9"
+    ],
+    [
+     "GAA",
+     "3.3",
+     "2.7"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45122",
+   "date": "2026-12-19",
+   "slug": "st-louis-blues-vs-washington-capitals-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/st-louis-blues-vs-washington-capitals-dec-19-2026-game-boxscore-45122",
+   "teams": [
+    "STL",
+    "WSH"
+   ],
+   "standing": [
+    "7TH WEST, CENTRAL",
+    "5TH EAST, METROPOLITAN"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.2",
+     "3.6"
+    ],
+    [
+     "SPG",
+     "26.1",
+     "28.2"
+    ],
+    [
+     "SV",
+     "942",
+     "695"
+    ],
+    [
+     "A",
+     "5.4",
+     "5.9"
+    ],
+    [
+     "GAA",
+     "3.3",
+     "3.3"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45123",
+   "date": "2026-12-19",
+   "slug": "dallas-stars-vs-winnipeg-jets-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/dallas-stars-vs-winnipeg-jets-dec-19-2026-game-boxscore-45123",
+   "teams": [
+    "DAL",
+    "WPG"
+   ],
+   "standing": [
+    "3RD WEST, CENTRAL",
+    "6TH WEST, CENTRAL"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.0",
+     "3.0"
+    ],
+    [
+     "SPG",
+     "25.7",
+     "26.9"
+    ],
+    [
+     "SV",
+     "681",
+     "933"
+    ],
+    [
+     "A",
+     "5.3",
+     "5.0"
+    ],
+    [
+     "GAA",
+     "2.4",
+     "3.1"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45124",
+   "date": "2026-12-19",
+   "slug": "tampa-bay-lightning-vs-toronto-maple-leafs-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/tampa-bay-lightning-vs-toronto-maple-leafs-dec-19-2026-game-boxscore-45124",
+   "teams": [
+    "TB",
+    "TOR"
+   ],
+   "standing": [
+    "3RD EAST, ATLANTIC",
+    "7TH EAST, ATLANTIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.2",
+     "2.9"
+    ],
+    [
+     "SPG",
+     "28.3",
+     "26.8"
+    ],
+    [
+     "SV",
+     "704",
+     "921"
+    ],
+    [
+     "A",
+     "5.2",
+     "5.2"
+    ],
+    [
+     "GAA",
+     "3.0",
+     "3.3"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45125",
+   "date": "2026-12-19",
+   "slug": "montreal-canadiens-vs-minnesota-wild-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/montreal-canadiens-vs-minnesota-wild-dec-19-2026-game-boxscore-45125",
+   "teams": [
+    "MTL",
+    "MIN"
+   ],
+   "standing": [
+    "4TH EAST, ATLANTIC",
+    "1ST WEST, CENTRAL"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.8",
+     "3.5"
+    ],
+    [
+     "SPG",
+     "27.4",
+     "28.9"
+    ],
+    [
+     "SV",
+     "824",
+     "818"
+    ],
+    [
+     "A",
+     "4.7",
+     "5.9"
+    ],
+    [
+     "GAA",
+     "3.0",
+     "2.5"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45126",
+   "date": "2026-12-19",
+   "slug": "los-angeles-kings-vs-columbus-blue-jackets-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/los-angeles-kings-vs-columbus-blue-jackets-dec-19-2026-game-boxscore-45126",
+   "teams": [
+    "LA",
+    "CBJ"
+   ],
+   "standing": [
+    "7TH WEST, PACIFIC",
+    "8TH EAST, METROPOLITAN"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.9",
+     "2.5"
+    ],
+    [
+     "SPG",
+     "27.5",
+     "26.3"
+    ],
+    [
+     "SV",
+     "777",
+     "811"
+    ],
+    [
+     "A",
+     "4.8",
+     "4.4"
+    ],
+    [
+     "GAA",
+     "3.3",
+     "3.2"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45127",
+   "date": "2026-12-19",
+   "slug": "san-jose-sharks-vs-vancouver-canucks-dec-19-2026",
+   "url": "https://www.foxsports.com/nhl/san-jose-sharks-vs-vancouver-canucks-dec-19-2026-game-boxscore-45127",
+   "teams": [
+    "SJ",
+    "VAN"
+   ],
+   "standing": [
+    "4TH WEST, PACIFIC",
+    "8TH WEST, PACIFIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.8",
+     "2.6"
+    ],
+    [
+     "SPG",
+     "27.8",
+     "22.9"
+    ],
+    [
+     "SV",
+     "1008",
+     "944"
+    ],
+    [
+     "A",
+     "4.8",
+     "4.5"
+    ],
+    [
+     "GAA",
+     "3.8",
+     "4.4"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11101",
+   "date": "2026-12-20",
+   "slug": "miami-dolphins-vs-green-bay-packers-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-miami-dolphins-vs-green-bay-packers-dec-20-2026-game-boxscore-11101",
+   "teams": [
+    "MIA",
+    "GB"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "15.5",
+     "23.8"
+    ],
+    [
+     "PASS YARDS",
+     "172.1",
+     "267.5"
+    ],
+    [
+     "RUSH YARDS",
+     "103.3",
+     "73.3"
+    ],
+    [
+     "OPP PTS/G",
+     "26.4",
+     "23.6"
+    ],
+    [
+     "OPP PASS YARDS",
+     "217.9",
+     "199.3"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "114.3",
+     "133.5"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11102",
+   "date": "2026-12-20",
+   "slug": "new-orleans-saints-vs-tampa-bay-buccaneers-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-new-orleans-saints-vs-tampa-bay-buccaneers-dec-20-2026-game-boxscore-11102",
+   "teams": [
+    "NO",
+    "TB"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "21.5",
+     "22.8"
+    ],
+    [
+     "PASS YARDS",
+     "218.1",
+     "169.8"
+    ],
+    [
+     "RUSH YARDS",
+     "100.9",
+     "148.2"
+    ],
+    [
+     "OPP PTS/G",
+     "27.8",
+     "22.2"
+    ],
+    [
+     "OPP PASS YARDS",
+     "230.5",
+     "229.0"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "133.5",
+     "91.6"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11103",
+   "date": "2026-12-20",
+   "slug": "indianapolis-colts-vs-tennessee-titans-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-indianapolis-colts-vs-tennessee-titans-dec-20-2026-game-boxscore-11103",
+   "teams": [
+    "IND",
+    "TEN"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "20.6",
+     "20.6"
+    ],
+    [
+     "PASS YARDS",
+     "168.5",
+     "197.6"
+    ],
+    [
+     "RUSH YARDS",
+     "125.0",
+     "104.8"
+    ],
+    [
+     "OPP PTS/G",
+     "25.5",
+     "29.1"
+    ],
+    [
+     "OPP PASS YARDS",
+     "212.5",
+     "268.2"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "130.0",
+     "121.3"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11104",
+   "date": "2026-12-20",
+   "slug": "atlanta-falcons-vs-washington-commanders-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-atlanta-falcons-vs-washington-commanders-dec-20-2026-game-boxscore-11104",
+   "teams": [
+    "ATL",
+    "WAS"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "18.5",
+     "22.1"
+    ],
+    [
+     "PASS YARDS",
+     "199.0",
+     "200.7"
+    ],
+    [
+     "RUSH YARDS",
+     "122.5",
+     "126.6"
+    ],
+    [
+     "OPP PTS/G",
+     "25.6",
+     "23.5"
+    ],
+    [
+     "OPP PASS YARDS",
+     "234.4",
+     "244.3"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "120.2",
+     "100.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11105",
+   "date": "2026-12-20",
+   "slug": "cincinnati-bengals-vs-carolina-panthers-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-cincinnati-bengals-vs-carolina-panthers-dec-20-2026-game-boxscore-11105",
+   "teams": [
+    "CIN",
+    "CAR"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "27.5",
+     "27.8"
+    ],
+    [
+     "PASS YARDS",
+     "277.2",
+     "256.0"
+    ],
+    [
+     "RUSH YARDS",
+     "85.5",
+     "116.2"
+    ],
+    [
+     "OPP PTS/G",
+     "20.8",
+     "27.1"
+    ],
+    [
+     "OPP PASS YARDS",
+     "221.6",
+     "236.6"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "123.6",
+     "124.8"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11106",
+   "date": "2026-12-20",
+   "slug": "cleveland-browns-vs-new-york-giants-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-cleveland-browns-vs-new-york-giants-dec-20-2026-game-boxscore-11106",
+   "teams": [
+    "CLE",
+    "NYG"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "19.6",
+     "22.5"
+    ],
+    [
+     "PASS YARDS",
+     "218.8",
+     "215.5"
+    ],
+    [
+     "RUSH YARDS",
+     "107.5",
+     "106.7"
+    ],
+    [
+     "OPP PTS/G",
+     "19.9",
+     "24.2"
+    ],
+    [
+     "OPP PASS YARDS",
+     "207.5",
+     "203.9"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "109.8",
+     "125.7"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11107",
+   "date": "2026-12-20",
+   "slug": "baltimore-ravens-vs-pittsburgh-steelers-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-baltimore-ravens-vs-pittsburgh-steelers-dec-20-2026-game-boxscore-11107",
+   "teams": [
+    "BAL",
+    "PIT"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "22.8",
+     "20.2"
+    ],
+    [
+     "PASS YARDS",
+     "218.5",
+     "201.2"
+    ],
+    [
+     "RUSH YARDS",
+     "126.9",
+     "104.2"
+    ],
+    [
+     "OPP PTS/G",
+     "27.2",
+     "18.7"
+    ],
+    [
+     "OPP PASS YARDS",
+     "231.1",
+     "218.4"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "104.1",
+     "84.5"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11108",
+   "date": "2026-12-20",
+   "slug": "jacksonville-jaguars-vs-houston-texans-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-jacksonville-jaguars-vs-houston-texans-dec-20-2026-game-boxscore-11108",
+   "teams": [
+    "JAX",
+    "HOU"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "27.7",
+     "24.2"
+    ],
+    [
+     "PASS YARDS",
+     "231.2",
+     "256.6"
+    ],
+    [
+     "RUSH YARDS",
+     "113.2",
+     "89.6"
+    ],
+    [
+     "OPP PTS/G",
+     "17.2",
+     "21.5"
+    ],
+    [
+     "OPP PASS YARDS",
+     "222.9",
+     "222.8"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "89.5",
+     "108.1"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11109",
+   "date": "2026-12-20",
+   "slug": "new-york-jets-vs-arizona-cardinals-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-new-york-jets-vs-arizona-cardinals-dec-20-2026-game-boxscore-11109",
+   "teams": [
+    "NYJ",
+    "ARI"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "20.5",
+     "19.0"
+    ],
+    [
+     "PASS YARDS",
+     "206.5",
+     "200.2"
+    ],
+    [
+     "RUSH YARDS",
+     "109.6",
+     "104.5"
+    ],
+    [
+     "OPP PTS/G",
+     "24.2",
+     "29.8"
+    ],
+    [
+     "OPP PASS YARDS",
+     "196.2",
+     "214.2"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "126.8",
+     "124.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11110",
+   "date": "2026-12-20",
+   "slug": "denver-broncos-vs-las-vegas-raiders-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-denver-broncos-vs-las-vegas-raiders-dec-20-2026-game-boxscore-11110",
+   "teams": [
+    "DEN",
+    "LV"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "23.5",
+     "23.8"
+    ],
+    [
+     "PASS YARDS",
+     "198.6",
+     "236.8"
+    ],
+    [
+     "RUSH YARDS",
+     "94.0",
+     "81.2"
+    ],
+    [
+     "OPP PTS/G",
+     "20.7",
+     "29.3"
+    ],
+    [
+     "OPP PASS YARDS",
+     "209.8",
+     "235.8"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "120.0",
+     "140.8"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11111",
+   "date": "2026-12-20",
+   "slug": "dallas-cowboys-vs-los-angeles-rams-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-dallas-cowboys-vs-los-angeles-rams-dec-20-2026-game-boxscore-11111",
+   "teams": [
+    "DAL",
+    "LAR"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "29.6",
+     "22.8"
+    ],
+    [
+     "PASS YARDS",
+     "265.0",
+     "227.5"
+    ],
+    [
+     "RUSH YARDS",
+     "108.5",
+     "140.8"
+    ],
+    [
+     "OPP PTS/G",
+     "29.8",
+     "18.8"
+    ],
+    [
+     "OPP PASS YARDS",
+     "234.3",
+     "199.2"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "149.5",
+     "96.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nfl",
+   "fox": "11112",
+   "date": "2026-12-20",
+   "slug": "detroit-lions-vs-minnesota-vikings-dec-20-2026",
+   "url": "https://www.foxsports.com/nfl/week-15-detroit-lions-vs-minnesota-vikings-dec-20-2026-game-boxscore-11112",
+   "teams": [
+    "DET",
+    "MIN"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "28.8",
+     "19.5"
+    ],
+    [
+     "PASS YARDS",
+     "264.0",
+     "194.0"
+    ],
+    [
+     "RUSH YARDS",
+     "135.3",
+     "104.7"
+    ],
+    [
+     "OPP PTS/G",
+     "22.7",
+     "15.5"
+    ],
+    [
+     "OPP PASS YARDS",
+     "240.2",
+     "171.5"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "92.7",
+     "107.9"
     ]
    ]
   }
