@@ -1,100 +1,25 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-16 19:04",
+ "updated": "2026-12-16 20:05",
  "by": "news",
  "notes": [
-  "official report 08:00PM ET"
+  "official report 09:00PM ET"
  ],
  "games": {
-  "401910124": {
-   "winner": "CHI",
-   "win": 54.0,
-   "proj": [
-    118,
-    119
-   ],
-   "spread_pick": "CHI +1.5",
-   "why": "CHI lineup +1.4 pts; UTAH team form +1.1; home court +2.1; Darryn Peterson (UTAH) out; Caleb Wilson (CHI) out; Vegas favors UTAH \u2014 lower confidence",
-   "was": {
-    "winner": "CHI",
-    "win": 58.0
-   },
-   "moved": -4.0
-  },
-  "401910125": {
-   "winner": "MEM",
-   "win": 53.0,
-   "proj": [
-    114,
-    115
-   ],
-   "spread_pick": "MEM +1.5",
-   "why": "MIA lineup +1.9 pts; MEM team form +1.8; home court +2.1; Cameron Boozer (MEM) out; Ty Jerome (MEM) out; Vegas favors MIA \u2014 lower confidence",
-   "was": {
-    "winner": "MEM",
-    "win": 53.0
-   },
-   "moved": 0.0
-  },
-  "401910126": {
-   "winner": "NY",
-   "win": 72.0,
-   "proj": [
-    117,
-    110
-   ],
-   "spread_pick": "NY -6.5",
-   "why": "NY lineup +8.1 pts; NY team form +1.1; home court +2.1; Miles McBride (NY) out",
-   "was": {
-    "winner": "NY",
-    "win": 72.0
-   },
-   "moved": 0.0
-  },
-  "401910127": {
-   "winner": "OKC",
-   "win": 87.0,
-   "proj": [
-    105,
-    119
-   ],
-   "spread_pick": "SAC +15.5",
-   "why": "OKC lineup +7.7 pts; OKC team form +3.0; home court +2.1; Isaiah Hartenstein (OKC) out; Chet Holmgren (OKC) out; Jalen Williams (OKC) out",
-   "was": {
-    "winner": "OKC",
-    "win": 86.0
-   },
-   "moved": 1.0
-  },
-  "401910128": {
-   "winner": "HOU",
-   "win": 88.0,
-   "proj": [
-    109,
-    123
-   ],
-   "spread_pick": "MIL +16.5",
-   "why": "HOU lineup +6.1 pts; HOU team form +5.2; home court +2.1; Nate Ament (MIL) out; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out",
-   "was": {
-    "winner": "HOU",
-    "win": 88.0
-   },
-   "moved": 0.0
-  },
   "401910129": {
    "winner": "MIN",
-   "win": 60.0,
+   "win": 58.0,
    "proj": [
-    111,
-    114
+    110,
+    113
    ],
    "spread_pick": "MIN +1.5",
-   "why": "MIN team form +1.3; home court +2.1; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Bones Hyland (MIN) 50% to play; Vegas favors LAL \u2014 lower confidence",
+   "why": "LAL lineup +0.9 pts; MIN team form +1.3; home court +2.1; Anthony Edwards (MIN) out; Bones Hyland (MIN) out; Terrence Shannon Jr. (MIN) out; Vegas favors LAL \u2014 lower confidence",
    "was": {
     "winner": "MIN",
     "win": 63.0
    },
-   "moved": -3.0
+   "moved": -5.0
   }
  }
 }
