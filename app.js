@@ -399,6 +399,16 @@ function patchGames(parts){
   old.forEach(el=>el.remove());
 }
 
+/* Dec 17 2026: List view day headers ("Today · Thu, Dec 17 · 6 games") above each day's games */
+function nxDayLbl(d){ const k=ymd(d), t=new Date(), y=new Date(t); y.setDate(t.getDate()-1); const tm=new Date(t); tm.setDate(t.getDate()+1);
+  const rel=k===ymd(t)?'Today':k===ymd(tm)?'Tomorrow':k===ymd(y)?'Yesterday':'';
+  const full=d.toLocaleDateString([], {weekday:rel?'short':'long',month:'short',day:'numeric'});
+  return rel?`<b>${rel}</b><span>${esc(full)}</span>`:`<b>${esc(full)}</b>`; }
+function nxDayParts(gs){ const out=[]; let cur=null;
+  for(const g of gs){ const k=ymd(g.date); if(k!==cur){ cur=k; const n=gs.filter(x=>ymd(x.date)===k), lv=n.filter(x=>x.state==='in').length;
+      out.push(['day'+k,`<h3 class="nx-dayh">${nxDayLbl(g.date)}<em>${n.length} game${n.length>1?'s':''}${lv?` · <i>${lv} live</i>`:''}</em></h3>`]); }
+    out.push(['g'+g.id,card(g)]); }
+  return out; }
 /* ---------- render ---------- */
 function matchGame(g,q){
   const hay=[g.home.full,g.home.abbr,g.home.loc,g.home.name,g.away.full,g.away.abbr,g.away.loc,g.away.name];
@@ -459,11 +469,14 @@ function render(){
   // live first, then green top plays, purple best payouts, other ★ picks, the rest, finals last; kickoff order within each
   // Dec 2 2026: Kyle wants tip-time order. Live first, then upcoming by start time, finals last; green/purple boxes still mark the standouts.
   const grp=g=>g.state==='in'?0:g.state==='post'?2:1;
-  const shown=evs.filter(visible).sort((a,b)=>(NX?nxFav(S.league,b)-nxFav(S.league,a):0)||grp(a)-grp(b)||a.date-b.date);   // Dec 13 2026: new design pins My teams to the top
+  // Dec 17 2026 (Kyle): My teams no longer pinned to the top (the My teams filter stays). List view groups games by day:
+  // days in order, and within a day live first, then upcoming by start time, finals last.
+  const listV=NX&&S.nxView!=='cards', dk=g=>ymd(g.date);
+  const shown=evs.filter(visible).sort((a,b)=>(listV&&dk(a)!==dk(b)?a.date-b.date:0)||grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)]].concat(shown.length?shown.map(g=>['g'+g.id,card(g)]):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
+  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
@@ -6262,7 +6275,7 @@ function nxRowCard(g){
   const p=findPick(g), lg=S.league, q=S.nxQ.has(g.id), o=g.odds||{};
   const pre=g.state==='pre', as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs);
   const r=p&&!pre?grade(g,p):{};
-  const st=g.state==='in'?`<span class="nr-st lv">${esc(liveClock(g))}</span><span class="nr-sub">live</span>`:g.state==='post'?`<span class="nr-st">${esc(g.detail||'Final')}</span><span class="nr-sub">${esc(g.date.toLocaleDateString([], {weekday:'short'}))}</span>`:`<span class="nr-st">${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</span><span class="nr-sub">${p&&p.proj?'proj':esc(nxDay(g.date).trim())}</span>`;
+  const st=g.state==='in'?`<span class="nr-st lv">${esc(liveClock(g))}</span><span class="nr-sub">live</span>`:g.state==='post'?`<span class="nr-st">${esc(g.detail||'Final')}</span><span class="nr-sub">${esc(nxTime(g.date))}</span>`:`<span class="nr-st">${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</span><span class="nr-sub">${p&&p.proj?'proj':''}</span>`;
   const val=(t,side)=>{ if(sc) return esc(t.score); if(pre&&p&&p.proj) return `<span class="pj">${esc(side==='away'?p.proj[0]:p.proj[1])}</span>`; return ''; };
   const tr=(t,side,me,op)=>`<span class="nr-t${sc&&me<op?' lo':''}"><span class="ab">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="nm">${t.rank&&t.rank<=25?`<span class="rk">${t.rank}</span>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?' <span class="fv">★</span>':''}</span><span class="sc mono">${val(t,side)}</span></span>`;
   let pk='', ps='', two='';

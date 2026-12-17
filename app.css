@@ -1922,3 +1922,10 @@ html.noodds .nx-row .nr-r,html.noodds .nr-chips,html.noodds .nr-leg,html.noodds 
 .fan-sks{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 @media (max-width:600px){ .fan-sks{align-items:stretch;flex-basis:100%} .fan-sks .fan-sk{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px} .fan-sks .fan-sk b{min-width:118px} }
 html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!important}
+
+/* Dec 17 2026: List view day headers */
+.games .nx-dayh{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:14px 2px 0;font:700 15px/1.2 var(--f-display);color:var(--ink)}
+.games .nx-dayh:first-child{margin-top:2px}
+.games .nx-dayh span{font-weight:600;color:var(--muted);font-size:13px}
+.games .nx-dayh em{margin-left:auto;font-style:normal;font-weight:600;font-size:12.5px;color:var(--muted)}
+.games .nx-dayh em i{font-style:normal;color:var(--live,#EF4444)}

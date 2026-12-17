@@ -1,3 +1,9 @@
+# Sport pages: My teams not pinned, List view grouped by day (Dec 17, 2026)
+
+- Games on sport pages are no longer pinned to the top for My teams (List and Cards). The My teams filter chip stays, and the ★ still marks your teams.
+- List view groups games under day headers ("Today · Thu, Dec 17", "Sunday, Dec 20") with the game count and live count. Within a day: live first, then upcoming by start time, finals last. Each row shows its start time (finals too); the day sits in the header.
+- Home's "Your games" section is unchanged.
+
 # Fantasy tab + odds-off switch (Dec 16, 2026)
 
 - **Fantasy tab** (menu → Fantasy, route `#/fan`): NFL, NBA, MLB with five tabs. **My team**: your players with projection, L5, a last-8 sparkline, injury chip, next opponent, and live fantasy points from ESPN box scores while they play. Tap a player for the matchup line, averages, usage trend, the last 8 games and hit rates. Add players by name search (saved on this device, `mgc_fanmy`). **Start/Sit**: ranks your players by projection = (60% last 5 + 40% season) × matchup nudge (±15% max, from fantasy points the opponent allows to that position). NFL fills QB, 2 RB, 2 WR, TE, FLEX; ruled-out and bye players project 0. **Waivers**: usage going up (last 3 vs season), hot lately, top-5 matchups; leaves out your players, anyone ruled out, and anyone rostered in a connected league. **Streaks**: Streak Board style hit rates at fantasy-point and stat milestones (no lines), one card per player. **News**: your players' injury status, status changes in the last 4 days, ESPN headlines.
