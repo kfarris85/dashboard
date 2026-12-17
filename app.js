@@ -2,6 +2,10 @@
 'use strict';
 const NX=document.documentElement.classList.contains('nx');   // Dec 13 2026: new design (soft launch)
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
+/* Dec 16 2026 (Kyle): odds-off switch. When on, every line, Kalshi price, model pick, cover % and edge is hidden
+   site-wide and the betting pages leave the menu. Stats, scores, win probability and the Fantasy tab stay. */
+const NOODDS=(()=>{ try{ return localStorage.getItem('mgc_noodds')==='1'; }catch(e){ return false; } })();
+const ODDS_PAGES=['stars','lines','gsim','props','parlay','hist','bets','slip'];
 /* BUILD is declared in index.html's <head> (Dec 15 2026 split), so the update check can still read it from the page. */
 /* Phones keep an old copy of this page for a while: check for a newer build and offer a one-tap update */
 async function checkBuild(auto){
@@ -53,12 +57,13 @@ const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California
 const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
-const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga','bets','arena'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
+const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga','bets','arena','fan'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 S.league='home'; // Dec 4 2026: the dashboard opens on Home …
 /* Dec 14 2026 (Kyle): … unless the address says which page. Every page change writes #/<page> (Arena adds the game),
    so a refresh stays put, the browser / phone back gesture steps back through pages, and links can be bookmarked. */
-const NAV_OK=l=>!!LEAGUES[l]||['home','hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga','bets','arena','parlay'].includes(l);
+const NAV_OK=l=>(!NOODDS||!ODDS_PAGES.includes(l))&&(!!LEAGUES[l]||['home','hist','stars','mv','slip','props','lines','odds','bracket','gsim','match','status','ufc','pga','bets','arena','parlay','fan'].includes(l));
 function navParse(h){ const m=/^#\/([a-z0-9]+)(?:\/(.+))?$/.exec(h||''); return m?{lg:m[1],sub:m[2]?decodeURIComponent(m[2]):null}:null; }
+if(NOODDS&&ODDS_PAGES.includes(S.league)) S.league='home';
 { const r=navParse(location.hash); if(r&&NAV_OK(r.lg)){ S.league=r.lg; if(r.lg==='arena'&&r.sub) store.set('arsel',r.sub); } }
 // Deep link (Dec 12 2026): ?lg=nba&g=<ESPN id>[&d=YYYYMMDD] opens that sport with the game's card open (used by the Streak Board).
 const DEEP=(()=>{ try{ const q=new URLSearchParams(location.search), lg=q.get('lg'), g=q.get('g'); return lg&&g&&LEAGUES[lg]?{lg,g,d:q.get('d')}:null; }catch(e){ return null; } })();
@@ -91,7 +96,7 @@ function norm(ev){
   const home=cs.find(x=>x.homeAway==='home')||cs[0], away=cs.find(x=>x.homeAway==='away')||cs[1];
   const st=(ev.status&&ev.status.type)||(c.status&&c.status.type)||{};
   return {id:String(ev.id),date:new Date(ev.date),state:st.state,detail:st.shortDetail||st.detail||'',home:team(home),away:team(away),
-    venue:c.venue,indoor:c.venue&&c.venue.indoor,odds:c.odds&&c.odds[0],situation:c.situation,neutral:c.neutralSite,
+    venue:c.venue,indoor:c.venue&&c.venue.indoor,odds:NOODDS?null:c.odds&&c.odds[0],situation:c.situation,neutral:c.neutralSite,
     tv:(c.broadcasts||[]).flatMap(b=>b.names||[]).join(', '),leaders:c.leaders||[],
     period:+((ev.status||c.status||{}).period)||0,clock:(ev.status||c.status||{}).displayClock||'',
     stype:+((ev.season||{}).type)||0,wx:ev.weather&&ev.weather.temperature!=null?{t:ev.weather.temperature,d:ev.weather.displayValue||''}:null,note:((c.notes||[])[0]||{}).headline||''};
@@ -123,7 +128,7 @@ function wxApply(g,p,lg){
   return p;
 }
 const wxNote=p=>p&&p._wx?` <span class="muted">(weather: wind ${p._wx.wind} mph, formula ${p._wx.raw} → ${p.fTotal})</span>`:'';
-function findPick(g,lg){ return wxApply(g,findPick0(g,lg),lg); }
+function findPick(g,lg){ return NOODDS?null:wxApply(g,findPick0(g,lg),lg); }
 function findPick0(g,lg){
   const P=picksBlock(lg); if(!P||!P.games) return null;
   for(const p of P.games){
@@ -432,9 +437,9 @@ function render(){
   $('tabs').innerHTML=menuHTML();
   if(NX){ nxChrome(); nxViewToggle(); }
   setCurLbl();
-  const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status'||S.league==='bets'||S.league==='arena';
+  const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status'||S.league==='bets'||S.league==='arena'||S.league==='fan';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
-  if(isH){ if(S.league==='home') renderHome(); else if(S.league==='parlay') renderParlay(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else if(S.league==='bets') renderBets(); else if(S.league==='arena') renderArena(); else renderHistory(); return; }
+  if(isH){ if(S.league==='home') renderHome(); else if(S.league==='parlay') renderParlay(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else if(S.league==='bets') renderBets(); else if(S.league==='arena') renderArena(); else if(S.league==='fan') renderFan(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
@@ -450,7 +455,7 @@ function render(){
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
   // When this week's games carry picks from a sheet with another number, show both so they line up.
   if(L.nav==='week'&&S.weekNum!=null&&picked&&P){ const wm=/Week\s*(\d+)/i.exec(P.sheet||''); if(wm&&+wm[1]!==S.weekNum){ $('navlbl').innerHTML=`Week ${S.weekNum}<small style="display:block;font-size:10px;font-weight:500;letter-spacing:0;opacity:.7">sheet: Week ${wm[1]}</small>`; $('navlbl').title=`ESPN calls this Week ${S.weekNum}; the model sheet calls it Week ${wm[1]}`; } }
-  $('note').innerHTML=P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
+  $('note').innerHTML=NOODDS?'<span>ESPN · Open-Meteo</span>':P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
   // live first, then green top plays, purple best payouts, other ★ picks, the rest, finals last; kickoff order within each
   // Dec 2 2026: Kyle wants tip-time order. Live first, then upcoming by start time, finals last; green/purple boxes still mark the standouts.
   const grp=g=>g.state==='in'?0:g.state==='post'?2:1;
@@ -465,6 +470,7 @@ const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the 
   cbb:{t:11,txt:'around 9:30–10:30 AM'},nhl:{t:15,txt:'around 2–3 PM'},mlb:{t:11.5,txt:'late morning'},
   nfl:{t:null,txt:'Wednesday morning, with a Saturday update'},cfb:{t:null,txt:'Thursday morning'}};
 function pendingNote(evs){
+  if(NOODDS) return '';
   const e=PICK_ETA[S.league]; if(!e) return '';
   const up=evs.filter(g=>g.state==='pre'); if(!up.length||evs.some(g=>findPick(g))) return '';
   if(S.dataFail&&S.dataFail.has('data/picks.json')) return `<div class="pnote late"><b>Couldn’t load model picks</b><span>The picks file didn’t download (connection or site problem), so this isn’t the model running late. Retrying every 30 seconds; scores, lines and weather below are still live.</span></div>`;
@@ -1023,7 +1029,7 @@ function kalshiFor(g,lg){
   S.kalIx[ck]=hit; return hit;
 }
 function kalshiPickPct(g,p,lg){ const k=kalshiFor(g,lg); if(!k||!p) return null; const s=sideOf(p.pick,g); const v=s==='home'?k.ph:s==='away'?k.pa:null; return v==null?null:Math.round(v); }
-function kalshiLine(g,lg){
+function kalshiLine(g,lg){ if(NOODDS) return '';
   const k=kalshiFor(g,lg); if(!k) return '';
   const fav=k.ph!=null&&k.pa!=null?(k.ph>=k.pa?g.home:g.away):null, fp=fav?Math.round(Math.max(k.ph,k.pa)):null;
   return ['Kalshi '+(fav?`${fav.abbr} ${fp}%`:'')+(k.pd!=null?` · draw ${Math.round(k.pd)}%`:''),k.sp?`${k.spTeam} -${k.sp.x}`:'',k.tot?`O/U ${k.tot.x}`:''].filter(Boolean).join(' · ');
@@ -1492,7 +1498,7 @@ const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return (MENU_ICON[S.league]||'')+' '+L.label;
-  return {home:'\u{1F3E0} Home',parlay:'\u{1F9FE} Parlay',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',arena:'\u25B6 Arena',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record',bets:'\u{1F9FE} My bets'}[S.league]||'Menu';
+  return {home:'\u{1F3E0} Home',parlay:'\u{1F9FE} Parlay',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',arena:'\u25B6 Arena',fan:'\u{1F3C8} Fantasy',stars:'\u2605 Today',slip:slipTabLabel(),props:'\u25CE Props',lines:'\u2696 Line check',gsim:'\u{1F3B2} Game sim',match:'\u2694 Matchup',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record',bets:'\u{1F9FE} My bets'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; const sc=$('scrim'); if(sc) sc.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
@@ -1529,7 +1535,7 @@ function step(dir){
 }
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('today').onclick=()=>{S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
-$('refresh').onclick=()=>{ if(S.league==='arena'){ loadArena(true); return; } if(S.league==='home'){ loadData().then(()=>loadHome(true)); return; } if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
+$('refresh').onclick=()=>{ if(S.league==='fan'){ loadFan(true); return; } if(S.league==='arena'){ loadArena(true); return; } if(S.league==='home'){ loadData().then(()=>loadHome(true)); return; } if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
 function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='pga'&&(!S.pgLast||Date.now()-S.pgLast>20000)) loadPGA(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); else if(S.league==='slip'&&(!S.slipLast||Date.now()-S.slipLast>30000)) loadSlip(); }
 document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
@@ -2833,7 +2839,7 @@ function renderStatus(){
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
 }
-function openView(){ if(S.league==='arena'){ renderArena(); loadArena(true); return; } if(S.league!=='home') loadHistJson(); if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); loadSpotlight().then(()=>{ if(S.league==='parlay') renderParlay(); }); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='bets'){ renderBets(); gradeBets(true); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='pga') loadPGA(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
+function openView(){ if(S.league==='fan'){ renderFan(); loadFan(); return; } if(S.league==='arena'){ renderArena(); loadArena(true); return; } if(S.league!=='home') loadHistJson(); if(S.league==='home'){ loadHome(); return; } if(S.league==='parlay'){ renderParlay(); loadHome(); loadSpotlight().then(()=>{ if(S.league==='parlay') renderParlay(); }); return; } if(S.league==='status'){ loadStatus(); return; } if(S.league==='gsim'){ renderGsim(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='team'){ loadExtras().then(loadTeam); return; } if(S.league==='lines'){ renderLines(); return; } if(S.league==='bets'){ renderBets(); gradeBets(true); return; } if(S.league==='odds'||S.league==='bracket'){ loadExtras(true).then(()=>{ if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); }); return; } if(S.league==='ufc') loadUFC(); else if(S.league==='pga') loadPGA(); else if(S.league==='props') loadProps(); else if(S.league==='hist') loadHistory(); else if(S.league==='stars') loadStars(); else if(S.league==='mv') loadMV(); else if(S.league==='slip') loadSlip(); else loadBoard(); }
 
 /* ---------- line movement since the pick ---------- */
 function homeSpreadFrom(txt,g){
@@ -5917,6 +5923,7 @@ const NXI={
   mv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>',
   trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>',
   games:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  fan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
   streak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -5936,18 +5943,21 @@ function nxMenuHTML(){
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season',heatIcon(k))).join('');
   const sbh=document.documentElement.classList.contains('sbh');
   return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
-    +`<div class="nx-sw"><span class="on">Game Center</span><a href="${SB_URL}">Streak Board</a></div>`
+    +(NOODDS?'':`<div class="nx-sw"><span class="on">Game Center</span><a href="${SB_URL}">Streak Board</a></div>`)
     +it('home',ic('home'),'Home','')
     +it('mv',ic('mv'),'Multiview','',mvN?`<span class="nx-n">${mvN}</span>`:'')
     +it('arena',ic('arena'),'Arena','',arN?`<span class="nx-n lv" title="${arN} live">${arN}</span>`:'')
+    +it('fan',ic('fan'),'Fantasy','')
     +`<div class="mgrp">Sports</div>`+lg+it('ufc',tag('UFC'),'UFC','')+it('pga',tag('PGA'),'PGA Tour','')
     +`<div class="mgrp">Tools</div>`
-    +it('stars',blank,'Today’s best','')+it('lines',blank,'Line check','')+it('gsim',blank,'Game sim','')+it('match',blank,'Matchup','')
+    +(NOODDS?it('match',blank,'Matchup','')+it('odds',blank,'Season odds','')+it('bracket',blank,'Brackets','')+it('status',blank,'System status','',`<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span>`)
+    :it('stars',blank,'Today’s best','')+it('lines',blank,'Line check','')+it('gsim',blank,'Game sim','')+it('match',blank,'Matchup','')
     +it('props',blank,'Player props','')+it('parlay',blank,'Parlay builder','',S.pb&&S.pb.legs.length?`<span class="nx-n">${S.pb.legs.length}</span>`:'')
     +it('odds',blank,'Season odds','')+it('bracket',blank,'Brackets','')
     +`<details class="nx-rs"${S.nxRs||['hist','bets','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
-    +it('hist',blank,'Track record','')+it('bets',blank,'My bets','')+it('status',blank,'System status','')+`</details>`
+    +it('hist',blank,'Track record','')+it('bets',blank,'My bets','')+it('status',blank,'System status','')+`</details>`)
     +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>Scoreboard ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
+    +`<button type="button" class="nx-tg" data-noodds="1" aria-pressed="${!NOODDS}"><span>Betting odds &amp; picks</span><span class="ms">${NOODDS?'Off':'On'}</span></button>`
     +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div><a class="nx-link" href="classic.html">Old design (saved copy)</a></div>`;
 }
 document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);
@@ -5972,7 +5982,7 @@ function nxChrome(){
     +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (Kyle): always "Sports" with a trophy */
     +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
     +`<button type="button" data-l="arena" aria-current="${S.league==='arena'}">${NXI.arena}Arena${arN?`<span class="nx-n lv">${arN}</span>`:''}</button>`
-    +`<a href="${SB_URL}">${NXI.streak}Streaks</a>`
+    +(NOODDS?`<button type="button" data-l="fan" aria-current="${S.league==='fan'}">${NXI.fan}Fantasy</button>`:`<a href="${SB_URL}">${NXI.streak}Streaks</a>`)
     +`<button type="button" data-nxmenu="1" aria-current="false">${NXI.menu}Menu</button>`;
   if(bb.__h!==bh){ bb.innerHTML=bh; bb.__h=bh; }
 }
@@ -6046,7 +6056,7 @@ function nxFeatHTML(f){
   <div class="nx-stats"><div><span class="nx-k">Line</span><b>${esc(line)}</b></div><div><span class="nx-k">Spread pick</span><b style="color:var(--nx-sky)">${p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):'—'}</b>${p&&p.cover?`<small>${nxHeat(p.cover)} to cover</small>`:''}</div><div><span class="nx-k">Total${p&&p.total?' '+esc(p.total):''}</span><b>${p&&p.lean?esc(p.lean):(o.overUnder?'O/U '+o.overUnder:'—')}</b>${p&&p.fTotal?`<small>model ${esc(p.fTotal)}</small>`:''}</div></div>
   <div class="nx-acts"><button class="nx-btn pri" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}">Game details</button><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button>${nxMove(lg,g,p)}</div></section>`;
 }
-function nxSideHTML(f){
+function nxSideHTML(f){ if(NOODDS) return '';
   const rows=f?nxSbRows(f.x.lg,f.x.g):[]; const am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
   if(!rows.length) return '';
   return `<section class="nx-side" aria-label="Streak props in this game"><div class="nx-fh"><h3 style="margin:0;font:700 15px/1.2 var(--f-display)">Streak props in this game</h3><a href="${SB_URL}?game=${encodeURIComponent(f.x.lg+'|'+f.x.g.id)}#board" style="font:600 12.5px/1 var(--f-body);color:var(--nx-sky)">All ↗</a></div>`
@@ -6096,7 +6106,7 @@ function nxTile(x){
   const as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), r=p&&sc?grade(g,p):{};
   const bg=k<0?'var(--panel2)':NX_RAMP[k], fg=k===5?'#0A0F1C':k<0?'var(--ink)':'#FFFFFF';
   const A=esc(g.away.abbr||g.away.short||''), H=esc(g.home.abbr||g.home.short||'');
-  const pk=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):p&&p.pick?esc(p.pick):'No pick yet';
+  const pk=NOODDS?'':p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):p&&p.pick?esc(p.pick):'No pick yet';
   const badge=live?esc(liveClock(g)):g.state==='post'?'Final':esc(nxTime(g.date).replace(/\s?[AP]M$/i,''));
   const res=live?(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'=':''):(r.ats==='win'?'✓':r.ats==='loss'?'✗':r.ats==='push'?'push':'');
   if(W){ const mk=ml?esc(ml.ab):(p&&p.pick?esc(p.pick):'No pick yet'), su=r.su==='win'?'✓':r.su==='loss'?'✗':r.su==='push'?'=':'';
@@ -6112,13 +6122,13 @@ function nxTodayHTML(){
   if(!all.length) return `<section class="nx-today"><div class="nx-sh"><h2>Today</h2></div><div class="nx-empty">No games today in the sports that are in season.</div></section>`;
   const lgs=NX_LG.filter(l=>all.some(x=>x.lg===l)); if(S.nxTodayLg!=='all'&&!lgs.includes(S.nxTodayLg)) S.nxTodayLg='all';
   const xs=S.nxTodayLg==='all'?all:all.filter(x=>x.lg===S.nxTodayLg);
-  const W=S.nxTdMode==='win', mlOf=x=>{ const m=nxML(x.g,x.p); return m?m.m:0; };
+  const W=!NOODDS&&S.nxTdMode==='win', mlOf=x=>{ const m=nxML(x.g,x.p); return m?m.m:0; };
   const live=xs.filter(x=>x.g.state==='in').length, nxt=xs.filter(x=>x.g.state==='pre').sort((a,b)=>a.g.date-b.g.date)[0], hot=xs.filter(x=>x.g.state!=='post'&&(W?mlOf(x)>=70:x.p&&x.p.cover>=60)).length;
-  const chips=`<div class="td-chips"><div><b>${xs.length}</b><span>game${xs.length===1?'':'s'}</span></div><div class="${live?'lv':''}"><b>${live}</b><span>live</span></div><div><b>${nxt?esc(nxTime(nxt.g.date).replace(/\s?[AP]M$/i,'')):'—'}</b><span>next kickoff</span></div><div><b class="hot">${hot}</b><span>${W?'win 70%+':'picks 60%+'}</span></div></div>`;
-  const tabs=`<div class="td-tabs" role="tablist">${['all',...lgs].map(l=>{ const n=l==='all'?all.length:all.filter(x=>x.lg===l).length, nop=l!=='all'&&!all.some(x=>x.lg===l&&x.p); return `<button type="button" role="tab" data-nxtd="${l}" aria-selected="${S.nxTodayLg===l}">${l==='all'?'All':esc(LEAGUES[l].label)} <span>${nop?'picks later':n}</span></button>`; }).join('')}</div>`;
+  const chips=`<div class="td-chips"><div><b>${xs.length}</b><span>game${xs.length===1?'':'s'}</span></div><div class="${live?'lv':''}"><b>${live}</b><span>live</span></div><div><b>${nxt?esc(nxTime(nxt.g.date).replace(/\s?[AP]M$/i,'')):'—'}</b><span>next kickoff</span></div>${NOODDS?'':`<div><b class="hot">${hot}</b><span>${W?'win 70%+':'picks 60%+'}</span></div>`}</div>`;
+  const tabs=`<div class="td-tabs" role="tablist">${['all',...lgs].map(l=>{ const n=l==='all'?all.length:all.filter(x=>x.lg===l).length, nop=!NOODDS&&l!=='all'&&!all.some(x=>x.lg===l&&x.p); return `<button type="button" role="tab" data-nxtd="${l}" aria-selected="${S.nxTodayLg===l}">${l==='all'?'All':esc(LEAGUES[l].label)} <span>${nop?'picks later':n}</span></button>`; }).join('')}</div>`;
   const mode=`<div class="td-mode" role="group" aria-label="Color tiles by"><span>Color by</span><div><button type="button" data-nxtdm="cover" aria-pressed="${!W}">Cover %</button><button type="button" data-nxtdm="win" aria-pressed="${W}">Win %</button></div></div>`;
   const legend=`<div class="td-leg"><span>${W?'Win %':'Cover %'}</span><i>${NX_RAMP.map(c=>`<b style="background:${c}"></b>`).join('')}</i><span>&lt;50 → ${W?'80+':'65+'}</span></div>`;
-  const byC=W?(a,b)=>mlOf(b)-mlOf(a)||a.g.date-b.g.date:(a,b)=>(b.p&&b.p.cover||0)-(a.p&&a.p.cover||0)||a.g.date-b.g.date;
+  const byC=NOODDS?(a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date:W?(a,b)=>mlOf(b)-mlOf(a)||a.g.date-b.g.date:(a,b)=>(b.p&&b.p.cover||0)-(a.p&&a.p.cover||0)||a.g.date-b.g.date;
   const mine=xs.filter(x=>nxFav(x.lg,x.g)), rest=xs.filter(x=>!mine.includes(x));   // Multiview games have their own section at the top of Home
   const win=x=>{ const h=x.g.date.getHours(); return h<12?0:h<15?1:h<18?2:3; }, WN=['Before noon','Noon to 3 PM','3 to 6 PM','Night'];
   const grp=(id,label,z,cls)=>{ if(!z.length) return ''; const lv=z.filter(x=>x.g.state==='in').length, more=S.nxTodayMore[id], cap=12, show=more?z:z.slice(0,cap);
@@ -6126,7 +6136,7 @@ function nxTodayHTML(){
   let h=grp('mine','★ Your games',mine.sort(byC),'mine');
   for(let w=0;w<4;w++) h+=grp('w'+w+S.nxTodayLg,WN[w],rest.filter(x=>win(x)===w).sort(byC));
   const arLive=AR_LG.reduce((n,l)=>n+((S.home.ev||{})[l]||[]).filter(g=>g.state==='in').length,0);
-  return `<section class="nx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2>${arLive?`<button type="button" class="ar-pill" data-l="arena">▶ Arena · ${arLive} live</button>`:''}<span class="s">${esc(new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))}</span></div>${chips}${tabs}${mode}${legend}${h}<p class="nx-mu" style="font-size:11.5px">${W?'Win %: the model’s own chance for the team it favors. V = Vegas’s no-vig %, yellow when the model is 5+ points higher. Not a proven edge.':'Colors show the model’s own cover %, not a proven edge.'} Tap a game to open it.</p></section>`;
+  return `<section class="nx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2>${arLive?`<button type="button" class="ar-pill" data-l="arena">▶ Arena · ${arLive} live</button>`:''}<span class="s">${esc(new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))}</span></div>${chips}${tabs}${NOODDS?'':mode+legend}${h}<p class="nx-mu" style="font-size:11.5px">${NOODDS?'':W?'Win %: the model’s own chance for the team it favors. V = Vegas’s no-vig %, yellow when the model is 5+ points higher. Not a proven edge.':'Colors show the model’s own cover %, not a proven edge.'} Tap a game to open it.</p></section>`;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-nxtd],[data-nxtdmore],[data-nxtile],[data-nxtdm]'); if(!t) return;
@@ -6146,6 +6156,28 @@ const AR_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb'];
 const AR_KIND={nfl:'fb',cfb:'fb',nba:'bb',cbb:'bb',nhl:'hk',epl:'sc',mls:'sc',mlb:'bs'};
 const arCol=c=>c&&/^[0-9a-f]{6}$/i.test(c)?'#'+c:'var(--panel2)';
 let AR_JS=null;
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-noodds]'); if(!t) return;
+  try{ localStorage.setItem('mgc_noodds',NOODDS?'0':'1'); }catch(_){}
+  const h=!NOODDS&&ODDS_PAGES.includes(S.league)?'#/home':location.hash; location.replace(location.pathname+'?v='+Date.now()+h); });
+/* Dec 16 2026: Fantasy tab (NFL, NBA, MLB). Loads fantasy.js the first time it opens, like the Arena. */
+let FAN_JS=null;
+function fanLoad(){
+  if(window.__GC_FAN) return Promise.resolve();
+  if(!FAN_JS) FAN_JS=new Promise((res,rej)=>{
+    window.__GC=Object.assign(window.__GC||{},{S,store,ymd,inSeason,LEAGUES,getJSON,API,WEBAPI,esc,nxDay,nxTime,liveClock,HLG,navSync,$,setMenu,render,openView,BUILD,NOODDS,PROXY});
+    const s=document.createElement('script'); s.src='fantasy.js?v='+encodeURIComponent(BUILD);
+    s.onload=()=>window.__GC_FAN?res():rej(new Error('fantasy.js loaded without the Fantasy tab'));
+    s.onerror=()=>rej(new Error('fantasy.js could not load')); document.head.appendChild(s);
+  }).catch(e=>{ FAN_JS=null; throw e; });
+  return FAN_JS;
+}
+function renderFan(){
+  if(S.league==='fan') navSync();
+  if(window.__GC_FAN) return window.__GC_FAN.renderFan();
+  const el=$('hist'); if(el&&!el.querySelector('.fan-wrap')) el.innerHTML='<div class="fan-wrap"><div class="nx-sh"><h2>Fantasy</h2></div><div class="nx-empty">Loading Fantasy…</div></div>';
+  fanLoad().then(()=>{ if(S.league==='fan') window.__GC_FAN.renderFan(); }).catch(()=>{ if(S.league==='fan'&&el) el.innerHTML='<div class="fan-wrap"><div class="nx-sh"><h2>Fantasy</h2></div><div class="nx-empty">Fantasy couldn’t load. Check the signal and tap ↻.</div></div>'; });
+}
+function loadFan(force){ return fanLoad().then(()=>window.__GC_FAN.loadFan(force)).catch(()=>{}); }
 function arenaLoad(){
   if(window.__GC_AR) return Promise.resolve();
   if(!AR_JS) AR_JS=new Promise((res,rej)=>{
@@ -6194,17 +6226,18 @@ function nxHomeTop(){
   let h=nxMyMV()+nxTodayHTML();   // Dec 13 2026: My Multiview on top, the featured/closest game is gone
   let cols='';
   /* My teams now lead the Today grid (★ Your games) */
-  const plays=todaysPlays(xs).sort((a,b)=>a.t-b.t);
-  cols+=nxSec('Today’s plays','rules that have beaten the line',plays.length?`<div class="hm-list">${plays.slice(0,5).map(x=>x.h).join('')}</div>`:`<p class="nx-mu">${S.home.t?'No plays today. Most days the model has no edge, and that’s the honest answer.':'Loading…'}</p>`,`<button class="go" type="button" data-l="stars">All →</button>`);
+  const plays=NOODDS?[]:todaysPlays(xs).sort((a,b)=>a.t-b.t);
+  if(NOODDS) cols+=nxSec('Fantasy','your players, matchups & streaks',`<p class="nx-mu">Start/sit, waiver risers, streaks and injury news for NFL, NBA and MLB.</p><button class="nx-btn pri" type="button" data-l="fan">Open Fantasy →</button>`);
+  else cols+=nxSec('Today’s plays','rules that have beaten the line',plays.length?`<div class="hm-list">${plays.slice(0,5).map(x=>x.h).join('')}</div>`:`<p class="nx-mu">${S.home.t?'No plays today. Most days the model has no edge, and that’s the honest answer.':'Loading…'}</p>`,`<button class="go" type="button" data-l="stars">All →</button>`);
   const mv=xs.map(x=>({x,m:nxMoveVal(x.lg,x.g,x.p)})).filter(o=>o.m&&o.m.to&&o.m.d>=1.5).sort((a,b)=>(b.x.lg==='cbb')-(a.x.lg==='cbb')||b.m.d-a.m.d).slice(0,4);
   if(mv.length) cols+=nxSec('Line moving toward the model','spread since it opened',`<div class="nx-ls">${mv.map(({x:{lg,g,p},m})=>`<button class="nx-li" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="nx-tag">${esc(HLG[lg])}</span><span class="m"><b>${esc(p.spreadPick)}</b><span>${nxMatch(g)} · ${nxWhen(g)}</span></span><span class="r">${nxMove(lg,g,p)}</span></button>`).join('')}</div>`);
   const d=S.sbTop&&S.sbTop.data, am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
-  const props=d?Object.values(d.games).flat().sort((a,b)=>b.streak-a.streak||b.r10-a.r10).slice(0,4):[];
+  const props=d&&!NOODDS?Object.values(d.games).flat().sort((a,b)=>b.streak-a.streak||b.r10-a.r10).slice(0,4):[];
   if(props.length) cols+=nxSec('Longest prop streaks','from the Streak Board',`<div class="nx-ls">${props.map(r=>`<a class="nx-li" href="${SB_URL}?q=${encodeURIComponent(r.name)}#board"><span class="nx-tag">${esc(r.team)}</span><span class="m"><b>${esc(r.name)}</b><span>${r.side==='over'?'Over':'Under'} ${r.line} ${esc(r.mk)}</span></span><span class="r"><b class="mono">${r.streak}</b><span>straight</span></span></a>`).join('')}</div>`,`<a class="go" href="${SB_URL}">Board ↗</a>`);
-  if(S.watch&&S.watch.length) cols+=nxSec('⭐ Saved props','live, graded at the final',watchRowsHTML());
+  if(!NOODDS&&S.watch&&S.watch.length) cols+=nxSec('⭐ Saved props','live, graded at the final',watchRowsHTML());
   h+=`<div class="nx-cols">${cols}</div>`;
   if(!S.home.t) h+=`<div class="nx-empty">Loading today’s games…</div>`;
-  return h+`<p class="nx-mu" style="text-align:center;font-size:12px">Statistical model output, not betting advice. Scores and news from ESPN.</p>`;
+  return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }
 function renderHome(){
   if(!NX) return renderHomeClassic($('hist'));
@@ -6297,7 +6330,7 @@ function nxSimHTML(g,p){
   <label class="nt-sl"><span>What-if: <b>${adj?`${adj>0?H:A} +${Math.abs(adj)} ${unit}`:'none'}</b></span><input type="range" min="${mlb?-3:-10}" max="${mlb?3:10}" step="${mlb?0.25:0.5}" value="${adj}" data-nxsim="${g.id}" aria-label="Shift the projected margin"></label>
   <p class="nt-n">${R.N.toLocaleString()} games from the model’s projection (${esc(R.M>=0?H:A)} by ${Math.abs(R.M).toFixed(1)}, total ${R.T.toFixed(1)}). Slide to add points to one side, e.g. a star ruled out. Injuries aren’t simulated.${g.state==='in'?' Uses the pregame projection, not the live score.':''}</p>`;
 }
-function nxToolsHTML(g,p){
+function nxToolsHTML(g,p){ if(NOODDS) return '';
   if(!p||!LC_SD[S.league]||g.state==='post') return '';
   const t=S.nxTool[g.id]||'', b=(k,lab)=>`<button type="button" data-nxtool="${g.id}|${k}" aria-pressed="${t===k}">${lab}</button>`;
   return `<div class="nt"><div class="nx-seg nt-tabs">${b('lc','Line check')}${b('sim','Simulate game')}</div>${t==='lc'?`<div class="nt-body">${nxLCHTML(g,p)}</div>`:t==='sim'?`<div class="nt-body">${nxSimHTML(g,p)}</div>`:''}</div>`;

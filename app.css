@@ -1827,3 +1827,98 @@ html.nx .nxlg{display:none!important}
 .ar-surf.sc{background:transparent}.ar-surf.sc .tl{fill:#fff;fill-opacity:.9;font:800 19px var(--f-display);letter-spacing:.04em}
 .sc .mk{stroke:#fff;stroke-width:2.5}.sc .of{fill:rgba(10,15,28,.25);stroke-width:3.5}.sc .mx0{stroke:rgba(10,15,28,.45);stroke-width:7;stroke-linecap:round;fill:none}.sc .mx{stroke-width:4;stroke-linecap:round;fill:none}
 .sc .sl{stroke:#fff;stroke-opacity:.35;stroke-width:2}.sc .sl.g{stroke-opacity:.9;stroke-width:2.5;stroke-dasharray:6 5}
+/* ===== Dec 16 2026: odds-off switch (html.noodds) and the Fantasy tab ===== */
+html.noodds .nx-row .nr-r,html.noodds .nr-chips,html.noodds .nr-leg,html.noodds .nx-heat,html.noodds .nx-mv{display:none!important}
+.fan-wrap{display:flex;flex-direction:column;gap:12px;max-width:980px;margin:0 auto;padding-bottom:24px}
+.fan-sh{align-items:center}
+.fan-sh h2{margin:0}
+.fan-lgs{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--panel)}
+.fan-lgs button{border:0;background:transparent;border-radius:8px;min-height:34px;min-width:52px;padding:0 10px;font:700 12.5px/1 var(--f-body);color:var(--muted);cursor:pointer}
+.fan-lgs button[aria-pressed="true"]{background:var(--nx-hi);color:var(--nx-hiink)}
+.fan-tabs{margin-top:-4px}
+.fan-wrap .nx-card h3{margin:0 0 8px;font:700 15px/1.2 var(--f-display)}
+.fan-wrap .nx-card h4{margin:12px 0 6px;font:700 12px/1 var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fan-lh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.fan-lh h3{margin:0!important}
+.fan-lh .nx-mu{margin:0;font-size:12.5px}
+.fan-note{margin:0 2px;font-size:12.5px}
+.fan-foot{font-size:12px;text-align:center}
+.fan-pr{position:relative;border-top:1px solid var(--line)}
+.fan-pr:first-of-type{border-top:0}
+.fan-wrap .nx-card>.fan-pr:first-of-type,.fan-wrap .nx-card>h3+.fan-pr,.fan-wrap .nx-card>.fan-lh+.fan-pr{border-top:0}
+.fan-main{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 36px 8px 0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.fan-pr.na{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0}
+.fan-nm{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.fan-nm b{font:600 14.5px/1.2 var(--f-body)}
+.fan-nm>span:not(.fan-inj):not(.fan-tag){flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.3}
+.fan-nm .fan-why{color:var(--ink);opacity:.85}
+.fan-num{flex:none;text-align:right;min-width:62px}
+.fan-num b{display:block;font-size:17px;font-weight:700}
+.fan-num b.lvn{color:var(--live)}
+.fan-num span{font-size:11px;color:var(--muted);white-space:nowrap}
+.fan-sp{flex:none;fill:var(--nx-sky);opacity:.75}
+.fan-x,.fan-add{position:absolute;right:0;top:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:600 14px/1 var(--f-body);cursor:pointer}
+.fan-add{color:var(--nx-sky)}
+.fan-res .fan-add,.fan-wrap .fan-add{z-index:1}
+.fan-nr{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 40px 6px 0;border-top:1px solid var(--line);position:relative}
+.fan-nr:first-of-type,.fan-wrap .nx-card>h3+.fan-nr,.fan-wrap .nx-card>.fan-lh+.fan-nr{border-top:0}
+.fan-nr .fan-add{top:8px}
+.fan-inj{font:700 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:5px;background:var(--panel2);color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+.fan-inj.bad{background:var(--bad-soft);color:var(--bad)}
+.fan-inj.warn{background:var(--warn-soft);color:var(--warn)}
+.fan-tag,.fan-g{font:700 10.5px/1 var(--f-body);padding:3px 6px;border-radius:5px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.fan-tag.great,.fan-g.great{background:var(--good-soft);color:var(--good)}
+.fan-tag.good,.fan-g.good{background:var(--good-soft);color:var(--good);opacity:.85}
+.fan-tag.tough,.fan-g.tough{background:var(--bad-soft);color:var(--bad)}
+.fan-tag.meh,.fan-g.meh{background:var(--warn-soft);color:var(--warn)}
+.fan-lv{color:var(--live);font-weight:600}
+.fan-det{padding:0 0 12px}
+.fan-mu{margin:4px 0 8px;font-size:13px;line-height:1.45;color:var(--ink)}
+.fan-tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.fan-t{width:100%;border-collapse:collapse;font:500 12.5px/1 var(--f-mono)}
+.fan-t th,.fan-t td{padding:7px 8px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
+.fan-t thead th{border-top:0;color:var(--muted);font:600 11px/1 var(--f-body);background:var(--panel2)}
+.fan-t th:nth-child(-n+2),.fan-t td:nth-child(-n+2){text-align:left}
+.fan-t td.fp{color:var(--nx-sky);font-weight:700}
+.fan-st{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fan-st li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:13px}
+.fan-st li .mono{color:var(--muted);font-size:12px}
+.fan-q{margin-top:10px}
+.fan-q input{width:100%;box-sizing:border-box;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:500 15px/1 var(--f-body)}
+.fan-res{margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:0 10px}
+.fan-chips{display:flex;gap:6px;flex-wrap:wrap}
+.fan-chips button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 12.5px/1 var(--f-body);cursor:pointer}
+.fan-chips button[aria-pressed="true"]{background:var(--nx-hi);border-color:var(--nx-sky);color:var(--nx-hiink)}
+.fan-sr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.fan-sr:first-child{border-top:0}
+.fan-sk{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:170px}
+.fan-sk b{font:600 13px/1.2 var(--f-body)}
+.fan-sk .mono{font-size:11.5px;color:var(--muted)}
+.fan-dots{display:flex;gap:3px}
+.fan-dots i{width:8px;height:8px;border-radius:2px;background:var(--line)}
+.fan-dots i.y{background:var(--good)}
+.fan-art{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.fan-art:first-of-type,.fan-wrap .nx-card>h3+.fan-art{border-top:0}
+.fan-art b{font:600 14px/1.35 var(--f-body)}
+.fan-art span{font-size:12px;color:var(--muted)}
+.fan-sel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:4px 0 8px}
+.fan-sel select{flex:1;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:500 14px var(--f-body);padding:0 8px}
+.fan-mx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px;border-radius:12px;background:var(--panel2)}
+.fan-mx>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fan-mx>div:last-child{text-align:right}
+.fan-mx span{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fan-mx b{font-size:24px;font-weight:700}
+.fan-mx em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.fan-mx .vs{font:700 11px/1 var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.fan-opp{margin-top:8px}
+.fan-opp summary{cursor:pointer;font:600 13px/1 var(--f-body);color:var(--nx-sky);min-height:32px;display:flex;align-items:center}
+.fan-lr{display:grid;grid-template-columns:52px 1fr auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.fan-lr span:first-child{color:var(--muted);font:600 11px/1.6 var(--f-mono)}
+@media (max-width:600px){
+  .fan-sp{display:none}
+  .fan-sk{align-items:flex-start;min-width:0;flex-basis:100%}
+  .fan-sh h2{font-size:22px}
+}
+.fan-sks{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+@media (max-width:600px){ .fan-sks{align-items:stretch;flex-basis:100%} .fan-sks .fan-sk{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px} .fan-sks .fan-sk b{min-width:118px} }
+html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!important}

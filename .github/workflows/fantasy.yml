@@ -1,0 +1,50 @@
+name: Fantasy Leagues
+
+# Dec 16 2026: rosters, matchups and this week's points for the leagues in data/fantasy_cfg.json
+# (scripts/fantasy_league.py -> data/fantasy_league.json) for the Fantasy tab. Private ESPN leagues read the
+# ESPN_S2 and ESPN_SWID repo secrets; they go only to ESPN and are never printed. Stats only.
+on:
+  # Started by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax): every 15 minutes.
+    # clock: '7-59/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fantasy
+  cancel-in-progress: false
+
+jobs:
+  leagues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when no league is set up
+        id: cfg
+        run: if [ -f data/fantasy_cfg.json ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "No data/fantasy_cfg.json yet"; fi
+      - uses: actions/setup-python@v5
+        if: steps.cfg.outputs.go == '1'
+        with:
+          python-version: '3.12'
+      - name: Read the leagues
+        if: steps.cfg.outputs.go == '1'
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: python3 -I scripts/fantasy_league.py .
+      - name: Commit and push if changed
+        if: steps.cfg.outputs.go == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/fantasy_league.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Fantasy leagues ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1

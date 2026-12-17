@@ -1,7 +1,8 @@
 name: Player Splits
 
 # Daily at 5:40am Central: defense vs position (data/nba_dvp.json, data/nfl_dvp.json) and who played
-# each game (data/nba_played.json, data/nfl_played.json) for the Player props tab. Box scores already
+# each game (data/nba_played.json, data/nfl_played.json) for the Player props tab, then the Fantasy
+# tab files (data/fantasy_nfl.json, fantasy_nba.json, fantasy_mlb.json, scripts/fantasy_build.py). Box scores already
 # read are cached in data/*_box_cache.json, so a normal run only fetches the previous day's games.
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
@@ -39,11 +40,13 @@ jobs:
           LG: ${{ github.event.inputs.league }}
           MAXN: ${{ github.event.inputs.max_new }}
         run: python3 -I scripts/player_splits.py . ${LG:+--league $LG} --max-new ${MAXN:-600} || echo "SPLITS_FAILED=1" >> "$GITHUB_ENV"
+      - name: Build the Fantasy tab files (data/fantasy_nfl|nba|mlb.json)
+        run: python3 -I scripts/fantasy_build.py . || echo "SPLITS_FAILED=1" >> "$GITHUB_ENV"
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/*_dvp.json data/*_played.json data/*_box_cache.json 2>/dev/null || true
+          git add data/*_dvp.json data/*_played.json data/*_box_cache.json data/fantasy_*.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Player splits ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

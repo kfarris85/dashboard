@@ -2,6 +2,7 @@
 
 Dec 15 2026: the site is index.html + app.css + app.js + arena.js. Kyle's PC copy stays one file, so this inlines
 the stylesheet and app.js, and carries arena.js as an inline text block that arenaLoad() runs instead of fetching.
+Dec 16 2026: fantasy.js (Fantasy tab) rides along the same way, run by fanLoad().
 
     python3 scripts/bundle_pc.py [out_path]     (default: ./Sports Dashboard.html)
 """
@@ -13,7 +14,8 @@ html = (root / 'index.html').read_text(encoding='utf-8')
 css = (root / 'app.css').read_text(encoding='utf-8')
 app = (root / 'app.js').read_text(encoding='utf-8')
 arena = (root / 'arena.js').read_text(encoding='utf-8')
-for name, txt, tag in (('app.css', css, '</style'), ('app.js', app, '</script'), ('arena.js', arena, '</script')):
+fan = (root / 'fantasy.js').read_text(encoding='utf-8')
+for name, txt, tag in (('app.css', css, '</style'), ('app.js', app, '</script'), ('arena.js', arena, '</script'), ('fantasy.js', fan, '</script')):
     if tag in txt.lower():
         sys.exit(f'{name} contains {tag}; cannot inline')
 
@@ -22,12 +24,17 @@ if not old:
     sys.exit('arenaLoad() changed: update bundle_pc.py')
 app = app[:old.start()] + ("const s=document.createElement('script'); s.textContent=document.getElementById('gc-arena-src').textContent; "
                            "document.head.appendChild(s); window.__GC_AR?res():rej(new Error('inline arena failed'));") + app[old.end():]
+old = re.search(r"const s=document\.createElement\('script'\); s\.src='fantasy\.js\?v='\+encodeURIComponent\(BUILD\);.*?document\.head\.appendChild\(s\);", app, re.S)
+if not old:
+    sys.exit('fanLoad() changed: update bundle_pc.py')
+app = app[:old.start()] + ("const s=document.createElement('script'); s.textContent=document.getElementById('gc-fan-src').textContent; "
+                           "document.head.appendChild(s); window.__GC_FAN?res():rej(new Error('inline fantasy failed'));") + app[old.end():]
 
 css_tag = re.search(r'<link rel="stylesheet" href="app\.css\?v=[^"]*">', html)
 js_tag = re.search(r'<script src="app\.js\?v=[^"]*"></script>', html)
 if not css_tag or not js_tag:
     sys.exit('index.html changed: update bundle_pc.py')
-html = html.replace(js_tag.group(0), '<script type="text/plain" id="gc-arena-src">' + arena + '</script>\n<script>' + app + '</script>')
+html = html.replace(js_tag.group(0), '<script type="text/plain" id="gc-arena-src">' + arena + '</script>\n<script type="text/plain" id="gc-fan-src">' + fan + '</script>\n<script>' + app + '</script>')
 html = html.replace(css_tag.group(0), '<style>' + css + '</style>')
 out.write_text(html, encoding='utf-8')
 print(f'wrote {out} ({len(html):,} bytes)')
