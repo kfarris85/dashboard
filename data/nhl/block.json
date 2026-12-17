@@ -172,7 +172,7 @@
 "win": 61,
 "conf": "Solid",
 "best": true,
-"vegas": 62,
+"vegas": 61,
 "line": "WSH -1.5",
 "spreadPick": "DET +1.5",
 "cover": 60,
@@ -218,7 +218,7 @@
 "win": 70,
 "conf": "Strong",
 "best": true,
-"vegas": 67,
+"vegas": 64,
 "line": "NJ -1.5",
 "spreadPick": "TOR +1.5",
 "cover": 53,
@@ -264,7 +264,7 @@
 "win": 63,
 "conf": "Solid",
 "best": true,
-"vegas": 64,
+"vegas": 63,
 "line": "CAR -1.5",
 "spreadPick": "UTA +1.5",
 "cover": 59,
@@ -279,5 +279,5 @@
 "why": "power #9 vs #1; model goals 3.7–3.0; road team"
 }
 ],
-"updated": "2026-12-17T13:47:37-06:00"
+"updated": "2026-12-17T16:17:31-06:00"
 }
