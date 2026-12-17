@@ -52,8 +52,6 @@
   "TOR|Kawhi Leonard": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "CHI|Caleb Wilson": "Out",
-  "LAL|Cameron Carr": "Day-To-Day",
-  "LAL|Bronny James": "Out",
   "MEM|Quinten Post": "Out",
   "MEM|Karim Lopez": "Out",
   "MEM|Lawson Lovering": "Day-To-Day",
@@ -61,17 +59,6 @@
   "MEM|Cameron Boozer": "Out",
   "MEM|GG Jackson": "Out",
   "MEM|Richie Saunders": "Out",
-  "MIL|Kyle Kuzma": "Out",
-  "MIL|Nate Ament": "Out",
-  "MIL|Kasparas Jakucionis": "Out",
-  "MIL|Jaime Jaquez Jr.": "Out",
-  "MIL|Myles Turner": "Out",
-  "MIN|Terrence Shannon Jr.": "Out",
-  "MIN|Bones Hyland": "Day-To-Day",
-  "MIN|Joan Beringer": "Out",
-  "MIN|Jaylen Clark": "Out",
-  "MIN|Donte DiVincenzo": "Out",
-  "MIN|Anthony Edwards": "Out",
   "NO|AJ Johnson": "Day-To-Day",
   "NO|Karlo Matkovic": "Out",
   "NO|Bennedict Mathurin": "Out",
@@ -85,7 +72,19 @@
   "OKC|Chet Holmgren": "Out",
   "SAC|Ben Simmons": "Out",
   "UTAH|Darryn Peterson": "Out",
-  "UTAH|Josh Green": "Out"
+  "UTAH|Josh Green": "Out",
+  "LAL|Cameron Carr": "Out",
+  "LAL|Bronny James": "Out",
+  "MIL|Kyle Kuzma": "Out",
+  "MIL|Nate Ament": "Out",
+  "MIL|Kasparas Jakucionis": "Out",
+  "MIL|Jaime Jaquez Jr.": "Out",
+  "MIL|Myles Turner": "Out",
+  "MIN|Terrence Shannon Jr.": "Out",
+  "MIN|Bones Hyland": "Day-To-Day",
+  "MIN|Joan Beringer": "Out",
+  "MIN|Donte DiVincenzo": "Out",
+  "MIN|Anthony Edwards": "Out"
  },
  "tid": {
   "ATL|Mouhamed Gueye": "1",
@@ -196,7 +195,7 @@
   "BOS|Payton Pritchard": "2",
   "LAL|Cameron Carr": "13"
  },
- "last_trigger": 1797467661,
+ "last_trigger": 1797469454,
  "triggers": [
   {
    "at": "15:49",
@@ -233,11 +232,14 @@
    "why": [
     "OKC Isaiah Hartenstein (29 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "19:04",
+   "why": [
+    "HOU Alperen Sengun (32 mpg): Day-To-Day -> off the list",
+    "LAL Luka Doncic (37 mpg): Day-To-Day -> off the list",
+    "MIL Kyle Kuzma (28 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "HOU Alperen Sengun (32 mpg): Day-To-Day -> off the list",
-  "LAL Luka Doncic (37 mpg): Day-To-Day -> off the list",
-  "MIL Kyle Kuzma (28 mpg): Day-To-Day -> Out"
  ]
 }
