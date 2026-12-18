@@ -3,7 +3,7 @@
  "seen": {
   "BOS|Baylor Scheierman": "Day-To-Day",
   "BOS|Payton Pritchard": "Out",
-  "BKN|Egor Demin": "Day-To-Day",
+  "BKN|Egor Demin": "Out",
   "BKN|Nolan Traore": "Out",
   "CHA|Coby White": "Out",
   "CHA|Kon Knueppel": "Out",
@@ -73,8 +73,7 @@
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
-  "TOR|Collin Murray-Boyles": "Out",
-  "TOR|Jamison Battle": "Day-To-Day",
+  "TOR|Jamison Battle": "Out",
   "TOR|Scottie Barnes": "Out",
   "TOR|Kawhi Leonard": "Out",
   "TOR|Kevin McCullar Jr.": "Day-To-Day",
@@ -208,5 +207,10 @@
     "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "BKN Egor Demin (20 mpg): Day-To-Day -> Out",
+  "TOR Collin Murray-Boyles (25 mpg): Out -> off the list",
+  "TOR Jamison Battle (23 mpg): Day-To-Day -> Out"
  ]
 }
