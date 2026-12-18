@@ -15,8 +15,8 @@
   "DET|Isaiah Joe": "Day-To-Day",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
+  "GS|De'Anthony Melton": "Out",
   "GS|Draymond Green": "Out",
-  "GS|De'Anthony Melton": "Day-To-Day",
   "GS|Stephen Curry": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
@@ -200,6 +200,13 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797633258,
+ "triggers": [
+  {
+   "at": "16:34",
+   "why": [
+    "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
