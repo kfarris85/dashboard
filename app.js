@@ -476,7 +476,7 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
+  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
@@ -2728,6 +2728,88 @@ function raceHTML(all){
 }
 /* ---------- College Football Playoff view (Bracket tab) ---------- */
 function cfpMine(){ try{ return store.get('cfpMine')||''; }catch(e){ return ''; } }
+/* Dec 18 2026 (Kyle: "update the dashboard with CFP picks"): round-by-round CFP picks.
+   First round = the picks sheet (line, market-blended win %, ★, flags). Later rounds = model ratings at a neutral site.
+   ESPN's postseason scoreboard supplies kickoff, live/final scores and real winners; later rounds use whoever actually won. */
+const CFP_SD=15.25, CFP_HFA=3.5, CFP_FR=[[8,9],[5,12],[6,11],[7,10]];
+async function loadCfpEv(force){
+  if(S.cfpEvBusy) return; if(S.cfpEvAt&&!force&&Date.now()-S.cfpEvAt<90e3) return; S.cfpEvBusy=true;
+  try{ const d=await getJSON(API+'football/college-football/scoreboard?seasontype=3&week=1&groups=80&limit=300',15000);
+    S.cfpEv=(d.events||[]).map(e=>{ const c=(e.competitions||[])[0]||{}, hd=(((c.notes||[])[0])||{}).headline||'';
+      if(!/college football playoff/i.test(hd)) return null;
+      const st=(c.status||e.status||{}).type||{}, tm={};
+      (c.competitors||[]).forEach(x=>{ const id=String((x.team||{}).id||''); if(id&&id[0]!=='-') tm[id]={score:x.score!=null?(typeof x.score==='object'?x.score.displayValue:x.score):'',win:!!x.winner,ha:x.homeAway}; });
+      return {date:new Date(e.date),head:hd,state:st.state||'pre',done:!!st.completed,detail:st.shortDetail||'',tm,odds:(((c.odds||[])[0])||{}).details||'',tv:((((c.broadcasts||[])[0])||{}).names||[])[0]||''};
+    }).filter(Boolean);
+  }catch(e){ S.cfpEvErr=e.message; }
+  S.cfpEvAt=Date.now(); S.cfpEvBusy=false;
+  if(S.league==='bracket'&&(S.bkWhich||'cfp')==='cfp') renderBracket(); else if(S.league==='cfb'){ const el=document.getElementById('cfpStrip'); if(el) el.outerHTML=cfpStrip(); }
+}
+function cfpModel(){
+  const C=S.cfp; if(!C||!C.teams||C.teams.length!==12) return null;
+  const bySeed={}, byId={}; C.teams.forEach(t=>{ bySeed[t.seed]=t; byId[String(t.id)]=t; });
+  const ev=S.cfpEv||[], P=(picksBlock('cfb')||{}).games||[];
+  const evFor=(a,b)=>ev.find(e=>e.tm[a]&&e.tm[b])||null;
+  const pw=(a,b,home)=>{ const ra=+byId[a].rating||0, rb=+byId[b].rating||0, mu=ra-rb+(home?CFP_HFA:0); return {mu,p:0.5*(1+erfJS(mu/CFP_SD/Math.SQRT2))}; };
+  const pickFor=(a,b)=>P.find(p=>{ const h=nrm(p.home), w=nrm(p.away), A=nrm(byId[a].team), B=nrm(byId[b].team); return (h===A&&w===B)||(h===B&&w===A); })||null;
+  // a "side" = probability distribution over team ids
+  const game=(round,dA,dB,homeA)=>{
+    const top=d=>Object.entries(d).sort((x,y)=>y[1]-x[1])[0][0];
+    const a=top(dA), b=top(dB), E=evFor(a,b); let win=null;
+    if(E&&E.done){ win=Object.keys(E.tm).find(k=>E.tm[k].win)||null; }
+    const out={};   // winner distribution
+    if(win){ out[win]=1; }
+    else for(const [x,px] of Object.entries(dA)) for(const [y,py] of Object.entries(dB)){ const q=pw(x,y,homeA).p; out[x]=(out[x]||0)+px*py*q; out[y]=(out[y]||0)+px*py*(1-q); }
+    const m=pw(a,b,homeA), sh=round==='First round'?pickFor(a,b):null;
+    const pick=sh?(nrm(sh.pick)===nrm(byId[a].team)?a:b):(m.p>=0.5?a:b);
+    const pA=sh&&sh.win!=null?(pick===a?+sh.win:100-sh.win)/100:m.p;
+    return {round,a,b,pa:dA[a],pb:dB[b],sureA:dA[a]>0.999,sureB:dB[b]>0.999,pA,mu:m.mu,pick,sh,E,win,out,homeA};
+  };
+  const one=id=>({[id]:1});
+  const fr=CFP_FR.map(([h,l])=>game('First round',one(String(bySeed[h].id)),one(String(bySeed[l].id)),true));
+  const qf=[1,4,3,2].map((s,i)=>game('Quarterfinal',one(String(bySeed[s].id)),fr[i].out,false));   // fr order 8/9,5/12,6/11,7/10 -> seeds 1,4,3,2
+  const sf=[game('Semifinal',qf[0].out,qf[1].out,false),game('Semifinal',qf[3].out,qf[2].out,false)];
+  const fin=game('Title game',sf[0].out,sf[1].out,false);
+  const rounds=[['First round',fr],['Quarterfinals',qf],['Semifinals',sf],['Title game',[fin]]];
+  let w=0,l=0; rounds.forEach(([,gs])=>gs.forEach(g=>{ if(g.win){ if(g.win===g.pick) w++; else l++; } }));
+  return {byId,rounds,champ:fin.out,rec:[w,l]};
+}
+function erfJS(x){ const t=1/(1+0.3275911*Math.abs(x)), y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return x>=0?y:-y; }
+function cfpGameHTML(g,byId){
+  const T=id=>byId[id], E=g.E, live=E&&E.state==='in', fin=g.win!=null;
+  const when=E?(fin?'Final':live?esc(E.detail):`${nxDay(E.date)} ${nxTime(E.date)}${E.tv?' · '+esc(E.tv):''}`):'';
+  const row=(id,p,sure,side)=>{ const t=T(id), sc=E&&E.tm[id]?E.tm[id].score:'', me=g.pick===id, won=fin&&g.win===id;
+    const pct=side==='a'?g.pA:1-g.pA;
+    return `<div class="cfp-t${me?' cfp-pk':''}${fin&&!won?' cfp-lost':''}"><b class="cfp-s">${t.seed}</b><span class="cfp-n">${esc(t.team)}${sure?'':` <em>proj · ${Math.round(p*100)}%</em>`}</span>`
+      +`${me?'<span class="cfp-tag">PICK</span>':''}<span class="cfp-p">${fin||live?`<b>${esc(sc)}</b>`:Math.round(pct*100)+'%'}</span></div>`; };
+  const sh=g.sh, P=T(g.pick);
+  let foot=sh?`${sh.best?'★ ':''}Pick <b>${esc(P.abbr||P.team)}</b>${sh.line?` · line ${esc(sh.line)}`:''} · model by ${Math.abs(+sh.margin||g.mu).toFixed(1)}${sh.agrees===false?' · disagrees with Vegas':''}`
+    :`Pick <b>${esc(P.abbr||P.team)}</b> · model by ${Math.abs(g.mu).toFixed(1)}${g.homeA?'':' (neutral)'}${E&&E.odds?` · line ${esc(E.odds)}`:''}`;
+  if(fin) foot+=g.win===g.pick?' · <span class="cfp-ok">✓ hit</span>':' · <span class="cfp-no">✗ miss</span>';
+  const flag=sh&&sh.why&&/QB FLAG:([^.]*\.[^.]*\.)/.exec(sh.why);
+  return `<div class="cfp-m">${when?`<div class="cfp-hd">${when}</div>`:''}${row(g.a,g.pa,g.sureA,'a')}${row(g.b,g.pb,g.sureB,'b')}<div class="cfp-ft">${foot}</div>${flag?`<div class="cfp-flag">⚠ ${esc(flag[1].trim())}</div>`:''}</div>`;
+}
+function cfpPicksHTML(){
+  if(!S.cfpEvAt) loadCfpEv();
+  const M=cfpModel(); if(!M) return '';
+  const [w,l]=M.rec, ch=Object.entries(M.champ).sort((x,y)=>y[1]-x[1]).slice(0,3);
+  return `<div class="cfp-picks"><div class="cfp-top"><h4 style="margin:0">CFP picks</h4>${w+l?`<span class="cfp-rec">${w}–${l}</span>`:''}</div>
+    <p class="sub" style="margin:2px 0 8px">First round = this week's picks sheet (line + market-checked win %). Later rounds = your ratings, neutral site; "proj" teams aren't decided yet. Updates as games finish.</p>
+    ${M.rounds.map(([lab,gs])=>`<h4 class="od-h">${lab}</h4><div class="cfp-grid">${gs.map(g=>cfpGameHTML(g,M.byId)).join('')}</div>`).join('')}
+    <div class="lc-card" style="margin-top:10px"><h4>Title chances now</h4>${ch.map(([id,p])=>`<div class="lc-row"><span><b>${M.byId[id].seed}</b> ${esc(M.byId[id].team)}</span><b>${(p*100).toFixed(p>=0.1?0:1)}%</b></div>`).join('')}</div></div>`;
+}
+function cfpStrip(){
+  if(NOODDS||S.league!=='cfb') return '';
+  if(!S.cfp){ loadExtras().then(()=>{ const el=document.getElementById('cfpStrip'); if(el) el.outerHTML=cfpStrip(); }); return '<div id="cfpStrip"></div>'; }
+  if(!S.cfpEvAt) loadCfpEv();
+  const M=cfpModel(); if(!M) return '<div id="cfpStrip"></div>';
+  const live=M.rounds.flatMap(([,gs])=>gs).filter(g=>!g.win&&g.sureA&&g.sureB).slice(0,4);
+  if(!live.length) return '<div id="cfpStrip"></div>';
+  const [w,l]=M.rec;
+  return `<button id="cfpStrip" class="cfp-strip" type="button" data-cfpgo="1"><span class="cfp-st">\u{1F3C6} CFP picks${w+l?` · ${w}–${l}`:''}</span>${live.map(g=>{ const t=M.byId[g.pick], p=g.pick===g.a?g.pA:1-g.pA; return `<span class="cfp-chip">${g.sh&&g.sh.best?'★':''}${esc(t.abbr||t.team)} ${Math.round(p*100)}%</span>`; }).join('')}<span class="cfp-go">Bracket ›</span></button>`;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-cfpgo]'); if(!t) return;
+  S.bkWhich='cfp'; S.league='bracket'; S.token++; clearTimeout(S.timer); render(); openView(); window.scrollTo(0,0); });
 function renderCFP(tog){
   const box=$('hist'), C=S.cfp;
   if(!C||!C.teams){ box.innerHTML=`<div class="panel">${tog}<p class="muted" style="margin:0">CFP odds appear after the nightly "Season Sim & Ratings" run.</p></div>`; return; }
@@ -2735,7 +2817,7 @@ function renderCFP(tog){
   const nm=id=>T[id]?`<b>${T[id].seed}</b> ${esc(T[id].team)}`:esc(id);
   const m=C.model||{};
   box.innerHTML=`<div class="panel">${tog}<h3 style="margin:0 0 4px">College Football Playoff${C.projected?' · projected field':''}</h3>
-    <p class="sub">Seeds 1–4 have byes. Tap a team to make it your champion.</p>
+    ${cfpPicksHTML()}<h4 class="od-h" style="margin-top:14px">Advance odds</h4><p class="sub">Seeds 1–4 have byes. Tap a team to make it your champion.</p>
     <table class="od-tbl"><thead><tr><th>Team</th><th>QF</th><th>Semis</th><th>Final</th><th>Title</th></tr></thead><tbody>${C.teams.map(t=>`<tr><td><button class="linkbtn" type="button" data-cfp="${esc(t.id)}"><b>${t.seed}</b> ${esc(t.team)}</button> <span class="muted">${esc(t.rec||'')}</span>${mine===t.id?' \u{1F3C6}':''}</td><td>${t.bye?'bye':odP(t.qf)}</td><td>${odP(t.sf)}</td><td>${odP(t.final)}</td><td>${odP(t.champ)}</td></tr>`).join('')}</tbody></table>
     <div class="lc-card" style="margin-top:10px"><h4>Model bracket</h4>
       <div class="muted" style="font-size:12px">First round</div><div>${(m.firstRound||[]).map(nm).join(' · ')}</div>

@@ -288,7 +288,7 @@ def cfp_bracket():
     return dict(projected=projected, teams=rows, model=dict(firstRound=ids([fr[5], fr[6], fr[7], fr[8]]), quarterWin=ids(sf), final=ids(fin), champ=seeds[champ]),
                 note=("Projected field: your model's top 12 by rating (the committee also guarantees the top 5 conference champions). "
                       "Replaced by the real bracket once data/cfp_bracket_field.json is added." if projected else "Official CFP field.") +
-                     " First round at the higher seed (home edge 2.5), later rounds neutral, game SD 15. Statistical estimate, not betting advice.")
+                     " First round at the higher seed (home edge 3.5), later rounds neutral, game SD 15.25. Statistical estimate, not betting advice.")
 
 # ----------------------------------------------------------------- ratings history
 RANK_FILES = {"nfl": ("nfl_ranks.json", "rating", "power"), "nba": ("nba_ranks.json", "power", "rank"),

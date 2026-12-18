@@ -339,6 +339,13 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## CFP picks on the dashboard (Dec 18, 2026)
+- Brackets → College Football Playoff now opens with round-by-round CFP picks: first round from the picks sheet (line, market-checked win %, ★, QB flag), quarterfinals/semis/title game from your ratings at a neutral site.
+  Not-yet-decided teams show "proj" + their chance to get there. ESPN's postseason scoreboard adds kickoff/TV, live and final scores, ✓/✗ on each pick, a CFP record, and real winners carry forward.
+  Title chances recompute from actual results (exact bracket math, not the nightly sim).
+- College football page: a "CFP picks" strip at the top (pick + win % for each undecided game with both teams set) that opens the bracket.
+- Bracket note fixed: home edge 3.5, SD 15.25 (matches the sim constants).
+
 ## Matchups on game cards + official CFP bracket (Dec 18, 2026)
 - Game cards: new Matchups block. Each offense unit vs the other team's matching defense unit, ranked (1 = best), with a bar that leans to the side with the edge (++ = big edge) and a one-line "biggest edge".
   Football: Pass, Run (+ Pass pro, 3rd down for NFL; Big plays, Finishing for CFB). NBA/CBB: Scoring, Shooting, Turnovers, Off. boards (+ Free throws NBA). NHL: 5-on-5 chances, Danger shots, Power play vs PK. Soccer: model attack vs defense.
