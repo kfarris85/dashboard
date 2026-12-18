@@ -1,9 +1,9 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 17:35",
- "by": "news",
+ "updated": "2026-12-18 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:30PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910133": {
@@ -40,8 +40,8 @@
    "winner": "GS",
    "win": 53.0,
    "proj": [
-    113,
-    112
+    114,
+    113
    ],
    "spread_pick": "TOR +3.5",
    "why": "GS lineup +1.6 pts; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Scottie Barnes (TOR) out; Jamison Battle (TOR) out; Kawhi Leonard (TOR) out",
@@ -55,10 +55,10 @@
    "winner": "BOS",
    "win": 88.0,
    "proj": [
-    105,
-    119
+    106,
+    120
    ],
-   "spread_pick": "BOS -11.5",
+   "spread_pick": "BOS -12.5",
    "why": "BOS lineup +10.4 pts; BOS team form +2.9; home court +2.1; Darryn Peterson (UTAH) out; Baylor Scheierman (BOS) out",
    "was": {
     "winner": "BOS",
@@ -119,7 +119,7 @@
     111
    ],
    "spread_pick": "MEM +5.5",
-   "why": "HOU lineup +3.8 pts; MEM team form +0.5; home court +2.1; Cameron Boozer (MEM) out; Ty Jerome (MEM) out",
+   "why": "HOU lineup +3.9 pts; MEM team form +0.5; home court +2.1; Cameron Boozer (MEM) out; Ty Jerome (MEM) out",
    "was": {
     "winner": "HOU",
     "win": 54.0
@@ -128,18 +128,18 @@
   },
   "401910141": {
    "winner": "PHX",
-   "win": 58.0,
+   "win": 57.0,
    "proj": [
     114,
     112
    ],
    "spread_pick": "MIL +6.5",
-   "why": "PHX lineup +1.7 pts; PHX team form +2.8; home court +2.1; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Nate Ament (MIL) out; Jaime Jaquez Jr. (MIL) out; Tyler Herro (MIL) 50% to play",
+   "why": "PHX lineup +1.5 pts; PHX team form +2.8; home court +2.1; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Nate Ament (MIL) out; Jaime Jaquez Jr. (MIL) out; Tyler Herro (MIL) 50% to play",
    "was": {
     "winner": "PHX",
     "win": 58.0
    },
-   "moved": 0.0
+   "moved": -1.0
   },
   "401910142": {
    "winner": "MIN",
@@ -179,7 +179,7 @@
     118
    ],
    "spread_pick": "CHI +12.5",
-   "why": "SA lineup +7.5 pts; SA team form +2.1; home court +2.1; Caleb Wilson (CHI) out; De'Aaron Fox (SA) out",
+   "why": "SA lineup +7.4 pts; SA team form +2.1; home court +2.1; Caleb Wilson (CHI) out; De'Aaron Fox (SA) out",
    "was": {
     "winner": "SA",
     "win": 83.0
