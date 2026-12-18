@@ -59,7 +59,7 @@
   "OKC|Thomas Sorber": "Out",
   "OKC|Cason Wallace": "Out",
   "OKC|Chet Holmgren": "Out",
-  "ORL|Wendell Carter Jr.": "Day-To-Day",
+  "ORL|Wendell Carter Jr.": "Out",
   "ORL|Noah Penda": "Out",
   "ORL|Jonathan Isaac": "Out",
   "ORL|Paolo Banchero": "Out",
@@ -81,7 +81,7 @@
   "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Darryn Peterson": "Out",
   "UTAH|Josh Green": "Out",
-  "WSH|Anthony Davis": "Day-To-Day",
+  "WSH|Anthony Davis": "Out",
   "WSH|Tristan Vukcevic": "Out",
   "WSH|Justin Champagnie": "Out",
   "WSH|Jamir Watkins": "Out"
@@ -221,5 +221,9 @@
     "WSH Anthony Davis (36 mpg): not listed -> Day-To-Day"
    ]
   }
+ ],
+ "pending": [
+  "ORL Wendell Carter Jr. (30 mpg): Day-To-Day -> Out",
+  "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
  ]
 }
