@@ -1,0 +1,67 @@
+{
+ "season": 2026,
+ "announced": "2026-12-06",
+ "source": "CFP Selection Day bracket (NBC Sports, Dec 2026)",
+ "teams": [
+  {
+   "seed": 1,
+   "id": "61",
+   "team": "Georgia"
+  },
+  {
+   "seed": 2,
+   "id": "254",
+   "team": "Utah"
+  },
+  {
+   "seed": 3,
+   "id": "87",
+   "team": "Notre Dame"
+  },
+  {
+   "seed": 4,
+   "id": "154",
+   "team": "Wake Forest"
+  },
+  {
+   "seed": 5,
+   "id": "251",
+   "team": "Texas"
+  },
+  {
+   "seed": 6,
+   "id": "2633",
+   "team": "Tennessee"
+  },
+  {
+   "seed": 7,
+   "id": "2390",
+   "team": "Miami (FL)"
+  },
+  {
+   "seed": 8,
+   "id": "252",
+   "team": "BYU"
+  },
+  {
+   "seed": 9,
+   "id": "84",
+   "team": "Indiana"
+  },
+  {
+   "seed": 10,
+   "id": "2641",
+   "team": "Texas Tech"
+  },
+  {
+   "seed": 11,
+   "id": "2294",
+   "team": "Iowa"
+  },
+  {
+   "seed": 12,
+   "id": "68",
+   "team": "Boise State"
+  }
+ ]
+}

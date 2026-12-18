@@ -345,11 +345,12 @@ def live():
     json.dump(block, open(os.path.join(OUT, 'block.json'), 'w'), ensure_ascii=False, indent=0)
     rk = sorted(m['teams'], key=lambda t: -(m['att'][t] + m['dfn'][t]))
     names = {}
+    last = max(int(r['season']) for r in H); cur = {r['hid'] for r in H if int(r['season']) == last} | {r['aid'] for r in H if int(r['season']) == last}
     for r in H:
         names[r['hid']] = (r['home'], r['hname']); names[r['aid']] = (r['away'], r['aname'])
     json.dump({'updated': NOW.isoformat(timespec='seconds'), 'home_adv_goals': round(math.exp(m['mu'] + m['home']) - math.exp(m['mu']), 3),
                'teams': {t: {'rank': i + 1, 'abbr': names.get(t, ('', ''))[0], 'team': names.get(t, ('', ''))[1],
-                             'att': round(m['att'][t], 3), 'def': round(m['dfn'][t], 3), 'rating': round(m['att'][t] + m['dfn'][t], 3)}
+                             'att': round(m['att'][t], 3), 'def': round(m['dfn'][t], 3), 'rating': round(m['att'][t] + m['dfn'][t], 3), 'cur': t in cur}
                          for i, t in enumerate(rk)}},
               open(os.path.join(OUT, 'ratings.json'), 'w'), ensure_ascii=False, indent=0)
     log(f'{len(games)} upcoming matches priced; block has {len(block["games"])}')

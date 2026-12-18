@@ -1136,7 +1136,7 @@ function cardOpen(g){
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}
-  ${xoVerdict(g,p)}
+  ${xoVerdict(g,p)}${g.state!=='post'?muHTML(g,false):''}
   <div class="detail xo-d${S.justOpen===g.id?' d-in':''}">${bar}<div class="dpane">${pane}</div>${acts}${venue}</div>
   <button class="more" type="button" data-more="${g.id}" aria-expanded="true">Hide details</button>
   </article>`;
@@ -1358,7 +1358,7 @@ function foxStatsHTML(g,s){
    CollegeFootballData for college football (data/cfbd.json). Stats only; the better side of each row is bold. */
 S.src=S.src||{};
 function loadSrc(n){ const c=S.src[n]||(S.src[n]={data:null,at:0,busy:false}); if(c.busy||Date.now()-c.at<6e5) return c.data; c.busy=true;
-  getJSON('data/'+n+'.json?t='+Math.floor(Date.now()/6e5)).then(d=>{ if(d&&d.teams){ c.data=d; S.open.forEach(id=>repaint(id)); } }).catch(()=>{}).then(()=>{ c.at=Date.now(); c.busy=false; });
+  getJSON('data/'+n+'.json?t='+Math.floor(Date.now()/6e5)).then(d=>{ if(d&&d.teams){ c.data=d; S.open.forEach(id=>repaint(id)); if(S.nxQ) S.nxQ.forEach(id=>repaint(id)); } }).catch(()=>{}).then(()=>{ c.at=Date.now(); c.busy=false; });
   return c.data; }
 function srcTable(g,title,link,credit,rows){
   rows=rows.filter(r=>r&&(r.a!=null||r.h!=null)); if(!rows.length) return '';
@@ -1735,6 +1735,63 @@ function powerOnlyHTML(g){
   let gap='';
   if(A&&H){ const a=lg==='nba'?A.powerNow:A.rating, h=lg==='nba'?H.powerNow:H.rating; if(a!=null&&h!=null){ const d=h-a; gap=`<p class="vs-say"><b>${esc(d>=0?g.home.abbr:g.away.abbr)}</b> rates <b>${Math.abs(d).toFixed(1)} pts</b> better${lg==='nba'?' tonight':''}, before home field.</p>`; } }
   return `<div><h4>Your ${name} model · rank of ${n}</h4>${vsHTML(g,rows)}${gap}<p class="vs-note">${asof?`${asof} run. `:''}Longer bar = better. Small number = points vs an average team.</p></div>`;
+}
+/* Dec 18 2026 (Kyle: "add back the defensive and offensive matchups on the game cards"): each offense unit vs the
+   other team's matching defense unit. Ranks are computed over every team in the source file (1 = best for that unit).
+   Bar leans toward whoever has the edge: offense rank percentile minus defense rank percentile. */
+const MU_SPEC={
+  nfl:{src:'nflverse',by:'id',o:'offense',d:'defense',cred:'nflverse EPA',rows:[
+    ['Pass',t=>t.off.pass,1,t=>t.def.pass,0,'EPA per dropback',1],['Run',t=>t.off.rush,1,t=>t.def.rush,0,'EPA per carry',1],
+    ['Pass pro',t=>t.off.sack,0,t=>t.def.sack,1,'sack rate',0],['3rd down',t=>t.off.d3,1,t=>t.def.d3,0,'conversion %',0]]},
+  cfb:{src:'cfbd',by:'id',o:'offense',d:'defense',cred:'CollegeFootballData EPA',rows:[
+    ['Pass',t=>t.off.pass,1,t=>t.def.pass,0,'EPA per pass',1],['Run',t=>t.off.rush,1,t=>t.def.rush,0,'EPA per rush',1],
+    ['Big plays',t=>t.off.expl,1,t=>t.def.expl,0,'explosiveness',0],['Finishing',t=>t.off.ppo,1,t=>t.def.ppo,0,'points per scoring chance',0]]},
+  nba:{src:'nba4',by:'id',o:'offense',d:'defense',cred:'hoopR box scores',rows:[
+    ['Scoring',t=>t.ortg,1,t=>t.drtg,0,'pts per 100',1],['Shooting',t=>t.efg,1,t=>t.efgD,0,'effective FG%',1],
+    ['Turnovers',t=>t.tov,0,t=>t.tovD,1,'turnover rate',0],['Off. boards',t=>t.orb,1,t=>t.orbD,0,'off. rebound rate',0],['Free throws',t=>t.ftr,1,t=>t.ftrD,0,'FT per FGA',0]]},
+  cbb:{src:'cbbd',by:'id',o:'offense',d:'defense',cred:'CollegeBasketballData',rows:[
+    ['Scoring',t=>t.adjoe,1,t=>t.adjde,0,'adj. pts per 100',1],['Shooting',t=>t.ff&&t.ff.efg,1,t=>t.ff&&t.ff.efgD,0,'effective FG%',1],
+    ['Turnovers',t=>t.ff&&t.ff.tov,0,t=>t.ff&&t.ff.tovD,1,'turnover rate',0],['Off. boards',t=>t.ff&&t.ff.orb,1,t=>t.ff&&t.ff.orbD,0,'off. rebound rate',0]]},
+  nhl:{src:'moneypuck',by:'abbr',o:'offense',d:'defense',cred:'MoneyPuck',rows:[
+    ['5-on-5 chances',t=>t.xgf60,1,t=>t.xga60,0,'xG per 60',1],['Danger shots',t=>t.hdf60,1,t=>t.hda60,0,'high-danger shots per 60',1],
+    ['Power play',t=>t.ppxg60,1,t=>t.pkxga60,0,'PP xG vs PK xG allowed per 60',0]]},
+  epl:{src:'soccer/epl/ratings',by:'id',o:'attack',d:'defense',cred:'your Premier League model',rows:[
+    ['Goals',t=>t.att,1,t=>t.def,1,'model attack / defense rating',1]]},
+  mls:{src:'soccer/mls/ratings',by:'id',o:'attack',d:'defense',cred:'your MLS model',rows:[
+    ['Goals',t=>t.att,1,t=>t.def,1,'model attack / defense rating',1]]}
+};
+function muRank(D,key,get,hi){
+  const c=D.__mu||(D.__mu={}); if(c[key]) return c[key];
+  const xs=[], seen=new Set(); for(const [id,t] of Object.entries(D.teams)){ if(t&&t.cur===false) continue; const sig=JSON.stringify(t); if(seen.has(sig)) continue; seen.add(sig); let v=null; try{ v=get(t); }catch(e){} if(v!=null&&isFinite(v)) xs.push([id,+v]); }
+  xs.sort((a,b)=>hi?b[1]-a[1]:a[1]-b[1]); const r={n:xs.length,rk:{}}; xs.forEach(([id],i)=>r.rk[id]=i+1); return c[key]=r;
+}
+function muHTML(g,compact){
+  const lg=S.league, sp=MU_SPEC[lg]; if(!sp||!g||!g.away||!g.home) return '';
+  const D=loadSrc(sp.src); if(!D||!D.teams) return '';
+  const key=t=>sp.by==='abbr'?(D.teams[t.abbr]?t.abbr:MP_ALIAS[t.abbr]):String(t.id);
+  const ka=key(g.away), kh=key(g.home), A=D.teams[ka], H=D.teams[kh]; if(!A||!H) return '';
+  const pct=(r,n)=>n>1?(n-r)/(n-1):.5, fm=(v,s)=>v==null?'':s?(Math.abs(v)<5?(v>0?'+':'')+v.toFixed(2):v.toFixed(1)):(Math.abs(v)<5?v.toFixed(2):v.toFixed(1));
+  const rows=compact?sp.rows.slice(0,2):sp.rows; let best=null;
+  const side=(off,od,dn,ko,kd)=>{   // off = 'a'|'h' (team with the ball)
+    const To=D.teams[ko], Td=D.teams[kd]; const oc=off==='a'?'away':'home', dc=off==='a'?'home':'away';
+    const body=rows.map(([lab,go,ohi,gd,dhi,unit,signed],i)=>{
+      const Ro=muRank(D,'o'+i,go,ohi), Rd=muRank(D,'d'+i,gd,dhi), ro=Ro.rk[ko], rd=Rd.rk[kd]; if(!ro||!rd) return '';
+      const x=pct(ro,Ro.n)-pct(rd,Rd.n), ax=Math.abs(x), who=ax<0.15?'':x>0?od:dn, wc=x>0?oc:dc;
+      if(ax>=0.15&&(!best||ax>best.ax)) best={ax,lab,who,ro,rd,od,dn,x,n:Ro.n};
+      const L=x>=0?50:50+x*50, W=Math.max(2,ax*50);
+      let vo=null,vd=null; try{ vo=go(To); vd=gd(Td); }catch(e){}
+      const tip=`${od.abbr} ${sp.o} ${lab.toLowerCase()}: #${ro} of ${Ro.n} (${fm(vo,signed)} ${unit}) vs ${dn.abbr} ${sp.d}: #${rd} of ${Rd.n} (${fm(vd,signed)})`;
+      return `<div class="mu-r" title="${esc(tip)}"><span class="mu-l">${esc(lab)}</span><span class="mu-k mu-${oc}">#${ro}${compact?'':`<small>${esc(fm(vo,signed))}</small>`}</span>`
+        +`<span class="mu-b"><i class="mu-${wc}" style="left:${L.toFixed(1)}%;width:${W.toFixed(1)}%"></i><b></b></span>`
+        +`<span class="mu-k mu-${dc}">#${rd}${compact?'':`<small>${esc(fm(vd,signed))}</small>`}</span>`
+        +`<span class="mu-e${who?' mu-'+wc:''}">${who?`${esc(who.abbr)}${ax>=0.45?' ++':''}`:'even'}</span></div>`;
+    }).join('');
+    return body?`<div class="mu-g"><div class="mu-h"><span class="mu-${oc}">${esc(od.abbr)} ${sp.o}</span><span>vs</span><span class="mu-${dc}">${esc(dn.abbr)} ${sp.d}</span></div>${body}</div>`:'';
+  };
+  const a=side('a',g.away,g.home,ka,kh), h=side('h',g.home,g.away,kh,ka); if(!a&&!h) return '';
+  const say=best?`<p class="mu-say">Biggest edge: <b>${esc(best.who.abbr)}</b> · `+(best.x>0?`${esc(best.od.abbr)} ${esc(best.lab.toLowerCase())} ${sp.o} #${best.ro} vs ${esc(best.dn.abbr)} ${sp.d} #${best.rd}`:`${esc(best.dn.abbr)} ${esc(best.lab.toLowerCase())} ${sp.d} #${best.rd} vs ${esc(best.od.abbr)} ${sp.o} #${best.ro}`)+'</p>':'<p class="mu-say">No big unit edges, evenly matched.</p>';
+  let nMax=0; for(const k in D.__mu) nMax=Math.max(nMax,D.__mu[k].n);
+  return `<div class="mu${compact?' mu-c':''}">${compact?'':'<h4>Matchups</h4>'}${a}${h}${say}${compact?'':`<p class="vs-note">Rank of ${nMax} by ${esc(sp.cred)}, season to date (1 = best unit). Small number = the stat. Bar leans to the side with the edge; ++ = big edge.</p>`}</div>`;
 }
 function rankHTML(g){
   return modelRankHTML(g)+powerOnlyHTML(g)+scoreRankHTML(g);
@@ -6294,7 +6351,7 @@ function nxRowCard(g){
     const why=p&&p.why?String(p.why).split(/(?<=\.)\s+/).slice(0,2).join(' '):'';
     quick=`<div class="nr-q"><div class="nr-chips"><div><span>Line</span><b>${esc(line)}</b></div><div><span>Total${p&&p.fTotal?' · model '+esc(p.fTotal):''}</span><b>${tot}</b></div><div><span>Model</span><b class="cf ${esc(p&&p.conf||'')}">${esc(p&&p.conf||'—')}</b></div></div>
     <div class="nr-wx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>${esc(w.t)}</b><span>${esc(w.s)}</span>${w.adj?`<span>${esc(w.adj)}</span>`:''}</div></div>
-    ${nxMLBox(g,p,lg)}${why?`<p class="nr-why">${esc(why)}</p>`:''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
+    ${nxMLBox(g,p,lg)}${why?`<p class="nr-why">${esc(why)}</p>`:''}${g.state!=='post'?muHTML(g,true):''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
     ${nxToolsHTML(g,p)}<div class="nr-act"><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button>${AR_LG.includes(lg)&&g.state!=='pre'?`<button class="nx-btn" type="button" data-arena="${lg}|${g.id}">▶ Arena</button>`:''}<button class="nx-btn pri" type="button" data-more="${g.id}">Full details ›</button></div></div>`; }
   return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-nxq="${g.id}" aria-expanded="${q}"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span></span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
 }

@@ -339,6 +339,14 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## Matchups on game cards + official CFP bracket (Dec 18, 2026)
+- Game cards: new Matchups block. Each offense unit vs the other team's matching defense unit, ranked (1 = best), with a bar that leans to the side with the edge (++ = big edge) and a one-line "biggest edge".
+  Football: Pass, Run (+ Pass pro, 3rd down for NFL; Big plays, Finishing for CFB). NBA/CBB: Scoring, Shooting, Turnovers, Off. boards (+ Free throws NBA). NHL: 5-on-5 chances, Danger shots, Power play vs PK. Soccer: model attack vs defense.
+  Quick panel shows the first two rows per side; the full card shows all. Sources: nflverse, CollegeFootballData, hoopR, CollegeBasketballData, MoneyPuck, soccer model ratings.
+- Soccer ratings.json now flags current-season teams (cur) so relegated teams don't count in ranks.
+- CFP bracket: official field in data/cfp_bracket_field.json (Selection Day Dec 6). Was showing the model's projected top 12.
+- CFB playoff picks re-priced against current lines in "2026 CFB Week 17 Picks (Dec 18)" (Indiana now -1.5, Texas -17.5, Tennessee -4, Miami -7; Texas Tech QB flag).
+
 ## Money tools + smarter alerts: Dec 12, 2026 (night)
 
 **Your real money**
