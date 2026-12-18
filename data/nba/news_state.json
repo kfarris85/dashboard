@@ -35,8 +35,8 @@
   "MEM|Cameron Boozer": "Out",
   "MEM|GG Jackson": "Out",
   "MEM|Richie Saunders": "Out",
+  "MIA|Davion Mitchell": "Out",
   "MIA|Andrew Wiggins": "Out",
-  "MIA|Davion Mitchell": "Day-To-Day",
   "MIL|Nate Ament": "Out",
   "MIL|Caris LeVert": "Day-To-Day",
   "MIL|Tyler Herro": "Day-To-Day",
@@ -202,7 +202,7 @@
   "NY|Landry Shamet": "18",
   "WSH|Anthony Davis": "27"
  },
- "last_trigger": 1797635074,
+ "last_trigger": 1797636859,
  "triggers": [
   {
    "at": "16:34",
@@ -220,10 +220,14 @@
     "WSH Alex Sarr (25 mpg): Day-To-Day -> off the list",
     "WSH Anthony Davis (36 mpg): not listed -> Day-To-Day"
    ]
+  },
+  {
+   "at": "17:34",
+   "why": [
+    "MIA Davion Mitchell (36 mpg): Day-To-Day -> Out",
+    "ORL Wendell Carter Jr. (30 mpg): Day-To-Day -> Out",
+    "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "ORL Wendell Carter Jr. (30 mpg): Day-To-Day -> Out",
-  "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
  ]
 }
