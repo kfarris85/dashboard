@@ -1,8 +1,7 @@
 {
  "date": "2026-12-18",
  "seen": {
-  "BOS|Baylor Scheierman": "Day-To-Day",
-  "BOS|Payton Pritchard": "Out",
+  "BOS|Baylor Scheierman": "Out",
   "BKN|Egor Demin": "Out",
   "BKN|Nolan Traore": "Out",
   "CHA|Coby White": "Out",
@@ -17,7 +16,6 @@
   "DET|Taurean Prince": "Out",
   "GS|De'Anthony Melton": "Out",
   "GS|Draymond Green": "Out",
-  "GS|Stephen Curry": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
@@ -229,5 +227,10 @@
     "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "BOS Baylor Scheierman (22 mpg): Day-To-Day -> Out",
+  "BOS Payton Pritchard (30 mpg): Out -> off the list",
+  "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
  ]
 }
