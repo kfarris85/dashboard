@@ -54,26 +54,27 @@
   "2026-12-13",
   "2026-12-14",
   "2026-12-15",
-  "2026-12-16"
+  "2026-12-16",
+  "2026-12-17"
  ],
  "all": [
-  249,
-  132
+  250,
+  134
  ],
  "best": [
-  122,
+  123,
   34
  ],
  "bands": {
   "50-59": [
    63,
-   53,
-   6349.0
+   54,
+   6401.0
   ],
   "60-69": [
-   74,
-   41,
-   7387.0
+   75,
+   42,
+   7515.0
   ],
   "70-79": [
    65,
@@ -87,30 +88,30 @@
   ]
  },
  "last": {
-  "label": "Dec 16",
+  "label": "Dec 17",
   "all": [
-   10,
-   3
+   1,
+   2
   ],
   "best": [
-   3,
+   1,
    0
   ],
   "bands": {
    "50-59": [
-    6,
-    0
+    0,
+    1
    ],
    "60-69": [
-    0,
-    2
-   ],
-   "70-79": [
     1,
     1
    ],
+   "70-79": [
+    0,
+    0
+   ],
    "80+": [
-    3,
+    0,
     0
    ]
   }
@@ -170,55 +171,57 @@
    "NBA CLV Results (2026-12-13) data.csv",
    "NBA CLV Results (2026-12-14) data.csv",
    "NBA CLV Results (2026-12-15) data.csv",
-   "NBA CLV Results (2026-12-16) data.csv"
+   "NBA CLV Results (2026-12-16) data.csv",
+   "NBA CLV Results (2026-12-17) data.csv"
   ],
-  "n": 340,
-  "beat": 74,
-  "lost": 62,
-  "flat": 204,
+  "n": 343,
+  "beat": 75,
+  "lost": 63,
+  "flat": 205,
   "sum_clv_pts": 23.0,
   "side": [
-   170,
-   170
+   171,
+   172
   ],
   "edge2": {
-   "n": 115,
-   "beat": 24,
+   "n": 117,
+   "beat": 25,
    "lost": 17,
-   "flat": 74,
-   "sum_clv_pts": 18.0,
+   "flat": 75,
+   "sum_clv_pts": 19.0,
    "side": [
-    56,
-    59
+    57,
+    60
    ]
   }
  },
  "clv_am": {
-  "n": 40,
-  "beat": 14,
-  "lost": 13,
-  "flat": 13,
+  "n": 43,
+  "beat": 15,
+  "lost": 14,
+  "flat": 14,
   "sum_clv_pts": 3.0,
   "side": [
-   18,
-   22
+   19,
+   24
   ],
   "files": [
    "NBA AM CLV Results (2026-12-12) data.csv",
    "NBA AM CLV Results (2026-12-13) data.csv",
    "NBA AM CLV Results (2026-12-14) data.csv",
    "NBA AM CLV Results (2026-12-15) data.csv",
-   "NBA AM CLV Results (2026-12-16) data.csv"
+   "NBA AM CLV Results (2026-12-16) data.csv",
+   "NBA AM CLV Results (2026-12-17) data.csv"
   ],
   "edge2": {
-   "n": 8,
-   "beat": 4,
+   "n": 10,
+   "beat": 5,
    "lost": 3,
-   "flat": 1,
-   "sum_clv_pts": 5.0,
+   "flat": 2,
+   "sum_clv_pts": 6.0,
    "side": [
-    5,
-    3
+    6,
+    4
    ]
   }
  }

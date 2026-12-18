@@ -1,0 +1,4 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NBA,2026-27,401910130,2026-12-17,6:00 PM,POR,IND,am,2026-12-17 10:07,ESPN scoreboard,IND,59,,IND,2.5,+109,45.9,5.5,hoopR-nba-raw pickcenter (DraftKings),1.5,108,46.2,1.0,0.3,✓,POR 108–IND 100,✗
+NBA,2026-27,401910131,2026-12-17,6:00 PM,DAL,PHI,am,2026-12-17 10:07,ESPN scoreboard,PHI,61,★,DAL,7.5,+243,28.0,4.5,hoopR-nba-raw pickcenter (DraftKings),7.5,250,27.5,0.0,-0.5,=,DAL 108–PHI 111,✓
+NBA,2026-27,401910132,2026-12-17,8:00 PM,ATL,DEN,am,2026-12-17 10:07,ESPN scoreboard,DEN,66,,DEN,-4.5,-178,61.5,0.5,hoopR-nba-raw pickcenter (DraftKings),-3.5,-172,60.8,-1.0,-0.7,✗,ATL 122–DEN 115,✗
