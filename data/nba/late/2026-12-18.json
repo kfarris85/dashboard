@@ -1,9 +1,9 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 16:34",
+ "updated": "2026-12-18 17:05",
  "by": "news",
  "notes": [
-  "official report 05:30PM ET"
+  "official report 06:00PM ET"
  ],
  "games": {
   "401910133": {
@@ -23,18 +23,18 @@
   },
   "401910135": {
    "winner": "NY",
-   "win": 76.0,
+   "win": 79.0,
    "proj": [
-    114,
-    106
+    115,
+    105
    ],
-   "spread_pick": "NY -7.5",
-   "why": "NY lineup +9.6 pts; NY team form +0.9; home court +2.1; Miles McBride (NY) out; Jamir Watkins (WSH) out; Alex Sarr (WSH) 50% to play",
+   "spread_pick": "NY -8.5",
+   "why": "NY lineup +10.8 pts; NY team form +0.9; home court +2.1; Miles McBride (NY) out; Landry Shamet (NY) out; Anthony Davis (WSH) out; Jamir Watkins (WSH) out",
    "was": {
     "winner": "NY",
     "win": 76.0
    },
-   "moved": 0.0
+   "moved": 3.0
   },
   "401910139": {
    "winner": "TOR",
@@ -43,7 +43,7 @@
     112,
     114
    ],
-   "spread_pick": "TOR +3.5",
+   "spread_pick": "TOR +2.5",
    "why": "home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Stephen Curry (GS) 50% to play; Scottie Barnes (TOR) out; Jamison Battle (TOR) out; Kawhi Leonard (TOR) out; Vegas favors GS \u2014 lower confidence",
    "was": {
     "winner": "TOR",
@@ -74,7 +74,7 @@
     106
    ],
    "spread_pick": "BKN +3.5",
-   "why": "ORL lineup +2.7 pts; ORL team form +1.0; home court +2.1; Paolo Banchero (ORL) out; Franz Wagner (ORL) out; Wendell Carter Jr. (ORL) 50% to play; Nolan Traore (BKN) out; Egor Demin (BKN) 50% to play",
+   "why": "ORL lineup +2.6 pts; ORL team form +1.0; home court +2.1; Paolo Banchero (ORL) out; Franz Wagner (ORL) out; Wendell Carter Jr. (ORL) 50% to play; Egor Demin (BKN) out; Nolan Traore (BKN) out",
    "was": {
     "winner": "ORL",
     "win": 58.0
@@ -145,8 +145,8 @@
    "winner": "MIN",
    "win": 63.0,
    "proj": [
-    110,
-    114
+    111,
+    115
    ],
    "spread_pick": "MIN -2.5",
    "why": "MIN lineup +0.8 pts; MIN team form +1.1; home court +2.1; Luka Doncic (LAL) 50% to play; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out",
@@ -175,11 +175,11 @@
    "winner": "SA",
    "win": 83.0,
    "proj": [
-    106,
-    118
+    107,
+    119
    ],
    "spread_pick": "CHI +12.5",
-   "why": "SA lineup +7.6 pts; SA team form +2.1; home court +2.1; Caleb Wilson (CHI) out; De'Aaron Fox (SA) out",
+   "why": "SA lineup +7.5 pts; SA team form +2.1; home court +2.1; Caleb Wilson (CHI) out; De'Aaron Fox (SA) out",
    "was": {
     "winner": "SA",
     "win": 83.0
