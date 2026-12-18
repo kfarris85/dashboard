@@ -1,0 +1,15 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NCAAB,2026-27,401922513,2026-12-17,5:00 PM,ILST,MUR,eve,2026-12-16 17:41,ESPN scoreboard,MUR,75.1,★,ILST,8.5,,,1.3,hoopR-mbb-raw pickcenter,8.5,308,23.6,0.0,,=,ILST 69–MUR 95,✗
+NCAAB,2026-27,401920927,2026-12-17,6:00 PM,MSM,NEB,eve,2026-12-16 17:41,ESPN scoreboard,NEB,99.8,★,MSM,34.5,,,3.1,hoopR-mbb-raw pickcenter,34.5,7300,,0.0,,=,MSM 47–NEB 105,✗
+NCAAB,2026-27,401920813,2026-12-17,6:00 PM,HC,TA&M,eve,2026-12-16 17:41,ESPN scoreboard,TA&M,99.9,★,HC,41.5,,,8.6,hoopR-mbb-raw pickcenter,44.5,10000,,-3.0,,✗,HC 70–TA&M 86,✓
+NCAAB,2026-27,401925634,2026-12-17,6:00 PM,COPP,LIB,eve,2026-12-16 17:41,ESPN scoreboard,LIB,95.5,★,COPP,21.5,,,3.4,hoopR-mbb-raw pickcenter,20.5,2200,4.2,1.0,,✓,COPP 62–LIB 81,✓
+NCAAB,2026-27,401924782,2026-12-17,6:00 PM,MAN,WAG,eve,2026-12-16 17:41,ESPN scoreboard,WAG,73.5,,WAG,-3.5,,,3.2,hoopR-mbb-raw pickcenter,-2.5,-148,57.1,-1.0,,✗,MAN 81–WAG 71,✗
+NCAAB,2026-27,401919026,2026-12-17,6:30 PM,MTSU,UAB,eve,2026-12-16 17:41,ESPN scoreboard,UAB,67.0,,MTSU,5.5,,,0.8,hoopR-mbb-raw pickcenter,5.5,181,34.1,0.0,,=,MTSU 83–UAB 70,✓
+NCAAB,2026-27,401921163,2026-12-17,7:00 PM,NCAT,HOW,eve,2026-12-16 17:41,ESPN scoreboard,HOW,65.1,,NCAT,5.5,,,1.3,hoopR-mbb-raw pickcenter,7.5,252,27.2,-2.0,,✗,NCAT 56–HOW 82,✗
+NCAAB,2026-27,401928809,2026-12-17,7:00 PM,GB,UND,eve,2026-12-16 17:41,ESPN scoreboard,UND,54.6,,GB,1.5,,,0.3,hoopR-mbb-raw pickcenter,1.5,-103,48.5,0.0,,=,GB 80–UND 87,✗
+NCAAB,2026-27,401909691,2026-12-17,7:00 PM,GRAM,DUKE,eve,2026-12-16 17:41,ESPN scoreboard,DUKE,99.6,★,GRAM,34.5,,,5.7,hoopR-mbb-raw pickcenter,35.5,7800,,-1.0,,✗,GRAM 64–DUKE 99,✗
+NCAAB,2026-27,401924957,2026-12-17,7:30 PM,NICH,HCU,eve,2026-12-16 17:41,ESPN scoreboard,HCU,81.0,★,HCU,-8.5,,,0.9,hoopR-mbb-raw pickcenter,-9.5,-458,79.0,1.0,,✓,NICH 61–HCU 85,✓
+NCAAB,2026-27,401920730,2026-12-17,8:00 PM,BCU,IOWA,eve,2026-12-16 17:41,ESPN scoreboard,IOWA,96.8,★,BCU,25.5,,,5.6,hoopR-mbb-raw pickcenter,24.5,2800,3.4,1.0,,✓,BCU 58–IOWA 66,✓
+NCAAB,2026-27,401911528,2026-12-17,8:00 PM,IDST,UCD,eve,2026-12-16 17:41,ESPN scoreboard,UCD,71.4,,UCD,-5.5,,,0.6,hoopR-mbb-raw pickcenter,-5.5,-234,67.1,0.0,,=,IDST 58–UCD 83,✓
+NCAAB,2026-27,401906812,2026-12-17,8:00 PM,JKST,OU,eve,2026-12-16 17:41,ESPN scoreboard,OU,97.9,★,JKST,27.5,,,5.6,hoopR-mbb-raw pickcenter,25.5,3400,2.8,2.0,,✓,JKST 58–OU 100,✗
+NCAAB,2026-27,401921172,2026-12-17,8:30 PM,CLE,ORST,eve,2026-12-16 17:41,ESPN scoreboard,ORST,97.1,★,CLE,23.5,,,3.2,hoopR-mbb-raw pickcenter,22.5,2000,4.6,1.0,,✓,CLE 76–ORST 107,✗
