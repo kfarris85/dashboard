@@ -22,8 +22,8 @@
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
   "HOU|Steven Adams": "Day-To-Day",
-  "LAC|Zeke Nnaji": "Out",
   "LAC|Aaron Gordon": "Out",
+  "LAC|Zeke Nnaji": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
   "LAL|Luka Doncic": "Day-To-Day",
@@ -51,6 +51,7 @@
   "NO|Karlo Matkovic": "Out",
   "NO|AJ Johnson": "Day-To-Day",
   "NY|Mohamed Diawara": "Out",
+  "NY|Landry Shamet": "Out",
   "NY|Miles McBride": "Out",
   "NY|Jordan Clarkson": "Out",
   "OKC|Alex Caruso": "Out",
@@ -80,7 +81,7 @@
   "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Darryn Peterson": "Out",
   "UTAH|Josh Green": "Out",
-  "WSH|Alex Sarr": "Day-To-Day",
+  "WSH|Anthony Davis": "Day-To-Day",
   "WSH|Tristan Vukcevic": "Out",
   "WSH|Justin Champagnie": "Out",
   "WSH|Jamir Watkins": "Out"
@@ -197,20 +198,28 @@
   "WSH|Alex Sarr": "27",
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "NY|Landry Shamet": "18",
+  "WSH|Anthony Davis": "27"
  },
- "last_trigger": 1797633258,
+ "last_trigger": 1797635074,
  "triggers": [
   {
    "at": "16:34",
    "why": [
     "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "17:04",
+   "why": [
+    "BKN Egor Demin (20 mpg): Day-To-Day -> Out",
+    "NY Landry Shamet (31 mpg): not listed -> Out",
+    "TOR Collin Murray-Boyles (25 mpg): Out -> off the list",
+    "TOR Jamison Battle (23 mpg): Day-To-Day -> Out",
+    "WSH Alex Sarr (25 mpg): Day-To-Day -> off the list",
+    "WSH Anthony Davis (36 mpg): not listed -> Day-To-Day"
+   ]
   }
- ],
- "pending": [
-  "BKN Egor Demin (20 mpg): Day-To-Day -> Out",
-  "TOR Collin Murray-Boyles (25 mpg): Out -> off the list",
-  "TOR Jamison Battle (23 mpg): Day-To-Day -> Out"
  ]
 }
