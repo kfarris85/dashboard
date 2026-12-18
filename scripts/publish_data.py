@@ -395,6 +395,14 @@ def pk_cfb():
         # no Over/Under lean on the dashboard (Dec 11 2026): CFB totals leans were 38-61 (38.4%) and the formula total
         # missed by 12.8 pts vs the market's 11.9. The sheet still has it; the card shows the two totals only.
         put(g, 'why', txt(r.get('Why')))
+        # Dec 18 2026: the CFB sheet has no Proj Away/Home, so build the projected score from the model margin and a total.
+        # Total = the market total when posted (it beat the formula total, 11.9 vs 12.8 pts off), else the formula total.
+        T, mg = g.get('total') if g.get('total') is not None else g.get('fTotal'), g.get('margin')
+        if T is not None and mg is not None:
+            hi, lo = max(0.0, (T + mg) / 2), max(0.0, (T - mg) / 2)    # margin is the pick's edge
+            ph = hi if g['pick'] == g['home'] else lo
+            pa = lo if g['pick'] == g['home'] else hi
+            g['proj'] = [round(pa, 1), round(ph, 1)]
         out.append(g)
     picks['cfb'] = {'sheet': sh['name'], 'url': sh['webViewLink'], 'games': [g for g in out if keep_date(g)]}
 
