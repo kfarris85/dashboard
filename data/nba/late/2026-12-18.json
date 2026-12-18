@@ -1,9 +1,9 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 17:05",
+ "updated": "2026-12-18 17:35",
  "by": "news",
  "notes": [
-  "official report 06:00PM ET"
+  "official report 06:30PM ET"
  ],
  "games": {
   "401910133": {
@@ -28,7 +28,7 @@
     115,
     105
    ],
-   "spread_pick": "NY -8.5",
+   "spread_pick": "NY -9.5",
    "why": "NY lineup +10.8 pts; NY team form +0.9; home court +2.1; Miles McBride (NY) out; Landry Shamet (NY) out; Anthony Davis (WSH) out; Jamir Watkins (WSH) out",
    "was": {
     "winner": "NY",
@@ -37,19 +37,19 @@
    "moved": 3.0
   },
   "401910139": {
-   "winner": "TOR",
-   "win": 55.0,
+   "winner": "GS",
+   "win": 53.0,
    "proj": [
-    112,
-    114
+    113,
+    112
    ],
-   "spread_pick": "TOR +2.5",
-   "why": "home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Stephen Curry (GS) 50% to play; Scottie Barnes (TOR) out; Jamison Battle (TOR) out; Kawhi Leonard (TOR) out; Vegas favors GS \u2014 lower confidence",
+   "spread_pick": "TOR +3.5",
+   "why": "GS lineup +1.6 pts; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Scottie Barnes (TOR) out; Jamison Battle (TOR) out; Kawhi Leonard (TOR) out",
    "was": {
     "winner": "TOR",
     "win": 55.0
    },
-   "moved": 0.0
+   "moved": 8.0
   },
   "401910136": {
    "winner": "BOS",
@@ -58,8 +58,8 @@
     105,
     119
    ],
-   "spread_pick": "BOS -12.5",
-   "why": "BOS lineup +10.1 pts; BOS team form +2.9; home court +2.1; Darryn Peterson (UTAH) out; Payton Pritchard (BOS) 50% to play; Baylor Scheierman (BOS) 50% to play",
+   "spread_pick": "BOS -11.5",
+   "why": "BOS lineup +10.4 pts; BOS team form +2.9; home court +2.1; Darryn Peterson (UTAH) out; Baylor Scheierman (BOS) out",
    "was": {
     "winner": "BOS",
     "win": 88.0
@@ -68,18 +68,18 @@
   },
   "401910137": {
    "winner": "ORL",
-   "win": 55.0,
+   "win": 57.0,
    "proj": [
     108,
     106
    ],
    "spread_pick": "BKN +3.5",
-   "why": "ORL lineup +2.6 pts; ORL team form +1.0; home court +2.1; Paolo Banchero (ORL) out; Franz Wagner (ORL) out; Wendell Carter Jr. (ORL) 50% to play; Egor Demin (BKN) out; Nolan Traore (BKN) out",
+   "why": "ORL lineup +2.4 pts; ORL team form +1.0; home court +2.1; Paolo Banchero (ORL) out; Wendell Carter Jr. (ORL) out; Franz Wagner (ORL) out; Egor Demin (BKN) out; Nolan Traore (BKN) out",
    "was": {
     "winner": "ORL",
     "win": 58.0
    },
-   "moved": -3.0
+   "moved": -1.0
   },
   "401910138": {
    "winner": "DET",
@@ -104,7 +104,7 @@
     120
    ],
    "spread_pick": "LAC +10.5",
-   "why": "MIA lineup +4.3 pts; MIA team form +2.6; home court +2.1; Bradley Beal (LAC) out; Aaron Gordon (LAC) out; Jordan Miller (LAC) out; Andrew Wiggins (MIA) out; Davion Mitchell (MIA) 15% to play",
+   "why": "MIA lineup +4.2 pts; MIA team form +2.6; home court +2.1; Bradley Beal (LAC) out; Aaron Gordon (LAC) out; Jordan Miller (LAC) out; Davion Mitchell (MIA) out; Andrew Wiggins (MIA) out",
    "was": {
     "winner": "MIA",
     "win": 77.0
@@ -175,8 +175,8 @@
    "winner": "SA",
    "win": 83.0,
    "proj": [
-    107,
-    119
+    106,
+    118
    ],
    "spread_pick": "CHI +12.5",
    "why": "SA lineup +7.5 pts; SA team form +2.1; home court +2.1; Caleb Wilson (CHI) out; De'Aaron Fox (SA) out",
