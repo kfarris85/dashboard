@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:45:54+00:00",
+ "updated": "2026-12-18T23:45:42+00:00",
  "season": 2027,
  "source": "CollegeBasketballData.com",
  "teams": {
@@ -29,7 +29,7 @@
    "name": "Vanderbilt",
    "conf": "SEC",
    "rank": 2,
-   "net": 32.9,
+   "net": 33,
    "adjoe": 121.8,
    "adjoeRk": 12,
    "adjde": 88.9,
@@ -73,7 +73,7 @@
    "name": "Utah State",
    "conf": "Pac-12",
    "rank": 4,
-   "net": 30.9,
+   "net": 31,
    "adjoe": 128.5,
    "adjoeRk": 2,
    "adjde": 97.6,
@@ -157,6 +157,28 @@
     "p3": 34.7
    }
   },
+  "2641": {
+   "name": "Texas Tech",
+   "conf": "Big 12",
+   "rank": 8,
+   "net": 25.9,
+   "adjoe": 111.3,
+   "adjoeRk": 117,
+   "adjde": 85.4,
+   "adjdeRk": 1,
+   "record": "9-2",
+   "adjt": 67.5,
+   "ff": {
+    "efg": 51.5,
+    "efgD": 43.1,
+    "tov": 17.0,
+    "tovD": 28.0,
+    "orb": 34.2,
+    "orbD": 29.7,
+    "ftr": 35.4,
+    "p3": 30.3
+   }
+  },
   "251": {
    "name": "Texas",
    "conf": "SEC",
@@ -179,48 +201,26 @@
     "p3": 35.5
    }
   },
-  "2641": {
-   "name": "Texas Tech",
-   "conf": "Big 12",
-   "rank": 8,
-   "net": 25.9,
-   "adjoe": 111.3,
-   "adjoeRk": 118,
-   "adjde": 85.4,
-   "adjdeRk": 1,
-   "record": "9-2",
-   "adjt": 67.5,
-   "ff": {
-    "efg": 51.5,
-    "efgD": 43.1,
-    "tov": 17.0,
-    "tovD": 28.0,
-    "orb": 34.2,
-    "orbD": 29.7,
-    "ftr": 35.4,
-    "p3": 30.3
-   }
-  },
-  "269": {
-   "name": "Marquette",
-   "conf": "Big East",
+  "150": {
+   "name": "Duke",
+   "conf": "ACC",
    "rank": 10,
    "net": 25.7,
-   "adjoe": 118.1,
-   "adjoeRk": 40,
-   "adjde": 92.4,
-   "adjdeRk": 8,
-   "record": "8-4",
-   "adjt": 65.8,
+   "adjoe": 117.8,
+   "adjoeRk": 44,
+   "adjde": 92.1,
+   "adjdeRk": 6,
+   "record": "10-2",
+   "adjt": 70.2,
    "ff": {
-    "efg": 53.2,
-    "efgD": 43.1,
-    "tov": 17.0,
-    "tovD": 23.0,
-    "orb": 37.8,
-    "orbD": 39.3,
-    "ftr": 23.2,
-    "p3": 34.3
+    "efg": 53,
+    "efgD": 42.8,
+    "tov": 18.0,
+    "tovD": 19.0,
+    "orb": 32.7,
+    "orbD": 34.2,
+    "ftr": 48.4,
+    "p3": 31.4
    }
   },
   "26": {
@@ -245,26 +245,26 @@
     "p3": 36.3
    }
   },
-  "150": {
-   "name": "Duke",
-   "conf": "ACC",
+  "269": {
+   "name": "Marquette",
+   "conf": "Big East",
    "rank": 10,
    "net": 25.7,
-   "adjoe": 117.8,
-   "adjoeRk": 44,
-   "adjde": 92.1,
-   "adjdeRk": 6,
-   "record": "10-2",
-   "adjt": 70.2,
+   "adjoe": 118.1,
+   "adjoeRk": 40,
+   "adjde": 92.4,
+   "adjdeRk": 8,
+   "record": "8-4",
+   "adjt": 65.8,
    "ff": {
-    "efg": 53,
-    "efgD": 42.8,
-    "tov": 18.0,
-    "tovD": 19.0,
-    "orb": 32.7,
-    "orbD": 34.2,
-    "ftr": 48.4,
-    "p3": 31.4
+    "efg": 53.2,
+    "efgD": 43.1,
+    "tov": 17.0,
+    "tovD": 23.0,
+    "orb": 37.8,
+    "orbD": 39.3,
+    "ftr": 23.2,
+    "p3": 34.3
    }
   },
   "158": {
@@ -297,7 +297,7 @@
    "adjoe": 123.8,
    "adjoeRk": 3,
    "adjde": 98.4,
-   "adjdeRk": 33,
+   "adjdeRk": 34,
    "record": "9-2",
    "adjt": 73,
    "ff": {
@@ -316,8 +316,8 @@
    "conf": "Big East",
    "rank": 15,
    "net": 25.1,
-   "adjoe": 121.3,
-   "adjoeRk": 14,
+   "adjoe": 121.2,
+   "adjoeRk": 16,
    "adjde": 96.2,
    "adjdeRk": 19,
    "record": "8-3",
@@ -407,7 +407,7 @@
    "adjoe": 123.8,
    "adjoeRk": 3,
    "adjde": 100,
-   "adjdeRk": 50,
+   "adjdeRk": 51,
    "record": "12-0",
    "adjt": 66.9,
    "ff": {
@@ -429,7 +429,7 @@
    "adjoe": 122.6,
    "adjoeRk": 7,
    "adjde": 99,
-   "adjdeRk": 38,
+   "adjdeRk": 39,
    "record": "9-2",
    "adjt": 59.4,
    "ff": {
@@ -472,7 +472,7 @@
    "net": 23.2,
    "adjoe": 120.5,
    "adjoeRk": 19,
-   "adjde": 97.3,
+   "adjde": 97.2,
    "adjdeRk": 22,
    "record": "11-0",
    "adjt": 70.4,
@@ -515,7 +515,7 @@
    "rank": 24,
    "net": 22.6,
    "adjoe": 112.6,
-   "adjoeRk": 102,
+   "adjoeRk": 101,
    "adjde": 90,
    "adjdeRk": 3,
    "record": "8-3",
@@ -561,7 +561,7 @@
    "adjoe": 117.8,
    "adjoeRk": 44,
    "adjde": 97.3,
-   "adjdeRk": 22,
+   "adjdeRk": 23,
    "record": "7-4",
    "adjt": 71.8,
    "ff": {
@@ -583,7 +583,7 @@
    "adjoe": 119.6,
    "adjoeRk": 26,
    "adjde": 99.5,
-   "adjdeRk": 46,
+   "adjdeRk": 47,
    "record": "9-3",
    "adjt": 71.9,
    "ff": {
@@ -627,7 +627,7 @@
    "adjoe": 118.8,
    "adjoeRk": 34,
    "adjde": 99.4,
-   "adjdeRk": 44,
+   "adjdeRk": 45,
    "record": "9-2",
    "adjt": 70.2,
    "ff": {
@@ -647,7 +647,7 @@
    "rank": 30,
    "net": 19.2,
    "adjoe": 118.3,
-   "adjoeRk": 39,
+   "adjoeRk": 38,
    "adjde": 99.1,
    "adjdeRk": 40,
    "record": "10-1",
@@ -691,7 +691,7 @@
    "rank": 32,
    "net": 18.5,
    "adjoe": 116.3,
-   "adjoeRk": 57,
+   "adjoeRk": 56,
    "adjde": 97.8,
    "adjdeRk": 27,
    "record": "10-1",
@@ -734,10 +734,10 @@
    "conf": "ACC",
    "rank": 34,
    "net": 18.1,
-   "adjoe": 118.4,
+   "adjoe": 118.3,
    "adjoeRk": 38,
    "adjde": 100.3,
-   "adjdeRk": 51,
+   "adjdeRk": 52,
    "record": "9-2",
    "adjt": 68,
    "ff": {
@@ -757,7 +757,7 @@
    "rank": 35,
    "net": 17.9,
    "adjoe": 115.5,
-   "adjoeRk": 66,
+   "adjoeRk": 67,
    "adjde": 97.6,
    "adjdeRk": 25,
    "record": "11-1",
@@ -801,7 +801,7 @@
    "rank": 37,
    "net": 17.2,
    "adjoe": 116.3,
-   "adjoeRk": 57,
+   "adjoeRk": 56,
    "adjde": 99.1,
    "adjdeRk": 40,
    "record": "8-4",
@@ -824,8 +824,8 @@
    "net": 17.1,
    "adjoe": 120,
    "adjoeRk": 24,
-   "adjde": 102.9,
-   "adjdeRk": 76,
+   "adjde": 102.8,
+   "adjdeRk": 75,
    "record": "9-3",
    "adjt": 69.4,
    "ff": {
@@ -837,28 +837,6 @@
     "orbD": 36.3,
     "ftr": 40,
     "p3": 37.2
-   }
-  },
-  "344": {
-   "name": "Mississippi State",
-   "conf": "SEC",
-   "rank": 39,
-   "net": 16.5,
-   "adjoe": 115.4,
-   "adjoeRk": 69,
-   "adjde": 98.9,
-   "adjdeRk": 37,
-   "record": "8-4",
-   "adjt": 68.8,
-   "ff": {
-    "efg": 52,
-    "efgD": 45.7,
-    "tov": 16.0,
-    "tovD": 19.0,
-    "orb": 36.4,
-    "orbD": 33.4,
-    "ftr": 39.4,
-    "p3": 30.1
    }
   },
   "152": {
@@ -883,13 +861,35 @@
     "p3": 38.7
    }
   },
+  "344": {
+   "name": "Mississippi State",
+   "conf": "SEC",
+   "rank": 39,
+   "net": 16.5,
+   "adjoe": 115.4,
+   "adjoeRk": 70,
+   "adjde": 98.9,
+   "adjdeRk": 38,
+   "record": "8-4",
+   "adjt": 68.8,
+   "ff": {
+    "efg": 52,
+    "efgD": 45.7,
+    "tov": 16.0,
+    "tovD": 19.0,
+    "orb": 36.4,
+    "orbD": 33.4,
+    "ftr": 39.4,
+    "p3": 30.1
+   }
+  },
   "305": {
    "name": "DePaul",
    "conf": "Big East",
    "rank": 41,
    "net": 16.2,
    "adjoe": 112.7,
-   "adjoeRk": 100,
+   "adjoeRk": 99,
    "adjde": 96.5,
    "adjdeRk": 20,
    "record": "8-3",
@@ -903,28 +903,6 @@
     "orbD": 30.9,
     "ftr": 37.6,
     "p3": 32.8
-   }
-  },
-  "142": {
-   "name": "Missouri",
-   "conf": "SEC",
-   "rank": 42,
-   "net": 15.9,
-   "adjoe": 117.6,
-   "adjoeRk": 47,
-   "adjde": 101.7,
-   "adjdeRk": 64,
-   "record": "7-4",
-   "adjt": 69,
-   "ff": {
-    "efg": 57.8,
-    "efgD": 47.7,
-    "tov": 17.0,
-    "tovD": 20.0,
-    "orb": 29.7,
-    "orbD": 35.3,
-    "ftr": 43,
-    "p3": 35.7
    }
   },
   "333": {
@@ -947,6 +925,28 @@
     "orbD": 38,
     "ftr": 43.9,
     "p3": 35
+   }
+  },
+  "142": {
+   "name": "Missouri",
+   "conf": "SEC",
+   "rank": 42,
+   "net": 15.9,
+   "adjoe": 117.6,
+   "adjoeRk": 47,
+   "adjde": 101.7,
+   "adjdeRk": 64,
+   "record": "7-4",
+   "adjt": 69,
+   "ff": {
+    "efg": 57.8,
+    "efgD": 47.7,
+    "tov": 17.0,
+    "tovD": 20.0,
+    "orb": 29.7,
+    "orbD": 35.3,
+    "ftr": 43,
+    "p3": 35.7
    }
   },
   "194": {
@@ -1015,13 +1015,35 @@
     "p3": 41.4
    }
   },
+  "2567": {
+   "name": "SMU",
+   "conf": "ACC",
+   "rank": 47,
+   "net": 15.4,
+   "adjoe": 117.1,
+   "adjoeRk": 49,
+   "adjde": 101.7,
+   "adjdeRk": 64,
+   "record": "10-2",
+   "adjt": 70.7,
+   "ff": {
+    "efg": 57.8,
+    "efgD": 47.3,
+    "tov": 19.0,
+    "tovD": 19.0,
+    "orb": 25.7,
+    "orbD": 31.5,
+    "ftr": 42.4,
+    "p3": 42.6
+   }
+  },
   "93": {
    "name": "Murray State",
    "conf": "MVC",
    "rank": 47,
    "net": 15.4,
    "adjoe": 113.5,
-   "adjoeRk": 87,
+   "adjoeRk": 85,
    "adjde": 98.1,
    "adjdeRk": 32,
    "record": "12-1",
@@ -1043,7 +1065,7 @@
    "rank": 47,
    "net": 15.4,
    "adjoe": 113.2,
-   "adjoeRk": 93,
+   "adjoeRk": 92,
    "adjde": 97.8,
    "adjdeRk": 27,
    "record": "9-3",
@@ -1057,28 +1079,6 @@
     "orbD": 43.6,
     "ftr": 35.2,
     "p3": 34.7
-   }
-  },
-  "2567": {
-   "name": "SMU",
-   "conf": "ACC",
-   "rank": 47,
-   "net": 15.4,
-   "adjoe": 117.1,
-   "adjoeRk": 49,
-   "adjde": 101.7,
-   "adjdeRk": 64,
-   "record": "10-2",
-   "adjt": 70.7,
-   "ff": {
-    "efg": 57.8,
-    "efgD": 47.3,
-    "tov": 19.0,
-    "tovD": 19.0,
-    "orb": 25.7,
-    "orbD": 31.5,
-    "ftr": 42.4,
-    "p3": 42.6
    }
   },
   "2608": {
@@ -1106,8 +1106,8 @@
   "2550": {
    "name": "Seton Hall",
    "conf": "Big East",
-   "rank": 50,
-   "net": 15.2,
+   "rank": 51,
+   "net": 15.1,
    "adjoe": 108.1,
    "adjoeRk": 178,
    "adjde": 92.9,
@@ -1125,28 +1125,6 @@
     "p3": 33.9
    }
   },
-  "45": {
-   "name": "George Washington",
-   "conf": "A-10",
-   "rank": 52,
-   "net": 14.9,
-   "adjoe": 114.6,
-   "adjoeRk": 76,
-   "adjde": 99.7,
-   "adjdeRk": 48,
-   "record": "10-2",
-   "adjt": 68.3,
-   "ff": {
-    "efg": 55.8,
-    "efgD": 43.1,
-    "tov": 19.0,
-    "tovD": 20.0,
-    "orb": 34.6,
-    "orbD": 34.5,
-    "ftr": 32,
-    "p3": 36.1
-   }
-  },
   "156": {
    "name": "Creighton",
    "conf": "Big East",
@@ -1155,7 +1133,7 @@
    "adjoe": 114.8,
    "adjoeRk": 74,
    "adjde": 99.9,
-   "adjdeRk": 49,
+   "adjdeRk": 50,
    "record": "9-3",
    "adjt": 71.5,
    "ff": {
@@ -1169,10 +1147,54 @@
     "p3": 37.3
    }
   },
+  "45": {
+   "name": "George Washington",
+   "conf": "A-10",
+   "rank": 52,
+   "net": 14.9,
+   "adjoe": 114.6,
+   "adjoeRk": 76,
+   "adjde": 99.7,
+   "adjdeRk": 49,
+   "record": "10-2",
+   "adjt": 68.3,
+   "ff": {
+    "efg": 55.8,
+    "efgD": 43.1,
+    "tov": 19.0,
+    "tovD": 20.0,
+    "orb": 34.6,
+    "orbD": 34.5,
+    "ftr": 32,
+    "p3": 36.1
+   }
+  },
+  "2724": {
+   "name": "Wichita State",
+   "conf": "American",
+   "rank": 54,
+   "net": 14.7,
+   "adjoe": 115.6,
+   "adjoeRk": 65,
+   "adjde": 101,
+   "adjdeRk": 58,
+   "record": "10-2",
+   "adjt": 70.6,
+   "ff": {
+    "efg": 57.2,
+    "efgD": 45.5,
+    "tov": 16.0,
+    "tovD": 14.0,
+    "orb": 30.1,
+    "orbD": 28.8,
+    "ftr": 34.8,
+    "p3": 41.6
+   }
+  },
   "259": {
    "name": "Virginia Tech",
    "conf": "ACC",
-   "rank": 54,
+   "rank": 55,
    "net": 14.5,
    "adjoe": 117,
    "adjoeRk": 50,
@@ -1191,32 +1213,10 @@
     "p3": 38.3
    }
   },
-  "2724": {
-   "name": "Wichita State",
-   "conf": "American",
-   "rank": 54,
-   "net": 14.5,
-   "adjoe": 115.4,
-   "adjoeRk": 69,
-   "adjde": 101,
-   "adjdeRk": 58,
-   "record": "10-2",
-   "adjt": 70.6,
-   "ff": {
-    "efg": 57.2,
-    "efgD": 45.5,
-    "tov": 16.0,
-    "tovD": 14.0,
-    "orb": 30.1,
-    "orbD": 28.8,
-    "ftr": 34.8,
-    "p3": 41.6
-   }
-  },
   "8": {
    "name": "Arkansas",
    "conf": "SEC",
-   "rank": 54,
+   "rank": 55,
    "net": 14.5,
    "adjoe": 118,
    "adjoeRk": 41,
@@ -1241,7 +1241,7 @@
    "rank": 57,
    "net": 14,
    "adjoe": 113.2,
-   "adjoeRk": 93,
+   "adjoeRk": 92,
    "adjde": 99.2,
    "adjdeRk": 43,
    "record": "8-3",
@@ -1262,7 +1262,7 @@
    "conf": "Big South",
    "rank": 57,
    "net": 14,
-   "adjoe": 111.5,
+   "adjoe": 111.4,
    "adjoeRk": 113,
    "adjde": 97.5,
    "adjdeRk": 24,
@@ -1283,11 +1283,11 @@
    "name": "VCU",
    "conf": "A-10",
    "rank": 59,
-   "net": 13.9,
+   "net": 13.7,
    "adjoe": 117.9,
    "adjoeRk": 43,
-   "adjde": 104,
-   "adjdeRk": 98,
+   "adjde": 104.2,
+   "adjdeRk": 100,
    "record": "9-2",
    "adjt": 66.2,
    "ff": {
@@ -1304,7 +1304,7 @@
   "52": {
    "name": "Florida State",
    "conf": "ACC",
-   "rank": 60,
+   "rank": 59,
    "net": 13.7,
    "adjoe": 119.2,
    "adjoeRk": 31,
@@ -1323,26 +1323,48 @@
     "p3": 33
    }
   },
-  "2507": {
-   "name": "Providence",
-   "conf": "Big East",
+  "2751": {
+   "name": "Wyoming",
+   "conf": "Mountain West",
    "rank": 61,
    "net": 13.4,
-   "adjoe": 109,
-   "adjoeRk": 160,
-   "adjde": 95.6,
-   "adjdeRk": 15,
-   "record": "8-4",
-   "adjt": 68.8,
+   "adjoe": 116.3,
+   "adjoeRk": 56,
+   "adjde": 102.9,
+   "adjdeRk": 77,
+   "record": "9-3",
+   "adjt": 66.2,
    "ff": {
-    "efg": 52.2,
-    "efgD": 48,
-    "tov": 19.0,
-    "tovD": 25.0,
-    "orb": 36,
-    "orbD": 30.5,
-    "ftr": 25.7,
-    "p3": 31.2
+    "efg": 54.8,
+    "efgD": 48.4,
+    "tov": 18.0,
+    "tovD": 19.0,
+    "orb": 35.7,
+    "orbD": 33.8,
+    "ftr": 35.3,
+    "p3": 35.2
+   }
+  },
+  "139": {
+   "name": "Saint Louis",
+   "conf": "A-10",
+   "rank": 61,
+   "net": 13.4,
+   "adjoe": 118.7,
+   "adjoeRk": 36,
+   "adjde": 105.3,
+   "adjdeRk": 109,
+   "record": "8-4",
+   "adjt": 72.5,
+   "ff": {
+    "efg": 61.6,
+    "efgD": 45.6,
+    "tov": 16.0,
+    "tovD": 19.0,
+    "orb": 25.1,
+    "orbD": 35.5,
+    "ftr": 36.3,
+    "p3": 38.4
    }
   },
   "164": {
@@ -1367,70 +1389,26 @@
     "p3": 36
    }
   },
-  "139": {
-   "name": "Saint Louis",
-   "conf": "A-10",
+  "2507": {
+   "name": "Providence",
+   "conf": "Big East",
    "rank": 61,
    "net": 13.4,
-   "adjoe": 118.7,
-   "adjoeRk": 36,
-   "adjde": 105.3,
-   "adjdeRk": 110,
+   "adjoe": 109,
+   "adjoeRk": 160,
+   "adjde": 95.6,
+   "adjdeRk": 15,
    "record": "8-4",
-   "adjt": 72.5,
+   "adjt": 68.8,
    "ff": {
-    "efg": 61.6,
-    "efgD": 45.6,
-    "tov": 16.0,
-    "tovD": 19.0,
-    "orb": 25.1,
-    "orbD": 35.5,
-    "ftr": 36.3,
-    "p3": 38.4
-   }
-  },
-  "2751": {
-   "name": "Wyoming",
-   "conf": "Mountain West",
-   "rank": 61,
-   "net": 13.4,
-   "adjoe": 116.3,
-   "adjoeRk": 57,
-   "adjde": 102.9,
-   "adjdeRk": 76,
-   "record": "9-3",
-   "adjt": 66.2,
-   "ff": {
-    "efg": 54.8,
-    "efgD": 48.4,
-    "tov": 18.0,
-    "tovD": 19.0,
-    "orb": 35.7,
-    "orbD": 33.8,
-    "ftr": 35.3,
-    "p3": 35.2
-   }
-  },
-  "167": {
-   "name": "New Mexico",
-   "conf": "Mountain West",
-   "rank": 65,
-   "net": 13.3,
-   "adjoe": 116.2,
-   "adjoeRk": 61,
-   "adjde": 102.9,
-   "adjdeRk": 76,
-   "record": "8-2",
-   "adjt": 70.9,
-   "ff": {
-    "efg": 55.5,
-    "efgD": 51.1,
-    "tov": 15.0,
-    "tovD": 19.0,
-    "orb": 30.4,
+    "efg": 52.2,
+    "efgD": 48,
+    "tov": 19.0,
+    "tovD": 25.0,
+    "orb": 36,
     "orbD": 30.5,
-    "ftr": 44,
-    "p3": 34.2
+    "ftr": 25.7,
+    "p3": 31.2
    }
   },
   "2253": {
@@ -1458,12 +1436,12 @@
   "68": {
    "name": "Boise State",
    "conf": "Pac-12",
-   "rank": 67,
-   "net": 13.2,
+   "rank": 65,
+   "net": 13.3,
    "adjoe": 116.6,
    "adjoeRk": 53,
-   "adjde": 103.4,
-   "adjdeRk": 86,
+   "adjde": 103.3,
+   "adjdeRk": 84,
    "record": "9-3",
    "adjt": 74.9,
    "ff": {
@@ -1475,6 +1453,28 @@
     "orbD": 25.5,
     "ftr": 34,
     "p3": 35.3
+   }
+  },
+  "167": {
+   "name": "New Mexico",
+   "conf": "Mountain West",
+   "rank": 67,
+   "net": 13.2,
+   "adjoe": 116.2,
+   "adjoeRk": 61,
+   "adjde": 102.9,
+   "adjdeRk": 77,
+   "record": "8-2",
+   "adjt": 70.9,
+   "ff": {
+    "efg": 55.5,
+    "efgD": 51.1,
+    "tov": 15.0,
+    "tovD": 19.0,
+    "orb": 30.4,
+    "orbD": 30.5,
+    "ftr": 44,
+    "p3": 34.2
    }
   },
   "204": {
@@ -1505,9 +1505,9 @@
    "rank": 69,
    "net": 13.1,
    "adjoe": 112.5,
-   "adjoeRk": 104,
+   "adjoeRk": 103,
    "adjde": 99.4,
-   "adjdeRk": 44,
+   "adjdeRk": 45,
    "record": "9-1",
    "adjt": 66.4,
    "ff": {
@@ -1529,7 +1529,7 @@
    "adjoe": 116.1,
    "adjoeRk": 63,
    "adjde": 103.1,
-   "adjdeRk": 82,
+   "adjdeRk": 83,
    "record": "7-5",
    "adjt": 70.6,
    "ff": {
@@ -1546,12 +1546,12 @@
   "2752": {
    "name": "Xavier",
    "conf": "Big East",
-   "rank": 70,
-   "net": 13,
+   "rank": 71,
+   "net": 12.9,
    "adjoe": 111.4,
-   "adjoeRk": 115,
+   "adjoeRk": 113,
    "adjde": 98.4,
-   "adjdeRk": 33,
+   "adjdeRk": 34,
    "record": "9-3",
    "adjt": 74.3,
    "ff": {
@@ -1573,7 +1573,7 @@
    "adjoe": 117,
    "adjoeRk": 50,
    "adjde": 104.2,
-   "adjdeRk": 101,
+   "adjdeRk": 100,
    "record": "7-5",
    "adjt": 73.8,
    "ff": {
@@ -1593,9 +1593,9 @@
    "rank": 73,
    "net": 12.7,
    "adjoe": 115.5,
-   "adjoeRk": 66,
+   "adjoeRk": 67,
    "adjde": 102.8,
-   "adjdeRk": 74,
+   "adjdeRk": 75,
    "record": "9-3",
    "adjt": 69.5,
    "ff": {
@@ -1637,7 +1637,7 @@
    "rank": 75,
    "net": 12.4,
    "adjoe": 115.5,
-   "adjoeRk": 66,
+   "adjoeRk": 67,
    "adjde": 103,
    "adjdeRk": 80,
    "record": "8-3",
@@ -1703,53 +1703,31 @@
    "rank": 77,
    "net": 11.7,
    "adjoe": 112.2,
-   "adjoeRk": 105,
+   "adjoeRk": 104,
    "adjde": 100.5,
-   "adjdeRk": 52,
-   "record": "9-2",
-   "adjt": 69.9,
+   "adjdeRk": 53,
+   "record": "10-2",
+   "adjt": 70.4,
    "ff": {
-    "efg": 51.1,
-    "efgD": 47,
+    "efg": 51.5,
+    "efgD": 48.2,
     "tov": 13.0,
     "tovD": 22.0,
-    "orb": 33.7,
-    "orbD": 28.6,
-    "ftr": 42.8,
-    "p3": 28.6
-   }
-  },
-  "2750": {
-   "name": "Wright State",
-   "conf": "Horizon",
-   "rank": 79,
-   "net": 11.3,
-   "adjoe": 116.5,
-   "adjoeRk": 54,
-   "adjde": 105.2,
-   "adjdeRk": 108,
-   "record": "9-3",
-   "adjt": 68.3,
-   "ff": {
-    "efg": 59.1,
-    "efgD": 46.6,
-    "tov": 17.0,
-    "tovD": 17.0,
-    "orb": 29.6,
-    "orbD": 37.6,
-    "ftr": 35.8,
-    "p3": 39.5
+    "orb": 33.9,
+    "orbD": 28.1,
+    "ftr": 42.5,
+    "p3": 30.2
    }
   },
   "9": {
    "name": "Arizona State",
    "conf": "Big 12",
-   "rank": 80,
+   "rank": 79,
    "net": 11.1,
    "adjoe": 114.5,
    "adjoeRk": 77,
    "adjde": 103.4,
-   "adjdeRk": 86,
+   "adjdeRk": 87,
    "record": "8-3",
    "adjt": 65.8,
    "ff": {
@@ -1763,15 +1741,37 @@
     "p3": 30.6
    }
   },
-  "25": {
-   "name": "California",
-   "conf": "ACC",
-   "rank": 80,
+  "2750": {
+   "name": "Wright State",
+   "conf": "Horizon",
+   "rank": 79,
    "net": 11.1,
    "adjoe": 116.5,
    "adjoeRk": 54,
    "adjde": 105.4,
-   "adjdeRk": 111,
+   "adjdeRk": 110,
+   "record": "9-3",
+   "adjt": 68.3,
+   "ff": {
+    "efg": 59.1,
+    "efgD": 46.6,
+    "tov": 17.0,
+    "tovD": 17.0,
+    "orb": 29.6,
+    "orbD": 37.6,
+    "ftr": 35.8,
+    "p3": 39.5
+   }
+  },
+  "25": {
+   "name": "California",
+   "conf": "ACC",
+   "rank": 79,
+   "net": 11.1,
+   "adjoe": 116.5,
+   "adjoeRk": 54,
+   "adjde": 105.4,
+   "adjdeRk": 110,
    "record": "9-3",
    "adjt": 68.3,
    "ff": {
@@ -1807,35 +1807,13 @@
     "p3": 35.3
    }
   },
-  "2166": {
-   "name": "Davidson",
-   "conf": "A-10",
-   "rank": 83,
-   "net": 10.5,
-   "adjoe": 109.5,
-   "adjoeRk": 147,
-   "adjde": 99,
-   "adjdeRk": 38,
-   "record": "10-2",
-   "adjt": 65.9,
-   "ff": {
-    "efg": 54.3,
-    "efgD": 45.1,
-    "tov": 15.0,
-    "tovD": 17.0,
-    "orb": 27.9,
-    "orbD": 30.4,
-    "ftr": 29.5,
-    "p3": 36.9
-   }
-  },
   "201": {
    "name": "Oklahoma",
    "conf": "SEC",
-   "rank": 84,
+   "rank": 83,
    "net": 10.4,
    "adjoe": 111.4,
-   "adjoeRk": 115,
+   "adjoeRk": 113,
    "adjde": 101.1,
    "adjdeRk": 60,
    "record": "8-4",
@@ -1851,26 +1829,26 @@
     "p3": 34.7
    }
   },
-  "2579": {
-   "name": "South Carolina",
-   "conf": "SEC",
-   "rank": 85,
-   "net": 10.2,
-   "adjoe": 110.8,
-   "adjoeRk": 128,
-   "adjde": 100.6,
-   "adjdeRk": 54,
-   "record": "9-2",
-   "adjt": 65.3,
+  "2166": {
+   "name": "Davidson",
+   "conf": "A-10",
+   "rank": 84,
+   "net": 10.3,
+   "adjoe": 109.5,
+   "adjoeRk": 146,
+   "adjde": 99.2,
+   "adjdeRk": 43,
+   "record": "10-2",
+   "adjt": 65.9,
    "ff": {
-    "efg": 50.9,
-    "efgD": 45.3,
-    "tov": 17.0,
+    "efg": 54.3,
+    "efgD": 45.1,
+    "tov": 15.0,
     "tovD": 17.0,
-    "orb": 27.3,
-    "orbD": 27.4,
-    "ftr": 52.5,
-    "p3": 33.9
+    "orb": 27.9,
+    "orbD": 30.4,
+    "ftr": 29.5,
+    "p3": 36.9
    }
   },
   "2635": {
@@ -1893,6 +1871,28 @@
     "orbD": 31.3,
     "ftr": 28.4,
     "p3": 36.1
+   }
+  },
+  "2579": {
+   "name": "South Carolina",
+   "conf": "SEC",
+   "rank": 85,
+   "net": 10.2,
+   "adjoe": 110.8,
+   "adjoeRk": 128,
+   "adjde": 100.6,
+   "adjdeRk": 54,
+   "record": "9-2",
+   "adjt": 65.3,
+   "ff": {
+    "efg": 50.9,
+    "efgD": 45.3,
+    "tov": 17.0,
+    "tovD": 17.0,
+    "orb": 27.3,
+    "orbD": 27.4,
+    "ftr": 52.5,
+    "p3": 33.9
    }
   },
   "103": {
@@ -1925,7 +1925,7 @@
    "adjoe": 108.2,
    "adjoeRk": 175,
    "adjde": 98.4,
-   "adjdeRk": 33,
+   "adjdeRk": 34,
    "record": "8-3",
    "adjt": 68.7,
    "ff": {
@@ -1945,7 +1945,7 @@
    "rank": 89,
    "net": 9.6,
    "adjoe": 112.9,
-   "adjoeRk": 98,
+   "adjoeRk": 97,
    "adjde": 103.3,
    "adjdeRk": 84,
    "record": "6-5",
@@ -1967,7 +1967,7 @@
    "rank": 90,
    "net": 9.2,
    "adjoe": 112.7,
-   "adjoeRk": 100,
+   "adjoeRk": 99,
    "adjde": 103.5,
    "adjdeRk": 88,
    "record": "6-6",
@@ -1983,10 +1983,32 @@
     "p3": 30.5
    }
   },
+  "2547": {
+   "name": "Seattle U",
+   "conf": "WCC",
+   "rank": 90,
+   "net": 9.2,
+   "adjoe": 108,
+   "adjoeRk": 180,
+   "adjde": 98.8,
+   "adjdeRk": 37,
+   "record": "9-3",
+   "adjt": 69.8,
+   "ff": {
+    "efg": 50.7,
+    "efgD": 45.2,
+    "tov": 17.0,
+    "tovD": 24.0,
+    "orb": 34.1,
+    "orbD": 31.8,
+    "ftr": 43,
+    "p3": 32.2
+   }
+  },
   "58": {
    "name": "South Florida",
    "conf": "American",
-   "rank": 91,
+   "rank": 92,
    "net": 9,
    "adjoe": 116.2,
    "adjoeRk": 61,
@@ -2005,37 +2027,15 @@
     "p3": 34.6
    }
   },
-  "2547": {
-   "name": "Seattle U",
-   "conf": "WCC",
-   "rank": 91,
-   "net": 9,
-   "adjoe": 107.8,
-   "adjoeRk": 181,
-   "adjde": 98.8,
-   "adjdeRk": 36,
-   "record": "9-3",
-   "adjt": 69.8,
-   "ff": {
-    "efg": 50.7,
-    "efgD": 45.2,
-    "tov": 17.0,
-    "tovD": 24.0,
-    "orb": 34.1,
-    "orbD": 31.8,
-    "ftr": 43,
-    "p3": 32.2
-   }
-  },
   "98": {
    "name": "Western Kentucky",
    "conf": "CUSA",
    "rank": 93,
    "net": 8.4,
    "adjoe": 111.2,
-   "adjoeRk": 120,
+   "adjoeRk": 119,
    "adjde": 102.9,
-   "adjdeRk": 76,
+   "adjdeRk": 77,
    "record": "8-4",
    "adjt": 72.2,
    "ff": {
@@ -2047,6 +2047,28 @@
     "orbD": 23.6,
     "ftr": 30.9,
     "p3": 32.8
+   }
+  },
+  "202": {
+   "name": "Tulsa",
+   "conf": "American",
+   "rank": 94,
+   "net": 8.2,
+   "adjoe": 111.7,
+   "adjoeRk": 110,
+   "adjde": 103.5,
+   "adjdeRk": 88,
+   "record": "9-3",
+   "adjt": 67.7,
+   "ff": {
+    "efg": 56.7,
+    "efgD": 46.4,
+    "tov": 18.0,
+    "tovD": 19.0,
+    "orb": 33.3,
+    "orbD": 31,
+    "ftr": 47.4,
+    "p3": 36.3
    }
   },
   "2244": {
@@ -2093,33 +2115,11 @@
     "p3": 35
    }
   },
-  "202": {
-   "name": "Tulsa",
-   "conf": "American",
-   "rank": 94,
-   "net": 8.2,
-   "adjoe": 111.7,
-   "adjoeRk": 111,
-   "adjde": 103.5,
-   "adjdeRk": 88,
-   "record": "9-3",
-   "adjt": 67.7,
-   "ff": {
-    "efg": 56.7,
-    "efgD": 46.4,
-    "tov": 18.0,
-    "tovD": 19.0,
-    "orb": 33.3,
-    "orbD": 31,
-    "ftr": 47.4,
-    "p3": 36.3
-   }
-  },
   "2116": {
    "name": "UCF",
    "conf": "Big 12",
    "rank": 97,
-   "net": 8.1,
+   "net": 8,
    "adjoe": 117.6,
    "adjoeRk": 47,
    "adjde": 109.5,
@@ -2137,14 +2137,36 @@
     "p3": 35.8
    }
   },
+  "2350": {
+   "name": "Loyola Chicago",
+   "conf": "A-10",
+   "rank": 98,
+   "net": 7.5,
+   "adjoe": 105.6,
+   "adjoeRk": 225,
+   "adjde": 98.2,
+   "adjdeRk": 33,
+   "record": "8-4",
+   "adjt": 69.3,
+   "ff": {
+    "efg": 52.3,
+    "efgD": 44.3,
+    "tov": 20.0,
+    "tovD": 25.0,
+    "orb": 33.2,
+    "orbD": 33.9,
+    "ftr": 31.9,
+    "p3": 33.2
+   }
+  },
   "179": {
    "name": "St. Bonaventure",
    "conf": "A-10",
-   "rank": 98,
-   "net": 7.6,
+   "rank": 99,
+   "net": 7.4,
    "adjoe": 111.9,
-   "adjoeRk": 110,
-   "adjde": 104.3,
+   "adjoeRk": 109,
+   "adjde": 104.5,
    "adjdeRk": 102,
    "record": "9-3",
    "adjt": 66.2,
@@ -2184,7 +2206,7 @@
   "46": {
    "name": "Georgetown",
    "conf": "Big East",
-   "rank": 100,
+   "rank": 101,
    "net": 7,
    "adjoe": 118.5,
    "adjoeRk": 37,
@@ -2203,35 +2225,13 @@
     "p3": 37.1
    }
   },
-  "2541": {
-   "name": "Santa Clara",
-   "conf": "WCC",
-   "rank": 101,
-   "net": 6.9,
-   "adjoe": 113.1,
-   "adjoeRk": 95,
-   "adjde": 106.3,
-   "adjdeRk": 132,
-   "record": "8-5",
-   "adjt": 72.9,
-   "ff": {
-    "efg": 53.4,
-    "efgD": 50.3,
-    "tov": 20.0,
-    "tovD": 17.0,
-    "orb": 34.1,
-    "orbD": 33.2,
-    "ftr": 31.5,
-    "p3": 36.2
-   }
-  },
   "2006": {
    "name": "Akron",
    "conf": "MAC",
    "rank": 102,
    "net": 6.8,
    "adjoe": 108.6,
-   "adjoeRk": 168,
+   "adjoeRk": 167,
    "adjde": 101.8,
    "adjdeRk": 66,
    "record": "8-3",
@@ -2247,13 +2247,35 @@
     "p3": 31.6
    }
   },
+  "2541": {
+   "name": "Santa Clara",
+   "conf": "WCC",
+   "rank": 102,
+   "net": 6.8,
+   "adjoe": 113.1,
+   "adjoeRk": 94,
+   "adjde": 106.3,
+   "adjdeRk": 132,
+   "record": "8-5",
+   "adjt": 72.9,
+   "ff": {
+    "efg": 53.4,
+    "efgD": 50.3,
+    "tov": 20.0,
+    "tovD": 17.0,
+    "orb": 34.1,
+    "orbD": 33.2,
+    "ftr": 31.5,
+    "p3": 36.2
+   }
+  },
   "24": {
    "name": "Stanford",
    "conf": "ACC",
-   "rank": 103,
+   "rank": 104,
    "net": 6.5,
    "adjoe": 110.1,
-   "adjoeRk": 138,
+   "adjoeRk": 137,
    "adjde": 103.6,
    "adjdeRk": 91,
    "record": "8-4",
@@ -2272,10 +2294,10 @@
   "301": {
    "name": "San Diego",
    "conf": "WCC",
-   "rank": 104,
-   "net": 6.3,
+   "rank": 105,
+   "net": 6.4,
    "adjoe": 112.1,
-   "adjoeRk": 107,
+   "adjoeRk": 106,
    "adjde": 105.7,
    "adjdeRk": 119,
    "record": "9-3",
@@ -2294,9 +2316,9 @@
   "350": {
    "name": "UNC Wilmington",
    "conf": "CAA",
-   "rank": 105,
+   "rank": 106,
    "net": 5.9,
-   "adjoe": 116.4,
+   "adjoe": 116.3,
    "adjoeRk": 56,
    "adjde": 110.5,
    "adjdeRk": 231,
@@ -2316,10 +2338,10 @@
   "2429": {
    "name": "Charlotte",
    "conf": "American",
-   "rank": 105,
+   "rank": 106,
    "net": 5.9,
    "adjoe": 112.1,
-   "adjoeRk": 107,
+   "adjoeRk": 106,
    "adjde": 106.2,
    "adjdeRk": 131,
    "record": "11-2",
@@ -2338,10 +2360,10 @@
   "256": {
    "name": "James Madison",
    "conf": "Sun Belt",
-   "rank": 107,
+   "rank": 108,
    "net": 5.6,
-   "adjoe": 112.1,
-   "adjoeRk": 107,
+   "adjoe": 112,
+   "adjoeRk": 108,
    "adjde": 106.5,
    "adjdeRk": 135,
    "record": "8-4",
@@ -2357,35 +2379,13 @@
     "p3": 35.4
    }
   },
-  "193": {
-   "name": "Miami (OH)",
-   "conf": "MAC",
-   "rank": 108,
-   "net": 5.4,
-   "adjoe": 113.5,
-   "adjoeRk": 87,
-   "adjde": 108.1,
-   "adjdeRk": 176,
-   "record": "8-2",
-   "adjt": 70.5,
-   "ff": {
-    "efg": 54.9,
-    "efgD": 51.1,
-    "tov": 17.0,
-    "tovD": 16.0,
-    "orb": 28.5,
-    "orbD": 31.5,
-    "ftr": 36.3,
-    "p3": 35.3
-   }
-  },
   "257": {
    "name": "Richmond",
    "conf": "A-10",
-   "rank": 108,
+   "rank": 109,
    "net": 5.4,
    "adjoe": 113.5,
-   "adjoeRk": 87,
+   "adjoeRk": 85,
    "adjde": 108.1,
    "adjdeRk": 176,
    "record": "8-4",
@@ -2401,15 +2401,37 @@
     "p3": 38.7
    }
   },
+  "193": {
+   "name": "Miami (OH)",
+   "conf": "MAC",
+   "rank": 109,
+   "net": 5.4,
+   "adjoe": 113.5,
+   "adjoeRk": 85,
+   "adjde": 108.1,
+   "adjdeRk": 176,
+   "record": "8-2",
+   "adjt": 70.5,
+   "ff": {
+    "efg": 54.9,
+    "efgD": 51.1,
+    "tov": 17.0,
+    "tovD": 16.0,
+    "orb": 28.5,
+    "orbD": 31.5,
+    "ftr": 36.3,
+    "p3": 35.3
+   }
+  },
   "295": {
    "name": "Old Dominion",
    "conf": "Sun Belt",
-   "rank": 110,
+   "rank": 111,
    "net": 5.2,
    "adjoe": 110.7,
    "adjoeRk": 129,
    "adjde": 105.4,
-   "adjdeRk": 111,
+   "adjdeRk": 110,
    "record": "8-4",
    "adjt": 64.1,
    "ff": {
@@ -2426,10 +2448,10 @@
   "213": {
    "name": "Penn State",
    "conf": "Big Ten",
-   "rank": 110,
+   "rank": 111,
    "net": 5.2,
    "adjoe": 113.3,
-   "adjoeRk": 92,
+   "adjoeRk": 91,
    "adjde": 108.1,
    "adjdeRk": 176,
    "record": "8-4",
@@ -2443,28 +2465,6 @@
     "orbD": 33.8,
     "ftr": 49.2,
     "p3": 34.4
-   }
-  },
-  "2350": {
-   "name": "Loyola Chicago",
-   "conf": "A-10",
-   "rank": 110,
-   "net": 5.2,
-   "adjoe": 105.7,
-   "adjoeRk": 222,
-   "adjde": 100.5,
-   "adjdeRk": 52,
-   "record": "7-4",
-   "adjt": 69.5,
-   "ff": {
-    "efg": 52.8,
-    "efgD": 45.1,
-    "tov": 20.0,
-    "tovD": 24.0,
-    "orb": 33,
-    "orbD": 33.8,
-    "ftr": 32.3,
-    "p3": 32.1
    }
   },
   "2287": {
@@ -2497,7 +2497,7 @@
    "adjoe": 104.4,
    "adjoeRk": 238,
    "adjde": 99.5,
-   "adjdeRk": 46,
+   "adjdeRk": 47,
    "record": "7-4",
    "adjt": 68,
    "ff": {
@@ -2517,7 +2517,7 @@
    "rank": 115,
    "net": 4.8,
    "adjoe": 116.3,
-   "adjoeRk": 57,
+   "adjoeRk": 56,
    "adjde": 111.5,
    "adjdeRk": 250,
    "record": "8-4",
@@ -2539,7 +2539,7 @@
    "rank": 116,
    "net": 4.7,
    "adjoe": 113,
-   "adjoeRk": 97,
+   "adjoeRk": 96,
    "adjde": 108.3,
    "adjdeRk": 181,
    "record": "7-5",
@@ -2561,7 +2561,7 @@
    "rank": 116,
    "net": 4.7,
    "adjoe": 113.1,
-   "adjoeRk": 95,
+   "adjoeRk": 94,
    "adjde": 108.4,
    "adjdeRk": 182,
    "record": "9-2",
@@ -2583,7 +2583,7 @@
    "rank": 118,
    "net": 4.6,
    "adjoe": 113.5,
-   "adjoeRk": 87,
+   "adjoeRk": 85,
    "adjde": 108.9,
    "adjdeRk": 196,
    "record": "11-2",
@@ -2606,7 +2606,7 @@
    "net": 4.5,
    "adjoe": 108.4,
    "adjoeRk": 170,
-   "adjde": 103.9,
+   "adjde": 103.8,
    "adjdeRk": 96,
    "record": "8-3",
    "adjt": 67.9,
@@ -2649,7 +2649,7 @@
    "rank": 121,
    "net": 4.4,
    "adjoe": 111.5,
-   "adjoeRk": 113,
+   "adjoeRk": 112,
    "adjde": 107.1,
    "adjdeRk": 152,
    "record": "9-2",
@@ -2669,7 +2669,7 @@
    "name": "Clemson",
    "conf": "ACC",
    "rank": 122,
-   "net": 4.2,
+   "net": 4.3,
    "adjoe": 109.2,
    "adjoeRk": 155,
    "adjde": 104.9,
@@ -2693,9 +2693,9 @@
    "rank": 123,
    "net": 4,
    "adjoe": 109.3,
-   "adjoeRk": 152,
+   "adjoeRk": 151,
    "adjde": 105.4,
-   "adjdeRk": 111,
+   "adjdeRk": 110,
    "record": "6-5",
    "adjt": 71.9,
    "ff": {
@@ -2707,6 +2707,28 @@
     "orbD": 34.9,
     "ftr": 46.6,
     "p3": 32.4
+   }
+  },
+  "242": {
+   "name": "Rice",
+   "conf": "American",
+   "rank": 124,
+   "net": 3.8,
+   "adjoe": 110.9,
+   "adjoeRk": 127,
+   "adjde": 107.1,
+   "adjdeRk": 152,
+   "record": "9-3",
+   "adjt": 71.2,
+   "ff": {
+    "efg": 50.8,
+    "efgD": 45.5,
+    "tov": 17.0,
+    "tovD": 17.0,
+    "orb": 34,
+    "orbD": 35.1,
+    "ftr": 33.6,
+    "p3": 30.7
    }
   },
   "276": {
@@ -2731,50 +2753,6 @@
     "p3": 33.9
    }
   },
-  "242": {
-   "name": "Rice",
-   "conf": "American",
-   "rank": 124,
-   "net": 3.8,
-   "adjoe": 110.9,
-   "adjoeRk": 125,
-   "adjde": 107.1,
-   "adjdeRk": 152,
-   "record": "9-3",
-   "adjt": 71.2,
-   "ff": {
-    "efg": 50.8,
-    "efgD": 45.5,
-    "tov": 17.0,
-    "tovD": 17.0,
-    "orb": 34,
-    "orbD": 35.1,
-    "ftr": 33.6,
-    "p3": 30.7
-   }
-  },
-  "2026": {
-   "name": "App State",
-   "conf": "Sun Belt",
-   "rank": 126,
-   "net": 3.5,
-   "adjoe": 109.5,
-   "adjoeRk": 147,
-   "adjde": 106,
-   "adjdeRk": 128,
-   "record": "8-4",
-   "adjt": 64,
-   "ff": {
-    "efg": 53.4,
-    "efgD": 44.8,
-    "tov": 16.0,
-    "tovD": 16.0,
-    "orb": 31.4,
-    "orbD": 34.4,
-    "ftr": 28.3,
-    "p3": 34.9
-   }
-  },
   "2630": {
    "name": "UT Martin",
    "conf": "OVC",
@@ -2797,10 +2775,54 @@
     "p3": 38.4
    }
   },
+  "2026": {
+   "name": "App State",
+   "conf": "Sun Belt",
+   "rank": 126,
+   "net": 3.5,
+   "adjoe": 109.5,
+   "adjoeRk": 146,
+   "adjde": 106,
+   "adjdeRk": 128,
+   "record": "8-4",
+   "adjt": 64,
+   "ff": {
+    "efg": 53.4,
+    "efgD": 44.8,
+    "tov": 16.0,
+    "tovD": 16.0,
+    "orb": 31.4,
+    "orbD": 34.4,
+    "ftr": 28.3,
+    "p3": 34.9
+   }
+  },
+  "300": {
+   "name": "UC Irvine",
+   "conf": "Big West",
+   "rank": 126,
+   "net": 3.5,
+   "adjoe": 106.2,
+   "adjoeRk": 210,
+   "adjde": 102.7,
+   "adjdeRk": 73,
+   "record": "7-3",
+   "adjt": 71.2,
+   "ff": {
+    "efg": 50.8,
+    "efgD": 43.5,
+    "tov": 18.0,
+    "tovD": 17.0,
+    "orb": 32.8,
+    "orbD": 35.2,
+    "ftr": 41.4,
+    "p3": 33.9
+   }
+  },
   "147": {
    "name": "Montana State",
    "conf": "Big Sky",
-   "rank": 128,
+   "rank": 129,
    "net": 3.4,
    "adjoe": 110.3,
    "adjoeRk": 135,
@@ -2819,32 +2841,32 @@
     "p3": 37
    }
   },
-  "300": {
-   "name": "UC Irvine",
-   "conf": "Big West",
-   "rank": 128,
+  "2561": {
+   "name": "Siena",
+   "conf": "Metro",
+   "rank": 129,
    "net": 3.4,
-   "adjoe": 106.2,
-   "adjoeRk": 210,
-   "adjde": 102.8,
-   "adjdeRk": 74,
-   "record": "7-3",
-   "adjt": 71.2,
+   "adjoe": 115.4,
+   "adjoeRk": 70,
+   "adjde": 112.1,
+   "adjdeRk": 269,
+   "record": "10-3",
+   "adjt": 75.8,
    "ff": {
-    "efg": 50.8,
-    "efgD": 43.5,
-    "tov": 18.0,
+    "efg": 53.3,
+    "efgD": 52.7,
+    "tov": 16.0,
     "tovD": 17.0,
-    "orb": 32.8,
-    "orbD": 35.2,
-    "ftr": 41.4,
-    "p3": 33.9
+    "orb": 30.4,
+    "orbD": 34,
+    "ftr": 42.9,
+    "p3": 33.3
    }
   },
   "2239": {
    "name": "Cal State Fullerton",
    "conf": "Big West",
-   "rank": 128,
+   "rank": 129,
    "net": 3.4,
    "adjoe": 110.4,
    "adjoeRk": 133,
@@ -2863,57 +2885,35 @@
     "p3": 34
    }
   },
-  "2561": {
-   "name": "Siena",
-   "conf": "Metro",
-   "rank": 128,
-   "net": 3.4,
-   "adjoe": 115.4,
-   "adjoeRk": 69,
-   "adjde": 112.1,
-   "adjdeRk": 268,
-   "record": "10-3",
-   "adjt": 75.8,
-   "ff": {
-    "efg": 53.3,
-    "efgD": 52.7,
-    "tov": 16.0,
-    "tovD": 17.0,
-    "orb": 30.4,
-    "orbD": 34,
-    "ftr": 42.9,
-    "p3": 33.3
-   }
-  },
   "36": {
    "name": "Colorado State",
    "conf": "Pac-12",
    "rank": 132,
-   "net": 3.2,
-   "adjoe": 110.9,
-   "adjoeRk": 125,
+   "net": 3.3,
+   "adjoe": 111,
+   "adjoeRk": 123,
    "adjde": 107.7,
    "adjdeRk": 164,
-   "record": "8-4",
-   "adjt": 68.6,
+   "record": "8-5",
+   "adjt": 69.1,
    "ff": {
-    "efg": 55.5,
-    "efgD": 52.4,
+    "efg": 56,
+    "efgD": 52.7,
     "tov": 17.0,
     "tovD": 16.0,
-    "orb": 19.9,
-    "orbD": 29.2,
-    "ftr": 46.6,
-    "p3": 35.3
+    "orb": 20.1,
+    "orbD": 29.8,
+    "ftr": 44.9,
+    "p3": 36.9
    }
   },
   "2110": {
    "name": "Central Arkansas",
    "conf": "UAC",
-   "rank": 132,
+   "rank": 133,
    "net": 3.2,
    "adjoe": 107.8,
-   "adjoeRk": 181,
+   "adjoeRk": 182,
    "adjde": 104.6,
    "adjdeRk": 103,
    "record": "9-4",
@@ -2935,7 +2935,7 @@
    "rank": 134,
    "net": 3.1,
    "adjoe": 112.8,
-   "adjoeRk": 99,
+   "adjoeRk": 98,
    "adjde": 109.8,
    "adjdeRk": 219,
    "record": "9-4",
@@ -3023,7 +3023,7 @@
    "rank": 139,
    "net": 2.6,
    "adjoe": 113.5,
-   "adjoeRk": 87,
+   "adjoeRk": 85,
    "adjde": 110.9,
    "adjdeRk": 238,
    "record": "8-4",
@@ -3086,10 +3086,10 @@
   "2320": {
    "name": "Lamar",
    "conf": "Southland",
-   "rank": 142,
-   "net": 2.3,
+   "rank": 141,
+   "net": 2.4,
    "adjoe": 112.2,
-   "adjoeRk": 105,
+   "adjoeRk": 104,
    "adjde": 109.9,
    "adjdeRk": 221,
    "record": "6-5",
@@ -3134,7 +3134,7 @@
    "net": 1.9,
    "adjoe": 109.8,
    "adjoeRk": 143,
-   "adjde": 107.9,
+   "adjde": 107.8,
    "adjdeRk": 170,
    "record": "9-4",
    "adjt": 73.1,
@@ -3149,32 +3149,10 @@
     "p3": 36.5
    }
   },
-  "2032": {
-   "name": "Arkansas State",
-   "conf": "Sun Belt",
-   "rank": 145,
-   "net": 1.8,
-   "adjoe": 110,
-   "adjoeRk": 141,
-   "adjde": 108.2,
-   "adjdeRk": 179,
-   "record": "10-3",
-   "adjt": 76.3,
-   "ff": {
-    "efg": 53.8,
-    "efgD": 48.3,
-    "tov": 17.0,
-    "tovD": 19.0,
-    "orb": 38.5,
-    "orbD": 36.9,
-    "ftr": 30.6,
-    "p3": 32.5
-   }
-  },
   "2634": {
    "name": "Tennessee State",
    "conf": "OVC",
-   "rank": 146,
+   "rank": 145,
    "net": 1.7,
    "adjoe": 102.7,
    "adjoeRk": 268,
@@ -3191,6 +3169,50 @@
     "orbD": 34.7,
     "ftr": 31.7,
     "p3": 28.4
+   }
+  },
+  "2032": {
+   "name": "Arkansas State",
+   "conf": "Sun Belt",
+   "rank": 145,
+   "net": 1.7,
+   "adjoe": 110,
+   "adjoeRk": 141,
+   "adjde": 108.2,
+   "adjdeRk": 180,
+   "record": "10-3",
+   "adjt": 76.3,
+   "ff": {
+    "efg": 53.8,
+    "efgD": 48.3,
+    "tov": 17.0,
+    "tovD": 19.0,
+    "orb": 38.5,
+    "orbD": 36.9,
+    "ftr": 30.6,
+    "p3": 32.5
+   }
+  },
+  "2539": {
+   "name": "San Francisco",
+   "conf": "WCC",
+   "rank": 147,
+   "net": 1.4,
+   "adjoe": 104,
+   "adjoeRk": 247,
+   "adjde": 102.7,
+   "adjdeRk": 73,
+   "record": "9-4",
+   "adjt": 66.7,
+   "ff": {
+    "efg": 50.2,
+    "efgD": 48.1,
+    "tov": 19.0,
+    "tovD": 21.0,
+    "orb": 35.6,
+    "orbD": 29.8,
+    "ftr": 44.3,
+    "p3": 32
    }
   },
   "265": {
@@ -3237,59 +3259,15 @@
     "p3": 29.2
    }
   },
-  "2226": {
-   "name": "Florida Atlantic",
-   "conf": "American",
-   "rank": 149,
-   "net": 1.3,
-   "adjoe": 113.6,
-   "adjoeRk": 85,
-   "adjde": 112.3,
-   "adjdeRk": 276,
-   "record": "7-4",
-   "adjt": 71.1,
-   "ff": {
-    "efg": 51.2,
-    "efgD": 49.9,
-    "tov": 18.0,
-    "tovD": 13.0,
-    "orb": 35,
-    "orbD": 32.6,
-    "ftr": 37.3,
-    "p3": 34.9
-   }
-  },
-  "2539": {
-   "name": "San Francisco",
-   "conf": "WCC",
-   "rank": 149,
-   "net": 1.3,
-   "adjoe": 104,
-   "adjoeRk": 247,
-   "adjde": 102.7,
-   "adjdeRk": 73,
-   "record": "9-4",
-   "adjt": 66.7,
-   "ff": {
-    "efg": 50.2,
-    "efgD": 48.1,
-    "tov": 19.0,
-    "tovD": 21.0,
-    "orb": 35.6,
-    "orbD": 29.8,
-    "ftr": 44.3,
-    "p3": 32
-   }
-  },
   "219": {
    "name": "Pennsylvania",
    "conf": "Ivy",
-   "rank": 149,
+   "rank": 150,
    "net": 1.3,
    "adjoe": 110.6,
    "adjoeRk": 131,
-   "adjde": 109.4,
-   "adjdeRk": 210,
+   "adjde": 109.3,
+   "adjdeRk": 206,
    "record": "8-4",
    "adjt": 72.4,
    "ff": {
@@ -3306,7 +3284,7 @@
   "279": {
    "name": "Pacific",
    "conf": "WCC",
-   "rank": 152,
+   "rank": 151,
    "net": 1.2,
    "adjoe": 104.9,
    "adjoeRk": 233,
@@ -3325,32 +3303,10 @@
     "p3": 36.7
    }
   },
-  "104": {
-   "name": "Boston University",
-   "conf": "Patriot",
-   "rank": 153,
-   "net": 1,
-   "adjoe": 108.7,
-   "adjoeRk": 165,
-   "adjde": 107.7,
-   "adjdeRk": 164,
-   "record": "8-4",
-   "adjt": 67,
-   "ff": {
-    "efg": 52.5,
-    "efgD": 51.7,
-    "tov": 21.0,
-    "tovD": 17.0,
-    "orb": 34.5,
-    "orbD": 27.6,
-    "ftr": 41.2,
-    "p3": 33.2
-   }
-  },
   "163": {
    "name": "Princeton",
    "conf": "Ivy",
-   "rank": 153,
+   "rank": 152,
    "net": 1,
    "adjoe": 106.8,
    "adjoeRk": 195,
@@ -3369,13 +3325,35 @@
     "p3": 33
    }
   },
+  "104": {
+   "name": "Boston University",
+   "conf": "Patriot",
+   "rank": 152,
+   "net": 1,
+   "adjoe": 108.7,
+   "adjoeRk": 165,
+   "adjde": 107.7,
+   "adjdeRk": 164,
+   "record": "8-4",
+   "adjt": 67,
+   "ff": {
+    "efg": 52.5,
+    "efgD": 51.7,
+    "tov": 21.0,
+    "tovD": 17.0,
+    "orb": 34.5,
+    "orbD": 27.6,
+    "ftr": 41.2,
+    "p3": 33.2
+   }
+  },
   "2492": {
    "name": "Pepperdine",
    "conf": "WCC",
-   "rank": 155,
+   "rank": 154,
    "net": 0.8,
    "adjoe": 111.4,
-   "adjoeRk": 115,
+   "adjoeRk": 113,
    "adjde": 110.6,
    "adjdeRk": 233,
    "record": "9-4",
@@ -3394,12 +3372,12 @@
   "2277": {
    "name": "Houston Christian",
    "conf": "Southland",
-   "rank": 155,
+   "rank": 154,
    "net": 0.8,
    "adjoe": 112.6,
-   "adjoeRk": 102,
+   "adjoeRk": 101,
    "adjde": 111.8,
-   "adjdeRk": 259,
+   "adjdeRk": 258,
    "record": "8-3",
    "adjt": 69.7,
    "ff": {
@@ -3416,11 +3394,11 @@
   "338": {
    "name": "Kennesaw State",
    "conf": "CUSA",
-   "rank": 155,
+   "rank": 154,
    "net": 0.8,
    "adjoe": 102.2,
    "adjoeRk": 277,
-   "adjde": 101.5,
+   "adjde": 101.4,
    "adjdeRk": 62,
    "record": "8-3",
    "adjt": 76.5,
@@ -3438,9 +3416,9 @@
   "2309": {
    "name": "Kent State",
    "conf": "MAC",
-   "rank": 158,
+   "rank": 157,
    "net": 0.7,
-   "adjoe": 107.6,
+   "adjoe": 107.5,
    "adjoeRk": 188,
    "adjde": 106.9,
    "adjdeRk": 146,
@@ -3460,12 +3438,12 @@
   "2638": {
    "name": "UTEP",
    "conf": "Mountain West",
-   "rank": 159,
+   "rank": 158,
    "net": 0.6,
    "adjoe": 107.8,
-   "adjoeRk": 181,
+   "adjoeRk": 182,
    "adjde": 107.2,
-   "adjdeRk": 155,
+   "adjdeRk": 156,
    "record": "7-3",
    "adjt": 66.9,
    "ff": {
@@ -3482,7 +3460,7 @@
   "2306": {
    "name": "Kansas State",
    "conf": "Big 12",
-   "rank": 160,
+   "rank": 159,
    "net": 0.4,
    "adjoe": 106.3,
    "adjoeRk": 208,
@@ -3504,12 +3482,12 @@
   "172": {
    "name": "Cornell",
    "conf": "Ivy",
-   "rank": 160,
+   "rank": 159,
    "net": 0.4,
    "adjoe": 109.7,
    "adjoeRk": 145,
    "adjde": 109.3,
-   "adjdeRk": 207,
+   "adjdeRk": 206,
    "record": "8-4",
    "adjt": 73.2,
    "ff": {
@@ -3526,10 +3504,10 @@
   "195": {
    "name": "Ohio",
    "conf": "MAC",
-   "rank": 160,
+   "rank": 159,
    "net": 0.4,
    "adjoe": 111.7,
-   "adjoeRk": 111,
+   "adjoeRk": 110,
    "adjde": 111.3,
    "adjdeRk": 247,
    "record": "7-3",
@@ -3548,12 +3526,12 @@
   "2065": {
    "name": "Bethune-Cookman",
    "conf": "SWAC",
-   "rank": 163,
+   "rank": 162,
    "net": 0.1,
    "adjoe": 108.3,
    "adjoeRk": 172,
-   "adjde": 108.2,
-   "adjdeRk": 179,
+   "adjde": 108.1,
+   "adjdeRk": 176,
    "record": "1-10",
    "adjt": 69.4,
    "ff": {
@@ -3570,10 +3548,10 @@
   "171": {
    "name": "Columbia",
    "conf": "Ivy",
-   "rank": 164,
+   "rank": 163,
    "net": -0.1,
    "adjoe": 110.1,
-   "adjoeRk": 138,
+   "adjoeRk": 137,
    "adjde": 110.2,
    "adjdeRk": 225,
    "record": "9-4",
@@ -3592,12 +3570,12 @@
   "44": {
    "name": "American University",
    "conf": "Patriot",
-   "rank": 165,
+   "rank": 164,
    "net": -0.2,
    "adjoe": 109.4,
    "adjoeRk": 149,
    "adjde": 109.7,
-   "adjdeRk": 216,
+   "adjdeRk": 217,
    "record": "7-6",
    "adjt": 65.6,
    "ff": {
@@ -3614,7 +3592,7 @@
   "249": {
    "name": "North Texas",
    "conf": "American",
-   "rank": 165,
+   "rank": 164,
    "net": -0.2,
    "adjoe": 103.4,
    "adjoeRk": 253,
@@ -3636,12 +3614,12 @@
   "2729": {
    "name": "William & Mary",
    "conf": "CAA",
-   "rank": 167,
-   "net": -0.3,
+   "rank": 166,
+   "net": -0.5,
    "adjoe": 111.3,
-   "adjoeRk": 118,
-   "adjde": 111.6,
-   "adjdeRk": 253,
+   "adjoeRk": 117,
+   "adjde": 111.8,
+   "adjdeRk": 258,
    "record": "7-5",
    "adjt": 73.8,
    "ff": {
@@ -3658,12 +3636,12 @@
   "2097": {
    "name": "Campbell",
    "conf": "CAA",
-   "rank": 168,
-   "net": -0.5,
-   "adjoe": 113.6,
+   "rank": 167,
+   "net": -0.6,
+   "adjoe": 113.5,
    "adjoeRk": 85,
    "adjde": 114.1,
-   "adjdeRk": 306,
+   "adjdeRk": 307,
    "record": "5-7",
    "adjt": 66,
    "ff": {
@@ -3680,12 +3658,12 @@
   "2184": {
    "name": "Duquesne",
    "conf": "A-10",
-   "rank": 169,
+   "rank": 168,
    "net": -0.7,
    "adjoe": 108.4,
    "adjoeRk": 170,
    "adjde": 109.1,
-   "adjdeRk": 202,
+   "adjdeRk": 201,
    "record": "8-4",
    "adjt": 64.7,
    "ff": {
@@ -3699,32 +3677,10 @@
     "p3": 31.1
    }
   },
-  "189": {
-   "name": "Bowling Green",
-   "conf": "MAC",
-   "rank": 169,
-   "net": -0.7,
-   "adjoe": 113.8,
-   "adjoeRk": 81,
-   "adjde": 114.5,
-   "adjdeRk": 315,
-   "record": "5-5",
-   "adjt": 67.3,
-   "ff": {
-    "efg": 59.5,
-    "efgD": 55.6,
-    "tov": 18.0,
-    "tovD": 17.0,
-    "orb": 27.8,
-    "orbD": 29.5,
-    "ftr": 40.7,
-    "p3": 37.3
-   }
-  },
   "2142": {
    "name": "Colgate",
    "conf": "Patriot",
-   "rank": 169,
+   "rank": 168,
    "net": -0.7,
    "adjoe": 106.1,
    "adjoeRk": 213,
@@ -3743,10 +3699,32 @@
     "p3": 35
    }
   },
+  "189": {
+   "name": "Bowling Green",
+   "conf": "MAC",
+   "rank": 170,
+   "net": -0.8,
+   "adjoe": 113.7,
+   "adjoeRk": 84,
+   "adjde": 114.5,
+   "adjdeRk": 315,
+   "record": "5-5",
+   "adjt": 67.3,
+   "ff": {
+    "efg": 59.5,
+    "efgD": 55.6,
+    "tov": 18.0,
+    "tovD": 17.0,
+    "orb": 27.8,
+    "orbD": 29.5,
+    "ftr": 40.7,
+    "p3": 37.3
+   }
+  },
   "357": {
    "name": "Texas A&M-Corpus Christi",
    "conf": "Southland",
-   "rank": 172,
+   "rank": 171,
    "net": -0.9,
    "adjoe": 106.5,
    "adjoeRk": 203,
@@ -3765,32 +3743,10 @@
     "p3": 29.2
    }
   },
-  "82": {
-   "name": "UIC",
-   "conf": "MVC",
-   "rank": 173,
-   "net": -1,
-   "adjoe": 106.6,
-   "adjoeRk": 200,
-   "adjde": 107.6,
-   "adjdeRk": 162,
-   "record": "9-4",
-   "adjt": 67,
-   "ff": {
-    "efg": 55.2,
-    "efgD": 47.5,
-    "tov": 18.0,
-    "tovD": 25.0,
-    "orb": 34.2,
-    "orbD": 39.4,
-    "ftr": 34.3,
-    "p3": 34.5
-   }
-  },
   "2057": {
    "name": "Belmont",
    "conf": "MVC",
-   "rank": 173,
+   "rank": 172,
    "net": -1,
    "adjoe": 104.2,
    "adjoeRk": 241,
@@ -3809,13 +3765,35 @@
     "p3": 33.2
    }
   },
+  "82": {
+   "name": "UIC",
+   "conf": "MVC",
+   "rank": 172,
+   "net": -1,
+   "adjoe": 106.6,
+   "adjoeRk": 200,
+   "adjde": 107.6,
+   "adjdeRk": 162,
+   "record": "9-4",
+   "adjt": 67,
+   "ff": {
+    "efg": 55.2,
+    "efgD": 47.5,
+    "tov": 18.0,
+    "tovD": 25.0,
+    "orb": 34.2,
+    "orbD": 39.4,
+    "ftr": 34.3,
+    "p3": 34.5
+   }
+  },
   "113": {
    "name": "Massachusetts",
    "conf": "MAC",
-   "rank": 175,
-   "net": -1.1,
-   "adjoe": 100.4,
-   "adjoeRk": 299,
+   "rank": 172,
+   "net": -1,
+   "adjoe": 100.6,
+   "adjoeRk": 297,
    "adjde": 101.6,
    "adjdeRk": 63,
    "record": "5-5",
@@ -3829,6 +3807,28 @@
     "orbD": 30.4,
     "ftr": 37.3,
     "p3": 25.9
+   }
+  },
+  "2226": {
+   "name": "Florida Atlantic",
+   "conf": "American",
+   "rank": 175,
+   "net": -1.1,
+   "adjoe": 111.1,
+   "adjoeRk": 122,
+   "adjde": 112.2,
+   "adjdeRk": 273,
+   "record": "7-5",
+   "adjt": 70.7,
+   "ff": {
+    "efg": 50.1,
+    "efgD": 49.7,
+    "tov": 19.0,
+    "tovD": 13.0,
+    "orb": 35,
+    "orbD": 32.8,
+    "ftr": 36.5,
+    "p3": 33.7
    }
   },
   "236": {
@@ -3881,7 +3881,7 @@
    "rank": 177,
    "net": -1.3,
    "adjoe": 107.5,
-   "adjoeRk": 189,
+   "adjoeRk": 188,
    "adjde": 108.8,
    "adjdeRk": 194,
    "record": "5-6",
@@ -3905,7 +3905,7 @@
    "adjoe": 102.6,
    "adjoeRk": 269,
    "adjde": 103.9,
-   "adjdeRk": 96,
+   "adjdeRk": 97,
    "record": "9-4",
    "adjt": 65.1,
    "ff": {
@@ -3925,7 +3925,7 @@
    "rank": 180,
    "net": -1.5,
    "adjoe": 109.3,
-   "adjoeRk": 152,
+   "adjoeRk": 151,
    "adjde": 110.8,
    "adjdeRk": 236,
    "record": "7-5",
@@ -3941,26 +3941,26 @@
     "p3": 37.5
    }
   },
-  "2349": {
-   "name": "UMass Lowell",
-   "conf": "Am. East",
+  "232": {
+   "name": "Charleston",
+   "conf": "CAA",
    "rank": 181,
    "net": -1.6,
-   "adjoe": 104.2,
-   "adjoeRk": 241,
-   "adjde": 105.8,
-   "adjdeRk": 123,
-   "record": "8-6",
-   "adjt": 67.8,
+   "adjoe": 110.1,
+   "adjoeRk": 137,
+   "adjde": 111.7,
+   "adjdeRk": 254,
+   "record": "7-5",
+   "adjt": 74.7,
    "ff": {
-    "efg": 51.4,
-    "efgD": 46.2,
-    "tov": 15.0,
-    "tovD": 15.0,
-    "orb": 31.1,
-    "orbD": 29,
-    "ftr": 35,
-    "p3": 34.8
+    "efg": 57.3,
+    "efgD": 48,
+    "tov": 16.0,
+    "tovD": 19.0,
+    "orb": 28.4,
+    "orbD": 36.9,
+    "ftr": 35.6,
+    "p3": 31.3
    }
   },
   "77": {
@@ -3969,7 +3969,7 @@
    "rank": 181,
    "net": -1.6,
    "adjoe": 105.8,
-   "adjoeRk": 218,
+   "adjoeRk": 220,
    "adjde": 107.4,
    "adjdeRk": 159,
    "record": "6-6",
@@ -3983,28 +3983,6 @@
     "orbD": 33,
     "ftr": 29.8,
     "p3": 34.1
-   }
-  },
-  "232": {
-   "name": "Charleston",
-   "conf": "CAA",
-   "rank": 181,
-   "net": -1.6,
-   "adjoe": 110.1,
-   "adjoeRk": 138,
-   "adjde": 111.7,
-   "adjdeRk": 255,
-   "record": "7-5",
-   "adjt": 74.7,
-   "ff": {
-    "efg": 57.3,
-    "efgD": 48,
-    "tov": 16.0,
-    "tovD": 19.0,
-    "orb": 28.4,
-    "orbD": 36.9,
-    "ftr": 35.6,
-    "p3": 31.3
    }
   },
   "2199": {
@@ -4029,26 +4007,26 @@
     "p3": 33.8
    }
   },
-  "2393": {
-   "name": "Middle Tennessee",
-   "conf": "CUSA",
-   "rank": 185,
-   "net": -1.7,
-   "adjoe": 107.4,
-   "adjoeRk": 190,
-   "adjde": 109,
-   "adjdeRk": 199,
-   "record": "8-5",
-   "adjt": 68.8,
+  "2349": {
+   "name": "UMass Lowell",
+   "conf": "Am. East",
+   "rank": 181,
+   "net": -1.6,
+   "adjoe": 104.2,
+   "adjoeRk": 241,
+   "adjde": 105.8,
+   "adjdeRk": 123,
+   "record": "8-6",
+   "adjt": 67.8,
    "ff": {
-    "efg": 53.1,
-    "efgD": 52,
-    "tov": 16.0,
-    "tovD": 17.0,
-    "orb": 32,
-    "orbD": 30.6,
-    "ftr": 29.3,
-    "p3": 38.9
+    "efg": 51.4,
+    "efgD": 46.2,
+    "tov": 15.0,
+    "tovD": 15.0,
+    "orb": 31.1,
+    "orbD": 29,
+    "ftr": 35,
+    "p3": 34.8
    }
   },
   "2464": {
@@ -4073,6 +4051,28 @@
     "p3": 36.8
    }
   },
+  "2393": {
+   "name": "Middle Tennessee",
+   "conf": "CUSA",
+   "rank": 185,
+   "net": -1.7,
+   "adjoe": 107.4,
+   "adjoeRk": 190,
+   "adjde": 109,
+   "adjdeRk": 198,
+   "record": "8-5",
+   "adjt": 68.8,
+   "ff": {
+    "efg": 53.1,
+    "efgD": 52,
+    "tov": 16.0,
+    "tovD": 17.0,
+    "orb": 32,
+    "orbD": 30.6,
+    "ftr": 29.3,
+    "p3": 38.9
+   }
+  },
   "198": {
    "name": "Oral Roberts",
    "conf": "Summit",
@@ -4093,6 +4093,28 @@
     "orbD": 34,
     "ftr": 38.9,
     "p3": 33.8
+   }
+  },
+  "62": {
+   "name": "Hawai'i",
+   "conf": "Mountain West",
+   "rank": 188,
+   "net": -1.9,
+   "adjoe": 101.2,
+   "adjoeRk": 291,
+   "adjde": 103,
+   "adjdeRk": 80,
+   "record": "7-3",
+   "adjt": 69.2,
+   "ff": {
+    "efg": 49.8,
+    "efgD": 45.6,
+    "tov": 15.0,
+    "tovD": 20.0,
+    "orb": 33.1,
+    "orbD": 24.2,
+    "ftr": 42.8,
+    "p3": 30.9
    }
   },
   "339": {
@@ -4117,28 +4139,6 @@
     "p3": 36.1
    }
   },
-  "62": {
-   "name": "Hawai'i",
-   "conf": "Mountain West",
-   "rank": 188,
-   "net": -1.9,
-   "adjoe": 101.2,
-   "adjoeRk": 291,
-   "adjde": 103.1,
-   "adjdeRk": 82,
-   "record": "7-3",
-   "adjt": 69.2,
-   "ff": {
-    "efg": 49.8,
-    "efgD": 45.6,
-    "tov": 15.0,
-    "tovD": 20.0,
-    "orb": 33.1,
-    "orbD": 24.2,
-    "ftr": 42.8,
-    "p3": 30.9
-   }
-  },
   "2463": {
    "name": "Cal State Northridge",
    "conf": "Big West",
@@ -4159,6 +4159,28 @@
     "orbD": 32.4,
     "ftr": 45,
     "p3": 30.8
+   }
+  },
+  "23": {
+   "name": "San José State",
+   "conf": "Mountain West",
+   "rank": 191,
+   "net": -2.2,
+   "adjoe": 111,
+   "adjoeRk": 123,
+   "adjde": 113.2,
+   "adjdeRk": 288,
+   "record": "7-4",
+   "adjt": 69.4,
+   "ff": {
+    "efg": 57.4,
+    "efgD": 54.9,
+    "tov": 21.0,
+    "tovD": 21.0,
+    "orb": 31.1,
+    "orbD": 34.5,
+    "ftr": 43.6,
+    "p3": 37.4
    }
   },
   "2511": {
@@ -4186,7 +4208,7 @@
   "2193": {
    "name": "East Tennessee State",
    "conf": "SoCon",
-   "rank": 192,
+   "rank": 193,
    "net": -2.3,
    "adjoe": 106.3,
    "adjoeRk": 208,
@@ -4205,59 +4227,15 @@
     "p3": 33.1
    }
   },
-  "2229": {
-   "name": "Florida International",
-   "conf": "CUSA",
-   "rank": 193,
-   "net": -2.4,
-   "adjoe": 106.8,
-   "adjoeRk": 195,
-   "adjde": 109.2,
-   "adjdeRk": 203,
-   "record": "7-4",
-   "adjt": 75.5,
-   "ff": {
-    "efg": 52.3,
-    "efgD": 49,
-    "tov": 16.0,
-    "tovD": 20.0,
-    "orb": 32.4,
-    "orbD": 34.8,
-    "ftr": 26.7,
-    "p3": 31.8
-   }
-  },
-  "23": {
-   "name": "San José State",
-   "conf": "Mountain West",
-   "rank": 193,
-   "net": -2.4,
-   "adjoe": 110.9,
-   "adjoeRk": 125,
-   "adjde": 113.2,
-   "adjdeRk": 288,
-   "record": "7-4",
-   "adjt": 69.4,
-   "ff": {
-    "efg": 57.4,
-    "efgD": 54.9,
-    "tov": 21.0,
-    "tovD": 21.0,
-    "orb": 31.1,
-    "orbD": 34.5,
-    "ftr": 43.6,
-    "p3": 37.4
-   }
-  },
   "111": {
    "name": "Northeastern",
    "conf": "CAA",
-   "rank": 195,
+   "rank": 194,
    "net": -2.5,
-   "adjoe": 109.6,
+   "adjoe": 109.5,
    "adjoeRk": 146,
-   "adjde": 112.1,
-   "adjdeRk": 268,
+   "adjde": 112,
+   "adjdeRk": 265,
    "record": "5-7",
    "adjt": 68.4,
    "ff": {
@@ -4274,7 +4252,7 @@
   "218": {
    "name": "Temple",
    "conf": "American",
-   "rank": 196,
+   "rank": 195,
    "net": -2.6,
    "adjoe": 111,
    "adjoeRk": 123,
@@ -4293,26 +4271,26 @@
     "p3": 37.3
    }
   },
-  "526": {
-   "name": "Florida Gulf Coast",
-   "conf": "ASUN",
-   "rank": 197,
-   "net": -2.8,
-   "adjoe": 109.3,
-   "adjoeRk": 152,
-   "adjde": 112.2,
-   "adjdeRk": 272,
-   "record": "5-7",
-   "adjt": 68.9,
+  "2229": {
+   "name": "Florida International",
+   "conf": "CUSA",
+   "rank": 195,
+   "net": -2.6,
+   "adjoe": 106.8,
+   "adjoeRk": 195,
+   "adjde": 109.4,
+   "adjdeRk": 211,
+   "record": "7-4",
+   "adjt": 75.5,
    "ff": {
-    "efg": 54.7,
-    "efgD": 49.4,
+    "efg": 52.3,
+    "efgD": 49,
     "tov": 16.0,
-    "tovD": 14.0,
-    "orb": 27,
-    "orbD": 31.3,
-    "ftr": 27.5,
-    "p3": 34.7
+    "tovD": 20.0,
+    "orb": 32.4,
+    "orbD": 34.8,
+    "ftr": 26.7,
+    "p3": 31.8
    }
   },
   "2247": {
@@ -4320,8 +4298,8 @@
    "conf": "Sun Belt",
    "rank": 197,
    "net": -2.8,
-   "adjoe": 110.2,
-   "adjoeRk": 136,
+   "adjoe": 110.1,
+   "adjoeRk": 137,
    "adjde": 113,
    "adjdeRk": 285,
    "record": "5-8",
@@ -4340,7 +4318,7 @@
   "2627": {
    "name": "Tarleton State",
    "conf": "UAC",
-   "rank": 199,
+   "rank": 198,
    "net": -2.9,
    "adjoe": 102.1,
    "adjoeRk": 278,
@@ -4362,7 +4340,7 @@
   "2210": {
    "name": "Elon",
    "conf": "CAA",
-   "rank": 200,
+   "rank": 199,
    "net": -3,
    "adjoe": 106.6,
    "adjoeRk": 200,
@@ -4384,7 +4362,7 @@
   "2515": {
    "name": "Radford",
    "conf": "Big South",
-   "rank": 200,
+   "rank": 199,
    "net": -3,
    "adjoe": 102,
    "adjoeRk": 281,
@@ -4406,7 +4384,7 @@
   "2649": {
    "name": "Toledo",
    "conf": "MAC",
-   "rank": 200,
+   "rank": 199,
    "net": -3,
    "adjoe": 104.7,
    "adjoeRk": 235,
@@ -4428,10 +4406,10 @@
   "2535": {
    "name": "Samford",
    "conf": "SoCon",
-   "rank": 203,
+   "rank": 202,
    "net": -3.1,
-   "adjoe": 109.4,
-   "adjoeRk": 149,
+   "adjoe": 109.3,
+   "adjoeRk": 151,
    "adjde": 112.5,
    "adjdeRk": 278,
    "record": "7-4",
@@ -4447,26 +4425,48 @@
     "p3": 33.7
    }
   },
-  "2382": {
-   "name": "Mercer",
-   "conf": "SoCon",
-   "rank": 204,
-   "net": -3.2,
-   "adjoe": 107,
-   "adjoeRk": 193,
-   "adjde": 110.2,
-   "adjdeRk": 225,
-   "record": "6-7",
-   "adjt": 72.6,
+  "526": {
+   "name": "Florida Gulf Coast",
+   "conf": "ASUN",
+   "rank": 202,
+   "net": -3.1,
+   "adjoe": 109.3,
+   "adjoeRk": 151,
+   "adjde": 112.4,
+   "adjdeRk": 277,
+   "record": "5-7",
+   "adjt": 68.9,
    "ff": {
-    "efg": 47.5,
-    "efgD": 50.6,
-    "tov": 17.0,
-    "tovD": 18.0,
-    "orb": 39.2,
-    "orbD": 31.8,
-    "ftr": 34.9,
-    "p3": 30.5
+    "efg": 54.7,
+    "efgD": 49.4,
+    "tov": 16.0,
+    "tovD": 14.0,
+    "orb": 27,
+    "orbD": 31.3,
+    "ftr": 27.5,
+    "p3": 34.7
+   }
+  },
+  "70": {
+   "name": "Idaho",
+   "conf": "Big Sky",
+   "rank": 204,
+   "net": -3.3,
+   "adjoe": 109.9,
+   "adjoeRk": 142,
+   "adjde": 113.3,
+   "adjdeRk": 290,
+   "record": "5-7",
+   "adjt": 68.8,
+   "ff": {
+    "efg": 56.6,
+    "efgD": 50,
+    "tov": 15.0,
+    "tovD": 13.0,
+    "orb": 27.7,
+    "orbD": 28.2,
+    "ftr": 32.6,
+    "p3": 33.6
    }
   },
   "2172": {
@@ -4491,26 +4491,26 @@
     "p3": 32.1
    }
   },
-  "70": {
-   "name": "Idaho",
-   "conf": "Big Sky",
+  "2382": {
+   "name": "Mercer",
+   "conf": "SoCon",
    "rank": 205,
    "net": -3.4,
-   "adjoe": 109.9,
-   "adjoeRk": 142,
-   "adjde": 113.3,
-   "adjdeRk": 290,
-   "record": "5-7",
-   "adjt": 68.8,
+   "adjoe": 106.9,
+   "adjoeRk": 193,
+   "adjde": 110.4,
+   "adjdeRk": 229,
+   "record": "6-7",
+   "adjt": 72.6,
    "ff": {
-    "efg": 56.6,
-    "efgD": 50,
-    "tov": 15.0,
-    "tovD": 13.0,
-    "orb": 27.7,
-    "orbD": 28.2,
-    "ftr": 32.6,
-    "p3": 33.6
+    "efg": 47.5,
+    "efgD": 50.6,
+    "tov": 17.0,
+    "tovD": 18.0,
+    "orb": 39.2,
+    "orbD": 31.8,
+    "ftr": 34.9,
+    "p3": 30.5
    }
   },
   "43": {
@@ -4518,8 +4518,8 @@
    "conf": "Ivy",
    "rank": 207,
    "net": -3.6,
-   "adjoe": 103.3,
-   "adjoeRk": 256,
+   "adjoe": 103.2,
+   "adjoeRk": 257,
    "adjde": 106.8,
    "adjdeRk": 141,
    "record": "7-6",
@@ -4543,7 +4543,7 @@
    "adjoe": 104.2,
    "adjoeRk": 241,
    "adjde": 107.9,
-   "adjdeRk": 170,
+   "adjdeRk": 171,
    "record": "6-5",
    "adjt": 72.3,
    "ff": {
@@ -4564,8 +4564,8 @@
    "net": -3.7,
    "adjoe": 106,
    "adjoeRk": 214,
-   "adjde": 109.7,
-   "adjdeRk": 216,
+   "adjde": 109.6,
+   "adjdeRk": 213,
    "record": "6-7",
    "adjt": 68.2,
    "ff": {
@@ -4586,8 +4586,8 @@
    "net": -3.8,
    "adjoe": 108.3,
    "adjoeRk": 172,
-   "adjde": 112.2,
-   "adjdeRk": 272,
+   "adjde": 112.1,
+   "adjdeRk": 269,
    "record": "7-5",
    "adjt": 73,
    "ff": {
@@ -4609,7 +4609,7 @@
    "adjoe": 106.5,
    "adjoeRk": 203,
    "adjde": 110.3,
-   "adjdeRk": 227,
+   "adjdeRk": 226,
    "record": "6-6",
    "adjt": 69.6,
    "ff": {
@@ -4652,8 +4652,8 @@
    "net": -4,
    "adjoe": 103.4,
    "adjoeRk": 253,
-   "adjde": 107.5,
-   "adjdeRk": 161,
+   "adjde": 107.4,
+   "adjdeRk": 159,
    "record": "5-6",
    "adjt": 67,
    "ff": {
@@ -4667,13 +4667,35 @@
     "p3": 33
    }
   },
+  "47": {
+   "name": "Howard",
+   "conf": "MEAC",
+   "rank": 214,
+   "net": -4.1,
+   "adjoe": 101.7,
+   "adjoeRk": 287,
+   "adjde": 105.8,
+   "adjdeRk": 123,
+   "record": "7-6",
+   "adjt": 69.6,
+   "ff": {
+    "efg": 49.1,
+    "efgD": 47.5,
+    "tov": 19.0,
+    "tovD": 19.0,
+    "orb": 32.8,
+    "orbD": 32.5,
+    "ftr": 38.1,
+    "p3": 32.2
+   }
+  },
   "59": {
    "name": "Georgia Tech",
    "conf": "ACC",
    "rank": 214,
    "net": -4.1,
    "adjoe": 106.9,
-   "adjoeRk": 194,
+   "adjoeRk": 193,
    "adjde": 111,
    "adjdeRk": 240,
    "record": "7-5",
@@ -4687,28 +4709,6 @@
     "orbD": 35,
     "ftr": 44.6,
     "p3": 35.6
-   }
-  },
-  "2466": {
-   "name": "Northwestern State",
-   "conf": "Southland",
-   "rank": 214,
-   "net": -4.1,
-   "adjoe": 103.8,
-   "adjoeRk": 250,
-   "adjde": 107.9,
-   "adjdeRk": 170,
-   "record": "5-6",
-   "adjt": 67.1,
-   "ff": {
-    "efg": 49.8,
-    "efgD": 48.6,
-    "tov": 18.0,
-    "tovD": 20.0,
-    "orb": 29,
-    "orbD": 32.6,
-    "ftr": 45.9,
-    "p3": 32.3
    }
   },
   "2739": {
@@ -4733,26 +4733,26 @@
     "p3": 32.9
    }
   },
-  "47": {
-   "name": "Howard",
-   "conf": "MEAC",
-   "rank": 217,
-   "net": -4.3,
-   "adjoe": 101.5,
-   "adjoeRk": 289,
-   "adjde": 105.8,
-   "adjdeRk": 123,
-   "record": "7-6",
-   "adjt": 69.6,
+  "2466": {
+   "name": "Northwestern State",
+   "conf": "Southland",
+   "rank": 214,
+   "net": -4.1,
+   "adjoe": 103.8,
+   "adjoeRk": 250,
+   "adjde": 107.9,
+   "adjdeRk": 171,
+   "record": "5-6",
+   "adjt": 67.1,
    "ff": {
-    "efg": 49.1,
-    "efgD": 47.5,
-    "tov": 19.0,
-    "tovD": 19.0,
-    "orb": 32.8,
-    "orbD": 32.5,
-    "ftr": 38.1,
-    "p3": 32.2
+    "efg": 49.8,
+    "efgD": 48.6,
+    "tov": 18.0,
+    "tovD": 20.0,
+    "orb": 29,
+    "orbD": 32.6,
+    "ftr": 45.9,
+    "p3": 32.3
    }
   },
   "292": {
@@ -4763,7 +4763,7 @@
    "adjoe": 105.3,
    "adjoeRk": 229,
    "adjde": 109.7,
-   "adjdeRk": 216,
+   "adjdeRk": 217,
    "record": "6-5",
    "adjt": 68.2,
    "ff": {
@@ -4781,7 +4781,7 @@
    "name": "Lafayette",
    "conf": "Patriot",
    "rank": 219,
-   "net": -4.5,
+   "net": -4.6,
    "adjoe": 104.3,
    "adjoeRk": 239,
    "adjde": 108.9,
@@ -4843,33 +4843,11 @@
     "p3": 31.4
    }
   },
-  "2655": {
-   "name": "Tulane",
-   "conf": "American",
-   "rank": 222,
-   "net": -5,
-   "adjoe": 106,
-   "adjoeRk": 214,
-   "adjde": 111,
-   "adjdeRk": 240,
-   "record": "6-6",
-   "adjt": 69.5,
-   "ff": {
-    "efg": 49.4,
-    "efgD": 50.6,
-    "tov": 15.0,
-    "tovD": 19.0,
-    "orb": 25.5,
-    "orbD": 29.9,
-    "ftr": 48.7,
-    "p3": 34.1
-   }
-  },
   "302": {
    "name": "UC Davis",
    "conf": "Mountain West",
-   "rank": 223,
-   "net": -5.2,
+   "rank": 222,
+   "net": -5.1,
    "adjoe": 101.4,
    "adjoeRk": 290,
    "adjde": 106.6,
@@ -4887,32 +4865,32 @@
     "p3": 35.8
    }
   },
-  "2754": {
-   "name": "Youngstown State",
-   "conf": "Horizon",
-   "rank": 223,
-   "net": -5.2,
-   "adjoe": 103.5,
-   "adjoeRk": 252,
-   "adjde": 108.7,
-   "adjdeRk": 190,
-   "record": "7-6",
-   "adjt": 71.6,
+  "2655": {
+   "name": "Tulane",
+   "conf": "American",
+   "rank": 222,
+   "net": -5.1,
+   "adjoe": 106,
+   "adjoeRk": 214,
+   "adjde": 111,
+   "adjdeRk": 240,
+   "record": "6-6",
+   "adjt": 69.5,
    "ff": {
-    "efg": 52.8,
-    "efgD": 48.5,
-    "tov": 19.0,
-    "tovD": 17.0,
-    "orb": 28.5,
-    "orbD": 30.7,
-    "ftr": 42.2,
-    "p3": 35
+    "efg": 49.4,
+    "efgD": 50.6,
+    "tov": 15.0,
+    "tovD": 19.0,
+    "orb": 25.5,
+    "orbD": 29.9,
+    "ftr": 48.7,
+    "p3": 34.1
    }
   },
   "13": {
    "name": "Cal Poly",
    "conf": "Big West",
-   "rank": 223,
+   "rank": 224,
    "net": -5.2,
    "adjoe": 107.2,
    "adjoeRk": 191,
@@ -4931,6 +4909,28 @@
     "p3": 35
    }
   },
+  "2754": {
+   "name": "Youngstown State",
+   "conf": "Horizon",
+   "rank": 224,
+   "net": -5.2,
+   "adjoe": 103.5,
+   "adjoeRk": 252,
+   "adjde": 108.7,
+   "adjdeRk": 190,
+   "record": "7-6",
+   "adjt": 71.6,
+   "ff": {
+    "efg": 52.8,
+    "efgD": 48.5,
+    "tov": 19.0,
+    "tovD": 17.0,
+    "orb": 28.5,
+    "orbD": 30.7,
+    "ftr": 42.2,
+    "p3": 35
+   }
+  },
   "2127": {
    "name": "Charleston Southern",
    "conf": "Big South",
@@ -4940,17 +4940,17 @@
    "adjoeRk": 257,
    "adjde": 108.7,
    "adjdeRk": 190,
-   "record": "6-7",
-   "adjt": 71,
+   "record": "7-7",
+   "adjt": 71.2,
    "ff": {
-    "efg": 52.5,
+    "efg": 52.7,
     "efgD": 45.7,
     "tov": 20.0,
     "tovD": 13.0,
-    "orb": 33.2,
-    "orbD": 39.1,
-    "ftr": 32.3,
-    "p3": 33.2
+    "orb": 34,
+    "orbD": 38.7,
+    "ftr": 33.3,
+    "p3": 33.1
    }
   },
   "140": {
@@ -5023,7 +5023,7 @@
    "name": "UC Riverside",
    "conf": "Big West",
    "rank": 230,
-   "net": -6.1,
+   "net": -6,
    "adjoe": 99.6,
    "adjoeRk": 307,
    "adjde": 105.7,
@@ -5044,12 +5044,12 @@
   "2837": {
    "name": "East Texas A&M",
    "conf": "Southland",
-   "rank": 230,
+   "rank": 231,
    "net": -6.1,
    "adjoe": 104.3,
    "adjoeRk": 239,
    "adjde": 110.4,
-   "adjdeRk": 230,
+   "adjdeRk": 229,
    "record": "4-7",
    "adjt": 70.2,
    "ff": {
@@ -5066,8 +5066,8 @@
   "159": {
    "name": "Dartmouth",
    "conf": "Ivy",
-   "rank": 230,
-   "net": -6.1,
+   "rank": 232,
+   "net": -6.2,
    "adjoe": 108.7,
    "adjoeRk": 165,
    "adjde": 114.8,
@@ -5089,11 +5089,11 @@
    "name": "Merrimack",
    "conf": "Metro",
    "rank": 233,
-   "net": -6.4,
+   "net": -6.5,
    "adjoe": 102.8,
    "adjoeRk": 266,
    "adjde": 109.3,
-   "adjdeRk": 207,
+   "adjdeRk": 206,
    "record": "4-8",
    "adjt": 61.7,
    "ff": {
@@ -5110,12 +5110,12 @@
   "331": {
    "name": "Eastern Washington",
    "conf": "Big Sky",
-   "rank": 234,
+   "rank": 233,
    "net": -6.5,
    "adjoe": 102.5,
    "adjoeRk": 272,
    "adjde": 109,
-   "adjdeRk": 199,
+   "adjdeRk": 198,
    "record": "5-8",
    "adjt": 73.2,
    "ff": {
@@ -5127,28 +5127,6 @@
     "orbD": 30.8,
     "ftr": 33.6,
     "p3": 35.7
-   }
-  },
-  "2506": {
-   "name": "Presbyterian",
-   "conf": "Big South",
-   "rank": 235,
-   "net": -6.7,
-   "adjoe": 106.7,
-   "adjoeRk": 199,
-   "adjde": 113.4,
-   "adjdeRk": 292,
-   "record": "5-7",
-   "adjt": 69.7,
-   "ff": {
-    "efg": 54.1,
-    "efgD": 53,
-    "tov": 17.0,
-    "tovD": 17.0,
-    "orb": 32.7,
-    "orbD": 31.7,
-    "ftr": 43.9,
-    "p3": 36.1
    }
   },
   "2678": {
@@ -5176,10 +5154,10 @@
   "3101": {
    "name": "Utah Tech",
    "conf": "Big Sky",
-   "rank": 237,
+   "rank": 236,
    "net": -6.8,
    "adjoe": 107.8,
-   "adjoeRk": 181,
+   "adjoeRk": 182,
    "adjde": 114.6,
    "adjdeRk": 319,
    "record": "6-6",
@@ -5195,32 +5173,10 @@
     "p3": 33.9
    }
   },
-  "5": {
-   "name": "UAB",
-   "conf": "American",
-   "rank": 237,
-   "net": -6.8,
-   "adjoe": 108.7,
-   "adjoeRk": 165,
-   "adjde": 115.4,
-   "adjdeRk": 330,
-   "record": "6-7",
-   "adjt": 69.8,
-   "ff": {
-    "efg": 49.9,
-    "efgD": 52.4,
-    "tov": 15.0,
-    "tovD": 17.0,
-    "orb": 32.6,
-    "orbD": 34,
-    "ftr": 39,
-    "p3": 33.9
-   }
-  },
   "155": {
    "name": "North Dakota",
    "conf": "Summit",
-   "rank": 237,
+   "rank": 236,
    "net": -6.8,
    "adjoe": 104.2,
    "adjoeRk": 241,
@@ -5239,26 +5195,48 @@
     "p3": 30.7
    }
   },
-  "91": {
-   "name": "Bellarmine",
-   "conf": "ASUN",
-   "rank": 240,
-   "net": -6.9,
-   "adjoe": 107.7,
-   "adjoeRk": 185,
-   "adjde": 114.5,
-   "adjdeRk": 315,
-   "record": "7-7",
-   "adjt": 63.7,
+  "5": {
+   "name": "UAB",
+   "conf": "American",
+   "rank": 236,
+   "net": -6.8,
+   "adjoe": 108.6,
+   "adjoeRk": 167,
+   "adjde": 115.4,
+   "adjdeRk": 330,
+   "record": "6-7",
+   "adjt": 69.8,
    "ff": {
-    "efg": 52.6,
-    "efgD": 51.7,
-    "tov": 18.0,
+    "efg": 49.9,
+    "efgD": 52.4,
+    "tov": 15.0,
     "tovD": 17.0,
-    "orb": 27.8,
-    "orbD": 35.4,
-    "ftr": 39.4,
-    "p3": 30.6
+    "orb": 32.6,
+    "orbD": 34,
+    "ftr": 39,
+    "p3": 33.9
+   }
+  },
+  "2506": {
+   "name": "Presbyterian",
+   "conf": "Big South",
+   "rank": 236,
+   "net": -6.8,
+   "adjoe": 106.7,
+   "adjoeRk": 199,
+   "adjde": 113.4,
+   "adjdeRk": 292,
+   "record": "5-7",
+   "adjt": 69.7,
+   "ff": {
+    "efg": 54.1,
+    "efgD": 53,
+    "tov": 17.0,
+    "tovD": 17.0,
+    "orb": 32.7,
+    "orbD": 31.7,
+    "ftr": 43.9,
+    "p3": 36.1
    }
   },
   "278": {
@@ -5283,11 +5261,33 @@
     "p3": 39.1
    }
   },
+  "91": {
+   "name": "Bellarmine",
+   "conf": "ASUN",
+   "rank": 240,
+   "net": -6.9,
+   "adjoe": 107.7,
+   "adjoeRk": 185,
+   "adjde": 114.5,
+   "adjdeRk": 315,
+   "record": "7-7",
+   "adjt": 63.7,
+   "ff": {
+    "efg": 52.6,
+    "efgD": 51.7,
+    "tov": 18.0,
+    "tovD": 17.0,
+    "orb": 27.8,
+    "orbD": 35.4,
+    "ftr": 39.4,
+    "p3": 30.6
+   }
+  },
   "2275": {
    "name": "Hofstra",
    "conf": "CAA",
-   "rank": 240,
-   "net": -6.9,
+   "rank": 242,
+   "net": -7,
    "adjoe": 104.2,
    "adjoeRk": 241,
    "adjde": 111.2,
@@ -5349,28 +5349,6 @@
     "p3": 36.4
    }
   },
-  "2755": {
-   "name": "Grambling",
-   "conf": "SWAC",
-   "rank": 245,
-   "net": -7.6,
-   "adjoe": 104.5,
-   "adjoeRk": 236,
-   "adjde": 112.1,
-   "adjdeRk": 268,
-   "record": "6-6",
-   "adjt": 70.6,
-   "ff": {
-    "efg": 50.4,
-    "efgD": 50.4,
-    "tov": 17.0,
-    "tovD": 18.0,
-    "orb": 32.8,
-    "orbD": 31.8,
-    "ftr": 32.1,
-    "p3": 32.1
-   }
-  },
   "108": {
    "name": "Harvard",
    "conf": "Ivy",
@@ -5393,6 +5371,28 @@
     "p3": 30.7
    }
   },
+  "2755": {
+   "name": "Grambling",
+   "conf": "SWAC",
+   "rank": 245,
+   "net": -7.6,
+   "adjoe": 104.5,
+   "adjoeRk": 236,
+   "adjde": 112.1,
+   "adjdeRk": 269,
+   "record": "6-6",
+   "adjt": 70.6,
+   "ff": {
+    "efg": 50.4,
+    "efgD": 50.4,
+    "tov": 17.0,
+    "tovD": 18.0,
+    "orb": 32.8,
+    "orbD": 31.8,
+    "ftr": 32.1,
+    "p3": 32.1
+   }
+  },
   "2427": {
    "name": "UNC Asheville",
    "conf": "Big South",
@@ -5400,8 +5400,8 @@
    "net": -7.7,
    "adjoe": 104.2,
    "adjoeRk": 241,
-   "adjde": 112,
-   "adjdeRk": 264,
+   "adjde": 111.9,
+   "adjdeRk": 260,
    "record": "5-8",
    "adjt": 71.2,
    "ff": {
@@ -5415,35 +5415,13 @@
     "p3": 37.6
    }
   },
-  "149": {
-   "name": "Montana",
-   "conf": "Big Sky",
-   "rank": 248,
-   "net": -7.8,
-   "adjoe": 99.9,
-   "adjoeRk": 303,
-   "adjde": 107.7,
-   "adjdeRk": 164,
-   "record": "5-6",
-   "adjt": 65.6,
-   "ff": {
-    "efg": 49.8,
-    "efgD": 49.8,
-    "tov": 16.0,
-    "tovD": 19.0,
-    "orb": 28.9,
-    "orbD": 30.7,
-    "ftr": 25.4,
-    "p3": 31.9
-   }
-  },
   "85": {
    "name": "IU Indianapolis",
    "conf": "Horizon",
-   "rank": 248,
-   "net": -7.8,
-   "adjoe": 105.8,
-   "adjoeRk": 218,
+   "rank": 247,
+   "net": -7.7,
+   "adjoe": 106,
+   "adjoeRk": 214,
    "adjde": 113.7,
    "adjdeRk": 298,
    "record": "7-6",
@@ -5462,12 +5440,12 @@
   "2046": {
    "name": "Austin Peay",
    "conf": "UAC",
-   "rank": 248,
-   "net": -7.8,
+   "rank": 247,
+   "net": -7.7,
    "adjoe": 99.4,
-   "adjoeRk": 310,
-   "adjde": 107.2,
-   "adjdeRk": 155,
+   "adjoeRk": 309,
+   "adjde": 107.1,
+   "adjdeRk": 152,
    "record": "4-7",
    "adjt": 66.2,
    "ff": {
@@ -5481,26 +5459,26 @@
     "p3": 24.3
    }
   },
-  "2031": {
-   "name": "Little Rock",
-   "conf": "UAC",
-   "rank": 251,
-   "net": -8,
-   "adjoe": 111,
-   "adjoeRk": 123,
-   "adjde": 119,
-   "adjdeRk": 353,
-   "record": "5-7",
-   "adjt": 68.5,
+  "149": {
+   "name": "Montana",
+   "conf": "Big Sky",
+   "rank": 250,
+   "net": -7.8,
+   "adjoe": 99.9,
+   "adjoeRk": 303,
+   "adjde": 107.7,
+   "adjdeRk": 164,
+   "record": "5-6",
+   "adjt": 65.6,
    "ff": {
-    "efg": 49.1,
-    "efgD": 52.6,
+    "efg": 49.8,
+    "efgD": 49.8,
     "tov": 16.0,
-    "tovD": 18.0,
-    "orb": 37.9,
-    "orbD": 35.5,
-    "ftr": 38.9,
-    "p3": 35
+    "tovD": 19.0,
+    "orb": 28.9,
+    "orbD": 30.7,
+    "ftr": 25.4,
+    "p3": 31.9
    }
   },
   "161": {
@@ -5525,6 +5503,28 @@
     "p3": 34.8
    }
   },
+  "2031": {
+   "name": "Little Rock",
+   "conf": "UAC",
+   "rank": 251,
+   "net": -8,
+   "adjoe": 111,
+   "adjoeRk": 123,
+   "adjde": 119,
+   "adjdeRk": 353,
+   "record": "5-7",
+   "adjt": 68.5,
+   "ff": {
+    "efg": 49.1,
+    "efgD": 52.6,
+    "tov": 16.0,
+    "tovD": 18.0,
+    "orb": 37.9,
+    "orbD": 35.5,
+    "ftr": 38.9,
+    "p3": 35
+   }
+  },
   "288": {
    "name": "Lipscomb",
    "conf": "ASUN",
@@ -5547,32 +5547,76 @@
     "p3": 32.8
    }
   },
-  "2653": {
-   "name": "Troy",
-   "conf": "Sun Belt",
-   "rank": 254,
-   "net": -8.3,
-   "adjoe": 105.6,
-   "adjoeRk": 226,
-   "adjde": 113.9,
-   "adjdeRk": 302,
-   "record": "5-7",
-   "adjt": 65.3,
+  "2643": {
+   "name": "The Citadel",
+   "conf": "SoCon",
+   "rank": 253,
+   "net": -8.2,
+   "adjoe": 103.3,
+   "adjoeRk": 256,
+   "adjde": 111.6,
+   "adjdeRk": 253,
+   "record": "6-6",
+   "adjt": 69.1,
    "ff": {
-    "efg": 51.1,
-    "efgD": 50.8,
-    "tov": 16.0,
+    "efg": 56.7,
+    "efgD": 48.6,
+    "tov": 22.0,
+    "tovD": 18.0,
+    "orb": 30.5,
+    "orbD": 36.9,
+    "ftr": 33.7,
+    "p3": 37.6
+   }
+  },
+  "2454": {
+   "name": "North Florida",
+   "conf": "ASUN",
+   "rank": 255,
+   "net": -8.3,
+   "adjoe": 101.9,
+   "adjoeRk": 283,
+   "adjde": 110.3,
+   "adjdeRk": 226,
+   "record": "8-5",
+   "adjt": 76.5,
+   "ff": {
+    "efg": 50,
+    "efgD": 48.2,
+    "tov": 20.0,
+    "tovD": 17.0,
+    "orb": 29.7,
+    "orbD": 34.3,
+    "ftr": 38.1,
+    "p3": 31.1
+   }
+  },
+  "2572": {
+   "name": "Southern Miss",
+   "conf": "Sun Belt",
+   "rank": 255,
+   "net": -8.3,
+   "adjoe": 103.9,
+   "adjoeRk": 249,
+   "adjde": 112.2,
+   "adjdeRk": 273,
+   "record": "6-7",
+   "adjt": 72.6,
+   "ff": {
+    "efg": 49.7,
+    "efgD": 49.8,
+    "tov": 20.0,
     "tovD": 19.0,
-    "orb": 28.8,
-    "orbD": 36.4,
-    "ftr": 40,
-    "p3": 34.3
+    "orb": 32.1,
+    "orbD": 30.5,
+    "ftr": 49,
+    "p3": 31.6
    }
   },
   "2117": {
    "name": "Central Michigan",
    "conf": "MAC",
-   "rank": 254,
+   "rank": 255,
    "net": -8.3,
    "adjoe": 105.3,
    "adjoeRk": 229,
@@ -5591,32 +5635,32 @@
     "p3": 31.8
    }
   },
-  "2572": {
-   "name": "Southern Miss",
+  "2653": {
+   "name": "Troy",
    "conf": "Sun Belt",
-   "rank": 254,
+   "rank": 255,
    "net": -8.3,
-   "adjoe": 103.9,
-   "adjoeRk": 249,
-   "adjde": 112.2,
-   "adjdeRk": 272,
-   "record": "6-7",
-   "adjt": 72.6,
+   "adjoe": 105.6,
+   "adjoeRk": 225,
+   "adjde": 113.9,
+   "adjdeRk": 302,
+   "record": "5-7",
+   "adjt": 65.3,
    "ff": {
-    "efg": 49.7,
-    "efgD": 49.8,
-    "tov": 20.0,
+    "efg": 51.1,
+    "efgD": 50.8,
+    "tov": 16.0,
     "tovD": 19.0,
-    "orb": 32.1,
-    "orbD": 30.5,
-    "ftr": 49,
-    "p3": 31.6
+    "orb": 28.8,
+    "orbD": 36.4,
+    "ftr": 40,
+    "p3": 34.3
    }
   },
   "270": {
    "name": "Milwaukee",
    "conf": "Horizon",
-   "rank": 257,
+   "rank": 259,
    "net": -8.4,
    "adjoe": 106.8,
    "adjoeRk": 195,
@@ -5635,76 +5679,10 @@
     "p3": 35.4
    }
   },
-  "2454": {
-   "name": "North Florida",
-   "conf": "ASUN",
-   "rank": 257,
-   "net": -8.4,
-   "adjoe": 101.9,
-   "adjoeRk": 283,
-   "adjde": 110.3,
-   "adjdeRk": 227,
-   "record": "8-5",
-   "adjt": 76.5,
-   "ff": {
-    "efg": 50,
-    "efgD": 48.2,
-    "tov": 20.0,
-    "tovD": 17.0,
-    "orb": 29.7,
-    "orbD": 34.3,
-    "ftr": 38.1,
-    "p3": 31.1
-   }
-  },
-  "314": {
-   "name": "Iona",
-   "conf": "Metro",
-   "rank": 259,
-   "net": -8.5,
-   "adjoe": 98,
-   "adjoeRk": 322,
-   "adjde": 106.5,
-   "adjdeRk": 135,
-   "record": "6-7",
-   "adjt": 64.5,
-   "ff": {
-    "efg": 46.9,
-    "efgD": 48.1,
-    "tov": 21.0,
-    "tovD": 16.0,
-    "orb": 30.6,
-    "orbD": 31.1,
-    "ftr": 30.7,
-    "p3": 32.2
-   }
-  },
-  "2643": {
-   "name": "The Citadel",
-   "conf": "SoCon",
-   "rank": 259,
-   "net": -8.5,
-   "adjoe": 103.1,
-   "adjoeRk": 260,
-   "adjde": 111.6,
-   "adjdeRk": 253,
-   "record": "6-6",
-   "adjt": 69.1,
-   "ff": {
-    "efg": 56.7,
-    "efgD": 48.6,
-    "tov": 22.0,
-    "tovD": 18.0,
-    "orb": 30.5,
-    "orbD": 36.9,
-    "ftr": 33.7,
-    "p3": 37.6
-   }
-  },
   "324": {
    "name": "Coastal Carolina",
    "conf": "Sun Belt",
-   "rank": 259,
+   "rank": 260,
    "net": -8.5,
    "adjoe": 98.2,
    "adjoeRk": 319,
@@ -5726,12 +5704,12 @@
   "2430": {
    "name": "UNC Greensboro",
    "conf": "SoCon",
-   "rank": 259,
+   "rank": 260,
    "net": -8.5,
    "adjoe": 105.5,
    "adjoeRk": 227,
-   "adjde": 114.1,
-   "adjdeRk": 306,
+   "adjde": 114,
+   "adjdeRk": 305,
    "record": "4-8",
    "adjt": 67.5,
    "ff": {
@@ -5743,6 +5721,28 @@
     "orbD": 29.1,
     "ftr": 33,
     "p3": 31.8
+   }
+  },
+  "314": {
+   "name": "Iona",
+   "conf": "Metro",
+   "rank": 260,
+   "net": -8.5,
+   "adjoe": 98,
+   "adjoeRk": 321,
+   "adjde": 106.5,
+   "adjdeRk": 135,
+   "record": "6-7",
+   "adjt": 64.5,
+   "ff": {
+    "efg": 46.9,
+    "efgD": 48.1,
+    "tov": 21.0,
+    "tovD": 16.0,
+    "orb": 30.6,
+    "orbD": 31.1,
+    "ftr": 30.7,
+    "p3": 32.2
    }
   },
   "6": {
@@ -5811,26 +5811,26 @@
     "p3": 23.8
    }
   },
-  "2460": {
-   "name": "Northern Iowa",
-   "conf": "MVC",
+  "2198": {
+   "name": "Eastern Kentucky",
+   "conf": "UAC",
    "rank": 266,
    "net": -8.9,
-   "adjoe": 108,
-   "adjoeRk": 180,
-   "adjde": 116.9,
-   "adjdeRk": 345,
-   "record": "5-7",
-   "adjt": 70.7,
+   "adjoe": 103,
+   "adjoeRk": 263,
+   "adjde": 111.9,
+   "adjdeRk": 260,
+   "record": "6-6",
+   "adjt": 74.6,
    "ff": {
-    "efg": 50.3,
-    "efgD": 54.3,
-    "tov": 18.0,
-    "tovD": 21.0,
-    "orb": 36.2,
-    "orbD": 35.6,
-    "ftr": 42.9,
-    "p3": 32.7
+    "efg": 52.8,
+    "efgD": 50.1,
+    "tov": 17.0,
+    "tovD": 20.0,
+    "orb": 33.6,
+    "orbD": 31.4,
+    "ftr": 23.7,
+    "p3": 35.4
    }
   },
   "304": {
@@ -5855,15 +5855,37 @@
     "p3": 28.3
    }
   },
+  "2460": {
+   "name": "Northern Iowa",
+   "conf": "MVC",
+   "rank": 266,
+   "net": -8.9,
+   "adjoe": 108,
+   "adjoeRk": 180,
+   "adjde": 116.9,
+   "adjdeRk": 345,
+   "record": "5-7",
+   "adjt": 70.7,
+   "ff": {
+    "efg": 50.3,
+    "efgD": 54.3,
+    "tov": 18.0,
+    "tovD": 21.0,
+    "orb": 36.2,
+    "orbD": 35.6,
+    "ftr": 42.9,
+    "p3": 32.7
+   }
+  },
   "290": {
    "name": "Georgia Southern",
    "conf": "Sun Belt",
    "rank": 266,
    "net": -8.9,
-   "adjoe": 103.2,
-   "adjoeRk": 257,
+   "adjoe": 103.1,
+   "adjoeRk": 260,
    "adjde": 112,
-   "adjdeRk": 264,
+   "adjdeRk": 265,
    "record": "5-9",
    "adjt": 73,
    "ff": {
@@ -5875,72 +5897,6 @@
     "orbD": 31.3,
     "ftr": 43.1,
     "p3": 30
-   }
-  },
-  "2198": {
-   "name": "Eastern Kentucky",
-   "conf": "UAC",
-   "rank": 266,
-   "net": -8.9,
-   "adjoe": 103,
-   "adjoeRk": 263,
-   "adjde": 111.9,
-   "adjdeRk": 260,
-   "record": "6-6",
-   "adjt": 74.6,
-   "ff": {
-    "efg": 52.8,
-    "efgD": 50.1,
-    "tov": 17.0,
-    "tovD": 20.0,
-    "orb": 33.6,
-    "orbD": 31.4,
-    "ftr": 23.7,
-    "p3": 35.4
-   }
-  },
-  "2453": {
-   "name": "North Alabama",
-   "conf": "UAC",
-   "rank": 270,
-   "net": -9,
-   "adjoe": 105.8,
-   "adjoeRk": 218,
-   "adjde": 114.8,
-   "adjdeRk": 322,
-   "record": "6-6",
-   "adjt": 71.8,
-   "ff": {
-    "efg": 51.2,
-    "efgD": 52.7,
-    "tov": 17.0,
-    "tovD": 20.0,
-    "orb": 28.7,
-    "orbD": 30,
-    "ftr": 38.4,
-    "p3": 33
-   }
-  },
-  "55": {
-   "name": "Jacksonville State",
-   "conf": "CUSA",
-   "rank": 270,
-   "net": -9,
-   "adjoe": 105.7,
-   "adjoeRk": 222,
-   "adjde": 114.8,
-   "adjdeRk": 322,
-   "record": "7-6",
-   "adjt": 64.7,
-   "ff": {
-    "efg": 54.1,
-    "efgD": 51.6,
-    "tov": 18.0,
-    "tovD": 17.0,
-    "orb": 33.2,
-    "orbD": 31.5,
-    "ftr": 32,
-    "p3": 36.4
    }
   },
   "2747": {
@@ -5965,13 +5921,57 @@
     "p3": 36.5
    }
   },
+  "55": {
+   "name": "Jacksonville State",
+   "conf": "CUSA",
+   "rank": 270,
+   "net": -9,
+   "adjoe": 105.7,
+   "adjoeRk": 222,
+   "adjde": 114.8,
+   "adjdeRk": 322,
+   "record": "7-6",
+   "adjt": 64.7,
+   "ff": {
+    "efg": 54.1,
+    "efgD": 51.6,
+    "tov": 18.0,
+    "tovD": 17.0,
+    "orb": 33.2,
+    "orbD": 31.5,
+    "ftr": 32,
+    "p3": 36.4
+   }
+  },
+  "2453": {
+   "name": "North Alabama",
+   "conf": "UAC",
+   "rank": 270,
+   "net": -9,
+   "adjoe": 105.8,
+   "adjoeRk": 220,
+   "adjde": 114.8,
+   "adjdeRk": 322,
+   "record": "6-6",
+   "adjt": 71.8,
+   "ff": {
+    "efg": 51.2,
+    "efgD": 52.7,
+    "tov": 17.0,
+    "tovD": 20.0,
+    "orb": 28.7,
+    "orbD": 30,
+    "ftr": 38.4,
+    "p3": 33
+   }
+  },
   "2217": {
    "name": "Fairfield",
    "conf": "Metro",
    "rank": 273,
    "net": -9.2,
-   "adjoe": 99.5,
-   "adjoeRk": 308,
+   "adjoe": 99.4,
+   "adjoeRk": 309,
    "adjde": 108.7,
    "adjdeRk": 190,
    "record": "8-4",
@@ -6009,28 +6009,6 @@
     "p3": 30.7
    }
   },
-  "2623": {
-   "name": "Missouri State",
-   "conf": "CUSA",
-   "rank": 275,
-   "net": -9.3,
-   "adjoe": 99.5,
-   "adjoeRk": 308,
-   "adjde": 108.8,
-   "adjdeRk": 194,
-   "record": "5-5",
-   "adjt": 60.9,
-   "ff": {
-    "efg": 51.6,
-    "efgD": 44.5,
-    "tov": 19.0,
-    "tovD": 17.0,
-    "orb": 30.8,
-    "orbD": 36.9,
-    "ftr": 33.1,
-    "p3": 34.1
-   }
-  },
   "2325": {
    "name": "La Salle",
    "conf": "A-10",
@@ -6053,13 +6031,35 @@
     "p3": 32.7
    }
   },
+  "2623": {
+   "name": "Missouri State",
+   "conf": "CUSA",
+   "rank": 275,
+   "net": -9.3,
+   "adjoe": 99.5,
+   "adjoeRk": 308,
+   "adjde": 108.8,
+   "adjdeRk": 194,
+   "record": "5-5",
+   "adjt": 60.9,
+   "ff": {
+    "efg": 51.6,
+    "efgD": 44.5,
+    "tov": 19.0,
+    "tovD": 17.0,
+    "orb": 30.8,
+    "orbD": 36.9,
+    "ftr": 33.1,
+    "p3": 34.1
+   }
+  },
   "261": {
    "name": "Vermont",
    "conf": "Am. East",
    "rank": 277,
    "net": -9.4,
    "adjoe": 111.2,
-   "adjoeRk": 120,
+   "adjoeRk": 119,
    "adjde": 120.5,
    "adjdeRk": 359,
    "record": "4-10",
@@ -6141,6 +6141,28 @@
     "p3": 35.8
    }
   },
+  "282": {
+   "name": "Indiana State",
+   "conf": "MVC",
+   "rank": 281,
+   "net": -9.6,
+   "adjoe": 99.7,
+   "adjoeRk": 306,
+   "adjde": 109.3,
+   "adjdeRk": 206,
+   "record": "5-7",
+   "adjt": 68,
+   "ff": {
+    "efg": 52,
+    "efgD": 49.2,
+    "tov": 17.0,
+    "tovD": 22.0,
+    "orb": 30.7,
+    "orbD": 28.8,
+    "ftr": 31.9,
+    "p3": 33.3
+   }
+  },
   "2565": {
    "name": "SIU Edwardsville",
    "conf": "OVC",
@@ -6163,35 +6185,13 @@
     "p3": 31.6
    }
   },
-  "282": {
-   "name": "Indiana State",
-   "conf": "MVC",
-   "rank": 281,
-   "net": -9.6,
-   "adjoe": 99.7,
-   "adjoeRk": 305,
-   "adjde": 109.3,
-   "adjdeRk": 207,
-   "record": "5-7",
-   "adjt": 68,
-   "ff": {
-    "efg": 52,
-    "efgD": 49.2,
-    "tov": 17.0,
-    "tovD": 22.0,
-    "orb": 30.7,
-    "orbD": 28.8,
-    "ftr": 31.9,
-    "p3": 33.3
-   }
-  },
   "2437": {
    "name": "Omaha",
    "conf": "Summit",
    "rank": 281,
    "net": -9.6,
    "adjoe": 101.6,
-   "adjoeRk": 287,
+   "adjoeRk": 288,
    "adjde": 111.2,
    "adjdeRk": 245,
    "record": "6-7",
@@ -6255,7 +6255,7 @@
    "name": "Winthrop",
    "conf": "Big South",
    "rank": 286,
-   "net": -9.9,
+   "net": -9.8,
    "adjoe": 109.4,
    "adjoeRk": 149,
    "adjde": 119.2,
@@ -6279,7 +6279,7 @@
    "rank": 287,
    "net": -10,
    "adjoe": 96,
-   "adjoeRk": 340,
+   "adjoeRk": 339,
    "adjde": 106,
    "adjdeRk": 128,
    "record": "3-8",
@@ -6300,8 +6300,8 @@
    "conf": "Am. East",
    "rank": 288,
    "net": -10.2,
-   "adjoe": 97.9,
-   "adjoeRk": 324,
+   "adjoe": 97.8,
+   "adjoeRk": 325,
    "adjde": 108,
    "adjdeRk": 173,
    "record": "5-8",
@@ -6339,28 +6339,6 @@
     "p3": 32
    }
   },
-  "2010": {
-   "name": "Alabama A&M",
-   "conf": "SWAC",
-   "rank": 290,
-   "net": -10.7,
-   "adjoe": 102.5,
-   "adjoeRk": 272,
-   "adjde": 113.2,
-   "adjdeRk": 288,
-   "record": "6-5",
-   "adjt": 69.6,
-   "ff": {
-    "efg": 52.6,
-    "efgD": 47.1,
-    "tov": 20.0,
-    "tovD": 20.0,
-    "orb": 29.6,
-    "orbD": 31.7,
-    "ftr": 40.4,
-    "p3": 36.9
-   }
-  },
   "88": {
    "name": "Southern Indiana",
    "conf": "OVC",
@@ -6381,6 +6359,28 @@
     "orbD": 31.3,
     "ftr": 37.1,
     "p3": 31.3
+   }
+  },
+  "2010": {
+   "name": "Alabama A&M",
+   "conf": "SWAC",
+   "rank": 290,
+   "net": -10.7,
+   "adjoe": 102.5,
+   "adjoeRk": 272,
+   "adjde": 113.2,
+   "adjdeRk": 288,
+   "record": "6-5",
+   "adjt": 69.6,
+   "ff": {
+    "efg": 52.6,
+    "efgD": 47.1,
+    "tov": 20.0,
+    "tovD": 20.0,
+    "orb": 29.6,
+    "orbD": 31.7,
+    "ftr": 40.4,
+    "p3": 36.9
    }
   },
   "2504": {
@@ -6405,37 +6405,15 @@
     "p3": 33
    }
   },
-  "2449": {
-   "name": "North Dakota State",
-   "conf": "Summit",
-   "rank": 293,
-   "net": -10.9,
-   "adjoe": 111.2,
-   "adjoeRk": 120,
-   "adjde": 122.1,
-   "adjdeRk": 364,
-   "record": "4-11",
-   "adjt": 68.2,
-   "ff": {
-    "efg": 50.9,
-    "efgD": 59.7,
-    "tov": 17.0,
-    "tovD": 17.0,
-    "orb": 36.8,
-    "orbD": 27.5,
-    "ftr": 35.2,
-    "p3": 34.1
-   }
-  },
   "2005": {
    "name": "Air Force",
    "conf": "Mountain West",
-   "rank": 294,
-   "net": -11,
-   "adjoe": 105.8,
-   "adjoeRk": 218,
+   "rank": 292,
+   "net": -10.8,
+   "adjoe": 106,
+   "adjoeRk": 214,
    "adjde": 116.8,
-   "adjdeRk": 343,
+   "adjdeRk": 344,
    "record": "6-5",
    "adjt": 75.7,
    "ff": {
@@ -6453,9 +6431,9 @@
    "name": "Brown",
    "conf": "Ivy",
    "rank": 294,
-   "net": -11,
+   "net": -10.9,
    "adjoe": 99.8,
-   "adjoeRk": 304,
+   "adjoeRk": 305,
    "adjde": 110.7,
    "adjdeRk": 234,
    "record": "5-8",
@@ -6471,15 +6449,37 @@
     "p3": 33
    }
   },
+  "2449": {
+   "name": "North Dakota State",
+   "conf": "Summit",
+   "rank": 294,
+   "net": -10.9,
+   "adjoe": 111.2,
+   "adjoeRk": 119,
+   "adjde": 122,
+   "adjdeRk": 364,
+   "record": "4-11",
+   "adjt": 68.2,
+   "ff": {
+    "efg": 50.9,
+    "efgD": 59.7,
+    "tov": 17.0,
+    "tovD": 17.0,
+    "orb": 36.8,
+    "orbD": 27.5,
+    "ftr": 35.2,
+    "p3": 34.1
+   }
+  },
   "112358": {
    "name": "Long Island University",
    "conf": "NEC",
    "rank": 296,
-   "net": -11.1,
+   "net": -11.3,
    "adjoe": 97.8,
-   "adjoeRk": 326,
-   "adjde": 108.9,
-   "adjdeRk": 196,
+   "adjoeRk": 325,
+   "adjde": 109.1,
+   "adjdeRk": 201,
    "record": "2-11",
    "adjt": 69.8,
    "ff": {
@@ -6501,7 +6501,7 @@
    "adjoe": 97.6,
    "adjoeRk": 327,
    "adjde": 109,
-   "adjdeRk": 199,
+   "adjdeRk": 198,
    "record": "2-7",
    "adjt": 76.4,
    "ff": {
@@ -6537,6 +6537,28 @@
     "p3": 36.8
    }
   },
+  "284": {
+   "name": "Stonehill",
+   "conf": "NEC",
+   "rank": 299,
+   "net": -11.7,
+   "adjoe": 98.6,
+   "adjoeRk": 317,
+   "adjde": 110.3,
+   "adjdeRk": 226,
+   "record": "6-6",
+   "adjt": 69.5,
+   "ff": {
+    "efg": 48.2,
+    "efgD": 47.6,
+    "tov": 18.0,
+    "tovD": 19.0,
+    "orb": 32.2,
+    "orbD": 31.1,
+    "ftr": 34,
+    "p3": 33.9
+   }
+  },
   "28": {
    "name": "UC San Diego",
    "conf": "Big West",
@@ -6557,28 +6579,6 @@
     "orbD": 31.4,
     "ftr": 32.6,
     "p3": 35.1
-   }
-  },
-  "284": {
-   "name": "Stonehill",
-   "conf": "NEC",
-   "rank": 299,
-   "net": -11.7,
-   "adjoe": 98.6,
-   "adjoeRk": 317,
-   "adjde": 110.3,
-   "adjdeRk": 227,
-   "record": "6-6",
-   "adjt": 69.5,
-   "ff": {
-    "efg": 48.2,
-    "efgD": 47.6,
-    "tov": 18.0,
-    "tovD": 19.0,
-    "orb": 32.2,
-    "orbD": 31.1,
-    "ftr": 34,
-    "p3": 33.9
    }
   },
   "2815": {
@@ -6630,8 +6630,8 @@
    "conf": "ASUN",
    "rank": 303,
    "net": -12.3,
-   "adjoe": 106,
-   "adjoeRk": 214,
+   "adjoe": 105.9,
+   "adjoeRk": 219,
    "adjde": 118.2,
    "adjdeRk": 352,
    "record": "3-9",
@@ -6721,7 +6721,7 @@
    "adjoe": 101.2,
    "adjoeRk": 291,
    "adjde": 114.1,
-   "adjdeRk": 306,
+   "adjdeRk": 307,
    "record": "6-6",
    "adjt": 71.7,
    "ff": {
@@ -6735,10 +6735,32 @@
     "p3": 37.7
    }
   },
+  "2856": {
+   "name": "California Baptist",
+   "conf": "Big West",
+   "rank": 309,
+   "net": -13.1,
+   "adjoe": 101.8,
+   "adjoeRk": 285,
+   "adjde": 114.9,
+   "adjdeRk": 325,
+   "record": "5-6",
+   "adjt": 66.7,
+   "ff": {
+    "efg": 47.1,
+    "efgD": 53.7,
+    "tov": 17.0,
+    "tovD": 16.0,
+    "orb": 29.7,
+    "orbD": 28.8,
+    "ftr": 38.6,
+    "p3": 30.3
+   }
+  },
   "2569": {
    "name": "South Carolina State",
    "conf": "MEAC",
-   "rank": 309,
+   "rank": 310,
    "net": -13.2,
    "adjoe": 94.8,
    "adjoeRk": 344,
@@ -6757,35 +6779,35 @@
     "p3": 27.6
    }
   },
-  "2856": {
-   "name": "California Baptist",
-   "conf": "Big West",
-   "rank": 309,
+  "2636": {
+   "name": "UTSA",
+   "conf": "American",
+   "rank": 310,
    "net": -13.2,
-   "adjoe": 101.8,
-   "adjoeRk": 285,
-   "adjde": 115,
-   "adjdeRk": 326,
-   "record": "5-6",
-   "adjt": 66.7,
+   "adjoe": 102.6,
+   "adjoeRk": 269,
+   "adjde": 115.8,
+   "adjdeRk": 334,
+   "record": "5-7",
+   "adjt": 69.7,
    "ff": {
-    "efg": 47.1,
-    "efgD": 53.7,
+    "efg": 48.8,
+    "efgD": 53.3,
     "tov": 17.0,
-    "tovD": 16.0,
-    "orb": 29.7,
-    "orbD": 28.8,
-    "ftr": 38.6,
-    "p3": 30.3
+    "tovD": 20.0,
+    "orb": 36.5,
+    "orbD": 32.5,
+    "ftr": 23.7,
+    "p3": 29.7
    }
   },
   "2433": {
    "name": "UL Monroe",
    "conf": "Sun Belt",
-   "rank": 309,
+   "rank": 310,
    "net": -13.2,
    "adjoe": 100.5,
-   "adjoeRk": 297,
+   "adjoeRk": 298,
    "adjde": 113.7,
    "adjdeRk": 298,
    "record": "3-11",
@@ -6801,32 +6823,10 @@
     "p3": 33.8
    }
   },
-  "2636": {
-   "name": "UTSA",
-   "conf": "American",
-   "rank": 312,
-   "net": -13.3,
-   "adjoe": 102.6,
-   "adjoeRk": 269,
-   "adjde": 115.9,
-   "adjdeRk": 336,
-   "record": "5-7",
-   "adjt": 69.7,
-   "ff": {
-    "efg": 48.8,
-    "efgD": 53.3,
-    "tov": 17.0,
-    "tovD": 20.0,
-    "orb": 36.5,
-    "orbD": 32.5,
-    "ftr": 23.7,
-    "p3": 29.7
-   }
-  },
   "2612": {
    "name": "Saint Peter's",
    "conf": "Metro",
-   "rank": 312,
+   "rank": 313,
    "net": -13.3,
    "adjoe": 94.4,
    "adjoeRk": 348,
@@ -6845,32 +6845,32 @@
     "p3": 26.5
    }
   },
-  "2697": {
-   "name": "West Florida",
-   "conf": "ASUN",
+  "2698": {
+   "name": "West Georgia",
+   "conf": "UAC",
    "rank": 314,
-   "net": -13.4,
-   "adjoe": 103.2,
-   "adjoeRk": 257,
-   "adjde": 116.7,
-   "adjdeRk": 342,
-   "record": "4-9",
-   "adjt": 68.6,
+   "net": -13.5,
+   "adjoe": 99.9,
+   "adjoeRk": 303,
+   "adjde": 113.5,
+   "adjdeRk": 293,
+   "record": "4-8",
+   "adjt": 74.4,
    "ff": {
-    "efg": 52.6,
-    "efgD": 51.8,
-    "tov": 17.0,
-    "tovD": 25.0,
-    "orb": 38.3,
-    "orbD": 32.3,
-    "ftr": 39.2,
-    "p3": 36.5
+    "efg": 45.1,
+    "efgD": 51.4,
+    "tov": 21.0,
+    "tovD": 17.0,
+    "orb": 42.5,
+    "orbD": 27.6,
+    "ftr": 29.8,
+    "p3": 29.9
    }
   },
   "2330": {
    "name": "Le Moyne",
    "conf": "NEC",
-   "rank": 315,
+   "rank": 314,
    "net": -13.5,
    "adjoe": 97.6,
    "adjoeRk": 327,
@@ -6889,10 +6889,32 @@
     "p3": 31.1
    }
   },
+  "2697": {
+   "name": "West Florida",
+   "conf": "ASUN",
+   "rank": 314,
+   "net": -13.5,
+   "adjoe": 103.2,
+   "adjoeRk": 257,
+   "adjde": 116.7,
+   "adjdeRk": 342,
+   "record": "4-9",
+   "adjt": 68.6,
+   "ff": {
+    "efg": 52.6,
+    "efgD": 51.8,
+    "tov": 17.0,
+    "tovD": 25.0,
+    "orb": 38.3,
+    "orbD": 32.3,
+    "ftr": 39.2,
+    "p3": 36.5
+   }
+  },
   "2083": {
    "name": "Bucknell",
    "conf": "Patriot",
-   "rank": 316,
+   "rank": 317,
    "net": -13.6,
    "adjoe": 99,
    "adjoeRk": 314,
@@ -6911,10 +6933,32 @@
     "p3": 30.5
    }
   },
+  "2473": {
+   "name": "Oakland",
+   "conf": "Horizon",
+   "rank": 317,
+   "net": -13.6,
+   "adjoe": 106.8,
+   "adjoeRk": 195,
+   "adjde": 120.5,
+   "adjdeRk": 359,
+   "record": "1-12",
+   "adjt": 67.7,
+   "ff": {
+    "efg": 47.5,
+    "efgD": 61.2,
+    "tov": 19.0,
+    "tovD": 15.0,
+    "orb": 39,
+    "orbD": 30.8,
+    "ftr": 34.2,
+    "p3": 30.7
+   }
+  },
   "349": {
    "name": "Army",
    "conf": "Patriot",
-   "rank": 316,
+   "rank": 317,
    "net": -13.6,
    "adjoe": 100.3,
    "adjoeRk": 300,
@@ -6936,12 +6980,12 @@
   "94": {
    "name": "Northern Kentucky",
    "conf": "Horizon",
-   "rank": 316,
+   "rank": 317,
    "net": -13.6,
-   "adjoe": 98.1,
-   "adjoeRk": 320,
+   "adjoe": 98,
+   "adjoeRk": 321,
    "adjde": 111.7,
-   "adjdeRk": 255,
+   "adjdeRk": 254,
    "record": "7-6",
    "adjt": 72.5,
    "ff": {
@@ -6955,35 +6999,13 @@
     "p3": 29.2
    }
   },
-  "2473": {
-   "name": "Oakland",
-   "conf": "Horizon",
-   "rank": 316,
-   "net": -13.6,
-   "adjoe": 106.8,
-   "adjoeRk": 195,
-   "adjde": 120.5,
-   "adjdeRk": 359,
-   "record": "1-12",
-   "adjt": 67.7,
-   "ff": {
-    "efg": 47.5,
-    "efgD": 61.2,
-    "tov": 19.0,
-    "tovD": 15.0,
-    "orb": 39,
-    "orbD": 30.8,
-    "ftr": 34.2,
-    "p3": 30.7
-   }
-  },
   "2582": {
    "name": "Southern",
    "conf": "SWAC",
-   "rank": 320,
+   "rank": 321,
    "net": -13.7,
    "adjoe": 101.6,
-   "adjoeRk": 287,
+   "adjoeRk": 288,
    "adjde": 115.3,
    "adjdeRk": 329,
    "record": "2-9",
@@ -6999,32 +7021,10 @@
     "p3": 35.4
    }
   },
-  "2698": {
-   "name": "West Georgia",
-   "conf": "UAC",
-   "rank": 321,
-   "net": -13.8,
-   "adjoe": 99.7,
-   "adjoeRk": 305,
-   "adjde": 113.5,
-   "adjdeRk": 293,
-   "record": "4-8",
-   "adjt": 74.4,
-   "ff": {
-    "efg": 45.1,
-    "efgD": 51.4,
-    "tov": 21.0,
-    "tovD": 17.0,
-    "orb": 42.5,
-    "orbD": 27.6,
-    "ftr": 29.8,
-    "p3": 29.9
-   }
-  },
   "2130": {
    "name": "Chicago State",
    "conf": "NEC",
-   "rank": 321,
+   "rank": 322,
    "net": -13.8,
    "adjoe": 101.8,
    "adjoeRk": 285,
@@ -7073,7 +7073,7 @@
    "adjoe": 97.6,
    "adjoeRk": 327,
    "adjde": 111.7,
-   "adjdeRk": 255,
+   "adjdeRk": 254,
    "record": "7-8",
    "adjt": 66,
    "ff": {
@@ -7197,28 +7197,6 @@
     "p3": 30
    }
   },
-  "2710": {
-   "name": "Western Illinois",
-   "conf": "OVC",
-   "rank": 330,
-   "net": -14.6,
-   "adjoe": 97.5,
-   "adjoeRk": 330,
-   "adjde": 112.1,
-   "adjdeRk": 268,
-   "record": "3-11",
-   "adjt": 66.4,
-   "ff": {
-    "efg": 45.6,
-    "efgD": 52.4,
-    "tov": 19.0,
-    "tovD": 18.0,
-    "orb": 33.9,
-    "orbD": 27.8,
-    "ftr": 40.1,
-    "p3": 28.4
-   }
-  },
   "71": {
    "name": "Bradley",
    "conf": "MVC",
@@ -7241,6 +7219,28 @@
     "p3": 30.3
    }
   },
+  "2710": {
+   "name": "Western Illinois",
+   "conf": "OVC",
+   "rank": 330,
+   "net": -14.6,
+   "adjoe": 97.5,
+   "adjoeRk": 330,
+   "adjde": 112.1,
+   "adjdeRk": 269,
+   "record": "3-11",
+   "adjt": 66.4,
+   "ff": {
+    "efg": 45.6,
+    "efgD": 52.4,
+    "tov": 19.0,
+    "tovD": 18.0,
+    "orb": 33.9,
+    "orbD": 27.8,
+    "ftr": 40.1,
+    "p3": 28.4
+   }
+  },
   "311": {
    "name": "Maine",
    "conf": "Am. East",
@@ -7248,8 +7248,8 @@
    "net": -14.6,
    "adjoe": 94.8,
    "adjoeRk": 344,
-   "adjde": 109.4,
-   "adjdeRk": 210,
+   "adjde": 109.3,
+   "adjdeRk": 206,
    "record": "5-9",
    "adjt": 68.8,
    "ff": {
@@ -7285,28 +7285,6 @@
     "p3": 34
    }
   },
-  "2870": {
-   "name": "Purdue Fort Wayne",
-   "conf": "Horizon",
-   "rank": 334,
-   "net": -15,
-   "adjoe": 102.5,
-   "adjoeRk": 272,
-   "adjde": 117.5,
-   "adjdeRk": 348,
-   "record": "6-6",
-   "adjt": 67.1,
-   "ff": {
-    "efg": 55.3,
-    "efgD": 53.9,
-    "tov": 19.0,
-    "tovD": 20.0,
-    "orb": 29.8,
-    "orbD": 32.7,
-    "ftr": 28,
-    "p3": 37
-   }
-  },
   "2523": {
    "name": "Robert Morris",
    "conf": "Horizon",
@@ -7332,8 +7310,8 @@
   "2413": {
    "name": "Morehead State",
    "conf": "OVC",
-   "rank": 336,
-   "net": -15.2,
+   "rank": 335,
+   "net": -15.1,
    "adjoe": 102.3,
    "adjoeRk": 276,
    "adjde": 117.5,
@@ -7351,10 +7329,32 @@
     "p3": 33.2
    }
   },
+  "2870": {
+   "name": "Purdue Fort Wayne",
+   "conf": "Horizon",
+   "rank": 335,
+   "net": -15.1,
+   "adjoe": 102.5,
+   "adjoeRk": 272,
+   "adjde": 117.5,
+   "adjdeRk": 348,
+   "record": "6-6",
+   "adjt": 67.1,
+   "ff": {
+    "efg": 55.3,
+    "efgD": 53.9,
+    "tov": 19.0,
+    "tovD": 20.0,
+    "orb": 29.8,
+    "orbD": 32.7,
+    "ftr": 28,
+    "p3": 37
+   }
+  },
   "2378": {
    "name": "UMBC",
    "conf": "Am. East",
-   "rank": 336,
+   "rank": 337,
    "net": -15.2,
    "adjoe": 92.4,
    "adjoeRk": 361,
@@ -7376,7 +7376,7 @@
   "2261": {
    "name": "Hampton",
    "conf": "CAA",
-   "rank": 336,
+   "rank": 337,
    "net": -15.2,
    "adjoe": 96.2,
    "adjoeRk": 338,
@@ -7403,7 +7403,7 @@
    "adjoe": 96.4,
    "adjoeRk": 335,
    "adjde": 112,
-   "adjdeRk": 264,
+   "adjdeRk": 265,
    "record": "1-11",
    "adjt": 68.9,
    "ff": {
@@ -7444,7 +7444,7 @@
    "conf": "Big South",
    "rank": 341,
    "net": -15.8,
-   "adjoe": 96.1,
+   "adjoe": 96,
    "adjoeRk": 339,
    "adjde": 111.9,
    "adjdeRk": 260,
@@ -7491,7 +7491,7 @@
    "adjoe": 95.9,
    "adjoeRk": 341,
    "adjde": 112.2,
-   "adjdeRk": 272,
+   "adjdeRk": 273,
    "record": "2-9",
    "adjt": 71.6,
    "ff": {
@@ -7513,7 +7513,7 @@
    "adjoe": 95.5,
    "adjoeRk": 342,
    "adjde": 112,
-   "adjdeRk": 264,
+   "adjdeRk": 265,
    "record": "3-11",
    "adjt": 69.5,
    "ff": {
@@ -7527,35 +7527,13 @@
     "p3": 34.2
    }
   },
-  "2400": {
-   "name": "Mississippi Valley State",
-   "conf": "SWAC",
-   "rank": 344,
-   "net": -16.5,
-   "adjoe": 98,
-   "adjoeRk": 322,
-   "adjde": 114.5,
-   "adjdeRk": 315,
-   "record": "0-10",
-   "adjt": 68.1,
-   "ff": {
-    "efg": 43.3,
-    "efgD": 61.6,
-    "tov": 19.0,
-    "tovD": 19.0,
-    "orb": 34.8,
-    "orbD": 31.1,
-    "ftr": 29.9,
-    "p3": 31.1
-   }
-  },
   "2241": {
    "name": "Gardner-Webb",
    "conf": "Big South",
    "rank": 344,
    "net": -16.5,
    "adjoe": 100.5,
-   "adjoeRk": 297,
+   "adjoeRk": 298,
    "adjde": 117,
    "adjdeRk": 346,
    "record": "3-9",
@@ -7569,6 +7547,28 @@
     "orbD": 26,
     "ftr": 39.9,
     "p3": 31.5
+   }
+  },
+  "2400": {
+   "name": "Mississippi Valley State",
+   "conf": "SWAC",
+   "rank": 344,
+   "net": -16.5,
+   "adjoe": 98,
+   "adjoeRk": 321,
+   "adjde": 114.5,
+   "adjdeRk": 315,
+   "record": "0-10",
+   "adjt": 68.1,
+   "ff": {
+    "efg": 43.3,
+    "efgD": 61.6,
+    "tov": 19.0,
+    "tovD": 19.0,
+    "orb": 34.8,
+    "orbD": 31.1,
+    "ftr": 29.9,
+    "p3": 31.1
    }
   },
   "2447": {
@@ -7600,8 +7600,8 @@
    "net": -17.2,
    "adjoe": 96.5,
    "adjoeRk": 334,
-   "adjde": 113.8,
-   "adjdeRk": 300,
+   "adjde": 113.7,
+   "adjdeRk": 298,
    "record": "4-8",
    "adjt": 67,
    "ff": {
@@ -7666,8 +7666,8 @@
    "net": -18.8,
    "adjoe": 97.9,
    "adjoeRk": 324,
-   "adjde": 116.8,
-   "adjdeRk": 343,
+   "adjde": 116.7,
+   "adjdeRk": 342,
    "record": "4-11",
    "adjt": 68.4,
    "ff": {
@@ -7703,32 +7703,10 @@
     "p3": 25.8
    }
   },
-  "2352": {
-   "name": "Loyola Maryland",
-   "conf": "Patriot",
-   "rank": 353,
-   "net": -19.6,
-   "adjoe": 93.6,
-   "adjoeRk": 353,
-   "adjde": 113.3,
-   "adjdeRk": 290,
-   "record": "4-7",
-   "adjt": 66.5,
-   "ff": {
-    "efg": 46,
-    "efgD": 50.9,
-    "tov": 19.0,
-    "tovD": 14.0,
-    "orb": 31.8,
-    "orbD": 28.5,
-    "ftr": 18,
-    "p3": 31.4
-   }
-  },
   "107": {
    "name": "Holy Cross",
    "conf": "Patriot",
-   "rank": 354,
+   "rank": 353,
    "net": -19.7,
    "adjoe": 92.6,
    "adjoeRk": 357,
@@ -7747,11 +7725,33 @@
     "p3": 31.8
    }
   },
+  "2352": {
+   "name": "Loyola Maryland",
+   "conf": "Patriot",
+   "rank": 353,
+   "net": -19.7,
+   "adjoe": 93.6,
+   "adjoeRk": 353,
+   "adjde": 113.3,
+   "adjdeRk": 290,
+   "record": "4-7",
+   "adjt": 66.5,
+   "ff": {
+    "efg": 46,
+    "efgD": 50.9,
+    "tov": 19.0,
+    "tovD": 14.0,
+    "orb": 31.8,
+    "orbD": 28.5,
+    "ftr": 18,
+    "p3": 31.4
+   }
+  },
   "2154": {
    "name": "Coppin State",
    "conf": "MEAC",
-   "rank": 354,
-   "net": -19.7,
+   "rank": 355,
+   "net": -19.8,
    "adjoe": 93,
    "adjoeRk": 354,
    "adjde": 112.8,
@@ -7776,8 +7776,8 @@
    "net": -20.2,
    "adjoe": 99.1,
    "adjoeRk": 311,
-   "adjde": 119.3,
-   "adjdeRk": 355,
+   "adjde": 119.2,
+   "adjdeRk": 354,
    "record": "3-10",
    "adjt": 65.8,
    "ff": {
@@ -7796,8 +7796,8 @@
    "conf": "Metro",
    "rank": 357,
    "net": -21.8,
-   "adjoe": 99,
-   "adjoeRk": 314,
+   "adjoe": 98.9,
+   "adjoeRk": 315,
    "adjde": 120.7,
    "adjdeRk": 361,
    "record": "3-10",
@@ -7843,7 +7843,7 @@
    "adjoe": 96.7,
    "adjoeRk": 332,
    "adjde": 119.3,
-   "adjdeRk": 355,
+   "adjdeRk": 356,
    "record": "2-8",
    "adjt": 70.3,
    "ff": {
@@ -7884,8 +7884,8 @@
    "conf": "MEAC",
    "rank": 361,
    "net": -25.7,
-   "adjoe": 87.9,
-   "adjoeRk": 363,
+   "adjoe": 87.8,
+   "adjoeRk": 364,
    "adjde": 113.6,
    "adjdeRk": 295,
    "record": "2-13",
