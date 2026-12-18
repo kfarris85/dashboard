@@ -218,7 +218,7 @@
 "win": 52,
 "conf": "Toss-up",
 "best": false,
-"vegas": 49,
+"vegas": 48,
 "line": "NSH -1.5",
 "spreadPick": "NYR +1.5",
 "cover": 71,
@@ -241,7 +241,7 @@
 "win": 55,
 "conf": "Lean",
 "best": false,
-"vegas": 60,
+"vegas": 57,
 "line": "PHI -1.5",
 "spreadPick": "DET +1.5",
 "cover": 66,
@@ -356,7 +356,7 @@
 "win": 65,
 "conf": "Strong",
 "best": true,
-"vegas": 62,
+"vegas": 61,
 "line": "VGK -1.5",
 "spreadPick": "NYI +1.5",
 "cover": 57,
@@ -371,5 +371,5 @@
 "why": "power #5 vs #26; model goals 2.8–3.6; home ice"
 }
 ],
-"updated": "2026-12-18T13:47:30-06:00"
+"updated": "2026-12-18T16:17:36-06:00"
 }
