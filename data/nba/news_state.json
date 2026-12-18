@@ -1,11 +1,6 @@
 {
  "date": "2026-12-17",
  "seen": {
-  "ATL|Mouhamed Gueye": "Out",
-  "ATL|CJ McCollum": "Out",
-  "ATL|Jalen Johnson": "Out",
-  "ATL|Asa Newell": "Out",
-  "ATL|Henri Veesaar": "Out",
   "DAL|Tobi Lawal": "Out",
   "DAL|Sergio de Larrea": "Out",
   "DAL|Jett Howard": "Out",
@@ -13,10 +8,6 @@
   "DAL|P.J. Washington": "Out",
   "DAL|Dereck Lively II": "Out",
   "DAL|Tarik Biberovic": "Out",
-  "DEN|Rui Hachimura": "Out",
-  "DEN|Derrick Jones Jr.": "Out",
-  "DEN|Kris Dunn": "Out",
-  "DEN|Spencer Jones": "Out",
   "IND|Johnny Furphy": "Out",
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
@@ -27,7 +18,16 @@
   "POR|Yang Hansen": "Out",
   "POR|Damian Lillard": "Out",
   "POR|Vit Krejci": "Out",
-  "POR|Shaedon Sharpe": "Out"
+  "POR|Shaedon Sharpe": "Out",
+  "ATL|Mouhamed Gueye": "Out",
+  "ATL|CJ McCollum": "Out",
+  "ATL|Jalen Johnson": "Out",
+  "ATL|Asa Newell": "Out",
+  "ATL|Henri Veesaar": "Out",
+  "DEN|Rui Hachimura": "Out",
+  "DEN|Derrick Jones Jr.": "Out",
+  "DEN|Kris Dunn": "Out",
+  "DEN|Spencer Jones": "Out"
  },
  "tid": {
   "ATL|Mouhamed Gueye": "1",
@@ -150,16 +150,19 @@
   "LAL|Luka Doncic": "13",
   "MIN|Jonathan Kuminga": "16"
  },
- "last_trigger": 1797550460,
+ "last_trigger": 1797552259,
  "triggers": [
   {
    "at": "17:34",
    "why": [
     "PHI Jaylen Brown (31 mpg): Out -> off the list"
    ]
+  },
+  {
+   "at": "18:04",
+   "why": [
+    "PHI Dean Wade (26 mpg): Out -> off the list"
+   ]
   }
- ],
- "pending": [
-  "PHI Dean Wade (26 mpg): Out -> off the list"
  ]
 }
