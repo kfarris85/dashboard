@@ -156,18 +156,22 @@
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
-  "TOR|Jamal Shead": "28"
+  "TOR|Jamal Shead": "28",
+  "WSH|Tre Johnson": "27"
  },
- "last_trigger": 1797716968,
+ "last_trigger": 1797718759,
  "triggers": [
   {
    "at": "15:49",
    "why": [
     "POR Jrue Holiday (30 mpg): Out -> off the list"
    ]
+  },
+  {
+   "at": "16:19",
+   "why": [
+    "CHA Brandon Miller (31 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "CHA Brandon Miller (31 mpg): Day-To-Day -> off the list"
  ]
 }
