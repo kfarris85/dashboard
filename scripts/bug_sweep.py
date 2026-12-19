@@ -36,6 +36,10 @@ def espn(route):
     route.fulfill(status=st, body=body, headers={"access-control-allow-origin": "*", "content-type": "application/json"})
 
 
+def ntfy(route):   # never post to the live Multiview topic from a test browser (it would replace the widget's game list)
+    route.fulfill(status=200, body="{}", headers={"access-control-allow-origin": "*", "content-type": "application/json"})
+
+
 IGNORE = ("favicon", "net::ERR_ABORTED", "Failed to load resource: net::ERR_FAILED",
           "the server responded with a status of 404")   # the matching 404 is reported (or allowed) by the response check
 # Files the site asks for before their job has written them: tomorrow's night-before college hoops file (5:41 PM CT)
@@ -50,6 +54,7 @@ def wire(pg):
     pg.on("response", lambda r: r.url.startswith(ORIGIN) and r.status >= 400 and not OPTIONAL.search(r.url) and note("missing", f"{r.status} {r.url.replace(ORIGIN, '')[:120]}"))
     pg.route("https://site.api.espn.com/**", espn)
     pg.route("https://sports.core.api.espn.com/**", espn)
+    pg.route("https://ntfy.sh/**", ntfy)
 
 
 def wide(pg):

@@ -35,6 +35,10 @@ def espn(route):
     route.fulfill(status=st, body=body, headers={"access-control-allow-origin": "*", "content-type": "application/json"})
 
 
+def ntfy(route):   # never post to the live Multiview topic from a test browser (it would replace the widget's game list)
+    route.fulfill(status=200, body="{}", headers={"access-control-allow-origin": "*", "content-type": "application/json"})
+
+
 def age_h(iso):
     try:
         t = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
@@ -173,6 +177,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     pg.route("https://site.api.espn.com/**", espn)
     pg.route("https://sports.core.api.espn.com/**", espn)
+    pg.route("https://ntfy.sh/**", ntfy)
     pg.goto(GC + ("&" if "?" in GC else "?") + "t=" + str(int(time.time())))
     # Dec 13 2026: the new design (html.nx) builds Home in #nxh with <section>s; the classic one uses .hm-sports/.hm-sec.
     pg.wait_for_selector("#nxh section, .hm-sports", timeout=60000)
