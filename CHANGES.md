@@ -2,7 +2,7 @@
 
 - Kyle asked to remove the **Parlay builder**, **My bets** and the **heat map** (the red-to-green Today tile grid on Home).
 - Gone with them: the "+ Log bet" buttons and the bet sheet on game cards, the ⋯ menu's "Log a bet", the props page's "+ Parlay" button, the hidden play-money slip (SLIP_OFF code), and the classic Home (`renderHomeClassic`; the classic design was already retired).
-- A reachability pass deleted every function nothing could reach any more: 103 declarations, about 1,100 lines of app.js (5,770 → 4,650) and 107 CSS rules. Some of it was already dead before today (old model-line chips, an injury alert row, Fox stats block, the old Home spotlight).
+- A reachability pass deleted every function nothing could reach any more: 103 declarations, about 1,050 lines of app.js (6,700 → 5,655) and 107 CSS rules. Some of it was already dead before today (old model-line chips, an injury alert row, Fox stats block, the old Home spotlight).
 - The ⋯ menu on cards now holds Multiview and Follow team. Home keeps My Multiview, Today's plays, line moves, prop streaks and saved props.
 - Saved bets and parlays stay in each phone's storage (mgc_bets, mgc_parlay) but nothing reads them now.
 - Streak Board: its "+ Parlay" and "Log a bet" buttons (which fed these two pages) are removed; its own Tools calculators stay. sw cache sb-v111111111111131.
