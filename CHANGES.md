@@ -1,3 +1,12 @@
+# Weak signal and push grades (Dec 19, 2026, night)
+
+- Kyle: nothing loading on the dashboard and War Room. Both sites and ESPN were up; his connection was the likely cause. But the apps only used their saved copies when a request failed, not when it stalled, so a stalled signal left a blank page.
+- **Fixed (sw.js):** a stalled page or data file gives way to the saved copy after 4 s (0.5 s for the rest of the page once the page itself has stalled). The network copy still lands and is kept. A file asked for with ?v= only falls back to that same version.
+- **Fixed (sw.js):** each release deleted every saved copy on kfarris85.github.io, including War Room's and the saved scores (gc-sb-backup). Now only old gc-v* shells go, and the last data files carry over to the new one. The versioned app.css / app.js are saved at install. loadData() gives up on a stalled file after 20 s.
+- **Fixed (app.js getJSON):** if ESPN is slow, the saved scores show after 4 s and the live ones replace them when they land (was 12 s of nothing).
+- **Fixed:** Home, Today's plays graded every finished pick "push" (it looked for W/L; grade() says win/loss), and never graded total leans.
+- Build 2026-12-19-sl1, sw cache gc-v1204.
+
 # Bug check (Dec 19, 2026, evening)
 
 - All workflows green today; Page Test and Bug Sweep pass; War Room link loads.

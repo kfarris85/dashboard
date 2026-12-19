@@ -88,7 +88,7 @@ async function sbLoad(key){ try{ if(!('caches' in window)) return null; const c=
    keeps trying on its own (8 s, 15 s, then every 30 s, plus right away when the phone wakes or its signal returns), and the
    message says what actually happened: offline, one sport's scores, or ESPN as a whole. Failures are tracked per feed, so one
    feed loading no longer hides that another is still on its saved copy. */
-const SB={fail:new Map(),okAt:0,n:0,t:null};
+const SB={fail:new Map(),got:new Map(),okAt:0,n:0,t:null};
 const sbLabel=key=>{ const m=/\/sports\/([a-z]+\/[a-z0-9.-]+)\/scoreboard/i.exec(key), k=m&&Object.keys(LEAGUES).find(x=>LEAGUES[x].path===m[1]); return k?LEAGUES[k].label:m&&/pga/.test(m[1])?'PGA Tour':m&&/ufc/.test(m[1])?'UFC':''; };
 async function getOnce(url,ms){ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),ms);
   // Never serve a cached copy: live scores must be fresh on every poll (phones cache aggressively)
@@ -98,12 +98,21 @@ async function getOnce(url,ms){ const ctl=new AbortController(); const t=setTime
 async function getJSON(url,ms=12000){
   if(!isSB(url)) return getOnce(url,ms);
   const load=async()=>{ const j=await getOnce(url,ms); if(!Array.isArray(j&&j.events)) throw new Error('ESPN scoreboard came back without games'); return j; };
-  try{ let j; try{ j=await load(); }catch(e){ if(e.name==='AbortError'||(e.http&&e.http<500&&e.http!==429)) throw e; await new Promise(r=>setTimeout(r,1200)); j=await load(); }
-    sbSave(url,j); SB.okAt=Date.now(); if(SB.fail.delete(url)&&!SB.fail.size) SB.n=0; sbBanner(); return j; }
-  catch(err){ const o=await sbLoad(url); if(!o) throw err;
-    if(!document.hidden){ SB.fail.set(url,{t:o.t,at:Date.now(),why:err.message}); sbBanner(); sbAgain(); }   // a page in the background loses its requests; that says nothing about ESPN
-    o.j.savedAt=o.t; return o.j; }
+  const got=SB.got.get(url); if(got){ SB.got.delete(url); if(Date.now()-got.at<15000) return got.j; }   // the slow answer that landed after its saved copy was shown
+  let early=false, done=false;
+  const live=(async()=>{ let j; try{ j=await load(); }catch(e){ if(e.name==='AbortError'||(e.http&&e.http<500&&e.http!==429)) throw e; await new Promise(r=>setTimeout(r,1200)); j=await load(); }
+    await sbSave(url,j); SB.okAt=Date.now(); if(SB.fail.delete(url)&&!SB.fail.size) SB.n=0; sbBanner();
+    if(early){ SB.got.set(url,{j,at:Date.now()}); sbRedraw(); }
+    return j; })();
+  live.then(()=>{ done=true; },()=>{ done=true; });
+  const miss=(o,why)=>{ if(!document.hidden){ SB.fail.set(url,{t:o.t,at:Date.now(),why}); sbBanner(); } o.j.savedAt=o.t; return o.j; };   // a page in the background loses its requests; that says nothing about ESPN
+  // Dec 19 2026: a stalled signal kept the page empty for 12 s. After 4 s the saved scores go up and the live ones replace them when they land.
+  const wait=new Promise(r=>setTimeout(r,4000)).then(()=>done?null:sbLoad(url)).then(o=>{ if(!o||done) return live; early=true; live.catch(()=>sbAgain()); return miss(o,'slow'); });
+  try{ return await Promise.race([live,wait]); }
+  catch(err){ const o=await sbLoad(url); if(!o) throw err; const j=miss(o,err.message); if(!document.hidden) sbAgain(); return j; }
 }
+let sbDraw=null;
+function sbRedraw(){ clearTimeout(sbDraw); sbDraw=setTimeout(()=>{ if(document.hidden) return; if(LEAGUES[S.league]){ if(!S.busy) loadBoard(); } else if(S.league==='home') loadHome(true); },300); }
 function sbAgain(){ if(SB.t) return; SB.t=setTimeout(()=>{ SB.t=null; sbRetry(); },[8000,15000][SB.n++]||30000); }
 function sbRetry(){ sbBanner(); if(document.hidden||!SB.fail.size) return; if(LEAGUES[S.league]){ if(S.busy) sbAgain(); else loadBoard(); } else if(S.league==='home') loadHome(true); }
 window.addEventListener('online',()=>{ if(SB.fail.size){ SB.n=0; sbRetry(); } });
@@ -116,6 +125,7 @@ function sbBanner(){ try{ for(const [k,f] of SB.fail) if(Date.now()-f.at>18e4) S
   const names=[...new Set(F.map(([k])=>sbLabel(k)).filter(Boolean))], list=names.length>2?names.length+' sports’':names.join(' and ');
   if(!el){ el=document.createElement('div'); el.id='sbBackup'; el.className='sb-backup'; el.setAttribute('role','status'); const main=document.querySelector('main')||document.body; main.insertBefore(el,main.firstChild); }
   const tx=navigator.onLine===false?`You’re offline. These scores were saved ${ago} ago and will refresh when your signal is back.`
+    :F.every(([,f])=>f.why==='slow')?`Slow signal. These scores were saved ${ago} ago; live ones are still loading.`
     :Date.now()-SB.okAt<6e4&&list?`${list} scores didn’t load just now, so you’re seeing the copy from ${ago} ago. Trying again.`
     :`Couldn’t reach ESPN just now, usually a weak signal. These scores were saved ${ago} ago. Trying again.`;
   if(el.textContent!==tx) el.textContent=tx; }catch(e){} }
@@ -2080,7 +2090,7 @@ function loadHistJson(){
 async function loadData(){
   // Dec 4 2026: remember which files failed so the board can say "couldn't load" instead of "not posted yet".
   S.dataFail=S.dataFail||new Set();
-  const get=u=>fetch(u,{cache:'no-cache'}) /* revalidate with ETag: only changed files re-download */.then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ S.dataFail.delete(u); return j; }).catch(e=>{ S.dataFail.add(u); console.warn('Could not load '+u,e); return null; });
+  const get=u=>fetch(u,{cache:'no-cache',signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}) /* a stalled file can't hold the page forever; revalidate with ETag: only changed files re-download */.then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ S.dataFail.delete(u); return j; }).catch(e=>{ S.dataFail.add(u); console.warn('Could not load '+u,e); return null; });
   const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh,ln,ij,ps,ev]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json'),
     get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json'),get('data/model_eval.json')]);   // Dec 12 2026: one batch (was two in a row)
   if(uh&&Array.isArray(uh.rows)){ S.ufcHist=uh; S.hRows=null; S._heatRows=null; }
@@ -3523,10 +3533,11 @@ function todaysPlays(todays){
     const r=g.state==='post'?grade(g,p):null;
     if(p.best&&p.value&&!bowlHold(g,lg,p)){ const ru=R[lg], al=p.value.kind==='alert', ol=al&&(loadSit(),S.sit)&&(S.sit.opener_live||[]).find(x=>x.id===p.value.rule);
       const rec=al?(ol?`line alert ${ol.w}–${ol.n-ol.w} ATS, +${ol.clv_avg} pts line value, testing`:'line alert, testing'):ru&&ru.ats?`rule ${ru.ats.w}–${ru.ats.l} ATS${ru.status==='testing'?', testing':''}`:'rule testing';
-      const res=r&&r.ats?`<span class="hm-tag ${r.ats==='W'?'good':r.ats==='L'?'bad':''}">${r.ats==='W'?'✓ covered':r.ats==='L'?'✗':'push'}</span>`:'';
+      const res=r&&r.ats?`<span class="hm-tag ${r.ats==='win'?'good':r.ats==='loss'?'bad':''}">${r.ats==='win'?'✓ covered':r.ats==='loss'?'✗ missed':'push'}</span>`:'';
       out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>★ ${esc(p.value.side)}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Model ${p.value.gap} pts off the ${al?'night-before ':''}line · ${rec}</span></span><span class="hm-r">${res}</span></button>`}); }
-    if(lg==='cbb'&&p.lean&&p.total&&p.fTotal!=null&&Math.abs(p.fTotal-p.total)>=6){ const d=Math.abs(p.fTotal-p.total).toFixed(1), ou=r&&r.ou;
-      out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(p.lean)} ${p.total}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Pace model ${p.fTotal}, ${d} pts off the total · testing</span></span><span class="hm-r">${ou?`<span class="hm-tag ${ou==='W'?'good':ou==='L'?'bad':''}">${ou==='W'?'✓':ou==='L'?'✗':'push'}</span>`:''}</span></button>`}); } }
+    if(lg==='cbb'&&p.lean&&p.total&&p.fTotal!=null&&Math.abs(p.fTotal-p.total)>=6){ const d=Math.abs(p.fTotal-p.total).toFixed(1), ou=r&&r.tot;   // grade() says win / loss / push
+     
+      out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(p.lean)} ${p.total}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Pace model ${p.fTotal}, ${d} pts off the total · testing</span></span><span class="hm-r">${ou?`<span class="hm-tag ${ou==='win'?'good':ou==='loss'?'bad':''}">${ou==='win'?'✓ hit':ou==='loss'?'✗ missed':'push'}</span>`:''}</span></button>`}); } }
   const today=ymd(new Date()), have=new Set(todays.filter(x=>x.p&&x.p.best&&x.p.value).map(x=>String(x.g.id)));
   for(const f of (S.early||[])) for(const g of f.games||[]){ if(have.has(String(g.id))) continue;   // the 8 AM ★ already covers it
     const d=new Date(g.date+'T12:00:00'), tm=g.date===today.slice(0,4)+'-'+today.slice(4,6)+'-'+today.slice(6)?g.tip:d.toLocaleDateString([], {weekday:'short'})+' '+g.tip;
