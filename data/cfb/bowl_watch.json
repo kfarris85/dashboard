@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-19T10:33:19-06:00",
+ "updated": "2026-12-19T16:33:17-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874296": {
-   "name": "College Football Playoff First Round Game",
-   "date": "2026-12-19T17:00Z",
-   "away": {
-    "id": "2294",
-    "abbr": "IOWA",
-    "name": "Iowa Hawkeyes"
-   },
-   "home": {
-    "id": "2633",
-    "abbr": "TENN",
-    "name": "Tennessee Volunteers"
-   },
-   "items": []
-  },
   "401874297": {
    "name": "College Football Playoff First Round Game",
    "date": "2026-12-19T20:30Z",
@@ -720,9 +705,9 @@
    "name": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
    "date": "2027-01-01T17:00Z",
    "away": {
-    "id": "-2",
-    "abbr": "TBD",
-    "name": "TBD"
+    "id": "2294",
+    "abbr": "IOWA",
+    "name": "Iowa Hawkeyes"
    },
    "home": {
     "id": "87",
@@ -767,7 +752,15 @@
     "abbr": "WAKE",
     "name": "Wake Forest Demon Deacons"
    },
-   "items": []
+   "items": [
+    {
+     "team": "WAKE",
+     "kind": "coach",
+     "h": "Wake Forest hires Fresno State's Matt Entz as head coach",
+     "d": "2026-12-19",
+     "link": "https://www.espn.com/college-football/story/_/id/50823484/wake-forest-hire-fresno-state-matt-entz-next-coach"
+    }
+   ]
   },
   "401874432": {
    "name": "Ethos Citrus Bowl",
