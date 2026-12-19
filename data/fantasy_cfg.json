@@ -1,5 +1,0 @@
-{
- "espn": [{"id": "954103810", "sport": "nfl"}],
- "yahoo": [{"id": "nfl.l.63098", "sport": "nfl"}],
- "note": "League ids are not secret. Private ESPN leagues need the ESPN_S2 + ESPN_SWID repo secrets; Yahoo needs YAHOO_CLIENT_ID + YAHOO_CLIENT_SECRET secrets and a one-time 'Yahoo connect' run (data/yahoo_token.enc)."
-}
