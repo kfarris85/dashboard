@@ -7,7 +7,6 @@
   "ATL|Jalen Johnson": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
-  "CHA|Brandon Miller": "Day-To-Day",
   "CHA|Kon Knueppel": "Out",
   "CHI|Norman Powell": "Day-To-Day",
   "CHI|Patrick Williams": "Day-To-Day",
@@ -167,5 +166,8 @@
     "POR Jrue Holiday (30 mpg): Out -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "CHA Brandon Miller (31 mpg): Day-To-Day -> off the list"
  ]
 }
