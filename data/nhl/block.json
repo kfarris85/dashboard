@@ -343,8 +343,8 @@
 3.33
 ],
 "fTotal": 6.24,
-"total": 5.5,
-"lean": "Over",
+"total": 6.5,
+"lean": "Under",
 "why": "power #8 vs #13; model goals 2.9–3.3; home ice"
 },
 {
@@ -356,7 +356,7 @@
 "win": 55,
 "conf": "Lean",
 "best": false,
-"vegas": 58,
+"vegas": 57,
 "line": "DAL -1.5",
 "spreadPick": "WPG +1.5",
 "cover": 67,
@@ -394,5 +394,5 @@
 "why": "power #32 vs #28; model goals 3.3–3.1; road team"
 }
 ],
-"updated": "2026-12-19T13:47:32-06:00"
+"updated": "2026-12-19T16:17:32-06:00"
 }
