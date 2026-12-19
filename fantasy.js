@@ -196,7 +196,7 @@ function addLeagueBox(lg){
   const errTxt={private:'is private. ESPN only shows private leagues to members, so this page can’t read it. The commissioner can turn on “Make league viewable to public” (League → Settings → Basic Settings), or Kyle can connect it for everyone.',
     notfound:`wasn’t found for the ${LAB[lg]} ${fSeason(lg)} season. Check the number and that you’re on the right sport tab.`,down:'couldn’t be reached (ESPN or connection). It’ll retry.'};
   const rows=mine.map(x=>{ const k=x.sport+'|'+x.id, L=(F.locD[k]||{}).L, er=F.locErr[k];
-    return `<div class="fan-lr"><span>${esc(x.id)}</span><b>${esc(L?L.name:'Loading…')}</b><button class="linkbtn" type="button" data-fanlrm="${esc(k)}">Remove</button></div>${er?`<p class="nx-mu fan-lerr">League ${esc(x.id)} ${errTxt[er]}</p>`:''}`; }).join('');
+    return `<div class="fan-lr"><span>${esc(x.id)}</span><b>${esc(L?L.name:er?'Not loaded':'Loading…')}</b><button class="linkbtn" type="button" data-fanlrm="${esc(k)}">Remove</button></div>${er?`<p class="nx-mu fan-lerr">League ${esc(x.id)} ${errTxt[er]}</p>`:''}`; }).join('');
   return `<section class="nx-card fan-lgc"><div class="fan-lh"><h3>Add a league</h3><span class="nx-mu">ESPN · saved on this device only</span></div>${rows}
     <div class="fan-addl"><input id="fanlid" inputmode="numeric" autocomplete="off" placeholder="${LAB[lg]} league ID or league link" value="${esc(F.lidDraft||'')}"><button class="fchip" type="button" data-fanladd="${lg}">Add</button></div>
     ${F.lidMsg?`<p class="nx-mu fan-lerr">${esc(F.lidMsg)}</p>`:''}
