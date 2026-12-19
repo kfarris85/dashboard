@@ -1,3 +1,10 @@
+# ESPN warning: retry first, then say what actually happened (Dec 19, 2026)
+
+- Kyle saw "ESPN isn't responding" while ESPN was up. Cause: any single missed scoreboard request (a phone waking up, a weak signal) put the warning up at once, and nothing retried for up to 2 minutes.
+- Now a missed scoreboard is asked for again after 1.2 s before anything shows. If that fails too, the saved copy is used and the page keeps trying by itself: 8 s, 15 s, then every 30 s, and right away when the phone wakes or its signal returns.
+- The message now says which it is: you're offline, one sport's scores didn't load, or ESPN couldn't be reached. Requests lost while the page is in the background are ignored. Failures are tracked per feed (`SB` in app.js, replaces `S.sbBackup`).
+- The header's "Updated" time now shows the saved copy's age instead of "just now".
+
 # Matchup view: War Room game cards (Dec 19, 2026)
 
 - **New Matchup view** on every sport page, beside List and Cards (Kyle: "I love the game cards, can you integrate them to the dashboard?"). Each card shows record and power rank, a bar per area (up = away team better, down = home), who is better overall on season stats, the biggest gap, then the model's pick, cover % and moneyline as in List. Everyone starts on it once (`mgc_nxview_m`); the List / Cards choice is remembered as before.

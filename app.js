@@ -84,22 +84,42 @@ async function sbSave(key,j){ try{ if(!('caches' in window)) return; const c=awa
   await c.put(key,new Response(JSON.stringify({t:Date.now(),j}),{headers:{'Content-Type':'application/json'}})); }catch(e){} }
 async function sbLoad(key){ try{ if(!('caches' in window)) return null; const c=await caches.open(SB_CACHE), r=await c.match(key); if(!r) return null;
   const o=await r.json(); return o&&o.j&&Date.now()-o.t<36*36e5?o:null; }catch(e){ return null; } }
-async function getJSON(url,ms=12000){
-  const key=url, sb=isSB(url);
-  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),ms);
+/* Dec 19 2026 (Kyle: "why is ESPN not responding"): ESPN was up. One missed request out of seven or so put the warning up, and
+   nothing retried for up to 2 min. Now a miss is retried once on the spot; if that fails too, the saved copy is used, the page
+   keeps trying on its own (8 s, 15 s, then every 30 s, plus right away when the phone wakes or its signal returns), and the
+   message says what actually happened: offline, one sport's scores, or ESPN as a whole. Failures are tracked per feed, so one
+   feed loading no longer hides that another is still on its saved copy. */
+const SB={fail:new Map(),okAt:0,n:0,t:null};
+const sbLabel=key=>{ const m=/\/sports\/([a-z]+\/[a-z0-9.-]+)\/scoreboard/i.exec(key), k=m&&Object.keys(LEAGUES).find(x=>LEAGUES[x].path===m[1]); return k?LEAGUES[k].label:m&&/pga/.test(m[1])?'PGA Tour':m&&/ufc/.test(m[1])?'UFC':''; };
+async function getOnce(url,ms){ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),ms);
   // Never serve a cached copy: live scores must be fresh on every poll (phones cache aggressively)
   if(/espn/i.test(url)) url+=(url.includes('?')?'&':'?')+'_='+Date.now();
-  try{const r=await fetch(url,{signal:ctl.signal,cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json();
-    if(sb){ if(!Array.isArray(j&&j.events)) throw new Error('ESPN scoreboard came back without games'); sbSave(key,j); if(S.sbBackup){ S.sbBackup=null; sbBanner(); } }
-    return j;}
-  catch(err){ if(sb){ const o=await sbLoad(key); if(o){ S.sbBackup={t:o.t,why:err.message}; sbBanner(); return o.j; } } throw err; }
-  finally{clearTimeout(t)}
+  try{ const r=await fetch(url,{signal:ctl.signal,cache:'no-store'}); if(!r.ok){ const e=new Error('HTTP '+r.status); e.http=r.status; throw e; } return await r.json(); }
+  finally{ clearTimeout(t); } }
+async function getJSON(url,ms=12000){
+  if(!isSB(url)) return getOnce(url,ms);
+  const load=async()=>{ const j=await getOnce(url,ms); if(!Array.isArray(j&&j.events)) throw new Error('ESPN scoreboard came back without games'); return j; };
+  try{ let j; try{ j=await load(); }catch(e){ if(e.name==='AbortError'||(e.http&&e.http<500&&e.http!==429)) throw e; await new Promise(r=>setTimeout(r,1200)); j=await load(); }
+    sbSave(url,j); SB.okAt=Date.now(); if(SB.fail.delete(url)&&!SB.fail.size) SB.n=0; sbBanner(); return j; }
+  catch(err){ const o=await sbLoad(url); if(!o) throw err;
+    if(!document.hidden){ SB.fail.set(url,{t:o.t,at:Date.now(),why:err.message}); sbBanner(); sbAgain(); }   // a page in the background loses its requests; that says nothing about ESPN
+    o.j.savedAt=o.t; return o.j; }
 }
-function sbBanner(){ try{ let el=document.getElementById('sbBackup'); const B=S.sbBackup;
-  if(!B){ if(el) el.remove(); return; }
-  const m=Math.max(1,Math.round((Date.now()-B.t)/6e4)), ago=m<60?m+' min':Math.round(m/60)+' h';
-  if(!el){ el=document.createElement('div'); el.id='sbBackup'; el.className='sb-backup'; const main=document.querySelector('main')||document.body; main.insertBefore(el,main.firstChild); }
-  el.textContent=`ESPN isn’t responding, so these scores are this phone’s saved copy from ${ago} ago. They’ll refresh on their own when ESPN is back.`; }catch(e){} }
+function sbAgain(){ if(SB.t) return; SB.t=setTimeout(()=>{ SB.t=null; sbRetry(); },[8000,15000][SB.n++]||30000); }
+function sbRetry(){ sbBanner(); if(document.hidden||!SB.fail.size) return; if(LEAGUES[S.league]){ if(S.busy) sbAgain(); else loadBoard(); } else if(S.league==='home') loadHome(true); }
+window.addEventListener('online',()=>{ if(SB.fail.size){ SB.n=0; sbRetry(); } });
+window.addEventListener('offline',()=>sbBanner());
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&SB.fail.size){ SB.n=0; sbRetry(); } });
+function sbBanner(){ try{ for(const [k,f] of SB.fail) if(Date.now()-f.at>18e4) SB.fail.delete(k);   // feeds a page we left no longer asks for
+  let el=document.getElementById('sbBackup'); const F=[...SB.fail];
+  if(!F.length){ if(el) el.remove(); return; }
+  const m=Math.max(1,Math.round((Date.now()-Math.min(...F.map(([,f])=>f.t)))/6e4)), ago=m<60?m+' min':Math.round(m/60)+' h';
+  const names=[...new Set(F.map(([k])=>sbLabel(k)).filter(Boolean))], list=names.length>2?names.length+' sports’':names.join(' and ');
+  if(!el){ el=document.createElement('div'); el.id='sbBackup'; el.className='sb-backup'; el.setAttribute('role','status'); const main=document.querySelector('main')||document.body; main.insertBefore(el,main.firstChild); }
+  const tx=navigator.onLine===false?`You’re offline. These scores were saved ${ago} ago and will refresh when your signal is back.`
+    :Date.now()-SB.okAt<6e4&&list?`${list} scores didn’t load just now, so you’re seeing the copy from ${ago} ago. Trying again.`
+    :`Couldn’t reach ESPN just now, usually a weak signal. These scores were saved ${ago} ago. Trying again.`;
+  if(el.textContent!==tx) el.textContent=tx; }catch(e){} }
 
 /* ---------- normalize ESPN ---------- */
 // Dec 4 2026: ESPN squeezes some small-school names into vowel-less stubs ("Jarvis Chrstn").
@@ -243,7 +263,7 @@ async function loadBoard(){
     S.events.forEach(liveFix);
     S.weekNum=d.week&&d.week.number!=null?d.week.number:S.weekNum;
     if(!S.seasontype&&d.season) S.seasontype=d.season.type;
-    S.err=null; S.last=new Date();
+    S.err=null; S.last=new Date(d.savedAt||Date.now());   // a saved copy keeps its own age, so the header doesn't say "just now"
     snapTake(); loadRest(tok);
   }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now ('+(e.name==='AbortError'?'timed out':e.message)+'). '+(PROXY?'Check your internet connection. Retrying automatically.':'Close this tab and open the dashboard with "Start Dashboard.bat" in the same folder.'); }
   render(); schedule(); enrich(tok);
@@ -1586,7 +1606,7 @@ function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Dat
 document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
-setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); else if(S.league==='mv'&&S.mvLast&&Date.now()-S.mvLast>(S.mvHot?45000:200000)) loadMV(); else if(S.league==='slip'&&S.slipLast&&Date.now()-S.slipLast>180000&&(S.slip.open.length||S.slip.legs.length)) loadSlip(); },15000);
+setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&!S.busy&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); else if(S.league==='mv'&&S.mvLast&&Date.now()-S.mvLast>(S.mvHot?45000:200000)) loadMV(); else if(S.league==='slip'&&S.slipLast&&Date.now()-S.slipLast>180000&&(S.slip.open.length||S.slip.legs.length)) loadSlip(); },15000);
 setInterval(()=>{ if(S.league==='parlay'){ const u=$('upd'), tx=S.homeFlight?'Updating lines…':'Parlay builder'; if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='match'||S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; } if(S.league==='gsim'){ $('upd').textContent='Game simulator'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='slip'){ $('upd').textContent='Play-money slip'; return; } if(S.league==='props'){ $('upd').textContent=S.props.busy?'Loading player…':'Player props'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   // Dec 4 2026: calmer header - no per-second countdown. A dot pulses while a refresh is running;
   // otherwise "Updated just now / N min ago". Exact time and next refresh are in the tooltip.
