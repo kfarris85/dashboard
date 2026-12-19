@@ -1,35 +1,20 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-19 16:19",
+ "updated": "2026-12-19 17:16",
  "by": "news",
  "notes": [
-  "official report 05:15PM ET"
+  "official report 06:15PM ET"
  ],
  "games": {
-  "401910145": {
-   "winner": "POR",
-   "win": 58.0,
-   "proj": [
-    108,
-    106
-   ],
-   "spread_pick": "CHA +4.5",
-   "why": "POR team form +1.8; home court +2.1; CHA on back-to-back; Damian Lillard (POR) out; Kon Knueppel (CHA) out",
-   "was": {
-    "winner": "POR",
-    "win": 56.0
-   },
-   "moved": 2.0
-  },
   "401910146": {
    "winner": "ATL",
    "win": 62.0,
    "proj": [
-    106,
-    110
+    107,
+    111
    ],
-   "spread_pick": "ORL +4.5",
-   "why": "home court +2.1; ORL on back-to-back; Paolo Banchero (ORL) out; Franz Wagner (ORL) out; Wendell Carter Jr. (ORL) 50% to play; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
+   "spread_pick": "ATL -3.5",
+   "why": "home court +2.1; ORL on back-to-back; Paolo Banchero (ORL) out; Franz Wagner (ORL) out; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
    "was": {
     "winner": "ATL",
     "win": 62.0
@@ -38,18 +23,18 @@
   },
   "401910147": {
    "winner": "DAL",
-   "win": 70.0,
+   "win": 68.0,
    "proj": [
-    110,
-    116
+    111,
+    117
    ],
    "spread_pick": "CHI +6.5",
-   "why": "DAL lineup +1.0 pts; DAL team form +1.2; home court +2.1; CHI on back-to-back; Caleb Wilson (CHI) out; Norman Powell (CHI) 50% to play; Jalen Smith (CHI) 15% to play; Kyrie Irving (DAL) out; P.J. Washington (DAL) out",
+   "why": "DAL team form +1.2; home court +2.1; CHI on back-to-back; Caleb Wilson (CHI) out; Jalen Smith (CHI) 15% to play; Kyrie Irving (DAL) out; P.J. Washington (DAL) out",
    "was": {
     "winner": "DAL",
     "win": 70.0
    },
-   "moved": 0.0
+   "moved": -2.0
   },
   "401910148": {
    "winner": "DEN",
