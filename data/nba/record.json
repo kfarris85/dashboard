@@ -55,64 +55,65 @@
   "2026-12-14",
   "2026-12-15",
   "2026-12-16",
-  "2026-12-17"
+  "2026-12-17",
+  "2026-12-18"
  ],
  "all": [
-  250,
-  134
+  257,
+  139
  ],
  "best": [
-  123,
-  34
+  125,
+  37
  ],
  "bands": {
   "50-59": [
-   63,
+   68,
    54,
-   6401.0
+   6684.0
   ],
   "60-69": [
    75,
-   42,
-   7515.0
+   44,
+   7636.0
   ],
   "70-79": [
-   65,
-   30,
-   7037.0
+   66,
+   32,
+   7260.0
   ],
   "80+": [
-   47,
-   8,
-   4656.0
+   48,
+   9,
+   4827.0
   ]
  },
  "last": {
-  "label": "Dec 17",
+  "label": "Dec 18",
   "all": [
-   1,
-   2
+   7,
+   5
   ],
   "best": [
-   1,
-   0
+   2,
+   3
   ],
   "bands": {
    "50-59": [
-    0,
-    1
+    5,
+    0
    ],
    "60-69": [
-    1,
-    1
+    0,
+    2
    ],
    "70-79": [
-    0,
-    0
+    1,
+    2
    ],
    "80+": [
-    0,
-    0
+    1,
+    1
    ]
   }
  },
@@ -172,38 +173,39 @@
    "NBA CLV Results (2026-12-14) data.csv",
    "NBA CLV Results (2026-12-15) data.csv",
    "NBA CLV Results (2026-12-16) data.csv",
-   "NBA CLV Results (2026-12-17) data.csv"
+   "NBA CLV Results (2026-12-17) data.csv",
+   "NBA CLV Results (2026-12-18) data.csv"
   ],
-  "n": 343,
-  "beat": 75,
-  "lost": 63,
-  "flat": 205,
-  "sum_clv_pts": 23.0,
+  "n": 355,
+  "beat": 79,
+  "lost": 65,
+  "flat": 211,
+  "sum_clv_pts": 25.0,
   "side": [
-   171,
-   172
+   179,
+   176
   ],
   "edge2": {
-   "n": 117,
-   "beat": 25,
-   "lost": 17,
-   "flat": 75,
-   "sum_clv_pts": 19.0,
+   "n": 122,
+   "beat": 26,
+   "lost": 18,
+   "flat": 78,
+   "sum_clv_pts": 20.0,
    "side": [
-    57,
-    60
+    61,
+    61
    ]
   }
  },
  "clv_am": {
-  "n": 43,
-  "beat": 15,
-  "lost": 14,
-  "flat": 14,
-  "sum_clv_pts": 3.0,
+  "n": 55,
+  "beat": 20,
+  "lost": 18,
+  "flat": 17,
+  "sum_clv_pts": 9.0,
   "side": [
-   19,
-   24
+   27,
+   28
   ],
   "files": [
    "NBA AM CLV Results (2026-12-12) data.csv",
@@ -211,17 +213,18 @@
    "NBA AM CLV Results (2026-12-14) data.csv",
    "NBA AM CLV Results (2026-12-15) data.csv",
    "NBA AM CLV Results (2026-12-16) data.csv",
-   "NBA AM CLV Results (2026-12-17) data.csv"
+   "NBA AM CLV Results (2026-12-17) data.csv",
+   "NBA AM CLV Results (2026-12-18) data.csv"
   ],
   "edge2": {
-   "n": 10,
+   "n": 12,
    "beat": 5,
-   "lost": 3,
+   "lost": 5,
    "flat": 2,
-   "sum_clv_pts": 6.0,
+   "sum_clv_pts": 4.0,
    "side": [
-    6,
-    4
+    7,
+    5
    ]
   }
  }
