@@ -29,19 +29,26 @@
   "BOS|Baylor Scheierman": "Out",
   "BKN|Egor Demin": "Out",
   "BKN|Nolan Traore": "Out",
-  "CHI|Noa Essengue": "Out",
-  "CHI|Caleb Wilson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
   "DET|Javonte Green": "Out",
   "DET|Paul Reed": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
+  "ORL|Wendell Carter Jr.": "Out",
+  "ORL|Noah Penda": "Out",
+  "ORL|Jonathan Isaac": "Out",
+  "ORL|Paolo Banchero": "Out",
+  "ORL|Franz Wagner": "Out",
+  "ORL|Izaiyah Nelson": "Out",
+  "UTAH|Darryn Peterson": "Out",
+  "UTAH|Josh Green": "Out",
+  "CHI|Noa Essengue": "Out",
+  "CHI|Caleb Wilson": "Out",
   "HOU|Steven Adams": "Out",
   "LAC|Aaron Gordon": "Out",
   "LAC|Zeke Nnaji": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
-  "LAL|Luka Doncic": "Day-To-Day",
   "LAL|Bronny James": "Out",
   "MEM|Quinten Post": "Day-To-Day",
   "MEM|Karim Lopez": "Out",
@@ -65,12 +72,6 @@
   "NO|Bennedict Mathurin": "Out",
   "NO|Karlo Matkovic": "Out",
   "NO|AJ Johnson": "Day-To-Day",
-  "ORL|Wendell Carter Jr.": "Out",
-  "ORL|Noah Penda": "Out",
-  "ORL|Jonathan Isaac": "Out",
-  "ORL|Paolo Banchero": "Out",
-  "ORL|Franz Wagner": "Out",
-  "ORL|Izaiyah Nelson": "Out",
   "PHX|Luke Kennard": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Collin Gillespie": "Out",
@@ -79,9 +80,7 @@
   "SAC|Ben Simmons": "Out",
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
-  "SA|Keldon Johnson": "Out",
-  "UTAH|Darryn Peterson": "Out",
-  "UTAH|Josh Green": "Out"
+  "SA|Keldon Johnson": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
@@ -197,9 +196,10 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
   "NY|Landry Shamet": "18",
-  "WSH|Anthony Davis": "27"
+  "WSH|Anthony Davis": "27",
+  "DEN|Trevon Brazile": "7"
  },
- "last_trigger": 1797638660,
+ "last_trigger": 1797640458,
  "triggers": [
   {
    "at": "16:34",
@@ -233,10 +233,14 @@
     "BOS Payton Pritchard (30 mpg): Out -> off the list",
     "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "18:34",
+   "why": [
+    "DET Isaiah Joe (31 mpg): Day-To-Day -> off the list",
+    "LAL Luka Doncic (37 mpg): Day-To-Day -> off the list",
+    "MIL Tyler Herro (33 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "DET Isaiah Joe (31 mpg): Day-To-Day -> off the list",
-  "MIL Tyler Herro (33 mpg): Day-To-Day -> Out"
  ]
 }
