@@ -139,7 +139,8 @@ try:
     check(not noproj, "every team-sport pick has a projected score" + (f" - {len(noproj)} missing, e.g. {noproj[0]}" if noproj else ""))
     flip = [(lg, g.get("away"), g.get("home"), g.get("pick"), g.get("proj")) for lg in ("nfl", "cfb", "nba", "cbb") for g in (P.get(lg) or {}).get("games") or []
             if isinstance(g.get("proj"), list) and len(g["proj"]) == 2 and g.get("pick") in (g.get("away"), g.get("home"))
-            and ((g["pick"] == g["home"]) != (g["proj"][1] >= g["proj"][0]))]
+            and g["proj"][0] != g["proj"][1]   # a dead-even projection (Gonzaga 76.8-76.8 at Michigan St, Dec 19) is a coin flip, not a flip
+            and ((g["pick"] == g["home"]) != (g["proj"][1] > g["proj"][0]))]
     check(not flip, "projected scores agree with the picked winner" + (f" - {len(flip)} flipped, e.g. {flip[0]}" if flip else ""))
     far = [(lg, g.get("away"), g.get("home"), g.get("win"), g.get("vegas")) for lg, v in P.items() for g in (v or {}).get("games") or []
            if isinstance(g.get("win"), (int, float)) and g.get("vegas") not in (None, "") and abs(g["win"] - float(g["vegas"])) > 30]
