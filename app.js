@@ -76,13 +76,30 @@ const ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
 const parseYmd=s=>new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));
 const fmtKick=d=>d.toLocaleString([], {weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
 
+/* Dec 18 2026 (weakness review #4): every ESPN scoreboard that loads is also kept on this device (Cache API, by URL).
+   If ESPN fails (error, timeout, or a scoreboard with no events list), the last good copy is used and the page says so.
+   ESPN feed shape changes are watched on GitHub (scripts/espn_watch.py) and alert the phone. */
+const SB_CACHE='gc-sb-backup', isSB=u=>/espn\.com\/.*\/scoreboard/i.test(u);
+async function sbSave(key,j){ try{ if(!('caches' in window)) return; const c=await caches.open(SB_CACHE);
+  await c.put(key,new Response(JSON.stringify({t:Date.now(),j}),{headers:{'Content-Type':'application/json'}})); }catch(e){} }
+async function sbLoad(key){ try{ if(!('caches' in window)) return null; const c=await caches.open(SB_CACHE), r=await c.match(key); if(!r) return null;
+  const o=await r.json(); return o&&o.j&&Date.now()-o.t<36*36e5?o:null; }catch(e){ return null; } }
 async function getJSON(url,ms=12000){
+  const key=url, sb=isSB(url);
   const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),ms);
   // Never serve a cached copy: live scores must be fresh on every poll (phones cache aggressively)
   if(/espn/i.test(url)) url+=(url.includes('?')?'&':'?')+'_='+Date.now();
-  try{const r=await fetch(url,{signal:ctl.signal,cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json();}
+  try{const r=await fetch(url,{signal:ctl.signal,cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json();
+    if(sb){ if(!Array.isArray(j&&j.events)) throw new Error('ESPN scoreboard came back without games'); sbSave(key,j); if(S.sbBackup){ S.sbBackup=null; sbBanner(); } }
+    return j;}
+  catch(err){ if(sb){ const o=await sbLoad(key); if(o){ S.sbBackup={t:o.t,why:err.message}; sbBanner(); return o.j; } } throw err; }
   finally{clearTimeout(t)}
 }
+function sbBanner(){ try{ let el=document.getElementById('sbBackup'); const B=S.sbBackup;
+  if(!B){ if(el) el.remove(); return; }
+  const m=Math.max(1,Math.round((Date.now()-B.t)/6e4)), ago=m<60?m+' min':Math.round(m/60)+' h';
+  if(!el){ el=document.createElement('div'); el.id='sbBackup'; el.className='sb-backup'; const main=document.querySelector('main')||document.body; main.insertBefore(el,main.firstChild); }
+  el.textContent=`ESPN isn’t responding, so these scores are this phone’s saved copy from ${ago} ago. They’ll refresh on their own when ESPN is back.`; }catch(e){} }
 
 /* ---------- normalize ESPN ---------- */
 // Dec 4 2026: ESPN squeezes some small-school names into vowel-less stubs ("Jarvis Chrstn").
@@ -2947,7 +2964,14 @@ const ST_FILES=[
   ['Sportsbook odds (MoneyLine)','data/moneyline.json',30],['UFC model','data/ufc.json',8*24],
 ];
 function stInSeason(lg){ const mo=new Date().getMonth()+1; return ({nfl:mo>=9||mo<=2,cfb:mo>=8||mo===1,nba:mo>=10||mo<=6,cbb:mo>=11||mo<=4,mlb:mo>=3&&mo<=10})[lg]??true; }
+/* Dec 18 2026: ESPN feed watch (scripts/espn_watch.py via Live Lines) on the Status page */
+function espnWatchRows(){ const W=S.espnW; if(!W) return '';
+  const fails=Object.entries(W.failing||{}), age=Date.parse(W.updated);
+  const head=`<h4 style="margin:14px 0 2px">ESPN feeds</h4>`;
+  if(!fails.length) return head+`<div class="st-row"><span class="st-dot ok"></span><span>Scoreboards, game details and odds look normal</span><span>${isNaN(age)?'':esc(stAge(age))}</span></div>`;
+  return head+fails.map(([k,v])=>`<div class="st-row"><span class="st-dot bad"></span><b>${esc(k.replace('.',' ').toUpperCase())}</b><span>${esc(v)}</span></div>`).join(''); }
 async function loadStatus(){
+  fetch('data/espn_watch.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{ if(d){ S.espnW=d; if(S.league==='status'&&S.stData) renderStatus(); } }).catch(()=>{});
   if(S.stBusy) return; if(S.stAt&&Date.now()-S.stAt<60e3){ renderStatus(); return; }
   S.stBusy=true; renderStatus();
   const files=await Promise.all(ST_FILES.map(async([name,path,maxH,lg])=>{
@@ -2996,7 +3020,7 @@ function renderStatus(){
     <div class="st-sum"><span class="st-dot ${S.stWorst}"></span>${esc(lab)}</div>
     <p class="sub" style="margin:0 0 6px">Green = fine. Yellow = older than usual (some files only change when there’s something new). Red = a run failed or data is well past due.</p>
     <h4 style="margin:12px 0 2px">Automatic jobs (GitHub Actions)</h4>${S.stStale?`<p class="sub" style="margin:0 0 4px"><b class="bad">⚠️ The job status file hasn’t updated in ${esc(stAge(S.stStale).replace(' ago',''))}.</b> It’s written every 15 min by Live Lines, which the Clock starts, so the Clock may be down. The job list below may be out of date.</p>`:''}${S.stSnap?`<p class="sub" style="margin:0 0 4px">Every job’s latest run as of ${esc(stAge(S.stSnap))}.</p>`:''}${runRows}${sbRows}
-    <h4 style="margin:14px 0 2px">Data the dashboard reads</h4>${fileRows}
+    ${espnWatchRows()}<h4 style="margin:14px 0 2px">Data the dashboard reads</h4>${fileRows}
     <p class="lc-note">Your Claude scheduled tasks (NFL, NBA, college football reports and the monthly review) run outside GitHub; their output shows up here as the picks, history and ratings files.</p></div>`;
   const t=document.querySelector('[data-l="status"] .st-dot'); if(t) t.className='st-dot '+S.stWorst;
 }
