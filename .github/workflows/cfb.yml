@@ -1,0 +1,46 @@
+name: College Football Model
+
+# Dec 18 2026 (Kyle's weakness review #3): the Claude task "Weekly NCAA Football Model" on GitHub. SHADOW MODE:
+# scripts/cfb_weekly.py runs the same Drive scripts on the same data and checks every game against the Claude task's
+# newest picks sheet; nothing is written to Drive or the site. Switch to live once a few Thursdays match.
+on:
+  # Started by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax):
+    # clock: '25 14 * 1,8-12 4'    # Thursday 8:25 AM CT, after the Claude task's ~7:40 AM run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cfb-model
+  cancel-in-progress: false
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: shadow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -q pandas pyarrow numpy google-auth requests
+      - name: Run the college football model (shadow)
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: python3 -I scripts/cfb_weekly.py .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cfb-run
+          path: _cfb_run/
+          retention-days: 30
+      - name: Phone alert if this run failed
+        if: failure()
+        run: |
+          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
+            -d "Shadow run didn't match the Claude task or broke. Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/kfarris-models-47a9150568a2" || true
