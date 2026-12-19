@@ -1,3 +1,13 @@
+# Cards view removed, sport pages trimmed (Dec 19, 2026)
+
+- Kyle: take Cards off, keep Matchup and List, trim anything clunky.
+- **View switch** is Matchup | List. Anyone saved on Cards lands on Matchup. Full details still opens the full card.
+- **Top of sport pages:** the count chips no longer repeat the filter row (model picks, best picks, top plays, best payouts, value dropped; games, live and the day's records stay). Line value is one line: "Line value ✓: beats the close 56.9% (427–323 · avg +0.21 pts) · ATS 816–795 (50.7%, need 52.4%)".
+- **Quick panel:** no weather box on indoor games (it only ever said "No weather effect"); no six-color "Cover % colors" legend; the moneyline box keeps its one-line model-vs-Vegas sentence (the season accuracy paragraph lives on Track record).
+- **Game rows:** the "V99" Vegas tag next to the moneyline % is gone (Vegas % is in the quick panel).
+- **Fixed:** "★ Line alert" printed beside the moneyline pick (e.g. Louisville 98.9%) when the alert is about the spread side the model is 3+ points off (E Michigan +24.5). It now reads "★ Line alert: EMU +24.5".
+- Build 2026-12-19-cl4, sw cache gc-v1198.
+
 # Bug sweep (Dec 19, 2026)
 
 - New **Bug Sweep** workflow (run by hand, `scripts/bug_sweep.py`): on a phone-size screen it taps game rows, full details, every details tab, card tools, the ⋯ menu (Follow and Multiview, each twice), a player name, every menu page, Track record sections, Line check, Brackets, Fantasy and Arena tabs, search, and every Streak Board tab. Reports JavaScript and console errors, site files that fail to load, and pages that scroll sideways.

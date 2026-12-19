@@ -522,7 +522,7 @@ function render(){
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
       if(p.best&&(r.ats==='win'||r.ats==='loss')){bestDone++; if(r.ats==='win') bestW++;}}}
-  $('summary').innerHTML=stripHTML([[evs.length,(evs.length===1?'game':'games')+(L.nav==='week'?(wkLong()?' this bowl season':wkNow()?' this week':' that week'):'')],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>{ const p=findPick(g); return p&&p.bestOld&&g.state!=='post'; }).length||null,'✓ best picks','good'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
+  $('summary').innerHTML=stripHTML([[evs.length,(evs.length===1?'game':'games')+(L.nav==='week'?(wkLong()?' this bowl season':wkNow()?' this week':' that week'):'')],[live||null,'live','live'],
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 ATS',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
@@ -534,7 +534,7 @@ function render(){
   const grp=g=>g.state==='in'?0:g.state==='post'?2:1;
   // Dec 17 2026 (Kyle): My teams no longer pinned to the top (the My teams filter stays). List view groups games by day:
   // days in order, and within a day live first, then upcoming by start time, finals last.
-  const listV=S.nxView!=='cards', dk=g=>ymd(g.date);
+  const listV=true, dk=g=>ymd(g.date);
   const day=wkSel(), shown=evs.filter(g=>(day==='all'||gDay(g)===day)&&visible(g)).sort((a,b)=>(listV&&dk(a)!==dk(b)?a.date-b.date:0)||grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
@@ -952,7 +952,7 @@ function lvStrip(evs){ if(NOODDS||!S.evalJson||!evs||!evs.some(g=>findPick(g))) 
   const e=S.evalJson.leagues&&S.evalJson.leagues[S.league]; if(!e||!e.clv||!(e.clv.beat+e.clv.lost)) return '';
   const c=e.clv, a=e.ats, sig=c.z!=null&&c.z>=1.96;
   const ap=c.avg_pts!=null?` · avg ${c.avg_pts>=0?'+':''}${c.avg_pts} pts`:'';
-  return `<div class="pnote lv-strip"><b>Line value: picks beat the closing line ${c.beat_pct}% of the time (${c.beat}–${c.lost}${ap})${sig?' ✓':''}</b><span>${sig?'That’s more than luck: the model spots where the line is heading, so the earlier you bet, the better.':'Not enough moved lines yet to call it more than luck.'}${a&&a.w+a.l?` Against the spread: ${a.w}–${a.l} (${a.pct}%), break-even is 52.4%.`:''}</span></div>`; }
+  return `<div class="pnote lv-strip"><b>Line value${sig?' ✓':''}:</b> beats the close ${c.beat_pct}% (${c.beat}–${c.lost}${ap})${a&&a.w+a.l?` · ATS ${a.w}–${a.l} (${a.pct}%, need 52.4%)`:''}</div>`; }
 function ssNote(evs){ if(!S.evalJson||NOODDS||!evs||!evs.some(g=>findPick(g))) return ''; const lg=S.league, n=ssN(lg); if(n>=SS_MIN) return '';
   return `<div class="pnote ss-note"><b>${n?`Early model · ${n} graded pick${n===1?'':'s'}`:'New model · no graded picks yet'}</b><span>Win % and confidence aren’t proven yet. College hoops has ${ssN('cbb').toLocaleString()} graded picks for comparison; treat these as rough until about ${SS_MIN}.</span></div>`; }
 function xoVerdict(g,p){
@@ -968,7 +968,7 @@ function xoVerdict(g,p){
   else if(m&&Math.abs(gap)<3) sub=`Model and ${m.n} agree (${mod}% vs ${m.v}%).`;
   else if(m&&gap>0) sub=`Model is ${gap} pts higher than ${m.n} on ${esc(p.pick)} (${mod}% vs ${m.v}%).`;
   else if(m) sub=`${m.n} is ${-gap} pts higher than the model on ${esc(p.pick)} (${m.v}% vs ${mod}%).`;
-  const tag=bowlHold(g,S.league,p)?' <span class="xo-tag">⏸ on hold</span>':p.best?` <span class="xo-tag">${p.value&&p.value.kind==='alert'?'★ Line alert':'★ Value'}</span>`:'';
+  const tag=bowlHold(g,S.league,p)?' <span class="xo-tag">⏸ on hold</span>':p.best?` <span class="xo-tag">${p.value&&p.value.kind==='alert'?`★ Line alert: ${esc(p.value.side)}`:'★ Value'}</span>`:'';
   return `<div class="xo-v"><div class="xo-vh"><span><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` · ${esc(p.conf)}`:''}${tag}${ssBadge(S.league)}</span><span class="xo-chip ${chip[0]}">${chip[1]}</span></div>${sub?`<div class="xo-sub">${sub}</div>`:''}</div>`;
 }
 function xoChanges(g,p){
@@ -4322,9 +4322,7 @@ function nxMLBox(g,p,lg){
     :L.d>=1?`Model gives ${L.ab} ${Math.round(L.m)}%, ${L.d} points higher than Vegas (${Math.round(L.v)}%).`
     :L.d<=-1?`Model gives ${L.ab} ${Math.round(L.m)}%, ${-L.d} points lower than Vegas (${Math.round(L.v)}%).`
     :`Model and Vegas agree: ${L.ab} ${Math.round(L.m)}%.`;
-  const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg];
-  const rec=e&&e.n>=10&&e.acc_model!=null?`Last ${e.n} ${esc(LEAGUES[lg]?LEAGUES[lg].label:lg.toUpperCase())} games: the model picked ${e.acc_model}% of winners, Vegas ${e.acc_market}%. ${e.logloss_model<=e.logloss_market?'The model’s % was the more accurate of the two.':'Vegas’s % was the more accurate of the two. No proven moneyline edge yet.'}`:'';
-  return `<div class="nr-ml"><div class="ml-h"><span>Moneyline · win %</span><em>bar = model${L.v!=null?' · line = Vegas':''}</em></div>${row(L.ab,L.m,L.v)}${row(L.o,100-L.m,L.v==null?null:100-L.v)}<p>${esc(sum)}</p>${rec?`<p class="mu">${rec}</p>`:''}</div>`;
+  return `<div class="nr-ml"><div class="ml-h"><span>Moneyline · win %</span><em>bar = model${L.v!=null?' · line = Vegas':''}</em></div>${row(L.ab,L.m,L.v)}${row(L.o,100-L.m,L.v==null?null:100-L.v)}<p>${esc(sum)}</p></div>`;
 }
 const nxFav=(lg,g)=>isFav(lg,g.home)||isFav(lg,g.away);
 /* Home */
@@ -4465,8 +4463,8 @@ function renderHome(){
    model, weather, reason, + Multiview) -> "Full details" opens the full card with its tabs (Model, Game, Players, Injuries...). */
 S.nxQ=new Set();
 function nxWx(g){
-  const L=LEAGUES[S.league]; if(L&&L.wx===false) return {t:'Indoors',s:'No weather effect'};
-  if(g.indoor) return {t:'Indoors',s:(g.venue&&g.venue.fullName?g.venue.fullName+' · ':'')+'no weather effect'};
+  const L=LEAGUES[S.league]; if(L&&L.wx===false) return {t:'Indoors',s:'No weather effect',indoor:true};
+  if(g.indoor) return {t:'Indoors',s:'',indoor:true};
   const w=S.wx[g.id]; const where=g.venue&&g.venue.fullName?g.venue.fullName:'';
   if(!w&&g.state!=='post'&&!(S.nxWxReq=S.nxWxReq||new Set()).has(g.id)){ S.nxWxReq.add(g.id); setTimeout(()=>loadWx(g).then(ch=>{ if(!ch) (S.nxWxNo=S.nxWxNo||new Set()).add(g.id); repaint(g.id); }).catch(()=>{ (S.nxWxNo=S.nxWxNo||new Set()).add(g.id); repaint(g.id); }),0); }
   if(!w) return {t:g.state==='post'?'—':S.nxWxNo&&S.nxWxNo.has(g.id)?'Forecast unavailable':'Loading forecast…',s:where};
@@ -4481,7 +4479,7 @@ function nxRowCard(g){
   const val=(t,side)=>{ if(sc) return esc(t.score); if(pre&&p&&p.proj) return `<span class="pj">${esc(side==='away'?p.proj[0]:p.proj[1])}</span>`; return ''; };
   const tr=(t,side,me,op)=>`<span class="nr-t${sc&&me<op?' lo':''}"><span class="ab">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="nm">${t.rank&&t.rank<=25?`<span class="rk">${t.rank}</span>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?' <span class="fv">★</span>':''}</span><span class="sc mono">${val(t,side)}</span></span>`;
   let pk='', ps='', two='';
-  const ml=nxML(g,p), mlSt=()=>!ml?'':pre?nxHeatW(ml.m)+(ml.v!=null?`<em class="${ml.d>=5?'hi':''}">V${Math.round(ml.v)}</em>`:''):g.state==='in'?`<span>${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}</span>`:(r.su==='win'?'<span class="good">✓</span>':r.su==='loss'?'<span class="bad">✗</span>':'');
+  const ml=nxML(g,p), mlSt=()=>!ml?'':pre?nxHeatW(ml.m):g.state==='in'?`<span>${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}</span>`:(r.su==='win'?'<span class="good">✓</span>':r.su==='loss'?'<span class="bad">✗</span>':'');
   if(p&&p.spreadPick){ pk=esc(nxAbbrPick(p.spreadPick,g)); const mv=nxMoveVal(lg,g,p);
     if(g.state==='post') { pk+=r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''; ps=r.ats==='win'?'covered':r.ats==='loss'?'missed':r.ats==='push'?'push':''; }
     else if(g.state==='in') ps=r.ats==='win'?'covering':r.ats==='loss'?'not covering':'even';
@@ -4495,8 +4493,8 @@ function nxRowCard(g){
     const tot=p&&p.total?`${esc(p.lean||'')} ${esc(p.total)}`+(g.state==='post'&&r.tot?(r.tot==='win'?' ✓':r.tot==='loss'?' ✗':''):''):(o.overUnder?'O/U '+esc(o.overUnder):'—');
     const why=p&&p.why?String(p.why).split(/(?<=\.)\s+/).slice(0,2).join(' '):'';
     quick=`<div class="nr-q"><div class="nr-chips"><div><span>Line</span><b>${esc(line)}</b></div><div><span>Total${p&&p.fTotal?' · model '+esc(p.fTotal):''}</span><b>${tot}</b></div><div><span>Model${p?ssBadge(lg,true):''}</span><b class="cf ${esc(p&&p.conf||'')}">${esc(p&&p.conf||'—')}</b></div></div>
-    <div class="nr-wx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>${esc(w.t)}</b><span>${esc(w.s)}</span>${w.adj?`<span>${esc(w.adj)}</span>`:''}</div></div>
-    ${nxMLBox(g,p,lg)}${why?`<p class="nr-why">${esc(why)}</p>`:''}${g.state!=='post'?muHTML(g,true):''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
+    ${w.indoor?'':`<div class="nr-wx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>${esc(w.t)}</b><span>${esc(w.s)}</span>${w.adj?`<span>${esc(w.adj)}</span>`:''}</div></div>`}
+    ${nxMLBox(g,p,lg)}${why?`<p class="nr-why">${esc(why)}</p>`:''}${g.state!=='post'?muHTML(g,true):''}${alertsHTML(g)}
     ${nxToolsHTML(g,p)}<div class="nr-act"><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button>${AR_LG.includes(lg)&&g.state!=='pre'?`<button class="nx-btn" type="button" data-arena="${lg}|${g.id}">▶ Arena</button>`:''}<button class="nx-btn pri" type="button" data-more="${g.id}">Full details ›</button></div></div>`; }
   const wE=S.nxView==='match'?wrEdges(lg,g):null;   // Dec 19 2026: Matchup view
   if(wE){ const ln=s=>`<span class="nr-ln">${s}</span>`, hp=/</.test(ps)?ps:ps?`<span>${esc(ps)}</span>`:'';
@@ -4569,7 +4567,7 @@ document.addEventListener('input',e=>{
 });
 const cardClassic=card;
 /* Dec 13 2026: List / Cards switch on sport pages (like the Streak Board). Remembered per device; first visit = List on phones, Cards on wider screens. */
-S.nxView=store.get('nxview')||'match';
+S.nxView=store.get('nxview')||'match'; if(S.nxView==='cards'){ S.nxView='match'; store.set('nxview','match'); }   // Dec 19 2026: Cards view removed
 /* Dec 19 2026 (Kyle: "I love the game cards, can you integrate them to the dashboard?"): Matchup view = the War Room card.
    Ratings come from one small file War Room publishes (data/cards.json, 4x a day): each team's power rank, colors, and points
    (goals) better than average in each area. Sports or teams that aren't in it fall back to the List row. Everyone starts on
@@ -4607,12 +4605,12 @@ function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge==='goals'?'goa
   const say=`${Math.abs(E.tot)<D.even?'Dead even on season stats.':`<b>${ab(E.tot>0?g.home:g.away)} by ${wrAmt(E.tot,D)} ${pts}</b> on season stats.`} Biggest gap: ${esc(low(big.label))}, <b>${ab(bt)}\u00a0${wrAmt(big.d,D)}</b>`;
   const bars=E.u.map(u=>{ const p=Math.max(6,100*Math.abs(u.d)/E.max); return `<span><u>${u.d<0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('');
   return `<article class="game nx-row wc s-${g.state}${x.q?' nr-open':''}" data-id="${g.id}" style="${wrColors(lg,g,E)}"><button class="wc-main" type="button" data-nxq="${g.id}" aria-expanded="${x.q}"><span class="wc-h">${x.st}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m">${row(g.away,E.A,x.va,x.la)}${row(g.home,E.H,x.vh,x.lh)}</span><span class="wc-b" aria-hidden="true">${bars}</span><span class="wc-f">${say}</span></button><div class="wc-p">${x.pick}<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${ab(g.away)} at ${ab(g.home)}"><span>Full&nbsp;</span>Matchup ›</a></div>${x.quick}</article>`; }
-card=function(g){ return S.nxView!=='cards'&&!S.open.has(g.id)?nxRowCard(g):cardClassic(g); };
+card=function(g){ return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // full card only when Full details is open
 function nxViewToggle(){
   const row=$('row2'); if(!row) return;
   let v=$('nxview'); if(!v){ v=document.createElement('div'); v.id='nxview'; v.className='nx-seg nx-vw'; v.setAttribute('role','group'); v.setAttribute('aria-label','View'); row.appendChild(v); }
   v.hidden=!(LEAGUES[S.league]&&S.league!=='ufc'&&S.league!=='pga');
-  const h=[['match','Matchup'],['list','List'],['cards','Cards']].map(([k,l])=>`<button type="button" data-nxview="${k}" aria-pressed="${S.nxView===k}">${l}</button>`).join('');
+  const h=[['match','Matchup'],['list','List']].map(([k,l])=>`<button type="button" data-nxview="${k}" aria-pressed="${S.nxView===k}">${l}</button>`).join('');
   if(v.__h!==h){ v.innerHTML=h; v.__h=h; }
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-nxview]'); if(!t) return; S.nxView=t.dataset.nxview; store.set('nxview',S.nxView); render(); });

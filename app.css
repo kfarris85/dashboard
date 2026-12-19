@@ -156,7 +156,7 @@ a{color:var(--home)}
 .ls thead td{font-size:10.5px;color:var(--muted);border-bottom:1px solid var(--line)}
 .ls td.cur{color:var(--ink);font-weight:700;background:var(--panel2)}
 .ls td.tot{color:var(--ink);font-weight:700;border-left:1px solid var(--line);padding-left:6px}
-.lv-strip{margin:0 12px 6px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted)}
+.lv-strip{margin:0 12px 6px;display:block;font-size:12.5px;color:var(--muted)}
 .lv-strip b{color:var(--ink);font-weight:600}
 .lv-run{color:var(--warn);font-weight:700}
 .s-in .status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px;vertical-align:1px;animation:pulse 1.6s infinite}
@@ -1237,7 +1237,7 @@ html.nx[data-theme="light"] .nx-heat.h0{color:#B91C1C}html.nx[data-theme="light"
 @media (prefers-color-scheme:light){html.nx[data-theme="auto"] .nx-heat.h0{color:#B91C1C}html.nx[data-theme="auto"] .nx-heat.h1{color:#C2410C}html.nx[data-theme="auto"] .nx-heat.h2{color:#A16207}html.nx[data-theme="auto"] .nx-heat.h3{color:#4D7C0F}html.nx[data-theme="auto"] .nx-heat.h4{color:#15803D}html.nx[data-theme="auto"] .nx-heat.h5{color:#FFFFFF;background:#15803D}}
 .nr-r span .nx-heat{font-size:11px}
 
-.nr-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.nr-leg .nx-heat{font-size:10.5px;padding:2px 5px}.nr-leg em{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px}
+
 /* line check + sim inside the game row */
 .nt{display:flex;flex-direction:column;gap:8px}
 .nt-tabs{margin:0}
@@ -1492,7 +1492,7 @@ html.nx .nxlg{display:none!important}
 .sc .mk{stroke:#fff;stroke-width:2.5}.sc .of{fill:rgba(10,15,28,.25);stroke-width:3.5}.sc .mx0{stroke:rgba(10,15,28,.45);stroke-width:7;stroke-linecap:round;fill:none}.sc .mx{stroke-width:4;stroke-linecap:round;fill:none}
 .sc .sl{stroke:#fff;stroke-opacity:.35;stroke-width:2}.sc .sl.g{stroke-opacity:.9;stroke-width:2.5;stroke-dasharray:6 5}
 /* ===== Dec 16 2026: odds-off switch (html.noodds) and the Fantasy tab ===== */
-html.noodds .nx-row .nr-r,html.noodds .nr-chips,html.noodds .nr-leg,html.noodds .nx-heat,html.noodds .nx-mv{display:none!important}
+html.noodds .nx-row .nr-r,html.noodds .nr-chips,html.noodds .nx-heat,html.noodds .nx-mv{display:none!important}
 .fan-wrap{display:flex;flex-direction:column;gap:12px;max-width:980px;margin:0 auto;padding-bottom:24px}
 .fan-sh{align-items:center}
 .fan-sh h2{margin:0}
