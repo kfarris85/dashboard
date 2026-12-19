@@ -125,6 +125,46 @@ def espn_games(lg):
         return None
 
 
+# Dec 18 2026 (weakness review #5): check that the numbers make sense, not just that pages open.
+# Each problem Kyle found first (CFB scores missing, a stale CFP field) now has a check.
+try:
+    P = jget(GCD + "picks.json").get("leagues") or {}
+    TEAM = ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls")
+    noproj = [(lg, g.get("away"), g.get("home")) for lg in TEAM for g in (P.get(lg) or {}).get("games") or []
+              if not (isinstance(g.get("proj"), list) and len(g["proj"]) == 2 and all(isinstance(x, (int, float)) and x >= 0 for x in g["proj"]))]
+    check(not noproj, "every team-sport pick has a projected score" + (f" - {len(noproj)} missing, e.g. {noproj[0]}" if noproj else ""))
+    flip = [(lg, g.get("away"), g.get("home"), g.get("pick"), g.get("proj")) for lg in ("nfl", "cfb", "nba", "cbb") for g in (P.get(lg) or {}).get("games") or []
+            if isinstance(g.get("proj"), list) and len(g["proj"]) == 2 and g.get("pick") in (g.get("away"), g.get("home"))
+            and ((g["pick"] == g["home"]) != (g["proj"][1] >= g["proj"][0]))]
+    check(not flip, "projected scores agree with the picked winner" + (f" - {len(flip)} flipped, e.g. {flip[0]}" if flip else ""))
+    far = [(lg, g.get("away"), g.get("home"), g.get("win"), g.get("vegas")) for lg, v in P.items() for g in (v or {}).get("games") or []
+           if isinstance(g.get("win"), (int, float)) and g.get("vegas") not in (None, "") and abs(g["win"] - float(g["vegas"])) > 30]
+    check(len(far) <= 2, "model win % within 30 pts of the market (more usually means a side or data mix-up)" + (f" - {len(far)} far apart, e.g. {far[0]}" if far else ""))
+    # freshness: daily models must have picks for today (Central) once their run is done; weekly ones within their cycle
+    ct = NOW - dt.timedelta(hours=6); today = ct.strftime("%Y-%m-%d")
+    DAILY = {"nba": 17, "cbb": 12, "nhl": 16}          # CT hour after which today's picks should be up
+    for lg, hr in DAILY.items():
+        if not in_season(lg) or ct.hour < hr: continue
+        n_espn = espn_games(lg)
+        if not n_espn: continue
+        have = [g for g in (P.get(lg) or {}).get("games") or [] if str(g.get("date"))[:10] == today]
+        check(len(have) > 0, f"{lg.upper()} has picks for today ({len(have)} picks, ESPN lists {n_espn} games)")
+    for lg, days in (("nfl", 5), ("cfb", 8)):
+        if not in_season(lg): continue
+        G = (P.get(lg) or {}).get("games") or []
+        nxt = [g for g in G if str(g.get("date"))[:10] >= today]
+        sh = (P.get(lg) or {}).get("sheet", "")
+        check(bool(nxt) or not G, f"{lg.upper()} picks cover upcoming games ({len(nxt)} upcoming, sheet: {sh[:40]})")
+except Exception as e:
+    check(False, f"pick sanity checks failed to run: {e}")
+try:   # CFP: after Selection Day the bracket must be the official field, not the model's projection
+    C = jget(GCD + "cfp_bracket.json")
+    sel = (NOW.month == 12 and NOW.day >= 8) or NOW.month == 1
+    if sel:
+        check(not C.get("projected") and len(C.get("teams") or []) == 12, "CFP bracket uses the official 12-team field" + (" - still the projected field" if C.get("projected") else ""))
+except Exception as e:
+    check(False, f"cfp_bracket.json could not be checked: {e}")
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     # --- Game Center ---

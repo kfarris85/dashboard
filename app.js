@@ -476,7 +476,7 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
+  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
@@ -1068,6 +1068,15 @@ function card(g){
    power trend, rest notes and the rest sit under "Full model detail" so nothing is lost. Stats only. */
 S.xoMore=S.xoMore||{};
 function xoMkt(g,p){ const k=kalshiPickPct(g,p); return k!=null?{v:k,n:'Kalshi'}:p&&p.vegas!=null?{v:Math.round(+p.vegas),n:'Vegas'}:null; }
+/* Dec 18 2026 (Kyle's weakness review #6): models with few graded picks get an "early" badge so they don't read as solid
+   as college hoops (1,600+ graded). Threshold = the win % self-check's 300 (model_eval CAL_MIN). */
+const SS_MIN=300;
+function ssN(lg){ const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg]; return e&&e.n!=null?+e.n:0; }
+function ssBadge(lg,short){ if(!S.evalJson||NOODDS) return ''; const n=ssN(lg); if(n>=SS_MIN) return '';
+  const t=n?`Early model: ${n} graded pick${n===1?'':'s'} so far. Win % and confidence are rough until about ${SS_MIN}.`:'New model: no graded picks yet. Treat win % and confidence as rough.';
+  return `<span class="ss-b" title="${esc(t)}">${n?(short?`early · ${n}`:`early · ${n} graded`):'new model'}</span>`; }
+function ssNote(evs){ if(!S.evalJson||NOODDS||!evs||!evs.some(g=>findPick(g))) return ''; const lg=S.league, n=ssN(lg); if(n>=SS_MIN) return '';
+  return `<div class="pnote ss-note"><b>${n?`Early model · ${n} graded pick${n===1?'':'s'}`:'New model · no graded picks yet'}</b><span>Win % and confidence aren’t proven yet. College hoops has ${ssN('cbb').toLocaleString()} graded picks for comparison; treat these as rough until about ${SS_MIN}.</span></div>`; }
 function xoVerdict(g,p){
   if(!p) return '';
   const r=grade(g,p), m=xoMkt(g,p), mod=p.pm!=null?Math.round(+p.pm):Math.round(+p.win), gap=m?mod-m.v:null, post=g.state==='post';
@@ -1082,7 +1091,7 @@ function xoVerdict(g,p){
   else if(m&&gap>0) sub=`Model is ${gap} pts higher than ${m.n} on ${esc(p.pick)} (${mod}% vs ${m.v}%).`;
   else if(m) sub=`${m.n} is ${-gap} pts higher than the model on ${esc(p.pick)} (${m.v}% vs ${mod}%).`;
   const tag=bowlHold(g,S.league,p)?' <span class="xo-tag">⏸ on hold</span>':p.best?' <span class="xo-tag">★ Value</span>':'';
-  return `<div class="xo-v"><div class="xo-vh"><span><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` · ${esc(p.conf)}`:''}${tag}</span><span class="xo-chip ${chip[0]}">${chip[1]}</span></div>${sub?`<div class="xo-sub">${sub}</div>`:''}</div>`;
+  return `<div class="xo-v"><div class="xo-vh"><span><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` · ${esc(p.conf)}`:''}${tag}${ssBadge(S.league)}</span><span class="xo-chip ${chip[0]}">${chip[1]}</span></div>${sub?`<div class="xo-sub">${sub}</div>`:''}</div>`;
 }
 function xoChanges(g,p){
   if(g.state==='post') return '';
@@ -6431,7 +6440,7 @@ function nxRowCard(g){
   if(q){ const w=nxWx(g), on=mvHas(lg,g.id), line=o.details&&o.details!=='EVEN'?o.details:(p&&p.line)||'—';
     const tot=p&&p.total?`${esc(p.lean||'')} ${esc(p.total)}`+(g.state==='post'&&r.tot?(r.tot==='win'?' ✓':r.tot==='loss'?' ✗':''):''):(o.overUnder?'O/U '+esc(o.overUnder):'—');
     const why=p&&p.why?String(p.why).split(/(?<=\.)\s+/).slice(0,2).join(' '):'';
-    quick=`<div class="nr-q"><div class="nr-chips"><div><span>Line</span><b>${esc(line)}</b></div><div><span>Total${p&&p.fTotal?' · model '+esc(p.fTotal):''}</span><b>${tot}</b></div><div><span>Model</span><b class="cf ${esc(p&&p.conf||'')}">${esc(p&&p.conf||'—')}</b></div></div>
+    quick=`<div class="nr-q"><div class="nr-chips"><div><span>Line</span><b>${esc(line)}</b></div><div><span>Total${p&&p.fTotal?' · model '+esc(p.fTotal):''}</span><b>${tot}</b></div><div><span>Model${p?ssBadge(lg,true):''}</span><b class="cf ${esc(p&&p.conf||'')}">${esc(p&&p.conf||'—')}</b></div></div>
     <div class="nr-wx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>${esc(w.t)}</b><span>${esc(w.s)}</span>${w.adj?`<span>${esc(w.adj)}</span>`:''}</div></div>
     ${nxMLBox(g,p,lg)}${why?`<p class="nr-why">${esc(why)}</p>`:''}${g.state!=='post'?muHTML(g,true):''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
     ${nxToolsHTML(g,p)}<div class="nr-act"><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button>${AR_LG.includes(lg)&&g.state!=='pre'?`<button class="nx-btn" type="button" data-arena="${lg}|${g.id}">▶ Arena</button>`:''}<button class="nx-btn pri" type="button" data-more="${g.id}">Full details ›</button></div></div>`; }
