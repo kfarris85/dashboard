@@ -1983,3 +1983,5 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .nr-chips .ss-b{margin-left:4px;padding:1px 5px;font-size:9.5px}
 /* Dec 18 2026: ESPN backup banner */
 .sb-backup{margin:8px 12px;padding:9px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font:600 13px/1.35 var(--f-body)}
+/* Dec 18 2026: line-value headline */
+.lv-strip b{color:var(--ink)}

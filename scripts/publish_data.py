@@ -706,6 +706,33 @@ step('CFB ranks', cfb_ranks)
 # Every graded game says the market's win % beats the models' (data/model_eval.json). Each pick's win % is now the
 # market's no-vig % moved toward the model by the league's fitted weight, and ★ marks only a model-vs-line gap that
 # has paid at the pick-time number. The model's own % (pm) and old ★ (bestOld) stay in the file.
+# Dec 18 2026 (Kyle's weakness review #1): the model's win % adds nothing over the market, but its picks beat the
+# closing line (college hoops 427-323, z 3.8). The ★ now follows the line-move signal: the pre-registered night-before
+# alert (data/cbb/clv_eve/picks_<date>.csv, rule eve_g3 = model 3+ pts off the night-before number, locked Dec 12,
+# graded at that number in data/situations.json). Status stays 'testing' until that test passes (final n 1,160).
+EVE_MIN = 3.0
+def line_alerts(games):
+    import csv as _csv
+    by = {}
+    for g in games:
+        d = str(g.get('date') or '')[:10]
+        if d and d not in by:
+            f = os.path.join(DATA, 'cbb', 'clv_eve', f'picks_{d}.csv')
+            by[d] = {r['game_key']: r for r in _csv.DictReader(open(f))} if os.path.exists(f) else {}
+    n = 0
+    for g in games:
+        r = by.get(str(g.get('date') or '')[:10], {}).get(str(g.get('id') or ''))
+        if not r: continue
+        try: edge, sp = float(r.get('model_edge') or 'nan'), float(r.get('side_spread_at_pick') or 'nan')
+        except ValueError: continue
+        if not (edge >= EVE_MIN) or sp != sp: continue
+        side = f"{r['side']} {'PK' if sp == 0 else ('+' if sp > 0 else '') + format(sp, 'g')}"
+        g['best'] = True
+        g['value'] = {'side': side, 'gap': round(edge, 1), 'status': 'testing', 'min': EVE_MIN, 'kind': 'alert',
+                      'at': r.get('captured_at_ct', ''), 'rule': 'eve_g3'}
+        n += 1
+    log(f'line alerts: {n} college hoops ★ from the night-before log')
+
 def market_layer():
     if not SHADOW:
         run(sys.executable, '-I', os.path.join(REPO, 'scripts', 'model_eval.py'), REPO)
@@ -714,6 +741,8 @@ def market_layer():
     n0 = len(vlog)
     for lg, block in new_picks['leagues'].items():
         ML.apply(lg, block.get('games', []), ev)
+        if lg == 'cbb':
+            line_alerts(block.get('games', []))
         ML.log_values(vlog, lg, block.get('games', []), TODAY.isoformat(), stamp())
     stars = sum(g.get('best', False) for b in new_picks['leagues'].values() for g in b.get('games', []))
     log(f'market layer: weights {json.dumps({k: v.get("w_use") for k, v in ev.get("leagues", {}).items()})}; '

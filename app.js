@@ -493,7 +493,7 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
+  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
@@ -840,7 +840,7 @@ function modelHTML(g,p){
   // Dec 12 2026: the % is the market's no-vig % nudged by the model (the market has been the better forecaster in
   // every league); the model's own % sits next to it.
   rows.push(['Pick',`<b>${esc(p.pick)}</b> ${p.win}%${p.pm!=null&&Math.abs(+p.pm-+p.win)>=0.5?` <span class="muted">· model ${Math.round(+p.pm)}%</span>`:''}${p.draw!=null?` <span class="muted">· draw ${Math.round(+p.draw)}%</span>`:''}${p.pmRaw!=null&&Math.abs(+p.pmRaw-+p.pm)>=0.5?` <span class="muted" title="Corrected by the model's own track record (Dec 16 self-check)">(raw ${Math.round(+p.pmRaw)}%)</span>`:''}${p.conf?` <span class="muted">· ${esc(p.conf)}</span>`:''}`,res(r.su)]);
-  if(p.best&&p.value) rows.push(['\u2605 Value',`<b>${esc(p.value.side)}</b> <span class="muted">· model ${p.value.gap} pts off the line${p.value.status==='proven'?'':' · rule still testing'}</span>`,res(r.ats)]);
+  if(p.best&&p.value) rows.push([p.value.kind==='alert'?'\u2605 Line alert':'\u2605 Value',`<b>${esc(p.value.side)}</b> <span class="muted">· model ${p.value.gap} pts off the ${p.value.kind==='alert'?'night-before ':''}line${p.value.status==='proven'?'':' · rule still testing'}</span>`,res(r.ats)]);
   rows.push(...priceRows(g,p,S.league));   // Dec 12 2026: good-down-to numbers, fair price, stake
   // Spread & total moved to Details (Dec 2026): ~48-50% ATS and no totals edge in every backtest, so they are info only.
   // Hockey (Dec 5 2026): a points-style model line means nothing; show projected goals and the puck-line lean instead.
@@ -1092,6 +1092,13 @@ function ssN(lg){ const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg]
 function ssBadge(lg,short){ if(!S.evalJson||NOODDS) return ''; const n=ssN(lg); if(n>=SS_MIN) return '';
   const t=n?`Early model: ${n} graded pick${n===1?'':'s'} so far. Win % and confidence are rough until about ${SS_MIN}.`:'New model: no graded picks yet. Treat win % and confidence as rough.';
   return `<span class="ss-b" title="${esc(t)}">${n?(short?`early · ${n}`:`early · ${n} graded`):'new model'}</span>`; }
+/* Dec 18 2026 (weakness review #1): lead with line value. The model's win % adds ~nothing over the market (fitted
+   weight ~0), but its picks beat the closing line more often than not. Shown at the top of each sport page. */
+function lvStrip(evs){ if(NOODDS||!S.evalJson||!evs||!evs.some(g=>findPick(g))) return '';
+  const e=S.evalJson.leagues&&S.evalJson.leagues[S.league]; if(!e||!e.clv||!(e.clv.beat+e.clv.lost)) return '';
+  const c=e.clv, a=e.ats, sig=c.z!=null&&c.z>=1.96;
+  const ap=c.avg_pts!=null?` · avg ${c.avg_pts>=0?'+':''}${c.avg_pts} pts`:'';
+  return `<div class="pnote lv-strip"><b>Line value: picks beat the closing line ${c.beat_pct}% of the time (${c.beat}–${c.lost}${ap})${sig?' ✓':''}</b><span>${sig?'That’s more than luck: the model spots where the line is heading, so the earlier you bet, the better.':'Not enough moved lines yet to call it more than luck.'}${a&&a.w+a.l?` Against the spread: ${a.w}–${a.l} (${a.pct}%), break-even is 52.4%.`:''}</span></div>`; }
 function ssNote(evs){ if(!S.evalJson||NOODDS||!evs||!evs.some(g=>findPick(g))) return ''; const lg=S.league, n=ssN(lg); if(n>=SS_MIN) return '';
   return `<div class="pnote ss-note"><b>${n?`Early model · ${n} graded pick${n===1?'':'s'}`:'New model · no graded picks yet'}</b><span>Win % and confidence aren’t proven yet. College hoops has ${ssN('cbb').toLocaleString()} graded picks for comparison; treat these as rough until about ${SS_MIN}.</span></div>`; }
 function xoVerdict(g,p){
@@ -1107,7 +1114,7 @@ function xoVerdict(g,p){
   else if(m&&Math.abs(gap)<3) sub=`Model and ${m.n} agree (${mod}% vs ${m.v}%).`;
   else if(m&&gap>0) sub=`Model is ${gap} pts higher than ${m.n} on ${esc(p.pick)} (${mod}% vs ${m.v}%).`;
   else if(m) sub=`${m.n} is ${-gap} pts higher than the model on ${esc(p.pick)} (${m.v}% vs ${mod}%).`;
-  const tag=bowlHold(g,S.league,p)?' <span class="xo-tag">⏸ on hold</span>':p.best?' <span class="xo-tag">★ Value</span>':'';
+  const tag=bowlHold(g,S.league,p)?' <span class="xo-tag">⏸ on hold</span>':p.best?` <span class="xo-tag">${p.value&&p.value.kind==='alert'?'★ Line alert':'★ Value'}</span>`:'';
   return `<div class="xo-v"><div class="xo-vh"><span><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` · ${esc(p.conf)}`:''}${tag}${ssBadge(S.league)}</span><span class="xo-chip ${chip[0]}">${chip[1]}</span></div>${sub?`<div class="xo-sub">${sub}</div>`:''}</div>`;
 }
 function xoChanges(g,p){
@@ -4943,9 +4950,10 @@ function todaysPlays(todays){
   for(const x of todays){ const {lg,g,p}=x; if(!p) continue;
     const t=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.state==='in'?(g.detail||'Live'):'Final';
     const r=g.state==='post'?grade(g,p):null;
-    if(p.best&&p.value&&!bowlHold(g,lg,p)){ const ru=R[lg], rec=ru&&ru.ats?`rule ${ru.ats.w}–${ru.ats.l} ATS${ru.status==='testing'?', testing':''}`:'rule testing';
+    if(p.best&&p.value&&!bowlHold(g,lg,p)){ const ru=R[lg], al=p.value.kind==='alert', ol=al&&(loadSit(),S.sit)&&(S.sit.opener_live||[]).find(x=>x.id===p.value.rule);
+      const rec=al?(ol?`line alert ${ol.w}–${ol.n-ol.w} ATS, +${ol.clv_avg} pts line value, testing`:'line alert, testing'):ru&&ru.ats?`rule ${ru.ats.w}–${ru.ats.l} ATS${ru.status==='testing'?', testing':''}`:'rule testing';
       const res=r&&r.ats?`<span class="hm-tag ${r.ats==='W'?'good':r.ats==='L'?'bad':''}">${r.ats==='W'?'✓ covered':r.ats==='L'?'✗':'push'}</span>`:'';
-      out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>★ ${esc(p.value.side)}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Model ${p.value.gap} pts off the line · ${rec}</span></span><span class="hm-r">${res}</span></button>`}); }
+      out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>★ ${esc(p.value.side)}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Model ${p.value.gap} pts off the ${al?'night-before ':''}line · ${rec}</span></span><span class="hm-r">${res}</span></button>`}); }
     if(lg==='cbb'&&p.lean&&p.total&&p.fTotal!=null&&Math.abs(p.fTotal-p.total)>=6){ const d=Math.abs(p.fTotal-p.total).toFixed(1), ou=r&&r.ou;
       out.push({t:g.date,h:`<button class="hm-row" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="hm-lg">${esc(HLG[lg])}</span><span class="hm-m"><b>${esc(p.lean)} ${p.total}</b> <span class="muted">${esc(g.away.abbr||g.away.short)} @ ${esc(g.home.abbr||g.home.short)} · ${esc(t)}</span><span class="hm-pk">Pace model ${p.fTotal}, ${d} pts off the total · testing</span></span><span class="hm-r">${ou?`<span class="hm-tag ${ou==='W'?'good':ou==='L'?'bad':''}">${ou==='W'?'✓':ou==='L'?'✗':'push'}</span>`:''}</span></button>`}); } }
   const today=ymd(new Date()), have=new Set(todays.filter(x=>x.p&&x.p.best&&x.p.value).map(x=>String(x.g.id)));
