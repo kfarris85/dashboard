@@ -1,3 +1,15 @@
+# Cleanup 2: stake sizing, hot/cold, Game sim, Matchup, Player props, old design (Dec 19, 2026)
+
+- Kyle approved cuts 1, 2, 3, 4, 6 and 7 from the cleanup list (kept Arena and Multiview).
+- **Stake sizing:** the "stake $X / % of bankroll" note is gone from value picks and total leans. "Good to" numbers stay.
+- **Hot/cold icons** (🔥/🧊 in the menus) and the "Hottest sport" streak box are gone; the other streak boxes stay.
+- **Game sim and Matchup pages** removed; Line check stays (its "Simulate this game" link is gone). The in-card Simulate tab on game cards is unchanged.
+- **Player props page** removed. Tapping a player name in game details opens the player card (or a Streak Board search when ESPN gave no id). Home's "Saved props" box and the Prop spotlight went with it; saved props already copied to Streak Board's ★ Picks stay there.
+- **Old design leftovers:** the NX switch (always on since Dec 13) and every classic-only branch are gone (menuHTML, mvRow, renderPGA, Multiview toggle, card list).
+- Reachability pass: 90 more declarations, app.js 5,655 → 4,675 lines. CSS: 437 unused rules dropped (194 KB → 162 KB); only s-, mu-, k-, review- classes are built in code and were kept.
+- Streak Board: Tools tab parlay calculator removed (EV, no-vig, converter and hedge stay). sw cache sb-v111111111111132.
+- Page Test no longer opens props, gsim or match. Build 2026-12-19-cl2, sw cache gc-v1196.
+
 # Cleanup: parlay builder, My bets and the Today heat map removed (Dec 19, 2026)
 
 - Kyle asked to remove the **Parlay builder**, **My bets** and the **heat map** (the red-to-green Today tile grid on Home).
