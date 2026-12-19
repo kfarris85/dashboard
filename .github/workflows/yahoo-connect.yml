@@ -1,0 +1,57 @@
+name: Yahoo connect
+
+# Dec 18 2026: one-time Yahoo Fantasy sign-in for the Fantasy tab. Kyle signs in at Yahoo (link on the Fantasy tab),
+# Yahoo shows a short code, he pastes it here (Actions -> Yahoo connect -> Run workflow). This trades the code for a
+# refresh token and saves it ENCRYPTED in data/yahoo_token.enc (key = YAHOO_CLIENT_SECRET), because a workflow can't
+# write repo secrets. The code works once and expires in minutes. Nothing secret is printed.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "The code Yahoo showed after you tapped Agree"
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fantasy
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trade the code for a saved sign-in
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+          CODE: ${{ github.event.inputs.code }}
+        run: |
+          set -e
+          if [ -z "$YAHOO_CLIENT_ID" ] || [ -z "$YAHOO_CLIENT_SECRET" ]; then echo "::error::Add the YAHOO_CLIENT_ID and YAHOO_CLIENT_SECRET repo secrets first."; exit 1; fi
+          echo "::add-mask::$CODE"
+          resp=$(curl -s -u "$YAHOO_CLIENT_ID:$YAHOO_CLIENT_SECRET" -d grant_type=authorization_code -d redirect_uri=oob --data-urlencode "code=$(echo "$CODE" | tr -d ' ')" https://api.login.yahoo.com/oauth2/get_token)
+          rt=$(printf '%s' "$resp" | python3 -c "import sys,json; print(json.load(sys.stdin).get('refresh_token',''))" 2>/dev/null || true)
+          if [ -z "$rt" ]; then
+            err=$(printf '%s' "$resp" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('error',''), d.get('error_description',''))" 2>/dev/null || echo "no response")
+            echo "::error::Yahoo did not accept the code ($err). Codes work once and expire fast: get a new one and run this again."; exit 1
+          fi
+          echo "::add-mask::$rt"
+          printf '%s' "$rt" | YKEY="$YAHOO_CLIENT_SECRET" openssl enc -aes-256-cbc -pbkdf2 -a -A -salt -pass env:YKEY > data/yahoo_token.enc
+          echo >> data/yahoo_token.enc
+          echo "Yahoo sign-in saved (encrypted)."
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/yahoo_token.enc
+          git commit -m "Yahoo sign-in saved (encrypted) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+      - name: Read the leagues now
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fantasy.yml -R "${{ github.repository }}" || true

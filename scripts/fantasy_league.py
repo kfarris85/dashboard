@@ -15,7 +15,8 @@ Writes data/fantasy_league.json:
 pts/proj are this scoring period's points by the league's own scoring. A league that fails keeps its last good copy.
 Stats only.
 """
-import sys, os, json, datetime as dt, urllib.request, urllib.error
+import sys, os, json, re, base64, subprocess, datetime as dt, urllib.request, urllib.error, urllib.parse
+import xml.etree.ElementTree as ET
 
 ROOT = sys.argv[1]; D = os.path.join(ROOT, "data")
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -93,25 +94,132 @@ def espn_league(cfg):
     name = ((base.get("settings") or {}).get("name")) or f"ESPN league {lid}"
     return {"src": "espn", "id": lid, "sport": sport, "name": name, "week": mp, "updated": NOW.isoformat(timespec="seconds"), "teams": teams, "matchups": mus}
 
+
+# ----------------------------------------------------------------- Yahoo (Dec 18 2026)
+# OAuth 2.0 "installed application" flow, redirect_uri=oob. The one-time "Yahoo connect" workflow trades Kyle's sign-in
+# code for a refresh token and stores it ENCRYPTED in data/yahoo_token.enc (key = the YAHOO_CLIENT_SECRET repo secret),
+# because a workflow can't write repo secrets. Each run refreshes a 1-hour access token. Nothing is printed.
+YTOK = os.path.join(D, "yahoo_token.enc")
+
+def _crypt(data, decrypt):
+    key = os.environ.get("YAHOO_CLIENT_SECRET", "")
+    args = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-a", "-A", "-pass", "env:YKEY"] + (["-d"] if decrypt else ["-salt"])
+    r = subprocess.run(args, input=data.encode(), capture_output=True, env=dict(os.environ, YKEY=key), timeout=30)
+    if r.returncode: raise RuntimeError("token file could not be " + ("read" if decrypt else "written"))
+    return r.stdout.decode().strip()
+
+def yahoo_token():
+    cid, sec = os.environ.get("YAHOO_CLIENT_ID", "").strip(), os.environ.get("YAHOO_CLIENT_SECRET", "").strip()
+    if not (cid and sec): raise RuntimeError("YAHOO_CLIENT_ID / YAHOO_CLIENT_SECRET secrets not set yet")
+    if not os.path.exists(YTOK): raise RuntimeError("not signed in yet: run the 'Yahoo connect' workflow once")
+    rt = _crypt(open(YTOK).read().strip(), True)
+    body = urllib.parse.urlencode({"grant_type": "refresh_token", "redirect_uri": "oob", "refresh_token": rt}).encode()
+    req = urllib.request.Request("https://api.login.yahoo.com/oauth2/get_token", data=body, headers={
+        "Authorization": "Basic " + base64.b64encode(f"{cid}:{sec}".encode()).decode(), "Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=30) as r: js = json.load(r)
+    new = js.get("refresh_token")
+    if new and new != rt:
+        with open(YTOK, "w") as f: f.write(_crypt(new, False) + "\n")
+    return js["access_token"]
+
+def _strip(el):
+    for e in el.iter():
+        if isinstance(e.tag, str) and "}" in e.tag: e.tag = e.tag.split("}", 1)[1]
+    return el
+
+def yahoo_get(tok, path):
+    req = urllib.request.Request("https://fantasysports.yahooapis.com/fantasy/v2/" + path, headers={"Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=30) as r: return _strip(ET.fromstring(r.read()))
+
+def _t(el, path, d=None):
+    x = el.find(path) if el is not None else None
+    return x.text if x is not None and x.text is not None else d
+
+def _f(v):
+    try: return round(float(v), 1)
+    except (TypeError, ValueError): return None
+
+def _nm(s):
+    s = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?", "", (s or "").lower())
+    return re.sub(r"[^a-z]", "", s)
+
+def espn_ids(sport):
+    """name (+pos) -> ESPN athlete id, so Yahoo players line up with the tab's player data."""
+    d = jload(os.path.join(D, f"fantasy_{sport}.json"), {}) or {}
+    by = {}
+    for pid, p in (d.get("players") or {}).items():
+        by.setdefault(_nm(p.get("n")), []).append((pid, p.get("p")))
+    return by
+
+def yahoo_league(cfg, tok):
+    sport, key = cfg["sport"], str(cfg["id"])
+    if re.fullmatch(r"\d+", key): key = f"{sport}.l.{key}"
+    st = yahoo_get(tok, f"league/{key}/standings").find("league")
+    week = int(_t(st, "current_week", "1") or 1)
+    ids = espn_ids(sport); teams = []
+    for t in st.findall("standings/teams/team"):
+        ot = t.find("team_standings/outcome_totals")
+        w, l, ti = (int(_t(ot, k, "0") or 0) for k in ("wins", "losses", "ties"))
+        tk = _t(t, "team_key")
+        ro = yahoo_get(tok, f"team/{tk}/roster;week={week}/players/stats;type=week;week={week}").find("team")
+        roster = []
+        for p in ro.findall("roster/players/player"):
+            full, pos = _t(p, "name/full", ""), _t(p, "display_position", "")
+            cand = ids.get(_nm(full)) or []
+            pick = next((c for c in cand if c[1] and c[1] in pos.split(",")), cand[0] if cand else None)
+            roster.append({"pid": pick[0] if pick else "y" + str(_t(p, "player_id", "")), "name": full, "pos": pos,
+                           "slot": {"BN": "Bench", "IR": "IR"}.get(_t(p, "selected_position/position", ""), _t(p, "selected_position/position", "")),
+                           "pts": _f(_t(p, "player_points/total")), "proj": None, "status": _t(p, "status", "") or ""})
+        teams.append({"id": _t(t, "team_id"), "name": _t(t, "name", "Team"), "abbrev": "", "me": _t(t, "is_owned_by_current_login") == "1",
+                      "record": f"{w}-{l}" + (f"-{ti}" if ti else ""), "roster": roster})
+    sb = yahoo_get(tok, f"league/{key}/scoreboard;week={week}").find("league")
+    mus = []
+    for m in sb.findall("scoreboard/matchups/matchup"):
+        tt = m.findall("teams/team")
+        if len(tt) != 2: continue
+        a, h = tt
+        mus.append({"home": _t(h, "team_id"), "away": _t(a, "team_id"), "hs": _f(_t(h, "team_points/total")) or 0, "as": _f(_t(a, "team_points/total")) or 0,
+                    "hp": _f(_t(h, "team_projected_points/total")), "ap": _f(_t(a, "team_projected_points/total"))})
+    return {"src": "yahoo", "id": key, "sport": sport, "name": _t(st, "name", "Yahoo league"), "week": week,
+            "updated": NOW.isoformat(timespec="seconds"), "teams": teams, "matchups": mus}
+
 if __name__ == "__main__":
     cfg = jload(os.path.join(D, "fantasy_cfg.json"), {}) or {}
     outp = os.path.join(D, "fantasy_league.json"); old = jload(outp, {}) or {}
     prev = {(L.get("src"), str(L.get("id"))): L for L in old.get("leagues") or []}
-    out, bad = [], []
+    out, bad, pend = [], [], []
     for c in cfg.get("espn") or []:
         key = ("espn", str(c.get("id")))
         try:
             L = espn_league(c); out.append(L); log(f"ESPN {c['sport']} {c['id']}: {len(L['teams'])} teams, {len(L['matchups'])} matchups")
         except urllib.error.HTTPError as ex:
             bad.append(key); log(f"ESPN {c.get('sport')} {c.get('id')}: HTTP {ex.code}" + (" (private league: set ESPN_S2 and ESPN_SWID)" if ex.code in (401, 403) else ""))
+            if ex.code in (401, 403): pend.append({"src": "espn", "id": str(c.get("id")), "sport": c.get("sport"),
+                "why": "private league: waiting for the ESPN_S2 and ESPN_SWID secrets" if not os.environ.get("ESPN_S2") else "private league: ESPN turned down the saved sign-in (codes expired?)"})
             if key in prev: out.append(prev[key])
         except Exception as ex:
             bad.append(key); log(f"ESPN {c.get('sport')} {c.get('id')} failed: {repr(ex)[:120]}")
             if key in prev: out.append(prev[key])
+    ytok, yerr = None, None
+    if cfg.get("yahoo"):
+        try: ytok = yahoo_token()
+        except urllib.error.HTTPError as ex: yerr = f"Yahoo sign-in refresh failed (HTTP {ex.code}); run 'Yahoo connect' again"
+        except Exception as ex: yerr = str(ex)[:160]
     for c in cfg.get("yahoo") or []:
         key = ("yahoo", str(c.get("id")))
-        log(f"Yahoo {c.get('sport')} {c.get('id')}: not connected yet (phase 2)")
-        if key in prev: out.append(prev[key])
+        if not ytok:
+            log(f"Yahoo {c.get('sport')} {c.get('id')}: {yerr}"); pend.append({"src": "yahoo", "id": str(c.get("id")), "sport": c.get("sport"), "why": yerr})
+            if key in prev: out.append(prev[key])
+            continue
+        try:
+            L = yahoo_league(c, ytok); out.append(L); log(f"Yahoo {c['sport']} {c['id']}: {len(L['teams'])} teams, {len(L['matchups'])} matchups")
+        except urllib.error.HTTPError as ex:
+            bad.append(key); why = f"HTTP {ex.code}" + (" (Fantasy Sports API access not approved yet, or not a member of this league)" if ex.code in (401, 403) else "")
+            log(f"Yahoo {c.get('sport')} {c.get('id')}: {why}"); pend.append({"src": "yahoo", "id": str(c.get("id")), "sport": c.get("sport"), "why": why})
+            if key in prev: out.append(prev[key])
+        except Exception as ex:
+            bad.append(key); log(f"Yahoo {c.get('sport')} {c.get('id')} failed: {repr(ex)[:120]}")
+            if key in prev: out.append(prev[key])
     if not cfg: log("no data/fantasy_cfg.json yet: nothing to read")
-    jsave(outp, {"updated": NOW.isoformat(timespec="seconds"), "leagues": out})
-    if bad and not out: sys.exit(1)
+    jsave(outp, {"updated": NOW.isoformat(timespec="seconds"), "leagues": out, "pending": pend})
+    if bad and not out and not pend: sys.exit(1)

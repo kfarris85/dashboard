@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: fantasy
@@ -33,13 +34,15 @@ jobs:
         env:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           ESPN_SWID: ${{ secrets.ESPN_SWID }}
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
         run: python3 -I scripts/fantasy_league.py .
       - name: Commit and push if changed
         if: steps.cfg.outputs.go == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/fantasy_league.json
+          git add data/fantasy_league.json; [ -f data/yahoo_token.enc ] && git add data/yahoo_token.enc || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Fantasy leagues ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

@@ -190,6 +190,15 @@ function leaguesFor(lg){
   const have=new Set(loc.map(L=>L.src+'|'+L.id));
   return loc.concat(repo.filter(L=>!have.has(L.src+'|'+L.id)));
 }
+/* Dec 18 2026: leagues set up in data/fantasy_cfg.json that can't be read yet (private ESPN without secrets, Yahoo not signed in) */
+function pendingHTML(lg){
+  const P=(F.lgd&&Array.isArray(F.lgd.pending)?F.lgd.pending:[]).filter(x=>x.sport===lg); if(!P.length) return '';
+  return P.map(x=>{ const y=x.src==='yahoo', cid=store.get('yclient')||'';
+    const help=y?`<div class="fan-addl"><input id="fanycid" autocomplete="off" placeholder="Yahoo app Client ID" value="${esc(cid)}"><button class="fchip" type="button" data-fanyauth="1">Sign in</button></div>
+      <p class="nx-mu" style="margin:6px 0 0">1) Paste your Yahoo app's Client ID, tap Sign in, tap Agree. 2) Copy the code Yahoo shows. 3) <a href="https://github.com/kfarris85/dashboard/actions/workflows/yahoo-connect.yml" target="_blank" rel="noopener">Open “Yahoo connect” on GitHub</a> → Run workflow → paste the code. The league shows here a minute later.</p>`
+      :`<p class="nx-mu" style="margin:6px 0 0">Add the ESPN_S2 and ESPN_SWID secrets in GitHub (repo → Settings → Secrets and variables → Actions). The league shows here within 15 minutes.</p>`;
+    return `<section class="nx-card fan-lgc"><div class="fan-lh"><h3>${y?'Yahoo':'ESPN'} league ${esc(String(x.id).replace(/^[a-z]+\.l\./,''))}</h3><span class="nx-mu">waiting on setup</span></div><p class="nx-mu fan-lerr">${esc(x.why||'')}</p>${help}</section>`; }).join('');
+}
 function lidParse(v){ v=String(v||'').trim(); const m=/leagueId=(\d+)/i.exec(v)||/^(\d{3,12})$/.exec(v); return m?m[1]:null; }
 function addLeagueBox(lg){
   const mine=F.loc.filter(x=>x.sport===lg);
@@ -268,7 +277,7 @@ function searchBox(lg){
 }
 function leagueCard(lg){
   const Ls=leaguesFor(lg);
-  if(!Ls.length) return `<section class="nx-card fan-lgc"><h3>League</h3><p class="nx-mu">No ${LAB[lg]} league on this device yet. Add your ESPN league below: it shows your matchup and live score here, fills in your roster and takes rostered players off the waiver list. Until then, add your players below.</p></section>`+addLeagueBox(lg);
+  if(!Ls.length) return pendingHTML(lg)+`<section class="nx-card fan-lgc"><h3>League</h3><p class="nx-mu">No ${LAB[lg]} league on this device yet. Add your ESPN league below: it shows your matchup and live score here, fills in your roster and takes rostered players off the waiver list. Until then, add your players below.</p></section>`+addLeagueBox(lg);
   return Ls.map(L=>{
     const me=myLeagueTeam(L), key=L.src+'|'+L.id;
     const pick=`<label class="fan-sel">Your team <select data-fanteam="${esc(key)}"><option value="">Choose…</option>${(L.teams||[]).map(t=>`<option value="${esc(t.id)}"${me&&String(me.id)===String(t.id)?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label>`;
@@ -281,7 +290,7 @@ function leagueCard(lg){
         mu=`<div class="fan-mx"><div><span>${esc(me.name)}</span><b class="mono">${fmt(mine[0])}</b>${mine[1]!=null?`<em>proj ${fmt(mine[1])}</em>`:''}</div><div class="vs">${lead>0?'leading':lead<0?'trailing':'tied'}</div><div><span>${esc(opp?opp.name:'Opponent')}</span><b class="mono">${fmt(thr[0])}</b>${thr[1]!=null?`<em>proj ${fmt(thr[1])}</em>`:''}</div></div>`
           +(opp?`<details class="fan-opp"><summary>${esc(opp.name)}’s lineup</summary>${(opp.roster||[]).filter(r=>!/bench|ir/i.test(r.slot||'')).map(r=>`<div class="fan-lr"><span>${esc(r.slot||'')}</span><b>${esc(r.name||'')}</b><span class="mono">${r.pts!=null?fmt(r.pts):''}</span></div>`).join('')}</details>`:''); } }
     return `<section class="nx-card fan-lgc"><div class="fan-lh"><h3>${esc(L.name||'League')}</h3><span class="nx-mu">${esc(L.src==='yahoo'?'Yahoo':'ESPN')}${L.week?' · week '+esc(L.week):''}${upd?' · updated '+upd:''}${L.local?' · this device':''}</span></div>${pick}${mu}</section>`;
-  }).join('')+addLeagueBox(lg);
+  }).join('')+pendingHTML(lg)+addLeagueBox(lg);
 }
 function tabTeam(lg){
   const ids=myIds(lg); const lr={};
@@ -392,8 +401,10 @@ async function loadFan(force){
 /* ---------------- events ---------------- */
 document.addEventListener('click',e=>{
   if(S.league!=='fan') return;
-  const t=e.target.closest('[data-fanlg],[data-fantab],[data-fanopen],[data-fanadd],[data-fanrm],[data-fanpos],[data-fansf],[data-fanladd],[data-fanlrm]'); if(!t) return;
+  const t=e.target.closest('[data-fanlg],[data-fantab],[data-fanopen],[data-fanadd],[data-fanrm],[data-fanpos],[data-fansf],[data-fanladd],[data-fanlrm],[data-fanyauth]'); if(!t) return;
   const ds=t.dataset;
+  if(ds.fanyauth){ const i=document.getElementById('fanycid'), cid=(i?i.value:'').trim(); if(!cid){ if(i) i.focus(); return; }
+    store.set('yclient',cid); window.open('https://api.login.yahoo.com/oauth2/request_auth?client_id='+encodeURIComponent(cid)+'&redirect_uri=oob&response_type=code&language=en-us','_blank','noopener'); return; }
   if(ds.fanladd){ const lg=ds.fanladd, inp=document.getElementById('fanlid'), id=lidParse(inp?inp.value:F.lidDraft);
     if(!id){ F.lidMsg='Enter the number after leagueId= (or paste the whole league link).'; renderFan(); return; }
     if(F.loc.some(x=>x.sport===lg&&x.id===id)){ F.lidMsg='That league is already on this device.'; renderFan(); return; }

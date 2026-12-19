@@ -339,6 +339,15 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## Fantasy: private ESPN + Yahoo leagues through GitHub (Dec 18, 2026)
+- data/fantasy_cfg.json: ESPN 954103810 (private, NFL) and Yahoo nfl.l.63098. Every device sees them and picks its own team.
+- scripts/fantasy_league.py: Yahoo reader (XML API: standings, rosters with week points, scoreboard); Yahoo players mapped to ESPN ids by name+position
+  so the tab's player data lines up. OAuth refresh token kept ENCRYPTED in data/yahoo_token.enc (key = YAHOO_CLIENT_SECRET secret).
+  fantasy_league.json gets "pending" for leagues waiting on setup; the Fantasy tab shows what's missing.
+- New workflow "Yahoo connect": paste the one-time code Yahoo shows; it saves the sign-in and reads the leagues right away.
+- Needs from Kyle: ESPN_S2 + ESPN_SWID secrets; a Yahoo developer app (Installed Application, Fantasy Sports read, redirect oob),
+  Yahoo's Fantasy API confirmation form, YAHOO_CLIENT_ID + YAHOO_CLIENT_SECRET secrets, then the sign-in.
+
 ## Fantasy: add your own ESPN league on each device (Dec 18, 2026)
 - Fantasy tab → "Add a league" box: paste an ESPN league ID or the league link. Saved on that device only (localStorage fanleagues),
   read straight from ESPN's fantasy API in the browser (tested: ESPN allows it for public leagues), refreshed every 5 min, every 30 s when games are live.
