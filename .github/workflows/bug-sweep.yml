@@ -1,0 +1,26 @@
+name: Bug Sweep
+# Run by hand: a deeper click-through than the nightly Page Test (scripts/bug_sweep.py). Taps game rows, details
+# tabs, card tools, the ... menu, player names and every menu page on a phone-size screen; reports JavaScript and
+# console errors, files that fail to load, and pages that scroll sideways. Read-only, no phone alert.
+on:
+  workflow_dispatch:
+    inputs:
+      gc_url:
+        description: 'Game Center page to test (default: the live site)'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency: { group: bug-sweep, cancel-in-progress: true }
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install headless browser
+        run: pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+      - name: Sweep the live pages
+        run: python3 scripts/bug_sweep.py "${{ github.event.inputs.gc_url }}"

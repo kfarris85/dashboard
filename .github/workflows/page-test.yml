@@ -1,6 +1,6 @@
 name: Page Test
 # Nightly: opens the live Game Center and Streak Board in a headless browser, clicks through Home, each
-# in-season sport (and a game's details), Track record, UFC, Parlay builder and the Streak Board's tabs.
+# in-season sport (and a game's details), Track record, UFC, every menu page and the Streak Board's tabs.
 # Fails with a phone alert on any JavaScript error, a sport page with no cards when ESPN has games, or a
 # stale data file (scripts/page_test.py). Read-only: commits nothing.
 on:
