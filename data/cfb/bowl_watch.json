@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-18T18:33:16-06:00",
+ "updated": "2026-12-19T10:33:19-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874295": {
-   "name": "College Football Playoff First Round Game",
-   "date": "2026-12-19T01:00Z",
-   "away": {
-    "id": "84",
-    "abbr": "IU",
-    "name": "Indiana Hoosiers"
-   },
-   "home": {
-    "id": "252",
-    "abbr": "BYU",
-    "name": "BYU Cougars"
-   },
-   "items": []
-  },
   "401874296": {
    "name": "College Football Playoff First Round Game",
    "date": "2026-12-19T17:00Z",
@@ -241,7 +226,15 @@
     "abbr": "ORST",
     "name": "Oregon State Beavers"
    },
-   "items": []
+   "items": [
+    {
+     "team": "ORST",
+     "kind": "portal",
+     "h": "Oregon State QB Braden Atkinson plans to enter transfer portal, agent says",
+     "d": "2026-12-19",
+     "link": "https://www.espn.com/college-football/story/_/id/50822695/oregon-state-qb-braden-atkinson-plans-enter-college-football-transfer-portal"
+    }
+   ]
   },
   "401874414": {
    "name": "Frisco Bowl",
@@ -742,9 +735,9 @@
    "name": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
    "date": "2027-01-01T21:00Z",
    "away": {
-    "id": "-2",
-    "abbr": "TBD",
-    "name": "TBD"
+    "id": "252",
+    "abbr": "BYU",
+    "name": "BYU Cougars"
    },
    "home": {
     "id": "61",
