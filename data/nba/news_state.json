@@ -1,13 +1,16 @@
 {
  "date": "2026-12-19",
  "seen": {
+  "CHA|Kon Knueppel": "Out",
+  "POR|Damian Lillard": "Out",
+  "POR|Vit Krejci": "Out",
+  "POR|Shaedon Sharpe": "Out",
   "ATL|Aaron Wiggins": "Out",
   "ATL|Mouhamed Gueye": "Out",
   "ATL|CJ McCollum": "Out",
   "ATL|Jalen Johnson": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
-  "CHA|Kon Knueppel": "Out",
   "CHI|Norman Powell": "Day-To-Day",
   "CHI|Patrick Williams": "Day-To-Day",
   "CHI|Jalen Smith": "Day-To-Day",
@@ -31,10 +34,7 @@
   "ORL|Jonathan Isaac": "Out",
   "ORL|Paolo Banchero": "Out",
   "ORL|Franz Wagner": "Out",
-  "ORL|Izaiyah Nelson": "Out",
-  "POR|Damian Lillard": "Out",
-  "POR|Vit Krejci": "Out",
-  "POR|Shaedon Sharpe": "Out"
+  "ORL|Izaiyah Nelson": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
@@ -158,7 +158,8 @@
   "WSH|Jamir Watkins": "27",
   "TOR|Jamal Shead": "28",
   "WSH|Tre Johnson": "27",
-  "NO|Trendon Watford": "3"
+  "NO|Trendon Watford": "3",
+  "GS|Stephen Curry": "9"
  },
  "last_trigger": 1797718759,
  "triggers": [
