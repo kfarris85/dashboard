@@ -285,7 +285,7 @@ function impMatch(lg,text){
   return [...out];
 }
 function importBox(lg){
-  const open=!F.my[lg].length&&!leaguesFor(lg).length;
+  const open=(!F.my[lg].length&&!leaguesFor(lg).length)||!!F.impMsg;
   return `<details class="fan-imp"${open?' open':''}><summary>Paste your whole roster</summary>
     <p class="nx-mu" style="margin:6px 0">In the ESPN or Yahoo app, open your team, select the roster text, copy it, and paste it here. Works for any league, private ones too. Kickers and defenses aren't tracked.</p>
     <textarea id="fanimp" rows="5" placeholder="Paste your roster here">${esc(F.impDraft||'')}</textarea>
