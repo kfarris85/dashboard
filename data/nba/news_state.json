@@ -34,7 +34,6 @@
   "CLE|Nae'Qwan Tomlin": "Out",
   "DET|Javonte Green": "Out",
   "DET|Paul Reed": "Out",
-  "DET|Isaiah Joe": "Day-To-Day",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
   "HOU|Steven Adams": "Out",
@@ -53,9 +52,9 @@
   "MEM|Richie Saunders": "Out",
   "MIA|Davion Mitchell": "Out",
   "MIA|Andrew Wiggins": "Out",
+  "MIL|Caris LeVert": "Out",
+  "MIL|Tyler Herro": "Out",
   "MIL|Nate Ament": "Out",
-  "MIL|Caris LeVert": "Day-To-Day",
-  "MIL|Tyler Herro": "Day-To-Day",
   "MIL|Jaime Jaquez Jr.": "Out",
   "MIL|Myles Turner": "Out",
   "MIN|Terrence Shannon Jr.": "Out",
@@ -235,5 +234,9 @@
     "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "DET Isaiah Joe (31 mpg): Day-To-Day -> off the list",
+  "MIL Tyler Herro (33 mpg): Day-To-Day -> Out"
  ]
 }
