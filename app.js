@@ -3831,7 +3831,7 @@ function sitTestHTML(){   // Dec 14 2026: renamed; it shadowed the live sitHTML(
 S.earlyF=S.earlyF||{};
 function loadEarly(d){ if(S.earlyF[d]!==undefined) return; S.earlyF[d]=null; fetch(`data/cbb/early/${d}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{ S.earlyF[d]=j||{}; boRerender(); }).catch(()=>{ S.earlyF[d]={}; }); }
 function earlyHTML(){
-  const J=S.sit, O=J&&J.opener?J.opener.filter(r=>r.lg==='cbb'):[], L=(J&&J.opener_live)||[], PR=(J&&J.prereg)||null; const days=[ymd(new Date()),ymd(new Date(Date.now()+864e5))]; days.forEach(loadEarly);
+  const J=S.sit, O=J&&J.opener?J.opener.filter(r=>r.lg==='cbb'):[], L=(J&&J.opener_live)||[], PR=(J&&J.prereg)||null; const isoD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()), days=[isoD(new Date()),isoD(new Date(Date.now()+864e5))]; days.forEach(loadEarly);   // Dec 19 2026: files are YYYY-MM-DD (ymd() gave YYYYMMDD, so these never loaded)
   const pc=x=>x==null?'—':Math.round(x)+'%', rg=r=>r.ci?`<small class="muted" style="display:block">${Math.round(r.ci[0])}–${Math.round(r.ci[1])}%</small>`:'';
   const ST={proven:'✅ proven',failed:'❌ failed',clv_positive:'📈 beats close',collecting:'collecting',exploratory:'shown only'};
   const clvC=r=>r.clv_avg==null?'—':`${r.clv_avg>0?'+':''}${r.clv_avg.toFixed(2)} pts${r.clv_t!=null?`<small class="muted" style="display:block">t ${r.clv_t.toFixed(1)}</small>`:''}`;

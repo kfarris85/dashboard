@@ -1,3 +1,10 @@
+# Bug sweep (Dec 19, 2026)
+
+- New **Bug Sweep** workflow (run by hand, `scripts/bug_sweep.py`): on a phone-size screen it taps game rows, full details, every details tab, card tools, the ⋯ menu (Follow and Multiview, each twice), a player name, every menu page, Track record sections, Line check, Brackets, Fantasy and Arena tabs, search, and every Streak Board tab. Reports JavaScript and console errors, site files that fail to load, and pages that scroll sideways.
+- First run after the cleanups: no JavaScript errors, no layout overflow, player taps work.
+- **Fixed:** Today's best asked for the night-before college hoops file as `20261219.json`, but the files are `2026-12-19.json`, so its night-before list never loaded there (Home's copy was fine). Build 2026-12-19-cl3, sw cache gc-v1197.
+- Open: the Multiview → Android widget post to ntfy.sh was refused from GitHub's test machine (CORS error, likely ntfy limiting GitHub's IPs). The topic had no messages in the last 24 h.
+
 # Cleanup 2: stake sizing, hot/cold, Game sim, Matchup, Player props, old design (Dec 19, 2026)
 
 - Kyle approved cuts 1, 2, 3, 4, 6 and 7 from the cleanup list (kept Arena and Multiview).

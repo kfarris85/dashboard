@@ -36,13 +36,18 @@ def espn(route):
     route.fulfill(status=st, body=body, headers={"access-control-allow-origin": "*", "content-type": "application/json"})
 
 
-IGNORE = ("favicon", "net::ERR_ABORTED", "Failed to load resource: net::ERR_FAILED")
+IGNORE = ("favicon", "net::ERR_ABORTED", "Failed to load resource: net::ERR_FAILED",
+          "the server responded with a status of 404")   # the matching 404 is reported (or allowed) by the response check
+# Files the site asks for before their job has written them: tomorrow's night-before college hoops file (5:41 PM CT)
+# and tonight's NBA late re-price (5:47 PM CT). A 404 for these is normal, not a bug.
+import re as _re
+OPTIONAL = _re.compile(r"data/(cbb/early|nba/late)/\d{4}-\d{2}-\d{2}\.json")
 
 
 def wire(pg):
     pg.on("pageerror", lambda e: note("JS", str(e)[:220]))
     pg.on("console", lambda m: m.type == "error" and not any(s in m.text for s in IGNORE) and note("console", m.text[:220]))
-    pg.on("response", lambda r: r.url.startswith(ORIGIN) and r.status >= 400 and note("missing", f"{r.status} {r.url.replace(ORIGIN, '')[:120]}"))
+    pg.on("response", lambda r: r.url.startswith(ORIGIN) and r.status >= 400 and not OPTIONAL.search(r.url) and note("missing", f"{r.status} {r.url.replace(ORIGIN, '')[:120]}"))
     pg.route("https://site.api.espn.com/**", espn)
     pg.route("https://sports.core.api.espn.com/**", espn)
 
