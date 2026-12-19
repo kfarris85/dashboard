@@ -1,9 +1,9 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 17:47",
- "by": "clock",
+ "updated": "2026-12-18 18:05",
+ "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:00PM ET"
  ],
  "games": {
   "401910133": {
@@ -25,8 +25,8 @@
    "winner": "NY",
    "win": 79.0,
    "proj": [
-    115,
-    105
+    116,
+    106
    ],
    "spread_pick": "NY -9.5",
    "why": "NY lineup +10.8 pts; NY team form +0.9; home court +2.1; Miles McBride (NY) out; Landry Shamet (NY) out; Anthony Davis (WSH) out; Jamir Watkins (WSH) out",
@@ -83,18 +83,18 @@
   },
   "401910138": {
    "winner": "DET",
-   "win": 58.0,
+   "win": 60.0,
    "proj": [
     110,
-    112
+    113
    ],
    "spread_pick": "DET -1.5",
-   "why": "CLE lineup +2.1 pts; DET team form +2.3; home court +2.1; Cade Cunningham (DET) out; Paul Reed (DET) out; Isaiah Joe (DET) 50% to play",
+   "why": "CLE lineup +1.3 pts; DET team form +2.3; home court +2.1; Cade Cunningham (DET) out; Paul Reed (DET) out",
    "was": {
     "winner": "DET",
     "win": 58.0
    },
-   "moved": 0.0
+   "moved": 2.0
   },
   "401910134": {
    "winner": "MIA",
@@ -128,18 +128,18 @@
   },
   "401910141": {
    "winner": "PHX",
-   "win": 57.0,
+   "win": 62.0,
    "proj": [
-    114,
-    112
+    115,
+    111
    ],
    "spread_pick": "MIL +6.5",
-   "why": "PHX lineup +1.5 pts; PHX team form +2.8; home court +2.1; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Nate Ament (MIL) out; Jaime Jaquez Jr. (MIL) out; Tyler Herro (MIL) 50% to play",
+   "why": "PHX lineup +1.8 pts; PHX team form +2.8; home court +2.1; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Nate Ament (MIL) out; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out",
    "was": {
     "winner": "PHX",
     "win": 58.0
    },
-   "moved": -1.0
+   "moved": 4.0
   },
   "401910142": {
    "winner": "MIN",
