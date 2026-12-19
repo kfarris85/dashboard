@@ -1,12 +1,35 @@
 {
  "date": "2026-12-18",
  "seen": {
+  "CHA|Coby White": "Out",
+  "CHA|Kon Knueppel": "Out",
+  "GS|De'Anthony Melton": "Out",
+  "GS|Draymond Green": "Out",
+  "GS|Moses Moody": "Out",
+  "GS|Jimmy Butler III": "Out",
+  "GS|Kristaps Porzingis": "Out",
+  "NY|Mohamed Diawara": "Out",
+  "NY|Landry Shamet": "Out",
+  "NY|Miles McBride": "Out",
+  "NY|Jordan Clarkson": "Out",
+  "OKC|Alex Caruso": "Out",
+  "OKC|Jalen Williams": "Out",
+  "OKC|Thomas Sorber": "Out",
+  "OKC|Cason Wallace": "Out",
+  "OKC|Chet Holmgren": "Out",
+  "TOR|Jamison Battle": "Out",
+  "TOR|Scottie Barnes": "Out",
+  "TOR|Kawhi Leonard": "Out",
+  "TOR|Kevin McCullar Jr.": "Day-To-Day",
+  "TOR|Trayce Jackson-Davis": "Out",
+  "WSH|Anthony Davis": "Out",
+  "WSH|Tristan Vukcevic": "Out",
+  "WSH|Justin Champagnie": "Out",
+  "WSH|Jamir Watkins": "Out",
   "BOS|Baylor Scheierman": "Out",
   "BKN|Egor Demin": "Out",
   "BKN|Nolan Traore": "Out",
-  "CHA|Coby White": "Out",
-  "CHA|Kon Knueppel": "Out",
-  "CHI|Noa Essengue": "Day-To-Day",
+  "CHI|Noa Essengue": "Out",
   "CHI|Caleb Wilson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
   "DET|Javonte Green": "Out",
@@ -14,12 +37,7 @@
   "DET|Isaiah Joe": "Day-To-Day",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
-  "GS|De'Anthony Melton": "Out",
-  "GS|Draymond Green": "Out",
-  "GS|Moses Moody": "Out",
-  "GS|Jimmy Butler III": "Out",
-  "GS|Kristaps Porzingis": "Out",
-  "HOU|Steven Adams": "Day-To-Day",
+  "HOU|Steven Adams": "Out",
   "LAC|Aaron Gordon": "Out",
   "LAC|Zeke Nnaji": "Out",
   "LAC|Bradley Beal": "Out",
@@ -48,15 +66,6 @@
   "NO|Bennedict Mathurin": "Out",
   "NO|Karlo Matkovic": "Out",
   "NO|AJ Johnson": "Day-To-Day",
-  "NY|Mohamed Diawara": "Out",
-  "NY|Landry Shamet": "Out",
-  "NY|Miles McBride": "Out",
-  "NY|Jordan Clarkson": "Out",
-  "OKC|Alex Caruso": "Out",
-  "OKC|Jalen Williams": "Out",
-  "OKC|Thomas Sorber": "Out",
-  "OKC|Cason Wallace": "Out",
-  "OKC|Chet Holmgren": "Out",
   "ORL|Wendell Carter Jr.": "Out",
   "ORL|Noah Penda": "Out",
   "ORL|Jonathan Isaac": "Out",
@@ -72,17 +81,8 @@
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
-  "TOR|Jamison Battle": "Out",
-  "TOR|Scottie Barnes": "Out",
-  "TOR|Kawhi Leonard": "Out",
-  "TOR|Kevin McCullar Jr.": "Day-To-Day",
-  "TOR|Trayce Jackson-Davis": "Out",
   "UTAH|Darryn Peterson": "Out",
-  "UTAH|Josh Green": "Out",
-  "WSH|Anthony Davis": "Out",
-  "WSH|Tristan Vukcevic": "Out",
-  "WSH|Justin Champagnie": "Out",
-  "WSH|Jamir Watkins": "Out"
+  "UTAH|Josh Green": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
@@ -200,7 +200,7 @@
   "NY|Landry Shamet": "18",
   "WSH|Anthony Davis": "27"
  },
- "last_trigger": 1797636859,
+ "last_trigger": 1797638660,
  "triggers": [
   {
    "at": "16:34",
@@ -226,11 +226,14 @@
     "ORL Wendell Carter Jr. (30 mpg): Day-To-Day -> Out",
     "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "18:04",
+   "why": [
+    "BOS Baylor Scheierman (22 mpg): Day-To-Day -> Out",
+    "BOS Payton Pritchard (30 mpg): Out -> off the list",
+    "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "BOS Baylor Scheierman (22 mpg): Day-To-Day -> Out",
-  "BOS Payton Pritchard (30 mpg): Out -> off the list",
-  "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
  ]
 }
