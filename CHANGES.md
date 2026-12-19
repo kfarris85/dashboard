@@ -6,7 +6,8 @@
 - **Quick panel:** no weather box on indoor games (it only ever said "No weather effect"); no six-color "Cover % colors" legend; the moneyline box keeps its one-line model-vs-Vegas sentence (the season accuracy paragraph lives on Track record).
 - **Game rows:** the "V99" Vegas tag next to the moneyline % is gone (Vegas % is in the quick panel).
 - **Fixed:** "★ Line alert" printed beside the moneyline pick (e.g. Louisville 98.9%) when the alert is about the spread side the model is 3+ points off (E Michigan +24.5). It now reads "★ Line alert: EMU +24.5".
-- Build 2026-12-19-cl4, sw cache gc-v1198.
+- The "89 games · 14 live" chips are gone too: the day header already says it (and the chips counted every loaded day, so they disagreed with it).
+- Build 2026-12-19-cl5, sw cache gc-v1199. Page Test no longer fails a dead-even projection (Gonzaga 76.8–76.8) as a flipped pick.
 
 # Bug sweep (Dec 19, 2026)
 

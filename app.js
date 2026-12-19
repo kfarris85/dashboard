@@ -522,7 +522,7 @@ function render(){
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
       if(p.best&&(r.ats==='win'||r.ats==='loss')){bestDone++; if(r.ats==='win') bestW++;}}}
-  $('summary').innerHTML=stripHTML([[evs.length,(evs.length===1?'game':'games')+(L.nav==='week'?(wkLong()?' this bowl season':wkNow()?' this week':' that week'):'')],[live||null,'live','live'],
+  $('summary').innerHTML=stripHTML([   // Dec 19 2026: game/live counts dropped, the day headers already show them
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 ATS',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
