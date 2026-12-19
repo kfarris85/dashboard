@@ -1,56 +1,11 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 18:05",
+ "updated": "2026-12-18 18:34",
  "by": "news",
  "notes": [
-  "official report 07:00PM ET"
+  "official report 07:30PM ET"
  ],
  "games": {
-  "401910133": {
-   "winner": "OKC",
-   "win": 60.0,
-   "proj": [
-    107,
-    104
-   ],
-   "spread_pick": "CHA +3.5",
-   "why": "OKC lineup +4.0 pts; OKC team form +1.2; home court +2.1; Chet Holmgren (OKC) out; Jalen Williams (OKC) out; Kon Knueppel (CHA) out; Coby White (CHA) out",
-   "was": {
-    "winner": "OKC",
-    "win": 60.0
-   },
-   "moved": 0.0
-  },
-  "401910135": {
-   "winner": "NY",
-   "win": 79.0,
-   "proj": [
-    116,
-    106
-   ],
-   "spread_pick": "NY -9.5",
-   "why": "NY lineup +10.8 pts; NY team form +0.9; home court +2.1; Miles McBride (NY) out; Landry Shamet (NY) out; Anthony Davis (WSH) out; Jamir Watkins (WSH) out",
-   "was": {
-    "winner": "NY",
-    "win": 76.0
-   },
-   "moved": 3.0
-  },
-  "401910139": {
-   "winner": "GS",
-   "win": 53.0,
-   "proj": [
-    114,
-    113
-   ],
-   "spread_pick": "TOR +3.5",
-   "why": "GS lineup +1.6 pts; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Scottie Barnes (TOR) out; Jamison Battle (TOR) out; Kawhi Leonard (TOR) out",
-   "was": {
-    "winner": "TOR",
-    "win": 55.0
-   },
-   "moved": 8.0
-  },
   "401910136": {
    "winner": "BOS",
    "win": 88.0,
@@ -88,8 +43,8 @@
     110,
     113
    ],
-   "spread_pick": "DET -1.5",
-   "why": "CLE lineup +1.3 pts; DET team form +2.3; home court +2.1; Cade Cunningham (DET) out; Paul Reed (DET) out",
+   "spread_pick": "DET +1.5",
+   "why": "CLE lineup +1.3 pts; DET team form +2.3; home court +2.1; Cade Cunningham (DET) out; Paul Reed (DET) out; Vegas favors CLE \u2014 lower confidence",
    "was": {
     "winner": "DET",
     "win": 58.0
@@ -103,7 +58,7 @@
     111,
     120
    ],
-   "spread_pick": "LAC +10.5",
+   "spread_pick": "LAC +9.5",
    "why": "MIA lineup +4.2 pts; MIA team form +2.6; home court +2.1; Bradley Beal (LAC) out; Aaron Gordon (LAC) out; Jordan Miller (LAC) out; Davion Mitchell (MIA) out; Andrew Wiggins (MIA) out",
    "was": {
     "winner": "MIA",
@@ -128,33 +83,33 @@
   },
   "401910141": {
    "winner": "PHX",
-   "win": 62.0,
+   "win": 58.0,
    "proj": [
-    115,
-    111
+    113,
+    110
    ],
-   "spread_pick": "MIL +6.5",
+   "spread_pick": "MIL +7.5",
    "why": "PHX lineup +1.8 pts; PHX team form +2.8; home court +2.1; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Nate Ament (MIL) out; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out",
    "was": {
     "winner": "PHX",
     "win": 58.0
    },
-   "moved": 4.0
+   "moved": 0.0
   },
   "401910142": {
    "winner": "MIN",
-   "win": 63.0,
+   "win": 60.0,
    "proj": [
     111,
-    115
+    114
    ],
-   "spread_pick": "MIN -2.5",
-   "why": "MIN lineup +0.8 pts; MIN team form +1.1; home court +2.1; Luka Doncic (LAL) 50% to play; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out",
+   "spread_pick": "MIN -1.5",
+   "why": "MIN team form +1.1; home court +2.1; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out",
    "was": {
     "winner": "MIN",
     "win": 61.0
    },
-   "moved": 2.0
+   "moved": -1.0
   },
   "401910143": {
    "winner": "NO",
@@ -175,8 +130,8 @@
    "winner": "SA",
    "win": 83.0,
    "proj": [
-    106,
-    118
+    107,
+    119
    ],
    "spread_pick": "CHI +12.5",
    "why": "SA lineup +7.4 pts; SA team form +2.1; home court +2.1; Caleb Wilson (CHI) out; De'Aaron Fox (SA) out",
