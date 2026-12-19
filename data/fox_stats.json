@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:45:32+00:00",
+ "updated": "2026-12-19T20:45:40+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1257,7 +1257,7 @@
     "SJU"
    ],
    "standing": [
-    "7TH BIG EAST",
+    "6TH BIG EAST",
     "3RD BIG EAST"
    ],
    "stats": [
@@ -1467,7 +1467,7 @@
     "CREI"
    ],
    "standing": [
-    "9TH BIG EAST",
+    "8TH BIG EAST",
     "4TH BIG EAST"
    ],
    "stats": [
@@ -1593,7 +1593,7 @@
     "AUB"
    ],
    "standing": [
-    "11TH BIG TEN",
+    "10TH BIG TEN",
     "11TH SEC"
    ],
    "stats": [
@@ -1635,7 +1635,7 @@
     "SDSU"
    ],
    "standing": [
-    "3RD BIG 12",
+    "4TH BIG 12",
     "4TH PAC-12"
    ],
    "stats": [
@@ -1929,7 +1929,7 @@
     "WAKE"
    ],
    "standing": [
-    "4TH BIG 12",
+    "5TH BIG 12",
     "13TH ACC"
    ],
    "stats": [
@@ -2227,34 +2227,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "28.6",
-     "30.6"
+     "TOTAL YARDS",
+     "255",
+     "363"
+    ],
+    [
+     "TOTAL PLAYS",
+     "50",
+     "69"
+    ],
+    [
+     "YARDS PER PLAY",
+     "5.1",
+     "5.3"
     ],
     [
      "PASS YARDS",
-     "191.7",
-     "165.4"
+     "135",
+     "216"
     ],
     [
-     "RUSH YARDS",
-     "185.8",
-     "214.5"
+     "YARDS PER PASS",
+     "7.1",
+     "5.4"
     ],
     [
-     "OPP PTS/G",
-     "11.8",
-     "14.0"
+     "RUSHING YARDS",
+     "120",
+     "147"
     ],
     [
-     "OPP PASS YARDS",
-     "202.3",
-     "169.6"
+     "RUSH AVG",
+     "3.9",
+     "5.1"
     ],
     [
-     "OPP RUSH YARDS",
-     "80.9",
-     "106.5"
+     "TURNOVERS",
+     "2",
+     "3"
     ]
    ]
   },
@@ -3158,7 +3168,7 @@
    ],
    "standing": [
     "2ND ACC",
-    "8TH BIG EAST"
+    "7TH BIG EAST"
    ],
    "stats": [
     [
@@ -4248,7 +4258,7 @@
     [
      "SV",
      "897",
-     "859"
+     "893"
     ],
     [
      "A",
@@ -4490,27 +4500,27 @@
     [
      "GPG",
      "3.2",
-     "4.0"
+     "3.9"
     ],
     [
      "SPG",
      "27.3",
-     "31.5"
+     "30.6"
     ],
     [
      "SV",
      "905",
-     "805"
+     "832"
     ],
     [
      "A",
      "5.6",
-     "6.5"
+     "6.3"
     ],
     [
      "GAA",
      "2.9",
-     "2.8"
+     "2.7"
     ]
    ]
   },
@@ -4610,7 +4620,7 @@
    ],
    "standing": [
     "3RD BIG WEST",
-    "13TH BIG TEN"
+    "12TH BIG TEN"
    ],
    "stats": [
     [
@@ -4652,7 +4662,7 @@
    ],
    "standing": [
     "8TH HORIZON",
-    "10TH BIG TEN"
+    "9TH BIG TEN"
    ],
    "stats": [
     [
@@ -4988,7 +4998,7 @@
    ],
    "standing": [
     "5TH MEAC",
-    "4TH BIG 12"
+    "5TH BIG 12"
    ],
    "stats": [
     [
@@ -5766,7 +5776,7 @@
     [
      "SV",
      "970",
-     "809"
+     "831"
     ],
     [
      "A",
