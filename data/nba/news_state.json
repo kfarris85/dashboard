@@ -33,8 +33,6 @@
   "ORL|Paolo Banchero": "Out",
   "ORL|Franz Wagner": "Out",
   "ORL|Izaiyah Nelson": "Out",
-  "POR|Yang Hansen": "Out",
-  "POR|Jrue Holiday": "Out",
   "POR|Damian Lillard": "Out",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out"
@@ -158,8 +156,16 @@
   "WSH|Anthony Davis": "27",
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "TOR|Jamal Shead": "28"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797716968,
+ "triggers": [
+  {
+   "at": "15:49",
+   "why": [
+    "POR Jrue Holiday (30 mpg): Out -> off the list"
+   ]
+  }
+ ]
 }
