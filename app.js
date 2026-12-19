@@ -32,7 +32,7 @@ async function reopenCheck(){
 document.addEventListener('visibilitychange',reopenCheck);
 window.addEventListener('pagehide',()=>{ hiddenAt=Date.now(); });
 window.addEventListener('pageshow',e=>{ if(e.persisted) reopenCheck(); }); // restored from the back/forward cache
-function goHome(){ setMenu(false); S.league='home'; S.token++; clearTimeout(S.timer); S.events=[]; S.open.clear(); render(); openView(); window.scrollTo(0,0); }
+function goHome(){ setMenu(false); S.league='home'; S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.open.clear(); render(); openView(); window.scrollTo(0,0); }
 setInterval(()=>{ if(document.hidden) return; const t=typeof ageTxt==='function'?ageTxt():''; const st=S.last&&Date.now()-S.last>45000; document.querySelectorAll('[data-age]').forEach(e=>{ e.textContent=t; e.classList.toggle('stale',!!st); }); },1000); setInterval(()=>{ if(!document.hidden) checkBuild(); },300000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ checkBuild(); if(typeof LEAGUES!=='undefined'&&LEAGUES[S.league]&&S.events&&S.events.some(g=>g.state!=='post')&&Date.now()-(S.last||0)>8000) loadBoard(); } });
 const API=PROXY?'/api/espn/':'https://site.api.espn.com/apis/site/v2/sports/';
@@ -258,6 +258,7 @@ async function loadBoard(){
     const d=await getJSON(API+L.path+'/scoreboard?'+q).finally(()=>{ S.busy=false; });
     if(tok!==S.token) return;
     S.events=(d.events||[]).map(norm).sort((a,b)=>a.date-b.date);
+    S.evTok=tok;   // Dec 19 2026: games for this board are in (until then the page says Loading, not "No games")
     S.events.forEach(liveFix);
     S.weekNum=d.week&&d.week.number!=null?d.week.number:S.weekNum;
     if(!S.seasontype&&d.season) S.seasontype=d.season.type;
@@ -496,7 +497,7 @@ window.addEventListener('popstate',()=>{
   const r=navParse(location.hash); if(!r||!NAV_OK(r.lg)) return;
   S.navLock=true; setMenu(false);
   if(r.lg==='arena'&&r.sub&&S.ar){ S.ar.sel=r.sub; store.set('arsel',r.sub); }
-  if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
   else if(r.lg==='arena'){ renderArena(); loadArena(true); }
   S.navLock=false; navBackBtn();
   const y=navScr()[location.hash]||0; window.scrollTo(0,0); if(y) [80,400,900,1600].forEach(t=>setTimeout(()=>{ if(Math.abs(window.scrollY-y)>40&&document.documentElement.scrollHeight>y) window.scrollTo(0,y); },t));   // content may still be loading
@@ -539,7 +540,7 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
+  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
@@ -1394,7 +1395,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySele
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-l],[data-f],[data-more],[data-hl]'); if(!t) return;
   if(t.dataset.hl){ S.hLg=t.dataset.hl; renderHistory(); return; }
-  if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
   else if(t.dataset.f){ S.filter=t.dataset.f; render(); }
   else if(t.dataset.more){ const id=t.dataset.more; const closing=S.open.has(id)&&!t.dataset.dtabGo;
     if(closing) S.open.delete(id); else { if(!S.open.has(id)) S.justOpen=id; S.open.add(id); if(t.dataset.dtabGo) S.dtab[id]=t.dataset.dtabGo; }
@@ -1407,10 +1408,10 @@ function step(dir){
   const L=LEAGUES[S.league];
   if(L.nav==='day'){ const d=parseYmd(S.date||ymd(new Date())); d.setDate(d.getDate()+dir); S.date=ymd(d); }
   else { if(S.weekNum==null) return; S.week=Math.max(1,S.weekNum+dir); S.weekNum=S.week; }
-  S.events=[]; S.wkDay=null; S.open.clear(); render(); loadBoard();
+  S.events=[]; S.evTok=-1; S.wkDay=null; S.open.clear(); render(); loadBoard();
 }
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
-$('today').onclick=()=>{S.wkDay=null;S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
+$('today').onclick=()=>{S.wkDay=null;S.date=null;S.week=null;S.seasontype=null;S.events=[]; S.evTok=-1;S.open.clear();render();loadBoard();};
 $('refresh').onclick=()=>{ if(S.league==='fan'){ loadFan(true); return; } if(S.league==='arena'){ loadArena(true); return; } if(S.league==='home'){ loadData().then(()=>loadHome(true)); return; } if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
 function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='pga'&&(!S.pgLast||Date.now()-S.pgLast>20000)) loadPGA(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); }
 document.addEventListener('visibilitychange',wake);
@@ -1799,7 +1800,7 @@ document.addEventListener('click',e=>{
     const n=t.dataset.pname, id=t.dataset.pid, lg=t.dataset.plg||S.league;
     if(id&&LEAGUES[lg]) openPlayer({lg,id:String(id),name:n,img:''}); else window.open(SB_URL+'?q='+encodeURIComponent(n)+'#board','_blank','noopener'); }
   else if(t.dataset.pteam){ const [lg,tm]=t.dataset.pteam.split('|'); $('sres').hidden=true;
-    if(S.league!==lg){ S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); setQuery(tm); loadBoard(); }
+    if(S.league!==lg){ S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); setQuery(tm); loadBoard(); }
     else setQuery(tm);
     window.scrollTo({top:0,behavior:'smooth'}); }
   else if(t.dataset.pclose){ $('sres').hidden=true; }
@@ -3676,7 +3677,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-tkjump]')
 // Tap a game on Home: open that sport on the game's day with the card expanded
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-hgo]'); if(!t) return; const [lg,id,d]=t.dataset.hgo.split('|');
-  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null;
+  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null;
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set([id]); S.pendingScroll=id; render(); openView();
 });
 // Home: folded sections stay open across refreshes once opened
@@ -4414,7 +4415,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-arena]'); if(!t) return;
   const v=t.dataset.arena; S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; S.ar.sf='both'; S.ar.sp=0;
   const lg=v.split('|')[0]; if(S.ar.f!=='all'&&S.ar.f!==lg){ S.ar.f=lg; store.set('arf',lg); }
-  setMenu(false); S.league='arena'; store.set('league','arena'); S.token++; clearTimeout(S.timer); S.events=[]; S.open.clear(); render(); openView(); window.scrollTo(0,0);
+  setMenu(false); S.league='arena'; store.set('league','arena'); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.open.clear(); render(); openView(); window.scrollTo(0,0);
 });
 /* Dec 13 2026: "My Multiview" leads Home (replaces the closest/featured game). Each game: sport + status, teams with
    score (or projection), the model's spread pick with its cover-% color and ✓/✗ (covering now while live). */
