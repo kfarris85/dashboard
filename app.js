@@ -709,7 +709,7 @@ function bpiHTML(op){
     <p class="muted" style="font-size:12px">${esc(B.how||'')} If the “agrees” column keeps winning more over a few hundred picks, it becomes a filter. Until then it's a note on the card (open a game's details to see it).</p></div></details>`;
 }
 function modelHTML(g,p){
-  if(!p) return ''; const r=grade(g,p); S.betG[S.league+'|'+g.id]={g,p};
+  if(!p) return ''; const r=grade(g,p);
   const res=x=>x?`<span class="mres ${x}">${resText(x,g.state)}</span>`:'';
   const rows=[];
   // Dec 12 2026: the % is the market's no-vig % nudged by the model (the market has been the better forecaster in
@@ -5338,7 +5338,6 @@ function nxSec(title,sub,body,more){ return body?`<section class="nx-card"><div 
    Multiview) first, then tiles by kickoff window colored red -> green by the model's cover %. Tiles show the pick
    before kickoff, score + covering while live, score + ✓/✗ at the final. Tap = open that game's row on its sport page. */
 const NX_RAMP=['#9F1239','#B4441A','#A16207','#65770F','#2F7D32','#22C55E'];
- S.nxTodayMore=S.nxTodayMore||{}; S.nxTdMode=S.nxTdMode||store.get('nxtdm')||'cover';   // Dec 13: Cover % / Win % switch
 function nxTodayGames(){
   const today=ymd(new Date());
   return homeGames().filter(x=>LEAGUES[x.lg]&&(ymd(x.g.date)===today||x.g.state==='in'));
