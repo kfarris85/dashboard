@@ -193,6 +193,50 @@ def stamp():
 SEASON_TRACKER = '1EZUyTMkSO98ZEse6VXqXLCoAlNa8GXXiZ48s-j_aGao'
 
 
+FINAL_RE = re.compile(r'^(.+?)\s+(\d+)\s*[–-]\s*(.+?)\s+(\d+)$')
+SIDE_RE = re.compile(r'^(.+?)\s+([-+]?\d+(?:\.\d+)?|PK)$')
+
+
+def regrade(r):
+    """Dec 18 2026 audit: re-grade ATS and O/U from the final score instead of trusting the Log cell. The old graders
+    paired the picks sheet's home team with ESPN's home score, and ESPN sometimes flips home/away on neutral-site games
+    after the picks are made (e.g. Oregon State vs San Francisco, Nov 24), which inverted those grades. Returns the
+    fields changed. The straight-up result is left alone: it was checked against every final and is right."""
+    m = FINAL_RE.match(str(r.get('final') or '').strip())
+    if not m:
+        return []
+    n1, s1, n2, s2 = m.group(1), int(m.group(2)), m.group(3), int(m.group(4))
+    if s1 == s2:
+        return []
+    if (n1, n2) == (r['away'], r['home']):
+        a, h = s1, s2
+    elif (n1, n2) == (r['home'], r['away']):
+        a, h = s2, s1
+    else:   # final written in abbreviations (college football): take the order the straight-up result agrees with
+        ok = [(x, y) for x, y in ((s1, s2), (s2, s1)) if r.get('result') in ('✓', '✗')
+              and ((r['home'] if y > x else r['away']) == r['pick']) == (r['result'] == '✓')]
+        if len(ok) != 1:
+            return []
+        a, h = ok[0]
+    out = []
+    sm = SIDE_RE.match(str(r.get('spreadPick') or '').strip())
+    if sm and r.get('ats') in ('✓', '✗', 'P'):
+        t, v = sm.group(1), (0.0 if sm.group(2) == 'PK' else float(sm.group(2)))
+        mine = a if t == r['away'] else h if t == r['home'] else (s1 if t == n1 else s2 if t == n2 else None)
+        if mine is not None:
+            d = mine + v - (a + h - mine)
+            g = '✓' if d > 0 else '✗' if d < 0 else 'P'
+            if g != r['ats']:
+                out.append(('ats', r['ats'], g)); r['ats'] = g
+    lean, mt = str(r.get('lean') or '').strip(), r.get('mTotal')
+    if r.get('ou') in ('✓', '✗', 'P') and lean in ('Over', 'Under') and mt is not None:
+        t = a + h
+        g = 'P' if t == mt else ('✓' if (t > mt) == (lean == 'Over') else '✗')
+        if g != r['ou']:
+            out.append(('ou', r['ou'], g)); r['ou'] = g
+    return out
+
+
 def history():
     old = read_json('history.json')
     up = None
@@ -237,6 +281,10 @@ def history():
                      'result': g(row, 'Result').strip(), 'spreadPick': g(row, 'Spread Pick'), 'ats': g(row, 'ATS').strip(),
                      'fTotal': num(g(row, 'Formula Total')), 'mTotal': num(g(row, 'Market Total')), 'aTotal': num(g(row, 'Actual Total')),
                      'lean': g(row, 'Total Lean'), 'ou': g(row, 'O/U Result').strip(), 'clv': num(g(row, 'CLV')), 'beat': g(row, 'Beat Close').strip()})
+    fixed = [(r['key'], f) for r in rows for f in regrade(r)]
+    if fixed:
+        log(f'history: re-graded {len(fixed)} cells from the final score (Season Tracker Log differs): ' +
+            ', '.join(f"{k} {c} {a}->{b}" for k, (c, a, b) in fixed[:25]))
     # checks the Claude task made
     if len(rows) < kept:
         raise RuntimeError('lost rows converting the Log')

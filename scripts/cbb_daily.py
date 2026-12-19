@@ -315,6 +315,8 @@ def grade(picks, F):
         if not f:
             continue
         aa, as_, ha, hs = f
+        if (aa, ha) == (p['Home'], p['Away']):   # Dec 18 audit: ESPN flipped home/away (neutral site) after the pick
+            as_, hs = hs, as_
         win = p['Home'] if hs > as_ else p['Away']
         r = {'Game ID': p['Game ID'], 'Date': p['Date'], 'Away': p['Away'], 'Home': p['Home'], 'Pick': p['Probable Winner'],
              'Win %': p['Win %'], 'Vegas %': p.get('Vegas Win % (pick)', ''), 'Best Pick': p['Best Pick'],
@@ -422,7 +424,11 @@ def grade_clv(L, F, captured_files, ledger=True):
         res = []
         for r in rows:
             a_s, a_sc, h_s, h_sc = F[str(r['game_key'])]
+            if (a_s, h_s) == (r['home'], r['away']):   # Dec 18 audit: ESPN flipped home/away after the pick
+                a_sc, h_sc = h_sc, a_sc
             cl = close_line(r['game_key'])
+            if cl and (cl.get('home'), cl.get('away')) == (r['away'], r['home']):
+                cl = dict(cl, hs=None if cl['hs'] is None else -cl['hs'], hml=cl['aml'], aml=cl['hml'], home=cl['away'], away=cl['home'])
             if not (cl and cl.get('hs') is not None):   # no pickcenter close: fall back to the dashboard's line log
                 tc = tracker_close(r['game_key'])
                 if tc is not None:

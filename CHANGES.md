@@ -339,6 +339,13 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## 2026-12-18 — model logic audit
+- **History re-grade (publish_data.py):** ATS and O/U are now re-graded from the final score on every publish instead of trusting the Season Tracker Log cell. Fixes 16 legacy cells: 10 college hoops spreads (Nov 23–24), 3 college football spreads (Nov 7), 3 NBA totals (Nov 23, 27). Cause: ESPN flips home/away on some neutral-site games after picks are made (e.g. Oregon State vs San Francisco, Nov 24) and the old grader paired the picks sheet's home team with ESPN's home score. Straight-up results were already right.
+- **Graders hardened (cbb_daily.py, nba_daily.py):** scores and closing lines are matched to the picks by team abbreviation, so a flipped game grades correctly. No GitHub-era game was affected.
+- **NHL double count (model_eval.py):** NHL games were read from history.json and from data/nhl/results, so every game counted twice (182 vs 91). Would have switched on NHL calibration at 150 real games instead of 300.
+- **Name matching (market_layer.py):** exact team name first. 'LA'/'LAC' and 'SA'/'SAC' prefix-matched each other, so those games lost their model-vs-line gap.
+- **Golf finishes (pga_daily.py):** ranked by rounds completed, then score. Score alone ranked missed-cut players at +2 over 36 holes ahead of 72-hole finishers worse than +2. Q-School (no cut) grades were unaffected.
+
 ## Weakness review fixes #1, #3, #4, #5, #6 (Dec 18, 2026)
 - #6 Early-model badge: leagues under 300 graded picks (model_eval n) show "early · N graded" on cards, the quick panel and a page note.
 - #5 Page Test checks numbers: projected score on every team-sport pick, projected winner = pick, model within 30 pts of the market,

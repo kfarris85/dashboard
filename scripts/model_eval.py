@@ -153,6 +153,8 @@ H = json.load(open(os.path.join(DATA, 'history.json')))['rows']
 for r in H:
     if r.get('result') not in ('✓', '✗') or r.get('win') in (None, '') or r.get('vegas') in (None, ''):
         continue
+    if r['lg'] == 'NHL':   # Dec 18 2026 audit: NHL comes from data/nhl/results below; reading it here too counted every game twice
+        continue
     rows.append(dict(lg=r['lg'], date=r['date'], pm=float(r['win']) / 100, pv=float(r['vegas']) / 100,
                      y=1 if r['result'] == '✓' else 0, best=bool(r.get('bestOld', r.get('best'))),
                      ats=r.get('ats'), clv=r.get('clv'), beat=r.get('beat'),

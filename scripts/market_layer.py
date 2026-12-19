@@ -56,6 +56,13 @@ def home_margin_from_line(line, away, home):
         return None
     team, v = m.group(1), m.group(2)
     s = 0.0 if v.upper() in ('PK', 'EVEN', 'PICK') else float(v)
+    # Dec 18 2026 audit: exact name first. 'LA' vs 'LAC' (Rams/Chargers) and 'SA' vs 'SAC' (Spurs/Kings) both
+    # matched by prefix, so those games lost their model-vs-line gap.
+    t = str(team).strip().lower()
+    if t == str(home).strip().lower():
+        return -s
+    if t == str(away).strip().lower():
+        return s
     if _same(team, home) and not _same(team, away):
         return -s
     if _same(team, away) and not _same(team, home):
@@ -166,6 +173,7 @@ if __name__ == '__main__' and '--test' in sys.argv:
     g = {'away': 'CHI', 'home': 'ORL', 'proj': [104, 107], 'line': 'ORL -8.5', 'spreadPick': 'CHI +8.5', 'win': 70, 'vegas': 78}
     ev = {'leagues': {'nba': {'w_use': 0.0}}, 'rules': {'nba': {'gap_min': 5, 'status': 'testing'}}}
     apply('nba', [g], ev)
+    assert home_margin_from_line('LA -6.5', 'LAC', 'LA') == 6.5 and home_margin_from_line('SAC -5', 'SA', 'SAC') == 5.0
     assert g['gap'] == 5.5 and g['best'] and g['value']['side'] == 'CHI +8.5' and g['win'] == 78.0 and g['pm'] == 70, g
     g2 = dict(g, spreadPick='ORL -8.5'); g2.pop('pm'); g2.pop('bestOld'); apply('nba', [g2], ev)
     assert not g2['best'], 'side mismatch must not get a star'

@@ -72,12 +72,14 @@ def grade(pre_path, ev):
     pre = json.load(open(pre_path))
     c = (ev.get('competitions') or [{}])[0]
     rows = []
-    sc = {str(x['id']): topar(x.get('score')) for x in c.get('competitors', [])}
-    live = [k for k, v in sc.items() if v is not None]
-    order = sorted(live, key=lambda k: sc[k])
+    # Dec 18 2026 audit: rank by rounds completed first, then score to par. Ranking on score alone put a player who
+    # missed the cut at +2 (36 holes) ahead of everyone who finished worse than +2 over 72.
+    def rounds(x):
+        return sum(1 for l in (x.get('linescores') or []) if l.get('value') is not None or str(l.get('displayValue') or '').strip() not in ('', '-', '--'))
+    key = {str(x['id']): (-rounds(x), topar(x.get('score'))) for x in c.get('competitors', []) if topar(x.get('score')) is not None}
     for pid, o in pre['players'].items():
-        s = sc.get(pid)
-        pos = None if s is None else 1 + sum(1 for k in order if sc[k] < s)
+        k = key.get(pid)
+        pos = None if k is None else 1 + sum(1 for v in key.values() if v < k)
         rows.append([pre['event_id'], pre['event'], pre['start'], pid, o['name'], o['win'], o['top10'], o['cut'], '' if pos is None else pos])
     f = os.path.join(OUT, 'results.csv'); new = not os.path.exists(f)
     with open(f, 'a', newline='') as fh:

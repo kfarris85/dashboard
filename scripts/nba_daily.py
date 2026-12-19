@@ -312,8 +312,16 @@ def finals_for(d):
             continue
         c = (e.get('competitions') or [{}])[0]
         cs = {x.get('homeAway'): x for x in c.get('competitors', [])}
-        out[str(e['id'])] = (float(cs['away'].get('score') or 0), float(cs['home'].get('score') or 0))
+        out[str(e['id'])] = (float(cs['away'].get('score') or 0), float(cs['home'].get('score') or 0),
+                             (cs['away'].get('team') or {}).get('abbreviation'), (cs['home'].get('team') or {}).get('abbreviation'))
     return out, done
+
+
+def oriented(f, away, home):
+    """(away score, home score) in the picks file's orientation. Dec 18 audit: ESPN can flip home/away on a
+    neutral-site game (NBA Cup final, international games) after the picks are made."""
+    a, h = f[0], f[1]
+    return (h, a) if len(f) > 2 and (f[2], f[3]) == (home, away) else (a, h)
 
 
 def grade(picks, F):
@@ -322,7 +330,7 @@ def grade(picks, F):
         f = F.get(str(p['Game ID']))
         if not f:
             continue
-        as_, hs = f
+        as_, hs = oriented(f, p['Away'], p['Home'])
         win = p['Home'] if hs > as_ else p['Away']
         r = {'Game ID': p['Game ID'], 'Date': p['Date'], 'Away': p['Away'], 'Home': p['Home'], 'Pick': p['Probable Winner'],
              'Win %': p['Win %'], 'Vegas %': p.get('Vegas Win % (pick)', ''), 'Best Pick': p.get('Best Pick', ''),
@@ -414,7 +422,7 @@ def close_line(gid):
     if hs is None and pc.get('spread') is not None:
         hs = float(pc['spread'])
     prov = ((pc.get('provider') or {}).get('name')) or 'DraftKings'
-    return {'src': f'{src} ({prov})', 'hs': hs, 'hml': (pc.get('homeTeamOdds') or {}).get('moneyLine'),
+    return {'src': f'{src} ({prov})', 'home': home, 'away': away, 'hs': hs, 'hml': (pc.get('homeTeamOdds') or {}).get('moneyLine'),
             'aml': (pc.get('awayTeamOdds') or {}).get('moneyLine')}
 
 
@@ -443,7 +451,7 @@ def clv_rows(sheet, captured, run_tag):
 def grade_clv(L, tag, rows, F, key='clv', prefix='NBA CLV Results'):
     res = []
     for r in rows:
-        a_sc, h_sc = F[str(r['game_key'])]
+        a_sc, h_sc = oriented(F[str(r['game_key'])], r['away'], r['home'])
         x = dict(r)
         home_side = r['side'] == r['home']
         my, op = (h_sc, a_sc) if home_side else (a_sc, h_sc)
@@ -452,6 +460,8 @@ def grade_clv(L, tag, rows, F, key='clv', prefix='NBA CLV Results'):
         x['side_result'] = '✓' if dd > 0 else '✗' if dd < 0 else 'P'
         x['final'] = f"{r['away']} {int(a_sc)}–{r['home']} {int(h_sc)}"
         cl = close_line(r['game_key'])
+        if cl and (cl.get('home'), cl.get('away')) == (r['away'], r['home']):   # ESPN flipped home/away after the pick
+            cl = dict(cl, hs=None if cl['hs'] is None else -cl['hs'], hml=cl['aml'], aml=cl['hml'], home=cl['away'], away=cl['home'])
         if not (cl and cl.get('hs') is not None):   # no pickcenter close: fall back to the dashboard's line log
             tc = tracker_close(r['game_key'])
             if tc is not None:
