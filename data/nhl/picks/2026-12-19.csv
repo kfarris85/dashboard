@@ -1,0 +1,10 @@
+Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
+401892961,2026-12-19,11:00 AM,BOS,NJ,2.82,3.75,NJ,66,Strong,160,-192,63,★,NJ -1.5,BOS +1.5,56,6.57,6.5,Under,48,power #3 vs #25; model goals 2.8–3.8; home ice
+401892962,2026-12-19,12:00 PM,CGY,FLA,2.65,3.7,FLA,68,Strong,205,-250,69,★,FLA -1.5,CGY +1.5,54,6.36,5.5,Over,61,power #12 vs #30; model goals 2.7–3.7; home ice
+401892963,2026-12-19,2:30 PM,UTA,EDM,3.16,3.15,UTA,50,Toss-up,100,-120,48,,EDM -1.5,UTA +1.5,70,6.31,6.5,Under,44,power #11 vs #7; model goals 3.2–3.1; road team; Vegas favors EDM — lower confidence
+401892964,2026-12-19,6:00 PM,TB,TOR,3.36,2.76,TB,61,Solid,-148,124,57,,TB -1.5,TOR +1.5,62,6.12,6.5,Under,41,power #27 vs #5; model goals 3.4–2.8; road team
+401892965,2026-12-19,6:00 PM,STL,WSH,2.96,3.59,WSH,61,Solid,145,-175,61,★,WSH -1.5,STL +1.5,61,6.54,6.5,Under,48,power #9 vs #19; model goals 3.0–3.6; home ice
+401892966,2026-12-19,6:00 PM,LA,CBJ,2.93,2.91,LA,50,Toss-up,-105,-115,49,,CBJ -1.5,LA +1.5,71,5.84,5.5,Over,53,power #20 vs #14; model goals 2.9–2.9; road team; Vegas favors CBJ — lower confidence
+401892967,2026-12-19,6:00 PM,MTL,MIN,2.9,3.33,MIN,58,Lean,130,-155,58,,MIN -1.5,MTL +1.5,64,6.24,5.5,Over,59,power #8 vs #13; model goals 2.9–3.3; home ice
+401892968,2026-12-19,6:00 PM,DAL,WPG,3.15,2.87,DAL,55,Lean,-142,120,56,,DAL -1.5,WPG +1.5,67,6.02,5.5,Over,56,power #23 vs #10; model goals 3.1–2.9; road team
+401892969,2026-12-19,9:00 PM,SJ,VAN,3.34,3.13,SJ,54,Toss-up,-162,136,59,,SJ -1.5,VAN +1.5,67,6.47,6.5,Under,47,power #32 vs #28; model goals 3.3–3.1; road team
