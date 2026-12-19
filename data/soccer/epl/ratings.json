@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-18T12:40:18-06:00",
+"updated": "2026-12-19T05:40:21-06:00",
 "home_adv_goals": 0.24,
 "teams": {
 "359": {
@@ -17,7 +17,7 @@
 "team": "Manchester City",
 "att": 0.398,
 "def": 0.25,
-"rating": 0.648,
+"rating": 0.647,
 "cur": true
 },
 "306": {
@@ -222,9 +222,9 @@
 "rank": 25,
 "abbr": "SOU",
 "team": "Southampton",
-"att": -0.584,
+"att": -0.583,
 "def": -0.432,
-"rating": -1.016,
+"rating": -1.015,
 "cur": false
 }
 }

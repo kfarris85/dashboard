@@ -2123,3 +2123,4 @@ id,date,season,hid,aid,home,away,hname,aname,hg,ag,neutral
 401937600,2026-12-06,2026,185,21812,DAL,STL,FC Dallas,St. Louis CITY SC,0,2,0
 401938766,2026-12-12,2026,189,21300,NE,CLT,New England Revolution,Charlotte FC,2,0,0
 401938810,2026-12-12,2026,9727,21812,VAN,STL,Vancouver Whitecaps,St. Louis CITY SC,2,0,0
+401938809,2026-12-18,2026,9727,189,VAN,NE,Vancouver Whitecaps,New England Revolution,1,0,0
