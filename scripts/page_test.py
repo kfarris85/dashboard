@@ -105,11 +105,13 @@ except Exception as e:
 def in_season(lg):
     m = NOW.month
     return {"nfl": m in (9, 10, 11, 12, 1, 2), "cfb": m in (8, 9, 10, 11, 12, 1), "nba": m in (10, 11, 12, 1, 2, 3, 4, 5, 6),
-            "cbb": m in (11, 12, 1, 2, 3, 4), "nhl": m in (10, 11, 12, 1, 2, 3, 4, 5, 6), "mlb": m in (3, 4, 5, 6, 7, 8, 9, 10)}[lg]
+            "cbb": m in (11, 12, 1, 2, 3, 4), "nhl": m in (10, 11, 12, 1, 2, 3, 4, 5, 6), "mlb": m in (3, 4, 5, 6, 7, 8, 9, 10),
+            "epl": m in (8, 9, 10, 11, 12, 1, 2, 3, 4, 5), "mls": m in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11)}[lg]
 
 
 ESPN = {"nba": ("basketball/nba", ""), "cbb": ("basketball/mens-college-basketball", "groups=50&limit=400&"),
-        "nfl": ("football/nfl", None), "cfb": ("football/college-football", None), "nhl": ("hockey/nhl", ""), "mlb": ("baseball/mlb", "")}
+        "nfl": ("football/nfl", None), "cfb": ("football/college-football", None), "nhl": ("hockey/nhl", ""), "mlb": ("baseball/mlb", ""),
+        "epl": ("soccer/eng.1", ""), "mls": ("soccer/usa.1", "")}
 
 
 def espn_games(lg):
@@ -141,7 +143,7 @@ with sync_playwright() as p:
     def open_view(l):
         pg.evaluate("l=>{ const b=document.querySelector('[data-l=\"'+l+'\"]'); if(b) b.click(); }", l)
 
-    for lg in ("nba", "cbb", "nfl", "cfb", "nhl", "mlb"):
+    for lg in ("nba", "cbb", "nfl", "cfb", "nhl", "mlb", "epl", "mls"):
         if not in_season(lg):
             continue
         errs.clear()
@@ -169,13 +171,25 @@ with sync_playwright() as p:
                     first.locator("[data-more]").first.click()
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
-    for view, name in (("hist", "Track record"), ("ufc", "UFC"), ("parlay", "Parlay builder"), ("arena", "Arena"), ("fan", "Fantasy")):
+    # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
+    VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("parlay", "Parlay builder"), ("arena", "Arena"), ("fan", "Fantasy"),
+             ("stars", "Best bets"), ("mv", "Multiview"), ("slip", "Bet slip"), ("props", "Props"), ("lines", "Line moves"),
+             ("odds", "Season odds"), ("bracket", "Brackets"), ("gsim", "Game sim"), ("match", "Matchup builder"),
+             ("status", "Status page"), ("pga", "PGA Tour"), ("bets", "My bets"))
+    for view, name in VIEWS:
         errs.clear()
         pg.evaluate("()=>{ const b=document.querySelector('.brand h1'); if(b) b.click(); }")
         pg.wait_for_timeout(800)
         open_view(view)
         pg.wait_for_timeout(7000)
         check(not errs, f"{name} loads without errors" + (f": {errs[0]}" if errs else ""))
+        if view == "bracket":   # Dec 18 2026: CFP picks + the March Madness side
+            check(pg.locator(".cfp-picks .cfp-m").count() >= 7 or pg.locator("[data-bkw]").count() > 0, "Brackets shows the CFP picks")
+            for w in ("cbb", "cfp"):
+                errs.clear()
+                pg.evaluate("w=>{ const b=document.querySelector('[data-bkw=\"'+w+'\"]'); if(b) b.click(); }", w)
+                pg.wait_for_timeout(2500)
+                check(not errs, f"Brackets {w.upper()} view opens without errors" + (f": {errs[0]}" if errs else ""))
         if view == "fan":   # Dec 16 2026: the Fantasy tab loads fantasy.js and its player file
             check(pg.locator(".fan-wrap .fan-tabs").count() > 0, "Fantasy shows its page")
         if view == "arena":   # Dec 15 2026: the Arena draws its own page; check it rendered, and open each game it lists

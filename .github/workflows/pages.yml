@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.dep.outputs.page_url }}
+      url: ${{ steps.dep1.outputs.page_url || steps.dep.outputs.page_url }}
     steps:
       - name: Is Pages set to GitHub Actions?
         id: mode
@@ -41,6 +41,15 @@ jobs:
         if: steps.mode.outputs.bt == 'workflow'
         with:
           path: .
+      # Dec 18 2026: ~1 in 10 deploys failed with "No artifacts named github-pages were found" right after the upload
+      # finished (GitHub's artifact store catching up). Try once, wait, try again.
+      - uses: actions/deploy-pages@v4
+        id: dep1
+        if: steps.mode.outputs.bt == 'workflow'
+        continue-on-error: true
+      - name: Wait before retrying the deploy
+        if: steps.mode.outputs.bt == 'workflow' && steps.dep1.outcome == 'failure'
+        run: sleep 30
       - uses: actions/deploy-pages@v4
         id: dep
-        if: steps.mode.outputs.bt == 'workflow'
+        if: steps.mode.outputs.bt == 'workflow' && steps.dep1.outcome == 'failure'
