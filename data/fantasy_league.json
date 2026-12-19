@@ -1,1 +1,1 @@
-{"updated":"2026-12-19T00:52:14+00:00","leagues":[],"pending":[{"src":"espn","id":"954103810","sport":"nfl","why":"private league: waiting for the ESPN_S2 and ESPN_SWID secrets"},{"src":"yahoo","id":"nfl.l.63098","sport":"nfl","why":"YAHOO_CLIENT_ID / YAHOO_CLIENT_SECRET secrets not set yet"}]}
+{"updated": "2026-12-19T00:54:53+00:00", "leagues": [], "pending": []}
