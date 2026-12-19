@@ -1,3 +1,13 @@
+# Cleanup: parlay builder, My bets and the Today heat map removed (Dec 19, 2026)
+
+- Kyle asked to remove the **Parlay builder**, **My bets** and the **heat map** (the red-to-green Today tile grid on Home).
+- Gone with them: the "+ Log bet" buttons and the bet sheet on game cards, the ⋯ menu's "Log a bet", the props page's "+ Parlay" button, the hidden play-money slip (SLIP_OFF code), and the classic Home (`renderHomeClassic`; the classic design was already retired).
+- A reachability pass deleted every function nothing could reach any more: 103 declarations, about 1,100 lines of app.js (5,770 → 4,650) and 107 CSS rules. Some of it was already dead before today (old model-line chips, an injury alert row, Fox stats block, the old Home spotlight).
+- The ⋯ menu on cards now holds Multiview and Follow team. Home keeps My Multiview, Today's plays, line moves, prop streaks and saved props.
+- Saved bets and parlays stay in each phone's storage (mgc_bets, mgc_parlay) but nothing reads them now.
+- Streak Board: its "+ Parlay" and "Log a bet" buttons (which fed these two pages) are removed; its own Tools calculators stay. sw cache sb-v111111111111131.
+- Page Test no longer opens the removed pages. Build 2026-12-19-cl1, sw cache gc-v1195.
+
 # Week sports open on today (Dec 19, 2026)
 
 - Kyle: past games sat at the top of the list. NFL and College FB now open on **today's games only**. The other days of that week are buttons beside the week arrows (Thu 17, Today, Sun 20…), plus **All week**. The arrows still change the week; another week opens on All week, with a Today button to come back.

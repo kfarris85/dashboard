@@ -215,10 +215,10 @@ with sync_playwright() as p:
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
     # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
-    VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("parlay", "Parlay builder"), ("arena", "Arena"), ("fan", "Fantasy"),
-             ("stars", "Best bets"), ("mv", "Multiview"), ("slip", "Bet slip"), ("props", "Props"), ("lines", "Line moves"),
+    VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("arena", "Arena"), ("fan", "Fantasy"),
+             ("stars", "Best bets"), ("mv", "Multiview"), ("props", "Props"), ("lines", "Line moves"),
              ("odds", "Season odds"), ("bracket", "Brackets"), ("gsim", "Game sim"), ("match", "Matchup builder"),
-             ("status", "Status page"), ("pga", "PGA Tour"), ("bets", "My bets"))
+             ("status", "Status page"), ("pga", "PGA Tour"))
     for view, name in VIEWS:
         errs.clear()
         pg.evaluate("()=>{ const b=document.querySelector('.brand h1'); if(b) b.click(); }")
