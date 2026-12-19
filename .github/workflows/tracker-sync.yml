@@ -4,7 +4,7 @@ name: Season Tracker Sync (football)
 # "Season Tracker Sync": new key -> new row, existing key -> fill blank cells only. NBA and college hoops
 # rows are already written by their own model runs. Starts in shadow mode (compares, writes nothing).
 env:
-  MODE: shadow
+  MODE: live
   NTFY_TOPIC: kfarris-models-47a9150568a2
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
