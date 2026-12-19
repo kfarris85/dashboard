@@ -269,6 +269,29 @@ function playerDetail(lg,id){
     <div class="fan-tw"><table class="fan-t"><thead><tr><th>Date</th><th>Opp</th><th>FPts</th>${show.map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${log}</tbody></table></div>
     ${st?`<h4>Hit rates</h4><ul class="fan-st">${st}</ul>`:''}</div>`;
 }
+/* Dec 18 2026 (Kyle: "a simple way to do this"): paste the roster copied from the ESPN or Yahoo app; names are matched to
+   the player file. No sign-in, works for private leagues and any site. Replaces this device's list by default. */
+const impN=t=>' '+String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,' ').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+function impMatch(lg,text){
+  const d=F.d[lg]; if(!d) return [];
+  const T=impN(text), full={}, ini={};
+  for(const [id,p] of Object.entries(d.players)){ const n=impN(p.n).trim(); if(!n) continue; const parts=n.split(' ');
+    (full[n]=full[n]||[]).push(id); if(parts.length>1){ const k=parts[0][0]+' '+parts.slice(1).join(' '); (ini[k]=ini[k]||[]).push(id); } }
+  const best=ids=>ids.slice().sort((a,b)=>(d.players[b].g||0)-(d.players[a].g||0)||(d.players[b].avg||0)-(d.players[a].avg||0))[0];
+  const out=new Set();
+  for(const [n,ids] of Object.entries(full)) if(T.includes(' '+n+' ')) out.add(best(ids));
+  for(const [k,ids] of Object.entries(ini)){ if(ids.length!==1||out.has(ids[0])) continue;   // "J. Allen" style, only when it can mean one player
+    if(T.includes(' '+k+' ')&&!Object.keys(full).some(n=>n.endsWith(' '+k.split(' ').slice(1).join(' '))&&n!==impN(d.players[ids[0]].n).trim()&&T.includes(' '+n+' '))) out.add(ids[0]); }
+  return [...out];
+}
+function importBox(lg){
+  const open=!F.my[lg].length&&!leaguesFor(lg).length;
+  return `<details class="fan-imp"${open?' open':''}><summary>Paste your whole roster</summary>
+    <p class="nx-mu" style="margin:6px 0">In the ESPN or Yahoo app, open your team, select the roster text, copy it, and paste it here. Works for any league, private ones too. Kickers and defenses aren't tracked.</p>
+    <textarea id="fanimp" rows="5" placeholder="Paste your roster here">${esc(F.impDraft||'')}</textarea>
+    <label class="fan-impr"><input type="checkbox" id="fanimpr" ${F.impAdd?'':'checked'}> Replace the players already on this list</label>
+    <button class="fchip" type="button" data-fanimp="${lg}">Add players</button>${F.impMsg?`<p class="nx-mu fan-impm">${esc(F.impMsg)}</p>`:''}</details>`;
+}
 function searchBox(lg){
   const q=F.q.trim().toLowerCase(); let res='';
   if(q.length>=2){ const d=F.d[lg]; const xs=d?Object.entries(d.players).filter(([,p])=>p.n.toLowerCase().includes(q)).sort((a,b)=>b[1].avg-a[1].avg).slice(0,8):[];
@@ -277,7 +300,7 @@ function searchBox(lg){
 }
 function leagueCard(lg){
   const Ls=leaguesFor(lg);
-  if(!Ls.length) return pendingHTML(lg)+`<section class="nx-card fan-lgc"><h3>League</h3><p class="nx-mu">No ${LAB[lg]} league on this device yet. Add your ESPN league below: it shows your matchup and live score here, fills in your roster and takes rostered players off the waiver list. Until then, add your players below.</p></section>`+addLeagueBox(lg);
+  if(!Ls.length) return pendingHTML(lg)+`<details class="nx-card fan-lgc fan-pub"><summary>Public ESPN league? Connect it for live matchup scores</summary>${addLeagueBox(lg)}</details>`;
   return Ls.map(L=>{
     const me=myLeagueTeam(L), key=L.src+'|'+L.id;
     const pick=`<label class="fan-sel">Your team <select data-fanteam="${esc(key)}"><option value="">Choose…</option>${(L.teams||[]).map(t=>`<option value="${esc(t.id)}"${me&&String(me.id)===String(t.id)?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label>`;
@@ -302,7 +325,7 @@ function tabTeam(lg){
   const manual=new Set(F.my[lg].map(String));
   return leagueCard(lg)+`<section class="nx-card"><div class="fan-lh"><h3>My players</h3>${live.length?`<span class="fan-lv">${live.length} live · ${fmt(tot)} pts ${Object.keys(lr).length?(lg==='nfl'?'this week':'today (starters)'):'today'}</span>`:`<span class="nx-mu">${ids.length} player${ids.length===1?'':'s'}</span>`}</div>
     ${sorted.length?sorted.map(id=>playerRow(lg,id,{rm:manual.has(id),lr:lr[id]})).join(''):`<p class="nx-mu">Add the players on your roster to see projections, matchups, live points and streaks for them.</p>`}
-    ${searchBox(lg)}</section>`;
+    ${importBox(lg)}${searchBox(lg)}</section>`;
 }
 function tabSS(lg){
   const d=F.d[lg]; const ids=myIds(lg).filter(id=>d.players[id]);
@@ -401,8 +424,16 @@ async function loadFan(force){
 /* ---------------- events ---------------- */
 document.addEventListener('click',e=>{
   if(S.league!=='fan') return;
-  const t=e.target.closest('[data-fanlg],[data-fantab],[data-fanopen],[data-fanadd],[data-fanrm],[data-fanpos],[data-fansf],[data-fanladd],[data-fanlrm],[data-fanyauth]'); if(!t) return;
+  const t=e.target.closest('[data-fanlg],[data-fantab],[data-fanopen],[data-fanadd],[data-fanrm],[data-fanpos],[data-fansf],[data-fanladd],[data-fanlrm],[data-fanyauth],[data-fanimp]'); if(!t) return;
   const ds=t.dataset;
+  if(ds.fanimp){ const lg=ds.fanimp, ta=document.getElementById('fanimp'), txt=ta?ta.value:'', rep=(document.getElementById('fanimpr')||{}).checked!==false;
+    if(!F.d[lg]){ F.impMsg='Player list still loading. Try again in a few seconds.'; renderFan(); return; }
+    const got=impMatch(lg,txt);
+    if(!got.length){ F.impMsg='No players found in that text. Copy the roster page itself (player names), then paste again.'; renderFan(); return; }
+    const before=new Set(F.my[lg]); F.my[lg]=rep?got.slice():[...new Set(F.my[lg].concat(got))]; saveMy();
+    const added=got.filter(id=>!before.has(id)).length;
+    F.impMsg=`Found ${got.length} player${got.length===1?'':'s'}: ${got.slice(0,6).map(id=>F.d[lg].players[id].n).join(', ')}${got.length>6?'…':''}.`+(rep?'':` ${added} new.`)+' Wrong one? Tap it and remove it.';
+    F.impDraft=''; renderFan(); loadBoxes(lg,myIds(lg)).then(renderFan); return; }
   if(ds.fanyauth){ const i=document.getElementById('fanycid'), cid=(i?i.value:'').trim(); if(!cid){ if(i) i.focus(); return; }
     store.set('yclient',cid); window.open('https://api.login.yahoo.com/oauth2/request_auth?client_id='+encodeURIComponent(cid)+'&redirect_uri=oob&response_type=code&language=en-us','_blank','noopener'); return; }
   if(ds.fanladd){ const lg=ds.fanladd, inp=document.getElementById('fanlid'), id=lidParse(inp?inp.value:F.lidDraft);
@@ -421,9 +452,10 @@ document.addEventListener('click',e=>{
   if(ds.fansf){ F.sf=ds.fansf; F.open=null; renderFan(); return; }
 });
 document.addEventListener('input',e=>{ if(S.league!=='fan'||!e.target||e.target.id!=='fanq') return; F.q=e.target.value; renderFan(); });
+document.addEventListener('input',e=>{ if(S.league==='fan'&&e.target&&e.target.id==='fanimp'){ F.impDraft=e.target.value; F.impMsg=''; } });
 document.addEventListener('input',e=>{ if(S.league==='fan'&&e.target&&e.target.id==='fanlid'){ F.lidDraft=e.target.value; F.lidMsg=''; } });
 document.addEventListener('keydown',e=>{ if(S.league==='fan'&&e.key==='Enter'&&e.target&&e.target.id==='fanlid'){ const b=document.querySelector('[data-fanladd]'); if(b) b.click(); } });
-document.addEventListener('change',e=>{ const t=e.target; if(S.league!=='fan'||!t||!t.dataset||t.dataset.fanteam==null) return;
+document.addEventListener('change',e=>{ const t=e.target; if(S.league==='fan'&&t&&t.id==='fanimpr'){ F.impAdd=!t.checked; return; } if(S.league!=='fan'||!t||!t.dataset||t.dataset.fanteam==null) return;
   if(t.value) F.mine[t.dataset.fanteam]=t.value; else delete F.mine[t.dataset.fanteam]; store.set('fanteam',JSON.stringify(F.mine)); renderFan(); loadBoxes(F.lg,myIds(F.lg)).then(renderFan); });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.league==='fan'&&F.sb[F.lg]&&Date.now()-F.sb[F.lg].t>30000) loadFan(); });
 

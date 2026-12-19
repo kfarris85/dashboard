@@ -339,8 +339,14 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## Fantasy: paste your roster (Dec 18, 2026)
+- League ids removed (data/fantasy_cfg.json deleted, fantasy_league.json emptied); the GitHub league route stays dormant until a config is added.
+- My team → "Paste your whole roster": copy the roster from the ESPN or Yahoo app and paste; names (incl. Yahoo's "J. Allen" style) are matched to the
+  player file and become this device's list (replace by default). No sign-in, works for private leagues and any site. Kickers/defenses aren't tracked.
+- The public-ESPN "Add a league" box is now a collapsed option on the tab.
+
 ## Fantasy: private ESPN + Yahoo leagues through GitHub (Dec 18, 2026)
-- data/fantasy_cfg.json: ESPN 954103810 (private, NFL) and Yahoo nfl.l.63098. Every device sees them and picks its own team.
+- data/fantasy_cfg.json: two leagues (removed later the same day at Kyle's request). Every device sees them and picks its own team.
 - scripts/fantasy_league.py: Yahoo reader (XML API: standings, rosters with week points, scoreboard); Yahoo players mapped to ESPN ids by name+position
   so the tab's player data lines up. OAuth refresh token kept ENCRYPTED in data/yahoo_token.enc (key = YAHOO_CLIENT_SECRET secret).
   fantasy_league.json gets "pending" for leagues waiting on setup; the Fantasy tab shows what's missing.
