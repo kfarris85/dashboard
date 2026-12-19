@@ -4228,6 +4228,7 @@ const NXI={
   trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>',
   games:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
   fan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
+  war:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
   streak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -4247,7 +4248,7 @@ function nxMenuHTML(){
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season')).join('');
   const sbh=document.documentElement.classList.contains('sbh');
   return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
-    +(NOODDS?'':`<div class="nx-sw"><span class="on">Game Center</span><a href="${SB_URL}">Streak Board</a></div>`)
+    +(NOODDS?'':`<div class="nx-sw"><span class="on">Game Center</span><a href="https://kfarris85.github.io/war-room/?from=dash">War Room</a></div>`)   /* Dec 19 2026 (Kyle): War Room replaces Streak Board here */
     +it('home',ic('home'),'Home','')
     +it('mv',ic('mv'),'Multiview','',mvN?`<span class="nx-n">${mvN}</span>`:'')
     +it('arena',ic('arena'),'Arena','',arN?`<span class="nx-n lv" title="${arN} live">${arN}</span>`:'')
@@ -4285,7 +4286,7 @@ function nxChrome(){
     +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (Kyle): always "Sports" with a trophy */
     +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
     +`<button type="button" data-l="arena" aria-current="${S.league==='arena'}">${NXI.arena}Arena${arN?`<span class="nx-n lv">${arN}</span>`:''}</button>`
-    +(NOODDS?`<button type="button" data-l="fan" aria-current="${S.league==='fan'}">${NXI.fan}Fantasy</button>`:`<a href="${SB_URL}">${NXI.streak}Streaks</a>`)
+    +(NOODDS?`<button type="button" data-l="fan" aria-current="${S.league==='fan'}">${NXI.fan}Fantasy</button>`:`<a href="https://kfarris85.github.io/war-room/?from=dash">${NXI.war}War Room</a>`)   /* Dec 19 2026 (Kyle): War Room replaces Streaks */
     +`<button type="button" data-nxmenu="1" aria-current="false">${NXI.menu}Menu</button>`;
   if(bb.__h!==bh){ bb.innerHTML=bh; bb.__h=bh; }
 }

@@ -1,3 +1,11 @@
+# War Room replaces Streaks in the menus (Dec 19, 2026)
+
+- Kyle: change Streaks on the dashboard menus to War Room.
+- Phone bottom bar: "Streaks" → "War Room" (target icon), opens https://kfarris85.github.io/war-room/?from=dash. With betting odds off, that slot still shows Fantasy.
+- Side menu switch: "Game Center | Streak Board" → "Game Center | War Room".
+- Streak Board is still one tap away from Home ("Longest prop streaks → Board"), player names, and the Streak Board record on Track record.
+- Build 2026-12-19-cl7, sw cache gc-v1201.
+
 # Cards view removed, sport pages trimmed (Dec 19, 2026)
 
 - Kyle: take Cards off, keep Matchup and List, trim anything clunky.
