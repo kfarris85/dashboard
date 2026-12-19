@@ -1170,7 +1170,7 @@ html.nx .game.nx-row{border-radius:14px}
 .nx-row.s-in{box-shadow:inset 3px 0 0 var(--live)}
 .nr-main{display:flex;align-items:stretch;gap:12px;width:100%;padding:12px 14px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:72px}
 .nr-l{width:64px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.nr-st{font:700 12px/1.2 var(--f-body);color:var(--ink)}
+.nr-st{font:700 12px/1.2 var(--f-body);color:var(--ink);white-space:nowrap}
 .nr-st.lv{color:var(--live)}
 .s-post .nr-st{color:var(--muted)}
 .nr-sub{font-size:10.5px;color:var(--muted)}
@@ -1197,7 +1197,7 @@ html.nx .game.nx-row{border-radius:14px}
 .nr-ln em{flex:none;font:600 10.5px/1 var(--f-mono);font-style:normal;color:var(--muted)}
 .nr-ln em.hi{color:var(--accent)}
 .nr-ln .good{color:var(--good);font-weight:700}.nr-ln .bad{color:var(--bad);font-weight:700}
-.nx-row.ml2 .nr-main{gap:10px}.nx-row.ml2 .nr-l{width:52px}
+.nx-row.ml2 .nr-main{gap:10px}.nx-row.ml2 .nr-l{width:58px}
 .nr-ml{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
 .ml-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .ml-h span{font:600 9.5px/1.2 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}

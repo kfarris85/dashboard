@@ -3,7 +3,8 @@
 - All workflows green today; Page Test and Bug Sweep pass; War Room link loads.
 - **Fixed:** a sport page said "No College BB games on this date" for a second or two while ESPN loaded. It now says "Loading games…" until the board is in (S.evTok).
 - **Fixed:** List rows still cut a 4-letter pick off ("MSST +… covering"). The pick never truncates now; the status word does, and the column is 8px wider.
-- Build 2026-12-19-cl8, sw cache gc-v1202.
+- Row clocks no longer wrap ("H2 14:28" split onto two lines).
+- Build 2026-12-19-cl9, sw cache gc-v1203.
 
 # War Room replaces Streaks in the menus (Dec 19, 2026)
 
