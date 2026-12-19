@@ -2029,3 +2029,12 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 html.nx #row2:has(.nx-vw:not([hidden])) .filters{margin-inline-end:0;padding-inline-end:14px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
 @media(max-width:440px){html.nx .nx-vw button{padding:0 8px}}
 @media(max-width:380px){.wc-n b{font-size:15px;letter-spacing:-.015em}.wc-s{font-size:18px}.wc-t{gap:7px}}
+
+/* Dec 19 2026: day buttons beside the week arrows (NFL, college football) */
+#wkdays{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 12px 2px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
+#wkdays::-webkit-scrollbar{display:none}
+#wkdays button{flex:none;min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font:600 12.5px/1 var(--f-body);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#wkdays button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+#wkdays i{width:6px;height:6px;border-radius:50%;background:var(--live)}
+@media(max-width:560px){#navbox .lbl{white-space:nowrap}#wkdays button{padding:0 10px}}
+

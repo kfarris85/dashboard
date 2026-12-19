@@ -1,3 +1,10 @@
+# Week sports open on today (Dec 19, 2026)
+
+- Kyle: past games sat at the top of the list. NFL and College FB now open on **today's games only**. The other days of that week are buttons beside the week arrows (Thu 17, Today, Sun 20…), plus **All week**. The arrows still change the week; another week opens on All week, with a Today button to come back.
+- No games today: it opens on the next day that has some, or the last day once the week is over. A game still being played after midnight stays on Today.
+- The filters (Live, Value picks, Best picks, My teams) and search look through the whole week unless a day was tapped. Opening a game from Home or a link switches to that game's day.
+- The first count now reads "16 games this week", since the counts and record cover the week. Day sports (NBA, NHL, soccer, college hoops, MLB) already show one day and didn't change. Code: `wk*` functions and `S.wkDay` in app.js, `#wkdays` in app.css.
+
 # ESPN warning: retry first, then say what actually happened (Dec 19, 2026)
 
 - Kyle saw "ESPN isn't responding" while ESPN was up. Cause: any single missed scoreboard request (a phone waking up, a weak signal) put the warning up at once, and nothing retried for up to 2 minutes.

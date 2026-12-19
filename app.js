@@ -263,6 +263,8 @@ async function loadBoard(){
     S.events.forEach(liveFix);
     S.weekNum=d.week&&d.week.number!=null?d.week.number:S.weekNum;
     if(!S.seasontype&&d.season) S.seasontype=d.season.type;
+    if(S.week==null) S.wkCur=wkKey();
+    if(S.pendingScroll) wkShow(S.pendingScroll);
     S.err=null; S.last=new Date(d.savedAt||Date.now());   // a saved copy keeps its own age, so the header doesn't say "just now"
     snapTake(); loadRest(tok);
   }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now ('+(e.name==='AbortError'?'timed out':e.message)+'). '+(PROXY?'Check your internet connection. Retrying automatically.':'Close this tab and open the dashboard with "Start Dashboard.bat" in the same folder.'); }
@@ -446,6 +448,30 @@ function nxDayParts(gs){ const out=[]; let cur=null;
       out.push(['day'+k,`<h3 class="nx-dayh">${nxDayLbl(g.date)}<em>${n.length} game${n.length>1?'s':''}${lv?` · <i>${lv} live</i>`:''}</em></h3>`]); }
     out.push(['g'+g.id,card(g)]); }
   return out; }
+/* Dec 19 2026 (Kyle: "todays games on the page and the other games by using the week selector"): week sports (NFL, college football)
+   open on today. The other days of that week are buttons beside the week arrows; All week shows everything. No games today: the next
+   day that has some. Other weeks open on All week. A filter or a search looks through the whole week unless a day was tapped.
+   S.wkDay: null = automatic, 'all', or YYYYMMDD. A game still being played always counts as today's (late starts run past midnight). */
+S.wkDay=null; S.wkCur=null;
+const wkKey=()=>(S.seasontype||'')+'|'+S.weekNum;
+const wkNow=()=>S.week==null||wkKey()===S.wkCur;
+const gDay=g=>g.state==='in'?ymd(new Date()):ymd(g.date);
+const wkDays=()=>[...new Set(S.events.map(gDay))].sort();
+function wkSel(){ const L=LEAGUES[S.league]; if(!L||L.nav!=='week'||!S.events.length) return 'all';
+  const D=wkDays(); if(S.wkDay==='all'||D.includes(S.wkDay)) return S.wkDay;
+  if(S.filter!=='all'||S.q||!wkNow()) return 'all';
+  const t=ymd(new Date()); return D.find(d=>d>=t)||D[D.length-1]; }
+function wkShow(id){ const g=S.events.find(x=>x.id===id); if(g&&wkSel()!=='all'&&gDay(g)!==wkSel()) S.wkDay=gDay(g); }   // jumping to a game opens its day
+function wkBar(){ const row=document.querySelector('header.bar .mrow'); if(!row) return; let el=$('wkdays');
+  if(!el){ el=document.createElement('div'); el.id='wkdays'; el.setAttribute('role','group'); el.setAttribute('aria-label','Day'); row.appendChild(el); }
+  const L=LEAGUES[S.league], D=L&&L.nav==='week'?wkDays():[], sel=wkSel(), t=ymd(new Date()); el.hidden=!D.length; if(!D.length){ el.innerHTML=''; el.__h=''; return; }
+  const b=(k,lab,n,on,live,full)=>`<button type="button" data-wkd="${k}" aria-pressed="${on}" aria-label="${esc(full)}, ${n} game${n===1?'':'s'}">${live?'<i></i>':''}${lab}</button>`;
+  const h=(wkNow()?'':'<button type="button" data-wkd="now" aria-pressed="false">Today</button>')
+    +b('all','All week',S.events.length,sel==='all',false,'Whole week')
+    +D.map(d=>{ const gs=S.events.filter(g=>gDay(g)===d), x=parseYmd(d), full=x.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}); return b(d,d===t?'Today':x.toLocaleDateString([], {weekday:'short'})+' '+x.getDate(),gs.length,d===sel,gs.some(g=>g.state==='in'),full); }).join('');
+  if(el.__h!==h){ el.innerHTML=h; el.__h=h; const on=el.querySelector('[aria-pressed="true"]'); if(on) el.scrollLeft=on.offsetLeft-el.offsetLeft-(el.clientWidth-on.offsetWidth)/2; } }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-wkd]'); if(!t) return; if(t.dataset.wkd==='now'){ $('today').onclick(); return; }
+  S.wkDay=t.dataset.wkd; render(); window.scrollTo(0,0); });
 /* ---------- render ---------- */
 function matchGame(g,q){
   const hay=[g.home.full,g.home.abbr,g.home.loc,g.home.name,g.away.full,g.away.abbr,g.away.loc,g.away.name];
@@ -471,7 +497,7 @@ window.addEventListener('popstate',()=>{
   const r=navParse(location.hash); if(!r||!NAV_OK(r.lg)) return;
   S.navLock=true; setMenu(false);
   if(r.lg==='arena'&&r.sub&&S.ar){ S.ar.sel=r.sub; store.set('arsel',r.sub); }
-  if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
   else if(r.lg==='arena'){ renderArena(); loadArena(true); }
   S.navLock=false; navBackBtn();
   const y=navScr()[location.hash]||0; window.scrollTo(0,0); if(y) [80,400,900,1600].forEach(t=>setTimeout(()=>{ if(Math.abs(window.scrollY-y)>40&&document.documentElement.scrollHeight>y) window.scrollTo(0,y); },t));   // content may still be loading
@@ -486,6 +512,7 @@ function render(){
   setCurLbl();
   const isH=S.league==='home'||S.league==='parlay'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='slip'||S.league==='props'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='gsim'||S.league==='match'||S.league==='team'||S.league==='status'||S.league==='bets'||S.league==='arena'||S.league==='fan';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
+  wkBar();
   if(isH){ if(S.league==='home') renderHome(); else if(S.league==='parlay') renderParlay(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='slip') renderSlip(); else if(S.league==='props') renderProps(); else if(S.league==='lines') renderLines(); else if(S.league==='gsim') renderGsim(); else if(S.league==='match') renderMatch(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else if(S.league==='bets') renderBets(); else if(S.league==='arena') renderArena(); else if(S.league==='fan') renderFan(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
@@ -496,7 +523,7 @@ function render(){
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
       if(p.best&&(r.ats==='win'||r.ats==='loss')){bestDone++; if(r.ats==='win') bestW++;}}}
-  $('summary').innerHTML=stripHTML([[evs.length,evs.length===1?'game':'games'],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>{ const p=findPick(g); return p&&p.bestOld&&g.state!=='post'; }).length||null,'✓ best picks','good'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
+  $('summary').innerHTML=stripHTML([[evs.length,(evs.length===1?'game':'games')+(L.nav==='week'?(wkNow()?' this week':' that week'):'')],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>{ const p=findPick(g); return p&&p.bestOld&&g.state!=='post'; }).length||null,'✓ best picks','good'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 ATS',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
@@ -509,7 +536,7 @@ function render(){
   // Dec 17 2026 (Kyle): My teams no longer pinned to the top (the My teams filter stays). List view groups games by day:
   // days in order, and within a day live first, then upcoming by start time, finals last.
   const listV=NX&&S.nxView!=='cards', dk=g=>ymd(g.date);
-  const shown=evs.filter(visible).sort((a,b)=>(listV&&dk(a)!==dk(b)?a.date-b.date:0)||grp(a)-grp(b)||a.date-b.date);
+  const day=wkSel(), shown=evs.filter(g=>(day==='all'||gDay(g)===day)&&visible(g)).sort((a,b)=>(listV&&dk(a)!==dk(b)?a.date-b.date:0)||grp(a)-grp(b)||a.date-b.date);
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
@@ -1584,7 +1611,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySele
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-l],[data-f],[data-more],[data-hl]'); if(!t) return;
   if(t.dataset.hl){ S.hLg=t.dataset.hl; renderHistory(); return; }
-  if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
   else if(t.dataset.f){ S.filter=t.dataset.f; render(); }
   else if(t.dataset.more){ const id=t.dataset.more; const closing=S.open.has(id)&&!t.dataset.dtabGo;
     if(closing) S.open.delete(id); else { if(!S.open.has(id)) S.justOpen=id; S.open.add(id); if(t.dataset.dtabGo) S.dtab[id]=t.dataset.dtabGo; }
@@ -1597,10 +1624,10 @@ function step(dir){
   const L=LEAGUES[S.league];
   if(L.nav==='day'){ const d=parseYmd(S.date||ymd(new Date())); d.setDate(d.getDate()+dir); S.date=ymd(d); }
   else { if(S.weekNum==null) return; S.week=Math.max(1,S.weekNum+dir); S.weekNum=S.week; }
-  S.events=[]; S.open.clear(); render(); loadBoard();
+  S.events=[]; S.wkDay=null; S.open.clear(); render(); loadBoard();
 }
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
-$('today').onclick=()=>{S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
+$('today').onclick=()=>{S.wkDay=null;S.date=null;S.week=null;S.seasontype=null;S.events=[];S.open.clear();render();loadBoard();};
 $('refresh').onclick=()=>{ if(S.league==='fan'){ loadFan(true); return; } if(S.league==='arena'){ loadArena(true); return; } if(S.league==='home'){ loadData().then(()=>loadHome(true)); return; } if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='match'){ renderMatch(); return; } if(S.league==='gsim'){ loadData().then(renderGsim); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='props'){ S.props.ctx=null;S.props.ctxKey=null;loadProps();return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
 function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='pga'&&(!S.pgLast||Date.now()-S.pgLast>20000)) loadPGA(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); else if(S.league==='slip'&&(!S.slipLast||Date.now()-S.slipLast>30000)) loadSlip(); }
 document.addEventListener('visibilitychange',wake);
@@ -2027,11 +2054,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.player){ const [lg,id,name,img]=t.dataset.player.split('|'); openPlayer({lg,id,name,img}); }
   else if(t.dataset.pname){ // open the player in the Props tab (exact ESPN id when Details has it, else a name search in this league)
     const n=t.dataset.pname, id=t.dataset.pid, lg=t.dataset.plg||S.league;
-    S.league='props'; store.set('league','props'); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear();
+    S.league='props'; store.set('league','props'); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear();
     render(); window.scrollTo(0,0);
     if(id&&LEAGUES[lg]) propOpen({lg,id:String(id),name:n,img:''}); else propFind(n,LEAGUES[lg]?lg:null); }
   else if(t.dataset.pteam){ const [lg,tm]=t.dataset.pteam.split('|'); $('sres').hidden=true;
-    if(S.league!==lg){ S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.seasontype=null; S.weekNum=null; S.open.clear(); setQuery(tm); loadBoard(); }
+    if(S.league!==lg){ S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); setQuery(tm); loadBoard(); }
     else setQuery(tm);
     window.scrollTo({top:0,behavior:'smooth'}); }
   else if(t.dataset.pclose){ $('sres').hidden=true; }
@@ -5524,13 +5551,14 @@ function tickerRun(){
 })();
 // on a sport page, a ticker tap opens that game's card and brings it into view
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-tkjump]'); if(!t) return; const id=t.dataset.tkjump;
+  if(!document.querySelector(`[data-id="${id}"]`)){ wkShow(id); render(); }
   if(!S.open.has(id)){ S.open.add(id); const g=S.events.find(x=>x.id===id); repaint(id); if(g){ const tok=S.token; Promise.all([loadSummary(g),loadWx(g)]).then(()=>{ if(tok===S.token) repaint(id); }); } }
   const el=document.querySelector(`[data-id="${id}"]`); if(el) el.scrollIntoView({block:'start'}); });
 
 // Tap a game on Home: open that sport on the game's day with the card expanded
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-hgo]'); if(!t) return; const [lg,id,d]=t.dataset.hgo.split('|');
-  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.seasontype=null; S.weekNum=null;
+  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null;
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set([id]); S.pendingScroll=id; render(); openView();
 });
 // Home: folded sections stay open across refreshes once opened
@@ -6357,7 +6385,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.nxtd){ S.nxTodayLg=t.dataset.nxtd; renderHome(); return; }
   if(t.dataset.nxtdmore){ const k=t.dataset.nxtdmore; S.nxTodayMore[k]=!S.nxTodayMore[k]; renderHome(); return; }
   const [lg,id,d]=t.dataset.nxtile.split('|');
-  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.seasontype=null; S.weekNum=null;
+  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null;
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set(); S.nxQ=new Set([id]); S.pendingScroll=id; render(); openView();
 });
 
