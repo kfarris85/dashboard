@@ -339,6 +339,20 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## Weakness review fixes #1, #3, #4, #5, #6 (Dec 18, 2026)
+- #6 Early-model badge: leagues under 300 graded picks (model_eval n) show "early · N graded" on cards, the quick panel and a page note.
+- #5 Page Test checks numbers: projected score on every team-sport pick, projected winner = pick, model within 30 pts of the market,
+  daily models have today's picks (NBA/CBB/NHL), NFL/CFB cover upcoming games, CFP bracket = official field after Selection Day.
+- #4 ESPN: scripts/espn_watch.py in every Live Lines run checks scoreboard/summary/odds fields per in-season league; 2 failures in a row
+  -> phone alert (6 h repeat), recovery message; data/espn_watch.json + Status page row. Browser keeps the last good scoreboard per URL
+  (Cache API 'gc-sb-backup', 36 h) and shows a "saved copy from X min ago" banner when ESPN fails.
+- #1 Line value first: sport pages lead with beat-the-close % (model_eval clv) + ATS vs 52.4%. ★ = pre-registered night-before line
+  alert for college hoops (data/cbb/clv_eve picks, model 3+ pts off the night-before number, status testing) via publish_data.line_alerts();
+  labeled "★ Line alert". Data behind it: no league's model win % earns weight over the market (w_use ~0); CBB picks beat the close
+  427-323 (z 3.8); the old gap ★ went 15-21. No new ★ rule was fit to past results.
+- #3 College Football Model on GitHub (shadow, .github/workflows/cfb.yml, scripts/cfb_weekly.py): Drive scripts + cfbfastR data + ESPN
+  finals/slate; first run matched the Claude sheet 15/15. Check + go-live scheduled Dec 24. NFL cutover check stays Sun Dec 20.
+
 ## Fantasy: paste your roster (Dec 18, 2026)
 - League ids removed (data/fantasy_cfg.json deleted, fantasy_league.json emptied); the GitHub league route stays dormant until a config is added.
 - My team → "Paste your whole roster": copy the roster from the ESPN or Yahoo app and paste; names (incl. Yahoo's "J. Allen" style) are matched to the
