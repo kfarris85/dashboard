@@ -4482,7 +4482,7 @@ function nxRowCard(g){
   const ml=nxML(g,p), mlSt=()=>!ml?'':pre?nxHeatW(ml.m):g.state==='in'?`<span>${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}</span>`:(r.su==='win'?'<span class="good">✓</span>':r.su==='loss'?'<span class="bad">✗</span>':'');
   if(p&&p.spreadPick){ pk=esc(nxAbbrPick(p.spreadPick,g)); const mv=nxMoveVal(lg,g,p);
     if(g.state==='post') { pk+=r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''; ps=r.ats==='win'?'covered':r.ats==='loss'?'missed':r.ats==='push'?'push':''; }
-    else if(g.state==='in') ps=r.ats==='win'?'covering':r.ats==='loss'?'not covering':'even';
+    else if(g.state==='in') ps=r.ats==='win'?'covering':r.ats==='loss'?'short':'even'   // Dec 19 2026: 'not covering' cut the pick off in List rows;
     else ps=(p.cover?nxHeat(p.cover):'')+(mv&&mv.to&&mv.d>=1?(ml?`<em>↗${mv.d.toFixed(1).replace(/\.0$/,'')}</em>`:` · ↗ ${mv.d.toFixed(1).replace(/\.0$/,'')}`):'');
     if(ml) two=`<span class="nr-ln"><i>ML</i><b class="mono">${esc(ml.ab)}</b>${mlSt()}</span>`; }
   else if(p&&p.pick){ pk=esc(ml?ml.ab:p.pick); ps=ml?mlSt():(p.win?`${Math.round(p.win)}% to win`:''); if(ml) two='ml1'; }
