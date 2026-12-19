@@ -1967,3 +1967,7 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .cfp-st{font:800 13px/1.2 var(--f-body);margin-right:2px}
 .cfp-chip{font:700 12px/1 var(--f-mono);padding:4px 7px;border-radius:999px;background:var(--bg)}
 .cfp-go{margin-left:auto;font:700 12px/1 var(--f-body);color:var(--muted)}
+/* Dec 18 2026: Fantasy "Add a league" (per device) */
+.fan-addl{display:flex;gap:8px;margin:8px 0 2px}
+.fan-addl input{flex:1;min-width:0;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:500 15px var(--f-body);padding:0 10px}
+.fan-lerr{color:var(--warn)!important;margin:4px 0!important;font-size:12.5px}

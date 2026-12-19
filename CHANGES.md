@@ -339,6 +339,14 @@ Also fixed: final-score alerts now only fire for games that started within the l
 After uploading, run **Season Sim & Ratings** once from the Actions tab so the CFP odds appear.
 Statistical model output, not betting advice.
 
+## Fantasy: add your own ESPN league on each device (Dec 18, 2026)
+- Fantasy tab → "Add a league" box: paste an ESPN league ID or the league link. Saved on that device only (localStorage fanleagues),
+  read straight from ESPN's fantasy API in the browser (tested: ESPN allows it for public leagues), refreshed every 5 min, every 30 s when games are live.
+  Pick your team in the league card; each phone keeps its own leagues and team. Remove button per league.
+- Private ESPN leagues come back 401 from a web page; the box says so and points to "Make league viewable to public" or the repo connection
+  (data/fantasy_cfg.json + ESPN_S2/ESPN_SWID secrets, scripts/fantasy_league.py). Yahoo still needs the repo/OAuth route.
+- Bug sweep: site deploy retries once after GitHub's "No artifacts named github-pages" hiccup; Page Test opens every menu page.
+
 ## CFP picks on the dashboard (Dec 18, 2026)
 - Brackets → College Football Playoff now opens with round-by-round CFP picks: first round from the picks sheet (line, market-checked win %, ★, QB flag), quarterfinals/semis/title game from your ratings at a neutral site.
   Not-yet-decided teams show "proj" + their chance to get there. ESPN's postseason scoreboard adds kickoff/TV, live and final scores, ✓/✗ on each pick, a CFP record, and real winners carry forward.
