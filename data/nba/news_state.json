@@ -29,7 +29,6 @@
   "LAL|Matisse Thybulle": "Day-To-Day",
   "LAL|Bronny James": "Out",
   "LAL|Luka Doncic": "Out",
-  "ORL|Wendell Carter Jr.": "Day-To-Day",
   "ORL|Noah Penda": "Out",
   "ORL|Jonathan Isaac": "Out",
   "ORL|Paolo Banchero": "Out",
@@ -161,7 +160,7 @@
   "NO|Trendon Watford": "3",
   "GS|Stephen Curry": "9"
  },
- "last_trigger": 1797718759,
+ "last_trigger": 1797722163,
  "triggers": [
   {
    "at": "15:49",
@@ -173,6 +172,12 @@
    "at": "16:19",
    "why": [
     "CHA Brandon Miller (31 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "17:16",
+   "why": [
+    "ORL Wendell Carter Jr. (30 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
