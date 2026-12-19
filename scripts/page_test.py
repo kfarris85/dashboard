@@ -198,6 +198,9 @@ with sync_playwright() as p:
             print(f"skip {lg.upper()} card count: ESPN could not be reached from the test runner")
         else:
             check(cards > 0 or n == 0, f"{lg.upper()} page shows {cards} game cards (ESPN lists {n})")
+            if cards and lg != "mlb":   # Dec 19 2026: Matchup view (the default) draws War Room cards from war-room/data/cards.json
+                wc = pg.locator("article.game.wc").count()
+                check(wc >= 0.5 * cards, f"{lg.upper()} page shows {wc} Matchup cards of {cards} (ratings come from War Room)")
         if cards:   # open the first card's details: the panel most of the page's code runs in
             errs.clear()
             # classic cards: a "Details" button; new scoreboard rows: tap the row for the quick panel, then "Full details"

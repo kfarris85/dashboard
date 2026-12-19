@@ -1169,7 +1169,7 @@ function cardOpen(g){
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}
-  ${xoVerdict(g,p)}${g.state!=='post'?muHTML(g,false):''}
+  ${xoVerdict(g,p)}${(wrLoad(),wrHas(S.league,g))?`<div class="wc-x"><a class="nx-btn" href="${wrHref(S.league,g)}">Full matchup ›</a></div>`:''}${g.state!=='post'?muHTML(g,false):''}
   <div class="detail xo-d${S.justOpen===g.id?' d-in':''}">${bar}<div class="dpane">${pane}</div>${acts}${venue}</div>
   <button class="more" type="button" data-more="${g.id}" aria-expanded="true">Hide details</button>
   </article>`;
@@ -6476,6 +6476,10 @@ function nxRowCard(g){
     <div class="nr-wx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div><b>${esc(w.t)}</b><span>${esc(w.s)}</span>${w.adj?`<span>${esc(w.adj)}</span>`:''}</div></div>
     ${nxMLBox(g,p,lg)}${why?`<p class="nr-why">${esc(why)}</p>`:''}${g.state!=='post'?muHTML(g,true):''}${alertsHTML(g)}${p&&p.cover?`<div class="nr-leg" aria-label="Cover % colors"><span class="nx-heat h0">&lt;50</span><span class="nx-heat h1">50–52</span><span class="nx-heat h2">52–55</span><span class="nx-heat h3">55–60</span><span class="nx-heat h4">60–65</span><span class="nx-heat h5">65+</span><em>break-even 52.4%</em></div>`:''}
     ${nxToolsHTML(g,p)}<div class="nr-act"><button class="nx-btn" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}">${on?'✓ In Multiview':'+ Multiview'}</button>${AR_LG.includes(lg)&&g.state!=='pre'?`<button class="nx-btn" type="button" data-arena="${lg}|${g.id}">▶ Arena</button>`:''}<button class="nx-btn pri" type="button" data-more="${g.id}">Full details ›</button></div></div>`; }
+  const wE=S.nxView==='match'?wrEdges(lg,g):null;   // Dec 19 2026: Matchup view
+  if(wE){ const ln=s=>`<span class="nr-ln">${s}</span>`, hp=/</.test(ps)?ps:ps?`<span>${esc(ps)}</span>`:'';
+    const pick=NOODDS?'':!p?`<span class="wc-pk"><span class="wc-no">${pre?'No model pick yet':'No model pick'}</span></span>`:`<span class="wc-pk">${two==='ml1'?ln(`<i>ML</i><b class="mono">${pk}</b>${hp}`):ln(`<b class="mono wc-sp ${pc}">${pk}</b>${hp}`)+(two||'')}</span>`;
+    return wrCard(g,{E:wE,q,st,va:val(g.away,'away'),vh:val(g.home,'home'),la:sc&&as<hs,lh:sc&&hs<as,pick,quick}); }
   return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-nxq="${g.id}" aria-expanded="${q}"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span></span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
 }
 /* Dec 13 2026: Line check and Game sim inside each game's quick panel, set up for that game
@@ -6543,13 +6547,50 @@ document.addEventListener('input',e=>{
 });
 const cardClassic=card;
 /* Dec 13 2026: List / Cards switch on sport pages (like the Streak Board). Remembered per device; first visit = List on phones, Cards on wider screens. */
-S.nxView=store.get('nxview')||(innerWidth>=1000?'cards':'list');
+S.nxView=store.get('nxview')||'match';
+/* Dec 19 2026 (Kyle: "I love the game cards, can you integrate them to the dashboard?"): Matchup view = the War Room card.
+   Ratings come from one small file War Room publishes (data/cards.json, 4x a day): each team's power rank, colors, and points
+   (goals) better than average in each area. Sports or teams that aren't in it fall back to the List row. Everyone starts on
+   this view once; List and Cards are a tap away and remembered as before. */
+if(!store.get('nxview_m')){ S.nxView='match'; store.set('nxview','match'); store.set('nxview_m','1'); }
+const WR_URL='https://kfarris85.github.io/war-room/';
+const WR={data:null,at:0,busy:false};
+function wrLoad(){ if(WR.busy||Date.now()-WR.at<6e5) return; WR.busy=true;
+  getJSON(WR_URL+'data/cards.json?t='+Math.floor(Date.now()/6e5)).then(d=>{ if(d&&d.lg){ WR.data=d; if(LEAGUES[S.league]) render(); } }).catch(()=>{}).then(()=>{ WR.at=Date.now(); WR.busy=false; }); }
+function wrEdges(lg,g){ wrLoad(); const D=WR.data&&WR.data.lg[lg], A=D&&g.away&&D.t[g.away.id], H=D&&g.home&&D.t[g.home.id]; if(!A||!H) return null;
+  const u=D.u.map(([ab,label],i)=>A[3][i]==null||H[3][i]==null?null:{ab,label,d:H[3][i]-A[3][i]}).filter(Boolean); if(!u.length) return null;
+  return {u,D,A,H,tot:u.reduce((s,x)=>s+x.d,0),max:Math.max(...u.map(x=>Math.abs(x.d)))}; }
+const wrHref=(lg,g)=>`${WR_URL}?from=dash#/${lg}/${g.id}`, wrHas=(lg,g)=>!!(WR.data&&WR.data.lg[lg]&&g.away&&g.home&&WR.data.lg[lg].t[g.away.id]&&WR.data.lg[lg].t[g.home.id]);
+const wrAmt=(v,D)=>Math.abs(v).toFixed(D.edge==='goals'?2:1);
+const wrOrd=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+if(S.nxView==='match'&&LEAGUES[S.league]) setTimeout(wrLoad,0);
+/* team colors that read on this theme's card and never look alike (same rules as War Room) */
+const wrLin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4, wrGam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;
+function wrLab(h){ const [r,g,b]=[0,2,4].map(i=>wrLin(parseInt(h.substr(i,2),16)/255)), l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b), m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b), s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]; }
+function wrHex([L,a,b]){ const l=(L+.3963377774*a+.2158037573*b)**3, m=(L-.1055613458*a-.0638541728*b)**3, s=(L-.0894841775*a-1.291485548*b)**3;
+  return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>Math.round(255*Math.min(1,Math.max(0,wrGam(Math.max(0,v))))).toString(16).padStart(2,'0')).join(''); }
+const wrCol={};
+function wrColors(lg,g,E){ const dk=nxTheme()!=='light', key=[lg,g.id,dk].join('|'); if(wrCol[key]) return wrCol[key];
+  const ok=c=>/^[0-9a-f]{6}$/i.test(c||''), dist=(p,q)=>{ const x=wrLab(p), y=wrLab(q); return 100*Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]); };
+  const fit=c=>{ const x=wrLab(c); x[0]=dk?Math.max(x[0],.64):Math.min(x[0],.62); return wrHex(x); };
+  const cs=(t,m)=>{ const l=[t.color||m[1],t.alt||m[2]].filter(ok).filter(x=>wrLab(x)[0]<.96); return l.length?l:['7a8798']; };
+  let best=null; cs(g.home,E.H).forEach((h,i)=>cs(g.away,E.A).forEach((a,j)=>{ const p=fit(a), q=fit(h), d=dist(p,q), s=Math.min(d,24)-(i*5+j*3); if(!best||s>best.s) best={s,d,a:p,h:q}; }));
+  if(best.d<15){ const x=wrLab(best.a); x[0]=dk?.88:.36; x[1]*=.35; x[2]*=.35; best.a=wrHex(x); if(dist(best.a,best.h)<15){ const y=wrLab(best.h); y[0]=dk?.64:.62; best.h=wrHex(y); } }
+  return wrCol[key]=`--wa:#${best.a};--wh:#${best.h}`; }
+/* the card face: teams on the left, one bar per area on the right (up = away team better, down = home), the gap in words, the model's pick */
+function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge==='goals'?'goals':'points', ab=t=>esc(t.abbr||t.short||'');
+  const row=(t,m,val,lo)=>`<span class="wc-t${lo?' lo':''}"><span class="wc-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="wc-n"><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?'<em>★</em>':''}</b><small>${[esc(t.record||''),m[0]?'power '+wrOrd(m[0]):''].filter(Boolean).join(', ')}</small></span><span class="wc-s mono">${val}</span></span>`;
+  const big=[...E.u].sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0], bt=big.d>0?g.home:g.away, low=s=>/^\d/.test(s)?s:s.toLowerCase();
+  const say=`${Math.abs(E.tot)<D.even?'Dead even on season stats.':`<b>${ab(E.tot>0?g.home:g.away)} by ${wrAmt(E.tot,D)} ${pts}</b> on season stats.`} Biggest gap: ${esc(low(big.label))}, <b>${ab(bt)}\u00a0${wrAmt(big.d,D)}</b>`;
+  const bars=E.u.map(u=>{ const p=Math.max(6,100*Math.abs(u.d)/E.max); return `<span><u>${u.d<0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('');
+  return `<article class="game nx-row wc s-${g.state}${x.q?' nr-open':''}" data-id="${g.id}" style="${wrColors(lg,g,E)}"><button class="wc-main" type="button" data-nxq="${g.id}" aria-expanded="${x.q}"><span class="wc-h">${x.st}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m">${row(g.away,E.A,x.va,x.la)}${row(g.home,E.H,x.vh,x.lh)}</span><span class="wc-b" aria-hidden="true">${bars}</span><span class="wc-f">${say}</span></button><div class="wc-p">${x.pick}<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${ab(g.away)} at ${ab(g.home)}"><span>Full&nbsp;</span>Matchup ›</a></div>${x.quick}</article>`; }
 card=function(g){ return NX&&S.nxView!=='cards'&&!S.open.has(g.id)?nxRowCard(g):cardClassic(g); };
 function nxViewToggle(){
   const row=$('row2'); if(!row) return;
   let v=$('nxview'); if(!v){ v=document.createElement('div'); v.id='nxview'; v.className='nx-seg nx-vw'; v.setAttribute('role','group'); v.setAttribute('aria-label','View'); row.appendChild(v); }
   v.hidden=!(LEAGUES[S.league]&&S.league!=='ufc'&&S.league!=='pga');
-  const h=[['list','List'],['cards','Cards']].map(([k,l])=>`<button type="button" data-nxview="${k}" aria-pressed="${S.nxView===k}">${l}</button>`).join('');
+  const h=[['match','Matchup'],['list','List'],['cards','Cards']].map(([k,l])=>`<button type="button" data-nxview="${k}" aria-pressed="${S.nxView===k}">${l}</button>`).join('');
   if(v.__h!==h){ v.innerHTML=h; v.__h=h; }
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-nxview]'); if(!t) return; S.nxView=t.dataset.nxview; store.set('nxview',S.nxView); render(); });

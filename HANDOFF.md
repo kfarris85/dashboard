@@ -33,6 +33,8 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 | scripts/ | Model and data jobs (Python), plus `bundle_pc.py` for the PC copy. |
 | data/ | JSON written by the GitHub Action jobs. |
 
+**Matchup view (Dec 19):** sport pages default to War Room cards. Ratings come from the kfarris85/war-room repo's `data/cards.json`; see CHANGES.md.
+
 **GitHub Actions**
 
 - Bots commit every ~15 min ("Live lines & alerts", plus the model runs).

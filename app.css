@@ -1985,3 +1985,47 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .sb-backup{margin:8px 12px;padding:9px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font:600 13px/1.35 var(--f-body)}
 /* Dec 18 2026: line-value headline */
 .lv-strip b{color:var(--ink)}
+
+/* Dec 19 2026: Matchup view (the War Room card): bars up = away team better, down = home */
+.wc-main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;width:100%;padding:12px 14px 10px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.wc-h{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;min-width:0;padding-bottom:8px}
+.wc-h .nr-st{font-size:13px;flex:none}
+.wc-tv{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
+.wc-m{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wc-t{display:flex;align-items:center;gap:10px;min-width:0;min-height:38px}
+.wc-l{width:30px;flex:none;display:inline-flex;justify-content:center;font:600 10.5px/1 var(--f-mono);color:var(--muted)}
+.wc-l img{width:30px;height:30px;object-fit:contain}
+.wc-n{flex:1;min-width:0}
+.wc-n b{display:block;font:700 16.5px/1.12 var(--f-display);overflow-wrap:anywhere}
+.wc-n b i{font:600 11px/1 var(--f-mono);color:var(--muted);margin-right:5px}
+.wc-n b em{font-style:normal;font-size:12px;color:var(--accent);margin-left:5px}
+.wc-n small{display:block;font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc-s{font-size:20px;font-weight:700}
+.wc-s .pj{font-size:13.5px;font-weight:500;color:var(--muted)}
+.wc-t.lo b,.wc-t.lo .wc-s{color:var(--muted)}
+.wc-b{display:flex;gap:4px;align-self:stretch;padding-left:12px;border-left:1px solid var(--line)}
+.wc-b>span{display:grid;grid-template-rows:1fr 1fr auto;width:23px;font-size:10.5px;line-height:1.5;text-align:center;color:var(--muted)}
+.wc-b u{display:flex;align-items:flex-end;justify-content:center;text-decoration:none;border-bottom:1px solid var(--muted)}
+.wc-b u+u{align-items:flex-start;border:0}
+.wc-b s{width:14px;border-radius:3px 3px 0 0;background:var(--wa);text-decoration:none}
+.wc-b u+u s{border-radius:0 0 3px 3px;background:var(--wh)}
+.wc-f{grid-column:1/-1;font-size:12.5px;line-height:1.4;color:var(--muted);padding-top:9px}
+.wc-f b{color:var(--ink);font-weight:600}
+.wc-p{display:flex;align-items:center;gap:10px;margin:0 14px;border-top:1px solid var(--line);min-height:44px}
+.wc-pk{display:flex;align-items:center;gap:12px;min-width:0;flex:1;font-size:11.5px;color:var(--muted)}
+.wc-pk .wc-sp{color:var(--nx-sky)}.wc-pk b.win{color:var(--good)}.wc-pk b.loss{color:var(--bad)}
+.wc-go{margin-left:auto;flex:none;display:flex;align-items:center;min-height:44px;font:600 12.5px/1 var(--f-body);color:var(--nx-sky);text-decoration:none}
+.wc-go:hover{text-decoration:underline}
+.wc .nr-q{padding-top:4px}
+.wc-x{padding:0 14px 12px}.wc-x .nx-btn{width:100%;justify-content:center}
+.wc-go span{display:inline}
+@media(max-width:440px){
+  .wc-main{column-gap:10px}.wc-t{gap:8px}.wc-l,.wc-l img{width:26px}.wc-l img{height:26px}
+  .wc-b{gap:2px;padding-left:9px}.wc-b>span{width:20px;font-size:10px}.wc-b s{width:13px}
+  .wc-n small{font-size:11.5px;letter-spacing:-.01em}
+  .wc-p{gap:8px}.wc-pk{gap:9px}.wc-go span{display:none}
+}
+/* three views: the filters scroll up to the switch instead of under it */
+html.nx #row2:has(.nx-vw:not([hidden])) .filters{margin-inline-end:0;padding-inline-end:14px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+@media(max-width:440px){html.nx .nx-vw button{padding:0 8px}}
+@media(max-width:380px){.wc-n b{font-size:15px;letter-spacing:-.015em}.wc-s{font-size:18px}.wc-t{gap:7px}}

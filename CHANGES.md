@@ -1,3 +1,10 @@
+# Matchup view: War Room game cards (Dec 19, 2026)
+
+- **New Matchup view** on every sport page, beside List and Cards (Kyle: "I love the game cards, can you integrate them to the dashboard?"). Each card shows record and power rank, a bar per area (up = away team better, down = home), who is better overall on season stats, the biggest gap, then the model's pick, cover % and moneyline as in List. Everyone starts on it once (`mgc_nxview_m`); the List / Cards choice is remembered as before.
+- Tap a card for the same quick panel as List. **Matchup ›** opens War Room's full-screen comparison (`war-room/?from=dash#/<lg>/<ESPN id>`), where Back returns here. The expanded card has the same link.
+- **Data:** `https://kfarris85.github.io/war-room/data/cards.json` (35 KB, built by the war-room repo 4x a day), re-read every 10 min. If it can't load, or a team isn't in it (MLB, non-D1 opponents), the game shows as a List row. The "on season stats" number comes from War Room's ratings, has no home field or injuries in it, and is separate from the model's projected score.
+- Works with the odds-off switch (the pick line disappears). Code: `wr*` functions next to `S.nxView` in app.js, `.wc*` in app.css. Page Test checks that the cards draw.
+
 # Sport pages: My teams not pinned, List view grouped by day (Dec 17, 2026)
 
 - Games on sport pages are no longer pinned to the top for My teams (List and Cards). The My teams filter chip stays, and the ★ still marks your teams.
