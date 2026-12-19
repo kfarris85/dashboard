@@ -456,6 +456,7 @@ S.wkDay=null; S.wkCur=null;
 const wkKey=()=>(S.seasontype||'')+'|'+S.weekNum;
 const wkNow=()=>S.week==null||wkKey()===S.wkCur;
 const gDay=g=>g.state==='in'?ymd(new Date()):ymd(g.date);
+const wkLong=()=>{ const D=wkDays(); return D.length>1&&parseYmd(D[D.length-1])-parseYmd(D[0])>8*864e5; };   // bowl season: ESPN files every bowl, mid-December to late January, under one week
 const wkDays=()=>[...new Set(S.events.map(gDay))].sort();
 function wkSel(){ const L=LEAGUES[S.league]; if(!L||L.nav!=='week'||!S.events.length) return 'all';
   const D=wkDays(); if(S.wkDay==='all'||D.includes(S.wkDay)) return S.wkDay;
@@ -467,8 +468,8 @@ function wkBar(){ const row=document.querySelector('header.bar .mrow'); if(!row)
   const L=LEAGUES[S.league], D=L&&L.nav==='week'?wkDays():[], sel=wkSel(), t=ymd(new Date()); el.hidden=!D.length; if(!D.length){ el.innerHTML=''; el.__h=''; return; }
   const b=(k,lab,n,on,live,full)=>`<button type="button" data-wkd="${k}" aria-pressed="${on}" aria-label="${esc(full)}, ${n} game${n===1?'':'s'}">${live?'<i></i>':''}${lab}</button>`;
   const h=(wkNow()?'':'<button type="button" data-wkd="now" aria-pressed="false">Today</button>')
-    +b('all','All week',S.events.length,sel==='all',false,'Whole week')
-    +D.map(d=>{ const gs=S.events.filter(g=>gDay(g)===d), x=parseYmd(d), full=x.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}); return b(d,d===t?'Today':x.toLocaleDateString([], {weekday:'short'})+' '+x.getDate(),gs.length,d===sel,gs.some(g=>g.state==='in'),full); }).join('');
+    +b('all',wkLong()?'All bowls':'All week',S.events.length,sel==='all',false,wkLong()?'Every bowl':'Whole week')
+    +D.map(d=>{ const gs=S.events.filter(g=>gDay(g)===d), x=parseYmd(d), full=x.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}); return b(d,d===t?'Today':x.toLocaleDateString([], {weekday:'short'})+' '+(x.getMonth()!==parseYmd(D[0]).getMonth()?x.toLocaleDateString([], {month:'short'})+' ':'')+x.getDate(),gs.length,d===sel,gs.some(g=>g.state==='in'),full); }).join('');
   if(el.__h!==h){ el.innerHTML=h; el.__h=h; const on=el.querySelector('[aria-pressed="true"]'); if(on) el.scrollLeft=on.offsetLeft-el.offsetLeft-(el.clientWidth-on.offsetWidth)/2; } }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-wkd]'); if(!t) return; if(t.dataset.wkd==='now'){ $('today').onclick(); return; }
   S.wkDay=t.dataset.wkd; render(); window.scrollTo(0,0); });
@@ -523,7 +524,7 @@ function render(){
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
     if(g.state==='post'){const r=grade(g,p); for(const k of ['su','ats','tot']){ if(r[k]==='win') rec[k][0]++; else if(r[k]==='loss') rec[k][1]++; }
       if(p.best&&(r.ats==='win'||r.ats==='loss')){bestDone++; if(r.ats==='win') bestW++;}}}
-  $('summary').innerHTML=stripHTML([[evs.length,(evs.length===1?'game':'games')+(L.nav==='week'?(wkNow()?' this week':' that week'):'')],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>{ const p=findPick(g); return p&&p.bestOld&&g.state!=='post'; }).length||null,'✓ best picks','good'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
+  $('summary').innerHTML=stripHTML([[evs.length,(evs.length===1?'game':'games')+(L.nav==='week'?(wkLong()?' this bowl season':wkNow()?' this week':' that week'):'')],[live||null,'live','live'],[picked||null,'model picks'],[evs.filter(g=>{ const p=findPick(g); return p&&p.bestOld&&g.state!=='post'; }).length||null,'✓ best picks','good'],[evs.filter(g=>g.state!=='post'&&topPlay(findPick(g))).length||null,'top plays','good'],[evs.filter(g=>g.state!=='post'&&valuePlay(findPick(g),S.league)).length||null,'best payouts','pur'],[best||null,'\u2605 value','star'],
     [recTxt(rec.su),'straight up',recCls(rec.su)],[recTxt(rec.ats),'ATS',recCls(rec.ats)],[recTxt(rec.tot),'totals',recCls(rec.tot)],[bestDone?`${bestW}\u2013${bestDone-bestW}`:null,'\u2605 ATS',bestDone?(bestW*2>bestDone?'good':bestW*2<bestDone?'bad':''):'']]);
   const P=picksBlock();
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").

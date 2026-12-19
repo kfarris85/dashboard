@@ -3,6 +3,7 @@
 - Kyle: past games sat at the top of the list. NFL and College FB now open on **today's games only**. The other days of that week are buttons beside the week arrows (Thu 17, Today, Sun 20…), plus **All week**. The arrows still change the week; another week opens on All week, with a Today button to come back.
 - No games today: it opens on the next day that has some, or the last day once the week is over. A game still being played after midnight stays on Today.
 - The filters (Live, Value picks, Best picks, My teams) and search look through the whole week unless a day was tapped. Opening a game from Home or a link switches to that game's day.
+- Bowl season: ESPN files every bowl (Dec 15 to Jan 26) under one week, so there the button says **All bowls** and January days carry the month (Fri Jan 1).
 - The first count now reads "16 games this week", since the counts and record cover the week. Day sports (NBA, NHL, soccer, college hoops, MLB) already show one day and didn't change. Code: `wk*` functions and `S.wkDay` in app.js, `#wkdays` in app.css.
 
 # ESPN warning: retry first, then say what actually happened (Dec 19, 2026)
