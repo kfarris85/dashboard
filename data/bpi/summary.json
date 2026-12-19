@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-18T16:33:12-06:00",
+ "updated": "2026-12-18T18:33:13-06:00",
  "how": "ESPN pregame win % (BPI/FPI) captured before each game. Best picks: agree = ESPN has the same favorite (graded straight up). Value picks: agree = ESPN gives the value side a better chance than the market (graded against the spread, 52.4% breaks even).",
  "logged": 293,
  "best": {
   "agree": {
-   "w": 86,
+   "w": 97,
    "l": 9,
-   "pct": 90.5
+   "pct": 91.5
   },
   "disagree": {
    "w": 0,
@@ -29,9 +29,9 @@
  "by_lg": {
   "cbb": {
    "agree": {
-    "w": 76,
+    "w": 86,
     "l": 7,
-    "pct": 91.6
+    "pct": 92.5
    },
    "disagree": {
     "w": 0,
@@ -53,9 +53,9 @@
   },
   "nba": {
    "agree": {
-    "w": 8,
+    "w": 9,
     "l": 2,
-    "pct": 80.0
+    "pct": 81.8
    },
    "disagree": {
     "w": 0,
@@ -67,53 +67,53 @@
  "blend": {
   "how": "Win chance for the pick from the market, the model, ESPN (BPI/FPI), and 50/50 mixes. Log loss: lower is better. Read it once a league has 300+ games; a mix that keeps beating \"model\" is a candidate for the monthly review.",
   "all": {
-   "n": 149,
+   "n": 166,
    "market": {
-    "logloss": 0.4328,
-    "brier": 0.1428
+    "logloss": 0.4225,
+    "brier": 0.1395
    },
    "model": {
-    "logloss": 0.4306,
-    "brier": 0.1431
+    "logloss": 0.4272,
+    "brier": 0.1426
    },
    "espn": {
-    "logloss": 0.4364,
-    "brier": 0.1442
+    "logloss": 0.4281,
+    "brier": 0.1416
    },
    "model+espn": {
-    "logloss": 0.4312,
-    "brier": 0.1429
+    "logloss": 0.4255,
+    "brier": 0.1414
    },
    "market+espn": {
-    "logloss": 0.4312,
-    "brier": 0.1425
+    "logloss": 0.422,
+    "brier": 0.1396
    },
-   "best": "model"
+   "best": "market+espn"
   },
   "by_lg": {
    "cbb": {
-    "n": 117,
+    "n": 131,
     "market": {
-     "logloss": 0.3908,
-     "brier": 0.127
+     "logloss": 0.3775,
+     "brier": 0.1227
     },
     "model": {
-     "logloss": 0.3957,
-     "brier": 0.1308
+     "logloss": 0.3875,
+     "brier": 0.1283
     },
     "espn": {
-     "logloss": 0.3953,
-     "brier": 0.1284
+     "logloss": 0.3863,
+     "brier": 0.1259
     },
     "model+espn": {
-     "logloss": 0.3935,
-     "brier": 0.129
+     "logloss": 0.3851,
+     "brier": 0.1265
     },
     "market+espn": {
-     "logloss": 0.3895,
-     "brier": 0.1269
+     "logloss": 0.3785,
+     "brier": 0.1234
     },
-    "best": "market+espn"
+    "best": "market"
    },
    "cfb": {
     "n": 3,
@@ -140,64 +140,64 @@
     "best": "espn"
    },
    "nba": {
-    "n": 29,
+    "n": 32,
     "market": {
-     "logloss": 0.6126,
-     "brier": 0.2124
+     "logloss": 0.6149,
+     "brier": 0.2137
     },
     "model": {
-     "logloss": 0.5809,
-     "brier": 0.1986
+     "logloss": 0.598,
+     "brier": 0.2065
     },
     "espn": {
-     "logloss": 0.616,
-     "brier": 0.2158
+     "logloss": 0.6106,
+     "brier": 0.213
     },
     "model+espn": {
-     "logloss": 0.5949,
-     "brier": 0.2059
+     "logloss": 0.6006,
+     "brier": 0.2083
     },
     "market+espn": {
-     "logloss": 0.611,
-     "brier": 0.2127
+     "logloss": 0.6096,
+     "brier": 0.2119
     },
     "best": "model"
    }
   },
   "rating": {
    "cbb": {
-    "n": 88,
+    "n": 102,
     "market": {
-     "logloss": 0.373,
-     "brier": 0.1176
+     "logloss": 0.3584,
+     "brier": 0.1134
     },
     "model": {
-     "logloss": 0.3826,
-     "brier": 0.1247
+     "logloss": 0.3738,
+     "brier": 0.1223
     },
     "espn": {
-     "logloss": 0.3822,
-     "brier": 0.122
+     "logloss": 0.3724,
+     "brier": 0.1196
     },
     "model+espn": {
-     "logloss": 0.3807,
-     "brier": 0.1228
+     "logloss": 0.3717,
+     "brier": 0.1204
     },
     "market+espn": {
-     "logloss": 0.3735,
-     "brier": 0.1189
+     "logloss": 0.3616,
+     "brier": 0.1156
     },
     "rating": {
-     "logloss": 0.4103,
-     "brier": 0.1344
+     "logloss": 0.3966,
+     "brier": 0.1303
     },
     "model+rating": {
-     "logloss": 0.3941,
-     "brier": 0.1289
+     "logloss": 0.3829,
+     "brier": 0.1256
     },
     "model+espn+rating": {
-     "logloss": 0.3877,
-     "brier": 0.1258
+     "logloss": 0.3772,
+     "brier": 0.1228
     },
     "best": "market"
    },
