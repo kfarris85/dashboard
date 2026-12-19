@@ -241,7 +241,7 @@
 "win": 50,
 "conf": "Toss-up",
 "best": false,
-"vegas": 48,
+"vegas": 49,
 "line": "EDM -1.5",
 "spreadPick": "UTA +1.5",
 "cover": 70,
@@ -264,7 +264,7 @@
 "win": 61,
 "conf": "Solid",
 "best": false,
-"vegas": 57,
+"vegas": 55,
 "line": "TB -1.5",
 "spreadPick": "TOR +1.5",
 "cover": 62,
@@ -287,7 +287,7 @@
 "win": 61,
 "conf": "Solid",
 "best": true,
-"vegas": 61,
+"vegas": 62,
 "line": "WSH -1.5",
 "spreadPick": "STL +1.5",
 "cover": 61,
@@ -310,11 +310,11 @@
 "win": 50,
 "conf": "Toss-up",
 "best": false,
-"vegas": 49,
-"line": "CBJ -1.5",
-"spreadPick": "LA +1.5",
-"cover": 71,
-"agrees": false,
+"vegas": 50,
+"line": "LA -1.5",
+"spreadPick": "CBJ +1.5",
+"cover": 70,
+"agrees": true,
 "proj": [
 2.93,
 2.91
@@ -322,7 +322,7 @@
 "fTotal": 5.84,
 "total": 5.5,
 "lean": "Over",
-"why": "power #20 vs #14; model goals 2.9–2.9; road team; Vegas favors CBJ — lower confidence"
+"why": "power #20 vs #14; model goals 2.9–2.9; road team"
 },
 {
 "id": "401892967",
@@ -333,7 +333,7 @@
 "win": 58,
 "conf": "Lean",
 "best": false,
-"vegas": 58,
+"vegas": 60,
 "line": "MIN -1.5",
 "spreadPick": "MTL +1.5",
 "cover": 64,
@@ -356,7 +356,7 @@
 "win": 55,
 "conf": "Lean",
 "best": false,
-"vegas": 56,
+"vegas": 58,
 "line": "DAL -1.5",
 "spreadPick": "WPG +1.5",
 "cover": 67,
@@ -394,5 +394,5 @@
 "why": "power #32 vs #28; model goals 3.3–3.1; road team"
 }
 ],
-"updated": "2026-12-19T09:17:35-06:00"
+"updated": "2026-12-19T13:47:32-06:00"
 }
