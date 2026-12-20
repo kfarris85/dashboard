@@ -18,8 +18,6 @@
   "ORL|Izaiyah Nelson": "Out",
   "CHI|Noa Essengue": "Out",
   "CHI|Jalen Smith": "Out",
-  "CHI|Patrick Williams": "Day-To-Day",
-  "CHI|Josh Giddey": "Day-To-Day",
   "CHI|Caleb Wilson": "Out",
   "DAL|Sergio de Larrea": "Out",
   "DAL|Tarik Biberovic": "Out",
@@ -28,8 +26,8 @@
   "DAL|P.J. Washington": "Out",
   "DAL|Dereck Lively II": "Out",
   "DEN|Trevon Brazile": "Out",
-  "LAL|Adou Thiero": "Day-To-Day",
-  "LAL|Matisse Thybulle": "Day-To-Day",
+  "LAL|Matisse Thybulle": "Out",
+  "LAL|Adou Thiero": "Out",
   "LAL|Bronny James": "Out",
   "LAL|Luka Doncic": "Out"
  },
@@ -160,7 +158,7 @@
   "GS|Gui Santos": "9",
   "SA|Tobias Harris": "24"
  },
- "last_trigger": 1797725058,
+ "last_trigger": 1797727764,
  "triggers": [
   {
    "at": "15:49",
@@ -186,6 +184,13 @@
     "CHI Jalen Smith (26 mpg): Day-To-Day -> Out",
     "CHI Norman Powell (29 mpg): Day-To-Day -> off the list",
     "CHI Tre Jones (22 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "18:49",
+   "why": [
+    "CHI Josh Giddey (30 mpg): Day-To-Day -> off the list",
+    "LAL Matisse Thybulle (21 mpg): Day-To-Day -> Out"
    ]
   }
  ]
