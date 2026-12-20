@@ -792,12 +792,12 @@ button.hm-row:hover{background:var(--panel2)}
 .dtabs{position:sticky;top:calc(var(--barh,0px) + 0px);z-index:3;display:flex;gap:4px;align-items:center;margin:-10px -12px 0;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .dtabs::-webkit-scrollbar{display:none}
 /* Dec 14 2026: expanded card (cardOpen) */
-.game.xo .xo-v{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 88%,var(--ink) 4%)}
-.xo-vh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
-.xo-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+
+
 .xo-tag{font-size:11.5px;font-weight:700;color:var(--accent)}
-.xo-chip{flex:none;font:600 12px/1 var(--f-body);padding:5px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
-.xo-chip.good{background:var(--good-soft);color:var(--good)}.xo-chip.bad{background:var(--bad-soft);color:var(--bad)}.xo-chip.warn{background:var(--accent-soft);color:var(--accent)}
+
+
 .game.xo .xo-d{margin-top:10px;text-align:left}.xo-tbl>*{text-align:left}
 .xo-tabs [role=tab]{font-size:13px}
 .xo-n{display:inline-block;min-width:16px;margin-left:3px;padding:2px 4px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:11px;line-height:1}
@@ -1211,32 +1211,32 @@ html.nx .game.nx-row{border-radius:14px}
 .nr-ln em.hi{color:var(--accent)}
 .nr-ln .good{color:var(--good);font-weight:700}.nr-ln .bad{color:var(--bad);font-weight:700}
 .nx-row.ml2 .nr-main{gap:10px}.nx-row.ml2 .nr-l{width:58px}
-.nr-ml{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
-.ml-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.ml-h span{font:600 9.5px/1.2 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.ml-h em{font-style:normal;font-size:10.5px;color:var(--muted)}
-.ml-r{display:flex;align-items:center;gap:8px}
-.ml-r>b:first-child{width:34px;flex:none;font-size:11.5px}
-.ml-r>b:nth-child(3){width:36px;flex:none;text-align:right;font-size:13px}
-.ml-r em{width:36px;flex:none;text-align:right;font-style:normal;font-size:11px;color:var(--muted)}
-.ml-bar{flex:1;position:relative;height:10px;border-radius:5px;background:var(--line)}
-.ml-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
-.ml-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
-.nr-ml p{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink)}.nr-ml p.mu{font-size:11.5px;color:var(--muted)}
-.nr-q{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
-.nr-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.nr-chips>div{background:var(--bg);border-radius:9px;padding:8px 9px;min-width:0}
-.nr-chips span{display:block;font:600 9.5px/1.2 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.nr-chips b{display:block;font:700 13px/1.2 var(--f-mono);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nr-chips .cf.Strong{color:var(--good)}
-.nr-wx{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:9px;padding:9px 10px;color:var(--accent)}
-.nr-wx svg{flex:none}
-.nr-wx div{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12.5px}
-.nr-wx b{color:var(--ink)}
-.nr-wx span{color:var(--muted)}
-.nr-why{margin:2px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
-.nr-act{display:flex;gap:8px}
-.nr-act .nx-btn{flex:1;justify-content:center}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .nx-row .alerts-c{margin:0}
 
 /* cover % temperature scale */
@@ -1439,7 +1439,7 @@ html.nx[data-theme="light"] .ar-msg{background:rgba(226,232,240,.92);color:#0F17
 .ar-pbp{padding:14px 0 6px}.ar-pbp>.ar-ct2,.ar-pbp>.ar-tog{margin-left:14px;margin-right:14px}
 .ar-tog{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;margin-bottom:10px}.ar-tog button{flex:1;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 13px var(--f-body);cursor:pointer}.ar-tog button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .ar-qh{padding:10px 14px 6px;font:800 12px var(--f-display);letter-spacing:.04em}
-.ar-sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;margin:0 14px 10px;padding:12px;border:1px solid var(--line);border-radius:12px}.ar-sp>p{grid-column:1/-1;margin:4px 0 0;font-size:13px;line-height:1.4}.ar-sp>p.mu{margin:0;color:var(--muted);font-size:12px}
+.ar-sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;margin:0 14px 10px;padding:12px;border:1px solid var(--line);border-radius:12px}.ar-sp>p{grid-column:1/-1;margin:4px 0 0;font-size:13px;line-height:1.4}
 .ar-spl{width:32px;height:32px;object-fit:contain}.ar-spt{display:flex;flex-direction:column;gap:2px}.ar-spt b{font:700 15px var(--f-display)}.ar-spt span{font-size:12px;color:var(--muted)}
 .ar-sps{display:grid;grid-template-columns:auto auto;gap:0 14px;text-align:center}.ar-sps b{font-size:16px}.ar-sps span{font-size:11px;color:var(--muted)}
 .ar-ldc{padding:14px}.ar-ldh{display:flex;justify-content:space-between;align-items:center;font:700 13px var(--f-display);padding-bottom:8px;border-bottom:1px solid var(--line)}.ar-ldh span{display:flex;align-items:center;gap:6px}
@@ -1506,7 +1506,7 @@ html.nx .nxlg{display:none!important}
 .sc .mk{stroke:#fff;stroke-width:2.5}.sc .of{fill:rgba(10,15,28,.25);stroke-width:3.5}.sc .mx0{stroke:rgba(10,15,28,.45);stroke-width:7;stroke-linecap:round;fill:none}.sc .mx{stroke-width:4;stroke-linecap:round;fill:none}
 .sc .sl{stroke:#fff;stroke-opacity:.35;stroke-width:2}.sc .sl.g{stroke-opacity:.9;stroke-width:2.5;stroke-dasharray:6 5}
 /* ===== Dec 16 2026: odds-off switch (html.noodds) and the Fantasy tab ===== */
-html.noodds .nx-row .nr-r,html.noodds .nr-chips,html.noodds .nx-heat,html.noodds .nx-mv{display:none!important}
+html.noodds .nx-row .nr-r,html.noodds .nx-heat,html.noodds .nx-mv{display:none!important}
 .fan-wrap{display:flex;flex-direction:column;gap:12px;max-width:980px;margin:0 auto;padding-bottom:24px}
 .fan-sh{align-items:center}
 .fan-sh h2{margin:0}
@@ -1608,22 +1608,22 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .games .nx-dayh em{margin-left:auto;font-style:normal;font-weight:600;font-size:12.5px;color:var(--muted)}
 .games .nx-dayh em i{font-style:normal;color:var(--live,#EF4444)}
 /* Dec 18 2026: unit matchups (offense vs the other team's defense) */
-.mu{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
-.mu h4{margin:0}
-.mu-g{background:var(--bg);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
-.mu-h{display:flex;gap:6px;align-items:baseline;font:700 11px/1.2 var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.mu-r{display:grid;grid-template-columns:62px 38px minmax(40px,1fr) 38px 46px;align-items:center;gap:6px}
-.mu-c .mu-r{grid-template-columns:52px 30px minmax(40px,1fr) 30px 42px}
-.mu-l{font:600 11.5px/1.15 var(--f-body);color:var(--muted)}
-.mu-k{font:800 13px/1.05 var(--f-mono);text-align:center}
-.mu-k small{display:block;font:500 9.5px/1.2 var(--f-mono);color:var(--muted)}
-.mu-b{position:relative;height:9px;background:var(--line);border-radius:5px}
-.mu-b i{position:absolute;top:0;bottom:0;border-radius:5px}
-.mu-b b{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--muted);opacity:.6}
-.mu-e{font:800 11px/1 var(--f-body);text-align:right;color:var(--muted)}
-.mu-away{color:var(--away)} .mu-home{color:var(--home)}
-.mu-b i.mu-away{background:var(--away)} .mu-b i.mu-home{background:var(--home)}
-.mu-say{margin:0;font:500 12px/1.35 var(--f-body);color:var(--muted)} .mu-say b{color:var(--ink)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
 /* Dec 18 2026: CFP picks */
 .cfp-top{display:flex;align-items:center;gap:8px}
 .cfp-rec{font:800 12px/1 var(--f-mono);padding:3px 7px;border-radius:999px;background:var(--line)}
@@ -1658,7 +1658,7 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .fan-impm{color:var(--good)!important;margin:6px 0 0!important}
 /* Dec 18 2026: early-model badge */
 .ss-b{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:999px;font:700 10px/1.2 var(--f-body);letter-spacing:.02em;text-transform:none;background:var(--warn-soft);color:var(--warn);vertical-align:1px;white-space:nowrap}
-.nr-chips .ss-b{margin-left:4px;padding:1px 5px;font-size:9.5px}
+
 /* Dec 18 2026: ESPN backup banner */
 .sb-backup{margin:8px 12px;padding:9px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font:600 13px/1.35 var(--f-body)}
 /* Dec 18 2026: line-value headline */
@@ -1694,8 +1694,8 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .wc-pk .wc-sp{color:var(--nx-sky)}.wc-pk b.win{color:var(--good)}.wc-pk b.loss{color:var(--bad)}
 .wc-go{margin-left:auto;flex:none;display:flex;align-items:center;min-height:44px;font:600 12.5px/1 var(--f-body);color:var(--nx-sky);text-decoration:none}
 .wc-go:hover{text-decoration:underline}
-.wc .nr-q{padding-top:4px}
-.wc-x{padding:0 14px 12px}.wc-x .nx-btn{width:100%;justify-content:center}
+
+
 .wc-go span{display:inline}
 @media(max-width:440px){
   .wc-main{column-gap:10px}.wc-t{gap:8px}.wc-l,.wc-l img{width:26px}.wc-l img{height:26px}
@@ -1716,3 +1716,33 @@ html.nx #row2:has(.nx-vw:not([hidden])) .filters{margin-inline-end:0;padding-inl
 #wkdays i{width:6px;height:6px;border-radius:50%;background:var(--live)}
 @media(max-width:560px){#navbox .lbl{white-space:nowrap}#wkdays button{padding:0 10px}}
 
+/* Dec 20 2026: simplified game card (gcCall / gcFacts / gcWhy / gcEdge in app.js) */
+.gc-call{margin:10px 2px 0}
+.gc-call.gc-none{font-size:13px;color:var(--muted)}
+.gc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.gc-h b{font-size:15px}
+.gc-st{flex:none;font-size:12.5px;font-weight:600;color:var(--muted)}
+.gc-st.good{color:var(--good)}.gc-st.bad{color:var(--bad)}
+.gc-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.gc-bar i{display:block;height:100%;border-radius:4px}
+.gc-sub{font-size:12.5px;color:var(--muted)}
+.gc-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 0}
+.gc-facts>div{background:var(--bg);border-radius:9px;padding:8px 10px;min-width:0}
+.gc-facts span{display:block;font-size:11px;color:var(--muted)}
+.gc-facts b{display:block;font:700 13.5px/1.25 var(--f-mono);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc-why{margin:10px 2px 0;font-size:13px;line-height:1.45}
+.gc-why span{color:var(--muted)}
+.gc-edge{margin:10px 2px 2px;font-size:13px}
+.gc-et span{color:var(--muted)}
+.gc-seg{display:flex;gap:3px;margin:7px 0 4px}
+.gc-seg>span{flex:1;min-width:0;text-align:center}
+.gc-seg s{display:block;height:7px;border-radius:4px;text-decoration:none}
+.gc-seg em{display:block;font:600 10.5px/1.6 var(--f-body);font-style:normal;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc-leg{display:flex;gap:12px;align-items:center;font-size:11.5px;color:var(--muted)}
+.gc-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.gc-leg a{margin-left:auto;color:var(--accent);font-weight:600;text-decoration:none}
+.gc-edge>a{color:var(--accent);font-weight:600;text-decoration:none}
+.gc-tool{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.gc-th{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px}
+.gc-th button{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:2px 6px}
+.act-pop .mvbtn[data-nxtool][aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}

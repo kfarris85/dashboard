@@ -1,3 +1,15 @@
+# Simpler game cards (Dec 20, 2026)
+
+- Kyle: simplify the game cards, more like War Room, keep the helpful information. He picked all seven ideas.
+- **One tap opens the card.** The quick panel and "Full details" were two layers; now a row (List or Matchup) opens one card. "Close" at the bottom.
+- **One win %.** The headline is the number the ★ uses (model blended with the market), with one bar in the pick team's color. One line under it: raw model %, Vegas/Kalshi %, agree or how far apart. Live: "pick ahead · live 80%" (ESPN live win chance for the pick). Final: ✓ Hit / ✗ Miss. The rows show the same % (they used to show the raw model %).
+- **One facts line:** Line · total, and the model's projected score (plus weather for outdoor games). The model spread/total rows and Kalshi numbers moved to the Model tab's table.
+- **Spread side on rows only for a ★ line alert** ("★ EMU +24.5"); other rows show the moneyline pick and ahead/behind or ✓/✗. Spreads hit 50.6% against 52.4% break-even.
+- **One reason line** (top two from the pick's Why) and **one matchup summary** in War Room's form ("HOU leads 4 of 5 areas · biggest: shooting HOU +4.6 pts", one colored segment per area, War Room link). The two rank grids (quick panel and full card) are gone.
+- Line check, Simulate and Arena moved into the ⋯ menu with Multiview and Follow; the tool opens inside the card with a ✕.
+- Removed: live win-probability bar (now a number), injury flag list (Injuries tab has them, with a count), moneyline bars box, quick-panel weather box. 89 lines of dead JS and 58 CSS rules.
+- page_test.py / bug_sweep.py open games with one tap.
+
 # NFL move, step 2: live mode built and tested (Dec 20, 2026)
 
 - Saturday's shadow run (Dec 19, 7:07 PM CT) vs the Claude "2026 Week 15 Picks — Saturday update": every pick field matched in 14 of 14 games (projected scores, winner, win %, confidence, spread pick). The one flag was Patriots @ Chiefs' formula total (43.1 vs 42.7). Neither team played between Wednesday and Saturday; the GitHub run gave 43.1 both days (Claude's own Wednesday number), and the Claude Saturday task moved it alone.

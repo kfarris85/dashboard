@@ -101,20 +101,27 @@ with sync_playwright() as p:
     LG = [l for l in ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls", "mlb") if l in sports]
     for lg in LG:
         home(); where[0] = lg.upper(); open_view(lg); pg.wait_for_timeout(9000); wide(pg)
-        for view in ("List", "Cards", "Matchup"):   # the three game-list views
+        for view in ("List", "Matchup"):   # the two game-list views
             try:
                 pg.get_by_role("button", name=view, exact=True).first.click(timeout=2000); pg.wait_for_timeout(1500); wide(pg)
             except Exception:
                 pass
-        rows = pg.locator("[data-nxq]").count()
+        rows = pg.locator("button.nr-main, button.wc-main").count()
         print(f"{lg.upper()}: {rows} game rows", flush=True)
         if not rows:
             continue
         where[0] = lg.upper() + " game"
-        pg.locator("[data-nxq]").first.click(timeout=3000); pg.wait_for_timeout(1500)
-        click_all(pg, "[data-more]", 1, 3500)            # Full details
+        pg.locator("button.nr-main, button.wc-main").first.click(timeout=3000); pg.wait_for_timeout(2500)   # one tap opens the card (Dec 20 2026)
         click_all(pg, "[data-dtab]", 8, 1500)            # every details tab
-        click_all(pg, "[data-nxtool]", 4, 1500)          # Line check / Simulate tools on the card
+        for k in ("lc", "sim"):                          # Line check / Simulate live in the ... menu now
+            try:
+                if pg.locator("article.gc details.act summary").count():
+                    pg.locator("article.gc details.act summary").first.click(timeout=1500); pg.wait_for_timeout(400)
+                b = pg.locator(f"article.gc [data-nxtool$='|{k}']").first
+                if b.count() and b.is_visible():
+                    b.click(timeout=1500); pg.wait_for_timeout(1200)
+            except Exception:
+                pass
         wide(pg)
         if pg.locator("details.act summary").count():    # the ... menu, Follow team twice, Multiview add + remove
             click_all(pg, "details.act summary", 1, 600)

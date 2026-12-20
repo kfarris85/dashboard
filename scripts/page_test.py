@@ -209,15 +209,9 @@ with sync_playwright() as p:
                 check(wc >= 0.5 * cards, f"{lg.upper()} page shows {wc} Matchup cards of {cards} (ratings come from War Room)")
         if cards:   # open the first card's details: the panel most of the page's code runs in
             errs.clear()
-            # classic cards: a "Details" button; new scoreboard rows: tap the row for the quick panel, then "Full details"
+            # Dec 20 2026: one tap on a row (List or Matchup) opens the game card
             first = pg.locator("article.game").first
-            if first.locator("button.more").count():
-                first.locator("button.more").first.click()
-            else:
-                first.locator("[data-nxq]").first.click()
-                pg.wait_for_timeout(1200)
-                if first.locator("[data-more]").count():
-                    first.locator("[data-more]").first.click()
+            first.locator("[data-more]").first.click()
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
     # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
