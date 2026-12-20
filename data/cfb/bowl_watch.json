@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-19T16:33:17-06:00",
+ "updated": "2026-12-19T18:33:18-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874297": {
-   "name": "College Football Playoff First Round Game",
-   "date": "2026-12-19T20:30Z",
-   "away": {
-    "id": "68",
-    "abbr": "BOIS",
-    "name": "Boise State Broncos"
-   },
-   "home": {
-    "id": "251",
-    "abbr": "TEX",
-    "name": "Texas Longhorns"
-   },
-   "items": []
-  },
   "401874298": {
    "name": "College Football Playoff First Round Game",
    "date": "2026-12-20T00:30Z",
@@ -743,9 +728,9 @@
    "name": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
    "date": "2027-01-02T01:00Z",
    "away": {
-    "id": "-2",
-    "abbr": "TBD",
-    "name": "TBD"
+    "id": "251",
+    "abbr": "TEX",
+    "name": "Texas Longhorns"
    },
    "home": {
     "id": "154",
