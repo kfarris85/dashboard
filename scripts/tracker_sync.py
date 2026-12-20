@@ -11,7 +11,7 @@ only, never overwrite. --shadow writes nothing and compares what it would write 
   NCAA: "{SEASON} CFB Week {N} Results data.csv" + "{SEASON} CFB Week {N} Picks ({Mon DD})" (totals), weekly report
         data.csv (spread side, O/U), "NCAAF CLV Results (<date>) data.csv" (Thursday files: side at pick, CLV).
 """
-import os, sys, re, io, csv, json, datetime as dt, urllib.request
+import os, sys, re, io, csv, json, glob, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
@@ -81,10 +81,52 @@ def ou(lean, market, actual):
 
 
 # ---------------- NFL ----------------
+REPO_NFL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'nfl')
+
+
+def nfl_repo_rows(games, reports):
+    """Dec 20 2026: weeks graded by the GitHub NFL Model (data/nfl/results/<season>_wk<NN>.csv), with its saved Wednesday
+    picks (data/nfl/picks/...) for totals / Vegas % and its CLV results (data/nfl/clv/results_<date>_Wed.csv)."""
+    out = {}
+    clv = {}
+    for p in glob.glob(os.path.join(REPO_NFL, 'clv', 'results_*_Wed.csv')):
+        for x in csv.DictReader(open(p, encoding='utf-8')):
+            clv[x['game_key']] = (x.get('clv_pts', ''), x.get('beat_close', ''))
+    for p in sorted(glob.glob(os.path.join(REPO_NFL, 'results', f'{SEASON}_wk*.csv'))):
+        wk = int(re.search(r'_wk(\d+)\.csv$', p).group(1))
+        pp = os.path.join(REPO_NFL, 'picks', f'{SEASON}_wk{wk:02d}_wed.csv')
+        cl = lambda n: str(n or '').replace(' *', '').strip()
+        picks = {(cl(x['Away']), cl(x['Home'])): x for x in (csv.DictReader(open(pp, encoding='utf-8')) if os.path.exists(pp) else [])}
+        rp = newest(reports, lambda n, wk=wk: n == f'{SEASON} NFL Week {wk} Report data.csv')
+        rep = {x['game_id']: x for x in (csvfile(rp['id']) if rp else [])}
+        for r in csv.DictReader(open(p, encoding='utf-8')):
+            if r.get('Wed Win') not in ('✓', '✗', 'T'):
+                continue
+            g = next((x for x in games if x['game_id'] == r.get('Game ID')), None)
+            if not g:
+                problems.append(f"NFL repo week {wk}: no nflverse game {r.get('Game ID')}"); continue
+            a, h = g['away_team'], g['home_team']
+            p_ = picks.get((r['Away'], r['Home']), {})   # results and picks both use team nicknames
+            sp = r.get('Wed Spread Pick', '')
+            m = re.match(r'^(.*\S)\s+([+-]?\d+(?:\.\d+)?|PK|pk)$', sp.strip())
+            sp = f"{NICK.get(m.group(1), m.group(1))} {m.group(2)}" if m else sp
+            act = '' if not (g['away_score'] and g['home_score']) else str(int(float(g['away_score']) + float(g['home_score'])))
+            lean = p_.get('Total Lean', '') if p_.get('Total Lean') in ('Over', 'Under') else ''
+            x = rep.get(g['game_id'], {})
+            our = x.get('lean_result_market', '') if x.get('lean_result_market') in ('✓', '✗', 'P') else ou(lean, p_.get('Market Total'), act)
+            k = 'NFL|' + g['game_id']
+            c = clv.get(g['game_id'], ('', ''))
+            out[k] = [k, 'NFL', str(SEASON), g['gameday'], a, h, NICK.get(r['Wed Pick'].strip(), r['Wed Pick']), fmt(r.get('Wed Win %')),
+                      fmt(p_.get('Vegas Win % (pick)')), r.get('Wed Best Pick', ''), f"{a} {int(float(g['away_score']))}–{h} {int(float(g['home_score']))}",
+                      r['Wed Win'], sp, r.get('Wed ATS', ''), fmt(p_.get('Formula Total')), fmt(p_.get('Market Total')), act, lean, our,
+                      fmt(c[0]) if c[0] != '' else '', c[1], f'{SEASON} Week {wk} Results']
+    return out
+
+
 def nfl_rows():
     files = ls(F['nfl_picks'], since=(NOW - dt.timedelta(days=24)).strftime('%Y-%m-%dT00:00:00Z'))   # picks sheets are older than results
     res = [f for f in files if re.fullmatch(rf'{SEASON} Week (\d+) Results', f['name']) and f['createdTime'] > CUTOFF]
-    if not res:
+    if not res and not glob.glob(os.path.join(REPO_NFL, 'results', f'{SEASON}_wk*.csv')):
         return {}
     games = list(csv.DictReader(io.StringIO(urllib.request.urlopen(urllib.request.Request(
         'https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read().decode())))
@@ -122,6 +164,8 @@ def nfl_rows():
                       fmt(p.get('Vegas Win % (pick)')), r.get('Wed Best Pick', ''), f"{a} {int(float(g['away_score']))}–{h} {int(float(g['home_score']))}",
                       r['Wed Win'], sp, r.get('Wed ATS', ''), fmt(p.get('Formula Total')), fmt(p.get('Market Total')), act, lean, our,
                       fmt(c[0]) if c[0] != '' else '', c[1], f['name']]
+    for k, v in nfl_repo_rows(games, reports).items():   # repo-graded weeks (the Drive sheets stop once the Claude task is off)
+        out.setdefault(k, v)
     return out
 
 

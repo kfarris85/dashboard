@@ -461,8 +461,7 @@ def test_compare(L, files, graded, clv_graded):
         log(f"\n=== grade check vs Drive '{f['name'] if f else 'none'}' ===")
         same = 0
         for r in graded['rows']:
-            from nfl_live import NAME
-            t = theirs.get((NAME.get(r['Away']), NAME.get(r['Home'])), {})
+            t = theirs.get((r['Away'], r['Home']), {})   # both use team nicknames
             d = [k for k in ('Wed Pick', 'Wed Win %', 'Wed Best Pick', 'Wed Win', 'Wed Spread Pick', 'Wed ATS', 'Sat Pick', 'Sat Win', 'Sat ATS')
                  if str(r[k]).strip() != str(t.get(k, '')).strip()]
             fin = (t.get('Final') or '').replace(' ', '')
@@ -614,6 +613,13 @@ def main():
         log(L.clv_line(rec['clv'].get('Wed'), 'Wed picks'))
         L.phone(RUN, week, saved, rec, os.path.basename(pdf), graded, clv_graded)
         log(f"live run: saved under {'_nfl_run/data_nfl (test, not committed)' if TEST else 'data/nfl'}")
+        if TEST:   # show what a live run would commit (artifacts can't always be downloaded)
+            for root, _, fs in sorted(os.walk(L.D)):
+                for fn in sorted(fs):
+                    fp = os.path.join(root, fn); rel = os.path.relpath(fp, L.D)
+                    log(f'\n--- {rel} ({os.path.getsize(fp):,} bytes) ---')
+                    if fn.endswith(('.csv', '.json')):
+                        log(''.join(open(fp, encoding='utf-8').readlines()[:4 if fn.endswith('.csv') else 60]))
     json.dump(summary, open(os.path.join(ART, 'summary.json'), 'w'), indent=1, default=str)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         c = summary.get('compare') or {}

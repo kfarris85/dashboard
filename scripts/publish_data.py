@@ -20,7 +20,7 @@ env:   GOOGLE_SA_JSON, FORCE_ALL=1 (ignore once-a-day / day-of-week rules)
 NOTE:  this repo is public, so its Actions logs are too. Log counts and comparisons,
        never Drive file contents beyond what the dashboard already publishes.
 """
-import sys, os, re, io, csv, json, shutil, hashlib, subprocess, tempfile, time, urllib.request
+import sys, os, re, io, csv, json, glob, shutil, hashlib, subprocess, tempfile, time, urllib.request
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -334,16 +334,47 @@ def keep_date(g):
     return g.get('date') and g['date'] >= YDAY.isoformat()
 
 
+def nfl_repo():
+    """Dec 20 2026: the NFL model runs on GitHub ("NFL Model", scripts/nfl_weekly.py live mode) and saves picks to
+    data/nfl/picks/<season>_wk<NN>_wed.csv (+ _sat.csv). Returns (season, week, games) for the newest week, or None."""
+    pdir = os.path.join(DATA, 'nfl', 'picks')
+    wk = []
+    for p in glob.glob(os.path.join(pdir, '*_wk*_wed.csv')) + glob.glob(os.path.join(pdir, '*_wk*_sat.csv')):
+        m = re.search(r'(\d{4})_wk(\d+)_(wed|sat)\.csv$', p)
+        if m:
+            wk.append((int(m.group(1)), int(m.group(2))))
+    if not wk:
+        return None
+    s, w = max(wk)
+    games = {}
+    for run in ('wed', 'sat'):   # Saturday rows replace Wednesday's for games not yet kicked off
+        p = os.path.join(pdir, f'{s}_wk{w:02d}_{run}.csv')
+        if os.path.exists(p):
+            for r in csv.DictReader(open(p, encoding='utf-8')):
+                g = nfl_game(r, f'{s}-09-01')
+                if r.get('Date'):
+                    g['date'] = r['Date'][:10]
+                games[(g['away'], g['home'])] = g
+    return s, w, games
+
+
 def pk_nfl():
     if not (NOW.month >= 9 or NOW.month <= 2):
         picks['nfl'] = {'sheet': '', 'url': '', 'games': []}; return
+    repo = nfl_repo()
     files = [f for f in ls('1tMDXXQCmn09oB-xTy6r4bbZYFbQoN4DK') if f['mimeType'].endswith('spreadsheet')]
     pat = re.compile(r'^(\d{4}) Week (\d+) Picks( — Saturday update)? \(')
     cand = [(f, pat.match(f['name'])) for f in files]
     cand = [(f, m) for f, m in cand if m and 'preliminary' not in f['name'].lower() and 'Results' not in f['name']]
+    dwk = max(((int(m.group(1)), int(m.group(2))) for _, m in cand), default=None)
+    if repo and (dwk is None or (repo[0], repo[1]) >= dwk):
+        s, w, games = repo
+        picks['nfl'] = {'sheet': f'{s} Week {w} Picks (GitHub NFL Model)', 'url': 'https://github.com/kfarris85/dashboard/tree/main/data/nfl/picks',
+                        'games': [g for g in games.values() if keep_date(g)]}
+        return
     if not cand:
         picks['nfl'] = {'sheet': '', 'url': '', 'games': []}; return
-    wk = max((int(m.group(1)), int(m.group(2))) for _, m in cand)
+    wk = dwk
     wed = [f for f, m in cand if (int(m.group(1)), int(m.group(2))) == wk and not m.group(3)]
     sat = [f for f, m in cand if (int(m.group(1)), int(m.group(2))) == wk and m.group(3)]
     base = max(wed or sat, key=lambda f: f['createdTime'])
