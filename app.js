@@ -1790,10 +1790,12 @@ function ypCalc(lg,p,cols,ex,f){
 }
 async function ypData(lg){ S.yp=S.yp||{}; const c=S.yp[lg]; if(c&&Date.now()-c.t<30*6e4) return c.d;
   const r=await fetch('data/fantasy_'+lg+'.json',{cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status); const d=await r.json(); S.yp[lg]={d,t:Date.now()}; return d; }
-/* his team's next game that isn't over: the next two weeks (NFL) or one week (NBA) */
-async function ypNext(lg,tid){ const L=LEAGUES[lg], now=Date.now(), dy=k=>ymd(new Date(now+k*864e5));
-  const d=await getJSON(API+L.path+'/scoreboard?limit=300&dates='+dy(-1)+'-'+dy(lg==='nfl'?14:7),12000);
-  return (d.events||[]).map(norm).filter(g=>g.state!=='post'&&(String(g.home.id)===tid||String(g.away.id)===tid)).sort((a,b)=>a.date-b.date)[0]||null; }
+/* his team's next game that isn't over: the team's own schedule first (ESPN refuses a date range on the scoreboard), then the scoreboard itself */
+async function ypNext(lg,tid){ const L=LEAGUES[lg], now=Date.now(), far=now+(lg==='nfl'?14:7)*864e5, mine=d=>(d.events||[]).map(norm)
+    .filter(g=>g.state!=='post'&&g.date>now-6*36e5&&g.date<far&&(String(g.home.id)===tid||String(g.away.id)===tid)).sort((a,b)=>a.date-b.date)[0]||null;
+  let ok=false, g=null; try{ g=mine(await getJSON(API+L.path+'/teams/'+tid+'/schedule',12000)); ok=true; }catch(e){}
+  for(const q of g?[]:lg==='nfl'?['']:[0,1,2,3].map(k=>'?dates='+ymd(new Date(now+k*864e5)))){ try{ g=mine(await getJSON(API+L.path+'/scoreboard'+q,12000)); ok=true; }catch(e){} if(g) break; }
+  if(!ok) throw new Error('ESPN'); return g; }
 function ypInj(lg,tid,name,espn){ const P=(S.inj&&S.inj[lg]&&S.inj[lg].players)||{}, n=nrm(name), v=Object.values(P).find(x=>String(x.teamId)===tid&&nrm(x.name)===n);
   const s=(v&&v.status)||espn||''; return /^active$/i.test(s)?'':s; }
 async function ypFill(f,name,gl,def,espnInj){

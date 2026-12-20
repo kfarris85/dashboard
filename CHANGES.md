@@ -5,7 +5,8 @@
 - Math: `ypCalc()` in app.js; the numbers and the test results are in the comment above it. Game model's team score is used at half strength (square root of score / team average). Defense vs position was tested for the NFL and hurt, so it's out.
 - Checked on this season only (not used to build it). Average miss (RMSE): NFL 6.90 vs 7.16 for the Fantasy tab's formula (1,455 player games); NBA 10.17 vs 10.34 (4,630). With his models' saved pregame scores: NBA 10.14 vs 10.17 without; NFL 6.91 vs 6.93 (likely, not proven). Range holds 48% / 51% of results vs a target of 50%.
 - Not covered: kickers, defenses, MLB (off-season), NHL, college. The Fantasy tab still uses its older formula, so its number can differ a little from the card.
-- Page Test checks one NFL and one NBA card. Build 2026-12-19-yp1, sw cache gc-v1205.
+- Next game comes from the team's schedule, then the scoreboard (ESPN answers 400 to a scoreboard date range).
+- Page Test checks one NFL and one NBA card. Build 2026-12-19-yp2, sw cache gc-v1206.
 
 # Weak signal and push grades (Dec 19, 2026, night)
 
