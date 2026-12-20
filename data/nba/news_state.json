@@ -1,6 +1,12 @@
 {
  "date": "2026-12-20",
  "seen": {
+  "CLE|Nae'Qwan Tomlin": "Out",
+  "MIA|Andrew Wiggins": "Out",
+  "SAC|Keegan Murray": "Out",
+  "SAC|Ben Simmons": "Out",
+  "UTAH|Darryn Peterson": "Out",
+  "UTAH|Josh Green": "Out",
   "ATL|Aaron Wiggins": "Out",
   "ATL|Mouhamed Gueye": "Out",
   "ATL|CJ McCollum": "Out",
@@ -8,7 +14,6 @@
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
   "BOS|Neemias Queta": "Day-To-Day",
-  "CLE|Nae'Qwan Tomlin": "Out",
   "DET|Jalen Duren": "Out",
   "DET|Javonte Green": "Out",
   "DET|Paul Reed": "Out",
@@ -32,7 +37,6 @@
   "LAC|Aaron Gordon": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
-  "MIA|Andrew Wiggins": "Out",
   "MIL|Caris LeVert": "Out",
   "MIL|Nate Ament": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
@@ -48,14 +52,10 @@
   "OKC|Thomas Sorber": "Out",
   "OKC|Cason Wallace": "Out",
   "OKC|Chet Holmgren": "Out",
-  "SAC|Keegan Murray": "Out",
-  "SAC|Ben Simmons": "Out",
   "SA|Tobias Harris": "Out",
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
-  "SA|Keldon Johnson": "Out",
-  "UTAH|Darryn Peterson": "Out",
-  "UTAH|Josh Green": "Out"
+  "SA|Keldon Johnson": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
@@ -173,7 +173,9 @@
   "HOU|Jabari Smith Jr.": "10",
   "MIA|Andrew Wiggins": "14",
   "PHI|Rayan Rupert": "20",
-  "CHI|Nic Claxton": "4"
+  "CHI|Nic Claxton": "4",
+  "MIN|Bones Hyland": "16",
+  "NY|Jalen Brunson": "18"
  },
  "last_trigger": 1797805157,
  "triggers": [
