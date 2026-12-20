@@ -949,7 +949,8 @@ function card(g){
    market, edge or no edge), then tabs that each fit about one phone screen. The old model block, line charts,
    power trend, rest notes and the rest sit under "Full model detail" so nothing is lost. Stats only. */
 S.xoMore=S.xoMore||{};
-function xoMkt(g,p){ const k=kalshiPickPct(g,p); return k!=null?{v:k,n:'Kalshi'}:p&&p.vegas!=null?{v:Math.round(+p.vegas),n:'Vegas'}:null; }
+/* Dec 20 2026: Kalshi is a live price once a game starts; compare with the pregame line then */
+function xoMkt(g,p){ const k=g.state==='pre'?kalshiPickPct(g,p):null; return k!=null?{v:k,n:'Kalshi'}:p&&p.vegas!=null?{v:Math.round(+p.vegas),n:'Vegas'}:null; }
 /* Dec 18 2026 (Kyle's weakness review #6): models with few graded picks get an "early" badge so they don't read as solid
    as college hoops (1,600+ graded). Threshold = the win % self-check's 300 (model_eval CAL_MIN). */
 const SS_MIN=300;

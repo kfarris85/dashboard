@@ -9,6 +9,7 @@
 - Line check, Simulate and Arena moved into the ⋯ menu with Multiview and Follow; the tool opens inside the card with a ✕.
 - Removed: live win-probability bar (now a number), injury flag list (Injuries tab has them, with a count), moneyline bars box, quick-panel weather box. 89 lines of dead JS and 58 CSS rules.
 - page_test.py / bug_sweep.py open games with one tap.
+- Fix (gc2): during and after a game the comparison uses the pregame Vegas % (Kalshi is a live price once play starts); the live player line got its spacing back (it shared a class with the line value note).
 
 # NFL move, step 2: live mode built and tested (Dec 20, 2026)
 
