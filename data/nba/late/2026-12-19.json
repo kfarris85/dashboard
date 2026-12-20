@@ -1,26 +1,11 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-19 18:05",
+ "updated": "2026-12-19 18:49",
  "by": "news",
  "notes": [
-  "official report 07:00PM ET"
+  "official report 07:45PM ET"
  ],
  "games": {
-  "401910146": {
-   "winner": "ATL",
-   "win": 62.0,
-   "proj": [
-    107,
-    111
-   ],
-   "spread_pick": "ATL -3.5",
-   "why": "home court +2.1; ORL on back-to-back; Paolo Banchero (ORL) out; Franz Wagner (ORL) out; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
-   "was": {
-    "winner": "ATL",
-    "win": 62.0
-   },
-   "moved": 0.0
-  },
   "401910147": {
    "winner": "DAL",
    "win": 68.0,
@@ -44,7 +29,7 @@
     119
    ],
    "spread_pick": "LAL +7.5",
-   "why": "DEN lineup +4.6 pts; LAL team form +3.4; home court +2.1; LAL on back-to-back; Luka Doncic (LAL) out; Matisse Thybulle (LAL) 50% to play; Trevon Brazile (DEN) out",
+   "why": "DEN lineup +4.6 pts; LAL team form +3.4; home court +2.1; LAL on back-to-back; Luka Doncic (LAL) out; Matisse Thybulle (LAL) out; Trevon Brazile (DEN) out",
    "was": {
     "winner": "DEN",
     "win": 69.0
