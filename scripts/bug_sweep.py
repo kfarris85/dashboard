@@ -117,9 +117,9 @@ with sync_playwright() as p:
             try:
                 if pg.locator("article.gc details.act summary").count():
                     pg.locator("article.gc details.act summary").first.click(timeout=1500); pg.wait_for_timeout(400)
-                b = pg.locator(f"article.gc [data-nxtool$='|{k}']").first
-                if b.count() and b.is_visible():
-                    b.click(timeout=1500); pg.wait_for_timeout(1200)
+                tb = pg.locator(f"article.gc [data-nxtool$='|{k}']").first
+                if tb.count() and tb.is_visible():
+                    tb.click(timeout=1500); pg.wait_for_timeout(1200)
             except Exception:
                 pass
         wide(pg)
