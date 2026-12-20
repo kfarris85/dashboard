@@ -1,32 +1,6 @@
 {
 "sheet": "MLS model (GitHub)",
 "url": "",
-"updated": "2026-12-19T12:40:41-06:00",
-"games": [
-{
-"id": "401938809",
-"date": "2026-12-18",
-"away": "NE",
-"home": "VAN",
-"pick": "VAN",
-"win": 55.1,
-"draw": 22.0,
-"probs": [
-22.8,
-22.0,
-55.1
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-1.04,
-1.77
-],
-"fTotal": 2.82,
-"total": 2.5,
-"lean": "Over",
-"why": ""
-}
-]
+"updated": "2026-12-20T05:40:30-06:00",
+"games": []
 }

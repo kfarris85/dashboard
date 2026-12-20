@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T12:40:40-06:00",
+"updated": "2026-12-20T05:40:29-06:00",
 "home_adv_goals": 0.236,
 "teams": {
 "359": {
@@ -15,7 +15,7 @@
 "rank": 2,
 "abbr": "MNC",
 "team": "Manchester City",
-"att": 0.403,
+"att": 0.402,
 "def": 0.25,
 "rating": 0.652,
 "cur": true
@@ -33,9 +33,9 @@
 "rank": 4,
 "abbr": "LIV",
 "team": "Liverpool",
-"att": 0.277,
+"att": 0.278,
 "def": 0.159,
-"rating": 0.436,
+"rating": 0.437,
 "cur": true
 },
 "306": {
@@ -53,7 +53,7 @@
 "team": "Brentford",
 "att": 0.243,
 "def": 0.111,
-"rating": 0.354,
+"rating": 0.355,
 "cur": true
 },
 "357": {
@@ -133,8 +133,8 @@
 "abbr": "TOT",
 "team": "Tottenham Hotspur",
 "att": -0.03,
-"def": 0.009,
-"rating": -0.021,
+"def": 0.007,
+"rating": -0.023,
 "cur": true
 },
 "370": {
@@ -178,7 +178,7 @@
 "abbr": "WOL",
 "team": "Wolverhampton Wanderers",
 "att": -0.297,
-"def": -0.186,
+"def": -0.185,
 "rating": -0.482,
 "cur": false
 },

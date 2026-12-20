@@ -1291,5 +1291,6 @@ id,date,season,hid,aid,home,away,hname,aname,hg,ag,neutral
 401879205,2026-12-14,2026,306,367,HUL,TOT,Hull City,Tottenham Hotspur,2,0,0
 401878740,2026-12-19,2026,349,388,BOU,COV,AFC Bournemouth,Coventry City,1,1,0
 401879199,2026-12-19,2026,382,306,MNC,HUL,Manchester City,Hull City,2,1,0
+401879200,2026-12-19,2026,364,367,LIV,TOT,Liverpool,Tottenham Hotspur,2,1,0
 401879201,2026-12-19,2026,357,370,LEE,FUL,Leeds United,Fulham,3,0,0
 401879203,2026-12-19,2026,337,361,BRE,NEW,Brentford,Newcastle United,1,4,0

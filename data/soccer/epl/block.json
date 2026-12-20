@@ -1,7 +1,7 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2026-12-19T12:40:40-06:00",
+"updated": "2026-12-20T05:40:29-06:00",
 "games": [
 {
 "id": "401878740",
@@ -324,10 +324,10 @@
 "home": "HUL",
 "pick": "HUL",
 "win": 39.6,
-"draw": 30.3,
+"draw": 30.2,
 "probs": [
-30.1,
-30.3,
+30.2,
+30.2,
 39.6
 ],
 "conf": "Toss-up",
@@ -404,10 +404,10 @@
 "away": "BRE",
 "home": "IPS",
 "pick": "BRE",
-"win": 63.4,
+"win": 63.3,
 "draw": 20.8,
 "probs": [
-63.4,
+63.3,
 20.8,
 15.8
 ],
@@ -451,6 +451,87 @@
 "total": 2.5,
 "lean": "Under",
 "why": "power #17 SUN vs #14 EVE; expected goals 0.9–1.2; draw 32%; home field"
+},
+{
+"id": "401878735",
+"date": "2026-12-27",
+"away": "ARS",
+"home": "CRY",
+"pick": "ARS",
+"win": 63.6,
+"draw": 23.3,
+"probs": [
+63.6,
+23.3,
+13.1
+],
+"conf": "Strong",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.93,
+0.77
+],
+"fTotal": 2.7,
+"total": 2.5,
+"lean": "Over",
+"why": "power #1 ARS vs #19 CRY; expected goals 1.9–0.8; draw 23%; home field"
+},
+{
+"id": "401878736",
+"date": "2026-12-27",
+"away": "CHE",
+"home": "COV",
+"pick": "CHE",
+"win": 60.4,
+"draw": 20.8,
+"probs": [
+60.4,
+20.8,
+18.9
+],
+"conf": "Strong",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+2.36,
+1.29
+],
+"fTotal": 3.6,
+"total": 3.5,
+"lean": "Over",
+"why": "power #8 CHE vs #22 COV; expected goals 2.4–1.3; draw 21%; home field"
+},
+{
+"id": "401879195",
+"date": "2026-12-27",
+"away": "NFO",
+"home": "MAN",
+"pick": "MAN",
+"win": 39.8,
+"draw": 27.8,
+"probs": [
+32.4,
+27.8,
+39.8
+],
+"conf": "Toss-up",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.32,
+1.48
+],
+"fTotal": 2.8,
+"total": 2.5,
+"lean": "Over",
+"why": "power #12 NFO vs #13 MAN; expected goals 1.3–1.5; draw 28%; home field"
 }
 ]
 }
