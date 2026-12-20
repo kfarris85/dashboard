@@ -310,7 +310,7 @@
 "win": 64,
 "conf": "Solid",
 "best": false,
-"vegas": 59,
+"vegas": 58,
 "line": "NJ -1.5",
 "spreadPick": "NSH +1.5",
 "cover": 58,
@@ -379,7 +379,7 @@
 "win": 76,
 "conf": "Strong",
 "best": true,
-"vegas": 73,
+"vegas": 77,
 "line": "COL -1.5",
 "spreadPick": "COL -1.5",
 "cover": 54,
@@ -394,5 +394,5 @@
 "why": "power #2 vs #29; model goals 2.4–4.0; home ice"
 }
 ],
-"updated": "2026-12-20T13:47:33-06:00"
+"updated": "2026-12-20T16:17:35-06:00"
 }
