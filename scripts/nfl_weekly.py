@@ -1,7 +1,7 @@
 """NFL weekly model on GitHub Actions (built Dec 16, 2026 to replace the Claude scheduled tasks
 "Weekly NFL 25-Game Team Stats" (Wednesday) and "Saturday NFL Picks Update" once its shadow runs match).
 
-usage: python3 -I scripts/nfl_weekly.py <repo dir> --run wed|sat [--shadow]
+usage: python3 -I scripts/nfl_weekly.py <repo dir> --run wed|sat [--shadow | --test] [--grade-week N]
 
   1. model scripts from Drive ("NFL Weekly Model" -> scripts): byte size must equal Drive's, every .py must compile
   2. nflverse data (play-by-play 2021-now, player stats, snaps, rosters, injuries, schedule with lines)
@@ -13,6 +13,10 @@ usage: python3 -I scripts/nfl_weekly.py <repo dir> --run wed|sat [--shadow]
      + page 7 (projected totals, the season PPG/PA formula)
   6. shadow: compare every game with the Claude task's saved picks sheet for the same week/run and write nothing
      except the run's files as a downloadable artifact
+  7. live (Dec 20, 2026, scripts/nfl_live.py): grade last week (Wednesday run) + CLV logs, save the picks, the briefing PDF
+     and workbook, the CLV log and record.json under data/nfl/, phone summary via ntfy. --test runs the live path into
+     _nfl_run/data_nfl (not committed, no phone message); --grade-week N re-grades week N and the CLV files of that week
+     and compares them with the Claude task's Drive Results / CLV Results (test check)
 Statistical model only - not betting advice.
 """
 import sys, os, re, io, csv, json, time, glob, shutil, subprocess, tempfile, urllib.request, unicodedata, py_compile
@@ -24,6 +28,8 @@ from google.auth.transport.requests import AuthorizedSession
 
 REPO = os.path.abspath(sys.argv[1])
 SHADOW = '--shadow' in sys.argv
+TEST = '--test' in sys.argv
+GRADE_WEEK = int(sys.argv[sys.argv.index('--grade-week') + 1]) if '--grade-week' in sys.argv else None
 RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('sat' if datetime.now(ZoneInfo('America/Chicago')).weekday() == 5 else 'wed')
 CT, ET = ZoneInfo('America/Chicago'), ZoneInfo('America/New_York')
 NOW = datetime.now(CT)
@@ -218,7 +224,7 @@ def formula_totals(G, week):
             rows += [(r.away_team, r.away_score, r.home_score), (r.home_team, r.home_score, r.away_score)]
         d = pd.DataFrame(rows, columns=['t', 'pf', 'pa'])
         return d.groupby('t').agg(n=('pf', 'size'), pf=('pf', 'mean'), pa=('pa', 'mean'))
-    cur = tab(G[(G.season == SEASON) & G.result.notna() & (G.week < week)])
+    cur = tab(G[(G.season == SEASON) & G.result.notna() & ((G.week < week) | (RUN == 'sat'))])   # Saturday: this week's finals count too (Claude Sat task rule)
     last = tab(G[(G.season == SEASON - 1) & G.result.notna() & (G.game_type == 'REG')])
 
     def blend(t):
@@ -447,8 +453,49 @@ def compare(mine, sheet_file, label):
     return dict(sheet=sheet_file['name'], games=n, match=same, diffs=diffs)
 
 
+def test_compare(L, files, graded, clv_graded):
+    """--grade-week check: the repo's grade against the Claude task's Drive Results sheet and CLV Results files."""
+    if graded:
+        f = next((f for f in files if f['name'] == f"{SEASON} Week {graded['week']} Results"), None)
+        theirs = {(r['Away'].replace(' *', '').strip(), r['Home'].replace(' *', '').strip()): r for r in (sheet_rows(f['id']) if f else [])}
+        log(f"\n=== grade check vs Drive '{f['name'] if f else 'none'}' ===")
+        same = 0
+        for r in graded['rows']:
+            from nfl_live import NAME
+            t = theirs.get((NAME.get(r['Away']), NAME.get(r['Home'])), {})
+            d = [k for k in ('Wed Pick', 'Wed Win %', 'Wed Best Pick', 'Wed Win', 'Wed Spread Pick', 'Wed ATS', 'Sat Pick', 'Sat Win', 'Sat ATS')
+                 if str(r[k]).strip() != str(t.get(k, '')).strip()]
+            fin = (t.get('Final') or '').replace(' ', '')
+            same += not d
+            log(f"{r['Away']:>4} @ {r['Home']:<4} " + ('MATCH' if not d else '; '.join(f"{k} {r[k]!r} vs {t.get(k)!r}" for k in d)) + f"   ({r['Final']} / {fin})")
+        log(f"{same} of {len(graded['rows'])} games match")
+        summary_lines.append(f"grade check week {graded['week']}: {same} of {len(graded['rows'])} match")
+    dn = {f['name']: f for f in L.drive_clv()}
+    for tag, res, dres in clv_graded:
+        f = dn.get(dres) if dres else dn.get(f"NFL CLV Results ({tag.replace('_', ' ')}) data.csv")
+        if not f:
+            log(f'CLV {tag}: no Drive results to compare'); continue
+        theirs = {r['game_key']: r for r in L.drive_csv(f)}
+        same, n = 0, 0
+        log(f"\n=== CLV check vs Drive '{f['name']}' ===")
+        for r in res:
+            t = theirs.get(r['game_key'])
+            if not t:
+                continue
+            n += 1
+            d = [k for k in ('side_spread_close', 'clv_pts', 'beat_close', 'side_result') if num(r[k]) != num(t[k]) and str(r[k]) != str(t[k])]
+            same += not d
+            if d:
+                log(f"{r['game_key']}: " + '; '.join(f"{k} {r[k]!r} vs {t[k]!r}" for k in d))
+        log(f'{same} of {n} rows match')
+        summary_lines.append(f"CLV check {tag}: {same} of {n} match")
+
+
+summary_lines = []
+
+
 def main():
-    log(f'NFL {RUN} run, {"shadow" if SHADOW else "live"}, {NOW:%Y-%m-%d %H:%M} CT, season {SEASON}')
+    log(f'NFL {RUN} run, {"shadow" if SHADOW else "test" if TEST else "live"}, {NOW:%Y-%m-%d %H:%M} CT, season {SEASON}')
     scripts()
     data()
     G = pd.read_csv(os.path.join(DATA, 'games.csv'))
@@ -479,7 +526,23 @@ def main():
     live = json.load(open(os.path.join(OUT, 'model_v2_live.json')))
     if float(live.get('SD', 0)) < 15.5:   # GUARD 3
         raise RuntimeError(f"model_v2_live.json SD is {live.get('SD')}, expected >= 15.5 (old model_v2.json?)")
-    files, res_rows = saved_results()
+    L = graded = None; clv_graded = []
+    if SHADOW:
+        files, res_rows = saved_results()
+    else:   # live / test: grade first, so the record and the win % page include last week (the Claude Wednesday task's order)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import nfl_live
+        nfld = os.path.join(ART, 'data_nfl') if TEST else os.path.join(REPO, 'data', 'nfl')
+        if TEST and os.path.isdir(os.path.join(REPO, 'data', 'nfl')) and not os.path.isdir(nfld):
+            shutil.copytree(os.path.join(REPO, 'data', 'nfl'), nfld)
+        L = nfl_live.Live(sys.modules[__name__], nfld, TEST)
+        files = ls(WEEKLY_PICKS)
+        if RUN == 'wed' or GRADE_WEEK:
+            graded = L.grade_week(G, files, GRADE_WEEK or week - 1, force=bool(GRADE_WEEK))
+            clv_graded = L.grade_clv(G, force_week=GRADE_WEEK)
+            if GRADE_WEEK:
+                test_compare(L, files, graded, clv_graded)
+        res_rows = L.results_rows(files)
     ytd = record_into_ytd(res_rows, week)
     sfx = '_SatUpdate' if RUN == 'sat' else ''
     xlsx = os.path.join(OUT, f'NFL_Team_Stats_Last25_{TODAY:%Y-%m-%d}{sfx}.xlsx')
@@ -538,12 +601,24 @@ def main():
         summary['compare'] = compare(picks, sheet, 'Saturday update' if RUN == 'sat' else 'Wednesday')
         log('shadow run: nothing saved to the repo or Drive (files are in the run artifact)')
     else:
-        raise RuntimeError('live mode is not switched on yet: run with --shadow')
+        sheet = picks_sheet(files, week, sat=(RUN == 'sat'))
+        if sheet:   # the Claude task still ran (overlap week): informational only
+            summary['compare'] = compare(picks, sheet, 'Saturday update' if RUN == 'sat' else 'Wednesday')
+        wed_rows = L.saved_picks(files, week, 'wed')[0] if RUN == 'sat' else None
+        saved = L.save_picks(picks, week, RUN, G, wed_rows)
+        L.log_clv(saved, G, week, RUN)
+        for p in (pdf, xlsx):
+            shutil.copy(p, os.path.join(L.D, 'briefings', os.path.basename(p)))
+        rec = L.record(res_rows, wp_rows, L.clv_summary())
+        summary['record'] = rec
+        log(L.clv_line(rec['clv'].get('Wed'), 'Wed picks'))
+        L.phone(RUN, week, saved, rec, os.path.basename(pdf), graded, clv_graded)
+        log(f"live run: saved under {'_nfl_run/data_nfl (test, not committed)' if TEST else 'data/nfl'}")
     json.dump(summary, open(os.path.join(ART, 'summary.json'), 'w'), indent=1, default=str)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         c = summary.get('compare') or {}
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as fh:
-            fh.write(f"### NFL Week {week} {RUN} ({'shadow' if SHADOW else 'live'})\n\n")
+            fh.write(f"### NFL Week {week} {RUN} ({'shadow' if SHADOW else 'test' if TEST else 'live'})\n\n")
             if c:
                 fh.write(f"vs Claude sheet **{c['sheet']}**: {c['match']} of {c['games']} games match\n\n")
                 fh.writelines(f'- {d}\n' for d in c['diffs'])
@@ -551,6 +626,7 @@ def main():
             fh.writelines(f'- QB {t}: {n}\n' for t, n in qbnotes.items())
             fh.writelines(f'- note: {n}\n' for n in notes)
             fh.writelines(f'- PROBLEM: {n}\n' for n in problems)
+            fh.writelines(f'- {n}\n' for n in summary_lines)
     for n in notes:
         log('note:', n)
     if problems:
