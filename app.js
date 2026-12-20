@@ -1278,8 +1278,9 @@ function srcTable(g,title,link,credit,rows){
   const key=title.split(' ·')[0]; S.sxOpen=S.sxOpen||{};   // Dec 14 2026: folded by default to keep the Game tab short; stays open once opened
   return `<details class="fx sx sx-d" data-sx="${esc(key)}"${S.sxOpen[key]?' open':''}><summary><h4>${esc(title)}</h4><span class="sx-hl">${hl}</span></summary><table class="fx-t"><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${tr}</tbody></table>${link?`<p class="fx-chk"><a href="${esc(link)}" target="_blank" rel="noopener">${esc(credit)} ↗</a></p>`:''}</details>`;
 }
+// Dec 20 2026: T-Rank only if the CBBD file failed (it 404'd while CBBD was still loading)
 function torvikHTML(g){
-  const C=loadSrc('cbbd'), cb=S.src.cbbd, T0=C||!(cb&&cb.at&&!cb.busy)?null:loadSrc('torvik'), D=C||T0;   // Dec 20 2026: T-Rank only if the CBBD file failed (it 404'd while CBBD was still loading) if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
+  const C=loadSrc('cbbd'), cb=S.src.cbbd, T0=C||!(cb&&cb.at&&!cb.busy)?null:loadSrc('torvik'), D=C||T0; if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
   const v=(t,k)=>t?t[k]:null, f=(t,k)=>t&&t.ff?t.ff[k]:null, p1=x=>x.toFixed(1), pc=x=>x.toFixed(1)+'%';
   return srcTable(g,C?'Adjusted efficiency · college hoops':'T-Rank · college hoops',C?'https://collegebasketballdata.com/':'https://barttorvik.com/',C?'CollegeBasketballData.com':'barttorvik.com',[
     {lab:C?'Rank (net rating)':'T-Rank',a:v(A,'rank'),h:v(H,'rank'),b:'lo',f:x=>'#'+x},
