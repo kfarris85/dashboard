@@ -11,11 +11,14 @@
   "ATL|Jalen Johnson": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
-  "CHI|Tre Jones": "Day-To-Day",
-  "CHI|Norman Powell": "Day-To-Day",
+  "ORL|Noah Penda": "Out",
+  "ORL|Jonathan Isaac": "Out",
+  "ORL|Paolo Banchero": "Out",
+  "ORL|Franz Wagner": "Out",
+  "ORL|Izaiyah Nelson": "Out",
+  "CHI|Noa Essengue": "Out",
+  "CHI|Jalen Smith": "Out",
   "CHI|Patrick Williams": "Day-To-Day",
-  "CHI|Jalen Smith": "Day-To-Day",
-  "CHI|Noa Essengue": "Day-To-Day",
   "CHI|Josh Giddey": "Day-To-Day",
   "CHI|Caleb Wilson": "Out",
   "DAL|Sergio de Larrea": "Out",
@@ -28,12 +31,7 @@
   "LAL|Adou Thiero": "Day-To-Day",
   "LAL|Matisse Thybulle": "Day-To-Day",
   "LAL|Bronny James": "Out",
-  "LAL|Luka Doncic": "Out",
-  "ORL|Noah Penda": "Out",
-  "ORL|Jonathan Isaac": "Out",
-  "ORL|Paolo Banchero": "Out",
-  "ORL|Franz Wagner": "Out",
-  "ORL|Izaiyah Nelson": "Out"
+  "LAL|Luka Doncic": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
@@ -161,7 +159,7 @@
   "GS|Stephen Curry": "9",
   "GS|Gui Santos": "9"
  },
- "last_trigger": 1797722163,
+ "last_trigger": 1797725058,
  "triggers": [
   {
    "at": "15:49",
@@ -179,6 +177,14 @@
    "at": "17:16",
    "why": [
     "ORL Wendell Carter Jr. (30 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "18:04",
+   "why": [
+    "CHI Jalen Smith (26 mpg): Day-To-Day -> Out",
+    "CHI Norman Powell (29 mpg): Day-To-Day -> off the list",
+    "CHI Tre Jones (22 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
