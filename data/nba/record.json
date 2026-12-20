@@ -56,31 +56,32 @@
   "2026-12-15",
   "2026-12-16",
   "2026-12-17",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-19"
  ],
  "all": [
-  257,
-  139
+  260,
+  140
  ],
  "best": [
   125,
-  37
+  38
  ],
  "bands": {
   "50-59": [
-   68,
+   69,
    54,
-   6684.0
+   6740.0
   ],
   "60-69": [
-   75,
-   44,
-   7636.0
+   76,
+   45,
+   7767.0
   ],
   "70-79": [
-   66,
+   67,
    32,
-   7260.0
+   7330.0
   ],
   "80+": [
    48,
@@ -89,31 +90,31 @@
   ]
  },
  "last": {
-  "label": "Dec 18",
+  "label": "Dec 19",
   "all": [
-   7,
-   5
+   3,
+   1
   ],
   "best": [
-   2,
-   3
+   0,
+   1
   ],
   "bands": {
    "50-59": [
-    5,
+    1,
     0
    ],
    "60-69": [
-    0,
-    2
+    1,
+    1
    ],
    "70-79": [
     1,
-    2
+    0
    ],
    "80+": [
-    1,
-    1
+    0,
+    0
    ]
   }
  },
@@ -174,16 +175,17 @@
    "NBA CLV Results (2026-12-15) data.csv",
    "NBA CLV Results (2026-12-16) data.csv",
    "NBA CLV Results (2026-12-17) data.csv",
-   "NBA CLV Results (2026-12-18) data.csv"
+   "NBA CLV Results (2026-12-18) data.csv",
+   "NBA CLV Results (2026-12-19) data.csv"
   ],
-  "n": 355,
-  "beat": 79,
+  "n": 359,
+  "beat": 82,
   "lost": 65,
-  "flat": 211,
-  "sum_clv_pts": 25.0,
+  "flat": 212,
+  "sum_clv_pts": 28.0,
   "side": [
-   179,
-   176
+   180,
+   179
   ],
   "edge2": {
    "n": 122,
@@ -198,14 +200,14 @@
   }
  },
  "clv_am": {
-  "n": 55,
-  "beat": 20,
-  "lost": 18,
+  "n": 59,
+  "beat": 23,
+  "lost": 19,
   "flat": 17,
-  "sum_clv_pts": 9.0,
+  "sum_clv_pts": 11.0,
   "side": [
-   27,
-   28
+   28,
+   31
   ],
   "files": [
    "NBA AM CLV Results (2026-12-12) data.csv",
@@ -214,17 +216,18 @@
    "NBA AM CLV Results (2026-12-15) data.csv",
    "NBA AM CLV Results (2026-12-16) data.csv",
    "NBA AM CLV Results (2026-12-17) data.csv",
-   "NBA AM CLV Results (2026-12-18) data.csv"
+   "NBA AM CLV Results (2026-12-18) data.csv",
+   "NBA AM CLV Results (2026-12-19) data.csv"
   ],
   "edge2": {
-   "n": 12,
-   "beat": 5,
+   "n": 13,
+   "beat": 6,
    "lost": 5,
    "flat": 2,
-   "sum_clv_pts": 4.0,
+   "sum_clv_pts": 5.0,
    "side": [
     7,
-    5
+    6
    ]
   }
  }
