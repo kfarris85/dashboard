@@ -1,17 +1,17 @@
 {
  "date": "2026-12-20",
- "updated": "2026-12-20 17:35",
- "by": "news",
+ "updated": "2026-12-20 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:30PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910154": {
    "winner": "ATL",
    "win": 50.0,
    "proj": [
-    115,
-    115
+    114,
+    114
    ],
    "spread_pick": "OKC +1.5",
    "why": "OKC lineup +1.8 pts; ATL team form +1.2; home court +2.1; ATL on back-to-back; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
