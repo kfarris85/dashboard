@@ -865,6 +865,19 @@ button:active{transform:scale(.97)}
 .star-stub .meta{padding:6px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .prop{display:grid;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .prop .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Yahoo projection on the player card (Dec 19 2026) */
+.yproj[hidden]{display:none}
+.yproj h4,.yproj p,html.nx .yproj p.sub{margin:0}
+.yp-h{display:flex;gap:16px;align-items:flex-start}
+.yp-h>div:first-child{flex:1;min-width:0}
+.yp-n{display:grid;justify-items:end;line-height:1.1}
+.yp-n b{font:700 30px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.yp-n span{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.yp-n.alt b{font-size:22px;line-height:30px;color:var(--muted)}
+.yp-r{font-size:14px}
+.yp-s{display:flex;flex-wrap:wrap;gap:10px clamp(9px,3.4vw,18px)}
+.yp-s span{display:grid;font-size:12px;color:var(--muted)}
+.yp-s b{font:600 16px/1.3 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
 .lc-list{display:grid;gap:6px}.lc-g{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 10px;cursor:pointer;color:inherit;font:inherit}
 .lc-g b{font-size:14px}.lc-g .muted{font-size:12px}.lc-g em{font-style:normal;font-size:11px;color:var(--muted);align-self:start}
 .lc-in{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.lc-in input,.lc-in select{width:100%;max-width:160px}

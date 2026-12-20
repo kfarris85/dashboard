@@ -252,6 +252,14 @@ with sync_playwright() as p:
                     continue
                 pg.wait_for_timeout(2500)
                 check(not errs, f"Arena game {i + 1} opens without errors" + (f": {errs[0]}" if errs else ""))
+    for lg in ("nfl", "nba"):   # Dec 19 2026: Yahoo projection on the player card (search a player)
+        errs.clear()
+        got = pg.evaluate("""async lg=>{ const d=await (await fetch('data/fantasy_'+lg+'.json')).json();
+          const [id,p]=Object.entries(d.players).filter(([,p])=>p.g>=8).sort((a,b)=>b[1].avg-a[1].avg)[0];
+          const b=document.createElement('button'); b.dataset.player=[lg,id,p.n,''].join('|'); document.body.append(b); b.click(); b.remove(); return p.n; }""", lg)
+        pg.wait_for_timeout(7000)
+        t = pg.evaluate("()=>{ const e=document.getElementById('yproj'); return e?e.innerText.replace(/\\s+/g,' '):''; }")
+        check(not errs and bool(re.search(r"Half the time|If he played|No game in", t)) and "NaN" not in t, f"{lg.upper()} player card shows a Yahoo projection ({got})" + (f": {errs[0]}" if errs else "" if t else ": empty"))
     pg.close()
 
     # --- Streak Board ---

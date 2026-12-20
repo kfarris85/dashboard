@@ -1749,6 +1749,82 @@ function avgStats(labels,rows,wfn){
     const x=s1/sw; return Math.abs(x)>=100?x.toFixed(0):x.toFixed(1);
   });
 }
+/* ---------- Yahoo fantasy projection on the player card (Dec 19 2026) ----------
+   Kyle: "add fantasy projections for Yahoo ... when I search a player", from his own models (Yahoo's terms don't allow copying
+   their projections onto this site, so none of their numbers are used). NFL and NBA, next game, in Yahoo default scoring.
+     NFL  per-game average of each stat, recent games counting more (half weight 8 games back), pulled toward the position
+          average by 2 games' worth. Half-PPR, INT -1, fumble lost -2, 2-pt 2.
+     NBA  expected minutes (half weight 4 games back) x per-minute rates (20 games back, plus 60 minutes of position average).
+          Points leagues: 1 / 1.2 / 1.5 / 3 / 3 / -1 TO. High Score: 1 / 1 / 2 / 3 / 3.
+     Both x square root of (game model's score for his team / his team's scoring average).
+   Built on 2023-25 NFL and 2024-26 NBA, then checked on this season, which it had not seen (average miss, RMSE):
+     NFL 1,455 player games 6.90 vs 7.16 for the Fantasy tab's formula; NBA 4,630: 10.17 vs 10.34. With the game model's saved scores:
+     NBA 268 games 10.14 vs 10.17 without (helped in 99%+ of resamples); NFL 88 games 6.91 vs 6.93 (70%: likely, not proven).
+     Defense-vs-position was tested for the NFL and made it worse, so it isn't used. */
+const YP={
+  nfl:{pos:['QB','RB','WR','TE'],w:[.04,4,-1,.1,6,.5,.1,6,-2,2],q:[-.758,.539],sd:y=>4.6+.2*y,
+    pr:{QB:[224.5,1.437,.663,16.98,.186,.011,.023,.003,.191,.081],RB:[.009,.002,0,52.81,.424,2.361,17.85,.099,.063,.019],WR:[.073,.002,.001,1.211,.01,4.118,53.32,.348,.024,.017],TE:[.054,.001,0,.413,.012,3.974,41.69,.313,.03,.016]}},
+  nba:{pos:['G','F','C'],w:[1,1.2,1.5,3,3,-1,0],hs:[1,1,2,3,3,0,0],q:[-.696,.649],sd:y=>7.6+.1*y,   // pts reb ast stl blk to 3pm
+    pr:{G:[.5024,.1327,.1373,.0368,.0125,.0611,.0674],F:[.4948,.1954,.0936,.0319,.0211,.0555,.0555],C:[.4838,.3102,.0919,.0281,.0406,.0561,.0264]}}};
+const ypDot=(a,b)=>a.reduce((t,v,i)=>t+v*b[i],0);
+/* p: a player from data/fantasy_<lg>.json. ex: what that file doesn't carry, from his ESPN game log, oldest game first:
+   NFL {int:[], fl:[]}; NBA {to:[[minutes, turnovers], ...]}. f: the team-score factor. */
+function ypCalc(lg,p,cols,ex,f){
+  const C=YP[lg], pr=C.pr[p.p]; if(!pr||!p.G||!p.G.length) return null;
+  const ix=k=>cols.indexOf(k), ew=(a,h)=>{ const d=Math.pow(.5,1/h); let s=0,c=0; for(const v of a){ s=s*d+v; c=c*d+1; } return [s,c]; };
+  let st, min=null;
+  if(lg==='nfl'){
+    const k=2*Math.max(0,Math.min(1,(p.avg-2)/3)), mix=(a,q)=>{ if(!a||!a.length) return q; const [s,c]=ew(a,8); return (s+k*q)/(c+k); };
+    const col=c=>p.G.map(r=>+r[ix(c)]||0);
+    st=[mix(col('py'),pr[0]),mix(col('ptd'),pr[1]),mix(ex&&ex.int,p.p==='QB'?pr[2]:0),mix(col('ry'),pr[3]),mix(col('rtd'),pr[4]),mix(col('rec'),pr[5]),mix(col('rcy'),pr[6]),mix(col('rctd'),pr[7]),mix(ex&&ex.fl,pr[8]),pr[9]];
+  } else {
+    const M=p.G.map(r=>+r[ix('min')]||0), [ms,mc]=ew(M,4); min=ms/mc;
+    const rate=(m,v,q)=>{ const a=ew(m,20)[0], b=ew(v,20)[0]; return (b+60*q)/(a+60); };
+    st=['pts','reb','ast','stl','blk'].map((c,i)=>min*rate(M,p.G.map(r=>+r[ix(c)]||0),pr[i]));
+    const T=ex&&ex.to||[]; st.push(min*(T.length?rate(T.map(x=>x[0]),T.map(x=>x[1]),pr[5]):pr[5]));
+    st.push(min*rate(M,p.G.map(r=>+r[ix('tpm')]||0),pr[6]));
+  }
+  f=Math.max(.7,Math.min(1.35,f||1)); const b=ypDot(st,C.w); st=st.map(v=>v*f);
+  const y=ypDot(st,C.w), sd=C.sd(Math.max(0,y));
+  return {y,base:b,st,min,lo:Math.max(0,y+C.q[0]*sd),hi:y+C.q[1]*sd,hs:C.hs?ypDot(st,C.hs):null};
+}
+async function ypData(lg){ S.yp=S.yp||{}; const c=S.yp[lg]; if(c&&Date.now()-c.t<30*6e4) return c.d;
+  const r=await fetch('data/fantasy_'+lg+'.json',{cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status); const d=await r.json(); S.yp[lg]={d,t:Date.now()}; return d; }
+/* his team's next game that isn't over: the next two weeks (NFL) or one week (NBA) */
+async function ypNext(lg,tid){ const L=LEAGUES[lg], now=Date.now(), dy=k=>ymd(new Date(now+k*864e5));
+  const d=await getJSON(API+L.path+'/scoreboard?limit=300&dates='+dy(-1)+'-'+dy(lg==='nfl'?14:7),12000);
+  return (d.events||[]).map(norm).filter(g=>g.state!=='post'&&(String(g.home.id)===tid||String(g.away.id)===tid)).sort((a,b)=>a.date-b.date)[0]||null; }
+function ypInj(lg,tid,name,espn){ const P=(S.inj&&S.inj[lg]&&S.inj[lg].players)||{}, n=nrm(name), v=Object.values(P).find(x=>String(x.teamId)===tid&&nrm(x.name)===n);
+  const s=(v&&v.status)||espn||''; return /^active$/i.test(s)?'':s; }
+async function ypFill(f,name,gl,def,espnInj){
+  const el=$('yproj'); if(!el) return; const lg=f.lg, my=qSeq, put=h=>{ const e=$('yproj'); if(e&&my===qSeq){ e.innerHTML=h; e.hidden=!h; } };
+  const say=t=>put(`<div class="yp-h"><h4>Yahoo projection</h4></div><p class="sub">${t}</p>`);
+  try{
+    const D=await ypData(lg), p=D.players[String(f.id)]; if(my!==qSeq) return;
+    if(!p||!YP[lg].pos.includes(p.p)) return put('');
+    if(p.g<(lg==='nfl'?4:5)) return say(`Only ${p.g} game${p.g===1?'':'s'} this season, too few for a projection.`);
+    let g=null; try{ g=await ypNext(lg,String(p.t)); }catch(e){ return say('Couldn’t load his next game from ESPN. Search him again in a minute.'); }
+    if(my!==qSeq) return; if(!g) return say(lg==='nfl'?'No game in the next two weeks.':'No game in the next week.');
+    const home=String(g.home.id)===String(p.t), opp=home?g.away:g.home, me=home?g.home:g.away;
+    const mp=findPick(g,lg), mod=mp&&Array.isArray(mp.proj)&&mp.proj.length===2?+mp.proj[home?1:0]:null, T=def&&def.teams[p.t], avg=T&&T.pf, use=mod>0&&avg>0;
+    const gx=(n)=>{ const i=gl?(gl.names||[]).indexOf(n):-1; return i<0?null:gl.rows.slice().reverse().map(r=>parseFloat(String(r.stats[i]==null?'':r.stats[i]).replace(/,/g,''))||0); };
+    const to=gx('turnovers'), mn=gx('minutes');
+    const ex=lg==='nfl'?{int:gx('interceptions'),fl:gx('fumblesLost')}:{to:to&&mn?to.map((v,i)=>[mn[i],v]):[]};
+    const r=ypCalc(lg,p,D.cols,ex,use?Math.sqrt(mod/avg):1); if(!r) return put('');
+    const inj=ypInj(lg,String(p.t),name,espnInj), out=/^(out|injured reserve|ir|suspen|pup|nfi)/i.test(inj), n1=v=>v.toFixed(1), s=r.st;
+    const cells=(lg==='nfl'?(p.p==='QB'?[['Pass yds',s[0].toFixed(0)],['Pass TD',n1(s[1])],['INT',n1(s[2])],['Rush yds',s[3].toFixed(0)],['Rush TD',n1(s[4])]]
+        :p.p==='RB'?[['Rush yds',s[3].toFixed(0)],['Catches',n1(s[5])],['Rec yds',s[6].toFixed(0)],['TD',n1(s[4]+s[7])]]
+        :[['Catches',n1(s[5])],['Rec yds',s[6].toFixed(0)],['TD',n1(s[4]+s[7])]].concat(s[3]>=3?[['Rush yds',s[3].toFixed(0)]]:[]))
+      :[['Min',r.min.toFixed(0)],['Pts',n1(s[0])],['Reb',n1(s[1])],['Ast',n1(s[2])],['Stl',n1(s[3])],['Blk',n1(s[4])],['TO',n1(s[5])]]).map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join('');
+    const pc=use?Math.round(100*(mod/avg-1)):0, dd=r.y-r.base;
+    const why=use?`Your ${LEAGUES[lg].label} model has ${esc(me.abbr)} scoring ${Math.round(mod)}, ${pc===0?'right at its average':`${Math.abs(pc)}% ${pc>0?'above':'below'} its average`}. That ${Math.abs(dd)<.05?'doesn’t move this':`${dd>0?'adds':'takes off'} ${n1(Math.abs(dd))}`}.`
+      :NOODDS?'':`Your ${LEAGUES[lg].label} model hasn’t posted this game yet, so this is his own form only.`;
+    const when=g.state==='in'?'playing now':nxDay(g.date)+nxTime(g.date);
+    put(`<div class="yp-h"><div><h4>Yahoo projection</h4><p class="sub">${home?'vs':'at'} ${esc(opp.abbr)}, ${esc(when)}</p></div><div class="yp-n">${out?`<b>0</b><span>${esc(inj)}</span>`:`<b>${n1(r.y)}</b><span>${lg==='nfl'?'half-PPR':'points league'}</span>`}</div>${r.hs!=null&&!out?`<div class="yp-n alt"><b>${n1(r.hs)}</b><span>High Score</span></div>`:''}</div>
+      ${out?`<p class="sub">If he played: ${n1(r.y)}${r.hs!=null?` (${n1(r.hs)} in High Score)`:''}.</p>`:`<p class="yp-r">Half the time he lands between <b>${r.lo.toFixed(0)}</b> and <b>${r.hi.toFixed(0)}</b>.${inj?` Listed as <b>${esc(inj)}</b>, so check before lock.`:''}</p>`}
+      <div class="yp-s">${cells}</div>${why?`<p class="sub">${why}</p>`:''}`);
+  }catch(e){ say('Couldn’t load the player file. Check the signal and search him again.'); }
+}
 async function openPlayer(f){
   const my=++qSeq; const box=$('sres'); box.hidden=false; window.scrollTo({top:0,behavior:'smooth'});
   box.innerHTML=`<div class="panel"><p class="muted" style="margin:0">Loading ${esc(f.name)}…</p></div>`;
@@ -1800,8 +1876,10 @@ async function openPlayer(f){
   if(out.length===1) out.push(`<p class="muted" style="margin:0">ESPN didn’t return stats for this player${ov.status==='rejected'?` (${esc(ov.reason&&ov.reason.message||'error')})`:''}.</p>`);
   const tName=val(a,'team','shortDisplayName')||val(a,'team','name')||'';
   out.push(`<p style="margin:0;display:flex;gap:16px;flex-wrap:wrap">${tName?`<button class="linkbtn" type="button" data-pteam="${f.lg}|${esc(tName)}">Show ${esc(tName)} games</button>`:''}<a href="https://www.espn.com/${L.web}/player/_/id/${esc(f.id)}" target="_blank" rel="noopener">Full profile on ESPN</a><button class="linkbtn" type="button" data-pclose="1">Close</button></p>`);
+  if(YP[f.lg]) out.splice(1,0,'<div class="prop yproj" id="yproj"><p class="sub">Loading Yahoo projection…</p></div>');
   box.innerHTML=`<div class="panel">${out.join('')}</div>`;
   if($('propOut')) propCalc();
+  if(YP[f.lg]) ypFill(f,a.displayName||f.name,gl2,def,injTxt);
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-player],[data-pname],[data-pteam],[data-pclose]'); if(!t) return;

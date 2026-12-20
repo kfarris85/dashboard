@@ -1,3 +1,12 @@
+# Yahoo projections on the player card (Dec 19, 2026, night)
+
+- Kyle: fantasy projections for Yahoo, shown when he searches a player, checked against his models, without Yahoo's own numbers (Yahoo's terms don't allow a job that copies them).
+- **Search a player → Yahoo projection** (NFL QB/RB/WR/TE and NBA): next game, projected points in Yahoo default scoring (NFL half-PPR; NBA points league and High Score), the middle-half range, the projected stat line, and what his game model's team score did to it. Out players show 0 and "if he played".
+- Math: `ypCalc()` in app.js; the numbers and the test results are in the comment above it. Game model's team score is used at half strength (square root of score / team average). Defense vs position was tested for the NFL and hurt, so it's out.
+- Checked on this season only (not used to build it). Average miss (RMSE): NFL 6.90 vs 7.16 for the Fantasy tab's formula (1,455 player games); NBA 10.17 vs 10.34 (4,630). With his models' saved pregame scores: NBA 10.14 vs 10.17 without; NFL 6.91 vs 6.93 (likely, not proven). Range holds 48% / 51% of results vs a target of 50%.
+- Not covered: kickers, defenses, MLB (off-season), NHL, college. The Fantasy tab still uses its older formula, so its number can differ a little from the card.
+- Page Test checks one NFL and one NBA card. Build 2026-12-19-yp1, sw cache gc-v1205.
+
 # Weak signal and push grades (Dec 19, 2026, night)
 
 - Kyle: nothing loading on the dashboard and War Room. Both sites and ESPN were up; his connection was the likely cause. But the apps only used their saved copies when a request failed, not when it stalled, so a stalled signal left a blank page.
