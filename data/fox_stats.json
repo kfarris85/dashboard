@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:45:10+00:00",
+ "updated": "2026-12-20T16:45:20+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -3149,12 +3149,12 @@
    "stats": [
     [
      "GPG",
-     "2.9",
+     "3.0",
      "3.1"
     ],
     [
      "SPG",
-     "25.5",
+     "26.5",
      "26.9"
     ],
     [
@@ -3164,12 +3164,12 @@
     ],
     [
      "A",
-     "5.1",
+     "5.2",
      "5.0"
     ],
     [
      "GAA",
-     "2.5",
+     "2.6",
      "3.1"
     ]
    ]
@@ -4988,6 +4988,48 @@
   },
   {
    "lg": "cbb",
+   "fox": "266476",
+   "date": "2026-12-22",
+   "slug": "marist-red-foxes-vs-cincinnati-bearcats-dec-22-2026",
+   "url": "https://www.foxsports.com/college-basketball/marist-red-foxes-vs-cincinnati-bearcats-dec-22-2026-game-boxscore-266476",
+   "teams": [
+    "MRST",
+    "CIN"
+   ],
+   "standing": [
+    "11TH METRO",
+    "2ND BIG 12"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "63.0",
+     "80.0"
+    ],
+    [
+     "RPG",
+     "30.6",
+     "33.2"
+    ],
+    [
+     "APG",
+     "10.7",
+     "17.3"
+    ],
+    [
+     "TPG",
+     "11.9",
+     "10.8"
+    ],
+    [
+     "PPG Allowed",
+     "64.6",
+     "63.5"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
    "fox": "267627",
    "date": "2026-12-22",
    "slug": "la-salle-explorers-vs-byu-cougars-dec-22-2026",
@@ -5766,12 +5808,12 @@
     [
      "GPG",
      "2.5",
-     "2.9"
+     "3.0"
     ],
     [
      "SPG",
      "28.0",
-     "25.5"
+     "26.5"
     ],
     [
      "SV",
@@ -5781,12 +5823,12 @@
     [
      "A",
      "4.3",
-     "5.1"
+     "5.2"
     ],
     [
      "GAA",
      "3.6",
-     "2.5"
+     "2.6"
     ]
    ]
   },
