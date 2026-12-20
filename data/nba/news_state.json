@@ -13,7 +13,7 @@
   "ATL|Jalen Johnson": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
-  "BOS|Neemias Queta": "Day-To-Day",
+  "BOS|Neemias Queta": "Out",
   "DET|Jalen Duren": "Out",
   "DET|Javonte Green": "Out",
   "DET|Paul Reed": "Out",
@@ -37,6 +37,7 @@
   "LAC|Aaron Gordon": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
+  "MIL|Tyler Herro": "Day-To-Day",
   "MIL|Caris LeVert": "Out",
   "MIL|Nate Ament": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
@@ -175,14 +176,22 @@
   "PHI|Rayan Rupert": "20",
   "CHI|Nic Claxton": "4",
   "MIN|Bones Hyland": "16",
-  "NY|Jalen Brunson": "18"
+  "NY|Jalen Brunson": "18",
+  "MIL|Tyler Herro": "15"
  },
- "last_trigger": 1797805157,
+ "last_trigger": 1797809656,
  "triggers": [
   {
    "at": "16:19",
    "why": [
     "MIA Andrew Wiggins (21 mpg): not listed -> Out"
+   ]
+  },
+  {
+   "at": "17:34",
+   "why": [
+    "BOS Neemias Queta (23 mpg): Day-To-Day -> Out",
+    "MIL Tyler Herro (33 mpg): not listed -> Day-To-Day"
    ]
   }
  ]
