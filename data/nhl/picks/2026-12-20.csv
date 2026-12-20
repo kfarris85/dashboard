@@ -1,9 +1,9 @@
 Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
 401892970,2026-12-20,12:00 PM,PHI,BOS,3.13,3.08,PHI,51,Toss-up,-110,-110,50,,PHI -1.5,BOS +1.5,70,6.22,6.5,Under,43,power #25 vs #16; model goals 3.1–3.1; road team
-401892971,2026-12-20,4:00 PM,TB,DET,3.21,2.86,TB,56,Lean,-122,102,53,,TB -1.5,DET +1.5,65,6.07,6.5,Under,41,power #20 vs #5; model goals 3.2–2.9; road team
-401892973,2026-12-20,4:00 PM,DAL,WPG,3.13,2.87,DAL,55,Lean,-125,105,53,,DAL -1.5,WPG +1.5,67,6.0,5.5,Over,55,power #23 vs #10; model goals 3.1–2.9; road team
-401892972,2026-12-20,5:00 PM,LA,BUF,3.07,3.18,BUF,52,Toss-up,136,-162,59,,BUF -1.5,LA +1.5,69,6.25,6.5,Under,43,power #15 vs #13; model goals 3.1–3.2; home ice
+401892971,2026-12-20,4:00 PM,TB,DET,3.21,2.86,TB,56,Lean,-112,-108,50,,TB -1.5,DET +1.5,65,6.07,6.5,Under,41,power #20 vs #5; model goals 3.2–2.9; road team
+401892973,2026-12-20,4:00 PM,DAL,WPG,3.13,2.87,DAL,55,Lean,-120,100,52,,DAL -1.5,WPG +1.5,67,6.0,5.5,Over,55,power #23 vs #10; model goals 3.1–2.9; road team
+401892972,2026-12-20,5:00 PM,LA,BUF,3.07,3.18,BUF,52,Toss-up,140,-166,60,,BUF -1.5,LA +1.5,69,6.25,6.5,Under,43,power #15 vs #13; model goals 3.1–3.2; home ice
 401892974,2026-12-20,6:00 PM,NSH,NJ,2.82,3.61,NJ,64,Solid,136,-162,59,,NJ -1.5,NSH +1.5,58,6.43,6.5,Under,46,power #3 vs #18; model goals 2.8–3.6; home ice
-401892975,2026-12-20,6:00 PM,NYR,NYI,3.04,3.15,NYI,52,Toss-up,105,-125,53,,NYI -1.5,NYR +1.5,69,6.19,5.5,Over,58,power #26 vs #24; model goals 3.0–3.2; home ice
+401892975,2026-12-20,6:00 PM,NYR,NYI,3.04,3.15,NYI,52,Toss-up,100,-120,52,,NYI -1.5,NYR +1.5,69,6.19,6.5,Under,42,power #26 vs #24; model goals 3.0–3.2; home ice
 401892976,2026-12-20,6:00 PM,ANA,EDM,3.01,3.49,EDM,58,Lean,120,-142,56,,EDM -1.5,ANA +1.5,63,6.5,6.5,Under,47,power #11 vs #21; model goals 3.0–3.5; home ice
 401892977,2026-12-20,7:00 PM,SEA,COL,2.43,4.01,COL,76,Strong,260,-325,73,★,COL -1.5,COL -1.5,54,6.44,6.5,Under,46,power #2 vs #29; model goals 2.4–4.0; home ice
