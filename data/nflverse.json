@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:45:42+00:00",
+ "updated": "2026-12-20T12:45:19+00:00",
  "season": 2026,
  "through_week": 15,
  "source": "nflverse play-by-play",
@@ -72,7 +72,7 @@
     "tdDrive": 28.2,
     "epaRk": 24,
     "passRk": 22,
-    "rushRk": 30
+    "rushRk": 29
    },
    "net": -0.159,
    "netRk": 29
@@ -93,7 +93,7 @@
     "tdDrive": 23.5,
     "epaRk": 16,
     "passRk": 19,
-    "rushRk": 13
+    "rushRk": 14
    },
    "def": {
     "plays": 762,
@@ -106,7 +106,7 @@
     "sack": 7.5,
     "to": 1.31,
     "tdDrive": 23.7,
-    "epaRk": 19,
+    "epaRk": 18,
     "passRk": 18,
     "rushRk": 19
    },
@@ -115,39 +115,39 @@
   },
   "2": {
    "abbr": "BUF",
-   "gp": 13,
+   "gp": 14,
    "off": {
-    "plays": 762,
-    "epa": 0.107,
-    "sr": 49.0,
-    "pass": 0.165,
+    "plays": 822,
+    "epa": 0.118,
+    "sr": 48.8,
+    "pass": 0.185,
     "rush": 0.032,
-    "expl": 10.8,
-    "d3": 47.2,
-    "sack": 5.1,
-    "to": 2.62,
-    "tdDrive": 34.4,
-    "epaRk": 6,
-    "passRk": 6,
+    "expl": 11.1,
+    "d3": 47.7,
+    "sack": 5.4,
+    "to": 2.55,
+    "tdDrive": 34.8,
+    "epaRk": 5,
+    "passRk": 3,
     "rushRk": 6
    },
    "def": {
-    "plays": 723,
-    "epa": 0.009,
-    "sr": 46.1,
-    "pass": 0.011,
-    "rush": 0.005,
-    "expl": 8.9,
-    "d3": 36.1,
-    "sack": 5.9,
-    "to": 1.94,
-    "tdDrive": 21.9,
-    "epaRk": 13,
+    "plays": 787,
+    "epa": 0.027,
+    "sr": 46.0,
+    "pass": 0.036,
+    "rush": 0.012,
+    "expl": 9.4,
+    "d3": 37.3,
+    "sack": 6.4,
+    "to": 1.78,
+    "tdDrive": 23.0,
+    "epaRk": 19,
     "passRk": 13,
-    "rushRk": 25
+    "rushRk": 30
    },
-   "net": 0.098,
-   "netRk": 7
+   "net": 0.091,
+   "netRk": 8
   },
   "29": {
    "abbr": "CAR",
@@ -180,46 +180,46 @@
     "tdDrive": 30.7,
     "epaRk": 23,
     "passRk": 21,
-    "rushRk": 26
+    "rushRk": 24
    },
    "net": -0.006,
    "netRk": 18
   },
   "3": {
    "abbr": "CHI",
-   "gp": 13,
+   "gp": 14,
    "off": {
-    "plays": 748,
-    "epa": 0.05,
-    "sr": 46.3,
-    "pass": 0.09,
-    "rush": -0.008,
-    "expl": 9.2,
-    "d3": 41.6,
-    "sack": 5.4,
-    "to": 2.27,
-    "tdDrive": 27.1,
+    "plays": 812,
+    "epa": 0.065,
+    "sr": 46.2,
+    "pass": 0.108,
+    "rush": -0.001,
+    "expl": 9.7,
+    "d3": 42.4,
+    "sack": 5.9,
+    "to": 2.09,
+    "tdDrive": 27.8,
     "epaRk": 9,
     "passRk": 11,
-    "rushRk": 14
+    "rushRk": 13
    },
    "def": {
-    "plays": 654,
-    "epa": -0.059,
-    "sr": 40.8,
-    "pass": -0.1,
-    "rush": 0.006,
-    "expl": 8.7,
-    "d3": 26.9,
+    "plays": 714,
+    "epa": -0.032,
+    "sr": 41.3,
+    "pass": -0.057,
+    "rush": 0.008,
+    "expl": 9.2,
+    "d3": 29.0,
     "sack": 8.0,
-    "to": 2.29,
-    "tdDrive": 19.2,
-    "epaRk": 6,
-    "passRk": 2,
-    "rushRk": 27
+    "to": 2.24,
+    "tdDrive": 20.7,
+    "epaRk": 10,
+    "passRk": 3,
+    "rushRk": 28
    },
-   "net": 0.109,
-   "netRk": 5
+   "net": 0.097,
+   "netRk": 6
   },
   "4": {
    "abbr": "CIN",
@@ -250,12 +250,12 @@
     "sack": 6.6,
     "to": 1.93,
     "tdDrive": 20.5,
-    "epaRk": 16,
+    "epaRk": 15,
     "passRk": 17,
     "rushRk": 17
    },
    "net": 0.102,
-   "netRk": 6
+   "netRk": 5
   },
   "5": {
    "abbr": "CLE",
@@ -307,8 +307,8 @@
     "sack": 3.8,
     "to": 1.51,
     "tdDrive": 34.2,
-    "epaRk": 5,
-    "passRk": 4,
+    "epaRk": 6,
+    "passRk": 5,
     "rushRk": 8
    },
    "def": {
@@ -358,8 +358,8 @@
     "sack": 7.0,
     "to": 1.86,
     "tdDrive": 18.7,
-    "epaRk": 9,
-    "passRk": 7,
+    "epaRk": 8,
+    "passRk": 6,
     "rushRk": 11
    },
    "net": 0.047,
@@ -380,7 +380,7 @@
     "to": 1.07,
     "tdDrive": 32.3,
     "epaRk": 2,
-    "passRk": 3,
+    "passRk": 4,
     "rushRk": 4
    },
    "def": {
@@ -452,7 +452,7 @@
     "to": 1.04,
     "tdDrive": 24.6,
     "epaRk": 12,
-    "passRk": 9,
+    "passRk": 10,
     "rushRk": 26
    },
    "def": {
@@ -466,7 +466,7 @@
     "sack": 7.5,
     "to": 1.5,
     "tdDrive": 21.1,
-    "epaRk": 18,
+    "epaRk": 17,
     "passRk": 14,
     "rushRk": 21
    },
@@ -487,7 +487,7 @@
     "sack": 6.7,
     "to": 2.81,
     "tdDrive": 17.8,
-    "epaRk": 28,
+    "epaRk": 29,
     "passRk": 31,
     "rushRk": 7
    },
@@ -539,7 +539,7 @@
     "to": 2.28,
     "tdDrive": 15.7,
     "epaRk": 1,
-    "passRk": 5,
+    "passRk": 4,
     "rushRk": 1
    },
    "net": 0.191,
@@ -560,7 +560,7 @@
     "to": 1.41,
     "tdDrive": 28.8,
     "epaRk": 3,
-    "passRk": 5,
+    "passRk": 6,
     "rushRk": 5
    },
    "def": {
@@ -575,7 +575,7 @@
     "to": 1.71,
     "tdDrive": 14.9,
     "epaRk": 4,
-    "passRk": 6,
+    "passRk": 5,
     "rushRk": 5
    },
    "net": 0.186,
@@ -610,7 +610,7 @@
     "sack": 4.3,
     "to": 2.49,
     "tdDrive": 16.3,
-    "epaRk": 8,
+    "epaRk": 7,
     "passRk": 9,
     "rushRk": 3
    },
@@ -646,7 +646,7 @@
     "sack": 4.7,
     "to": 2.42,
     "tdDrive": 30.1,
-    "epaRk": 27,
+    "epaRk": 26,
     "passRk": 27,
     "rushRk": 20
    },
@@ -684,7 +684,7 @@
     "tdDrive": 35.5,
     "epaRk": 32,
     "passRk": 32,
-    "rushRk": 28
+    "rushRk": 25
    },
    "net": -0.167,
    "netRk": 30
@@ -740,7 +740,7 @@
     "to": 2.35,
     "tdDrive": 17.4,
     "epaRk": 27,
-    "passRk": 24,
+    "passRk": 25,
     "rushRk": 21
    },
    "def": {
@@ -790,7 +790,7 @@
     "sack": 6.7,
     "to": 2.21,
     "tdDrive": 23.2,
-    "epaRk": 14,
+    "epaRk": 13,
     "passRk": 23,
     "rushRk": 4
    },
@@ -826,9 +826,9 @@
     "sack": 7.4,
     "to": 1.08,
     "tdDrive": 28.0,
-    "epaRk": 26,
-    "passRk": 26,
-    "rushRk": 29
+    "epaRk": 25,
+    "passRk": 25,
+    "rushRk": 26
    },
    "net": -0.095,
    "netRk": 24
@@ -862,7 +862,7 @@
     "sack": 5.4,
     "to": 1.84,
     "tdDrive": 26.2,
-    "epaRk": 17,
+    "epaRk": 16,
     "passRk": 16,
     "rushRk": 18
    },
@@ -907,38 +907,38 @@
   },
   "21": {
    "abbr": "PHI",
-   "gp": 13,
+   "gp": 14,
    "off": {
-    "plays": 685,
-    "epa": -0.076,
-    "sr": 37.4,
-    "pass": -0.068,
-    "rush": -0.089,
-    "expl": 6.4,
-    "d3": 36.5,
-    "sack": 8.2,
-    "to": 1.9,
-    "tdDrive": 20.1,
-    "epaRk": 29,
-    "passRk": 25,
-    "rushRk": 25
+    "plays": 739,
+    "epa": -0.064,
+    "sr": 37.9,
+    "pass": -0.04,
+    "rush": -0.104,
+    "expl": 6.5,
+    "d3": 36.7,
+    "sack": 8.5,
+    "to": 1.76,
+    "tdDrive": 20.4,
+    "epaRk": 28,
+    "passRk": 24,
+    "rushRk": 27
    },
    "def": {
-    "plays": 800,
-    "epa": 0.061,
-    "sr": 44.1,
-    "pass": 0.103,
-    "rush": 0.001,
+    "plays": 856,
+    "epa": 0.068,
+    "sr": 44.7,
+    "pass": 0.112,
+    "rush": 0.006,
     "expl": 9.0,
-    "d3": 40.6,
+    "d3": 41.6,
     "sack": 6.4,
-    "to": 1.12,
-    "tdDrive": 25.2,
-    "epaRk": 25,
-    "passRk": 25,
-    "rushRk": 24
+    "to": 1.05,
+    "tdDrive": 25.4,
+    "epaRk": 27,
+    "passRk": 26,
+    "rushRk": 27
    },
-   "net": -0.137,
+   "net": -0.132,
    "netRk": 26
   },
   "23": {
@@ -970,7 +970,7 @@
     "sack": 6.4,
     "to": 2.26,
     "tdDrive": 15.8,
-    "epaRk": 10,
+    "epaRk": 9,
     "passRk": 12,
     "rushRk": 6
    },
@@ -979,39 +979,39 @@
   },
   "26": {
    "abbr": "SEA",
-   "gp": 13,
+   "gp": 14,
    "off": {
-    "plays": 685,
-    "epa": 0.022,
-    "sr": 45.0,
-    "pass": 0.117,
-    "rush": -0.105,
-    "expl": 8.3,
-    "d3": 42.8,
-    "sack": 7.7,
-    "to": 2.48,
-    "tdDrive": 26.4,
+    "plays": 741,
+    "epa": 0.033,
+    "sr": 45.6,
+    "pass": 0.127,
+    "rush": -0.091,
+    "expl": 8.4,
+    "d3": 43.9,
+    "sack": 7.6,
+    "to": 2.29,
+    "tdDrive": 26.5,
     "epaRk": 13,
-    "passRk": 10,
-    "rushRk": 27
+    "passRk": 9,
+    "rushRk": 25
    },
    "def": {
-    "plays": 686,
-    "epa": -0.076,
-    "sr": 38.3,
-    "pass": -0.053,
-    "rush": -0.112,
-    "expl": 5.5,
-    "d3": 36.4,
-    "sack": 7.6,
-    "to": 1.9,
-    "tdDrive": 15.6,
+    "plays": 740,
+    "epa": -0.064,
+    "sr": 38.8,
+    "pass": -0.026,
+    "rush": -0.124,
+    "expl": 5.7,
+    "d3": 36.6,
+    "sack": 8.0,
+    "to": 1.76,
+    "tdDrive": 16.2,
     "epaRk": 3,
-    "passRk": 4,
+    "passRk": 8,
     "rushRk": 2
    },
-   "net": 0.098,
-   "netRk": 8
+   "net": 0.097,
+   "netRk": 7
   },
   "25": {
    "abbr": "SF",
@@ -1042,8 +1042,8 @@
     "sack": 7.0,
     "to": 2.23,
     "tdDrive": 19.5,
-    "epaRk": 7,
-    "passRk": 8,
+    "epaRk": 6,
+    "passRk": 7,
     "rushRk": 7
    },
    "net": 0.265,
@@ -1079,7 +1079,7 @@
     "to": 3.53,
     "tdDrive": 20.5,
     "epaRk": 5,
-    "passRk": 3,
+    "passRk": 2,
     "rushRk": 14
    },
    "net": 0.027,
@@ -1150,7 +1150,7 @@
     "sack": 4.3,
     "to": 2.29,
     "tdDrive": 24.8,
-    "epaRk": 15,
+    "epaRk": 14,
     "passRk": 19,
     "rushRk": 8
    },
