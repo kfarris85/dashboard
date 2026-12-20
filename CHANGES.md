@@ -1,3 +1,12 @@
+# NFL move, step 2: live mode built and tested (Dec 20, 2026)
+
+- Saturday's shadow run (Dec 19, 7:07 PM CT) vs the Claude "2026 Week 15 Picks — Saturday update": every pick field matched in 14 of 14 games (projected scores, winner, win %, confidence, spread pick). The one flag was Patriots @ Chiefs' formula total (43.1 vs 42.7). Neither team played between Wednesday and Saturday; the GitHub run gave 43.1 both days (Claude's own Wednesday number), and the Claude Saturday task moved it alone.
+- **scripts/nfl_live.py** (new) + live path in scripts/nfl_weekly.py: grades last week on the Wednesday run (same columns and rules as the Claude task's "<season> Week N Results"), logs each run's lines from ESPN and grades every unfinished CLV log (repo or the Claude task's Drive files) against ESPN's closing line, saves picks / briefing PDF + workbook / CLV / record.json under data/nfl/, and sends the phone summary with the PDF link. The Saturday picks file gets "Changed vs Wed".
+- Saturday formula totals now count this week's finished games (the Claude Saturday task's rule). It only affects teams that already played, whose games aren't in the Saturday file.
+- **Test runs** (mode=test, grade_week=14): Week 14 grade 15 of 15 games identical to the Claude "2026 Week 14 Results"; CLV results 15 of 15 (Dec 9 Wed) and 14 of 14 (Dec 12 Sat) identical; season record 84–31, Best Picks 37–6, ATS 58–54 (same as the Claude label).
+- publish_data.py reads data/nfl/picks/ first (Saturday rows over Wednesday's) and falls back to the Drive sheets; tracker_sync.py adds repo-graded weeks. Both change nothing until data/nfl has files.
+- nfl.yml: mode input (shadow / test / live), grade_week input, commit step and failure alert for live, NTFY_TOPIC. **Still MODE: shadow** until Kyle turns off the Claude tasks.
+
 # Yahoo projections on the player card (Dec 19, 2026, night)
 
 - Kyle: fantasy projections for Yahoo, shown when he searches a player, checked against his models, without Yahoo's own numbers (Yahoo's terms don't allow a job that copies them).
