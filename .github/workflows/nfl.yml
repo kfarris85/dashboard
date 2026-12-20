@@ -4,19 +4,18 @@ name: NFL Model
 # runs the same Drive model scripts on the same nflverse data, builds the workbook and the 7-page briefing,
 # compares every game with the Claude task's saved picks sheet, and saves nothing (files are in the run's artifact).
 # Dec 20, 2026: live mode built (scripts/nfl_live.py): grades last week + CLV, saves picks / briefing / CLV log /
-# record.json under data/nfl/ and sends the phone summary. MODE flips to live once Kyle turns off the Claude tasks;
-# then move the two clock lines to the Claude tasks' old times (Wed 7:36 AM CT = '36 13 * 1,9-12 3',
-# Sat 6:37 PM CT = '37 0 * 1,9-12 0'). Manual runs can pick mode=test (live path, nothing committed, no phone message)
+# record.json under data/nfl/ and sends the phone summary. LIVE since Dec 20, 2026 (Kyle said yes; the two Claude
+# NFL tasks are turned off), at the Claude tasks' old times. Manual runs can pick mode=test (live path, nothing committed, no phone message)
 # and grade_week=N (re-grade week N and compare with the Claude task's Drive Results / CLV Results).
 # scripts/nfl_weekly.py has the details.
 env:
-  MODE: shadow
+  MODE: live
   NTFY_TOPIC: kfarris-models-47a9150568a2
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
-    # shadow: 30 min after each Claude run, so its sheet exists to compare with (Sep-Jan only)
-    # clock: '6 14 * 1,9-12 3'    # Wed 8:06 AM CT
-    # clock: '7 1 * 1,9-12 0'     # Sat 7:07 PM CT (Sunday 01:07 UTC)
+    # live (Dec 20, 2026): the Claude tasks' old times (Sep-Jan only)
+    # clock: '36 13 * 1,9-12 3'   # Wed 7:36 AM CT
+    # clock: '37 0 * 1,9-12 0'    # Sat 6:37 PM CT (Sunday 00:37 UTC)
   workflow_dispatch:
     inputs:
       run:

@@ -5,7 +5,8 @@
 - Saturday formula totals now count this week's finished games (the Claude Saturday task's rule). It only affects teams that already played, whose games aren't in the Saturday file.
 - **Test runs** (mode=test, grade_week=14): Week 14 grade 15 of 15 games identical to the Claude "2026 Week 14 Results"; CLV results 15 of 15 (Dec 9 Wed) and 14 of 14 (Dec 12 Sat) identical; season record 84–31, Best Picks 37–6, ATS 58–54 (same as the Claude label).
 - publish_data.py reads data/nfl/picks/ first (Saturday rows over Wednesday's) and falls back to the Drive sheets; tracker_sync.py adds repo-graded weeks. Both change nothing until data/nfl has files.
-- nfl.yml: mode input (shadow / test / live), grade_week input, commit step and failure alert for live, NTFY_TOPIC. **Still MODE: shadow** until Kyle turns off the Claude tasks.
+- **Dec 20, 10:40 AM ET: Kyle said yes. MODE: live** at Wed 7:36 AM / Sat 6:37 PM CT; the Claude tasks "Weekly NFL 25-Game Team Stats" and "Saturday NFL Picks Update" are turned off; the "Weekly NFL Results Report", "Monthly Model Review" and "Season Tracker Sync" prompts point at data/nfl/.
+- nfl.yml: mode input (shadow / test / live), grade_week input, commit step and failure alert for live, NTFY_TOPIC.
 
 # Yahoo projections on the player card (Dec 19, 2026, night)
 
