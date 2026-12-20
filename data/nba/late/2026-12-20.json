@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-20",
+ "updated": "2026-12-20 16:19",
+ "by": "news",
+ "notes": [
+  "official report 05:15PM ET"
+ ],
+ "games": {
+  "401910152": {
+   "winner": "CLE",
+   "win": 74.0,
+   "proj": [
+    115,
+    123
+   ],
+   "spread_pick": "UTAH +8.5",
+   "why": "CLE lineup +6.8 pts; UTAH team form +1.2; home court +2.1; Darryn Peterson (UTAH) out",
+   "was": {
+    "winner": "CLE",
+    "win": 74.0
+   },
+   "moved": 0.0
+  },
+  "401910153": {
+   "winner": "MIA",
+   "win": 85.0,
+   "proj": [
+    110,
+    123
+   ],
+   "spread_pick": "SAC +14.5",
+   "why": "MIA lineup +7.2 pts; MIA team form +3.5; home court +2.1; Keegan Murray (SAC) out; Andrew Wiggins (MIA) out",
+   "was": {
+    "winner": "MIA",
+    "win": 85.0
+   },
+   "moved": 0.0
+  },
+  "401910154": {
+   "winner": "OKC",
+   "win": 53.0,
+   "proj": [
+    115,
+    114
+   ],
+   "spread_pick": "ATL +1.5",
+   "why": "OKC lineup +2.0 pts; ATL team form +1.2; home court +2.1; ATL on back-to-back; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
+   "was": {
+    "winner": "OKC",
+    "win": 53.0
+   },
+   "moved": 0.0
+  },
+  "401910155": {
+   "winner": "SA",
+   "win": 81.0,
+   "proj": [
+    118,
+    107
+   ],
+   "spread_pick": "SA -10.5",
+   "why": "SA lineup +9.3 pts; SA team form +3.3; home court +2.1; De'Aaron Fox (SA) out; Tobias Harris (SA) out",
+   "was": {
+    "winner": "SA",
+    "win": 81.0
+   },
+   "moved": 0.0
+  },
+  "401910156": {
+   "winner": "BOS",
+   "win": 76.0,
+   "proj": [
+    103,
+    112
+   ],
+   "spread_pick": "DET +9.5",
+   "why": "BOS lineup +5.0 pts; BOS team form +1.5; home court +2.1; Cade Cunningham (DET) out; Paul Reed (DET) 50% to play; Neemias Queta (BOS) 50% to play",
+   "was": {
+    "winner": "BOS",
+    "win": 76.0
+   },
+   "moved": 0.0
+  },
+  "401910157": {
+   "winner": "GS",
+   "win": 60.0,
+   "proj": [
+    118,
+    115
+   ],
+   "spread_pick": "MIL +3.5",
+   "why": "GS lineup +2.4 pts; GS team form +2.9; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Stephen Curry (GS) 50% to play; De'Anthony Melton (GS) 50% to play; Nate Ament (MIL) out; Jaime Jaquez Jr. (MIL) out; Myles Turner (MIL) out",
+   "was": {
+    "winner": "GS",
+    "win": 60.0
+   },
+   "moved": 0.0
+  },
+  "401910158": {
+   "winner": "IND",
+   "win": 60.0,
+   "proj": [
+    114,
+    111
+   ],
+   "spread_pick": "LAC +4.5",
+   "why": "IND lineup +2.8 pts; IND team form +2.3; home court +2.1; Tyrese Haliburton (IND) out; Johnny Furphy (IND) 50% to play; Bradley Beal (LAC) out; Aaron Gordon (LAC) out; Jordan Miller (LAC) out",
+   "was": {
+    "winner": "IND",
+    "win": 60.0
+   },
+   "moved": 0.0
+  }
+ }
+}
