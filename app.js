@@ -518,7 +518,7 @@ function render(){
   { const fc=document.querySelector('[data-f="fav"]'); if(fc) fc.hidden=!Object.keys(S.fav||{}).length; if(S.league==='cfb'||S.league==='home'||S.league==='stars') loadBowl(); }
   const _tb=$('tabs');
   $('tabs').innerHTML=menuHTML();
-  nxChrome(); nxViewToggle();
+  nxChrome();
   setCurLbl();
   const isH=S.league==='home'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='lines'||S.league==='odds'||S.league==='bracket'||S.league==='team'||S.league==='status'||S.league==='arena'||S.league==='fan';
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
@@ -4616,12 +4616,12 @@ document.addEventListener('input',e=>{
 });
 const cardClassic=card;
 /* Dec 13 2026: List / Cards switch on sport pages (like the Streak Board). Remembered per device; first visit = List on phones, Cards on wider screens. */
-S.nxView=store.get('nxview')||'match'; if(S.nxView==='cards'){ S.nxView='match'; store.set('nxview','match'); }   // Dec 19 2026: Cards view removed
+// Dec 20 2026 (Kyle: "Take off the list view."): Matchup is the only view. Games War Room has no ratings for still show as a compact row.
+S.nxView='match'; store.set('nxview','match');
 /* Dec 19 2026 (Kyle: "I love the game cards, can you integrate them to the dashboard?"): Matchup view = the War Room card.
    Ratings come from one small file War Room publishes (data/cards.json, 4x a day): each team's power rank, colors, and points
    (goals) better than average in each area. Sports or teams that aren't in it fall back to the List row. Everyone starts on
    this view once; List and Cards are a tap away and remembered as before. */
-if(!store.get('nxview_m')){ S.nxView='match'; store.set('nxview','match'); store.set('nxview_m','1'); }
 const WR_URL='https://kfarris85.github.io/war-room/';
 const WR={data:null,at:0,busy:false};
 function wrLoad(){ if(WR.busy||Date.now()-WR.at<6e5) return; WR.busy=true;
@@ -4655,14 +4655,6 @@ function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge==='goals'?'goa
   const bars=E.u.map(u=>{ const p=Math.max(6,100*Math.abs(u.d)/E.max); return `<span><u>${u.d<0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('');
   return `<article class="game nx-row wc s-${g.state}${x.q?' nr-open':''}" data-id="${g.id}" style="${wrColors(lg,g,E)}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${x.st}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m">${row(g.away,E.A,x.va,x.la)}${row(g.home,E.H,x.vh,x.lh)}</span><span class="wc-b" aria-hidden="true">${bars}</span><span class="wc-f">${say}</span></button><div class="wc-p">${x.pick}<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${ab(g.away)} at ${ab(g.home)}"><span>Full&nbsp;</span>Matchup ›</a></div>${x.quick}</article>`; }
 card=function(g){ return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: one tap on a row opens the card
-function nxViewToggle(){
-  const row=$('row2'); if(!row) return;
-  let v=$('nxview'); if(!v){ v=document.createElement('div'); v.id='nxview'; v.className='nx-seg nx-vw'; v.setAttribute('role','group'); v.setAttribute('aria-label','View'); row.appendChild(v); }
-  v.hidden=!(LEAGUES[S.league]&&S.league!=='ufc'&&S.league!=='pga');
-  const h=[['match','Matchup'],['list','List']].map(([k,l])=>`<button type="button" data-nxview="${k}" aria-pressed="${S.nxView===k}">${l}</button>`).join('');
-  if(v.__h!==h){ v.innerHTML=h; v.__h=h; }
-}
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-nxview]'); if(!t) return; S.nxView=t.dataset.nxview; store.set('nxview',S.nxView); render(); });
 
 /* Dec 13 2026: the sport button in the phone tab bar opens a sport picker (the league tabs across the top are gone) */
 function nxSportSheet(open){

@@ -9,6 +9,7 @@
 - Line check, Simulate and Arena moved into the ⋯ menu with Multiview and Follow; the tool opens inside the card with a ✕.
 - Removed: live win-probability bar (now a number), injury flag list (Injuries tab has them, with a count), moneyline bars box, quick-panel weather box. 89 lines of dead JS and 58 CSS rules.
 - page_test.py / bug_sweep.py open games with one tap.
+- Dec 20: List view removed (Kyle: "Take off the list view."). Matchup is the only game view; the Matchup/List switch is gone. Games without War Room ratings (small schools, UFC, golf) still show as a compact row.
 - Fix (gc3/gc4): college hoops cards asked for data/torvik.json (not published) while cbbd.json was still loading; T-Rank is now only tried if CBBD fails.
 - Fix (gc2): during and after a game the comparison uses the pregame Vegas % (Kalshi is a live price once play starts); the live player line got its spacing back (it shared a class with the line value note).
 

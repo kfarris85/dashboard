@@ -1451,10 +1451,6 @@ html.nx[data-theme="light"] .ar-msg{background:rgba(226,232,240,.92);color:#0F17
 @media (max-width:520px){.ar-ld{grid-template-columns:minmax(0,1fr) auto 56px auto minmax(0,1fr);gap:4px}.ar-jn{display:none}.ar-lv{font-size:18px}.ar-lc{font-size:11px}}
 
 /* List / Cards switch */
-.nx-vw{display:none}
-html.nx .nx-vw{display:flex;flex:none;margin:0 0 0 auto;align-self:center}
-html.nx .nx-vw[hidden]{display:none}
-html.nx .nx-vw button{min-height:32px;padding:0 12px}
 html.nx #row2{display:flex;align-items:center;gap:8px}
 html.nx #row2 .filters{flex:1;min-width:0}
 
@@ -1705,8 +1701,6 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
   .wc-p{gap:8px}.wc-pk{gap:9px}.wc-go span{display:none}
 }
 /* three views: the filters scroll up to the switch instead of under it */
-html.nx #row2:has(.nx-vw:not([hidden])) .filters{margin-inline-end:0;padding-inline-end:14px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
-@media(max-width:440px){html.nx .nx-vw button{padding:0 8px}}
 @media(max-width:380px){.wc-n b{font-size:15px;letter-spacing:-.015em}.wc-s{font-size:18px}.wc-t{gap:7px}}
 
 /* Dec 19 2026: day buttons beside the week arrows (NFL, college football) */

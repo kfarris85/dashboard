@@ -101,11 +101,6 @@ with sync_playwright() as p:
     LG = [l for l in ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls", "mlb") if l in sports]
     for lg in LG:
         home(); where[0] = lg.upper(); open_view(lg); pg.wait_for_timeout(9000); wide(pg)
-        for view in ("List", "Matchup"):   # the two game-list views
-            try:
-                pg.get_by_role("button", name=view, exact=True).first.click(timeout=2000); pg.wait_for_timeout(1500); wide(pg)
-            except Exception:
-                pass
         rows = pg.locator("button.nr-main, button.wc-main").count()
         print(f"{lg.upper()}: {rows} game rows", flush=True)
         if not rows:
