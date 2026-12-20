@@ -32,6 +32,7 @@
   "LAC|Aaron Gordon": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
+  "MIA|Andrew Wiggins": "Out",
   "MIL|Caris LeVert": "Out",
   "MIL|Nate Ament": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
@@ -170,8 +171,17 @@
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
-  "HOU|Jabari Smith Jr.": "10"
+  "HOU|Jabari Smith Jr.": "10",
+  "MIA|Andrew Wiggins": "14",
+  "PHI|Rayan Rupert": "20"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797805157,
+ "triggers": [
+  {
+   "at": "16:19",
+   "why": [
+    "MIA Andrew Wiggins (21 mpg): not listed -> Out"
+   ]
+  }
+ ]
 }
