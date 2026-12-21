@@ -30,8 +30,6 @@
   "SA|Keldon Johnson": "Out",
   "BOS|Neemias Queta": "Out",
   "DET|Jalen Duren": "Out",
-  "DET|Javonte Green": "Out",
-  "DET|Paul Reed": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
   "GS|Gui Santos": "Day-To-Day",
@@ -52,7 +50,7 @@
   "LAC|Aaron Gordon": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
-  "MIL|Tyler Herro": "Day-To-Day",
+  "MIL|Tyler Herro": "Out",
   "MIL|Caris LeVert": "Out",
   "MIL|Nate Ament": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
@@ -179,7 +177,7 @@
   "NY|Jalen Brunson": "18",
   "MIL|Tyler Herro": "15"
  },
- "last_trigger": 1797809656,
+ "last_trigger": 1797812357,
  "triggers": [
   {
    "at": "16:19",
@@ -192,6 +190,14 @@
    "why": [
     "BOS Neemias Queta (23 mpg): Day-To-Day -> Out",
     "MIL Tyler Herro (33 mpg): not listed -> Day-To-Day"
+   ]
+  },
+  {
+   "at": "18:19",
+   "why": [
+    "DET Javonte Green (20 mpg): Out -> off the list",
+    "DET Paul Reed (23 mpg): Out -> off the list",
+    "MIL Tyler Herro (33 mpg): Day-To-Day -> Out"
    ]
   }
  ]
