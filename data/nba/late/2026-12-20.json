@@ -1,55 +1,25 @@
 {
  "date": "2026-12-20",
- "updated": "2026-12-20 18:49",
+ "updated": "2026-12-20 19:48",
  "by": "news",
  "notes": [
-  "official report 07:45PM ET"
+  "official report 08:45PM ET"
  ],
  "games": {
-  "401910156": {
-   "winner": "BOS",
-   "win": 74.0,
-   "proj": [
-    103,
-    111
-   ],
-   "spread_pick": "DET +8.5",
-   "why": "BOS lineup +4.3 pts; BOS team form +1.5; home court +2.1; Cade Cunningham (DET) out; Neemias Queta (BOS) out",
-   "was": {
-    "winner": "BOS",
-    "win": 76.0
-   },
-   "moved": -2.0
-  },
-  "401910157": {
-   "winner": "GS",
-   "win": 69.0,
-   "proj": [
-    120,
-    114
-   ],
-   "spread_pick": "MIL +8.5",
-   "why": "GS lineup +4.1 pts; GS team form +2.9; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Nate Ament (MIL) out; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out; Myles Turner (MIL) out",
-   "was": {
-    "winner": "GS",
-    "win": 60.0
-   },
-   "moved": 9.0
-  },
   "401910158": {
    "winner": "IND",
-   "win": 60.0,
+   "win": 62.0,
    "proj": [
-    114,
+    115,
     111
    ],
-   "spread_pick": "LAC +4.5",
+   "spread_pick": "LAC +5.5",
    "why": "IND lineup +2.8 pts; IND team form +2.3; home court +2.1; Tyrese Haliburton (IND) out; Johnny Furphy (IND) 50% to play; Bradley Beal (LAC) out; Aaron Gordon (LAC) out; Jordan Miller (LAC) out",
    "was": {
     "winner": "IND",
     "win": 60.0
    },
-   "moved": 0.0
+   "moved": 2.0
   }
  }
 }
