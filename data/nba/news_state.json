@@ -34,7 +34,6 @@
   "MEM|Ty Jerome": "Out",
   "MEM|GG Jackson": "Out",
   "MEM|Richie Saunders": "Out",
-  "MIA|Andrew Wiggins": "Day-To-Day",
   "MIL|Caris LeVert": "Out",
   "MIL|Kyle Kuzma": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
@@ -201,12 +200,18 @@
   "WSH|Jamir Watkins": "27",
   "WSH|Will Riley": "27"
  },
- "last_trigger": 1797890662,
+ "last_trigger": 1797893358,
  "triggers": [
   {
    "at": "16:04",
    "why": [
     "BKN Day'Ron Sharpe (29 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "16:49",
+   "why": [
+    "MIA Andrew Wiggins (21 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
