@@ -1,133 +1,8 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2026-12-20T12:40:25-06:00",
+"updated": "2026-12-21T05:40:17-06:00",
 "games": [
-{
-"id": "401878740",
-"date": "2026-12-19",
-"away": "COV",
-"home": "BOU",
-"pick": "BOU",
-"win": 71.8,
-"draw": 17.1,
-"probs": [
-11.0,
-17.1,
-71.8
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-0.98,
-2.62
-],
-"fTotal": 3.6,
-"total": 3.5,
-"lean": "Over",
-"why": ""
-},
-{
-"id": "401879199",
-"date": "2026-12-19",
-"away": "HUL",
-"home": "MNC",
-"pick": "MNC",
-"win": 46.2,
-"draw": 29.1,
-"probs": [
-24.7,
-29.1,
-46.2
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-0.99,
-1.44
-],
-"fTotal": 2.44,
-"total": 3.5,
-"lean": "Under",
-"why": ""
-},
-{
-"id": "401879200",
-"date": "2026-12-19",
-"away": "TOT",
-"home": "LIV",
-"pick": "LIV",
-"win": 57.4,
-"draw": 24.2,
-"probs": [
-18.5,
-24.2,
-57.4
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-1.0,
-1.9
-],
-"fTotal": 2.91,
-"total": 3.5,
-"lean": "Under",
-"why": ""
-},
-{
-"id": "401879201",
-"date": "2026-12-19",
-"away": "FUL",
-"home": "LEE",
-"pick": "LEE",
-"win": 45.7,
-"draw": 30.7,
-"probs": [
-23.6,
-30.7,
-45.7
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-0.88,
-1.33
-],
-"fTotal": 2.21,
-"total": 2.5,
-"lean": "Under",
-"why": ""
-},
-{
-"id": "401879203",
-"date": "2026-12-19",
-"away": "NEW",
-"home": "BRE",
-"pick": "BRE",
-"win": 50.9,
-"draw": 25.2,
-"probs": [
-23.9,
-25.2,
-50.9
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-1.19,
-1.81
-],
-"fTotal": 2.99,
-"total": 2.5,
-"lean": "Over",
-"why": ""
-},
 {
 "id": "401878738",
 "date": "2026-12-20",
@@ -251,8 +126,8 @@
 1.86
 ],
 "fTotal": 3.4,
-"total": 3.5,
-"lean": "Under",
+"total": 2.5,
+"lean": "Over",
 "why": "power #9 AVL vs #8 CHE; expected goals 1.5–1.9; draw 24%; home field"
 },
 {
@@ -490,7 +365,7 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-2.35,
+2.34,
 1.28
 ],
 "fTotal": 3.6,

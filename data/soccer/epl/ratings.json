@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T12:40:25-06:00",
+"updated": "2026-12-21T05:40:17-06:00",
 "home_adv_goals": 0.24,
 "teams": {
 "359": {
@@ -213,7 +213,7 @@
 "rank": 24,
 "abbr": "LEI",
 "team": "Leicester City",
-"att": -0.428,
+"att": -0.427,
 "def": -0.352,
 "rating": -0.78,
 "cur": false
@@ -224,7 +224,7 @@
 "team": "Southampton",
 "att": -0.588,
 "def": -0.429,
-"rating": -1.018,
+"rating": -1.017,
 "cur": false
 }
 }
