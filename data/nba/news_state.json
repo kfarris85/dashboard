@@ -38,7 +38,6 @@
   "MIL|Tyler Herro": "Out",
   "MIL|Myles Turner": "Out",
   "MIN|Bones Hyland": "Out",
-  "MIN|Terrence Shannon Jr.": "Out",
   "MIN|Anthony Edwards": "Out",
   "MIN|Donte DiVincenzo": "Out",
   "MIN|Joan Beringer": "Out",
@@ -196,7 +195,7 @@
   "WSH|Jamir Watkins": "27",
   "WSH|Will Riley": "27"
  },
- "last_trigger": 1797895158,
+ "last_trigger": 1797896958,
  "triggers": [
   {
    "at": "16:04",
@@ -216,9 +215,13 @@
     "CHI Nic Claxton (20 mpg): Day-To-Day -> off the list",
     "POR Jrue Holiday (31 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "17:49",
+   "why": [
+    "CLE Peyton Watson (26 mpg): Day-To-Day -> Out",
+    "MIN Terrence Shannon Jr. (27 mpg): Out -> off the list"
+   ]
   }
- ],
- "pending": [
-  "CLE Peyton Watson (26 mpg): Day-To-Day -> Out"
  ]
 }
