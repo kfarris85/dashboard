@@ -59,7 +59,6 @@
   "ORL|Izaiyah Nelson": "Out",
   "PHI|Rayan Rupert": "Out",
   "PHI|Joel Embiid": "Out",
-  "PHI|Dominick Barlow": "Day-To-Day",
   "PHI|Ariel Hukporti": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Collin Gillespie": "Out",
@@ -197,7 +196,7 @@
   "WSH|Jamir Watkins": "27",
   "WSH|Will Riley": "27"
  },
- "last_trigger": 1797893358,
+ "last_trigger": 1797895158,
  "triggers": [
   {
    "at": "16:04",
@@ -210,10 +209,13 @@
    "why": [
     "MIA Andrew Wiggins (21 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "17:19",
+   "why": [
+    "CHI Nic Claxton (20 mpg): Day-To-Day -> off the list",
+    "POR Jrue Holiday (31 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "CHI Nic Claxton (20 mpg): Day-To-Day -> off the list",
-  "POR Jrue Holiday (31 mpg): Day-To-Day -> off the list"
  ]
 }
