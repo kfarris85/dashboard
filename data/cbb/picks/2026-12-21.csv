@@ -1,0 +1,65 @@
+Game ID,Date,Tip (CT),Away,Home,Neutral,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Home Spread,Line,Vegas Win % (pick),Best Pick,Spread Pick,Cover %,Model Total,Market Total,Total Lean,Agrees w/ Vegas,Away Rank,Home Rank,Why
+401911060,2026-12-21,10:00 AM,MBOS,MASS,,56.6,89.8,MASS,99.9,Strong,,,,,,,,,146.4,,,,,,Model power #— MBOS vs #180 MASS; projected margin 33.2 to MASS; early-season ratings (0 and 11 games)
+401926185,2026-12-21,11:00 AM,CU,UNCG,,53.5,99.5,UNCG,100.0,Strong,,,,,,,,,148.0,,,,,,Model power #383 CU vs #265 UNCG; projected margin 46.1 to UNCG; early-season ratings (3 and 13 games)
+401925715,2026-12-21,11:00 AM,TOCC,WIN,,64.6,103.1,WIN,100.0,Strong,,,,,,,,,163.9,,,,,,Model power #374 TOCC vs #280 WIN; projected margin 38.5 to WIN; early-season ratings (4 and 14 games)
+401924996,2026-12-21,11:00 AM,NOLA,UIW,,74.2,78.1,UIW,64.4,Lean,,,-1.5,UIW -1.5,55.6,,UIW -1.5,59.0,149.1,144.5,,Yes,,,Model power #331 NOLA vs #328 UIW; projected margin 3.9 to UIW
+401921726,2026-12-21,12:00 PM,UPST,MIA,,56.5,90.0,MIA,99.9,Strong,,,-40.5,MIA -40.5,100.0,★,UPST +40.5,74.5,147.3,151.5,,Yes,,19,Model power #338 UPST vs #6 MIA; projected margin 33.5 to MIA
+401929439,2026-12-21,12:00 PM,WILC,TROY,,60.6,88.7,TROY,99.6,Strong,,,,,,,,,149.3,,,,,,Model power #— WILC vs #276 TROY; projected margin 28.1 to TROY; early-season ratings (0 and 13 games)
+401929363,2026-12-21,12:00 PM,ABU,UTA,,54.0,85.1,UTA,99.8,Strong,,,,,,,,,154.9,,,,,,Model power #— ABU vs #236 UTA; projected margin 31.1 to UTA; early-season ratings (1 and 13 games)
+401920970,2026-12-21,12:00 PM,KCU,MORE,,61.1,104.9,MORE,100.0,Strong,,,,,,,,,154.1,,,,,,Model power #382 KCU vs #294 MORE; projected margin 43.9 to MORE; early-season ratings (4 and 14 games)
+401920814,2026-12-21,1:00 PM,UNF,TA&M,,74.6,98.9,TA&M,98.9,Strong,,,-32.5,TA&M -32.5,99.9,★,UNF +32.5,77.7,172.4,179.5,Under,Yes,,23,Model power #260 UNF vs #27 TA&M; projected margin 24.3 to TA&M
+401932195,2026-12-21,1:00 PM,TCJ,FIU,,59.8,108.1,FIU,100.0,Strong,,,,,,,,,165.6,,,,,,Model power #377 TCJ vs #171 FIU; projected margin 48.3 to FIU; early-season ratings (3 and 12 games)
+401928392,2026-12-21,1:00 PM,APP,GRAM,,73.1,66.9,APP,71.8,Lean,,,3.5,APP -3.5,62.8,,APP -3.5,59.9,138.6,136.5,,Yes,,,Model power #113 APP vs #282 GRAM; projected margin 6.2 to APP
+401923310,2026-12-21,1:00 PM,MRMK,ME,,65.6,62.2,MRMK,62.6,Lean,,,6.5,MRMK -6.5,72.8,★,ME +6.5,61.3,130.5,127.5,,Yes,,,Model power #217 MRMK vs #333 ME; projected margin 3.4 to MRMK
+401921112,2026-12-21,1:00 PM,IUC,BELL,,45.8,88.4,BELL,100.0,Strong,,,,,,,,,137.0,,,,,,Model power #— IUC vs #254 BELL; projected margin 42.6 to BELL; early-season ratings (1 and 15 games)
+401919791,2026-12-21,1:00 PM,LEM,ND,,64.8,86.0,ND,97.6,Strong,,,-27.5,ND -27.5,99.5,★,LEM +27.5,72.2,145.5,146.5,,Yes,,,Model power #317 LEM vs #64 ND; projected margin 21.2 to ND
+401911343,2026-12-21,2:00 PM,EKU,AF,,81.1,83.8,AF,60.2,Lean,,,-5.5,AF -5.5,69.6,,EKU +5.5,60.1,166.2,167.5,,Yes,,,Model power #290 EKU vs #304 AF; projected margin 2.8 to AF
+401919027,2026-12-21,2:00 PM,UNCA,UAB,,71.8,80.5,UAB,79.3,Strong,,,-12.5,UAB -12.5,87.9,★,UNCA +12.5,63.7,150.4,150.5,,Yes,,,Model power #296 UNCA vs #204 UAB; projected margin 8.8 to UAB
+401909757,2026-12-21,2:00 PM,COFO,BAY,,51.1,98.4,BAY,100.0,Strong,,,,,,,,,149.5,,,,,,Model power #— COFO vs #33 BAY; projected margin 47.3 to BAY; early-season ratings (0 and 11 games)
+401928628,2026-12-21,2:00 PM,UIC,MOST,,70.3,66.0,UIC,65.6,Lean,,,8.5,UIC -8.5,78.7,★,MOST +8.5,65.3,134.6,133.5,,Yes,,,Model power #134 UIC vs #274 MOST; projected margin 4.3 to UIC
+401921016,2026-12-21,2:00 PM,SIUE,KC,,68.4,71.3,KC,60.6,Lean,,,-3.5,KC -3.5,62.8,,SIUE +3.5,52.3,138.8,138.5,,Yes,,,Model power #252 SIUE vs #269 KC; projected margin 2.9 to KC
+401925735,2026-12-21,3:00 PM,DETM,MICH,,65.7,94.7,MICH,99.7,Strong,,,-36.5,MICH -36.5,100.0,★,DETM +36.5,75.8,158.5,163.5,,Yes,,,Model power #351 DETM vs #31 MICH; projected margin 29.0 to MICH
+401917677,2026-12-21,3:00 PM,TLSA,SF,Y,72.5,67.6,TLSA,67.7,Lean,,,3.5,TLSA -3.5,62.8,,TLSA -3.5,55.2,137.3,137.5,,Yes,,,Model power #82 TLSA vs #128 SF; projected margin 4.9 to TLSA (neutral site)
+401921829,2026-12-21,4:00 PM,MILW,VAN,,61.9,92.2,VAN,99.8,Strong,,,-31.5,VAN -31.5,99.8,★,MILW +31.5,54.3,151.4,153.5,,Yes,,8,Model power #261 MILW vs #2 VAN; projected margin 30.3 to VAN
+401929051,2026-12-21,4:00 PM,EAWE,WIU,,53.9,105.4,WIU,100.0,Strong,,,,,,,,,143.5,,,,,,Model power #— EAWE vs #340 WIU; projected margin 51.4 to WIU; early-season ratings (2 and 14 games)
+401917583,2026-12-21,4:30 PM,SCU,BOIS,Y,82.4,85.1,BOIS,59.8,Toss-up,,,-3.5,BOIS -3.5,62.8,,SCU +3.5,53.2,165.0,167.5,,Yes,,,Model power #91 SCU vs #67 BOIS; projected margin 2.6 to BOIS (neutral site)
+401920408,2026-12-21,5:00 PM,VMI,VT,,64.7,86.2,VT,97.8,Strong,,,-27.5,VT -27.5,99.5,★,VMI +27.5,71.2,146.6,148.5,,Yes,,,Model power #308 VMI vs #52 VT; projected margin 21.5 to VT
+401920347,2026-12-21,5:00 PM,CBU,PUR,,59.3,79.9,PUR,97.3,Strong,,,-21.5,PUR -21.5,97.8,★,CBU +21.5,53.3,136.2,137.5,,Yes,,,Model power #266 CBU vs #44 PUR; projected margin 20.6 to PUR
+401909781,2026-12-21,5:00 PM,NAU,ISU,,57.6,81.3,ISU,98.6,Strong,,,-28.5,ISU -28.5,99.6,★,NAU +28.5,67.6,137.5,137.5,,Yes,,,Model power #232 NAU vs #20 ISU; projected margin 23.6 to ISU
+401920950,2026-12-21,5:30 PM,GCRU,EMU,,50.9,96.3,EMU,100.0,Strong,,,,,,,,,141.6,,,,,,Model power #— GCRU vs #170 EMU; projected margin 45.4 to EMU; early-season ratings (1 and 12 games)
+401911216,2026-12-21,5:30 PM,USU,GW,Y,85.6,74.2,USU,85.7,Strong,,,9.5,USU -9.5,81.3,★,USU -9.5,57.2,154.2,155.5,,Yes,18,,Model power #4 USU vs #63 GW; projected margin 11.4 to USU (neutral site)
+401906767,2026-12-21,6:00 PM,ALA,IOWA,Y,81.7,80.1,ALA,56.3,Toss-up,,,1.5,ALA -1.5,55.6,,ALA -1.5,50.7,152.2,155.5,,Yes,,,Model power #30 ALA vs #39 IOWA; projected margin 1.7 to ALA (neutral site)
+401909715,2026-12-21,6:00 PM,CLE,PITT,,64.3,87.2,PITT,98.4,Strong,,,-25.5,PITT -25.5,99.1,★,CLE +25.5,59.8,148.6,148.5,,Yes,,,Model power #330 CLE vs #54 PITT; projected margin 22.8 to PITT
+401911247,2026-12-21,6:00 PM,LAF,RICH,,70.3,81.6,RICH,85.4,Strong,,,-13.5,RICH -13.5,89.6,★,LAF +13.5,58.3,150.4,147.5,,Yes,,,Model power #268 LAF vs #135 RICH; projected margin 11.3 to RICH
+401917910,2026-12-21,6:00 PM,QUC,WGA,,85.5,81.9,QUC,63.3,Lean,,,6.5,QUC -6.5,72.8,★,WGA +6.5,60.5,160.9,164.5,,Yes,,,Model power #195 QUC vs #327 WGA; projected margin 3.6 to QUC
+401917974,2026-12-21,6:00 PM,ACU,FGCU,,75.5,82.5,FGCU,74.2,Lean,,,-4.5,FGCU -4.5,66.3,,FGCU -4.5,59.1,153.2,150.5,,Yes,,,Model power #250 ACU vs #194 FGCU; projected margin 7.0 to FGCU
+401919038,2026-12-21,6:00 PM,JXST,WICH,,67.5,83.7,WICH,93.5,Strong,,,-14.5,WICH -14.5,91.2,★,WICH -14.5,56.4,148.8,143.5,,Yes,,,Model power #221 JXST vs #59 WICH; projected margin 16.2 to WICH
+401920420,2026-12-21,6:00 PM,L-MD,HPU,,59.6,84.7,HPU,99.0,Strong,,,-30.5,HPU -30.5,99.8,★,L-MD +30.5,69.4,142.7,147.5,,Yes,,,Model power #350 L-MD vs #62 HPU; projected margin 25.1 to HPU
+401922244,2026-12-21,6:00 PM,TAR,STET,,74.8,77.2,STET,58.9,Toss-up,,,1.5,TAR -1.5,44.4,,STET +1.5,64.3,148.2,147.5,,No,,,Model power #283 TAR vs #303 STET; projected margin 2.4 to STET; disagrees with Vegas — lower confidence
+401922257,2026-12-21,6:00 PM,UWF,UNA,,72.9,76.5,UNA,63.4,Lean,,,-4.5,UNA -4.5,66.3,,UWF +4.5,53.1,147.4,146.5,,Yes,,,Model power #326 UWF vs #325 UNA; projected margin 3.7 to UNA
+401921771,2026-12-21,6:00 PM,SCST,WVU,,53.8,83.6,WVU,99.7,Strong,,,-36.5,WVU -36.5,100.0,★,SCST +36.5,73.4,139.7,136.5,,Yes,,22,Model power #339 SCST vs #22 WVU; projected margin 29.8 to WVU
+401924725,2026-12-21,6:00 PM,COR,MONM,,78.5,75.9,COR,59.9,Toss-up,,,-1.5,MONM -1.5,44.4,,COR +1.5,65.2,149.9,156.5,Under,No,,,Model power #159 COR vs #273 MONM; projected margin 2.7 to COR; disagrees with Vegas — lower confidence
+401924863,2026-12-21,6:00 PM,QUIN,PEPP,,69.4,81.2,PEPP,86.4,Strong,,,-14.5,PEPP -14.5,91.2,★,QUIN +14.5,60.1,147.7,145.5,,Yes,,,Model power #316 QUIN vs #165 PEPP; projected margin 11.8 to PEPP
+401924943,2026-12-21,6:00 PM,BUCK,HOF,,62.0,72.7,HOF,84.0,Strong,,,-6.5,HOF -6.5,72.8,★,HOF -6.5,65.1,132.8,131.5,,Yes,,,Model power #322 BUCK vs #189 HOF; projected margin 10.6 to HOF
+401926791,2026-12-21,6:00 PM,RHDT,KENN,,50.5,93.6,KENN,100.0,Strong,,,,,,,,,148.3,,,,,,Model power #— RHDT vs #129 KENN; projected margin 43.1 to KENN; early-season ratings (2 and 12 games)
+401932058,2026-12-21,6:00 PM,OMA,HOW,Y,70.4,73.0,HOW,59.8,Toss-up,,,,,,,,,141.9,,,,,,Model power #284 OMA vs #230 HOW; projected margin 2.6 to HOW (neutral site)
+401906777,2026-12-21,6:00 PM,FAMU,FLA,,54.7,93.6,FLA,100.0,Strong,,,-48.5,FLA -48.5,100.0,★,FAMU +48.5,81.4,147.0,147.5,,Yes,,7,Model power #364 FAMU vs #19 FLA; projected margin 38.9 to FLA
+401909692,2026-12-21,6:00 PM,TTU,DUKE,Y,66.0,68.5,DUKE,59.2,Toss-up,,,-3.5,DUKE -3.5,62.8,,TTU +3.5,53.7,132.9,140.5,Under,Yes,17,6,Model power #14 TTU vs #7 DUKE; projected margin 2.5 to DUKE (neutral site)
+401922518,2026-12-21,6:00 PM,BRAD,UNI,,65.8,72.5,UNI,73.3,Lean,,,-4.5,UNI -4.5,66.3,,UNI -4.5,58.0,136.1,138.5,,Yes,,,Model power #257 BRAD vs #207 UNI; projected margin 6.7 to UNI
+401925018,2026-12-21,6:30 PM,LAM,RGV,,74.7,77.7,RGV,61.1,Lean,,,-2.5,RGV -2.5,59.2,,RGV -2.5,51.9,151.9,154.5,,Yes,,,Model power #154 LAM vs #163 RGV; projected margin 3.0 to RGV
+401920987,2026-12-21,6:30 PM,MCN,ETAM,,81.0,74.0,MCN,74.5,Lean,,,10.5,MCN -10.5,83.7,★,ETAM +10.5,62.7,149.8,148.5,,Yes,,,Model power #120 MCN vs #305 ETAM; projected margin 7.0 to MCN
+401920823,2026-12-21,6:30 PM,SELA,NWST,,66.3,72.0,NWST,70.2,Lean,,,-2.5,NWST -2.5,59.2,,NWST -2.5,61.7,136.3,133.5,,Yes,,,Model power #286 SELA vs #241 NWST; projected margin 5.7 to NWST
+401909805,2026-12-21,7:00 PM,LIN,KSU,,71.5,80.1,KSU,78.9,Strong,,,-17.5,KSU -17.5,94.9,★,LIN +17.5,79.8,149.5,152.5,,Yes,,,Model power #219 LIN vs #132 KSU; projected margin 8.6 to KSU
+401913103,2026-12-21,7:00 PM,CIT,UNC,,64.4,84.7,UNC,97.1,Strong,,,-27.5,UNC -27.5,99.5,★,CIT +27.5,74.9,148.4,151.5,,Yes,,,Model power #300 CIT vs #65 UNC; projected margin 20.3 to UNC
+401917958,2026-12-21,7:00 PM,LIP,APSU,,77.2,82.0,APSU,67.1,Lean,,,-5.5,APSU -5.5,69.6,,LIP +5.5,52.8,159.2,160.5,,Yes,,,Model power #279 LIP vs #253 APSU; projected margin 4.7 to APSU
+401920438,2026-12-21,7:00 PM,JUS,UVU,,69.1,97.9,UVU,99.6,Strong,,,,,,,,,161.2,,,,,,Model power #367 JUS vs #187 UVU; projected margin 28.8 to UVU; early-season ratings (4 and 11 games)
+401929291,2026-12-21,7:00 PM,WSUL,USI,,40.1,83.3,USI,100.0,Strong,,,,,,,,,141.8,,,,,,Model power #— WSUL vs #313 USI; projected margin 43.2 to USI; early-season ratings (1 and 13 games)
+401928810,2026-12-21,7:00 PM,GB,SDST,,70.5,77.8,SDST,75.0,Lean,,,-5.5,SDST -5.5,69.6,,SDST -5.5,56.4,143.6,145.5,,Yes,,,Model power #224 GB vs #160 SDST; projected margin 7.2 to SDST
+401929194,2026-12-21,7:00 PM,UNM,ORST,Y,83.6,83.6,ORST,50.1,Toss-up,,,1.5,UNM -1.5,44.4,,ORST +1.5,55.6,165.1,166.5,,No,,,Model power #70 UNM vs #69 ORST; projected margin 0.0 to ORST (neutral site); disagrees with Vegas — lower confidence
+401906874,2026-12-21,7:00 PM,PV,TEX,,61.8,89.7,TEX,99.5,Strong,,,-38.5,TEX -38.5,100.0,★,PV +38.5,83.8,147.6,149.5,,Yes,,2,Model power #298 PV vs #13 TEX; projected margin 27.9 to TEX
+401925093,2026-12-21,7:00 PM,SFA,AMCC,,72.7,73.0,AMCC,51.1,Toss-up,,,1.5,SFA -1.5,44.4,,AMCC +1.5,56.7,144.9,143.5,,No,,,Model power #124 SFA vs #176 AMCC; projected margin 0.3 to AMCC; disagrees with Vegas — lower confidence
+401942284,2026-12-21,7:30 PM,NAIC,NMSU,,61.9,83.0,NMSU,97.6,Strong,,,,,,,,,146.5,,,,,,Model power #— NAIC vs #208 NMSU; projected margin 21.1 to NMSU; early-season ratings (1 and 12 games)
+401922517,2026-12-21,8:00 PM,BEL,ILST,,69.1,76.0,ILST,74.1,Lean,,,-7.5,ILST -7.5,75.8,★,BEL +7.5,52.1,139.7,139.5,,Yes,,,Model power #133 BEL vs #101 ILST; projected margin 6.9 to ILST
+401909748,2026-12-21,8:00 PM,NIU,ARIZ,,66.4,89.9,ARIZ,98.6,Strong,,,-26.5,ARIZ -26.5,99.3,★,NIU +26.5,60.9,150.2,153.5,,Yes,,11,Model power #179 NIU vs #8 ARIZ; projected margin 23.5 to ARIZ
+401932059,2026-12-21,8:00 PM,KENT,UTEP,,70.3,72.0,UTEP,56.2,Toss-up,,,,,,,,,138.4,,,,,,Model power #142 KENT vs #175 UTEP; projected margin 1.7 to UTEP
+401922036,2026-12-21,8:00 PM,PRMT,MONT,,54.9,84.9,MONT,99.7,Strong,,,,,,,,,139.8,,,,,,Model power #— PRMT vs #239 MONT; projected margin 30.0 to MONT; early-season ratings (0 and 12 games)
