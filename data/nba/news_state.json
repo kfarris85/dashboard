@@ -48,8 +48,6 @@
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
   "LAC|Yanic Konan Niederhauser": "Out",
-  "LAC|Brandon Ingram": "Day-To-Day",
-  "LAC|Isaiah Jackson": "Day-To-Day",
   "LAC|Aaron Gordon": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out"
@@ -173,9 +171,10 @@
   "CHI|Nic Claxton": "4",
   "MIN|Bones Hyland": "16",
   "NY|Jalen Brunson": "18",
-  "MIL|Tyler Herro": "15"
+  "MIL|Tyler Herro": "15",
+  "POR|Jrue Holiday": "22"
  },
- "last_trigger": 1797814156,
+ "last_trigger": 1797817694,
  "triggers": [
   {
    "at": "16:19",
@@ -204,6 +203,12 @@
     "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out",
     "GS Gui Santos (22 mpg): Day-To-Day -> off the list",
     "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "19:48",
+   "why": [
+    "LAC Brandon Ingram (30 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
