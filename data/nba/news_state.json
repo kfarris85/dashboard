@@ -33,7 +33,6 @@
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
   "GS|De'Anthony Melton": "Out",
-  "GS|Gui Santos": "Day-To-Day",
   "GS|Draymond Green": "Out",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
@@ -176,7 +175,7 @@
   "NY|Jalen Brunson": "18",
   "MIL|Tyler Herro": "15"
  },
- "last_trigger": 1797812357,
+ "last_trigger": 1797814156,
  "triggers": [
   {
    "at": "16:19",
@@ -198,10 +197,14 @@
     "DET Paul Reed (23 mpg): Out -> off the list",
     "MIL Tyler Herro (33 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "18:49",
+   "why": [
+    "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out",
+    "GS Gui Santos (22 mpg): Day-To-Day -> off the list",
+    "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out",
-  "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
  ]
 }
