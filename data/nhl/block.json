@@ -218,7 +218,7 @@
 "win": 57,
 "conf": "Lean",
 "best": false,
-"vegas": 64,
+"vegas": 66,
 "line": "FLA -1.5",
 "spreadPick": "STL +1.5",
 "cover": 64,
@@ -241,11 +241,11 @@
 "win": 56,
 "conf": "Lean",
 "best": false,
-"vegas": 49,
+"vegas": 50,
 "line": "CBJ -1.5",
 "spreadPick": "PHI +1.5",
 "cover": 75,
-"agrees": false,
+"agrees": true,
 "proj": [
 2.81,
 3.16
@@ -253,7 +253,7 @@
 "fTotal": 5.97,
 "total": 5.5,
 "lean": "Over",
-"why": "power #16 vs #22; model goals 2.8–3.2; home ice; Vegas favors CBJ — lower confidence"
+"why": "power #16 vs #22; model goals 2.8–3.2; home ice"
 },
 {
 "id": "401892981",
@@ -302,5 +302,5 @@
 "why": "power #4 vs #1; model goals 3.6–3.0; road team"
 }
 ],
-"updated": "2026-12-21T09:17:33-06:00"
+"updated": "2026-12-21T13:47:38-06:00"
 }
