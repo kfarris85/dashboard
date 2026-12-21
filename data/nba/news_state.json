@@ -32,10 +32,9 @@
   "DET|Jalen Duren": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
+  "GS|De'Anthony Melton": "Out",
   "GS|Gui Santos": "Day-To-Day",
   "GS|Draymond Green": "Out",
-  "GS|De'Anthony Melton": "Day-To-Day",
-  "GS|Stephen Curry": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
@@ -200,5 +199,9 @@
     "MIL Tyler Herro (33 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "GS De'Anthony Melton (25 mpg): Day-To-Day -> Out",
+  "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
  ]
 }
