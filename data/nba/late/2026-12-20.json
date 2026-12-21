@@ -1,70 +1,40 @@
 {
  "date": "2026-12-20",
- "updated": "2026-12-20 17:47",
- "by": "clock",
+ "updated": "2026-12-20 18:19",
+ "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:15PM ET"
  ],
  "games": {
-  "401910154": {
-   "winner": "ATL",
-   "win": 50.0,
-   "proj": [
-    114,
-    114
-   ],
-   "spread_pick": "OKC +1.5",
-   "why": "OKC lineup +1.8 pts; ATL team form +1.2; home court +2.1; ATL on back-to-back; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
-   "was": {
-    "winner": "OKC",
-    "win": 53.0
-   },
-   "moved": 3.0
-  },
-  "401910155": {
-   "winner": "SA",
-   "win": 81.0,
-   "proj": [
-    118,
-    108
-   ],
-   "spread_pick": "SA -10.5",
-   "why": "SA lineup +9.2 pts; SA team form +3.3; home court +2.1; De'Aaron Fox (SA) out; Tobias Harris (SA) out",
-   "was": {
-    "winner": "SA",
-    "win": 81.0
-   },
-   "moved": 0.0
-  },
   "401910156": {
    "winner": "BOS",
-   "win": 76.0,
+   "win": 74.0,
    "proj": [
     103,
     111
    ],
    "spread_pick": "DET +8.5",
-   "why": "BOS lineup +4.8 pts; BOS team form +1.5; home court +2.1; Cade Cunningham (DET) out; Paul Reed (DET) 50% to play; Neemias Queta (BOS) out",
+   "why": "BOS lineup +4.3 pts; BOS team form +1.5; home court +2.1; Cade Cunningham (DET) out; Neemias Queta (BOS) out",
    "was": {
     "winner": "BOS",
     "win": 76.0
    },
-   "moved": 0.0
+   "moved": -2.0
   },
   "401910157": {
    "winner": "GS",
-   "win": 61.0,
+   "win": 66.0,
    "proj": [
-    118,
+    119,
     114
    ],
-   "spread_pick": "MIL +5.5",
-   "why": "GS lineup +2.7 pts; GS team form +2.9; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Stephen Curry (GS) 50% to play; De'Anthony Melton (GS) 50% to play; Nate Ament (MIL) out; Jaime Jaquez Jr. (MIL) out; Myles Turner (MIL) out; Tyler Herro (MIL) 50% to play",
+   "spread_pick": "MIL +6.5",
+   "why": "GS lineup +4.1 pts; GS team form +2.9; home court +2.1; Jimmy Butler III (GS) out; Draymond Green (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Nate Ament (MIL) out; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out; Myles Turner (MIL) out",
    "was": {
     "winner": "GS",
     "win": 60.0
    },
-   "moved": 1.0
+   "moved": 6.0
   },
   "401910158": {
    "winner": "IND",
