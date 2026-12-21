@@ -9,7 +9,7 @@
   "CHA|Kon Knueppel": "Out",
   "CHI|Jalen Smith": "Out",
   "CHI|Caleb Wilson": "Out",
-  "CLE|Peyton Watson": "Day-To-Day",
+  "CLE|Peyton Watson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
   "DEN|Trevon Brazile": "Out",
   "IND|Johnny Furphy": "Day-To-Day",
@@ -217,5 +217,8 @@
     "POR Jrue Holiday (31 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "CLE Peyton Watson (26 mpg): Day-To-Day -> Out"
  ]
 }
