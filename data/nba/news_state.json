@@ -7,8 +7,6 @@
   "BKN|Trey Murphy III": "Out",
   "BKN|Nolan Traore": "Out",
   "CHA|Kon Knueppel": "Out",
-  "CHI|Noa Essengue": "Day-To-Day",
-  "CHI|Nic Claxton": "Day-To-Day",
   "CHI|Jalen Smith": "Out",
   "CHI|Caleb Wilson": "Out",
   "CLE|Peyton Watson": "Day-To-Day",
@@ -48,9 +46,9 @@
   "NO|Michael Porter Jr.": "Day-To-Day",
   "NO|Bennedict Mathurin": "Out",
   "NO|Karlo Matkovic": "Out",
+  "NY|Jalen Brunson": "Out",
   "NY|Miles McBride": "Out",
   "NY|Landry Shamet": "Out",
-  "NY|Jalen Brunson": "Out",
   "NY|Mohamed Diawara": "Out",
   "NY|Jordan Clarkson": "Out",
   "ORL|Paolo Banchero": "Out",
@@ -67,7 +65,6 @@
   "PHX|Collin Gillespie": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Mark Williams": "Out",
-  "POR|Jrue Holiday": "Day-To-Day",
   "POR|Damian Lillard": "Out",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out",
@@ -214,5 +211,9 @@
     "MIA Andrew Wiggins (21 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "CHI Nic Claxton (20 mpg): Day-To-Day -> off the list",
+  "POR Jrue Holiday (31 mpg): Day-To-Day -> off the list"
  ]
 }
