@@ -1,37 +1,7 @@
 {
- "updated": "2026-12-21T16:33:34-06:00",
+ "updated": "2026-12-21T18:33:18-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874408": {
-   "name": "Famous Idaho Potato Bowl",
-   "date": "2026-12-21T19:30Z",
-   "away": {
-    "id": "2711",
-    "abbr": "WMU",
-    "name": "Western Michigan Broncos"
-   },
-   "home": {
-    "id": "326",
-    "abbr": "TXST",
-    "name": "Texas State Bobcats"
-   },
-   "items": [
-    {
-     "team": "WMU",
-     "kind": "coach",
-     "h": "Western Michigan hires ex-Notre Dame, LSU coach Brian Kelly",
-     "d": "2026-12-13",
-     "link": "https://www.espn.com/college-football/story/_/id/50762876/brian-kelly-agrees-deal-coach-western-michigan"
-    },
-    {
-     "team": "WMU",
-     "kind": "coach",
-     "h": "Maryland names Western Michigan's Lance Taylor head coach",
-     "d": "2026-12-02",
-     "link": "https://www.espn.com/college-football/story/_/id/50655789/maryland-names-western-michigan-lance-taylor-head-coach"
-    }
-   ]
-  },
   "401874409": {
    "name": "Sanders Grossman Law Puerto Rico Bowl",
    "date": "2026-12-22T18:30Z",
@@ -777,6 +747,13 @@
     "name": "LSU Tigers"
    },
    "items": [
+    {
+     "team": "LSU",
+     "kind": "optout",
+     "h": "Top safety prospect Ty 'Buck' Benefield declares for NFL draft",
+     "d": "2026-12-21",
+     "link": "https://www.espn.com/nfl/story/_/id/50851834/top-safety-prospect-benefield-declares-nfl-draft"
+    },
     {
      "team": "LSU",
      "kind": "coach",
