@@ -4505,14 +4505,14 @@ const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); r
 const hxInt=x=>(x.p&&x.p.best?4:0)+(x.p&&x.p.pick?2:0)+((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?1:0);
 const hxGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score); return isNaN(a)||isNaN(h)?99:Math.abs(a-h)/(x.lg==='nba'||x.lg==='cbb'?3:1); };
 function hxCard(x){
-  const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:nxML(g,p), on=mvHas(lg,g.id), w=hxWin(g);
+  const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:ycModel(g,p), on=mvHas(lg,g.id), w=hxWin(g), mab=ml?esc(g[ml.sd].abbr||g[ml.sd].short||''):'';   // the side the model favors by its %
   const tm=(t,side)=>{ const v=!pre?esc(t.score||''):(p&&p.proj&&!NOODDS?`<i>${esc(side==='away'?p.proj[0]:p.proj[1])}</i>`:'');
     return `<span class="hx-t${!pre&&w&&w!==side?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<b class="hx-nl"></b>'}<b>${esc(t.abbr||t.short||'')}</b>${t.rank&&t.rank<=25?`<em>${t.rank}</em>`:'<em></em>'}<span class="mono">${v}</span></span>`; };
   let foot='';
-  if(ml){ const r=pre?null:grade(g,p);
-    foot=pre?`<span class="hx-pk"><i>Pick</i> <b>${esc(ml.ab)}</b> ${Math.round(ml.m)}%</span>`
-      :g.state==='in'?`<span class="hx-pk"><i>Pick</i> <b>${esc(ml.ab)}</b> ${r&&r.su==='win'?'<span class="good">ahead</span>':r&&r.su==='loss'?'<span class="bad">behind</span>':'tied'}</span>`
-      :`<span class="hx-pk"><i>Pick</i> <b>${esc(ml.ab)}</b> ${r&&r.su==='win'?'<span class="good">✓</span>':r&&r.su==='loss'?'<span class="bad">✗</span>':''}</span>`;
+  if(ml){
+    foot=pre?`<span class="hx-pk"><i>Model</i> <b>${mab}</b> ${ml.pct}%</span>`
+      :g.state==='in'?`<span class="hx-pk"><i>Model</i> <b>${mab}</b> ${!w?'tied':w===ml.sd?'<span class="good">ahead</span>':'<span class="bad">behind</span>'}</span>`
+      :`<span class="hx-pk"><i>Model</i> <b>${mab}</b> ${!w?'':w===ml.sd?'<span class="good">✓</span>':'<span class="bad">✗</span>'}</span>`;
     if(p.best&&p.value) foot+='<span class="hx-star" title="Value pick">★</span>'; }
   else if(!NOODDS) foot='<span class="hx-pk"><i>No pick</i></span>';
   const st=g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
