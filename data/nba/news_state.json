@@ -32,7 +32,6 @@
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Scottie Barnes": "Out",
   "TOR|Kawhi Leonard": "Out",
-  "WSH|Tre Johnson": "Day-To-Day",
   "WSH|Tristan Vukcevic": "Out",
   "WSH|Justin Champagnie": "Out",
   "WSH|Jamir Watkins": "Out"
@@ -156,7 +155,8 @@
   "CHA|Moussa Diabate": "30",
   "CLE|Jaylon Tyson": "5",
   "PHI|LeBron James": "20",
-  "MIL|Nate Ament": "15"
+  "MIL|Nate Ament": "15",
+  "MIN|Terrence Shannon Jr.": "16"
  },
  "last_trigger": 1797980660,
  "triggers": [
