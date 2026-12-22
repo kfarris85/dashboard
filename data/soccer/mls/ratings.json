@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T12:40:25-06:00",
+"updated": "2026-12-22T05:40:41-06:00",
 "home_adv_goals": 0.435,
 "teams": {
 "9727": {
@@ -7,8 +7,8 @@
 "abbr": "VAN",
 "team": "Vancouver Whitecaps",
 "att": 0.167,
-"def": 0.313,
-"rating": 0.481,
+"def": 0.312,
+"rating": 0.479,
 "cur": true
 },
 "18986": {
@@ -16,8 +16,8 @@
 "abbr": "NSH",
 "team": "Nashville SC",
 "att": 0.038,
-"def": 0.348,
-"rating": 0.386,
+"def": 0.346,
+"rating": 0.384,
 "cur": true
 },
 "183": {
@@ -25,26 +25,26 @@
 "abbr": "CLB",
 "team": "Columbus Crew",
 "att": 0.164,
-"def": 0.147,
-"rating": 0.312,
+"def": 0.146,
+"rating": 0.31,
 "cur": true
 },
 "10739": {
 "rank": 4,
 "abbr": "PHI",
 "team": "Philadelphia Union",
-"att": 0.148,
-"def": 0.12,
-"rating": 0.267,
+"att": 0.147,
+"def": 0.119,
+"rating": 0.266,
 "cur": true
 },
 "21300": {
 "rank": 5,
 "abbr": "CLT",
 "team": "Charlotte FC",
-"att": 0.18,
-"def": 0.072,
-"rating": 0.252,
+"att": 0.179,
+"def": 0.071,
+"rating": 0.251,
 "cur": true
 },
 "189": {
@@ -52,8 +52,8 @@
 "abbr": "NE",
 "team": "New England Revolution",
 "att": -0.031,
-"def": 0.229,
-"rating": 0.198,
+"def": 0.228,
+"rating": 0.197,
 "cur": true
 },
 "21812": {
@@ -69,9 +69,9 @@
 "rank": 8,
 "abbr": "MIA",
 "team": "Inter Miami CF",
-"att": 0.128,
+"att": 0.127,
 "def": -0.027,
-"rating": 0.101,
+"rating": 0.1,
 "cur": true
 },
 "185": {
@@ -80,7 +80,7 @@
 "team": "FC Dallas",
 "att": 0.022,
 "def": 0.066,
-"rating": 0.089,
+"rating": 0.088,
 "cur": true
 },
 "18966": {
@@ -97,7 +97,7 @@
 "abbr": "MIN",
 "team": "Minnesota United FC",
 "att": 0.122,
-"def": -0.077,
+"def": -0.076,
 "rating": 0.046,
 "cur": true
 },
@@ -105,7 +105,7 @@
 "rank": 12,
 "abbr": "CIN",
 "team": "FC Cincinnati",
-"att": 0.055,
+"att": 0.054,
 "def": -0.009,
 "rating": 0.045,
 "cur": true
@@ -114,9 +114,9 @@
 "rank": 13,
 "abbr": "CHI",
 "team": "Chicago Fire FC",
-"att": 0.116,
+"att": 0.115,
 "def": -0.079,
-"rating": 0.037,
+"rating": 0.036,
 "cur": true
 },
 "9817": {
@@ -124,7 +124,7 @@
 "abbr": "MLS",
 "team": "MLS All-Stars",
 "att": 0.038,
-"def": -0.029,
+"def": -0.028,
 "rating": 0.01,
 "cur": true
 },
@@ -133,7 +133,7 @@
 "abbr": "NYC",
 "team": "New York City FC",
 "att": -0.121,
-"def": 0.121,
+"def": 0.12,
 "rating": -0.001,
 "cur": true
 },
@@ -141,7 +141,7 @@
 "rank": 16,
 "abbr": "LMX",
 "team": "Liga MX All-Stars",
-"att": 0.029,
+"att": 0.028,
 "def": -0.038,
 "rating": -0.01,
 "cur": true
@@ -150,8 +150,8 @@
 "rank": 17,
 "abbr": "POR",
 "team": "Portland Timbers",
-"att": 0.056,
-"def": -0.076,
+"att": 0.055,
+"def": -0.075,
 "rating": -0.02,
 "cur": true
 },
@@ -159,8 +159,8 @@
 "rank": 18,
 "abbr": "RSL",
 "team": "Real Salt Lake",
-"att": -0.11,
-"def": 0.072,
+"att": -0.109,
+"def": 0.071,
 "rating": -0.038,
 "cur": true
 },
@@ -168,7 +168,7 @@
 "rank": 19,
 "abbr": "ORL",
 "team": "Orlando City SC",
-"att": 0.12,
+"att": 0.119,
 "def": -0.166,
 "rating": -0.046,
 "cur": true
@@ -187,8 +187,8 @@
 "abbr": "LA",
 "team": "LA Galaxy",
 "att": 0.032,
-"def": -0.095,
-"rating": -0.063,
+"def": -0.094,
+"rating": -0.062,
 "cur": true
 },
 "9726": {
@@ -214,7 +214,7 @@
 "abbr": "SJ",
 "team": "San Jose Earthquakes",
 "att": 0.048,
-"def": -0.136,
+"def": -0.135,
 "rating": -0.087,
 "cur": true
 },
@@ -222,9 +222,9 @@
 "rank": 25,
 "abbr": "COL",
 "team": "Colorado Rapids",
-"att": -0.132,
+"att": -0.131,
 "def": 0.003,
-"rating": -0.129,
+"rating": -0.128,
 "cur": true
 },
 "7318": {
@@ -232,8 +232,8 @@
 "abbr": "TOR",
 "team": "Toronto FC",
 "att": 0.014,
-"def": -0.157,
-"rating": -0.143,
+"def": -0.156,
+"rating": -0.142,
 "cur": true
 },
 "18418": {
@@ -241,8 +241,8 @@
 "abbr": "ATL",
 "team": "Atlanta United FC",
 "att": -0.071,
-"def": -0.088,
-"rating": -0.159,
+"def": -0.087,
+"rating": -0.158,
 "cur": true
 },
 "22529": {
@@ -250,7 +250,7 @@
 "abbr": "SD",
 "team": "San Diego FC",
 "att": -0.031,
-"def": -0.132,
+"def": -0.131,
 "rating": -0.162,
 "cur": true
 },
@@ -258,9 +258,9 @@
 "rank": 29,
 "abbr": "ATX",
 "team": "Austin FC",
-"att": -0.143,
+"att": -0.142,
 "def": -0.135,
-"rating": -0.278,
+"rating": -0.276,
 "cur": true
 },
 "186": {
@@ -268,26 +268,26 @@
 "abbr": "SKC",
 "team": "Sporting Kansas City",
 "att": -0.1,
-"def": -0.207,
-"rating": -0.308,
+"def": -0.206,
+"rating": -0.306,
 "cur": true
 },
 "193": {
 "rank": 31,
 "abbr": "DC",
 "team": "D.C. United",
-"att": -0.229,
-"def": -0.11,
-"rating": -0.338,
+"att": -0.227,
+"def": -0.109,
+"rating": -0.337,
 "cur": true
 },
 "9720": {
 "rank": 32,
 "abbr": "MTL",
 "team": "CF Montréal",
-"att": -0.271,
-"def": -0.123,
-"rating": -0.394,
+"att": -0.27,
+"def": -0.122,
+"rating": -0.392,
 "cur": true
 }
 }

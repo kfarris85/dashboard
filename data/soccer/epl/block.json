@@ -1,108 +1,8 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2026-12-21T12:40:23-06:00",
+"updated": "2026-12-22T05:40:39-06:00",
 "games": [
-{
-"id": "401878738",
-"date": "2026-12-20",
-"away": "CRY",
-"home": "SUN",
-"pick": "SUN",
-"win": 40.9,
-"draw": 30.2,
-"probs": [
-28.9,
-30.2,
-40.9
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-1.08,
-1.33
-],
-"fTotal": 2.4,
-"total": 2.5,
-"lean": "Under",
-"why": ""
-},
-{
-"id": "401878739",
-"date": "2026-12-20",
-"away": "IPS",
-"home": "BHA",
-"pick": "BHA",
-"win": 75.6,
-"draw": 16.1,
-"probs": [
-8.3,
-16.1,
-75.6
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-0.8,
-2.63
-],
-"fTotal": 3.43,
-"total": 3.5,
-"lean": "Under",
-"why": ""
-},
-{
-"id": "401879198",
-"date": "2026-12-20",
-"away": "EVE",
-"home": "NFO",
-"pick": "NFO",
-"win": 42.2,
-"draw": 31.0,
-"probs": [
-26.8,
-31.0,
-42.2
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-0.98,
-1.29
-],
-"fTotal": 2.27,
-"total": 2.5,
-"lean": "Under",
-"why": ""
-},
-{
-"id": "401879204",
-"date": "2026-12-20",
-"away": "MAN",
-"home": "ARS",
-"pick": "ARS",
-"win": 68.5,
-"draw": 20.5,
-"probs": [
-11.0,
-20.5,
-68.5
-],
-"conf": "",
-"best": false,
-"vegas": null,
-"proj": [
-0.78,
-2.18
-],
-"fTotal": 2.96,
-"total": 3.5,
-"lean": "Under",
-"why": ""
-},
 {
 "id": "401879202",
 "date": "2026-12-21",
@@ -116,19 +16,17 @@
 24.3,
 44.6
 ],
-"conf": "Toss-up",
+"conf": "",
 "best": false,
 "vegas": null,
-"mkt3": null,
-"agrees": null,
 "proj": [
 1.53,
 1.86
 ],
-"fTotal": 3.4,
+"fTotal": 3.38,
 "total": 2.5,
 "lean": "Over",
-"why": "power #9 AVL vs #8 CHE; expected goals 1.5–1.9; draw 24%; home field"
+"why": ""
 },
 {
 "id": "401878731",
@@ -137,11 +35,11 @@
 "home": "TOT",
 "pick": "BOU",
 "win": 37.0,
-"draw": 28.5,
+"draw": 28.8,
 "probs": [
 37.0,
-28.5,
-34.4
+28.8,
+34.2
 ],
 "conf": "Toss-up",
 "best": false,
@@ -149,10 +47,10 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.35,
+1.36,
 1.3
 ],
-"fTotal": 2.6,
+"fTotal": 2.7,
 "total": 2.5,
 "lean": "Over",
 "why": "power #11 BOU vs #15 TOT; expected goals 1.4–1.3; draw 29%; home field"
@@ -164,11 +62,11 @@
 "home": "NEW",
 "pick": "MNC",
 "win": 45.4,
-"draw": 25.7,
+"draw": 25.9,
 "probs": [
 45.4,
-25.7,
-28.9
+25.9,
+28.7
 ],
 "conf": "Lean",
 "best": false,
@@ -176,13 +74,13 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.72,
+1.73,
 1.34
 ],
 "fTotal": 3.1,
 "total": 3.5,
 "lean": "Under",
-"why": "power #2 MNC vs #10 NEW; expected goals 1.7–1.3; draw 26%; home field"
+"why": "power #2 MNC vs #9 NEW; expected goals 1.7–1.3; draw 26%; home field"
 },
 {
 "id": "401878733",
@@ -190,12 +88,12 @@
 "away": "LIV",
 "home": "HUL",
 "pick": "HUL",
-"win": 39.7,
-"draw": 30.1,
+"win": 39.5,
+"draw": 30.3,
 "probs": [
 30.2,
-30.1,
-39.7
+30.3,
+39.5
 ],
 "conf": "Toss-up",
 "best": false,
@@ -203,7 +101,7 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.1,
+1.11,
 1.3
 ],
 "fTotal": 2.4,
@@ -218,11 +116,11 @@
 "home": "FUL",
 "pick": "BHA",
 "win": 45.9,
-"draw": 29.0,
+"draw": 29.3,
 "probs": [
 45.9,
-29.0,
-25.1
+29.3,
+24.9
 ],
 "conf": "Lean",
 "best": false,
@@ -230,7 +128,7 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.44,
+1.45,
 1.01
 ],
 "fTotal": 2.5,
@@ -244,12 +142,12 @@
 "away": "LEE",
 "home": "AVL",
 "pick": "AVL",
-"win": 40.4,
-"draw": 28.7,
+"win": 41.2,
+"draw": 29.0,
 "probs": [
-30.9,
-28.7,
-40.4
+29.8,
+29.0,
+41.2
 ],
 "conf": "Toss-up",
 "best": false,
@@ -257,13 +155,13 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.2,
+1.17,
 1.41
 ],
 "fTotal": 2.6,
 "total": 2.5,
 "lean": "Over",
-"why": "power #7 LEE vs #9 AVL; expected goals 1.2–1.4; draw 29%; home field"
+"why": "power #8 LEE vs #7 AVL; expected goals 1.2–1.4; draw 29%; home field"
 },
 {
 "id": "401879196",
@@ -272,11 +170,11 @@
 "home": "IPS",
 "pick": "BRE",
 "win": 65.1,
-"draw": 20.1,
+"draw": 20.2,
 "probs": [
 65.1,
-20.1,
-14.8
+20.2,
+14.7
 ],
 "conf": "Strong",
 "best": false,
@@ -284,7 +182,7 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-2.33,
+2.34,
 1.05
 ],
 "fTotal": 3.4,
@@ -298,12 +196,12 @@
 "away": "SUN",
 "home": "EVE",
 "pick": "EVE",
-"win": 43.3,
-"draw": 31.7,
+"win": 43.1,
+"draw": 31.9,
 "probs": [
-25.0,
-31.7,
-43.3
+24.9,
+31.9,
+43.1
 ],
 "conf": "Toss-up",
 "best": false,
@@ -311,7 +209,7 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-0.88,
+0.89,
 1.24
 ],
 "fTotal": 2.1,
@@ -326,11 +224,11 @@
 "home": "CRY",
 "pick": "ARS",
 "win": 63.4,
-"draw": 22.9,
+"draw": 23.0,
 "probs": [
 63.4,
-22.9,
-13.7
+23.0,
+13.5
 ],
 "conf": "Strong",
 "best": false,
@@ -338,7 +236,7 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.96,
+1.97,
 0.81
 ],
 "fTotal": 2.8,
@@ -352,26 +250,26 @@
 "away": "CHE",
 "home": "COV",
 "pick": "CHE",
-"win": 60.4,
-"draw": 20.7,
+"win": 59.1,
+"draw": 21.3,
 "probs": [
-60.4,
-20.7,
-18.9
+59.1,
+21.3,
+19.6
 ],
-"conf": "Strong",
+"conf": "Lean",
 "best": false,
 "vegas": null,
 "mkt3": null,
 "agrees": null,
 "proj": [
-2.34,
-1.28
+2.29,
+1.29
 ],
 "fTotal": 3.6,
 "total": 3.5,
 "lean": "Over",
-"why": "power #8 CHE vs #22 COV; expected goals 2.3–1.3; draw 21%; home field"
+"why": "power #10 CHE vs #22 COV; expected goals 2.3–1.3; draw 21%; home field"
 },
 {
 "id": "401879195",
@@ -379,12 +277,12 @@
 "away": "NFO",
 "home": "MAN",
 "pick": "MAN",
-"win": 40.1,
-"draw": 27.3,
+"win": 39.9,
+"draw": 27.5,
 "probs": [
 32.7,
-27.3,
-40.1
+27.5,
+39.9
 ],
 "conf": "Toss-up",
 "best": false,
@@ -392,13 +290,94 @@
 "mkt3": null,
 "agrees": null,
 "proj": [
-1.34,
+1.35,
 1.51
 ],
 "fTotal": 2.9,
 "total": 2.5,
 "lean": "Over",
 "why": "power #12 NFO vs #13 MAN; expected goals 1.3–1.5; draw 27%; home field"
+},
+{
+"id": "401879186",
+"date": "2026-12-29",
+"away": "BHA",
+"home": "TOT",
+"pick": "BHA",
+"win": 45.5,
+"draw": 28.4,
+"probs": [
+45.5,
+28.4,
+26.1
+],
+"conf": "Lean",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.5,
+1.09
+],
+"fTotal": 2.6,
+"total": 2.5,
+"lean": "Over",
+"why": "power #3 BHA vs #15 TOT; expected goals 1.5–1.1; draw 28%; home field"
+},
+{
+"id": "401879190",
+"date": "2026-12-29",
+"away": "LEE",
+"home": "HUL",
+"pick": "HUL",
+"win": 42.4,
+"draw": 32.7,
+"probs": [
+24.9,
+32.7,
+42.4
+],
+"conf": "Toss-up",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+0.86,
+1.2
+],
+"fTotal": 2.0,
+"total": 2.5,
+"lean": "Under",
+"why": "power #8 LEE vs #5 HUL; expected goals 0.9–1.2; draw 33%; home field"
+},
+{
+"id": "401879192",
+"date": "2026-12-29",
+"away": "MNC",
+"home": "EVE",
+"pick": "MNC",
+"win": 50.9,
+"draw": 27.0,
+"probs": [
+50.9,
+27.0,
+22.1
+],
+"conf": "Lean",
+"best": false,
+"vegas": null,
+"mkt3": null,
+"agrees": null,
+"proj": [
+1.65,
+1.02
+],
+"fTotal": 2.7,
+"total": 2.5,
+"lean": "Over",
+"why": "power #2 MNC vs #14 EVE; expected goals 1.7–1.0; draw 27%; home field"
 }
 ]
 }

@@ -1,31 +1,31 @@
 {
-"updated": "2026-12-21T12:40:23-06:00",
-"home_adv_goals": 0.24,
+"updated": "2026-12-22T05:40:39-06:00",
+"home_adv_goals": 0.236,
 "teams": {
 "359": {
 "rank": 1,
 "abbr": "ARS",
 "team": "Arsenal",
 "att": 0.321,
-"def": 0.552,
-"rating": 0.873,
+"def": 0.551,
+"rating": 0.872,
 "cur": true
 },
 "382": {
 "rank": 2,
 "abbr": "MNC",
 "team": "Manchester City",
-"att": 0.4,
-"def": 0.254,
-"rating": 0.654,
+"att": 0.401,
+"def": 0.253,
+"rating": 0.653,
 "cur": true
 },
 "331": {
 "rank": 3,
 "abbr": "BHA",
 "team": "Brighton & Hove Albion",
-"att": 0.222,
-"def": 0.256,
+"att": 0.223,
+"def": 0.255,
 "rating": 0.478,
 "cur": true
 },
@@ -34,61 +34,61 @@
 "abbr": "LIV",
 "team": "Liverpool",
 "att": 0.275,
-"def": 0.163,
-"rating": 0.438,
+"def": 0.162,
+"rating": 0.437,
 "cur": true
 },
 "306": {
 "rank": 5,
 "abbr": "HUL",
 "team": "Hull City",
-"att": 0.05,
-"def": 0.371,
-"rating": 0.421,
+"att": 0.051,
+"def": 0.369,
+"rating": 0.42,
 "cur": true
 },
 "337": {
 "rank": 6,
 "abbr": "BRE",
 "team": "Brentford",
-"att": 0.241,
-"def": 0.115,
+"att": 0.242,
+"def": 0.114,
 "rating": 0.356,
 "cur": true
 },
-"357": {
-"rank": 7,
-"abbr": "LEE",
-"team": "Leeds United",
-"att": 0.017,
-"def": 0.247,
-"rating": 0.265,
-"cur": true
-},
-"363": {
-"rank": 8,
-"abbr": "CHE",
-"team": "Chelsea",
-"att": 0.271,
-"def": -0.016,
-"rating": 0.255,
-"cur": true
-},
 "362": {
-"rank": 9,
+"rank": 7,
 "abbr": "AVL",
 "team": "Aston Villa",
-"att": 0.213,
-"def": 0.028,
-"rating": 0.241,
+"att": 0.218,
+"def": 0.057,
+"rating": 0.275,
+"cur": true
+},
+"357": {
+"rank": 8,
+"abbr": "LEE",
+"team": "Leeds United",
+"att": 0.018,
+"def": 0.246,
+"rating": 0.264,
 "cur": true
 },
 "361": {
-"rank": 10,
+"rank": 9,
 "abbr": "NEW",
 "team": "Newcastle United",
-"att": 0.174,
-"def": 0.051,
+"att": 0.175,
+"def": 0.05,
+"rating": 0.225,
+"cur": true
+},
+"363": {
+"rank": 10,
+"abbr": "CHE",
+"team": "Chelsea",
+"att": 0.247,
+"def": -0.023,
 "rating": 0.225,
 "cur": true
 },
@@ -96,8 +96,8 @@
 "rank": 11,
 "abbr": "BOU",
 "team": "AFC Bournemouth",
-"att": 0.12,
-"def": 0.08,
+"att": 0.121,
+"def": 0.079,
 "rating": 0.2,
 "cur": true
 },
@@ -105,8 +105,8 @@
 "rank": 12,
 "abbr": "NFO",
 "team": "Nottingham Forest",
-"att": -0.004,
-"def": 0.117,
+"att": -0.003,
+"def": 0.116,
 "rating": 0.113,
 "cur": true
 },
@@ -114,17 +114,17 @@
 "rank": 13,
 "abbr": "MAN",
 "team": "Manchester United",
-"att": 0.153,
-"def": -0.104,
-"rating": 0.049,
+"att": 0.154,
+"def": -0.106,
+"rating": 0.048,
 "cur": true
 },
 "368": {
 "rank": 14,
 "abbr": "EVE",
 "team": "Everton",
-"att": -0.1,
-"def": 0.094,
+"att": -0.099,
+"def": 0.093,
 "rating": -0.006,
 "cur": true
 },
@@ -132,8 +132,8 @@
 "rank": 15,
 "abbr": "TOT",
 "team": "Tottenham Hotspur",
-"att": -0.033,
-"def": 0.011,
+"att": -0.032,
+"def": 0.01,
 "rating": -0.022,
 "cur": true
 },
@@ -141,8 +141,8 @@
 "rank": 16,
 "abbr": "FUL",
 "team": "Fulham",
-"att": -0.113,
-"def": 0.05,
+"att": -0.112,
+"def": 0.049,
 "rating": -0.062,
 "cur": true
 },
@@ -150,9 +150,9 @@
 "rank": 17,
 "abbr": "SUN",
 "team": "Sunderland",
-"att": -0.225,
-"def": 0.057,
-"rating": -0.168,
+"att": -0.224,
+"def": 0.056,
+"rating": -0.169,
 "cur": true
 },
 "371": {
@@ -160,25 +160,25 @@
 "abbr": "WHU",
 "team": "West Ham United",
 "att": -0.058,
-"def": -0.119,
-"rating": -0.177,
+"def": -0.12,
+"rating": -0.178,
 "cur": false
 },
 "384": {
 "rank": 19,
 "abbr": "CRY",
 "team": "Crystal Palace",
-"att": -0.032,
-"def": -0.159,
-"rating": -0.191,
+"att": -0.031,
+"def": -0.16,
+"rating": -0.192,
 "cur": true
 },
 "380": {
 "rank": 20,
 "abbr": "WOL",
 "team": "Wolverhampton Wanderers",
-"att": -0.299,
-"def": -0.181,
+"att": -0.298,
+"def": -0.182,
 "rating": -0.48,
 "cur": false
 },
@@ -186,8 +186,8 @@
 "rank": 21,
 "abbr": "BUR",
 "team": "Burnley",
-"att": -0.228,
-"def": -0.284,
+"att": -0.227,
+"def": -0.285,
 "rating": -0.512,
 "cur": false
 },
@@ -195,18 +195,18 @@
 "rank": 22,
 "abbr": "COV",
 "team": "Coventry City",
-"att": -0.145,
+"att": -0.143,
 "def": -0.386,
-"rating": -0.532,
+"rating": -0.529,
 "cur": true
 },
 "373": {
 "rank": 23,
 "abbr": "IPS",
 "team": "Ipswich Town",
-"att": -0.21,
+"att": -0.209,
 "def": -0.41,
-"rating": -0.62,
+"rating": -0.619,
 "cur": true
 },
 "375": {
@@ -214,7 +214,7 @@
 "abbr": "LEI",
 "team": "Leicester City",
 "att": -0.427,
-"def": -0.352,
+"def": -0.353,
 "rating": -0.78,
 "cur": false
 },
@@ -222,9 +222,9 @@
 "rank": 25,
 "abbr": "SOU",
 "team": "Southampton",
-"att": -0.588,
-"def": -0.429,
-"rating": -1.017,
+"att": -0.587,
+"def": -0.43,
+"rating": -1.018,
 "cur": false
 }
 }
