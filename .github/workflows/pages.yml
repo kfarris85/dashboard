@@ -33,7 +33,7 @@ jobs:
           echo "Pages build type: $bt"
           echo "bt=$bt" >> "$GITHUB_OUTPUT"
           if [ "$bt" != "workflow" ]; then echo "::notice::Pages still deploys from the branch; nothing to do until Source is switched to GitHub Actions."; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.mode.outputs.bt == 'workflow'
       - uses: actions/configure-pages@v5
         if: steps.mode.outputs.bt == 'workflow'

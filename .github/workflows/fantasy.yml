@@ -5,7 +5,9 @@ name: Fantasy Leagues
 # ESPN_S2 and ESPN_SWID repo secrets; they go only to ESPN and are never printed. Stats only.
 on:
   # Started by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax): every 15 minutes.
-    # clock: '7-59/15 * * * *'
+    # Dec 22 2026 trim: the every-15-minutes clock line is off. No data/fantasy_cfg.json exists (league IDs were removed at
+    # Kyle's request; the Fantasy tab signs in from the browser), so every run only skipped. To bring it back, add the cfg
+    # file and restore:   clock: '7-59/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,11 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Skip when no league is set up
         id: cfg
         run: if [ -f data/fantasy_cfg.json ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "No data/fantasy_cfg.json yet"; fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.cfg.outputs.go == '1'
         with:
           python-version: '3.12'

@@ -4337,7 +4337,7 @@ function nxMenuHTML(){
     +it('hist',blank,'Track record','')+it('status',blank,'System status','')+`</details>`)
     +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>Scoreboard ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
     +`<button type="button" class="nx-tg" data-noodds="1" aria-pressed="${!NOODDS}"><span>Betting odds &amp; picks</span><span class="ms">${NOODDS?'Off':'On'}</span></button>`
-    +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div><a class="nx-link" href="classic.html">Old design (saved copy)</a></div>`;
+    +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div></div>`;
 }
 document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);
 document.addEventListener('click',e=>{
@@ -4396,16 +4396,6 @@ function nxScope(){
   const now=Date.now(), today=ymd(new Date());
   return homeGames().filter(x=>{ const L=LEAGUES[x.lg]; if(!L) return false; if(L.nav==='day') return ymd(x.g.date)===today;
     return x.g.state==='in'||(x.g.state==='pre'&&x.g.date-now<5*864e5)||(x.g.state==='post'&&ymd(x.g.date)===today); });
-}
-function nxFeatured(xs){
-  const live=xs.filter(x=>x.g.state==='in'), gap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score); return isNaN(a)||isNaN(h)?99:Math.abs(a-h)/(x.lg==='nba'||x.lg==='cbb'?3:1); };
-  if(live.length) return {x:live.sort((a,b)=>(nxFav(b.lg,b.g)-nxFav(a.lg,a.g))||gap(a)-gap(b))[0],why:'Live · closest game'};
-  const up=xs.filter(x=>x.g.state==='pre').sort((a,b)=>a.g.date-b.g.date);
-  const fav=up.find(x=>nxFav(x.lg,x.g)); if(fav) return {x:fav,why:'My team · up next'};
-  const star=up.find(x=>x.p&&x.p.best); if(star) return {x:star,why:'★ Value pick · up next'};
-  const strong=up.filter(x=>x.p&&x.p.conf==='Strong'&&x.g.date-up[0].g.date<6*36e5).sort((a,b)=>Math.abs(parseFloat((b.p.line||'').split(' ').pop())||0)-Math.abs(parseFloat((a.p.line||'').split(' ').pop())||0))[0];
-  if(strong) return {x:strong,why:'Strongest pick · up next'};
-  return up.length?{x:up[0],why:'Up next'}:null;
 }
 const nxTime=d=>d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
 const nxDay=d=>ymd(d)===ymd(new Date())?'':d.toLocaleDateString([], {weekday:'short'})+' ';
