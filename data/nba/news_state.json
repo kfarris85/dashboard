@@ -21,8 +21,8 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
+  "OKC|Jaylin Williams": "Out",
   "OKC|Alex Caruso": "Out",
-  "OKC|Jaylin Williams": "Day-To-Day",
   "OKC|Ajay Mitchell": "Out",
   "OKC|Jalen Williams": "Out",
   "OKC|Thomas Sorber": "Out",
@@ -156,7 +156,8 @@
   "CLE|Jaylon Tyson": "5",
   "PHI|LeBron James": "20",
   "MIL|Nate Ament": "15",
-  "MIN|Terrence Shannon Jr.": "16"
+  "MIN|Terrence Shannon Jr.": "16",
+  "MEM|Cedric Coward": "29"
  },
  "last_trigger": 1797980660,
  "triggers": [
