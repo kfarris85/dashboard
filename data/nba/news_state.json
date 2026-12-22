@@ -28,8 +28,8 @@
   "OKC|Thomas Sorber": "Out",
   "OKC|Cason Wallace": "Out",
   "OKC|Chet Holmgren": "Out",
+  "TOR|Jakob Poeltl": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
-  "TOR|Jakob Poeltl": "Day-To-Day",
   "TOR|Scottie Barnes": "Out",
   "TOR|Kawhi Leonard": "Out",
   "WSH|Tre Johnson": "Day-To-Day",
@@ -155,8 +155,16 @@
   "WSH|Jamir Watkins": "27",
   "CHA|Moussa Diabate": "30",
   "CLE|Jaylon Tyson": "5",
-  "PHI|LeBron James": "20"
+  "PHI|LeBron James": "20",
+  "MIL|Nate Ament": "15"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1797980660,
+ "triggers": [
+  {
+   "at": "17:04",
+   "why": [
+    "TOR Jakob Poeltl (28 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
