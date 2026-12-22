@@ -1794,3 +1794,9 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 .yc-x b{color:var(--ink)}
 .yc-x .yc-ok,.yc-x b.yc-ok{color:var(--good)}
 .yc-x .yc-no,.yc-x b.yc-no{color:var(--bad)}
+
+/* Dec 22 2026: War Room inside the dashboard */
+.wr-wrap{margin:-4px -16px -40px}
+.wr-frame{display:block;width:100%;min-height:420px;border:0;background:var(--bg)}
+@media(min-width:900px){.wr-wrap{margin:0 0 -24px}.wr-frame{border:1px solid var(--line);border-radius:16px}}
+.nx-sw>button{border:0;background:transparent;cursor:pointer}

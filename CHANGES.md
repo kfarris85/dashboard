@@ -1,5 +1,6 @@
 # MLB matchup cards say runs (Dec 22, 2026)
 
+- Dec 22: War Room inside the dashboard (Kyle picked "Embed the live War Room"). The War Room button (bottom bar, side menu switch) and every "Full matchup / War Room ›" link open it as a dashboard page (#/war, #/war/<lg>/<id>) in a same-origin frame: dashboard header, menu, bottom bar and theme around it; its title and theme button hidden; its theme follows the dashboard's; links back to the dashboard stay here. War Room itself still lives in kfarris85/war-room (other chat).
 - War Room now rates MLB teams (lineup, starting pitching, bullpen), so the Matchup card on the MLB page will show bars once games start in the spring. The card's edge reads in runs with two decimals, like goals in hockey and soccer.
 
 # Simpler game cards (Dec 20, 2026)
