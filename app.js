@@ -4496,32 +4496,120 @@ function nxMyMV(){
 document.addEventListener('click',e=>{ const h=e.target.closest('[data-mvhopen]'); if(!h||e.target.closest('.mvx')) return; const k=h.dataset.mvhopen; if(S.mvOpen.has(k)) S.mvOpen.delete(k); else S.mvOpen.add(k); if(S.league==='home') renderHome(); });
 document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.closest('[data-mvhopen]'); if(h&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); h.click(); } });
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
-/* Home: highlights only. Every game lives on its sport's page. */
+/* Dec 22 2026 (Kyle: "Make me a more interactive home screen, I want to keep the multiview"): Home = My Multiview, then
+   Today (swipeable game cards from every sport with sport chips and Live / Up next / Final; tap = open the game,
+   + = add to Multiview), Your call (pick the winner of today's closest games, then see the model and Kalshi; a
+   You-vs-the-model record kept on this device) and Edges (Today's plays / Line moves / Prop streaks as tabs). */
+S.hx=S.hx||{lg:store.get('hxlg')||'all',f:'',tab:store.get('hxtab')||''};
+const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
+const hxGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score); return isNaN(a)||isNaN(h)?99:Math.abs(a-h)/(x.lg==='nba'||x.lg==='cbb'?3:1); };
+function hxCard(x){
+  const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:nxML(g,p), on=mvHas(lg,g.id), w=hxWin(g);
+  const tm=(t,side)=>{ const v=!pre?esc(t.score||''):(p&&p.proj&&!NOODDS?`<i>${esc(side==='away'?p.proj[0]:p.proj[1])}</i>`:'');
+    return `<span class="hx-t${!pre&&w&&w!==side?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<b class="hx-nl"></b>'}<b>${esc(t.abbr||t.short||'')}</b>${t.rank&&t.rank<=25?`<em>${t.rank}</em>`:'<em></em>'}<span class="mono">${v}</span></span>`; };
+  let foot='';
+  if(ml){ const r=pre?null:grade(g,p);
+    foot=pre?`<span class="hx-pk"><i>Pick</i> <b>${esc(ml.ab)}</b> ${Math.round(ml.m)}%</span>`
+      :g.state==='in'?`<span class="hx-pk"><i>Pick</i> <b>${esc(ml.ab)}</b> ${r&&r.su==='win'?'<span class="good">ahead</span>':r&&r.su==='loss'?'<span class="bad">behind</span>':'tied'}</span>`
+      :`<span class="hx-pk"><i>Pick</i> <b>${esc(ml.ab)}</b> ${r&&r.su==='win'?'<span class="good">✓</span>':r&&r.su==='loss'?'<span class="bad">✗</span>':''}</span>`;
+    if(p.best&&p.value) foot+='<span class="hx-star" title="Value pick">★</span>'; }
+  else if(!NOODDS) foot='<span class="hx-pk"><i>No pick</i></span>';
+  const st=g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
+  return `<div class="hx-c s-${g.state}${nxFav(lg,g)?' fav':''}"><button class="hx-o" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}" aria-label="${esc((g.away.short||g.away.abbr||'')+' at '+(g.home.short||g.home.abbr||''))}"><span class="hx-h"><span class="hx-lg">${esc(HLG[lg]||lg.toUpperCase())}</span><span class="hx-st">${st}</span></span>${tm(g.away,'away')}${tm(g.home,'home')}${foot?`<span class="hx-f">${foot}</span>`:''}</button><button class="hx-mv" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
+}
+function hxToday(xs){
+  const lgs=HOME_LG.filter(l=>xs.some(x=>x.lg===l)); if(S.hx.lg!=='all'&&!lgs.includes(S.hx.lg)) S.hx.lg='all';
+  const inL=S.hx.lg==='all'?xs:xs.filter(x=>x.lg===S.hx.lg);
+  const by={in:inL.filter(x=>x.g.state==='in'),pre:inL.filter(x=>x.g.state==='pre'),post:inL.filter(x=>x.g.state==='post')};
+  let f=S.hx.f; if(!f||!by[f].length) f=by.in.length?'in':by.pre.length?'pre':'post';
+  const mine=x=>nxFav(x.lg,x.g)||mvHas(x.lg,x.g.id);
+  const list=by[f].slice().sort((a,b)=>mine(b)-mine(a)||(f==='in'?hxGap(a)-hxGap(b):f==='post'?b.g.date-a.g.date:a.g.date-b.g.date)||((b.p&&b.p.best?1:0)-(a.p&&a.p.best?1:0)));
+  const CAP=30, n=list.length;
+  const chip=(k,lab,c)=>`<button type="button" class="hx-chip" data-hxlg="${k}" aria-pressed="${S.hx.lg===k}">${lab} <span>${c}</span></button>`;
+  const chips=chip('all','All',xs.length)+lgs.map(l=>chip(l,esc(HLG[l]||l.toUpperCase()),xs.filter(x=>x.lg===l).length)).join('');
+  const seg=(k,lab)=>`<button type="button" data-hxf="${k}" aria-pressed="${f===k}"${by[k].length?'':' disabled'}>${lab}<span>${by[k].length}</span></button>`;
+  const end=S.hx.lg!=='all'?`<button class="hx-end" type="button" data-l="${S.hx.lg}">All ${esc(HLG[S.hx.lg]||'')} games →</button>`:n>CAP?`<div class="hx-end">+${n-CAP} more. Pick a sport above to see them all.</div>`:'';
+  const live=xs.filter(x=>x.g.state==='in').length, up=xs.filter(x=>x.g.state==='pre').length;
+  const sub=[live?`<span class="nx-live">${live} live</span>`:'',up?`${up} up next`:''].filter(Boolean).join(' · ');
+  return `<section class="nx-card hx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2>${sub?`<span class="s">${sub}</span>`:''}</div><div class="hx-chips" id="hxchips" role="group" aria-label="Sport">${chips}</div><div class="nx-seg hx-seg" role="group" aria-label="Show">${seg('in','Live')}${seg('pre','Up next')}${seg('post','Final')}</div><div class="hx-rail" id="hxrail">${list.slice(0,CAP).map(hxCard).join('')}${end}</div></section>`;
+}
+/* Your call: kept on this device for 60 days. {s: your side, m: the model's side when you picked, d: game day, r: winner} */
+S.yc=(()=>{ try{ const o=JSON.parse(store.get('ycall')||'{}'), cut=ymd(new Date(Date.now()-60*864e5)); for(const k in o) if(!o[k]||!(o[k].d>=cut)) delete o[k]; return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } })();
+const ycSave=()=>store.set('ycall',JSON.stringify(S.yc));
+function ycSettle(xs){
+  let ch=false; for(const x of xs){ const e=S.yc[x.lg+'|'+x.g.id]; if(e&&!e.r&&x.g.state==='post'){ e.r=hxWin(x.g)||'tie'; ch=true; } } if(ch) ycSave();
+  const today=ymd(new Date()), need=new Set(); S.ycTried=S.ycTried||{};
+  for(const [k,e] of Object.entries(S.yc)) if(!e.r&&e.d<today) need.add(k.split('|')[0]+'|'+e.d);   // games from earlier days that Home no longer loads
+  for(const key of need){ if(S.ycTried[key]) continue; S.ycTried[key]=1; const [lg,d]=key.split('|'), L=LEAGUES[lg]; if(!L) continue;
+    const q=new URLSearchParams(L.params||{}); q.set('dates',d);
+    getJSON(API+L.path+'/scoreboard?'+q,15000).then(j=>{ let c=0; for(const g of (j.events||[]).map(norm)){ const e=S.yc[lg+'|'+g.id]; if(e&&!e.r&&g.state==='post'){ e.r=hxWin(g)||'tie'; c++; } } if(c){ ycSave(); if(S.league==='home') renderHome(); } }).catch(()=>{}); }
+}
+function ycRecord(){ const R={yw:0,yl:0,mw:0,ml:0}; for(const e of Object.values(S.yc)){ if(!e.r||e.r==='tie') continue; e.s===e.r?R.yw++:R.yl++; if(e.m) e.m===e.r?R.mw++:R.ml++; } return R; }
+function ycRow(x){
+  const {lg,g,p}=x, k=lg+'|'+g.id, e=S.yc[k], pre=g.state==='pre', ml=nxML(g,p), w=hxWin(g);
+  const team=s=>{ const t=g[s]; return `<button type="button" data-yc="${lg}|${g.id}|${s}" aria-pressed="${!!e&&e.s===s}"${pre?'':' disabled'}>${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:''}<span>${t.rank&&t.rank<=25?`<em>${t.rank}</em> `:''}${esc(t.short||t.abbr||'')}</span></button>`; };
+  let info='';
+  if(e){ const ab=s=>esc(g[s].abbr||g[s].short||''), kp=kalshiPickPct(g,p,lg);
+    if(pre){ info=ml?`<span>Model <b>${ab(ml.sd)} ${Math.round(ml.m)}%</b></span>${kp!=null?`<span>Kalshi <b>${ab(ml.sd)} ${kp}%</b></span>`:''}<span class="${e.s===ml.sd?'yc-ok':'yc-no'}">${e.s===ml.sd?'You’re with the model':'You’re against the model'}</span>`:'<span>Model pick not in yet</span>'; }
+    else if(g.state==='in'){ const d=Math.abs((parseFloat(g.home.score)||0)-(parseFloat(g.away.score)||0)); info=`<span><span class="nx-live">${esc(liveClock(g))}</span> · ${w?`${ab(w)} by ${d}`:'tied'}</span>${w?`<span class="${w===e.s?'yc-ok':'yc-no'}">${w===e.s?'You’re ahead':'You’re behind'}</span>`:''}`; }
+    else { const fin=`${ab('away')} ${esc(g.away.score)}–${ab('home')} ${esc(g.home.score)}`; info=`<span>${esc(g.detail||'Final')} · ${fin}</span>${w?`<span>You <b class="${w===e.s?'yc-ok':'yc-no'}">${w===e.s?'✓':'✗'}</b></span>${e.m?`<span>Model <b class="${w===e.m?'yc-ok':'yc-no'}">${w===e.m?'✓':'✗'}</b></span>`:''}`:''}`; } }
+  else info='<span>Tap who wins. The model’s pick shows after you choose.</span>';
+  return `<div class="yc-r"><div class="yc-m"><span class="hx-lg">${esc(HLG[lg]||'')}</span><span>${pre?esc(nxDay(g.date)+nxTime(g.date)):g.state==='in'?'Live':'Final'}</span></div><div class="yc-b">${team('away')}<span class="at">at</span>${team('home')}</div><div class="yc-x">${info}</div></div>`;
+}
+function hxCall(xs){
+  if(NOODDS) return '';
+  ycSettle(xs);
+  const now=Date.now(), has=x=>!!S.yc[x.lg+'|'+x.g.id];
+  const picked=xs.filter(has).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
+  const left=Math.max(0,5-picked.filter(x=>x.g.state==='pre').length), cnt={}, open=[];
+  xs.filter(x=>x.g.state==='pre'&&!has(x)&&x.g.date-now<36*36e5&&nxML(x.g,x.p))
+    .map(x=>({x,c:Math.abs(nxML(x.g,x.p).m-50)-(nxFav(x.lg,x.g)?25:0)-((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?4:0)}))
+    .sort((a,b)=>a.c-b.c||a.x.g.date-b.x.g.date)
+    .forEach(o=>{ if(open.length<left&&(cnt[o.x.lg]=(cnt[o.x.lg]||0)+1)<=2) open.push(o.x); });
+  const R=ycRecord(), rec=R.yw+R.yl?`<span class="yc-rec">You ${R.yw}–${R.yl} · Model ${R.mw}–${R.ml}</span>`:'';
+  const rows=[...open,...picked].map(ycRow).join('');
+  return `<section class="nx-card yc" aria-label="Your call"><div class="nx-sh"><h2>Your call</h2>${rec||'<span></span>'}<span class="s">Pick today’s closest games, then see what the model says</span></div>${rows||`<p class="nx-mu">${S.home.t?'No close games left to call today. Check back tomorrow.':'Loading…'}</p>`}</section>`;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-yc]'); if(!t) return; const [lg,id,s]=t.dataset.yc.split('|');
+  const g=(S.home.ev[lg]||[]).find(x=>x.id===id); if(!g||g.state!=='pre') return; const k=lg+'|'+id;
+  if(S.yc[k]&&S.yc[k].s===s) delete S.yc[k]; else { const ml=nxML(g,findPick(g,lg)); S.yc[k]={s,m:ml?ml.sd:null,d:ymd(g.date)}; }
+  ycSave(); renderHome(); });
+function hxEdges(xs){
+  if(NOODDS) return '';
+  const plays=todaysPlays(xs).sort((a,b)=>a.t-b.t);
+  const mv=xs.map(x=>({x,m:nxMoveVal(x.lg,x.g,x.p)})).filter(o=>o.m&&o.m.to&&o.m.d>=1.5).sort((a,b)=>(b.x.lg==='cbb')-(a.x.lg==='cbb')||b.m.d-a.m.d).slice(0,6);
+  const d=S.sbTop&&S.sbTop.data, props=d?Object.values(d.games).flat().sort((a,b)=>b.streak-a.streak||b.r10-a.r10).slice(0,6):[];
+  const tabs=[['plays','Plays',plays.length],['moves','Line moves',mv.length],['streaks','Streaks',props.length]];
+  let t=S.hx.tab; if(!tabs.some(([k,,n])=>k===t&&n)) t=(tabs.find(([,,n])=>n)||tabs[0])[0];
+  let body='';
+  if(t==='plays') body=plays.length?`<div class="hm-list">${plays.slice(0,6).map(x=>x.h).join('')}</div><div class="hx-ft"><button class="go" type="button" data-l="stars">All of today’s best →</button></div>`:`<p class="nx-mu">${S.home.t?'No plays today. Most days the model has no edge, and that’s the honest answer.':'Loading…'}</p>`;
+  else if(t==='moves') body=`<p class="hx-note">Spreads that moved 1.5+ points toward the model since they opened.</p><div class="nx-ls">${mv.map(({x:{lg,g,p}})=>`<button class="nx-li" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="nx-tag">${esc(HLG[lg])}</span><span class="m"><b>${esc(p.spreadPick)}</b><span>${nxMatch(g)} · ${nxWhen(g)}</span></span><span class="r">${nxMove(lg,g,p)}</span></button>`).join('')}</div>`;
+  else body=`<div class="nx-ls">${props.map(r=>`<a class="nx-li" href="${SB_URL}?q=${encodeURIComponent(r.name)}#board"><span class="nx-tag">${esc(r.team)}</span><span class="m"><b>${esc(r.name)}</b><span>${r.side==='over'?'Over':'Under'} ${r.line} ${esc(r.mk)}</span></span><span class="r"><b class="mono">${r.streak}</b><span>straight</span></span></a>`).join('')}</div><div class="hx-ft"><a class="go" href="${SB_URL}">Streak Board ↗</a></div>`;
+  const tb=tabs.map(([k,l,n])=>`<button type="button" data-hxtab="${k}" aria-pressed="${t===k}"${n?'':' disabled'}>${l}<span>${n}</span></button>`).join('');
+  return `<section class="nx-card hx-edges" aria-label="Edges"><div class="nx-sh"><h2>Edges</h2><span class="s">Where the model or a streak stands out today</span></div><div class="nx-seg hx-seg" role="group" aria-label="Edges">${tb}</div>${body}</section>`;
+}
+document.addEventListener('click',e=>{ const c=e.target.closest('[data-hxlg],[data-hxf],[data-hxtab]'); if(!c) return;
+  if(c.dataset.hxlg){ S.hx.lg=c.dataset.hxlg; S.hx.f=''; store.set('hxlg',S.hx.lg); S.hxReset=true; }
+  else if(c.dataset.hxf){ S.hx.f=c.dataset.hxf; S.hxReset=true; }
+  else { S.hx.tab=c.dataset.hxtab; store.set('hxtab',S.hx.tab); }
+  renderHome(); });
 function nxHomeTop(){
   if(!S.nxSbReq){ S.nxSbReq=true; loadStreakTop().then(()=>{ if(S.league==='home'&&S.sbTop.data) renderHome(); }); }
-  const xs=nxScope(), f=nxFeatured(xs);
-  const live=xs.filter(x=>x.g.state==='in').sort((a,b)=>a.g.date-b.g.date);
-  const mine=xs.filter(x=>nxFav(x.lg,x.g)).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
-  let h=nxMyMV();   // Dec 13 2026: My Multiview on top, the featured/closest game is gone
-  let cols='';
-  /* My teams now lead the Today grid (★ Your games) */
-  const plays=NOODDS?[]:todaysPlays(xs).sort((a,b)=>a.t-b.t);
+  const xs=nxScope();
+  let h=nxMyMV();
+  h+=xs.length?hxToday(xs):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
+  let cols=hxCall(xs)+hxEdges(xs);
   if(NOODDS) cols+=nxSec('Fantasy','your players, matchups & streaks',`<p class="nx-mu">Start/sit, waiver risers, streaks and injury news for NFL, NBA and MLB.</p><button class="nx-btn pri" type="button" data-l="fan">Open Fantasy →</button>`);
-  else cols+=nxSec('Today’s plays','rules that have beaten the line',plays.length?`<div class="hm-list">${plays.slice(0,5).map(x=>x.h).join('')}</div>`:`<p class="nx-mu">${S.home.t?'No plays today. Most days the model has no edge, and that’s the honest answer.':'Loading…'}</p>`,`<button class="go" type="button" data-l="stars">All →</button>`);
-  const mv=xs.map(x=>({x,m:nxMoveVal(x.lg,x.g,x.p)})).filter(o=>o.m&&o.m.to&&o.m.d>=1.5).sort((a,b)=>(b.x.lg==='cbb')-(a.x.lg==='cbb')||b.m.d-a.m.d).slice(0,4);
-  if(mv.length) cols+=nxSec('Line moving toward the model','spread since it opened',`<div class="nx-ls">${mv.map(({x:{lg,g,p},m})=>`<button class="nx-li" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span class="nx-tag">${esc(HLG[lg])}</span><span class="m"><b>${esc(p.spreadPick)}</b><span>${nxMatch(g)} · ${nxWhen(g)}</span></span><span class="r">${nxMove(lg,g,p)}</span></button>`).join('')}</div>`);
-  const d=S.sbTop&&S.sbTop.data, am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
-  const props=d&&!NOODDS?Object.values(d.games).flat().sort((a,b)=>b.streak-a.streak||b.r10-a.r10).slice(0,4):[];
-  if(props.length) cols+=nxSec('Longest prop streaks','from the Streak Board',`<div class="nx-ls">${props.map(r=>`<a class="nx-li" href="${SB_URL}?q=${encodeURIComponent(r.name)}#board"><span class="nx-tag">${esc(r.team)}</span><span class="m"><b>${esc(r.name)}</b><span>${r.side==='over'?'Over':'Under'} ${r.line} ${esc(r.mk)}</span></span><span class="r"><b class="mono">${r.streak}</b><span>straight</span></span></a>`).join('')}</div>`,`<a class="go" href="${SB_URL}">Board ↗</a>`);
   h+=`<div class="nx-cols">${cols}</div>`;
-  if(!S.home.t) h+=`<div class="nx-empty">Loading today’s games…</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }
 function renderHome(){
   const el=$('hist'); if(!el) return;
   renderTicker();
   let top=$('nxh'); if(!top||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div>'; top=$('nxh'); }
-  const h=nxHomeTop(); if(top.__h!==h){ top.innerHTML=h; top.__h=h; }
+  const h=nxHomeTop(); if(top.__h!==h){ const keep=!S.hxReset, sl=['hxrail','hxchips'].map(id=>{ const e=$(id); return e?e.scrollLeft:0; });
+    top.innerHTML=h; top.__h=h; S.hxReset=false;
+    ['hxrail','hxchips'].forEach((id,i)=>{ const e=$(id); if(e&&(keep||id==='hxchips')&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
 }
 /* Dec 13 2026: game cards, option A ("scoreboard rows"). Quick glance row -> tap for a quick panel (line, total,
    model, weather, reason, + Multiview) -> "Full details" opens the full card with its tabs (Model, Game, Players, Injuries...). */

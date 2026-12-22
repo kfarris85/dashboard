@@ -1,5 +1,6 @@
 # Simpler game cards (Dec 20, 2026)
 
+- Dec 22: interactive Home (Kyle: "Make me a more interactive home screen, I want to keep the multiview"). My Multiview stays on top; then Today (swipeable game cards from every sport, sport chips, Live / Up next / Final, + adds to Multiview), Your call (pick today's 5 closest games, then the model and Kalshi show; You vs the model record kept on the device) and Edges (Plays / Line moves / Streaks tabs).
 - Kyle: simplify the game cards, more like War Room, keep the helpful information. He picked all seven ideas.
 - **One tap opens the card.** The quick panel and "Full details" were two layers; now a row (List or Matchup) opens one card. "Close" at the bottom.
 - **One win %.** The headline is the number the ★ uses (model blended with the market), with one bar in the pick team's color. One line under it: raw model %, Vegas/Kalshi %, agree or how far apart. Live: "pick ahead · live 80%" (ESPN live win chance for the pick). Final: ✓ Hit / ✗ Miss. The rows show the same % (they used to show the raw model %).
