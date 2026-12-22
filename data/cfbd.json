@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:44:44+00:00",
+ "updated": "2026-12-22T23:43:42+00:00",
  "season": 2026,
  "source": "CollegeFootballData.com",
  "teams": {
@@ -481,7 +481,7 @@
     "havoc": 14.5,
     "rush": 0.106,
     "pass": 0.256,
-    "ppaRk": 99
+    "ppaRk": 98
    },
    "sp": {
     "rating": -11.5,
@@ -882,26 +882,26 @@
    "school": "Delaware",
    "conf": "Conference USA",
    "off": {
-    "ppa": 0.19,
-    "sr": 45.2,
-    "expl": 1.288,
-    "ppo": 4.13,
-    "start": 70.5,
-    "havoc": 15.4,
-    "rush": -0.002,
-    "pass": 0.364,
-    "ppaRk": 35
+    "ppa": 0.176,
+    "sr": 44.3,
+    "expl": 1.306,
+    "ppo": 3.95,
+    "start": 70.9,
+    "havoc": 15.8,
+    "rush": -0.021,
+    "pass": 0.347,
+    "ppaRk": 43
    },
    "def": {
-    "ppa": 0.144,
-    "sr": 43.9,
-    "expl": 1.296,
-    "ppo": 3.44,
-    "start": 71,
-    "havoc": 15.8,
-    "rush": 0.132,
-    "pass": 0.213,
-    "ppaRk": 97
+    "ppa": 0.148,
+    "sr": 43.2,
+    "expl": 1.342,
+    "ppo": 3.48,
+    "start": 70.9,
+    "havoc": 15.7,
+    "rush": 0.147,
+    "pass": 0.205,
+    "ppaRk": 99
    },
    "sp": {
     "rating": -7.6,
@@ -1065,7 +1065,7 @@
     "havoc": 13.7,
     "rush": -0.032,
     "pass": 0.362,
-    "ppaRk": 36
+    "ppaRk": 35
    },
    "def": {
     "ppa": 0.194,
@@ -1275,7 +1275,7 @@
     "havoc": 12.5,
     "rush": 0.158,
     "pass": 0.324,
-    "ppaRk": 38
+    "ppaRk": 37
    },
    "def": {
     "ppa": 0.129,
@@ -1940,7 +1940,7 @@
     "havoc": 15.1,
     "rush": 0.115,
     "pass": 0.291,
-    "ppaRk": 40
+    "ppaRk": 39
    },
    "def": {
     "ppa": -0.07,
@@ -2142,26 +2142,26 @@
    "school": "Miami (OH)",
    "conf": "Mid-American",
    "off": {
-    "ppa": 0.176,
-    "sr": 41.2,
-    "expl": 1.382,
-    "ppo": 3.55,
-    "start": 68.8,
-    "havoc": 14.8,
-    "rush": 0.211,
-    "pass": 0.223,
-    "ppaRk": 43
+    "ppa": 0.178,
+    "sr": 40.6,
+    "expl": 1.43,
+    "ppo": 3.59,
+    "start": 68.9,
+    "havoc": 14.7,
+    "rush": 0.219,
+    "pass": 0.212,
+    "ppaRk": 41
    },
    "def": {
-    "ppa": 0.091,
-    "sr": 40.8,
-    "expl": 1.228,
-    "ppo": 3.8,
-    "start": 74.4,
-    "havoc": 14.3,
-    "rush": 0.039,
+    "ppa": 0.087,
+    "sr": 40.3,
+    "expl": 1.253,
+    "ppo": 3.62,
+    "start": 74.5,
+    "havoc": 14.8,
+    "rush": 0.019,
     "pass": 0.209,
-    "ppaRk": 63
+    "ppaRk": 62
    },
    "sp": {
     "rating": -1.8,
@@ -2966,7 +2966,7 @@
     "havoc": 14.8,
     "rush": 0.084,
     "pass": 0.239,
-    "ppaRk": 98
+    "ppaRk": 97
    },
    "sp": {
     "rating": 14.1,
@@ -3596,7 +3596,7 @@
     "havoc": 16.5,
     "rush": -0.025,
     "pass": 0.205,
-    "ppaRk": 62
+    "ppaRk": 63
    },
    "sp": {
     "rating": 1.2,
@@ -3620,7 +3620,7 @@
     "havoc": 13.1,
     "rush": 0.099,
     "pass": 0.281,
-    "ppaRk": 37
+    "ppaRk": 36
    },
    "def": {
     "ppa": 0.272,
@@ -4425,7 +4425,7 @@
     "havoc": 14.7,
     "rush": 0.17,
     "pass": 0.202,
-    "ppaRk": 41
+    "ppaRk": 40
    },
    "def": {
     "ppa": 0.091,
@@ -4495,7 +4495,7 @@
     "havoc": 12.2,
     "rush": 0.157,
     "pass": 0.27,
-    "ppaRk": 39
+    "ppaRk": 38
    },
    "def": {
     "ppa": 0.079,
