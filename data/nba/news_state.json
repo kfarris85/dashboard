@@ -66,8 +66,7 @@
   "LAC|Darius Garland": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
-  "LAL|Adou Thiero": "Out",
-  "LAL|Matisse Thybulle": "Day-To-Day"
+  "LAL|Adou Thiero": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
@@ -193,7 +192,7 @@
   "GS|Al Horford": "9",
   "GS|Gary Payton II": "9"
  },
- "last_trigger": 1797900557,
+ "last_trigger": 1797905059,
  "triggers": [
   {
    "at": "16:04",
@@ -233,6 +232,12 @@
     "MEM Cameron Boozer (31 mpg): Out -> off the list",
     "MEM Isaiah Stewart (20 mpg): Day-To-Day -> off the list",
     "NO Michael Porter Jr. (32 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "20:04",
+   "why": [
+    "LAL Matisse Thybulle (21 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
