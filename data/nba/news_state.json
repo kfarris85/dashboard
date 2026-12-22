@@ -56,8 +56,7 @@
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
   "DEN|Trevon Brazile": "Out",
-  "IND|Johnny Furphy": "Day-To-Day",
-  "IND|T.J. McConnell": "Day-To-Day",
+  "IND|T.J. McConnell": "Out",
   "IND|Braden Smith": "Out",
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
@@ -192,7 +191,8 @@
   "GS|Al Horford": "9",
   "GS|Gary Payton II": "9",
   "POR|Ja Morant": "22",
-  "POR|Robert Williams III": "22"
+  "POR|Robert Williams III": "22",
+  "MEM|Jaylen Wells": "29"
  },
  "last_trigger": 1797905059,
  "triggers": [
