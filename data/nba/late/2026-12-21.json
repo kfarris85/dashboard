@@ -1,56 +1,11 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 18:50",
+ "updated": "2026-12-21 20:04",
  "by": "news",
  "notes": [
-  "official report 07:45PM ET"
+  "official report 09:00PM ET"
  ],
  "games": {
-  "401910164": {
-   "winner": "MIN",
-   "win": 74.0,
-   "proj": [
-    106,
-    114
-   ],
-   "spread_pick": "PHX +8.5",
-   "why": "MIN lineup +1.7 pts; MIN team form +1.8; home court +2.1; PHX on back-to-back; Dillon Brooks (PHX) out; Collin Gillespie (PHX) out; Mark Williams (PHX) out; Anthony Edwards (MIN) out; Bones Hyland (MIN) out",
-   "was": {
-    "winner": "MIN",
-    "win": 74.0
-   },
-   "moved": 0.0
-  },
-  "401910165": {
-   "winner": "MEM",
-   "win": 66.0,
-   "proj": [
-    118,
-    113
-   ],
-   "spread_pick": "MEM -3.5",
-   "why": "MEM lineup +3.6 pts; MEM team form +3.3; home court +2.1; Ty Jerome (MEM) out",
-   "was": {
-    "winner": "MEM",
-    "win": 66.0
-   },
-   "moved": 0.0
-  },
-  "401910166": {
-   "winner": "SA",
-   "win": 88.0,
-   "proj": [
-    105,
-    119
-   ],
-   "spread_pick": "SA -12.5",
-   "why": "SA lineup +7.0 pts; SA team form +4.9; home court +2.1; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Myles Turner (MIL) out; De'Aaron Fox (SA) out; Devin Vassell (SA) out; Victor Wembanyama (SA) out",
-   "was": {
-    "winner": "SA",
-    "win": 86.0
-   },
-   "moved": 2.0
-  },
   "401910167": {
    "winner": "LAL",
    "win": 75.0,
@@ -59,7 +14,7 @@
     120
    ],
    "spread_pick": "IND +9.5",
-   "why": "LAL lineup +1.9 pts; LAL team form +1.3; home court +2.1; IND on back-to-back; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out; Matisse Thybulle (LAL) 50% to play",
+   "why": "LAL lineup +1.9 pts; LAL team form +1.3; home court +2.1; IND on back-to-back; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out",
    "was": {
     "winner": "LAL",
     "win": 75.0
@@ -71,9 +26,9 @@
    "win": 76.0,
    "proj": [
     119,
-    110
+    111
    ],
-   "spread_pick": "LAC +11.5",
+   "spread_pick": "LAC +10.5",
    "why": "DEN lineup +7.3 pts; home court +2.1; LAC on back-to-back; Trevon Brazile (DEN) out; Darius Garland (LAC) out; Jordan Miller (LAC) out",
    "was": {
     "winner": "DEN",
