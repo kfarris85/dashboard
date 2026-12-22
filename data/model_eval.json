@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:37:48-06:00",
+ "updated": "2026-12-22T17:07:59-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model 55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.",
  "leagues": {
@@ -225,42 +225,42 @@
    }
   },
   "nba": {
-   "n": 403,
-   "acc_model": 66.3,
-   "acc_market": 67.2,
-   "logloss_model": 0.6174,
-   "logloss_market": 0.6006,
-   "brier_model": 0.2145,
-   "brier_market": 0.2075,
+   "n": 413,
+   "acc_model": 66.1,
+   "acc_market": 67.3,
+   "logloss_model": 0.616,
+   "logloss_market": 0.6003,
+   "brier_model": 0.214,
+   "brier_market": 0.2074,
    "cal": {
-    "n": 403,
+    "n": 413,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 120,
+      "n": 122,
       "said": 54.8,
-      "won": 57.5
+      "won": 56.6
      },
      {
       "band": "60-70",
-      "n": 124,
+      "n": 127,
       "said": 64.2,
-      "won": 63.7
+      "won": 63.8
      },
      {
       "band": "70-80",
-      "n": 100,
-      "said": 74.0,
-      "won": 69.0
+      "n": 103,
+      "said": 74.1,
+      "won": 68.9
      },
      {
       "band": "80-90",
-      "n": 54,
+      "n": 56,
       "said": 84.0,
-      "won": 83.3
+      "won": 83.9
      },
      {
       "band": "90-100",
@@ -269,32 +269,32 @@
       "won": 100.0
      }
     ],
-    "holdout_n": 121,
-    "holdout_b": 1.01,
-    "holdout_ll_raw": 0.6467,
-    "holdout_ll_cal": 0.6471,
+    "holdout_n": 124,
+    "holdout_b": 1.035,
+    "holdout_ll_raw": 0.6495,
+    "holdout_ll_cal": 0.6509,
     "why": "the raw % already did as well on the newest 30% of picks"
    },
-   "blend_w": -0.45,
+   "blend_w": -0.4,
    "blend_ci90": [
     -0.5,
-    0.1
+    0.15
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 205,
-    "l": 198,
-    "pct": 50.9,
-    "z": -0.61
+    "w": 212,
+    "l": 201,
+    "pct": 51.3,
+    "z": -0.43
    },
    "clv": {
-    "n": 369,
-    "beat": 83,
-    "lost": 71,
-    "flat": 215,
-    "beat_pct": 53.9,
-    "z": 0.97,
-    "avg_pts": 0.05
+    "n": 379,
+    "beat": 85,
+    "lost": 73,
+    "flat": 221,
+    "beat_pct": 53.8,
+    "z": 0.95,
+    "avg_pts": 0.06
    },
    "totals": {
     "w": 8,
@@ -305,19 +305,19 @@
    },
    "zones": {
     "favorite_80": {
-     "w": 49,
+     "w": 51,
      "l": 9,
-     "roi": -0.3
+     "roi": 0.5
     },
     "dog_40_50": {
      "w": 12,
-     "l": 11,
-     "roi": 13.9
+     "l": 12,
+     "roi": 9.1
     },
     "disagrees": {
      "w": 12,
-     "l": 16,
-     "roi": -6.5
+     "l": 17,
+     "roi": -9.7
     }
    },
    "gap_buckets": [
@@ -456,99 +456,99 @@
    }
   },
   "cbb": {
-   "n": 1759,
+   "n": 1805,
    "acc_model": 73.8,
-   "acc_market": 74.0,
+   "acc_market": 74.1,
    "logloss_model": 0.4939,
-   "logloss_market": 0.4686,
+   "logloss_market": 0.4677,
    "brier_model": 0.1678,
-   "brier_market": 0.1598,
+   "brier_market": 0.1595,
    "cal": {
-    "n": 1759,
+    "n": 1805,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 413,
+      "n": 420,
       "said": 55.1,
-      "won": 54.2
+      "won": 53.8
      },
      {
       "band": "60-70",
-      "n": 335,
-      "said": 65.0,
-      "won": 64.8
+      "n": 345,
+      "said": 64.9,
+      "won": 65.2
      },
      {
       "band": "70-80",
-      "n": 334,
-      "said": 74.9,
-      "won": 70.1
+      "n": 343,
+      "said": 74.8,
+      "won": 70.3
      },
      {
       "band": "80-90",
-      "n": 277,
+      "n": 281,
       "said": 84.8,
-      "won": 84.8
+      "won": 84.3
      },
      {
       "band": "90-100",
-      "n": 400,
-      "said": 95.9,
-      "won": 97.0
+      "n": 416,
+      "said": 96.0,
+      "won": 96.9
      }
     ],
-    "holdout_n": 528,
-    "holdout_b": 0.99,
-    "holdout_ll_raw": 0.4562,
-    "holdout_ll_cal": 0.4563,
+    "holdout_n": 542,
+    "holdout_b": 0.98,
+    "holdout_ll_raw": 0.4525,
+    "holdout_ll_cal": 0.4527,
     "why": "the raw % already did as well on the newest 30% of picks"
    },
-   "blend_w": -0.1,
+   "blend_w": -0.15,
    "blend_ci90": [
     -0.35,
     0.05
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 887,
-    "l": 872,
-    "pct": 50.4,
-    "z": -1.64
+    "w": 904,
+    "l": 901,
+    "pct": 50.1,
+    "z": -1.95
    },
    "clv": {
-    "n": 1594,
-    "beat": 467,
-    "lost": 358,
-    "flat": 769,
-    "beat_pct": 56.6,
-    "z": 3.79,
+    "n": 1640,
+    "beat": 486,
+    "lost": 368,
+    "flat": 786,
+    "beat_pct": 56.9,
+    "z": 4.04,
     "avg_pts": 0.2
    },
    "totals": {
-    "w": 11,
+    "w": 14,
     "l": 7,
-    "pct": 61.1,
-    "z": 0.74,
+    "pct": 66.7,
+    "z": 1.31,
     "since": "2026-12-12"
    },
    "zones": {
     "favorite_80": {
-     "w": 613,
-     "l": 48,
-     "roi": -1.7
+     "w": 630,
+     "l": 50,
+     "roi": -1.9
     },
     "dog_40_50": {
-     "w": 67,
-     "l": 67,
-     "roi": 12.1
+     "w": 68,
+     "l": 70,
+     "roi": 10.4
     },
     "disagrees": {
-     "w": 85,
-     "l": 89,
-     "roi": 16.6
+     "w": 86,
+     "l": 92,
+     "roi": 15.2
     }
    },
    "gap_buckets": [
@@ -800,7 +800,7 @@
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
-    0.9
+    0.65
    ],
    "w_use": 0.0,
    "zones": {
@@ -881,11 +881,11 @@
    "league": "cbb",
    "gap_min": null,
    "status": "off",
-   "off_reason": "the live ★ picks are 40-45 (47.1%) against the spread, under the 53.5% needed to switch back on after 85 graded games",
+   "off_reason": "the live ★ picks are 51-56 (47.7%) against the spread, under the 53.5% needed to switch back on after 107 graded games",
    "live": {
-    "w": 40,
-    "l": 45,
-    "pct": 47.1,
+    "w": 51,
+    "l": 56,
+    "pct": 47.7,
     "z": -0.98
    }
   }
