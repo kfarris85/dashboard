@@ -57,8 +57,6 @@
   "MIN|Anthony Edwards": "Out",
   "MIN|Donte DiVincenzo": "Out",
   "MIN|Joan Beringer": "Out",
-  "NO|Trendon Watford": "Day-To-Day",
-  "NO|Michael Porter Jr.": "Day-To-Day",
   "NO|Bennedict Mathurin": "Out",
   "NO|Karlo Matkovic": "Out",
   "PHX|Collin Gillespie": "Out",
@@ -190,9 +188,10 @@
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
-  "WSH|Will Riley": "27"
+  "WSH|Will Riley": "27",
+  "DAL|Naji Marshall": "6"
  },
- "last_trigger": 1797898756,
+ "last_trigger": 1797900557,
  "triggers": [
   {
    "at": "16:04",
@@ -225,10 +224,14 @@
    "why": [
     "BKN Egor Demin (20 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "18:49",
+   "why": [
+    "MEM Cameron Boozer (31 mpg): Out -> off the list",
+    "MEM Isaiah Stewart (20 mpg): Day-To-Day -> off the list",
+    "NO Michael Porter Jr. (32 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "MEM Cameron Boozer (31 mpg): Out -> off the list",
-  "MEM Isaiah Stewart (20 mpg): Day-To-Day -> off the list"
  ]
 }
