@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-22T10:33:19-06:00",
+ "updated": "2026-12-22T16:33:18-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874409": {
-   "name": "Sanders Grossman Law Puerto Rico Bowl",
-   "date": "2026-12-22T18:30Z",
-   "away": {
-    "id": "48",
-    "abbr": "DEL",
-    "name": "Delaware Blue Hens"
-   },
-   "home": {
-    "id": "193",
-    "abbr": "M-OH",
-    "name": "Miami (OH) RedHawks"
-   },
-   "items": []
-  },
   "401874410": {
    "name": "StaffDNA Cure Bowl",
    "date": "2026-12-22T22:00Z",
