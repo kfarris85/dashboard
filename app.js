@@ -4728,30 +4728,23 @@ const wrHref=(lg,g)=>`#/war/${lg}/${g.id}`,   // Dec 22 2026: opens War Room ins
    "Embed the live War Room"). War Room stays its own site, built in another chat, and shows here in a frame on the same
    origin (kfarris85.github.io), so the other chat's updates appear right away. The dashboard header, menu, bottom bar
    and theme sit around it; its own title and theme button are hidden, its theme follows the dashboard's, the address
-   bar keeps the game you're on (#/war/cbb/<id>), and its links back to the dashboard stay in this page. */
+   bar keeps the game you're on (#/war/cbb/<id>), and its links back to the dashboard stay in this page.
+   Update (same day): War Room added an embed=1 mode on its side (no title or theme button, theme from mgc_theme, "Back"), so the page-hacking workarounds here were removed. */
 S.warSub=S.warSub||'';
-const warLight=()=>{ const t=nxTheme(); return t==='light'||(t==='auto'&&!!(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)); };
 function warFit(){ const f=$('wrframe'); if(!f||S.league!=='war') return; const nav=$('nxbb'), cs=nav&&getComputedStyle(nav), nh=cs&&cs.display!=='none'&&cs.position==='fixed'?nav.offsetHeight:0;
   f.style.height=Math.max(420,Math.floor(window.innerHeight-(f.getBoundingClientRect().top+window.scrollY)-nh))+'px'; }
 window.addEventListener('resize',()=>{ if(S.league==='war') warFit(); });
-function warSkin(){
-  const f=$('wrframe'); let d=null; try{ d=f&&f.contentDocument; }catch(e){} if(!d||!d.body) return;
-  for(const h of d.querySelectorAll('h1')) if(/^\s*War Room\s*$/.test(h.textContent)&&h.style.display!=='none') h.style.display='none';
-  const tb=[...d.querySelectorAll('button')].find(b=>/light or dark/i.test(b.getAttribute('aria-label')||'')||/^(Light|Dark)$/.test((b.textContent||'').trim()));
-  if(tb){ const want=warLight()?'light':'dark', showsDark=/^Light$/.test((tb.textContent||'').trim());   // its button names the theme it switches TO
-    if(S.warThemeTried!==want&&showsDark===(want==='light')){ S.warThemeTried=want; tb.click(); }   // one try per theme, so a wrong guess can't loop
-    if(tb.style.display!=='none') tb.style.display='none'; }
-  if(!d.__mgc){ d.__mgc=1;
-    d.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; let u; try{ u=new URL(a.getAttribute('href'),d.baseURI); }catch(_){ return; }
-      if(u.origin!==location.origin||!/^\/dashboard\/?/.test(u.pathname)) return; e.preventDefault();
-      if(u.searchParams.get('lg')&&u.searchParams.get('g')) location.href=u.href; else goHome(); },true);
-    new MutationObserver(()=>{ clearTimeout(S.warMo); S.warMo=setTimeout(warSkin,80); }).observe(d.body,{childList:true,subtree:true});
-    try{ const w=f.contentWindow; w.addEventListener('hashchange',()=>{ S.warSub=S.warLoaded=(w.location.hash||'').replace(/^#\/?/,''); if(S.league==='war'){ try{ history.replaceState(history.state,'',navRoute()); }catch(_){} } }); }catch(_){} }
+function warSkin(){   // Dec 22 2026: War Room's embed=1 mode now hides its title and theme button and reads mgc_theme itself; this only wires links and the address bar
+  const f=$('wrframe'); let d=null; try{ d=f&&f.contentDocument; }catch(e){} if(!d||!d.body||d.__mgc) return; d.__mgc=1;
+  d.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; let u; try{ u=new URL(a.getAttribute('href'),d.baseURI); }catch(_){ return; }
+    if(u.origin!==location.origin||!/^\/dashboard\/?/.test(u.pathname)) return; e.preventDefault();
+    if(u.searchParams.get('lg')&&u.searchParams.get('g')) location.href=u.href; else goHome(); },true);
+  try{ const w=f.contentWindow; w.addEventListener('hashchange',()=>{ S.warSub=S.warLoaded=(w.location.hash||'').replace(/^#\/?/,''); if(S.league==='war'){ try{ history.replaceState(history.state,'',navRoute()); }catch(_){} } }); }catch(_){}
 }
 function renderWar(){
   const el=$('hist'); if(!el) return;
   let f=$('wrframe'); const want=S.warSub||'';
-  if(!f||!el.contains(f)){ S.warThemeTried=''; S.warLoaded=want;
+  if(!f||!el.contains(f)){ S.warLoaded=want;
     el.innerHTML=`<div class="wr-wrap"><iframe id="wrframe" class="wr-frame" title="War Room" src="${WR_URL}?from=dash&amp;embed=1${want?'#/'+esc(want):''}" allow="fullscreen"></iframe></div>`;
     f=$('wrframe'); f.addEventListener('load',()=>{ warSkin(); warFit(); }); }
   else if(want!==S.warLoaded){ S.warLoaded=want; try{ f.contentWindow.location.hash=want?'#/'+want:'#/'; }catch(e){ f.src=WR_URL+'?from=dash&embed=1'+(want?'#/'+want:''); } }
