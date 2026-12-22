@@ -21,7 +21,6 @@
   "SAC|Keegan Murray": "Out",
   "SAC|Ben Simmons": "Out",
   "BKN|Day'Ron Sharpe": "Out",
-  "BKN|Egor Demin": "Day-To-Day",
   "BKN|Mikel Brown Jr.": "Out",
   "BKN|Trey Murphy III": "Out",
   "BKN|Nolan Traore": "Out",
@@ -61,8 +60,8 @@
   "NO|Michael Porter Jr.": "Day-To-Day",
   "NO|Bennedict Mathurin": "Out",
   "NO|Karlo Matkovic": "Out",
-  "PHX|Koa Peat": "Out",
   "PHX|Collin Gillespie": "Out",
+  "PHX|Koa Peat": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Mark Williams": "Out",
   "POR|Damian Lillard": "Out",
@@ -195,7 +194,7 @@
   "WSH|Jamir Watkins": "27",
   "WSH|Will Riley": "27"
  },
- "last_trigger": 1797896958,
+ "last_trigger": 1797898756,
  "triggers": [
   {
    "at": "16:04",
@@ -221,6 +220,12 @@
    "why": [
     "CLE Peyton Watson (26 mpg): Day-To-Day -> Out",
     "MIN Terrence Shannon Jr. (27 mpg): Out -> off the list"
+   ]
+  },
+  {
+   "at": "18:19",
+   "why": [
+    "BKN Egor Demin (20 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
