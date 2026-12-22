@@ -1035,7 +1035,7 @@ function gcWhy(p){
 function gcEdge(g){
   const lg=S.league, E=wrEdges(lg,g);
   if(!E) return wrHas(lg,g)?`<div class="gc-edge"><a href="${wrHref(lg,g)}">Full matchup in War Room ›</a></div>`:'';
-  const D=E.D, pts=D.edge==='goals'?'goals':'pts', ab=t=>esc(t.abbr||t.short||''), hN=E.u.filter(u=>u.d>0).length, aN=E.u.filter(u=>u.d<0).length;
+  const D=E.D, pts=D.edge==='points'?'pts':D.edge, ab=t=>esc(t.abbr||t.short||''), hN=E.u.filter(u=>u.d>0).length, aN=E.u.filter(u=>u.d<0).length;
   const lead=hN>aN?g.home:aN>hN?g.away:null, big=[...E.u].sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0], bt=big.d>0?g.home:g.away, low=x=>/^\d/.test(x)?x:x.toLowerCase();
   const head=lead?`<b>${ab(lead)} leads ${Math.max(hN,aN)} of ${E.u.length} areas</b>`:`<b>Areas split ${aN}–${hN}</b>`;
   const segs=E.u.map(u=>`<span title="${esc(u.label)}: ${u.d?`${ab(u.d>0?g.home:g.away)} by ${wrAmt(u.d,D)} ${pts}`:'even'}"><s style="background:${u.d>0?'var(--wh)':u.d<0?'var(--wa)':'var(--line)'}"></s><em>${esc(u.ab)}</em></span>`).join('');
@@ -4721,7 +4721,7 @@ function wrEdges(lg,g){ wrLoad(); const D=WR.data&&WR.data.lg[lg], A=D&&g.away&&
   const u=D.u.map(([ab,label],i)=>A[3][i]==null||H[3][i]==null?null:{ab,label,d:H[3][i]-A[3][i]}).filter(Boolean); if(!u.length) return null;
   return {u,D,A,H,tot:u.reduce((s,x)=>s+x.d,0),max:Math.max(...u.map(x=>Math.abs(x.d)))}; }
 const wrHref=(lg,g)=>`${WR_URL}?from=dash#/${lg}/${g.id}`, wrHas=(lg,g)=>!!(WR.data&&WR.data.lg[lg]&&g.away&&g.home&&WR.data.lg[lg].t[g.away.id]&&WR.data.lg[lg].t[g.home.id]);
-const wrAmt=(v,D)=>Math.abs(v).toFixed(D.edge==='goals'?2:1);
+const wrAmt=(v,D)=>Math.abs(v).toFixed(D.edge==='points'?1:2);   // goals and MLB runs are small numbers
 const wrOrd=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 if(S.nxView==='match'&&LEAGUES[S.league]) setTimeout(wrLoad,0);
 /* team colors that read on this theme's card and never look alike (same rules as War Room) */
@@ -4739,7 +4739,7 @@ function wrColors(lg,g,E){ const dk=nxTheme()!=='light', key=[lg,g.id,dk].join('
   if(best.d<15){ const x=wrLab(best.a); x[0]=dk?.88:.36; x[1]*=.35; x[2]*=.35; best.a=wrHex(x); if(dist(best.a,best.h)<15){ const y=wrLab(best.h); y[0]=dk?.64:.62; best.h=wrHex(y); } }
   return wrCol[key]=`--wa:#${best.a};--wh:#${best.h}`; }
 /* the card face: teams on the left, one bar per area on the right (up = away team better, down = home), the gap in words, the model's pick */
-function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge==='goals'?'goals':'points', ab=t=>esc(t.abbr||t.short||'');
+function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge, ab=t=>esc(t.abbr||t.short||'');
   const row=(t,m,val,lo)=>`<span class="wc-t${lo?' lo':''}"><span class="wc-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="wc-n"><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?'<em>★</em>':''}</b><small>${[esc(t.record||''),m[0]?'power '+wrOrd(m[0]):''].filter(Boolean).join(', ')}</small></span><span class="wc-s mono">${val}</span></span>`;
   const big=[...E.u].sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0], bt=big.d>0?g.home:g.away, low=s=>/^\d/.test(s)?s:s.toLowerCase();
   const say=`${Math.abs(E.tot)<D.even?'Dead even on season stats.':`<b>${ab(E.tot>0?g.home:g.away)} by ${wrAmt(E.tot,D)} ${pts}</b> on season stats.`} Biggest gap: ${esc(low(big.label))}, <b>${ab(bt)}\u00a0${wrAmt(big.d,D)}</b>`;

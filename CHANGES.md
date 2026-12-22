@@ -1,3 +1,7 @@
+# MLB matchup cards say runs (Dec 22, 2026)
+
+- War Room now rates MLB teams (lineup, starting pitching, bullpen), so the Matchup card on the MLB page will show bars once games start in the spring. The card's edge reads in runs with two decimals, like goals in hockey and soccer.
+
 # Simpler game cards (Dec 20, 2026)
 
 - Dec 22: interactive Home (Kyle: "Make me a more interactive home screen, I want to keep the multiview"). My Multiview stays on top; then Today (swipeable game cards from every sport, sport chips, Live / Up next / Final, + adds to Multiview), Your call (pick today's 5 closest games, then the model and Kalshi show; You vs the model record kept on the device) and Edges (Plays / Line moves / Streaks tabs).
