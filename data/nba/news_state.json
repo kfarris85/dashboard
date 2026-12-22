@@ -26,6 +26,9 @@
   "BKN|Nolan Traore": "Out",
   "CHI|Jalen Smith": "Out",
   "CHI|Caleb Wilson": "Out",
+  "POR|Damian Lillard": "Out",
+  "POR|Vit Krejci": "Out",
+  "POR|Shaedon Sharpe": "Out",
   "DEN|Trevon Brazile": "Out",
   "IND|Johnny Furphy": "Day-To-Day",
   "IND|T.J. McConnell": "Day-To-Day",
@@ -39,10 +42,8 @@
   "LAC|Jordan Miller": "Out",
   "LAL|Adou Thiero": "Out",
   "LAL|Matisse Thybulle": "Day-To-Day",
-  "MEM|Cameron Boozer": "Out",
   "MEM|Karim Lopez": "Out",
   "MEM|Quinten Post": "Out",
-  "MEM|Isaiah Stewart": "Day-To-Day",
   "MEM|Lawson Lovering": "Day-To-Day",
   "MEM|Ty Jerome": "Out",
   "MEM|GG Jackson": "Out",
@@ -64,9 +65,6 @@
   "PHX|Koa Peat": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Mark Williams": "Out",
-  "POR|Damian Lillard": "Out",
-  "POR|Vit Krejci": "Out",
-  "POR|Shaedon Sharpe": "Out",
   "SA|Devin Vassell": "Out",
   "SA|Victor Wembanyama": "Out",
   "SA|Jayden Quaintance": "Out",
@@ -228,5 +226,9 @@
     "BKN Egor Demin (20 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "MEM Cameron Boozer (31 mpg): Out -> off the list",
+  "MEM Isaiah Stewart (20 mpg): Day-To-Day -> off the list"
  ]
 }
