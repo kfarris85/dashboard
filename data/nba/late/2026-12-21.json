@@ -1,41 +1,11 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 18:19",
+ "updated": "2026-12-21 18:50",
  "by": "news",
  "notes": [
-  "official report 07:15PM ET"
+  "official report 07:45PM ET"
  ],
  "games": {
-  "401910162": {
-   "winner": "POR",
-   "win": 71.0,
-   "proj": [
-    114,
-    107
-   ],
-   "spread_pick": "BKN +9.5",
-   "why": "POR lineup +3.8 pts; POR team form +1.8; home court +2.1; BKN on back-to-back; Damian Lillard (POR) out; Mikel Brown Jr. (BKN) out; Trey Murphy III (BKN) out; Day'Ron Sharpe (BKN) out; Nolan Traore (BKN) out",
-   "was": {
-    "winner": "POR",
-    "win": 66.0
-   },
-   "moved": 5.0
-  },
-  "401910163": {
-   "winner": "MIA",
-   "win": 68.0,
-   "proj": [
-    115,
-    121
-   ],
-   "spread_pick": "CHI +7.5",
-   "why": "MIA lineup +4.2 pts; MIA team form +0.9; home court +2.1; MIA on back-to-back; Jalen Smith (CHI) out; Caleb Wilson (CHI) out",
-   "was": {
-    "winner": "MIA",
-    "win": 68.0
-   },
-   "moved": 0.0
-  },
   "401910164": {
    "winner": "MIN",
    "win": 74.0,
@@ -55,11 +25,11 @@
    "winner": "MEM",
    "win": 66.0,
    "proj": [
-    117,
-    112
+    118,
+    113
    ],
-   "spread_pick": "MEM -4.5",
-   "why": "MEM lineup +3.7 pts; MEM team form +3.3; home court +2.1; Ty Jerome (MEM) out; Cameron Boozer (MEM) 50% to play; Isaiah Stewart (MEM) 50% to play",
+   "spread_pick": "MEM -3.5",
+   "why": "MEM lineup +3.6 pts; MEM team form +3.3; home court +2.1; Ty Jerome (MEM) out",
    "was": {
     "winner": "MEM",
     "win": 66.0
@@ -68,18 +38,18 @@
   },
   "401910166": {
    "winner": "SA",
-   "win": 86.0,
+   "win": 88.0,
    "proj": [
     105,
-    118
+    119
    ],
-   "spread_pick": "SA -11.5",
+   "spread_pick": "SA -12.5",
    "why": "SA lineup +7.0 pts; SA team form +4.9; home court +2.1; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Myles Turner (MIL) out; De'Aaron Fox (SA) out; Devin Vassell (SA) out; Victor Wembanyama (SA) out",
    "was": {
     "winner": "SA",
     "win": 86.0
    },
-   "moved": 0.0
+   "moved": 2.0
   },
   "401910167": {
    "winner": "LAL",
