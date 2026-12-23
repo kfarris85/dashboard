@@ -1,25 +1,25 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 16:49",
+ "updated": "2026-12-23 17:19",
  "by": "news",
  "notes": [
-  "official report 05:45PM ET"
+  "official report 06:15PM ET"
  ],
  "games": {
   "401910172": {
    "winner": "ATL",
-   "win": 57.0,
+   "win": 58.0,
    "proj": [
-    109,
+    108,
     111
    ],
    "spread_pick": "DET +2.5",
-   "why": "DET lineup +1.5 pts; DET team form +0.2; home court +2.0; DET on back-to-back; Cade Cunningham (DET) out; Jalen Duren (DET) out; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
+   "why": "DET lineup +1.4 pts; DET team form +0.2; home court +2.0; DET on back-to-back; Cade Cunningham (DET) out; Jalen Duren (DET) out; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out",
    "was": {
     "winner": "ATL",
     "win": 57.0
    },
-   "moved": 0.0
+   "moved": 1.0
   },
   "401910173": {
    "winner": "ORL",
@@ -38,18 +38,18 @@
   },
   "401910174": {
    "winner": "CLE",
-   "win": 74.0,
+   "win": 77.0,
    "proj": [
-    117,
+    118,
     109
    ],
-   "spread_pick": "WSH +9.5",
-   "why": "CLE lineup +5.3 pts; WSH team form +0.6; CLE rated higher by past lines +2.9; home court +2.0; WSH on back-to-back; Peyton Watson (CLE) 50% to play; Jamir Watkins (WSH) out; Anthony Davis (WSH) 50% to play",
+   "spread_pick": "WSH +10.5",
+   "why": "CLE lineup +5.6 pts; WSH team form +0.6; CLE rated higher by past lines +3.5; home court +2.0; WSH on back-to-back; Anthony Davis (WSH) out; Jamir Watkins (WSH) out",
    "was": {
     "winner": "CLE",
     "win": 74.0
    },
-   "moved": 0.0
+   "moved": 3.0
   },
   "401910175": {
    "winner": "BOS",
@@ -59,7 +59,7 @@
     112
    ],
    "spread_pick": "POR +10.5",
-   "why": "BOS lineup +4.9 pts; BOS team form +0.8; BOS rated higher by past lines +1.7; home court +2.0; Damian Lillard (POR) out; Ja Morant (POR) out",
+   "why": "BOS lineup +4.7 pts; BOS team form +0.8; BOS rated higher by past lines +1.7; home court +2.0; Damian Lillard (POR) out; Ja Morant (POR) out",
    "was": {
     "winner": "BOS",
     "win": 78.0
@@ -70,8 +70,8 @@
    "winner": "SA",
    "win": 81.0,
    "proj": [
-    113,
-    102
+    114,
+    103
    ],
    "spread_pick": "BKN +11.5",
    "why": "SA lineup +6.2 pts; SA team form +0.9; SA rated higher by past lines +5.7; home court +2.0; De'Aaron Fox (SA) out; Nolan Traore (BKN) out",
@@ -83,18 +83,18 @@
   },
   "401910177": {
    "winner": "MIA",
-   "win": 76.0,
+   "win": 77.0,
    "proj": [
     113,
     122
    ],
    "spread_pick": "MIA -8.5",
-   "why": "MIA lineup +2.7 pts; MIA team form +0.4; MIA rated higher by past lines +3.7; home court +2.0; Jalen Smith (CHI) out; Caleb Wilson (CHI) out; Patrick Williams (CHI) 50% to play",
+   "why": "MIA lineup +2.7 pts; MIA team form +0.4; MIA rated higher by past lines +4.0; home court +2.0; Jalen Smith (CHI) out; Patrick Williams (CHI) out; Caleb Wilson (CHI) out",
    "was": {
     "winner": "MIA",
     "win": 76.0
    },
-   "moved": 0.0
+   "moved": 1.0
   },
   "401910178": {
    "winner": "NY",
@@ -115,11 +115,11 @@
    "winner": "HOU",
    "win": 72.0,
    "proj": [
-    116,
-    109
+    115,
+    108
    ],
    "spread_pick": "HOU -5.5",
-   "why": "HOU lineup +2.8 pts; HOU team form +1.8; HOU rated higher by past lines +4.4; home court +2.0; Jabari Smith Jr. (HOU) out; Tari Eason (HOU) 50% to play; Marcus Smart (HOU) 50% to play; Joel Embiid (PHI) out; LeBron James (PHI) out",
+   "why": "HOU lineup +2.7 pts; HOU team form +1.8; HOU rated higher by past lines +4.5; home court +2.0; Jabari Smith Jr. (HOU) out; Joel Embiid (PHI) out; LeBron James (PHI) out",
    "was": {
     "winner": "HOU",
     "win": 72.0
@@ -145,8 +145,8 @@
    "winner": "MIN",
    "win": 84.0,
    "proj": [
-    120,
-    108
+    119,
+    107
    ],
    "spread_pick": "MIN -11.5",
    "why": "MIN lineup +3.5 pts; MIN team form +2.4; MIN rated higher by past lines +7.9; home court +2.0; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Bones Hyland (MIN) 50% to play; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out; Myles Turner (MIL) out",
@@ -175,8 +175,8 @@
    "winner": "PHX",
    "win": 54.0,
    "proj": [
-    111,
-    112
+    112,
+    113
    ],
    "spread_pick": "IND +1.5",
    "why": "IND team form +0.1; home court +2.0; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out; Kelly Oubre Jr. (IND) 50% to play; Ivica Zubac (IND) 50% to play; Dillon Brooks (PHX) out; Mark Williams (PHX) out; Miles Bridges (PHX) 50% to play; Collin Gillespie (PHX) 50% to play",
@@ -208,7 +208,7 @@
     117,
     111
    ],
-   "spread_pick": "SAC +6.5",
+   "spread_pick": "SAC +7.5",
    "why": "DAL lineup +2.1 pts; DAL team form +2.6; DAL rated higher by past lines +4.8; home court +2.0; DAL on back-to-back; Kyrie Irving (DAL) out; P.J. Washington (DAL) out; Keegan Murray (SAC) out",
    "was": {
     "winner": "DAL",
