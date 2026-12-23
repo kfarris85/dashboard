@@ -8,6 +8,7 @@ Same model as the Claude task "Weekly NCAA Football Model": downloads Kyle's scr
 prices every FBS game on ESPN's scoreboard for the next 7 days (bowls and CFP included), then checks every game
 against the Claude task's newest "{SEASON} CFB Week N Picks (...) data.csv": same pick, margin within 0.15,
 win % within 0.2 pts. Finals after that sheet was made are left out of the comparison run so both see the same games.
+Dec 23 2026: build_ratings.py now runs the upgraded model; a fallback to the old one fails this run (phone alert).
 Shadow only: writes nothing to Drive or the site; files go to _cfb_run/ (workflow artifact).
 Local test Dec 18 2026 on the Dec 17 slate: 15 of 15 games identical (pick, margin, win %).
 """
@@ -190,6 +191,10 @@ def main():
     for n in ('ratings.csv', 'state.json', 'slate.csv', 'extra_finals.csv'):
         if os.path.exists(os.path.join(OUT, n)): shutil.copy(os.path.join(OUT, n), ART)
     json.dump(res or {}, open(os.path.join(ART, 'compare.json'), 'w'), indent=1)
+    model = json.load(open(os.path.join(OUT, 'state.json'))).get('model', 'old')
+    log('model:', model)
+    if 'fallback' in model: raise SystemExit('the upgraded model could not run, so the OLD ratings were used (see WARNING above)')
+    if sh and sh['createdTime'] < '2026-12-23T12:55': log('that sheet was made by the old model; differences are expected'); return
     if res and res['games'] and res['match'] < res['games']:
         raise SystemExit(f"shadow mismatch: {res['games'] - res['match']} of {res['games']} games differ")
 
