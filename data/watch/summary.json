@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:15-06:00",
+ "updated": "2026-12-23T06:21-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -60,11 +60,11 @@
    },
    "next": [],
    "check": {
-    "w": 136,
-    "l": 107,
-    "pct": 56.0,
-    "z": 1.12,
-    "roi": 7.2
+    "w": 179,
+    "l": 155,
+    "pct": 53.6,
+    "z": 0.44,
+    "roi": 2.8
    },
    "check_note": "2025–26 on, not used to find it",
    "passed": false
