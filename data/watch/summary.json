@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:21-06:00",
+ "updated": "2026-12-23T06:39-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -39,6 +39,34 @@
     "roi": null
    },
    "next": [],
+   "passed": false
+  },
+  {
+   "id": "cfb_next",
+   "name": "College football: upgraded model 3+ off the line",
+   "past": {
+    "w": 1026,
+    "l": 952,
+    "pct": 51.9,
+    "roi": null
+   },
+   "past_note": "2021–26 backtest at opening lines; 49.4% at closing lines",
+   "now": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "note": "Average miss on 5,528 games, 2021–26: new model 12.65, current model 12.99, Vegas 12.08",
+   "next": [
+    "UTSA +10",
+    "New Mexico +3.5",
+    "Oregon State -1.25",
+    "Illinois +6.5",
+    "Oklahoma State +2.5",
+    "Oregon -3.25"
+   ],
    "passed": false
   },
   {
