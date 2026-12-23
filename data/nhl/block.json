@@ -1,122 +1,7 @@
 {
-"sheet": "2026-27 NHL Picks (Dec 22)",
+"sheet": "2026-27 NHL Picks (Dec 23)",
 "url": "",
 "games": [
-{
-"id": "401892978",
-"date": "2026-12-21",
-"away": "WSH",
-"home": "TOR",
-"pick": "WSH",
-"win": 59,
-"conf": "Lean",
-"best": false,
-"vegas": 57,
-"line": "WSH -1.5",
-"spreadPick": "TOR +1.5",
-"cover": 62,
-"agrees": true,
-"proj": [
-3.5,
-2.99
-],
-"fTotal": 6.49,
-"total": 6.5,
-"lean": "Under",
-"why": "power #27 vs #9; model goals 3.5–3.0; road team"
-},
-{
-"id": "401892979",
-"date": "2026-12-21",
-"away": "STL",
-"home": "FLA",
-"pick": "FLA",
-"win": 57,
-"conf": "Lean",
-"best": false,
-"vegas": 66,
-"line": "FLA -1.5",
-"spreadPick": "STL +1.5",
-"cover": 64,
-"agrees": true,
-"proj": [
-2.97,
-3.39
-],
-"fTotal": 6.36,
-"total": 6.5,
-"lean": "Under",
-"why": "power #11 vs #19; model goals 3.0–3.4; home ice"
-},
-{
-"id": "401892980",
-"date": "2026-12-21",
-"away": "CBJ",
-"home": "PHI",
-"pick": "PHI",
-"win": 56,
-"conf": "Lean",
-"best": false,
-"vegas": 50,
-"line": "CBJ -1.5",
-"spreadPick": "PHI +1.5",
-"cover": 75,
-"agrees": true,
-"proj": [
-2.81,
-3.16
-],
-"fTotal": 5.97,
-"total": 5.5,
-"lean": "Over",
-"why": "power #16 vs #22; model goals 2.8–3.2; home ice"
-},
-{
-"id": "401892981",
-"date": "2026-12-21",
-"away": "UTA",
-"home": "VAN",
-"pick": "UTA",
-"win": 70,
-"conf": "Strong",
-"best": true,
-"vegas": 71,
-"line": "UTA -1.5",
-"spreadPick": "VAN +1.5",
-"cover": 53,
-"agrees": true,
-"proj": [
-3.78,
-2.61
-],
-"fTotal": 6.4,
-"total": 6.5,
-"lean": "Under",
-"why": "power #32 vs #8; model goals 3.8–2.6; road team"
-},
-{
-"id": "401892982",
-"date": "2026-12-21",
-"away": "CAR",
-"home": "VGK",
-"pick": "CAR",
-"win": 60,
-"conf": "Solid",
-"best": false,
-"vegas": 59,
-"line": "CAR -1.5",
-"spreadPick": "VGK +1.5",
-"cover": 61,
-"agrees": true,
-"proj": [
-3.55,
-2.96
-],
-"fTotal": 6.51,
-"total": 6.5,
-"lean": "Under",
-"why": "power #4 vs #1; model goals 3.6–3.0; road team"
-},
 {
 "id": "401892983",
 "date": "2026-12-22",
@@ -371,5 +256,5 @@
 "why": "power #29 vs #28; model goals 3.1–3.2; home ice; Vegas favors SJ — lower confidence"
 }
 ],
-"updated": "2026-12-22T16:17:37-06:00"
+"updated": "2026-12-23T08:03:00-06:00"
 }
