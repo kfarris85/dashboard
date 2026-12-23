@@ -1,53 +1,7 @@
 {
- "updated": "2026-12-22T18:33:24-06:00",
+ "updated": "2026-12-23T10:33:30-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874410": {
-   "name": "StaffDNA Cure Bowl",
-   "date": "2026-12-22T22:00Z",
-   "away": {
-    "id": "2649",
-    "abbr": "TOL",
-    "name": "Toledo Rockets"
-   },
-   "home": {
-    "id": "290",
-    "abbr": "GASO",
-    "name": "Georgia Southern Eagles"
-   },
-   "items": [
-    {
-     "team": "TOL",
-     "kind": "coach",
-     "h": "Georgia Tech hires Toledo's Reisert as offensive coordinator",
-     "d": "2026-12-15",
-     "link": "https://www.espn.com/college-football/story/_/id/50792906/georgia-tech-hires-toledo-cris-reisert-new-oc"
-    }
-   ]
-  },
-  "401874411": {
-   "name": "Radiance Technologies Independence Bowl",
-   "date": "2026-12-23T01:30Z",
-   "away": {
-    "id": "9",
-    "abbr": "ASU",
-    "name": "Arizona State Sun Devils"
-   },
-   "home": {
-    "id": "264",
-    "abbr": "WASH",
-    "name": "Washington Huskies"
-   },
-   "items": [
-    {
-     "team": "ASU",
-     "kind": "coach",
-     "h": "Arizona State hires Sean Brophy as offensive coordinator",
-     "d": "2026-12-15",
-     "link": "https://www.espn.com/college-football/story/_/id/50784916/arizona-state-hires-sean-brophy-offensive-coordinator"
-    }
-   ]
-  },
   "401874412": {
    "name": "AWM New Orleans Bowl",
    "date": "2026-12-23T19:00Z",
@@ -490,15 +444,7 @@
     "abbr": "NEB",
     "name": "Nebraska Cornhuskers"
    },
-   "items": [
-    {
-     "team": "FLA",
-     "kind": "injury",
-     "h": "No. 20 Florida shuts down WR Vernell Brown for season-ending knee surgery",
-     "d": "2026-11-24",
-     "link": "https://www.espn.com/college-football/story/_/id/50586755/no-20-florida-shuts-wr-vernell-brown-season-ending-knee-surgery"
-    }
-   ]
+   "items": []
   },
   "401874396": {
    "name": "Old El Paso Sun Bowl",
@@ -591,7 +537,7 @@
      "team": "MIZ",
      "kind": "coach",
      "h": "Missouri promotes QB coach Garrett Riley to offensive coordinator",
-     "d": "2026-12-22",
+     "d": "2026-12-23",
      "link": "https://www.espn.com/college-football/story/_/id/50859146/missouri-promotes-garrett-riley-offensive-coordinator"
     },
     {
