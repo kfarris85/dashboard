@@ -75,7 +75,11 @@ function arParse(d,lg){
     const md=x=>({id:String(x.id),ab:x.team&&(x.team.abbreviation||x.team.shortDisplayName)||'',tid:x.team&&String(x.team.id),res:x.displayResult||x.shortDisplayResult||'',desc:x.description||'',score:!!x.isScore,plays:(x.plays||[]).map(mp)});
     const drives=prev.map(md), c=cur?Object.assign(md(cur),{live:true}):null;
     if(c&&drives.length&&drives[drives.length-1].id===c.id) drives.pop();
-    return Object.assign(base,{drives,cur:c});
+    const tmo=[], seen=new Set();   // team timeouts, one per team and clock reading (ESPN sometimes logs one twice)
+    for(const x of cur?[...prev,cur]:prev) for(const p of x.plays||[]){ if(!/^timeout$/i.test((p.type&&p.type.text)||'')) continue;
+      const by=(p.teamParticipants||[]).find(t=>t.timeout), id=String((by&&by.id)||(p.start&&p.start.team&&p.start.team.id)||''), key=[id,q(p),clk(p)].join('|');
+      if(id&&!seen.has(key)){ seen.add(key); tmo.push({id,q:q(p),clk:clk(p)}); } }
+    return Object.assign(base,{drives,cur:c,tmo});
   }
   if(k==='bb'||k==='hk'){
     const plays=(d.plays||[]).map(p=>{ const c=p.coordinate||{}, ok=c.x!=null&&c.y!=null&&Math.abs(c.x)<1000&&Math.abs(c.y)<1000;
@@ -416,10 +420,22 @@ function arLS(g,lg){
 }
 const arLogo=(t,cls)=>t.logo?`<img class="${cls||'ar-lg'}" src="${esc(t.logo)}" alt="" loading="lazy">`:`<span class="${cls||'ar-lg'} ar-lgf" style="background:${arCol(t.color)}">${esc((t.abbr||'').slice(0,3))}</span>`;
 function arStatusTxt(g){ return g.state==='in'?(/half/i.test(g.detail||'')?'Halftime':liveClock(g)):g.state==='post'?(g.detail||'Final'):nxDay(g.date)+nxTime(g.date); }
+/* Timeouts left, {a,h,of}. Dec 22 2026 (Kyle: "not accurate on time outs remaining in CFB"): ESPN's college feed never gives them back at
+   halftime (it said 0 and 0 in the 4th of ASU-WASH when ASU had 1 and WASH had 2), so college counts them from the plays: 3 a half; 1 in
+   each of the first two overtimes, then 1 for the rest of the game. A "timeout" at exactly 2:00 of the 2nd or 4th is the automatic
+   two-minute stoppage, which ESPN logs under the offense, so it isn't charged. The NFL still uses ESPN's own number. */
+function arTos(x,sm){
+  const g=x.g, si=g.situation||{}; if(AR_KIND[x.lg]!=='fb'||g.state!=='in') return null;
+  if(x.lg!=='cfb') return {a:si.awayTimeouts,h:si.homeTimeouts,of:3};
+  if(!sm||!sm.tmo) return null;   // no plays yet: show nothing rather than ESPN's number
+  const half=/half/i.test(g.detail||''), P=half?3:g.period||1, of=P>4?1:3, inP=q=>P<=2?q<=2:P<=4?q===3||q===4:P<7?q===P:q>=7;
+  const left=t=>Math.max(0,of-sm.tmo.filter(o=>o.id===String(t.id)&&inP(o.q)&&!((o.q===2||o.q===4)&&o.clk==='2:00')).length);
+  return {a:left(g.away),h:left(g.home),of};
+}
 function arHeader(x,sm){
   const g=x.g, A=g.away, H=g.home, si=g.state==='in'?(g.situation||{}):{}, fb=AR_KIND[x.lg]==='fb', fin=g.state==='post';
   const lose=t=>fin&&g.away.score!==g.home.score&&(+t.score<+(t===A?H:A).score);
-  const to=n=>fb&&n!=null&&g.state==='in'?`<span class="ar-tos" aria-label="${n} timeouts left">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`:'';
+  const T=arTos(x,sm), to=n=>T&&n!=null?`<span class="ar-tos" aria-label="${n} timeout${n===1?'':'s'} left">${[0,1,2].slice(0,T.of).map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`:'';
   const poss=t=>fb&&g.state==='in'&&si.possession&&String(si.possession)===String(t.id)?'<i class="ar-pos" title="Has the ball"></i>':'';
   const side=(t,cls,tos)=>`<div class="ar-hs ${cls}">${arLogo(t,'ar-hl')}<div class="ar-hn"><b><span class="lgn">${esc(t.full||t.short||'')}</span><span class="shn">${esc(t.abbr||t.short||'')}</span></b><span>${esc(t.record||'')}${t.rank&&t.rank<=25?` · #${t.rank}`:''}</span></div><div class="ar-hsc${lose(t)?' lo':''}"><b class="mono">${g.state==='pre'?'':esc(t.score)}${fin&&g.away.score!==g.home.score&&!lose(t)?`<i class="ar-win" aria-label="winner">${cls==='a'?'◂':'▸'}</i>`:''}</b>${tos}${poss(t)}</div></div>`;
   let gl='';
@@ -428,7 +444,7 @@ function arHeader(x,sm){
       const m=og?/own goal by ([^,]+)/i.exec(e.txt):/\.\s+([^.(]+?)\s+\(/.exec(e.txt); const nm=m?m[1].trim():''; (sd==='a'?a:sd==='h'?h:[]).push(`${esc(nm)} ${esc(String(e.min||'').replace(/'$/,''))}'${og?' OG':''}`); }
     if(a.length||h.length) gl=`<div class="ar-gls"><span class="a">${a.join(' · ')}</span><i>⚽</i><span class="h">${h.join(' · ')}</span></div>`; }
   const tc={a:ledCol(A),h:ledCol(H)}, wm=t=>t.logo?`<i class="ar-wm" style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:'';
-  return `<section class="ar-hd tc" data-gk="${esc(arKey(x))}" style="--tca:${tc.a};--tch:${tc.h}"><span class="ar-wmw a">${wm(A)}</span><span class="ar-wmw h">${wm(H)}</span>${side(A,'a',to(si.awayTimeouts))}<div class="ar-hc"><b class="${g.state==='in'?'lv':''}">${esc(arStatusTxt(g))}</b>${arLS(g,x.lg)}${g.tv?`<span class="ar-tv">${esc(g.tv)}</span>`:''}</div>${side(H,'h',to(si.homeTimeouts))}${gl}</section>`;
+  return `<section class="ar-hd tc" data-gk="${esc(arKey(x))}" style="--tca:${tc.a};--tch:${tc.h}"><span class="ar-wmw a">${wm(A)}</span><span class="ar-wmw h">${wm(H)}</span>${side(A,'a',to(T&&T.a))}<div class="ar-hc"><b class="${g.state==='in'?'lv':''}">${esc(arStatusTxt(g))}</b>${arLS(g,x.lg)}${g.tv?`<span class="ar-tv">${esc(g.tv)}</span>`:''}</div>${side(H,'h',to(T&&T.h))}${gl}</section>`;
 }
 /* ---------- football field card ---------- */
 const AR_TURF2=(()=>{ const X=a=>(10+a)*10; let s='<svg class="ar-turf" viewBox="0 0 1200 460" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="460" class="t0"/>';
