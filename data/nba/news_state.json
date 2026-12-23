@@ -75,7 +75,6 @@
   "NO|Bennedict Mathurin": "Out",
   "NY|Miles McBride": "Out",
   "NY|Landry Shamet": "Out",
-  "NY|Jalen Brunson": "Day-To-Day",
   "NY|Mohamed Diawara": "Out",
   "NY|Jordan Clarkson": "Out",
   "OKC|Jaylin Williams": "Out",
@@ -92,7 +91,6 @@
   "ORL|Noah Penda": "Out",
   "ORL|Jonathan Isaac": "Out",
   "ORL|Izaiyah Nelson": "Out",
-  "PHI|Rayan Rupert": "Day-To-Day",
   "PHI|LeBron James": "Out",
   "PHI|Joel Embiid": "Out",
   "PHI|Ariel Hukporti": "Out",
@@ -250,6 +248,13 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798066157,
+ "triggers": [
+  {
+   "at": "16:49",
+   "why": [
+    "NY Jalen Brunson (37 mpg): Day-To-Day -> off the list"
+   ]
+  }
+ ]
 }
