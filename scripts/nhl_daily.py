@@ -14,7 +14,10 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as pd
+import math
 import nhl_model as M
+import next_models as NX
+LOG = []
 
 REPO, DATA = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 CT = ZoneInfo('America/Chicago'); NOW = datetime.now(CT); TODAY = NOW.date(); Y1 = TODAY - timedelta(days=1)
@@ -89,12 +92,20 @@ def conf(p):
     return 'Toss-up' if p < 55 else 'Lean' if p < 60 else 'Solid' if p < 65 else 'Strong'
 
 
-def price(R, g, rank):
+def price(R, g, rank, tired=frozenset()):
     nh, na = ESPN2NHL.get(g['home'], g['home']), ESPN2NHL.get(g['away'], g['away'])
     e = M.expected(R, nh, na)
     if not e:
         problems.append(f"no rating for {g['away']} @ {g['home']}"); return None
-    pr = M.probs(e[0], e[1], R['p']['ot_k'])
+    pr = M.probs(e[0], e[1], R['p']['ot_k']); p_old = pr['win']
+    # Dec 23 2026 (Kyle's OK): back-to-backs. The win chance moves about 6 points against a tired team (scripts/next_models.py nhl_win), and the
+    # expected goals shift to match it, so the puck line and projected score agree. Better in 12 of 13 seasons, 2015-27.
+    bh, ba = g['home'] in tired, g['away'] in tired; target = NX.nhl_win(p_old, bh, ba); lo, hi = -0.6, 0.6
+    for _ in range(30):
+        s = (lo + hi) / 2
+        if M.probs(e[0] * math.exp(s), e[1] * math.exp(-s), R['p']['ot_k'])['win'] < target: lo = s
+        else: hi = s
+    e = (e[0] * math.exp(s), e[1] * math.exp(-s)); pr = M.probs(e[0], e[1], R['p']['ot_k'])
     ph = pr['win']; home_pick = ph >= 0.5
     pick = g['home'] if home_pick else g['away']; win = round(100 * (ph if home_pick else 1 - ph))
     nv = novig(g['hml'], g['aml'])
@@ -107,8 +118,11 @@ def price(R, g, rank):
     over = M.p_over(pr['grid'], g['total']) if g['total'] else None
     best = vegas is not None and vegas >= 60 and win >= 60
     why = [f"power #{rank.get(nh, '?')} vs #{rank.get(na, '?')}", f'model goals {e[1]:.1f}–{e[0]:.1f}', 'home ice' if home_pick else 'road team']
+    if bh != ba:
+        why.append(f"{g['home'] if bh else g['away']} on a back-to-back")
     if vegas is not None and vegas < 50:
         why.append(f"Vegas favors {g['home'] if pick == g['away'] else g['away']} — lower confidence")
+    LOG.append(dict(id=g['id'], date=str(g['start'].date()), away=g['away'], home=g['home'], new=round(pr['win'], 4), old=round(p_old, 4), line='' if nv is None else round(nv, 4)))
     return {'Game ID': g['id'], 'Date': str(g['start'].date()), 'Start (CT)': g['start'].strftime('%-I:%M %p'), 'Away': g['away'], 'Home': g['home'],
             'Proj Away': round(e[1], 2), 'Proj Home': round(e[0], 2), 'Probable Winner': pick, 'Win %': win, 'Confidence': conf(win),
             'Away ML': '' if g['aml'] is None else int(g['aml']), 'Home ML': '' if g['hml'] is None else int(g['hml']),
@@ -248,8 +262,10 @@ def main():
         R = M.fit(G, pd.Timestamp(TODAY), dict(P))
         log(f"ratings: {'goals + expected goals' if R.get('X') is not None else 'goals + shots (no xG)'}")
         pw = M.power(R); rank = {t: i + 1 for i, (t, _) in enumerate(sorted(pw.items(), key=lambda x: -x[1]))}
+        tired = {t for g in games_from(get(f'{SB}?dates={Y1:%Y%m%d}')) if g['season_type'] in (2, 3) and g['state'] == 'post' for t in (g['home'], g['away'])}
+        log('on a back-to-back:', ', '.join(sorted(tired & {t for g in today for t in (g['home'], g['away'])})) or 'nobody')
         for g in todo:
-            row = price(R, g, rank)
+            row = price(R, g, rank, tired)
             if row:
                 have[g['id']] = row
         rows = sorted(have.values(), key=lambda r: (r['Date'], pd.Timestamp(f"{r['Date']} {r['Start (CT)']}")))
@@ -257,6 +273,7 @@ def main():
             if not (4.0 <= float(r['Model Total']) <= 8.5):
                 problems.append(f"model total looks wrong: {r['Away']}@{r['Home']} {r['Model Total']}")
         write_csv(pf, rows, COLS)
+        NX.log_games(REPO, 'nhl', LOG, NOW)
         json.dump({'asof': str(TODAY), 'through': str(last), 'teams': {t: {'rank': rank[t], 'net': round(v, 2)} for t, v in pw.items()}},
                   open(os.path.join(OUT, 'power.json'), 'w'), indent=0)
         best = [r for r in rows if r['Best Pick']]

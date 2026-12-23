@@ -50,6 +50,7 @@ jobs:
       - name: Run model, double-check, grade
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
         run: |
           flag=""; [ "${{ inputs.mode }}" = "shadow" ] && flag="--shadow"
           run="${{ inputs.run }}"; [ "$run" = "eve" ] && flag="$flag --eve"; [ "$run" = "day" ] && flag="$flag --day"
@@ -59,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/cbb
+          git add data/cbb data/watch
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "College hoops model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

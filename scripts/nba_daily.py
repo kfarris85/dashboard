@@ -769,12 +769,13 @@ def main():
         notes.append(f'official injury report skipped ({e})')
 
     run(sys.executable, '-I', os.path.join(sd, 'build_data.py'), os.path.join(HOOPR, 'nba'), data, 2016, SEASON)
+    os.environ['NBA_LINES'] = os.path.join(REPO, 'data', 'watch')   # Dec 23 2026: turns on the upgraded model inside predict.py
     args = [sys.executable, '-I', os.path.join(sd, 'predict.py'), sd, data, os.path.join(data, 'upcoming.csv'),
             os.path.join(data, 'injuries_raw.json'), out, str(TODAY)] + ([off_csv] if off_csv else [])
     run(*args)
-    if not SHADOW and RUN != 'late' and os.environ.get('RUNNER_TEMP'):   # Dec 23 2026: the next workflow step runs the upgraded model on the same inputs
-        json.dump(dict(scripts=sd, data=data, upcoming=os.path.join(data, 'upcoming.csv'), injuries=os.path.join(data, 'injuries_raw.json'), official=off_csv, asof=str(TODAY), run=RUN),
-                  open(os.path.join(os.environ['RUNNER_TEMP'], 'nba_next.json'), 'w'))
+    upgraded = json.load(open(os.path.join(out, 'model_info.json'))).get('model') == 'upgraded'
+    if not upgraded:
+        problems.append('The upgraded NBA model could not run, so these picks use the OLD model (see WARNING in the log)')
 
     import pandas as pd
     pk = pd.read_csv(os.path.join(out, 'picks.csv'), dtype={'game_id': str})
@@ -845,6 +846,10 @@ def main():
     cols = list(sheet[0].keys())
     tag = f'{TODAY}{SUFFIX.replace(" ", "_")}'
     write_csv(os.path.join(OUT, 'picks', f'{tag}.csv'), sheet, cols)
+    if upgraded:      # new model beside the old one, graded by the Watch List
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import next_models as NX
+        ids = {str(s['Game ID']) for s in sheet}
+        NX.log_games(REPO, 'nba', [dict(id=r.game_id, date=r.date, away=r.away, home=r.home, new=r.margin, old=r.margin_old, line=-r.spread) for r in pk.itertuples() if r.game_id in ids and pd.notna(r.spread)], NOW)
     pw = list(csv.DictReader(open(os.path.join(out, 'power.csv'))))
     write_csv(os.path.join(OUT, 'power', f'{tag}.csv'), pw, list(pw[0].keys()))
     captured = datetime.fromtimestamp(os.path.getmtime(os.path.join(data, 'sb_today.json')), CT).strftime('%Y-%m-%d %H:%M')

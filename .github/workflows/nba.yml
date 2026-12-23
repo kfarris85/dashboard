@@ -67,10 +67,6 @@ jobs:
           run="${{ inputs.run }}"; rflag=""; [ -n "$run" ] && [ "$run" != "auto" ] && rflag="--run $run"
           fflag=""; [ "${{ inputs.force }}" = "true" ] && fflag="--force"
           python3 -I scripts/nba_daily.py . "$RUNNER_TEMP/hoopr" $flag $rflag $fflag
-      - name: Upgraded model, side by side (no picks)
-        continue-on-error: true
-        timeout-minutes: 12
-        run: if [ -f "$RUNNER_TEMP/nba_next.json" ]; then python3 scripts/nba_next.py . "$RUNNER_TEMP/nba_next.json"; fi
       - name: Commit and push
         if: always() && (inputs.mode || env.MODE) == 'live'
         run: |

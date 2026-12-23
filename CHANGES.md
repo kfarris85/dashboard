@@ -1,3 +1,11 @@
+# College hoops, NBA and NHL switched to the upgraded models (Dec 23, 2026)
+
+- Kyle OK'd it. Picks, win %, spread picks and power ratings now come from the upgraded versions. Formats and page layouts are unchanged; picks already posted were not touched.
+- **College hoops:** cbb_daily.py builds the ratings (next_models.cbb_net) and hands them to predict.py in Drive. **NBA:** the upgrade is inside predict.py in Drive, turned on by NBA_LINES. **NHL:** nhl_daily.py adjusts for back-to-backs, and the projected goals and puck line move with it. The "Why" line names the new reasons.
+- If an upgrade can't run, the old model fills in and the phone gets an alert.
+- data/watch/next_<league>.csv now holds new (live) against old for every lined game. scripts/nba_next.py removed.
+- The night-before college hoops test (locked Dec 12) keeps the old model. BUILD 2026-12-23-lv1.
+
 # Upgraded NBA, college hoops, NHL and soccer models, side by side (Dec 23, 2026)
 
 - Four more sports tested the way CFB was. All four have an upgraded version that beat the live one on unseen seasons; MLB had nothing. Results in PLAYBOOK.md Section 9. Live picks are unchanged.

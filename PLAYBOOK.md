@@ -235,7 +235,7 @@ The cost of the strict bar is speed: with a true 55% edge it would turn on only 
 
 Every model was rebuilt first and matched its saved backtest (NBA 68.0% winners, 10.69 miss; college hoops 74.5% / 74.4%; MLB 57.3%). Tuned on earlier seasons, checked on later ones. Closing lines for 2014-2027 are on the repo branch research-lines.
 
-| Sport | Unseen seasons | Live model | Upgraded | Vegas | What changed |
+| Sport | Unseen seasons | Old model | Upgraded | Vegas | What changed |
 | --- | --- | --- | --- | --- | --- |
 | College hoops | 2021-22 to now, 29,210 games | 9.25 pts | **9.01** | 8.87 | Ratings from 70% closing line + 30% score; 3-point luck pulled 30% to average; last season counts more (85%, was 60%) |
 | NBA | 2022-23 to 2025-26, 4,923 games | 10.69 pts | **10.57** | 10.41 | Player and team values read from past closing lines |
@@ -250,8 +250,10 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 - **None of these beats the closing line.** College hoops first looked like 54% on 3+ pt gaps (5,101 games). Part of that was bad data: 1-5% of games a season had a spread that contradicted the moneyline. On clean, non-neutral games it was 1,791-1,615 (52.6%), about break-even. NBA: 48.5%.
 - Tested and rejected: NBA rest days beyond back-to-backs, season phase, longer form memory; NHL past-line ratings (helped 2015-22, hurt since), starting goalies (tiny gain), rest beyond back-to-backs; hoops pace-adjusted margin, blowout cap, recency; MLB market ratings for teams and starting pitchers.
 - UFC was not retested: its win % already starts from the closing line. Golf was not tested.
-- They run beside the live models (scripts/next_models.py, scripts/nba_next.py) and are graded on the Best bets page. No picks, no stars.
-- **To switch one:** Kyle's call. NHL's change is the simplest.
+- **Live since Dec 23, 2026 (Kyle's OK): college hoops, NBA and NHL.** Soccer still runs beside the live model; it has to prove itself first. The Best bets page grades every game, new against old.
+- Win % settings were re-checked and stay: college hoops 10.7, NBA 12.1. The NBA 2-to-4-point line blend still helps (10.57 to 10.54), so it stays.
+- The night-before college hoops test (locked Dec 12) stays on the old model until it finishes; so does the NBA Morning Line Log task. Every other pick record from here on mixes picks made by both models.
+- **To undo one:** college hoops or NBA, put the older predict.py and MANIFEST.sha256 back as the newest files in that Drive scripts folder. NHL, have nhl_win() in scripts/next_models.py return p.
 
 ## Sources
 

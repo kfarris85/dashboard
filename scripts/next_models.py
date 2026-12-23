@@ -1,10 +1,11 @@
-"""Upgraded college hoops, NHL and soccer models, run beside the live ones (Dec 23 2026, Kyle). No picks, no stars. watch.py calls run().
-NBA has its own file (nba_next.py) because it needs tonight's lineups. Research, all walk-forward: PLAYBOOK.md Section 9.
+"""Upgraded models (Dec 23 2026, Kyle). Research, all walk-forward: PLAYBOOK.md Section 9.
+College hoops, NBA and NHL are LIVE: cbb_daily.py uses cbb_net(), nhl_daily.py uses nhl_win(), and the NBA one is inside predict.py in Drive.
+Soccer runs beside the live model, with no picks and no stars. watch.py calls run(), which grades every game new against old.
 
 cbb     team ratings from 70% closing line + 30% score, plus a score rating with 3-point luck taken out (30% of the way to the league rate)
 nhl     the live win %, moved for teams on the second night of a back-to-back
 soccer  the live win % combined with team ratings from past closing odds (45-day half-life)
-Each game is logged once, before it starts, to data/watch/next_<league>.csv and graded with the live model's number beside it."""
+Each game is logged before it starts to data/watch/next_<league>.csv and graded with the live model's number beside it."""
 import csv, datetime as dt, glob, importlib.util, io, json, math, os, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
@@ -12,9 +13,9 @@ CT = ZoneInfo('America/Chicago')
 HB = 'https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb/{0}/parquet/{1}_{2}.parquet'
 COLS = ['id', 'date', 'away', 'home', 'logged', 'new', 'old', 'line', 'result', 'new_miss', 'old_miss', 'line_miss']
 # past = the unseen seasons of the backtest: new, old, Vegas
-INFO = {'cbb': dict(name='College hoops', unit='pts', past=[9.01, 9.25, 8.87], games=29210, span='2021–22 to now'),
-        'nba': dict(name='NBA', unit='pts', past=[10.57, 10.69, 10.41], games=4923, span='2022–23 to 2025–26'),
-        'nhl': dict(name='NHL', unit='ll', past=[.6688, .6715, .6647], games=3231, span='2024–25 to now'),
+INFO = {'cbb': dict(live=1, name='College hoops', unit='pts', past=[9.01, 9.25, 8.87], games=29210, span='2021–22 to now'),
+        'nba': dict(live=1, name='NBA', unit='pts', past=[10.57, 10.69, 10.41], games=4923, span='2022–23 to 2025–26'),
+        'nhl': dict(live=1, name='NHL', unit='ll', past=[.6688, .6715, .6647], games=3231, span='2024–25 to now'),
         'epl': dict(name='Premier League', unit='ll', past=[.9733, .9841, .9616], games=2060, span='2021–22 to now'),
         'mls': dict(name='MLS', unit='ll', past=[1.0404, 1.0475, 1.0245], games=3082, span='2021 to 2026')}
 
@@ -79,15 +80,6 @@ def cbb_targets(g, lines, lg3):
     g['lm'] = np.where(g.line.notna(), .7 * g.line + .3 * g.sc, g.sc); return g
 
 
-def cbb_predict(st, g, want, asof):
-    d = g[g.done & (g.date < asof)]; L = cbb_ratings(d, 'lm', st['lm'], 30, .8, .85, .05, asof); S = cbb_ratings(d, 'sc', st['sc'], 1000, 5., .85, .5, asof); c = st['coef']
-    out = {}
-    for r in want.itertuples():
-        hc = 0. if r.neutral else 3.6; f = lambda R: R.get(r.home_id, -38.) - R.get(r.away_id, -38.) + hc
-        out[r.id] = round(float(c[0] * f(L) + c[1] * f(S) + c[2] * (not r.neutral)), 1)
-    return out
-
-
 def cbbd(a, b, season):
     k = os.environ['CFBD_API_KEY']; u = f'https://api.collegebasketballdata.com/lines?season={season}&startDateRange={a}T00:00:00Z&endDateRange={b}T12:00:00Z'
     return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'Authorization': 'Bearer ' + k, 'Accept': 'application/json'}), timeout=90))
@@ -130,63 +122,59 @@ def line_for(have, r):
     return None, 0
 
 
-def cbb(repo, W, now, rows):
-    if now.month not in (11, 12, 1, 2, 3, 4):
-        return
-    season = now.year + 1 if now.month >= 8 else now.year; st = json.load(open(os.path.join(W, 'cbb_next_state.json')))
+def cbb_net(repo, now, asof=None):
+    """Upgraded rating per team (points better than average, ESPN id) for scripts/cbb_daily.py. Refreshes data/watch/cbb_lines.csv."""
+    W = os.path.join(repo, 'data', 'watch'); season = now.year + 1 if now.month >= 8 else now.year; SF = os.path.join(W, 'cbb_next_state.json'); st = json.load(open(SF)); LC = ['key', 'date', 'home_id', 'away_id', 'line', 'bad']
     if st['season'] < season - 1:       # new season: roll last season's ratings forward once
         y = st['season'] + 1; g = cbb_games(y); have = {r['key']: r for r in read(os.path.join(W, 'cbb_lines.csv'))}; z = {r.id: line_for(have, r) for r in g.itertuples()}
-        g = cbb_targets(g, {i: v for i, (v, b) in z.items() if v is not None and not b}, st['lg3']); d = g[g.done]; asof = d.date.max(); n = pd.concat([d.home_id, d.away_id]).value_counts()
+        g = cbb_targets(g, {i: v for i, (v, b) in z.items() if v is not None and not b}, st['lg3']); d = g[g.done]; end = d.date.max(); n = pd.concat([d.home_id, d.away_id]).value_counts(); new = {}
         for k, a in (('lm', (30, .8, .85, .05)), ('sc', (1000, 5., .85, .5))):
-            R = cbb_ratings(d, k, st[k], *a, asof); st['_' + k] = {t: round(float(v), 3) for t, v in R.items() if n.get(t, 0) >= 10}
-        st['lm'], st['sc'] = st.pop('_lm'), st.pop('_sc'); st['season'] = y; json.dump(st, open(os.path.join(W, 'cbb_next_state.json'), 'w'), separators=(',', ':')); write(os.path.join(W, 'cbb_lines.csv'), [], ['key', 'date', 'home_id', 'away_id', 'line', 'bad'])
+            new[k] = {t: round(float(v), 3) for t, v in cbb_ratings(d, k, st[k], *a, end).items() if n.get(t, 0) >= 10}
+        st.update(new, season=y); json.dump(st, open(SF, 'w'), separators=(',', ':')); write(os.path.join(W, 'cbb_lines.csv'), [], LC)
     have, live = cbb_lines(W, now, season); g = cbb_games(season)
     for i, r in zip(g.index, g.itertuples()):      # last night's finals, when the box-score feed is a day behind
         q = None if r.done else live.get(f'{r.date.date()}_{r.home_id}_{r.away_id}')
         if q and sum(q) > 0:
             g.loc[i, ['hs', 'as_']] = q; g.loc[i, 'done'] = True
-    z = {r.id: line_for(have, r) for r in g.itertuples()}
-    g = cbb_targets(g, {i: v for i, (v, b) in z.items() if v is not None and not b}, st['lg3']); today = pd.Timestamp(now.date())
-    want = g[~g.done & (g.date == today) & (g.start > pd.Timestamp(now)) & ~g.id.isin(rows)]; P = cbb_predict(st, g, want, today)
-    for r in want.itertuples():
-        v, b = z[r.id]
-        if v is not None and not b:     # games with a line only: the rest are mostly mismatches against small schools
-            rows[r.id] = dict(id=r.id, date=r.date.date().isoformat(), away=r.away, home=r.home, logged=now.strftime('%Y-%m-%d %H:%M'), new=P[r.id], line=v)
-    old = {}
-    for d in {r['date'] for r in rows.values() if not r.get('result')}:
-        for q in read(os.path.join(repo, 'data', 'cbb', 'picks', d + '.csv')):
-            if num(q.get('Proj Home')) is not None:
-                old[q['Game ID']] = round(num(q['Proj Home']) - num(q['Proj Away']), 1)
-    F = g.set_index('id')
-    for i, r in rows.items():
-        if r.get('result') or i not in F.index:
-            continue
-        r['old'] = old.get(i, r.get('old') or ''); r['line'] = z[i][0] if z[i][0] is not None else r['line']
-        if F.at[i, 'done']:
-            r['result'] = F.at[i, 'margin']
+    z = {r.id: line_for(have, r) for r in g.itertuples()}; g = cbb_targets(g, {i: v for i, (v, b) in z.items() if v is not None and not b}, st['lg3'])
+    t = pd.Timestamp(asof or now.date()); d = g[g.done & (g.date < t)]; share = d.line.notna().mean() if len(d) else 1
+    if len(d) > 300 and share < .5:
+        raise RuntimeError(f'closing lines found for only {share:.0%} of this season\'s games')
+    L = cbb_ratings(d, 'lm', st['lm'], 30, .8, .85, .05, t); S = cbb_ratings(d, 'sc', st['sc'], 1000, 5., .85, .5, t); c = st['coef']
+    return {k: round(float(c[0] * L[k] + c[1] * S[k]), 3) for k in L if k in S}, len(d), int(d.line.notna().sum())
+
+
+def log_games(repo, lg, rows, now):
+    """rows: dicts id, date, away, home, new, old, line. The last version logged before the game starts is the one graded."""
+    f = os.path.join(repo, 'data', 'watch', f'next_{lg}.csv'); have = {r['id']: r for r in read(f)}
+    for r in rows:
+        if not have.get(str(r['id']), {}).get('result'):
+            have[str(r['id'])] = dict(r, id=str(r['id']), logged=now.strftime('%Y-%m-%d %H:%M'), result='')
+    write(f, sorted(have.values(), key=lambda r: (r['date'], str(r['id']))), COLS)
+
+
+def published(lg):
+    """Grade from data/<lg>/results/<date>.csv: 'AWAY 81–HOME 74'."""
+    def go(repo, W, now, rows):
+        import re
+        for d in {r['date'] for r in rows.values() if not r.get('result')}:
+            for q in read(os.path.join(repo, 'data', lg, 'results', d + '.csv')):
+                r = rows.get(q['Game ID']); m = re.match(r'^\S+ (\d+)[–-]\S+ (\d+)$', q.get('Final', '').strip())
+                if r and m:
+                    a, h = int(m.group(1)), int(m.group(2)); r['result'] = (h - a) if INFO[lg]['unit'] == 'pts' else ('H' if h > a else 'A')
+            if lg == 'cbb':       # Dec 23 2026, the day before the switch: the old model's number is in that day's picks file
+                for q in read(os.path.join(repo, 'data', lg, 'picks', d + '.csv')):
+                    r = rows.get(q['Game ID'])
+                    if r and r.get('old') in ('', None) and num(q.get('Proj Home')) is not None:
+                        r['old'] = round(num(q['Proj Home']) - num(q['Proj Away']), 1)
+    return go
 
 
 # ---------------------------------------------------------------- NHL
-def nhl(repo, W, now, rows):
-    if now.month in (7, 8):
-        return
-    base = os.path.join(repo, 'data', 'nhl', 'picks')
-    for k in (0, 1, 2, 3):
-        d = now.date() - dt.timedelta(k); P = read(os.path.join(base, d.isoformat() + '.csv'))
-        y = {t for r in read(os.path.join(base, (d - dt.timedelta(1)).isoformat() + '.csv')) for t in (r['Home'], r['Away'])}
-        for r in P:
-            i = r['Game ID']; w = num(r['Win %'])
-            if w is None or (k and i not in rows):
-                continue
-            p = w / 100 if r['Probable Winner'] == r['Home'] else 1 - w / 100
-            t = dt.datetime.combine(d, dt.datetime.strptime(r['Start (CT)'], '%I:%M %p').time(), CT) if r.get('Start (CT)') else None
-            if k == 0 and i not in rows and t and t > now:
-                b = (r['Away'] in y) - (r['Home'] in y); q = min(.99, max(.01, p)); x = 1.1063 * math.log(q / (1 - q)) + .2744 * b - .0662
-                v = novig(r['Home ML'], r['Away ML']); rows[i] = dict(id=i, date=d.isoformat(), away=r['Away'], home=r['Home'], logged=now.strftime('%Y-%m-%d %H:%M'), new=round(1 / (1 + math.exp(-x)), 4), old=round(p, 4), line=round(v, 4) if v else '')
-    for d in {r['date'] for r in rows.values() if not r.get('result')}:
-        for q in read(os.path.join(repo, 'data', 'nhl', 'results', d + '.csv')):
-            if q['Game ID'] in rows and q.get('Result') in ('✓', '✗'):
-                rows[q['Game ID']]['result'] = 'H' if (q['Pick'] == q['Home']) == (q['Result'] == '✓') else 'A'
+def nhl_win(p, home_tired, away_tired):
+    """Home win chance after the back-to-back adjustment (fitted on 2012-26)."""
+    q = min(.99, max(.01, p)); x = 1.1063 * math.log(q / (1 - q)) + .2744 * (bool(away_tired) - bool(home_tired)) - .0662
+    return 1 / (1 + math.exp(-x))
 
 
 # ---------------------------------------------------------------- soccer
@@ -261,13 +249,13 @@ def summary(W):
     for lg, I in INFO.items():
         x = [r for r in read(os.path.join(W, f'next_{lg}.csv')) if r['new_miss'] and r['old_miss'] and r['line_miss']]
         a = lambda k: round(sum(float(r[k]) for r in x) / len(x), 2 if I['unit'] == 'pts' else 4) if x else None
-        out.append(dict(id=lg, name=I['name'], unit=I['unit'], past=I['past'], past_n=I['games'], span=I['span'], n=len(x), now=[a('new_miss'), a('old_miss'), a('line_miss')]))
+        out.append(dict(id=lg, live=I.get('live', 0), name=I['name'], unit=I['unit'], past=I['past'], past_n=I['games'], span=I['span'], n=len(x), now=[a('new_miss'), a('old_miss'), a('line_miss')]))
     return out
 
 
 def run(repo, W, now, problems):
     import traceback
-    for lg, fn in (('cbb', cbb), ('nhl', nhl), ('epl', soccer('epl')), ('mls', soccer('mls'))):
+    for lg, fn in (('cbb', published('cbb')), ('nba', published('nba')), ('nhl', published('nhl')), ('epl', soccer('epl')), ('mls', soccer('mls'))):
         f = os.path.join(W, f'next_{lg}.csv'); rows = {r['id']: r for r in read(f)}; n = len(rows)
         try:
             fn(repo, W, now, rows)

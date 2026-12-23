@@ -195,7 +195,7 @@ def scoreboard(d):
     return j, p
 
 
-def model_run(sbt, pt, p1, p2, day=None):
+def model_run(sbt, pt, p1, p2, day=None, upgraded=True):
     pre = [e for e in sbt.get('events', []) if ((e.get('status') or {}).get('type') or {}).get('state') == 'pre']
     sc = os.path.join(TMP, 'scripts'); os.makedirs(sc)
     files = ls(SCRIPTS)
@@ -216,8 +216,19 @@ def model_run(sbt, pt, p1, p2, day=None):
         fetch_file(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb/schedules/parquet/mbb_schedule_{y}.parquet',
                    os.path.join(data, f'mbb_schedule_{y}.parquet'))
     out = os.path.join(TMP, 'out')
+    env = {k: v for k, v in os.environ.items() if k != 'CBB_NET'}
+    if upgraded:      # Dec 23 2026: upgraded ratings (scripts/next_models.py). If they can't be built the old model runs and the phone gets a warning.
+        try:
+            import next_models as NX
+            net, n, nl = NX.cbb_net(REPO, NOW, day)
+            if len(net) < 340:
+                raise RuntimeError(f'only {len(net)} teams rated')
+            env['CBB_NET'] = os.path.join(TMP, 'cbb_net.json'); json.dump(net, open(env['CBB_NET'], 'w'))
+            log(f'upgraded ratings: {len(net)} teams from {n} games, {nl} with a closing line')
+        except Exception as e:
+            warnings.append(f'Upgraded ratings unavailable, so today\'s picks use the OLD model: {e}')
     r = subprocess.run([sys.executable, '-I', os.path.join(sc, 'predict.py'), data, os.path.join(sc, 'params.json'), (day or TODAY).isoformat(),
-                        pt, out, p1, p2], capture_output=True, text=True)
+                        pt, out, p1, p2], capture_output=True, text=True, env=env)
     log(r.stdout[-800:])
     if r.returncode:
         raise RuntimeError('predict.py failed: ' + r.stderr[-500:])
@@ -619,7 +630,7 @@ def eve():
     sbt, pt = scoreboard(D)
     _, p1 = scoreboard(TODAY)
     _, p2 = scoreboard(Y1)
-    res = model_run(sbt, pt, p1, p2, day=D)
+    res = model_run(sbt, pt, p1, p2, day=D, upgraded=False)   # the test locked Dec 12 2026 stays on the model it started with
     if not res:
         return log(f'no games on {D}')
     picks = res[0]
@@ -700,6 +711,11 @@ def main():
         cols = list(picks[0].keys()) if picks else []
         write_csv(os.path.join(OUT, 'picks', f'{TODAY}.csv'), picks, cols)
         write_csv(os.path.join(OUT, 'power', f'{TODAY}.csv'), power, list(power[0].keys()))
+        if not any('OLD model' in w for w in warnings):
+            import next_models as NX
+            om = json.load(open(os.path.join(out, 'old_margins.json')))
+            NX.log_games(REPO, 'cbb', [dict(id=p['Game ID'], date=p['Date'], away=p['Away'], home=p['Home'], new=round(float(p['Proj Home']) - float(p['Proj Away']), 1), old=om.get(p['Game ID'], ''),
+                                            line=-float(p['Home Spread'])) for p in picks if num(p['Home Spread']) is not None], NOW)
         write_csv(os.path.join(OUT, 'clv', f'picks_{TODAY}.csv'), clv_rows(picks, captured), CLV_COLS)
         # Dec 12 2026: the phone alert follows the dashboard's ★ — a model-vs-line gap that has beaten the spread at the
         # pick-time number (rule in data/model_eval.json) — not the model's old high-confidence ★ (still in the CSV).
