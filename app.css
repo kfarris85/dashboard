@@ -1776,24 +1776,45 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 button.hx-end{cursor:pointer;color:var(--accent)}
 .hx-note{font-size:12px;color:var(--muted);margin:0 0 6px}
 .hx-ft{margin-top:10px;text-align:right}
-.yc .nx-sh .yc-rec{grid-column:2;grid-row:1;font:700 12px/1.2 var(--f-mono);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-.yc-r{padding:12px 0;border-top:1px solid var(--line)}
-.yc .nx-sh+.yc-r{border-top:0;padding-top:6px}
-.yc-m{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:7px}
-.yc-b{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
-.yc-b button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 14px/1.1 var(--f-body);cursor:pointer;min-width:0;text-align:left}
-.yc-b button:last-child{flex-direction:row-reverse;text-align:right}
-.yc-b button img{flex:none;width:24px;height:24px;object-fit:contain}
-.yc-b button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.yc-b button em{font:600 10px/1 var(--f-mono);color:var(--muted);font-style:normal}
-.yc-b button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-.yc-b button:disabled{cursor:default}
-.yc-b button:disabled:not([aria-pressed="true"]){opacity:.55}
-.yc-b .at{color:var(--muted);font-size:12px}
-.yc-x{margin-top:8px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
-.yc-x b{color:var(--ink)}
-.yc-x .yc-ok,.yc-x b.yc-ok{color:var(--good)}
-.yc-x .yc-no,.yc-x b.yc-no{color:var(--bad)}
+/* Dec 22 2026: Home's My teams, Last night and Who to root for */
+.mt-r{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.mt .nx-sh+.mt-r,.rt .nx-sh+.rt-r{border-top:0}
+.mt-o{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mt-o img,.mt-nl{flex:none;width:34px;height:34px;object-fit:contain}
+.mt-m{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.mt-n{display:flex;align-items:baseline;gap:7px;color:var(--ink)}
+.mt-n b{font-size:16px}
+.mt-n em{font:600 12px/1 var(--f-mono);font-style:normal;color:var(--muted)}
+.mt-g{color:var(--ink)}
+.mt-t{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13px;font-weight:700}
+.mt-sp{width:72px;height:26px}
+.mt-sp polyline{fill:none;stroke:var(--muted);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mt-sp.up polyline{stroke:var(--good)}.mt-sp.dn polyline{stroke:var(--bad)}
+.mt-x{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--bad);font-size:15px;cursor:pointer}
+.mt-add{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.mt-add select{min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 14px/1 var(--f-body);padding:0 8px}
+.mt-add select:last-child{flex:1}
+.nx-cols>.ln{grid-column:1/-1}
+.ln-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:8px}
+.ln-r{display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ln-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;color:var(--accent)}
+.ln-t{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:6px;font-size:13px}
+.ln-t img,.ln-t i{width:18px;height:18px;object-fit:contain}
+.ln-t>b{font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.ln-t em{font:600 10px/1 var(--f-mono);font-style:normal;color:var(--muted)}
+.ln-t .mono{font-weight:700}
+.ln-t.lo{color:var(--muted)}
+.ln-w{font-size:12px;line-height:1.3;color:var(--muted);margin-top:auto}
+.rt-r{display:flex;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rt-r>img{flex:none;width:34px;height:34px;object-fit:contain}
+.rt-m{min-width:0;flex:1;font-size:13px}
+.rt-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px}
+.rt-t>b{font-size:16px}
+.rt-t>span{color:var(--muted);font-size:12.5px}
+.rt ul{list-style:none;margin:5px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;line-height:1.35}
+.rt li span{color:var(--muted)}
+.rt .nx-btn{width:100%;justify-content:center;text-align:center;margin:4px 0 10px}
+.rt .hx-note{margin:8px 0 0}
 
 /* Dec 22 2026: War Room inside the dashboard */
 .wr-wrap{margin:-4px -16px -40px}
