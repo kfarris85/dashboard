@@ -2,7 +2,8 @@
 
 - Kyle asked for a no-star tracker of two ideas. New workflow **Watch List** (scripts/watch.py, 9:10 AM and 4:10 PM CT) writes data/watch/ only, and Best bets shows a "Being tested (no stars)" panel. No stars, no phone alerts, no change to any pick.
 - **scripts/nfl_next.py**: an upgraded NFL model that runs next to the live one (10-game memory, steadier QB rating, success rate, special teams, power rating from past closing lines). 2020-26 backtest: 10.02 pts average miss vs 10.14 for the live settings, 9.71 for Vegas. The live NFL model (Drive scripts) is unchanged.
-- NBA ticket % comes from Action Network's public feed (undocumented, like ESPN's; the run fails loudly if it goes away). Run the workflow with "backfill" to load past days. BUILD 2026-12-23-wl2.
+- Fix: Best bets opened straight from a link or the ★ page (without Home first) stayed on "Loading".
+- NBA ticket % comes from Action Network's public feed (undocumented, like ESPN's; the run fails loudly if it goes away). Run the workflow with "backfill" to load past days. BUILD 2026-12-23-wl3.
 
 # ★ needs proof (Dec 23, 2026)
 

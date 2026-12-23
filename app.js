@@ -3573,6 +3573,7 @@ async function loadHome(force){
   if(news.length) Promise.all(news).then(()=>{ if(tok===S.token&&S.league==='home'&&S.home.t) renderHome(); });
   await Promise.all(jobs); S.homeFlight=false; S.home.t=Date.now(); S.last=new Date();
   if(tok===S.token&&S.league==='home') renderHome();
+  else if(S.league==='stars'&&S.stMode==='opp') renderOpp();   // Dec 23 2026: opened straight to Best bets, it stayed on "Loading"
   clearTimeout(S.homeTimer); const live=Object.values(S.home.ev).some(a=>a.some(g=>g.state==='in'));
   S.homeTimer=setTimeout(()=>{ if(S.league==='home'&&!document.hidden) loadHome(true); },live?45000:300000);
 }
