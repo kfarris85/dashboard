@@ -36,8 +36,6 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
-  "HOU|Marcus Smart": "Day-To-Day",
-  "HOU|Tari Eason": "Day-To-Day",
   "HOU|Jabari Smith Jr.": "Out",
   "IND|Kelly Oubre Jr.": "Day-To-Day",
   "IND|T.J. McConnell": "Day-To-Day",
@@ -118,7 +116,7 @@
   "TOR|Kawhi Leonard": "Out",
   "UTAH|Josh Green": "Out",
   "UTAH|Darryn Peterson": "Out",
-  "WSH|Anthony Davis": "Day-To-Day",
+  "WSH|Anthony Davis": "Out",
   "WSH|Tristan Vukcevic": "Out",
   "WSH|Justin Champagnie": "Out",
   "WSH|Jamir Watkins": "Out"
@@ -248,12 +246,20 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27"
  },
- "last_trigger": 1798066157,
+ "last_trigger": 1798067956,
  "triggers": [
   {
    "at": "16:49",
    "why": [
     "NY Jalen Brunson (37 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "17:19",
+   "why": [
+    "HOU Marcus Smart (24 mpg): Day-To-Day -> off the list",
+    "HOU Tari Eason (24 mpg): Day-To-Day -> off the list",
+    "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
    ]
   }
  ]
