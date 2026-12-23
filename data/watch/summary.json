@@ -1,5 +1,97 @@
 {
- "updated": "2026-12-23T06:53-06:00",
+ "models": [
+  {
+   "id": "cbb",
+   "name": "College hoops",
+   "unit": "pts",
+   "past": [
+    9.01,
+    9.25,
+    8.87
+   ],
+   "past_n": 29210,
+   "span": "2021–22 to now",
+   "n": 0,
+   "now": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "nba",
+   "name": "NBA",
+   "unit": "pts",
+   "past": [
+    10.57,
+    10.69,
+    10.41
+   ],
+   "past_n": 4923,
+   "span": "2022–23 to 2025–26",
+   "n": 0,
+   "now": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "nhl",
+   "name": "NHL",
+   "unit": "ll",
+   "past": [
+    0.6688,
+    0.6715,
+    0.6647
+   ],
+   "past_n": 3231,
+   "span": "2024–25 to now",
+   "n": 0,
+   "now": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "epl",
+   "name": "Premier League",
+   "unit": "ll",
+   "past": [
+    0.9733,
+    0.9841,
+    0.9616
+   ],
+   "past_n": 2060,
+   "span": "2021–22 to now",
+   "n": 0,
+   "now": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "mls",
+   "name": "MLS",
+   "unit": "ll",
+   "past": [
+    1.0404,
+    1.0475,
+    1.0245
+   ],
+   "past_n": 3082,
+   "span": "2021 to 2026",
+   "n": 0,
+   "now": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "updated": "2026-12-23T07:39-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
