@@ -51,8 +51,11 @@ function arSel(){
 async function loadArena(force){
   if(S.ar.flight&&!force) return; S.ar.flight=true; clearTimeout(S.ar.timer);
   const sel0=arSel(), selLg=sel0?sel0.lg:(S.ar.f!=='all'?S.ar.f:null), now=Date.now();
-  await Promise.all(AR_LG.filter(inSeason).filter(lg=>force&&!S.ar.bAt[lg]||lg===selLg||now-(S.ar.bAt[lg]||0)>(S.ar.rz&&/^(nfl|cfb|mlb)$/.test(lg)?11000:60000)).map(lg=>{ const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day'){ const d0=new Date(), y=new Date(d0); y.setDate(y.getDate()-1); q.set('dates',d0.getHours()<6?ymd(y)+'-'+ymd(d0):ymd(d0)); }   // Dec 22 2026: until 6 AM also ask for yesterday, so a game still going past midnight stays in the Arena
-    return getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>{ S.home.ev[lg]=(d.events||[]).map(norm); S.ar.bAt[lg]=Date.now(); }).catch(()=>{}); }));
+  await Promise.all(AR_LG.filter(inSeason).filter(lg=>force&&!S.ar.bAt[lg]||lg===selLg||now-(S.ar.bAt[lg]||0)>(S.ar.rz&&/^(nfl|cfb|mlb)$/.test(lg)?11000:60000)).map(lg=>{ const L=LEAGUES[lg], d0=new Date(), y=new Date(d0); y.setDate(y.getDate()-1);
+    const days=L.nav!=='day'?[null]:d0.getHours()<6?[ymd(y),ymd(d0)]:[ymd(d0)];   // Dec 22 2026: until 6 AM also ask for yesterday (ESPN refuses a date range), so a game still going past midnight stays in the Arena
+    return Promise.all(days.map(dt=>{ const q=new URLSearchParams(L.params||{}); if(dt) q.set('dates',dt); return getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>d.events||[],()=>null); })).then(rs=>{ if(!rs[rs.length-1]) return; const seen=new Set(), ev=[];
+      for(const e of rs.flatMap(r=>r||[])) if(!seen.has(e.id)){ seen.add(e.id); ev.push(e); }
+      S.home.ev[lg]=ev.map(norm); S.ar.bAt[lg]=Date.now(); }); }));
   arRZ(); const x=arSel(); if(S.league==='arena') renderArena();
   if(x&&x.g.state!=='pre'){ const k=arKey(x), c=S.ar.sum[k];
     if(!c||x.g.state==='in'||Date.now()-c.t>10*60e3){ try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+x.g.id,15000); S.ar.sum[k]=arParse(d,x.lg); S.ar.err=false; }catch(e){ S.ar.err=true; } } }
