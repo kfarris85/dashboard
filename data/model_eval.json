@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T08:03:50-06:00",
+ "updated": "2026-12-23T08:04:59-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -554,129 +554,129 @@
    "gap_buckets": [
     {
      "gap": "0-2",
-     "n": 402,
+     "n": 430,
      "ats": {
-      "w": 191,
-      "l": 211,
-      "pct": 47.5,
-      "z": -1.95
+      "w": 204,
+      "l": 226,
+      "pct": 47.4,
+      "z": -2.05
      },
      "clv": {
-      "n": 402,
-      "beat": 90,
-      "lost": 99,
-      "flat": 213,
-      "beat_pct": 47.6,
-      "z": -0.65,
-      "avg_pts": -0.0
+      "n": 430,
+      "beat": 96,
+      "lost": 108,
+      "flat": 226,
+      "beat_pct": 47.1,
+      "z": -0.84,
+      "avg_pts": -0.02
      }
     },
     {
      "gap": "2-4",
-     "n": 320,
+     "n": 338,
      "ats": {
-      "w": 144,
-      "l": 176,
+      "w": 152,
+      "l": 186,
       "pct": 45.0,
-      "z": -2.64
+      "z": -2.73
      },
      "clv": {
-      "n": 320,
-      "beat": 84,
-      "lost": 75,
-      "flat": 161,
-      "beat_pct": 52.8,
-      "z": 0.71,
-      "avg_pts": 0.13
+      "n": 338,
+      "beat": 89,
+      "lost": 80,
+      "flat": 169,
+      "beat_pct": 52.7,
+      "z": 0.69,
+      "avg_pts": 0.14
      }
     },
     {
      "gap": "4-7",
-     "n": 147,
+     "n": 167,
      "ats": {
-      "w": 77,
-      "l": 70,
-      "pct": 52.4,
-      "z": 0.0
+      "w": 90,
+      "l": 77,
+      "pct": 53.9,
+      "z": 0.39
      },
      "clv": {
-      "n": 147,
-      "beat": 41,
-      "lost": 35,
-      "flat": 71,
-      "beat_pct": 53.9,
-      "z": 0.69,
-      "avg_pts": 0.55
+      "n": 167,
+      "beat": 49,
+      "lost": 40,
+      "flat": 78,
+      "beat_pct": 55.1,
+      "z": 0.95,
+      "avg_pts": 0.53
      }
     },
     {
      "gap": "7-+",
-     "n": 85,
+     "n": 94,
      "ats": {
-      "w": 42,
-      "l": 43,
-      "pct": 49.4,
-      "z": -0.55
+      "w": 46,
+      "l": 48,
+      "pct": 48.9,
+      "z": -0.67
      },
      "clv": {
-      "n": 85,
-      "beat": 37,
-      "lost": 16,
-      "flat": 32,
-      "beat_pct": 69.8,
-      "z": 2.88,
-      "avg_pts": 0.44
+      "n": 94,
+      "beat": 43,
+      "lost": 17,
+      "flat": 34,
+      "beat_pct": 71.7,
+      "z": 3.36,
+      "avg_pts": 0.47
      }
     }
    ],
    "early_line": {
     "line": "night before (~8:40 PM)",
-    "n": 310,
+    "n": 359,
     "ats": {
-     "w": 141,
-     "l": 169,
-     "pct": 45.5,
-     "z": -2.43
+     "w": 164,
+     "l": 195,
+     "pct": 45.7,
+     "z": -2.54
     },
     "clv": {
-     "n": 310,
-     "beat": 115,
-     "lost": 83,
-     "flat": 112,
-     "beat_pct": 58.1,
-     "z": 2.27,
-     "avg_pts": 0.36
+     "n": 359,
+     "beat": 128,
+     "lost": 98,
+     "flat": 133,
+     "beat_pct": 56.6,
+     "z": 2.0,
+     "avg_pts": 0.32
     },
     "by_gap": {
      "2": {
-      "w": 87,
-      "l": 89,
-      "pct": 49.4,
-      "z": -0.78
+      "w": 98,
+      "l": 102,
+      "pct": 49.0,
+      "z": -0.96
      },
      "3": {
-      "w": 68,
-      "l": 70,
-      "pct": 49.3,
-      "z": -0.73
+      "w": 75,
+      "l": 78,
+      "pct": 49.0,
+      "z": -0.83
      },
      "4": {
-      "w": 45,
-      "l": 40,
-      "pct": 52.9,
-      "z": 0.1
+      "w": 50,
+      "l": 46,
+      "pct": 52.1,
+      "z": -0.06
      },
      "5": {
-      "w": 30,
-      "l": 30,
-      "pct": 50.0,
-      "z": -0.37
+      "w": 34,
+      "l": 35,
+      "pct": 49.3,
+      "z": -0.52
      },
      "7": {
-      "w": 11,
-      "l": 16,
-      "pct": 40.7,
-      "z": -1.21
+      "w": 13,
+      "l": 17,
+      "pct": 43.3,
+      "z": -0.99
      },
      "10": {
       "w": 1,
