@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:41-06:00",
+ "updated": "2026-12-23T06:50-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -43,7 +43,7 @@
   },
   {
    "id": "cfb_next",
-   "name": "College football: upgraded model 3+ off the line",
+   "name": "College football: model 3+ off the line",
    "past": {
     "w": 1026,
     "l": 952,
@@ -58,7 +58,7 @@
     "z": null,
     "roi": null
    },
-   "note": "Average miss on 5,528 games, 2021–26: new model 12.65, current model 12.99, Vegas 12.08",
+   "note": "Average miss on 5,528 games, 2021–26: this model 12.65, the old one 12.99, Vegas 12.08",
    "next": [
     "UTSA +10",
     "New Mexico +3.5",
