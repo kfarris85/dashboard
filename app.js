@@ -4512,9 +4512,10 @@ const hmPct=v=>v>=99.5&&v<100?'99+%':v>0&&v<1?'under 1%':Math.round(v)+'%';
 function hmLoad(){   // everything here loads once and fills in when it lands
   const again=()=>{ if(S.league==='home') renderHome(); }, H=S.hm3, now=Date.now();
   if(!H.x){ H.x=1; loadExtras().then(again); loadHistJson(); if(!S.rHist) loadRatingsHist().then(again); }
-  for(const t of Object.values(S.fav)){ const k=t.lg+'|'+t.id, L=LEAGUES[t.lg]; if(!L||now-(H.at[k]||0)<10*60e3) continue; H.at[k]=now;
-    getJSON(API+L.path+'/teams/'+t.id,15000).then(j=>{ const x=j.team||{}, e=(x.nextEvent||[])[0];
-      H.info[k]={name:x.shortDisplayName||x.name||'',logo:((x.logos||[])[0]||{}).href||'',rec:((((x.record||{}).items||[])[0])||{}).summary||'',stand:x.standingSummary||'',ev:e?norm(e):null}; again(); }).catch(()=>{ H.at[k]=now-9*60e3; }); }
+  for(const t of Object.values(S.fav)){ const k=t.lg+'|'+t.id, L=LEAGUES[t.lg]; if(!L||now-(H.at[k]||0)<30*60e3) continue; H.at[k]=now;
+    getJSON(API+L.path+'/teams/'+t.id+'/schedule',15000).then(j=>{ const x=j.team||{}, E=(j.events||[]).map(norm).filter(g=>g.home.id&&g.away.id), up=E.find(g=>g.state==='in'||g.state==='pre'&&g.date>now-6*36e5), last=E.filter(g=>g.state==='post').pop();   // the plain /teams/<id> page refuses web pages; this one doesn't
+      const e=last&&(!up||(up.state==='pre'&&now-last.date<14*36e5))?last:up;   // a fresh result stays up overnight, then the next game
+      H.info[k]={name:x.shortDisplayName||t.name||x.name||'',logo:x.logo||((x.logos||[])[0]||{}).href||'',rec:x.recordSummary||'',stand:x.standingSummary||'',ev:e||null}; again(); }).catch(()=>{ H.at[k]=now-29*60e3; }); }
   const y=new Date(); y.setDate(y.getDate()-1); const d=ymd(y);
   if(!H.ln||H.ln.d!==d||(H.ln.open&&now-H.ln.at>10*60e3)){ const ln={d,at:now,ev:H.ln&&H.ln.d===d?H.ln.ev:null,open:true}; H.ln=ln;
     Promise.all(HOME_LG.filter(inSeason).map(lg=>{ const L=LEAGUES[lg], q=new URLSearchParams(L.params||{}); q.set('dates',d);
@@ -4557,7 +4558,7 @@ function hmList(lg){
   const H=S.hm3; if(H['b_'+lg]) return; H['b_'+lg]=1;
   const put=a=>{ H.lists[lg]=a.sort((x,y)=>x.name.localeCompare(y.name)); if(S.league==='home') renderHome(); };
   if(lg==='cfb'||lg==='cbb'){ const go=()=>{ const R=teamRanks(lg); if(R&&R.teams) put(Object.entries(R.teams).map(([id,v])=>({id,abbr:v.abbr||'',name:v.team||v.abbr||id}))); else H['b_'+lg]=0; }; setTimeout(go,0); return; }
-  getJSON(API+LEAGUES[lg].path+'/teams?limit=50',15000).then(j=>put(((((j.sports||[])[0]||{}).leagues||[])[0]||{teams:[]}).teams.map(x=>x.team).map(t=>({id:String(t.id),abbr:t.abbreviation||'',name:t.displayName||t.name})))).catch(()=>{ H['b_'+lg]=0; });
+  getJSON(ESPNV2+LEAGUES[lg].path+'/standings',15000).then(j=>{ const out=[], walk=n=>{ if(!n) return; ((n.standings||{}).entries||[]).forEach(e=>{ const t=e.team||{}; if(t.id) out.push({id:String(t.id),abbr:t.abbreviation||'',name:t.displayName||t.name||''}); }); (n.children||[]).forEach(walk); }; walk(j); if(!out.length) throw new Error('no teams'); put(out); }).catch(()=>{ setTimeout(()=>{ H['b_'+lg]=0; },15000); });
 }
 /* Last night: the finals that stood out. Upset = the winner your model gave the smallest chance. */
 function hmNight(){
@@ -4593,7 +4594,7 @@ function hmRoot(){
   if(!L.length) return '';
   L.sort((a,b)=>b.sw-a.sw); const n=S.hm3.all?L.length:5;
   const rows=L.slice(0,n).map(({x,fx,own,side})=>{ const T=side?x.away:x.home, O=side?x.home:x.away, g=ev.find(e=>e.id===x.id), both=own.length===2;
-    const when=g&&g.state!=='pre'?nxWhen(g):(()=>{ const d=g?g.date:new Date(x.date+'T12:00:00'); return esc(d.toLocaleDateString([], {weekday:'short'})+(g?' '+nxTime(g.date):'')); })();
+    const when=g&&g.state!=='pre'?nxWhen(g):(()=>{ const m=+x.date.slice(5,7), d=g?g.date:new Date(x.date+'T'+(x.time||'13:00')+':00'+(m>=11||m<=2?'-05:00':'-04:00')); return esc(isNaN(d)?'':d.toLocaleDateString([], {weekday:'short'})+' '+nxTime(d)); })();
     const w=g&&g.state==='post'?hxWin(g):null, hit=w&&!both?((w==='home')===(side===0)?'<b class="good">✓ Went your way</b>':'<b class="bad">✗ Didn’t go your way</b>'):'';
     const li=fx.filter(f=>f.k).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).map(f=>{ const s=both?(f.own?(f.t===x.home?0:1):(f.d>=0?0:1)):side, a=f.v[s], b=f.v[1-s], up=a>=b; return `<li><b>${NFLN[f.t]||f.t}</b> ${lab[f.k]} <b class="mono ${up?'good':'bad'}">${hmPct(a)}</b> <span>${both&&f.own?`with a win, ${hmPct(b)} with a loss`:both?`if the ${NFLN[s?x.away:x.home]} win, ${hmPct(b)} if not`:`if so, ${hmPct(b)} if not`}</span></li>`; }).join('');
     const go=x.id?` data-hgo="nfl|${x.id}|${x.date.replace(/-/g,'')}"`:'';
