@@ -1,7 +1,7 @@
 name: Season Sim & Ratings
 
 # Nightly ~4:41am Central: season odds (NFL/NBA/college BB), projected NCAA bracket odds,
-# College Football Playoff odds, daily power-rating history (first run backfills from git history), Monday phone recap.
+# College Football Playoff odds, NFL/NBA/MLB brackets, daily power-rating history (first run backfills from git history), Monday phone recap.
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
   # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
@@ -39,12 +39,14 @@ jobs:
       - name: Simulate and save
         env:
           FORCE_RECAP: ${{ inputs.recap && '1' || '' }}
-        run: python3 -I scripts/season_sim.py . || echo "SIM_FAILED=1" >> "$GITHUB_ENV"
+        run: |
+          python3 -I scripts/season_sim.py . || echo "SIM_FAILED=1" >> "$GITHUB_ENV"
+          python3 -I scripts/brackets.py . || echo "SIM_FAILED=1" >> "$GITHUB_ENV"
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/season_sim.json data/cbb_bracket.json data/cfp_bracket.json data/ratings_hist.json data/extras_state.json 2>/dev/null || true
+          git add data/season_sim.json data/cbb_bracket.json data/cfp_bracket.json data/ratings_hist.json data/extras_state.json data/brackets.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Season sim & ratings ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
