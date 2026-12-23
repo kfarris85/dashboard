@@ -1212,7 +1212,7 @@ function sbPropsHTML(g){
   const d=S.sbTop.data; if(!d) return '';
   const rows=d.games[S.league+'|'+g.id]; if(!rows||!rows.length) return '';
   const am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
-  const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book&&r.price!=null?`${esc(r.book)} ${am(r.price)}`:r.book?`${esc(r.book)} line · live, no price`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
+  const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book&&r.price!=null?`${esc(r.book)} ${am(r.price)}`:r.book?`${esc(r.book)} line`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
   return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}?game=${encodeURIComponent(S.league+'|'+g.id)}#board" target="_blank" rel="noopener">All props for this game on the Streak Board ↗</a></div>`;
 }
 /* Dec 14 2026 (Kyle): Fox Sports as a second source for pre-game team stats (data/fox_stats.json, built on GitHub
@@ -3546,12 +3546,13 @@ S.sbTrack=null;
 function sbRecordHTML(){
   if(S.sbTrack===null){ S.sbTrack=0; fetch(SB_URL+'data/track.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ S.sbTrack=j||{}; if(S.league==='hist') renderHistory(); }).catch(()=>{ S.sbTrack={}; }); return ''; }
   const T=S.sbTrack; if(!T||!T.picks||!T.picks.length) return '';
-  const by={}; for(const x of T.picks){ if(x.res!=='hit'&&x.res!=='miss') continue; const b=by[x.lg]||(by[x.lg]={h:0,n:0}); b.n++; if(x.res==='hit') b.h++; }
-  const all=Object.values(by).reduce((a,b)=>({h:a.h+b.h,n:a.n+b.n}),{h:0,n:0}), sm=T.summary||{}, pc=(h,n)=>n?Math.round(100*h/n)+'%':'—';
+  const by={}; for(const x of T.picks){ if((x.res!=='hit'&&x.res!=='miss')||!x.book||x.d<'20261223') continue; const b=by[x.lg]||(by[x.lg]={h:0,n:0}); b.n++; if(x.res==='hit') b.h++; }
+  const all=Object.values(by).reduce((a,b)=>({h:a.h+b.h,n:a.n+b.n}),{h:0,n:0}), pc=(h,n)=>n?Math.round(100*h/n)+'%':'—';
+  if(!all.n) return '';
   const lgs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([lg,b])=>`<span class="pill">${esc(HLG[lg]||lg)} ${b.h}–${b.n-b.h} · ${pc(b.h,b.n)}</span>`).join('');
   return `<div class="panel sbrec"><div class="hm-h"><h3>\u{1F525} Streak Board record</h3><a class="muted" href="${SB_URL}#record" target="_blank" rel="noopener">Full record ↗</a></div>
-    <p class="sub">Its top 25 props each morning (default filters), graded at the final.</p>
-    <div class="sbrec-n"><b>${all.h}–${all.n-all.h}</b><span>${pc(all.h,all.n)} hit</span>${sm.priced?`<b>${sm.priced_hits}–${sm.priced-sm.priced_hits}</b><span>at a real Kalshi price · ${pc(sm.priced_hits,sm.priced)}</span>`:''}</div>
+    <p class="sub">Its top 25 props each morning on a real DraftKings or Kalshi line, graded at the final. New record since Dec 23.</p>
+    <div class="sbrec-n"><b>${all.h}–${all.n-all.h}</b><span>${pc(all.h,all.n)} hit</span></div>
     <div class="sbrec-l">${lgs}</div></div>`;
 }
 
