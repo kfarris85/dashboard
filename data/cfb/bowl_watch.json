@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-23T10:33:30-06:00",
+ "updated": "2026-12-23T16:33:14-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874412": {
-   "name": "AWM New Orleans Bowl",
-   "date": "2026-12-23T19:00Z",
-   "away": {
-    "id": "309",
-    "abbr": "UL",
-    "name": "Louisiana Ragin' Cajuns"
-   },
-   "home": {
-    "id": "55",
-    "abbr": "JXST",
-    "name": "Jacksonville State Gamecocks"
-   },
-   "items": []
-  },
   "401874413": {
    "name": "Lockheed Martin Armed Forces Bowl",
    "date": "2026-12-23T22:30Z",
@@ -414,13 +399,6 @@
      "h": "Utah's Morgan Scalley named AP college football coach of the year",
      "d": "2026-12-15",
      "link": "https://www.espn.com/college-football/story/_/id/50790473/utah-coach-morgan-scalley-wins-ap-college-football-honor"
-    },
-    {
-     "team": "MIA",
-     "kind": "coach",
-     "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
-     "d": "2026-12-10",
-     "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
     },
     {
      "team": "MIA",
