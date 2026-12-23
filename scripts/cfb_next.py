@@ -37,7 +37,7 @@ def season_games(y, lines, extra=None, local=None):
     s = s.drop_duplicates('game_id').copy()
     for c in ('game_id', 'home_id', 'away_id'):
         s[c] = s[c].astype('int64')
-    s['date'] = pd.to_datetime(s.game_date, utc=True).dt.tz_convert('America/Chicago').dt.tz_localize(None)
+    s['date'] = pd.to_datetime(s.game_date, utc=True, format='ISO8601').dt.tz_convert('America/Chicago').dt.tz_localize(None)
     s['margin'] = pd.to_numeric(s.home_score, errors='coerce') - pd.to_numeric(s.away_score, errors='coerce')
     s['line'] = [-lines[i] if i in lines else np.nan for i in s.game_id]
     s['mix'] = np.where(s.line.notna(), .8 * s.line + .2 * s.margin, s.margin)
