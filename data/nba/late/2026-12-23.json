@@ -1,9 +1,9 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 17:19",
- "by": "news",
+ "updated": "2026-12-23 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:15PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910172": {
@@ -85,8 +85,8 @@
    "winner": "MIA",
    "win": 77.0,
    "proj": [
-    113,
-    122
+    114,
+    123
    ],
    "spread_pick": "MIA -8.5",
    "why": "MIA lineup +2.7 pts; MIA team form +0.4; MIA rated higher by past lines +4.0; home court +2.0; Jalen Smith (CHI) out; Patrick Williams (CHI) out; Caleb Wilson (CHI) out",
@@ -128,18 +128,18 @@
   },
   "401910180": {
    "winner": "MEM",
-   "win": 68.0,
+   "win": 70.0,
    "proj": [
     106,
     112
    ],
    "spread_pick": "TOR +6.5",
-   "why": "MEM lineup +0.6 pts; MEM team form +0.8; MEM rated higher by past lines +0.5; home court +2.0; TOR on back-to-back; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Ty Jerome (MEM) out; Cedric Coward (MEM) 50% to play",
+   "why": "MEM lineup +1.0 pts; MEM team form +0.8; MEM rated higher by past lines +0.8; home court +2.0; TOR on back-to-back; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Ty Jerome (MEM) out; Cedric Coward (MEM) 50% to play",
    "was": {
     "winner": "MEM",
     "win": 68.0
    },
-   "moved": 0.0
+   "moved": 2.0
   },
   "401910181": {
    "winner": "MIN",
