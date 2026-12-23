@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22T12:40:19-06:00",
+"updated": "2026-12-23T05:40:20-06:00",
 "home_adv_goals": 0.236,
 "teams": {
 "359": {
@@ -78,8 +78,8 @@
 "rank": 9,
 "abbr": "NEW",
 "team": "Newcastle United",
-"att": 0.175,
-"def": 0.05,
+"att": 0.174,
+"def": 0.051,
 "rating": 0.225,
 "cur": true
 },
@@ -224,7 +224,7 @@
 "team": "Southampton",
 "att": -0.587,
 "def": -0.43,
-"rating": -1.018,
+"rating": -1.017,
 "cur": false
 }
 }
