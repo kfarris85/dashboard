@@ -1,0 +1,113 @@
+{
+ "season": 2026,
+ "updated": "2026-12-23 07:37 CT",
+ "weeks": "7–15",
+ "wed": {
+  "all": [
+   93,
+   37
+  ],
+  "best": [
+   41,
+   8
+  ],
+  "ats": [
+   68,
+   60
+  ]
+ },
+ "sat": {
+  "all": [
+   90,
+   40
+  ],
+  "best": [
+   39,
+   9
+  ],
+  "ats": [
+   68,
+   62
+  ]
+ },
+ "last": {
+  "week": 15,
+  "all": [
+   9,
+   6
+  ],
+  "best": [
+   4,
+   2
+  ],
+  "ats": [
+   10,
+   6
+  ]
+ },
+ "bands": {
+  "50–59%": [
+   36,
+   19
+  ],
+  "60–69%": [
+   33,
+   11
+  ],
+  "70–79%": [
+   14,
+   6
+  ],
+  "80%+": [
+   10,
+   1
+  ]
+ },
+ "clv": {
+  "Wed": {
+   "n": 73,
+   "beat": 27,
+   "lost": 17,
+   "flat": 29,
+   "avg": 0.16,
+   "side": [
+    33,
+    38
+   ],
+   "edge2": {
+    "n": 48,
+    "beat": 18,
+    "lost": 9,
+    "flat": 21,
+    "avg": 0.2,
+    "side": [
+     22,
+     25
+    ]
+   }
+  },
+  "Sat": {
+   "n": 77,
+   "beat": 23,
+   "lost": 9,
+   "flat": 45,
+   "avg": 0.25,
+   "side": [
+    35,
+    42
+   ],
+   "edge2": {
+    "n": 42,
+    "beat": 14,
+    "lost": 3,
+    "flat": 25,
+    "avg": 0.35,
+    "side": [
+     21,
+     21
+    ]
+   }
+  }
+ },
+ "note": "Saved Wednesday picks from Week 7 on (Weeks 1-6 were rebuilt with hindsight QBs and are not counted). Stats only, not betting advice."
+}

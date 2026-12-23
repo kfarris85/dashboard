@@ -1,0 +1,17 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge
+NFL,2026,2026_16_HOU_PHI,2026-12-24,7:15 PM,HOU,PHI,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Texans,53.0,★,PHI,7,,,5.8
+NFL,2026,2026_16_GB_CHI,2026-12-25,12:00 PM,GB,CHI,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Bears,58.0,,GB,3.5,,,0.1
+NFL,2026,2026_16_BUF_DEN,2026-12-25,3:30 PM,BUF,DEN,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Bills,55.0,,DEN,3,,,0.9
+NFL,2026,2026_16_LA_SEA,2026-12-25,7:15 PM,LA,SEA,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Rams,52.0,,LA,3.5,,,4.4
+NFL,2026,2026_16_CIN_IND,2026-12-26,3:30 PM,CIN,IND,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Bengals,58.0,★,IND,7,,,3.8
+NFL,2026,2026_16_WAS_MIN,2026-12-26,7:00 PM,WAS,MIN,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Vikings,65.0,★,WAS,7,,,0.9
+NFL,2026,2026_16_TB_ATL,2026-12-27,12:00 PM,TB,ATL,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Buccaneers,55.0,,ATL,3,,,1.1
+NFL,2026,2026_16_CLE_BAL,2026-12-27,12:00 PM,CLE,BAL,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Ravens,61.0,,BAL,-3,,,1.2
+NFL,2026,2026_16_LAC_MIA,2026-12-27,12:00 PM,LAC,MIA,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Chargers,60.0,,MIA,4.5,,,0.5
+NFL,2026,2026_16_ARI_NO,2026-12-27,12:00 PM,ARI,NO,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Saints,62.0,★,ARI,6,,,1.4
+NFL,2026,2026_16_NE_NYJ,2026-12-27,12:00 PM,NE,NYJ,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Jets,52.0,,NE,1.5,,,0.7
+NFL,2026,2026_16_CAR_PIT,2026-12-27,12:00 PM,CAR,PIT,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Panthers,67.0,,CAR,-3,,,3.7
+NFL,2026,2026_16_TEN_LV,2026-12-27,3:05 PM,TEN,LV,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Titans,55.0,,TEN,2.5,,,4.3
+NFL,2026,2026_16_SF_KC,2026-12-27,3:25 PM,SF,KC,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),49ers,51.0,,KC,3,,,2.7
+NFL,2026,2026_16_JAX_DAL,2026-12-27,7:20 PM,JAX,DAL,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Jaguars,58.0,,DAL,3.5,,,0.6
+NFL,2026,2026_16_NYG_DET,2026-12-28,7:15 PM,NYG,DET,Wed,2026-12-23 07:37,ESPN scoreboard (DraftKings),Lions,68.0,,DET,-5.5,,,1.9

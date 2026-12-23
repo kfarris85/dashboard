@@ -1,0 +1,15 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NFL,2026,2026_15_CHI_BUF,2026-12-19,7:20 PM,CHI,BUF,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Bills,58.0,,BUF,-3.0,-176,61.3,0.3,ESPN summary (DraftKings),-3.5,-182,62.0,0.5,0.7,✓,CHI 28–BUF 34,✓
+NFL,2026,2026_15_CIN_CAR,2026-12-20,12:00 PM,CIN,CAR,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Panthers,52.0,,CAR,3.5,149,38.6,4.2,ESPN summary (DraftKings),3.5,158,37.2,0,-1.4,=,CIN 20–CAR 45,✓
+NFL,2026,2026_15_MIA_GB,2026-12-20,12:00 PM,MIA,GB,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Packers,81.0,★,GB,-13.5,-910,86.6,0.1,ESPN summary (DraftKings),-13.5,-1080,88.0,0,1.4,=,MIA 7–GB 28,✓
+NFL,2026,2026_15_JAX_HOU,2026-12-20,12:00 PM,JAX,HOU,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Texans,59.0,,JAX,4.5,176,34.8,1.1,ESPN summary (DraftKings),3.5,158,37.3,1,2.5,✓,JAX 16–HOU 10,✓
+NFL,2026,2026_15_CLE_NYG,2026-12-20,12:00 PM,CLE,NYG,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Giants,60.0,,NYG,-2.5,-146,57.0,1.5,ESPN summary (DraftKings),-2.5,-139,55.8,0,-1.2,=,CLE 13–NYG 21,✓
+NFL,2026,2026_15_BAL_PIT,2026-12-20,12:00 PM,BAL,PIT,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Steelers,67.0,,PIT,-2.5,-141,56.2,4.5,ESPN summary (DraftKings),-2.5,-138,55.7,0,-0.5,=,BAL 13–PIT 13,✗
+NFL,2026,2026_15_NO_TB,2026-12-20,12:00 PM,NO,TB,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Buccaneers,75.0,★,TB,-6.5,-299,72.1,4.1,ESPN summary (DraftKings),-6.5,-306,72.5,0,0.4,=,NO 32–TB 20,✗
+NFL,2026,2026_15_IND_TEN,2026-12-20,12:00 PM,IND,TEN,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Colts,54.0,,TEN,1.5,-101,48.2,0.0,ESPN summary (DraftKings),-2.5,-137,55.5,4,7.3,✓,IND 14–TEN 20,✓
+NFL,2026,2026_15_ATL_WAS,2026-12-20,12:00 PM,ATL,WAS,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Commanders,58.0,,ATL,5.5,208,31.2,2.5,ESPN summary (DraftKings),5.5,249,27.5,0,-3.7,=,ATL 22–WAS 21,✓
+NFL,2026,2026_15_NYJ_ARI,2026-12-20,3:05 PM,NYJ,ARI,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Cardinals,51.0,,ARI,4.5,184,33.8,5.0,ESPN summary (DraftKings),4.5,182,34.1,0,0.3,=,NYJ 35–ARI 14,✗
+NFL,2026,2026_15_DAL_LA,2026-12-20,3:25 PM,DAL,LA,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Rams,71.0,,LA,-3.5,-210,65.1,5.2,ESPN summary (DraftKings),-3.5,-217,65.8,0,0.7,=,DAL 23–LA 30,✓
+NFL,2026,2026_15_DEN_LV,2026-12-20,3:25 PM,DEN,LV,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Broncos,74.0,★,DEN,-7.0,-296,71.8,2.8,ESPN summary (DraftKings),-6.5,-292,71.6,-0.5,-0.2,✗,DEN 31–LV 30,✗
+NFL,2026,2026_15_DET_MIN,2026-12-20,7:20 PM,DET,MIN,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Vikings,53.0,,DET,4.5,168,35.8,3.5,ESPN summary (DraftKings),3.5,146,39.0,1,3.2,✓,DET 27–MIN 24,✓
+NFL,2026,2026_15_NE_KC,2026-12-21,7:15 PM,NE,KC,Sat,2026-12-19 18:41,ESPN scoreboard (DraftKings),Chiefs,82.0,★,KC,-10.5,-597,82.3,3.4,ESPN summary (DraftKings),-11.5,-680,83.8,1,1.5,✓,NE 23–KC 20,✗
