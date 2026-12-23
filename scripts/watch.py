@@ -7,7 +7,7 @@
 2. nfl_next    the upgraded NFL model (nfl_next.py) on underdogs it likes 3+ pts more than the line. First run from Wednesday on
                is the pick-time record. data/watch/nfl_next.csv. 2013-26 backtest: 373-276 (57.5%), but 86-87 since 2023.
 3. nfl_live    the live NFL model's underdogs, 3+ pts, from data/nfl/clv/results_*.csv
-4. cfb_next    the upgraded college football model (cfb_next.py), 3+ pts off the line when first logged (up to 7 days out). data/watch/cfb_next.csv.
+4. cfb_next    the college football model (cfb_next.py, live since Dec 23 2026), 3+ pts off the line when first logged (up to 7 days out). data/watch/cfb_next.csv.
                2021-26 backtest: 1026-952 (51.9%) against opening lines, 1165-1194 (49.4%) against closing ones. Four CFBD calls a day, morning run.
                data/watch/cfb_qb.json {"<team id>": "<passer's athlete id>"} overrides the assumed starter (last game's main passer).
 data/watch/summary.json feeds the "Being tested" panel. A rule passes only with 150+ graded picks and 95% confidence
@@ -190,7 +190,12 @@ def cfb():
                                         side=g['homeTeam'] if home else g['awayTeam'], side_spread=(-r.line if home else r.line) + 0., off3='1' if abs(gap) >= 3 else '',
                                         close='', home_margin='', result='', away_qb=r.away_qb, home_qb=r.home_qb)
         print('cfb logged', len(need))
-    F = S.set_index('game_id')
+    F = S.set_index('game_id'); old = read(os.path.join(D, 'cfb_lines.csv'))      # the live model reads closing lines from here
+    new = [dict(game_id=i, season=season, close=c, open='', books='', home_id=G[i]['homeId'], away_id=G[i]['awayId']) for i, c in L.items() if i in G and G[i].get('completed')]
+    have = {r['game_id']: r for r in old}
+    for r in new:
+        k = str(r['game_id']); o = have.get(k, {}); have[k] = dict(r, open=o.get('open', ''), books=o.get('books', ''))
+    write(os.path.join(D, 'cfb_lines.csv'), sorted(have.values(), key=lambda r: int(r['game_id'])), ['game_id', 'season', 'close', 'open', 'books', 'home_id', 'away_id'])
     for k, r in rows.items():
         k = int(k)
         if r['result'] or k not in F.index or F.at[k, 'margin'] != F.at[k, 'margin']:
@@ -204,9 +209,9 @@ def cfb():
 def cfb_miss(R):
     x = [r for r in R if r['result'] and r['date'] >= START]
     if not x:
-        return 'Average miss on 5,528 games, 2021–26: new model 12.65, current model 12.99, Vegas 12.08'
+        return 'Average miss on 5,528 games, 2021–26: this model 12.65, the old one 12.99, Vegas 12.08'
     a = lambda c: sum(abs(float(r[c]) - float(r['home_margin'])) for r in x) / len(x)
-    return f"Average miss, {len(x)} games since {START[5:]}: new model {a('model_home_margin'):.1f}, current model {a('live_home_margin'):.1f}, Vegas {a('line'):.1f}"
+    return f"Average miss, {len(x)} games since {START[5:]}: this model {a('model_home_margin'):.1f}, the old one {a('live_home_margin'):.1f}, Vegas {a('line'):.1f}"
 
 
 def nfl_live():
@@ -251,7 +256,7 @@ def main():
              past_note='2013–2026 backtest; %d–%d since 2023' % tuple(P['2023-26']), now=rec(fr(dogs)),
              next=[f"{r['side']} +{float(r['side_spread']):g}" for r in F if r['dog3'] and not r['result'] and r['gameday'] >= today]),
         dict(id='nfl_live', name='Same, current NFL model', past=None, past_note='', now=rec(fr(nfl_live())), next=[]),
-        dict(id='cfb_next', name='College football: upgraded model 3+ off the line', past=dict(w=1026, l=952, pct=51.9, roi=None), past_note='2021–26 backtest at opening lines; 49.4% at closing lines',
+        dict(id='cfb_next', name='College football: model 3+ off the line', past=dict(w=1026, l=952, pct=51.9, roi=None), past_note='2021–26 backtest at opening lines; 49.4% at closing lines',
              now=rec(fr([(r['date'], V[r['result']], 1 + 100 / 110) for r in C if r['off3'] and r['result'] in V])), note=cfb_miss(C),
              next=[f"{r['side']} {float(r['side_spread']):+g}" for r in C if r['off3'] and not r['result'] and r['date'] >= today]),
         dict(id='nba_fade', name='NBA: against a side with 65–71% of tickets', past=dict(w=520, l=424, pct=55.1, roi=5.2), past_note='2021–25 backtest',

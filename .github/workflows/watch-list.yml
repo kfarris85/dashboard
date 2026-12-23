@@ -2,7 +2,7 @@ name: Watch List
 
 # Ideas being tested with no stars (Dec 23 2026): the upgraded NFL model, 3+ pt NFL underdogs, the upgraded CFB model, NBA public-betting fades.
 # Writes data/watch/ only. Started by the Dashboard Clock (UTC): 9:10 AM and 4:10 PM CT.
-    # clock: '10 15 * 1-6,9-12 *'
+    # clock: '10 15 * 1-6,8-12 *'
     # clock: '10 22 * 1-2,9-12 *'
 on:
   workflow_dispatch:

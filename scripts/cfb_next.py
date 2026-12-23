@@ -1,15 +1,16 @@
-"""Upgraded college football model (Dec 23 2026), run beside the live one with no stars. Statistical test, not betting advice.
+"""College football model, live since Dec 23 2026 (Kyle OK'd the switch). Statistical model, not betting advice.
+The picks come from Drive: build_ratings.py there carries a copy of this file and turns the five pieces into one rating per team.
 Five pieces, blended with weights fitted on 2013-25 (data/watch/cfb_next_state.json):
   mar   opponent-adjusted scores (longer memory, smaller recruiting bonus than the live model)
   mkt   team ratings from past closing lines        mix  same, but 80% line and 20% final score
   fcs   FBS team against an FCS team                qb   the expected starter against what the team has played with this year
-'live' is a rebuild of the current model, for comparison. All margins are home minus away.
+'live' is a rebuild of the model it replaced, for comparison. All margins are home minus away.
     python3 scripts/cfb_next.py <dir with parquet files>  --check preds.csv      (compares with the backtest)
 Rollover: end_state() rolls the saved end-of-season ratings forward, so nothing has to be done by hand in August."""
 import io, json, math, os, sys, urllib.request
 import numpy as np, pandas as pd
 
-BASE = 'https://raw.githubusercontent.com/sportsdataverse/cfbfastR-cfb-data/main/cfb/{0}/parquet/{0}_{1}.parquet'
+BASE = 'https://raw.githubusercontent.com/sportsdataverse/cfbfastR-cfb-data/main/cfb/{2}/parquet/{0}_{1}.parquet'
 FCS, MU = -18., 7.2
 SPEC = dict(live=dict(col='margin', hl=90, lam=2, rho=.7, kr=.6, kt=4), mar=dict(col='margin', hl=200, lam=2, rho=.6, kr=.6, kt=2),
             mkt=dict(col='line', hl=60, lam=.3, rho=.85, kr=.6, kt=0), mix=dict(col='mix', hl=60, lam=.3, rho=.85, kr=.6, kt=0))
@@ -20,7 +21,7 @@ def pq(name, y, local=None):
     if p and os.path.exists(p):
         return pd.read_parquet(p)
     try:
-        return pd.read_parquet(io.BytesIO(urllib.request.urlopen(BASE.format(name, y), timeout=90).read()))
+        return pd.read_parquet(io.BytesIO(urllib.request.urlopen(BASE.format(name, y, 'schedules' if name == 'cfb_schedule' else name), timeout=90).read()))
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
@@ -139,11 +140,27 @@ def predict(st, s, ids, starters=None, local=None, y=None, strict=False):
                 hq, aq = who(r.home_id), who(r.away_id)
                 gh = 0. if strict and (r.game_id, r.home_id) not in box else Q.gap(r.home_id, hq); ga = 0. if strict and (r.game_id, r.away_id) not in box else Q.gap(r.away_id, aq)
                 x = [e['mar'], e['mkt'], e['mix'], float(r.hf) - float(r.af), e['mkt'] * math.exp(-n / 3.), gh - ga]
-                out.append(dict(game_id=r.game_id, margin=round(float(np.dot(W, x)), 2), live=round(float(e['live']), 2), line=r.line, final=r.margin,
+                out.append(dict(game_id=r.game_id, x=x, margin=round(float(np.dot(W, x)), 2), live=round(float(e['live']), 2), line=r.line, final=r.margin,
                                 home_id=r.home_id, away_id=r.away_id, home_qb=Q.name.get(hq, ''), away_qb=Q.name.get(aq, '')))
         for b in box.values():
             Q.add(b)
     return pd.DataFrame(out)
+
+
+def team_ratings(st, s, y, local=None, starters=None, asof=None):
+    """Same model as one number per team (home margin = home - away + home field), from every finished game in s."""
+    asof = asof or max(pd.Timestamp.now(), s.date.max() + pd.Timedelta(hours=6)); full = flags(s, st['full_last']); fbs = full | set(st['full_last']); W = st['weights']
+    P = {k: priors(st, y, k, local) for k in ('mar', 'mkt', 'mix')}; R = {k: fit(s, asof, P[k], SPEC[k]['col'], SPEC[k]['hl'], SPEC[k]['lam']) for k in P}
+    Q = QB(st['qb']); d = passers(y, local); early = math.exp(-s.slate.nunique() / 3.)
+    if d is not None:
+        d = d.merge(s[['game_id', 'slate']], on='game_id').sort_values(['slate', 'game_id'])
+        for _, b in d.groupby(['slate', 'game_id', 'team_id']):
+            Q.add(b)
+    out = {}
+    for t in set(P['mar']) | set(R['mar']):
+        v = {k: R[k].get(t, P[k].get(t, FCS)) for k in P}
+        out[int(t)] = float(W[0] * v['mar'] + (W[1] + W[4] * early) * v['mkt'] + W[2] * v['mix'] + W[3] * (t in fbs) + W[5] * Q.gap(t, (starters or {}).get(t)))
+    return out, sorted(set(int(t) for t in s[s.hf].home_id) | set(int(t) for t in s[s.af].away_id)), Q
 
 
 if __name__ == '__main__':

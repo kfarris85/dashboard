@@ -1,3 +1,10 @@
+# College football switched to the upgraded model (Dec 23, 2026)
+
+- Kyle OK'd it. The Drive script build_ratings.py now carries a copy of scripts/cfb_next.py, so the Thursday picks, the Sunday opener run, the site's CFB ranks, the playoff odds and the GitHub shadow run all use it. picks.py, params.json (win % spread 15.25, home field 3.5 / 2.5) and every sheet format are unchanged. Picks already posted were not touched.
+- It reads two files here: data/watch/cfb_next_state.json and data/watch/cfb_lines.csv. The Watch List's morning run adds each finished game's closing line to cfb_lines.csv. If either file can't be read, build_ratings.py prints WARNING and uses the old ratings.
+- scripts/cfb_backtest.py: full walk-forward test from public files; it also writes the backtest tables in the weekly PDF. **If scripts/cfb_next.py changes, build_ratings.py and MANIFEST.sha256 in Drive must change with it.**
+- The panel's CFB row now tracks the live model against the old one. Fixed: the tracker was asking for the schedule file at the wrong address and relying on CollegeFootballData alone.
+
 # Upgraded college football model on the watch list (Dec 23, 2026)
 
 - **scripts/cfb_next.py** runs next to the live CFB model, which is unchanged. 2021-26 backtest, 5,528 games: 12.65 pts average miss vs 12.99 live, 12.08 Vegas; better than live in all 12 seasons from 2015. Not better than the closing line (49.4% on 3+ gaps; 51.9% at openers), so no stars.

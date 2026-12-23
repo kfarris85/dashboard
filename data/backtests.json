@@ -35,27 +35,27 @@
   "totals_ou_pct": 50.1
  },
  "cfb": {
-  "source": "Drive: NCAA football backtest_summary.csv (Dec 1 2026)",
-  "seasons": "2025 holdout + 2026 to Dec 1",
+  "source": "scripts/cfb_backtest.py (Dec 23 2026 model)",
+  "seasons": "2025 + 2026 to Dec 22",
   "line": "close",
-  "games": 1849,
+  "games": 1871,
   "ats": {
-   "w": 891,
-   "l": 958
+   "w": 918,
+   "l": 924
   },
   "gap": {
-   "min": "big edge",
-   "w": 139,
-   "l": 134
+   "min": "7+ pts",
+   "w": 83,
+   "l": 75
   },
-  "su_model": 75.8,
-  "su_vegas": 76.9,
+  "su_model": 76.0,
+  "su_vegas": 77.6,
   "opener": {
    "min": 7,
-   "w": 174,
-   "l": 130,
-   "line": "opening line (Sunday run)",
-   "source": "NCAA evaluate.py walk-forward 2023-26, Oct 25 2026"
+   "w": 167,
+   "l": 124,
+   "line": "opening line",
+   "source": "scripts/cfb_backtest.py walk-forward 2023-26, Dec 23 2026"
   }
  },
  "nfl": {

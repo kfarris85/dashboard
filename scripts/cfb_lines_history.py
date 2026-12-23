@@ -18,7 +18,7 @@ for y in range(a, b + 1):
             L = g.get('lines') or []
             c = [x for x in (num(l.get('spread')) for l in L) if x is not None]; o = [x for x in (num(l.get('spreadOpen')) for l in L) if x is not None]
             if c:
-                rows[str(g['id'])] = dict(game_id=g['id'], season=y, close=st.median(c), open=st.median(o) if o else '', books=len(c)); n += 1
+                rows[str(g['id'])] = dict(game_id=g['id'], season=y, close=st.median(c), open=st.median(o) if o else '', books=len(c), home_id=g.get('homeTeamId', ''), away_id=g.get('awayTeamId', '')); n += 1
         print(y, t, n, flush=True); time.sleep(1)
 with open(out, 'w', newline='') as f:
-    w = csv.DictWriter(f, ['game_id', 'season', 'close', 'open', 'books']); w.writeheader(); w.writerows(sorted(rows.values(), key=lambda r: int(r['game_id'])))
+    w = csv.DictWriter(f, ['game_id', 'season', 'close', 'open', 'books', 'home_id', 'away_id']); w.writeheader(); w.writerows(sorted(rows.values(), key=lambda r: int(r['game_id'])))
