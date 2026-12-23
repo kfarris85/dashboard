@@ -164,7 +164,7 @@ def cfb():
         for g in cfbd('lines', season, k):
             c = [float(l['spread']) for l in g.get('lines') or [] if l.get('spread') is not None]
             if c:
-                L[int(g['id'])] = statistics.median(c)
+                L[int(g["id"])] = statistics.median_low(c)
     G = {int(g['id']): g for g in G}
     ex = pd.DataFrame([dict(game_id=i, game_date=g['startDate'], neutral_site=bool(g.get('neutralSite')), home_id=g['homeId'], away_id=g['awayId'],
                             home_score=g.get('homePoints') if g.get('completed') else None, away_score=g.get('awayPoints') if g.get('completed') else None) for i, g in G.items()])
