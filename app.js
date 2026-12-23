@@ -2555,7 +2555,8 @@ async function loadCfpEv(force){
     }).filter(Boolean);
   }catch(e){ S.cfpEvErr=e.message; }
   S.cfpEvAt=Date.now(); S.cfpEvBusy=false;
-  if(S.league==='bracket'&&(S.bkWhich||'cfp')==='cfp') renderBracket(); else if(S.league==='cfb'){ const el=document.getElementById('cfpStrip'); if(el) el.outerHTML=cfpStrip(); }
+  if(S.league==='home'){ if(S.hb.lg==='cfb') renderHome(); }
+  else if(S.league==='bracket'&&(S.bkWhich||'cfp')==='cfp') renderBracket(); else if(S.league==='cfb'){ const el=document.getElementById('cfpStrip'); if(el) el.outerHTML=cfpStrip(); }
 }
 function cfpModel(){
   const C=S.cfp; if(!C||!C.teams||C.teams.length!==12) return null;
@@ -2709,7 +2710,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator
 const ST_FILES=[
   ['Model picks (all sports)','data/picks.json',30],['Graded results / history','data/history.json',30],
   ['Live lines tracker','data/lines.json',1.5],['Injury tracker','data/injuries.json',1.5],
-  ['Season odds','data/season_sim.json',26],['NCAA bracket odds','data/cbb_bracket.json',26],['CFP bracket odds','data/cfp_bracket.json',26,'cfb'],
+  ['Season odds','data/season_sim.json',26],['NCAA bracket odds','data/cbb_bracket.json',26],['CFP bracket odds','data/cfp_bracket.json',26,'cfb'],['NFL, NBA, MLB brackets','data/brackets.json',26],
   ['Rating history','data/ratings_hist.json',26],
   ['NFL power ratings','data/nfl_ranks.json',8*24,'nfl'],['College FB ratings','data/cfb_ranks.json',8*24,'cfb'],
   ['NBA ratings','data/nba_ranks.json',30,'nba'],['College BB ratings','data/cbb_ranks.json',30,'cbb'],
@@ -4267,7 +4268,7 @@ document.addEventListener('click',e=>{
 /* ===== Dec 13 2026: new design, soft launch (html.nx). ?new=1 turns it on for this browser, ?new=0 turns it off.
    Kyle approved the "blend" mockup: sidebar menu, league tabs across the top, Home = featured game + game tables,
    record & system tucked in the menu. Also: live mode, line-move badges, My teams pinned, search across both sites,
-   light mode, Multiview "Add games". Classic design is untouched when the flag is off. ===== */
+   Multiview "Add games". Classic design is untouched when the flag is off. ===== */
 const NX_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb'];
 const NXI={
   arena:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 6v12M18 6v12M12 6v12"/></svg>',
@@ -4286,13 +4287,12 @@ const NXI={
    ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
 function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
   if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
-function nxTheme(){ try{ return localStorage.getItem('mgc_theme')||'dark'; }catch(e){ return 'dark'; } }
 function nxLastLg(){ const l=store.get('nxlast'); return LEAGUES[l]&&inSeason(l)?l:(NX_LG.find(inSeason)||'nfl'); }
 /* menu */
 function nxMenuHTML(){
   const it=(l,ic,label,sub,extra)=>`<button class="tab" role="tab" type="button" data-l="${l}" aria-selected="${S.league===l}">${ic}<span class="ml">${label}</span>${extra||''}${sub?`<span class="ms">${sub}</span>`:''}</button>`;
   const tag=t=>`<span class="nx-tag">${t}</span>`, ic=k=>`<span class="nx-ic">${NXI[k]}</span>`, blank='<span class="nx-ic"></span>';
-  const mvN=S.mv?S.mv.length:0, th=nxTheme(), arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);
+  const mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season')).join('');
   const sbh=document.documentElement.classList.contains('sbh');
   return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
@@ -4309,14 +4309,11 @@ function nxMenuHTML(){
     +`<details class="nx-rs"${S.nxRs||['hist','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
     +it('hist',blank,'Track record','')+it('status',blank,'System status','')+`</details>`)
     +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>Scoreboard ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
-    +`<button type="button" class="nx-tg" data-noodds="1" aria-pressed="${!NOODDS}"><span>Betting odds &amp; picks</span><span class="ms">${NOODDS?'Off':'On'}</span></button>`
-    +`<div class="nx-foot"><div class="nx-seg" role="group" aria-label="Theme">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" data-nxtheme="${v}" aria-pressed="${th===v}">${l}</button>`).join('')}</div></div>`;
+    +`<button type="button" class="nx-tg" data-noodds="1" aria-pressed="${!NOODDS}"><span>Betting odds &amp; picks</span><span class="ms">${NOODDS?'Off':'On'}</span></button>`;
 }
 document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-nxtheme],[data-nxoff],[data-nxon],[data-nxpick],[data-nxmenu]'); if(!t) return;
-  if(t.dataset.nxtheme){ const v=t.dataset.nxtheme; try{ localStorage.setItem('mgc_theme',v); }catch(_){} document.documentElement.setAttribute('data-theme',v); render(); return; }
-  if(t.dataset.nxoff||t.dataset.nxon){ store.set('nx',t.dataset.nxon?'1':'0'); location.replace(location.pathname+'?new='+(t.dataset.nxon?'1':'0')); return; }
+  const t=e.target.closest('[data-nxpick],[data-nxmenu]'); if(!t) return;
   if(t.dataset.nxpick){ S.nxPick=!S.nxPick; renderMV(); return; }
   if(t.dataset.nxmenu){ setMenu($('tabs').hidden); return; }
 });
@@ -4463,7 +4460,7 @@ document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.clos
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
 /* Dec 22 2026 (Kyle: "Make me a more interactive home screen, I want to keep the multiview"): Home = My Multiview, then
    Today (swipeable game cards from every sport with sport chips and Live / Up next / Final; tap = open the game,
-   + = add to Multiview), then My teams, Who to root for and Last night (they replaced Your call and Edges the same day). */
+   + = add to Multiview), then My teams, Who to root for, the playoff bracket and Last night (they replaced Your call and Edges the same day). */
 S.hx=S.hx||{lg:store.get('hxlg')||'all',f:''};
 const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
 const hxInt=x=>(x.p&&x.p.best?4:0)+(x.p&&x.p.pick?2:0)+((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?1:0);
@@ -4560,6 +4557,51 @@ function hmList(lg){
   if(lg==='cfb'||lg==='cbb'){ const go=()=>{ const R=teamRanks(lg); if(R&&R.teams) put(Object.entries(R.teams).map(([id,v])=>({id,abbr:v.abbr||'',name:v.team||v.abbr||id}))); else H['b_'+lg]=0; }; setTimeout(go,0); return; }
   getJSON(ESPNV2+LEAGUES[lg].path+'/standings',15000).then(j=>{ const out=[], walk=n=>{ if(!n) return; ((n.standings||{}).entries||[]).forEach(e=>{ const t=e.team||{}; if(t.id) out.push({id:String(t.id),abbr:t.abbreviation||'',name:t.displayName||t.name||''}); }); (n.children||[]).forEach(walk); }; walk(j); if(!out.length) throw new Error('no teams'); put(out); }).catch(()=>{ setTimeout(()=>{ H['b_'+lg]=0; },15000); });
 }
+/* Dec 22 2026 (Kyle): playoff brackets on Home, one button per sport. NFL, NBA and MLB come from data/brackets.json (scripts/brackets.py,
+   nightly); college football from cfpModel() (live scores included); college basketball from cbb_bracket.json, one region at a time.
+   All five are turned into the same shape: rounds of games, each {t:[id,id], proj:[bool,bool], p: % for the first team, pick, w, s:[..], st}. */
+const HB_LG=['nfl','cfb','cbb','nba','mlb'];
+S.hb=S.hb||{lg:HB_LG.includes(store.get('hbk'))?store.get('hbk'):'nfl',reg:''};
+function hbLoad(){ if(S.hb.at&&Date.now()-S.hb.at<30*60e3) return; S.hb.at=Date.now();
+  fetch('data/brackets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) S.hb.d=j; else S.hb.at=Date.now()-29*60e3; if(S.league==='home') renderHome(); }); }
+function hbData(lg){
+  const ncaa=id=>`https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`;
+  if(lg==='cfb'){ if(!S.cfp) return null; loadCfpEv(); const M=cfpModel(); if(!M) return null;
+    const teams={}; for(const [id,t] of Object.entries(M.byId)) teams[id]={abbr:t.abbr,name:t.team,seed:t.seed,logo:ncaa(id)};
+    const G=g=>({t:[g.a,g.b],proj:[!g.sureA,!g.sureB],p:Math.round(g.pA*100),pick:g.pick===g.a?0:1,w:g.win?(g.win===g.a?0:1):null,s:g.E&&g.E.state!=='pre'?[g.a,g.b].map(k=>g.E.tm[k]?g.E.tm[k].score:''):null,
+      st:g.E?(g.E.state==='pre'?`${g.E.date.toLocaleDateString([], {month:'short',day:'numeric'})} ${nxTime(g.E.date)}`:g.E.detail):'',live:g.E&&g.E.state==='in'});
+    const R=M.rounds.map(([name,gs])=>({name,games:gs.map(G)})); [1,2].forEach(i=>{ const a=R[i].games; if(i===1) R[i].games=[a[0],a[1],a[3],a[2]]; }); R[0].games=[0,1,3,2].map(i=>R[0].games[i]);
+    const f=R[3].games[0]; return {mode:f.w!=null?'final':'live',sub:S.cfp.projected?'Projected field':'Official field',lines:1,rounds:R,teams,champ:f.t[f.w??f.pick],note:S.cfp.projected?'Field is your model’s top 12 for now.':''}; }
+  if(lg==='cbb'){ const B=S.bk; if(!B||!B.teams) return null; const teams={}; B.teams.forEach(t=>{ teams[t.id]={name:t.team,abbr:t.team,seed:t.seed,rt:t.rating,logo:ncaa(t.id)}; });
+    const tabs=[...B.regions,'Final Four'], reg=tabs.includes(S.hb.reg)?S.hb.reg:tabs[0], ri=B.regions.indexOf(reg);
+    const line=k=>k<0?B.slots:B.modelPicks[k], game=(a,b,win,pj)=>({t:[a,b],proj:[pj,pj],p:Math.round(50*(1+erfJS((teams[a].rt-teams[b].rt)/10.7/Math.SQRT2))),pick:win===a?0:1,w:null});
+    const rd=(k,name)=>{ const src=line(k-1), w=line(k), n=64>>k, per=ri<0?n:n/4, o=ri<0?0:ri*per, out=[]; for(let i=o;i<o+per;i+=2) out.push(game(src[i],src[i+1],w[i/2],k>0)); return {name,games:out}; };
+    const rounds=ri<0?[rd(4,'Final Four'),rd(5,'Title game')]:[rd(0,'First round'),rd(1,'Second round'),rd(2,'Sweet 16'),rd(3,'Elite 8')];
+    return {mode:'projected',sub:B.projected?'Your model’s projected field':'Official field',lines:1,tabs,reg,rounds,teams,champ:ri<0?B.modelPicks[5][0]:B.modelPicks[3][ri],champLab:ri<0?'':`${reg} winner`,note:B.projected?'Not the official field, which comes out in March.':''}; }
+  const d=S.hb.d&&S.hb.d[lg]; if(!d) return null;
+  return {...d,lines:lg!=='nfl',sub:d.mode==='projected'?'If the season ended today':d.mode==='live'?`${esc(d.season)} playoffs`:`${esc(d.season)} results`};
+}
+function hmBracket(){
+  hbLoad(); const lg=S.hb.lg, B=hbData(lg), T=B&&B.teams;
+  const seg=`<div class="nx-seg hx-seg" role="group" aria-label="Playoff bracket">${HB_LG.map(l=>`<button type="button" data-hbk="${l}" aria-pressed="${l===lg}">${HLG[l]}</button>`).join('')}</div>`;
+  if(!B) return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff bracket</h2></div>${seg}<p class="nx-mu">${S.xLoaded&&S.hb.d?'This bracket shows up after the next nightly update.':'Loading…'}</p></section>`;
+  const side=(g,i)=>{ const id=g.t[i], t=T[id], win=g.w!=null, on=win?g.w===i:g.pick===i, sc=g.s&&(win||g.live||g.st==='Series')?g.s[i]:null, p=g.p==null||NOODDS?'':(i?100-g.p:g.p)+'%';
+    return `<button type="button" class="hb-t${on?(win?' won':' pk'):''}${win&&!on?' lost':''}${g.proj&&g.proj[i]?' pj':''}${S.fav[lg+'|'+id]?' fv':''}" data-team="${lg}|${esc(id)}|${esc(t.abbr)}|${esc(t.name)}"><i>${t.seed}</i><img src="${esc(t.logo)}" alt="" loading="lazy"><b>${esc(t.name.length>(lg==='cfb'?13:10)&&lg!=='cbb'?t.abbr:t.name)}</b><span class="mono">${sc!=null?esc(sc):p}</span></button>`; };
+  const cols=B.rounds.map((r,ri)=>{ const gs=r.games.map((g,i)=>{ const c=g.c&&g.c!==((r.games[i-1]||{}).c)?`<span class="hb-c">${esc(g.c)}</span>`:'';
+      const box=g.bye?`<div class="hb-m">${side({...g,pick:0,p:null},0)}<span class="hb-by">First-round bye</span></div>`:`<div class="hb-m${g.live?' live':''}">${side(g,0)}${side(g,1)}</div>`;
+      return `<div class="hb-g">${box.replace(/^(<div class="[^"]*">)/,`$1${c}`)}${g.st&&g.st!=='Final'&&g.st!=='Series'?`<span class="hb-st">${esc(g.st)}</span>`:''}</div>`; }).join('');   // the label and the time sit outside the box so the lines still meet its middle
+    const nx=B.rounds[ri+1], k=nx?r.games.length/nx.games.length:0;
+    return `<div class="hb-r${B.lines&&k===2?' j2':B.lines&&k===1?' j1':''}${B.lines&&ri?' in':''}"><h4>${esc(r.name)}</h4><div class="hb-gs">${gs}</div></div>`; }).join('');
+  const c=T[B.champ], fin=B.mode==='final'&&!B.champLab, more=lg==='cfb'||lg==='cbb';
+  const champ=c?`<button type="button" class="hb-ch" data-team="${lg}|${esc(B.champ)}|${esc(c.abbr)}|${esc(c.name)}"><img src="${esc(c.logo)}" alt=""><span><small>${fin?'Champion':lg==='mlb'?'Best record':B.champLab?`Model’s ${esc(B.champLab)}`:'Model’s champion'}</small><b>${esc(c.name)}</b></span></button>`:'';
+  const sub=B.tabs?`<div class="hx-chips">${B.tabs.map(r=>`<button type="button" class="hx-chip" data-hbr="${esc(r)}" aria-pressed="${r===B.reg}">${esc(r)}</button>`).join('')}</div>`:'';
+  const note=[fin?'':lg==='mlb'?'Faded teams are projected: the better record advances.':'Faded teams are projected: your model’s favorite advances.',B.note||''].filter(Boolean).join(' ');
+  return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff bracket</h2>${more?`<button class="go" type="button" data-hbgo="${lg==='cfb'?'cfp':'ncaa'}">Full page →</button>`:''}<span class="s">${B.sub}</span></div>${seg}${sub}${champ}<div class="hb-w${B.rounds[0].games[0].c||lg==='cfb'?' tall':''}" id="hbrail">${cols}</div><p class="hx-note">${note}</p></section>`;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-hbk],[data-hbr],[data-hbgo]'); if(!t) return;
+  if(t.dataset.hbgo){ S.bkWhich=t.dataset.hbgo; S.league='bracket'; S.token++; clearTimeout(S.timer); render(); openView(); window.scrollTo(0,0); return; }
+  if(t.dataset.hbk){ S.hb.lg=t.dataset.hbk; store.set('hbk',S.hb.lg); } else S.hb.reg=t.dataset.hbr;
+  const r=$('hbrail'); if(r) r.scrollLeft=0; renderHome(); });
 /* Last night: the finals that stood out. Upset = the winner your model gave the smallest chance. */
 function hmNight(){
   const L=S.hm3.ln; if(!L||!L.ev) return ''; const fin=L.ev.filter(x=>x.g.state==='post'&&hxWin(x.g)); if(!fin.length) return '';
@@ -4613,7 +4655,7 @@ function nxHomeTop(){
   const xs=nxScope();
   let h=nxMyMV();
   h+=xs.length?hxToday(xs):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
-  let cols=hmTeams()+hmRoot()+hmNight();
+  let cols=hmTeams()+hmRoot()+hmBracket()+hmNight();
   if(NOODDS) cols+=nxSec('Fantasy','your players, matchups & streaks',`<p class="nx-mu">Start/sit, waiver risers, streaks and injury news for NFL, NBA and MLB.</p><button class="nx-btn pri" type="button" data-l="fan">Open Fantasy →</button>`);
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
@@ -4622,9 +4664,9 @@ function renderHome(){
   const el=$('hist'); if(!el) return;
   renderTicker();
   let top=$('nxh'); if(!top||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div>'; top=$('nxh'); }
-  const h=nxHomeTop(); if(top.__h!==h){ const keep=!S.hxReset, sl=['hxrail','hxchips'].map(id=>{ const e=$(id); return e?e.scrollLeft:0; });
+  const h=nxHomeTop(); if(top.__h!==h){ const keep=!S.hxReset, sl=['hxrail','hxchips','hbrail'].map(id=>{ const e=$(id); return e?e.scrollLeft:0; });
     top.innerHTML=h; top.__h=h; S.hxReset=false;
-    ['hxrail','hxchips'].forEach((id,i)=>{ const e=$(id); if(e&&(keep||id==='hxchips')&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
+    ['hxrail','hxchips','hbrail'].forEach((id,i)=>{ const e=$(id); if(e&&(keep||id!=='hxrail')&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
 }
 /* Dec 13 2026: game cards, option A ("scoreboard rows"). Quick glance row -> tap for a quick panel (line, total,
    model, weather, reason, + Multiview) -> "Full details" opens the full card with its tabs (Model, Game, Players, Injuries...). */
@@ -4737,7 +4779,7 @@ const wrHref=(lg,g)=>`#/war/${lg}/${g.id}`,   // Dec 22 2026: opens War Room ins
 /* Dec 22 2026 (Kyle: "integrate the war room into this repo so that it feels like its part of the dashboard"; he picked
    "Embed the live War Room"). War Room stays its own site, built in another chat, and shows here in a frame on the same
    origin (kfarris85.github.io), so the other chat's updates appear right away. The dashboard header, menu, bottom bar
-   and theme sit around it; its own title and theme button are hidden, its theme follows the dashboard's, the address
+   and theme sit around it; its own title and theme button are hidden, it runs dark like the dashboard, the address
    bar keeps the game you're on (#/war/cbb/<id>), and its links back to the dashboard stay in this page.
    Update (same day): War Room added an embed=1 mode on its side (no title or theme button, theme from mgc_theme, "Back"), so the page-hacking workarounds here were removed. */
 S.warSub=S.warSub||'';
@@ -4767,19 +4809,19 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#/war"
 const wrAmt=(v,D)=>Math.abs(v).toFixed(D.edge==='points'?1:2);   // goals and MLB runs are small numbers
 const wrOrd=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 if(S.nxView==='match'&&LEAGUES[S.league]) setTimeout(wrLoad,0);
-/* team colors that read on this theme's card and never look alike (same rules as War Room) */
+/* team colors that read on the dark cards and never look alike (same rules as War Room) */
 const wrLin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4, wrGam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;
 function wrLab(h){ const [r,g,b]=[0,2,4].map(i=>wrLin(parseInt(h.substr(i,2),16)/255)), l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b), m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b), s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
   return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]; }
 function wrHex([L,a,b]){ const l=(L+.3963377774*a+.2158037573*b)**3, m=(L-.1055613458*a-.0638541728*b)**3, s=(L-.0894841775*a-1.291485548*b)**3;
   return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>Math.round(255*Math.min(1,Math.max(0,wrGam(Math.max(0,v))))).toString(16).padStart(2,'0')).join(''); }
 const wrCol={};
-function wrColors(lg,g,E){ const dk=nxTheme()!=='light', key=[lg,g.id,dk].join('|'); if(wrCol[key]) return wrCol[key];
+function wrColors(lg,g,E){ const key=lg+'|'+g.id; if(wrCol[key]) return wrCol[key];
   const ok=c=>/^[0-9a-f]{6}$/i.test(c||''), dist=(p,q)=>{ const x=wrLab(p), y=wrLab(q); return 100*Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]); };
-  const fit=c=>{ const x=wrLab(c); x[0]=dk?Math.max(x[0],.64):Math.min(x[0],.62); return wrHex(x); };
+  const fit=c=>{ const x=wrLab(c); x[0]=Math.max(x[0],.64); return wrHex(x); };
   const cs=(t,m)=>{ const l=[t.color||m[1],t.alt||m[2]].filter(ok).filter(x=>wrLab(x)[0]<.96); return l.length?l:['7a8798']; };
   let best=null; cs(g.home,E.H).forEach((h,i)=>cs(g.away,E.A).forEach((a,j)=>{ const p=fit(a), q=fit(h), d=dist(p,q), s=Math.min(d,24)-(i*5+j*3); if(!best||s>best.s) best={s,d,a:p,h:q}; }));
-  if(best.d<15){ const x=wrLab(best.a); x[0]=dk?.88:.36; x[1]*=.35; x[2]*=.35; best.a=wrHex(x); if(dist(best.a,best.h)<15){ const y=wrLab(best.h); y[0]=dk?.64:.62; best.h=wrHex(y); } }
+  if(best.d<15){ const x=wrLab(best.a); x[0]=.88; x[1]*=.35; x[2]*=.35; best.a=wrHex(x); if(dist(best.a,best.h)<15){ const y=wrLab(best.h); y[0]=.64; best.h=wrHex(y); } }
   return wrCol[key]=`--wa:#${best.a};--wh:#${best.h}`; }
 /* the card face: teams on the left, one bar per area on the right (up = away team better, down = home), the gap in words, the model's pick */
 function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge, ab=t=>esc(t.abbr||t.short||'');

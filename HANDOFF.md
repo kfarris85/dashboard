@@ -23,7 +23,7 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 | File | What's in it |
 | --- | --- |
 | index.html (~14 KB) | Markup only. Declares `const BUILD='…'` and loads `app.css?v=BUILD` and `app.js?v=BUILD`. |
-| app.css (~185 KB) | All styles, plus light-theme overrides under `html.nx[data-theme="light"]`. |
+| app.css (~185 KB) | All styles. Dark only since Dec 22 2026: one set of colors in `:root`, no light or auto theme. |
 | app.js (~640 KB) | Game Center: Home, sport pages, Multiview, cards, nav, update banner, Multiview widget sync. |
 | arena.js (~100 KB) | The Arena. Loads lazily as an IIFE. Gets helpers from `window.__GC` and returns `window.__GC_AR={renderArena,loadArena}`. A new shared helper must be added to the list in `arenaLoad()` in app.js. |
 | fantasy.js (~35 KB) | The Fantasy tab. Lazy IIFE like arena.js: helpers from `window.__GC` (set in `fanLoad()` in app.js), returns `window.__GC_FAN={renderFan,loadFan}`. |
@@ -70,7 +70,7 @@ The computer is often offline. When it is, build the file anyway and tell Kyle t
 - Serve the site with `python3 -m http.server 8765` from the repo. Start it in the same command as the test, because background servers get stopped between turns.
 - Tests use Playwright with `/usr/bin/google-chrome`.
 - Test scripts were in `/home/claude/tests`, with ESPN mocked from saved JSON (nba_sum, nhl_sum, epl_sum, …). That folder is not in the repo, so a new session rebuilds what it needs.
-- Check at 390 px (phone) and 1280 px, in dark and light themes. Confirm there are no page errors and look at screenshots of what changed.
+- Check at 390 px (phone) and 1280 px. Confirm there are no page errors and look at screenshots of what changed.
 - ESPN can't be reached from the build container (proxy 403). Use the cloud browser for live checks on the real site.
 
 ## What shipped this session (Dec 15–16)
