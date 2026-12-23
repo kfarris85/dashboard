@@ -3914,7 +3914,17 @@ function watchHTML(){
     <div class="mk-list">${W.tests.map(t=>`<div class="mk-row"><div><b>${esc(t.name)}</b></div>
       <div>Since ${esc(W.start.slice(5))}: ${r(t.now)}${t.passed?' ✅ passed':''}${t.next&&t.next.length?` · up next: <b>${t.next.map(esc).join(', ')}</b>`:''}</div>
       ${t.past?`<div class="muted">Past: ${r(t.past)} · ${esc(t.past_note)}</div>`:''}${t.check&&t.check.w+t.check.l?`<div class="muted">Check: ${r(t.check)} · ${esc(t.check_note)}</div>`:''}${t.note?`<div class="muted">${esc(t.note)}</div>`:''}</div>`).join('')}</div>
+    ${modelsHTML(W.models)}
     <p class="lc-note">Statistical output, not betting advice.</p></div>`;
+}
+function modelsHTML(M){   // Dec 23 2026: upgraded models running beside the live ones
+  if(!M||!M.length) return '';
+  const f=(m,v)=>m.unit==='pts'?Number(v).toFixed(2):Number(v).toFixed(3);
+  const line=(m,a)=>`upgraded <b>${f(m,a[0])}</b>, live ${f(m,a[1])}, Vegas ${f(m,a[2])}`;
+  const grp=(u,t)=>{ const x=M.filter(m=>m.unit===u); return x.length?`<p class="sub" style="margin:10px 0 4px">${t}</p><div class="mk-list">${x.map(m=>`<div class="mk-row"><div><b>${esc(m.name)}</b></div>
+    <div>Live, ${m.n} game${m.n===1?'':'s'}: ${m.n?line(m,m.now):'<span class="muted">none graded yet</span>'}</div>
+    <div class="muted">Past: ${line(m,m.past)} · ${Number(m.past_n).toLocaleString()} games, ${esc(m.span)}</div></div>`).join('')}</div>`:''; };
+  return `<h3 style="margin:14px 0 4px">🔧 Upgraded models, side by side</h3>${grp('pts','Average miss in points. Lower is better.')}${grp('ll','Win-chance error (log loss). Lower is better; small gaps matter.')}`;
 }
 function renderOpp(){
   const el=$('hist'); if(!el) return;

@@ -1,3 +1,11 @@
+# Upgraded NBA, college hoops, NHL and soccer models, side by side (Dec 23, 2026)
+
+- Four more sports tested the way CFB was. All four have an upgraded version that beat the live one on unseen seasons; MLB had nothing. Results in PLAYBOOK.md Section 9. Live picks are unchanged.
+- **scripts/next_models.py** (college hoops, NHL, Premier League, MLS) runs inside the Watch List workflow. **scripts/nba_next.py** runs as an extra step in the NBA workflow, after the live picks, on the same lineups and injuries; if it fails, the live run is not affected.
+- Each game is logged once before it starts in data/watch/next_<league>.csv and graded beside the live model and the line. Best bets shows "Upgraded models, side by side".
+- New data files: cbb_next_state.json (end-of-2025-26 ratings; rolls forward each November), cbb_lines.csv and nba_lines.csv (closing lines this season), cbb_teams.json (team id map). CollegeBasketballData: one call per run.
+- Watch List's afternoon run now goes through June. BUILD 2026-12-23-nm1.
+
 # College football switched to the upgraded model (Dec 23, 2026)
 
 - Kyle OK'd it. The Drive script build_ratings.py now carries a copy of scripts/cfb_next.py, so the Thursday picks, the Sunday opener run, the site's CFB ranks, the playoff odds and the GitHub shadow run all use it. picks.py, params.json (win % spread 15.25, home field 3.5 / 2.5) and every sheet format are unchanged. Picks already posted were not touched.

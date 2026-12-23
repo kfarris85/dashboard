@@ -229,7 +229,29 @@ The cost of the strict bar is speed: with a true 55% edge it would turn on only 
 - Runs from Drive (scripts/build_ratings.py carries a copy of scripts/cfb_next.py). Win % still uses a 15.25-pt spread of results; it fit best for the new model too. Weak spot: it assumes the last game's main passer starts. Bowl opt-outs, transfers and late injuries need an override in data/watch/cfb_qb.json; there is no reliable free college injury feed.
 - **Switched Dec 23, 2026** (Kyle's OK). scripts/cfb_backtest.py rebuilds the whole test from public files; the version that went live measured 12.63 against 12.99. At opening lines, 7+ pt gaps in 2023-26 went 167-124 (old model 297-241 on the same lines).
 - **To undo:** put the Dec 1, 2026 build_ratings.py and MANIFEST.sha256 back in the Drive scripts folder.
-- **Next to test, same method:** NBA expected-lineup minutes; QB draft position and age for new starters; MLB starters on SIERA or xFIP.
+- **Next to test, same method:** QB draft position and age for new starters; MLB starters on SIERA or xFIP.
+
+## 9. The other sports, same test (Dec 23, 2026)
+
+Every model was rebuilt first and matched its saved backtest (NBA 68.0% winners, 10.69 miss; college hoops 74.5% / 74.4%; MLB 57.3%). Tuned on earlier seasons, checked on later ones. Closing lines for 2014-2027 are on the repo branch research-lines.
+
+| Sport | Unseen seasons | Live model | Upgraded | Vegas | What changed |
+| --- | --- | --- | --- | --- | --- |
+| College hoops | 2021-22 to now, 29,210 games | 9.25 pts | **9.01** | 8.87 | Ratings from 70% closing line + 30% score; 3-point luck pulled 30% to average; last season counts more (85%, was 60%) |
+| NBA | 2022-23 to 2025-26, 4,923 games | 10.69 pts | **10.57** | 10.41 | Player and team values read from past closing lines |
+| NBA, this season (nothing tuned on it) | 438 games | 10.97 pts | **10.75** | 10.70 | |
+| NHL | 2024-25 to now, 3,231 games | .6715 | **.6688** | .6647 | Back-to-backs: a tired team loses about 6 points of win chance. Better in 12 of 13 seasons |
+| Premier League | 2021-22 to now, 2,060 | .984 | **.973** | .962 | Ratings from past closing odds, 45-day half-life |
+| MLS | 2021 to 2026, 3,082 | 1.048 | **1.040** | 1.025 | Same |
+| MLB | 2024 to 2026, 7,249 | .6782 | .6778 | .6763 | Nothing beat noise. Left alone |
+
+NHL and soccer use log loss (error in the win chance). The Premier League gain varies a lot by season; it was worse in 2024-25 and this season so far.
+
+- **None of these beats the closing line.** College hoops first looked like 54% on 3+ pt gaps (5,101 games). Part of that was bad data: 1-5% of games a season had a spread that contradicted the moneyline. On clean, non-neutral games it was 1,791-1,615 (52.6%), about break-even. NBA: 48.5%.
+- Tested and rejected: NBA rest days beyond back-to-backs, season phase, longer form memory; NHL past-line ratings (helped 2015-22, hurt since), starting goalies (tiny gain), rest beyond back-to-backs; hoops pace-adjusted margin, blowout cap, recency; MLB market ratings for teams and starting pitchers.
+- UFC was not retested: its win % already starts from the closing line. Golf was not tested.
+- They run beside the live models (scripts/next_models.py, scripts/nba_next.py) and are graded on the Best bets page. No picks, no stars.
+- **To switch one:** Kyle's call. NHL's change is the simplest.
 
 ## Sources
 

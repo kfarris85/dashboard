@@ -264,7 +264,10 @@ def main():
     ]
     for t in tests:
         t['passed'] = ML.clears_bar(t['now']['w'], t['now']['l'])
-    out = dict(updated=NOW.isoformat(timespec='minutes'), start=START, bar=f'{ML.STAR_MIN_N}+ graded and 95% confidence', tests=tests)
+    import next_models
+    if '--backfill' not in sys.argv:
+        next_models.run(REPO, D, NOW, problems)
+    out = dict(models=next_models.summary(D), updated=NOW.isoformat(timespec='minutes'), start=START, bar=f'{ML.STAR_MIN_N}+ graded and 95% confidence', tests=tests)
     json.dump(out, open(os.path.join(D, 'summary.json'), 'w'), ensure_ascii=False, indent=1)
     for t in tests:
         print(t['name'], '| now', t['now'], '| check', t.get('check'), '| next', t['next'])

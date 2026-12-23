@@ -67,12 +67,17 @@ jobs:
           run="${{ inputs.run }}"; rflag=""; [ -n "$run" ] && [ "$run" != "auto" ] && rflag="--run $run"
           fflag=""; [ "${{ inputs.force }}" = "true" ] && fflag="--force"
           python3 -I scripts/nba_daily.py . "$RUNNER_TEMP/hoopr" $flag $rflag $fflag
+      - name: Upgraded model, side by side (no picks)
+        continue-on-error: true
+        timeout-minutes: 12
+        run: if [ -f "$RUNNER_TEMP/nba_next.json" ]; then python3 scripts/nba_next.py . "$RUNNER_TEMP/nba_next.json"; fi
       - name: Commit and push
         if: always() && (inputs.mode || env.MODE) == 'live'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/nba
+          if [ -f data/watch/next_nba.csv ]; then git add data/watch/next_nba.csv; fi
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "NBA model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

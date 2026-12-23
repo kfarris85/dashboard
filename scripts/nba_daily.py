@@ -772,6 +772,9 @@ def main():
     args = [sys.executable, '-I', os.path.join(sd, 'predict.py'), sd, data, os.path.join(data, 'upcoming.csv'),
             os.path.join(data, 'injuries_raw.json'), out, str(TODAY)] + ([off_csv] if off_csv else [])
     run(*args)
+    if not SHADOW and RUN != 'late' and os.environ.get('RUNNER_TEMP'):   # Dec 23 2026: the next workflow step runs the upgraded model on the same inputs
+        json.dump(dict(scripts=sd, data=data, upcoming=os.path.join(data, 'upcoming.csv'), injuries=os.path.join(data, 'injuries_raw.json'), official=off_csv, asof=str(TODAY), run=RUN),
+                  open(os.path.join(os.environ['RUNNER_TEMP'], 'nba_next.json'), 'w'))
 
     import pandas as pd
     pk = pd.read_csv(os.path.join(out, 'picks.csv'), dtype={'game_id': str})
