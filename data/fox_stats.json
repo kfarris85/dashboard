@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:43:27+00:00",
+ "updated": "2026-12-23T20:43:35+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1597,34 +1597,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "32.4",
-     "27.6"
+     "TOTAL YARDS",
+     "232",
+     "185"
+    ],
+    [
+     "TOTAL PLAYS",
+     "35",
+     "29"
+    ],
+    [
+     "YARDS PER PLAY",
+     "6.6",
+     "6.4"
     ],
     [
      "PASS YARDS",
-     "174.5",
-     "225.7"
+     "111",
+     "155"
     ],
     [
-     "RUSH YARDS",
-     "205.5",
-     "155.4"
+     "YARDS PER PASS",
+     "10.1",
+     "7.8"
     ],
     [
-     "OPP PTS/G",
-     "23.3",
-     "19.8"
+     "RUSHING YARDS",
+     "121",
+     "30"
     ],
     [
-     "OPP PASS YARDS",
-     "205.3",
-     "176.6"
+     "RUSH AVG",
+     "5.0",
+     "3.3"
     ],
     [
-     "OPP RUSH YARDS",
-     "146.3",
-     "147.6"
+     "TURNOVERS",
+     "1",
+     "1"
     ]
    ]
   },
@@ -1796,7 +1806,7 @@
     [
      "PPG Allowed",
      "117.0",
-     "114.7"
+     "114.8"
     ]
    ]
   },
@@ -1902,7 +1912,7 @@
     [
      "PPG",
      "116.3",
-     "110.5"
+     "110.6"
     ],
     [
      "RPG",
