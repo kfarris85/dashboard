@@ -51,7 +51,7 @@ function arSel(){
 async function loadArena(force){
   if(S.ar.flight&&!force) return; S.ar.flight=true; clearTimeout(S.ar.timer);
   const sel0=arSel(), selLg=sel0?sel0.lg:(S.ar.f!=='all'?S.ar.f:null), now=Date.now();
-  await Promise.all(AR_LG.filter(inSeason).filter(lg=>force&&!S.ar.bAt[lg]||lg===selLg||now-(S.ar.bAt[lg]||0)>(S.ar.rz&&/^(nfl|cfb|mlb)$/.test(lg)?11000:60000)).map(lg=>{ const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
+  await Promise.all(AR_LG.filter(inSeason).filter(lg=>force&&!S.ar.bAt[lg]||lg===selLg||now-(S.ar.bAt[lg]||0)>(S.ar.rz&&/^(nfl|cfb|mlb)$/.test(lg)?11000:60000)).map(lg=>{ const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day'){ const d0=new Date(), y=new Date(d0); y.setDate(y.getDate()-1); q.set('dates',d0.getHours()<6?ymd(y)+'-'+ymd(d0):ymd(d0)); }   // Dec 22 2026: until 6 AM also ask for yesterday, so a game still going past midnight stays in the Arena
     return getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>{ S.home.ev[lg]=(d.events||[]).map(norm); S.ar.bAt[lg]=Date.now(); }).catch(()=>{}); }));
   arRZ(); const x=arSel(); if(S.league==='arena') renderArena();
   if(x&&x.g.state!=='pre'){ const k=arKey(x), c=S.ar.sum[k];
@@ -320,7 +320,7 @@ function arModel(g,lg){
   const L=nxML(g,p);
   if(L){ const lead=L.sd==='home'?hs-as:as-hs;
     const st=pre?`model ${Math.round(L.m)}%${L.v!=null?` · Vegas ${Math.round(L.v)}%`:''}`:fin?(lead>0?'won':lead<0?'lost':'tied'):lead>0?`ahead by ${lead}`:lead<0?`behind by ${-lead}`:'tied';
-    cells.push(`<div><span>Moneyline</span><b class="mono">${esc(L.ab)} ${nxHeatW(L.m)}${L.v!=null&&!pre?` <small>V${Math.round(L.v)}</small>`:''}</b><em class="${!pre&&lead>0?'good':!pre&&lead<0?'bad':''}">${st}</em></div>`); }
+    cells.push(`<div><span>Moneyline</span><b class="mono">${esc(L.ab)} ${nxHeatW(L.m)}${L.v!=null&&!pre?` <small>Vegas ${Math.round(L.v)}%</small>`:''}</b><em class="${!pre&&lead>0?'good':!pre&&lead<0?'bad':''}">${st}</em></div>`); }
   if(p.total&&p.lean){ const t=+p.total, now=as+hs, ov=/^o/i.test(p.lean), f1=v=>(+v).toFixed(1).replace(/\.0$/,'');
     const st=pre?(p.fTotal?`model ${esc(p.fTotal)}`:''):fin?(now===t?'push':(now>t)===ov?`hit (${now})`:`missed (${now})`):ov?(now>t?`over already (${now})`:`${now} so far · ${f1(Math.max(0,t-now))} to go`):(now>t?`over the line (${now})`:`${now} so far · ${f1(t-now)} of room`);
     cells.push(`<div><span>Total</span><b class="mono">${esc(p.lean)} ${esc(p.total)}</b><em>${st}</em></div>`); }
@@ -452,8 +452,9 @@ function arFieldCard(x,sm){
     poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&fbOwnSide(pm[1],pt,pt===A?H:A);
     ball=abs(pm?(own?100-n2:n2):50,poss);
     if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (Kyle): & Goal = line to gain on the goal line
-  } else if(plays.length&&g.state==='in'){ const lp=plays[plays.length-1], k=arKind(lp);
-    if(lp.e&&k!=='td'){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null) fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
+  } else if(plays.length&&g.state==='in'){ let lp=null; for(let i=plays.length-1;i>=0&&!lp;i--) if(plays[i].e&&!/timeout|end of|end period|two-minute|official|coin toss/i.test(plays[i].ty||'')) lp=plays[i];   // Dec 22 2026: a timeout's spot is bogus (ESPN gave GASO's own 8 as TOL 8): place the ball from the last real play
+    const k=lp&&arKind(lp);
+    if(lp&&k!=='td'){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null) fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
   // Dec 15 2026 (Kyle): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
   // down and distance after the drive's last real play, so the yellow line stays on the field.
   if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ if(/timeout|end of|official/i.test(plays[i].ty||'')) continue; const e=plays[i].e; if(!e||!(e.down>0)||e.dist==null) continue;   // timeouts carry no real down: skip them
