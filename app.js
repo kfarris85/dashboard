@@ -4504,7 +4504,7 @@ if(!store.get('favseed')){ store.set('favseed','1');   // his five, followed onc
   [['nfl','2','BUF','Bills'],['nfl','25','SF','49ers'],['nfl','12','KC','Chiefs'],['nfl','8','DET','Lions'],['mlb','18','HOU','Astros']].forEach(([lg,id,abbr,name])=>{ if(!S.fav[lg+'|'+id]) S.fav[lg+'|'+id]={lg,id,abbr,name}; });
   store.set('fav',JSON.stringify(S.fav)); }
 const NFLN={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',KC:'Chiefs',LA:'Rams',LAC:'Chargers',LV:'Raiders',MIA:'Dolphins',MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',PHI:'Eagles',PIT:'Steelers',SEA:'Seahawks',SF:'49ers',TB:'Buccaneers',TEN:'Titans',WAS:'Commanders'};
-const nflLogo=t=>`https://a.espncdn.com/i/teamlogos/nfl/500/${({LA:'lar',WAS:'wsh'})[t]||t.toLowerCase()}.png`;
+const nflLogo=t=>`https://a.espncdn.com/i/teamlogos/nfl/500-dark/${({LA:'lar',WAS:'wsh'})[t]||t.toLowerCase()}.png`;
 const hmPct=v=>v>=99.5&&v<100?'99+%':v>0&&v<1?'under 1%':Math.round(v)+'%';
 function hmLoad(){   // everything here loads once and fills in when it lands
   const again=()=>{ if(S.league==='home') renderHome(); }, H=S.hm3, now=Date.now();
@@ -4545,7 +4545,7 @@ function hmTeams(){
   const F=Object.values(S.fav).filter(t=>LEAGUES[t.lg]), H=S.hm3, ed=H.edit, ord=k=>HOME_LG.indexOf(k);
   const rk=t=>{ const r=teamRankRow(t.lg,t); return r?+(t.lg==='nba'?r.power:r.rating):-99; };
   F.sort((a,b)=>(!inSeason(a.lg))-(!inSeason(b.lg))||ord(a.lg)-ord(b.lg)||rk(b)-rk(a));
-  const rows=F.map(t=>{ const k=t.lg+'|'+t.id, I=H.info[k], sp=hmSpark(t.lg,t), od=hmOdds(t.lg,t)||(I&&esc(I.stand))||'', nm=esc((I&&I.name)||t.name||t.abbr||''), logo=(I&&I.logo)||(t.lg==='nfl'?nflLogo(NFLV[t.abbr]||t.abbr):'');
+  const rows=F.map(t=>{ const k=t.lg+'|'+t.id, I=H.info[k], sp=hmSpark(t.lg,t), od=hmOdds(t.lg,t)||(I&&esc(I.stand))||'', nm=esc((I&&I.name)||t.name||t.abbr||''), logo=dkLogo(I&&I.logo)||(t.lg==='nfl'?nflLogo(NFLV[t.abbr]||t.abbr):'');
     return `<div class="mt-r"><button class="mt-o" type="button" data-team="${esc(k)}|${esc(t.abbr||'')}|${esc(t.name||'')}">${logo?`<img src="${esc(logo)}" alt="" loading="lazy">`:'<span class="mt-nl"></span>'}<span class="mt-m"><span class="mt-n"><b>${nm}</b>${I&&I.rec?`<em>${esc(I.rec)}</em>`:''}</span>${od?`<span>${od}</span>`:''}<span class="mt-g">${hmNext(t.lg,t,I)}</span></span></button>${ed?`<button class="mt-x" type="button" data-fav="${esc(k)}|${esc(t.abbr||'')}|${esc(t.name||'')}" aria-label="Remove ${nm}">✕</button>`:sp?`<span class="mt-t" title="Your model's power rating since early November">${sp.svg}<span class="mono">${sp.now>0?'+':''}${sp.now.toFixed(1)}</span></span>`:''}</div>`; }).join('');
   let add=''; if(ed){ const L=H.lists[H.addLg]; if(!L) hmList(H.addLg);
     add=`<div class="mt-add"><select id="mtlg" aria-label="Sport">${['nfl','cfb','nba','cbb','mlb','nhl'].map(l=>`<option value="${l}"${l===H.addLg?' selected':''}>${HLG[l]}</option>`).join('')}</select><select id="mtteam" aria-label="Add a team"><option value="">${L?'Add a team…':'Loading…'}</option>${(L||[]).filter(x=>!S.fav[H.addLg+'|'+x.id]).map(x=>`<option value="${esc(H.addLg+'|'+x.id+'|'+x.abbr+'|'+x.name)}">${esc(x.name)}</option>`).join('')}</select></div>`; }
@@ -4564,6 +4564,7 @@ const HB_LG=['nfl','cfb','cbb','nba','mlb'];
 S.hb=S.hb||{lg:HB_LG.includes(store.get('hbk'))?store.get('hbk'):'nfl',reg:''};
 function hbLoad(){ if(S.hb.at&&Date.now()-S.hb.at<30*60e3) return; S.hb.at=Date.now();
   fetch('data/brackets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) S.hb.d=j; else S.hb.at=Date.now()-29*60e3; if(S.league==='home') renderHome(); }); }
+const dkLogo=u=>String(u||'').replace(/\/teamlogos\/(nfl|nba|mlb)\/500\//,'/teamlogos/$1/500-dark/');   // ESPN's versions for dark backgrounds
 function hbData(lg){
   const ncaa=id=>`https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`;
   if(lg==='cfb'){ if(!S.cfp) return null; loadCfpEv(); const M=cfpModel(); if(!M) return null;
@@ -4586,14 +4587,14 @@ function hmBracket(){
   const seg=`<div class="nx-seg hx-seg" role="group" aria-label="Playoff bracket">${HB_LG.map(l=>`<button type="button" data-hbk="${l}" aria-pressed="${l===lg}">${HLG[l]}</button>`).join('')}</div>`;
   if(!B) return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff bracket</h2></div>${seg}<p class="nx-mu">${S.xLoaded&&S.hb.d?'This bracket shows up after the next nightly update.':'Loading…'}</p></section>`;
   const side=(g,i)=>{ const id=g.t[i], t=T[id], win=g.w!=null, on=win?g.w===i:g.pick===i, sc=g.s&&(win||g.live||g.st==='Series')?g.s[i]:null, p=g.p==null||NOODDS?'':(i?100-g.p:g.p)+'%';
-    return `<button type="button" class="hb-t${on?(win?' won':' pk'):''}${win&&!on?' lost':''}${g.proj&&g.proj[i]?' pj':''}${S.fav[lg+'|'+id]?' fv':''}" data-team="${lg}|${esc(id)}|${esc(t.abbr)}|${esc(t.name)}"><i>${t.seed}</i><img src="${esc(t.logo)}" alt="" loading="lazy"><b>${esc(t.name.length>(lg==='cfb'?13:10)&&lg!=='cbb'?t.abbr:t.name)}</b><span class="mono">${sc!=null?esc(sc):p}</span></button>`; };
+    return `<button type="button" class="hb-t${on?(win?' won':' pk'):''}${win&&!on?' lost':''}${g.proj&&g.proj[i]?' pj':''}${S.fav[lg+'|'+id]?' fv':''}" data-team="${lg}|${esc(id)}|${esc(t.abbr)}|${esc(t.name)}"><i>${t.seed}</i><img src="${esc(dkLogo(t.logo))}" alt="" loading="lazy"><b>${esc(t.name.length>(lg==='cfb'?13:10)&&lg!=='cbb'?t.abbr:t.name)}</b><span class="mono">${sc!=null?esc(sc):p}</span></button>`; };
   const cols=B.rounds.map((r,ri)=>{ const gs=r.games.map((g,i)=>{ const c=g.c&&g.c!==((r.games[i-1]||{}).c)?`<span class="hb-c">${esc(g.c)}</span>`:'';
       const box=g.bye?`<div class="hb-m">${side({...g,pick:0,p:null},0)}<span class="hb-by">First-round bye</span></div>`:`<div class="hb-m${g.live?' live':''}">${side(g,0)}${side(g,1)}</div>`;
       return `<div class="hb-g">${box.replace(/^(<div class="[^"]*">)/,`$1${c}`)}${g.st&&g.st!=='Final'&&g.st!=='Series'?`<span class="hb-st">${esc(g.st)}</span>`:''}</div>`; }).join('');   // the label and the time sit outside the box so the lines still meet its middle
     const nx=B.rounds[ri+1], k=nx?r.games.length/nx.games.length:0;
     return `<div class="hb-r${B.lines&&k===2?' j2':B.lines&&k===1?' j1':''}${B.lines&&ri?' in':''}"><h4>${esc(r.name)}</h4><div class="hb-gs">${gs}</div></div>`; }).join('');
   const c=T[B.champ], fin=B.mode==='final'&&!B.champLab, more=lg==='cfb'||lg==='cbb';
-  const champ=c?`<button type="button" class="hb-ch" data-team="${lg}|${esc(B.champ)}|${esc(c.abbr)}|${esc(c.name)}"><img src="${esc(c.logo)}" alt=""><span><small>${fin?'Champion':lg==='mlb'?'Best record':B.champLab?`Model’s ${esc(B.champLab)}`:'Model’s champion'}</small><b>${esc(c.name)}</b></span></button>`:'';
+  const champ=c?`<button type="button" class="hb-ch" data-team="${lg}|${esc(B.champ)}|${esc(c.abbr)}|${esc(c.name)}"><img src="${esc(dkLogo(c.logo))}" alt=""><span><small>${fin?'Champion':lg==='mlb'?'Best record':B.champLab?`Model’s ${esc(B.champLab)}`:'Model’s champion'}</small><b>${esc(c.name)}</b></span></button>`:'';
   const sub=B.tabs?`<div class="hx-chips">${B.tabs.map(r=>`<button type="button" class="hx-chip" data-hbr="${esc(r)}" aria-pressed="${r===B.reg}">${esc(r)}</button>`).join('')}</div>`:'';
   const note=[fin?'':lg==='mlb'?'Faded teams are projected: the better record advances.':'Faded teams are projected: your model’s favorite advances.',B.note||''].filter(Boolean).join(' ');
   return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff bracket</h2>${more?`<button class="go" type="button" data-hbgo="${lg==='cfb'?'cfp':'ncaa'}">Full page →</button>`:''}<span class="s">${B.sub}</span></div>${seg}${sub}${champ}<div class="hb-w${B.rounds[0].games[0].c||lg==='cfb'?' tall':''}" id="hbrail">${cols}</div><p class="hx-note">${note}</p></section>`;
