@@ -8,16 +8,14 @@
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
   "BOS|Amari Williams": "Out",
-  "BOS|Neemias Queta": "Day-To-Day",
   "BKN|Nolan Traore": "Out",
   "CHA|Moussa Diabate": "Out",
   "CHA|Kon Knueppel": "Out",
-  "CHI|Patrick Williams": "Day-To-Day",
+  "CHI|Patrick Williams": "Out",
+  "CHI|Noa Essengue": "Out",
   "CHI|Caleb Wilson": "Out",
-  "CHI|Noa Essengue": "Day-To-Day",
   "CHI|Jalen Smith": "Out",
   "CLE|Jaylon Tyson": "Out",
-  "CLE|Peyton Watson": "Day-To-Day",
   "CLE|Nae'Qwan Tomlin": "Out",
   "DAL|Tarik Biberovic": "Out",
   "DAL|Jett Howard": "Out",
@@ -98,7 +96,6 @@
   "PHX|Collin Gillespie": "Out",
   "PHX|Mark Williams": "Out",
   "POR|Ja Morant": "Out",
-  "POR|Robert Williams III": "Day-To-Day",
   "POR|Damian Lillard": "Out",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out",
@@ -262,5 +259,9 @@
     "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "BOS Neemias Queta (23 mpg): Day-To-Day -> off the list",
+  "CLE Peyton Watson (26 mpg): Day-To-Day -> off the list"
  ]
 }
