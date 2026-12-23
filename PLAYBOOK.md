@@ -4,24 +4,25 @@ Dec 12, 2026 · @Kyle Farris
 
 The rulebook every model run (NFL, NBA, MLB, NCAAF, NCAAB, NHL, soccer, UFC) should load before pricing a slate. Built from research papers, pro-bettor interviews and podcasts, and the standard modeling books. Rules first, then sport by sport, then the reading list.
 
-## 1. The ten rules
+## 1. The rules
 
 1. **The market is the baseline, not the enemy.** Start from the closing line's implied probability and move off it only for a specific, nameable reason. Rufus Peabody (pro bettor, Massey-Peabody ratings) found the best NFL blend was 45% his model, 55% market. Our models should blend too, not override.
-2. **Grade on CLV, not wins.** Win/loss over a season is mostly noise. Beating the closing number is the fastest honest read on whether a model has an edge. Keep CLV as the #1 metric in the monthly review.
+2. **Grade on CLV, not wins.** Win/loss over a season is mostly noise. Beating the closing number is the fastest honest read on whether a model has an edge. Keep CLV as the #1 metric in the monthly review, but it isn't proof: college hoops beats the close 57% of the time and is still only 50% against the spread.
 3. **Calibration beats accuracy.** A model that says 70% must win about 70% of the time. Picking winners is easy (favorites win); pricing them right is the job. Track Brier score and log loss vs. the market's own Brier score, plus 10-bin calibration charts.
-4. **Edge must clear the cost.** Book vig or Kalshi fees come off the top (see Section 2). No ★ unless edge clears cost plus a buffer.
-5. **Size with fractional Kelly.** Full Kelly assumes your probabilities are exact; they never are, so it over-bets. Use 1/4 to 1/2 Kelly, capped per play.
-6. **Regress everything.** Small samples lie. Blend current-season numbers with priors (last season, roster continuity) and shrink extreme ratings toward average.
-7. **Signal vs. noise.** Signal: opponent-adjusted efficiency, injuries to key players, schedule strength, ERA estimators, xG. Noise: raw points/yards averages, W/L in small samples, raw ERA, hot/cold streaks.
-8. **No leakage in backtests.** Only use data that existed before first pitch/kickoff. Split by time (train on older seasons, test on newer), never randomly. Starting lineups and closing lines are not known at morning run time.
-9. **Don't double count.** Rest, travel, home field and injuries are already in the line. Only adjust where you have information or a better number than the market.
-10. **Timing is part of the edge.** Most value appears between open and close (injury news, lineup/goalie confirmation, weather). Log the price we would have bet and the close every time.
+4. **A ★ has to be proven.** Spread ★ need 150+ graded picks *and* 95% confidence over break-even (z 1.645). A bigger sample alone isn't enough (see Section 7).
+5. **Edge must clear the cost.** Book vig or Kalshi fees come off the top (see Section 2). No ★ unless edge clears cost plus a buffer.
+6. **Size with fractional Kelly.** Full Kelly assumes your probabilities are exact; they never are, so it over-bets. Use 1/4 to 1/2 Kelly, capped per play.
+7. **Regress everything.** Small samples lie. Blend current-season numbers with priors (last season, roster continuity) and shrink extreme ratings toward average.
+8. **Signal vs. noise.** Signal: opponent-adjusted efficiency, injuries to key players, schedule strength, ERA estimators, xG. Noise: raw points/yards averages, W/L in small samples, raw ERA, hot/cold streaks.
+9. **No leakage in backtests.** Only use data that existed before first pitch/kickoff. Split by time (train on older seasons, test on newer), never randomly. Starting lineups and closing lines are not known at morning run time.
+10. **Don't double count.** Rest, travel, home field and injuries are already in the line. Only adjust where you have information or a better number than the market.
+11. **Timing is part of the edge.** Most value appears between open and close (injury news, lineup/goalie confirmation, weather). Log the price we would have bet and the close every time.
 
 ## 2. Kalshi-specific rules
 
 The dashboard shows Kalshi prices while ★ picks are based on Vegas, so both costs matter.
 
-- **Taker fee** = 0.07 × contracts × P × (1 − P), rounded up to the cent. Peaks at 1.75¢ per contract at a 50¢ price. Maker (resting) orders pay 0.0175 instead, a quarter of the taker rate.
+- **Taker fee** = 0.07 × contracts × P × (1 − P), rounded up to the cent. Peaks at 1.75¢ per contract at a 50¢ price. Maker (resting) orders pay 0.0175 instead, but only on series that list a maker fee (NFL, NBA, NHL and MLB games do); on the rest a resting order is free. Fees change by series, so check the order ticket.
 - **Breakeven win rate (taker):**
 
 | Price | Fee / contract | Need to win |
@@ -34,7 +35,8 @@ The dashboard shows Kalshi prices while ★ picks are based on Vegas, so both co
 
 - **Favorite-longshot bias:** research on 300,000+ Kalshi contracts found cheap contracts win less often than their price implies, and expensive ones win more often. Rule: demand a bigger model edge on any ★ underdog priced under \~25¢ on Kalshi.
 - Kalshi prices sharpen as game time approaches, so CLV against Kalshi's close is a valid grade.
-- Use limit (maker) orders when not in a hurry; it cuts fees by 75%.
+- Use limit (maker) orders when not in a hurry; it cuts fees by 75% or more.
+- **No combos.** Retail lost about 15¢ per dollar on Kalshi parlays, Jan to Apr 2026 (Sports Illustrated). Your Streak Board picks backtested at -6% straight, -12% as 2-leg and -20% as 3-leg.
 
 ## 3. Sport by sport
 
@@ -100,7 +102,7 @@ The dashboard shows Kalshi prices while ★ picks are based on Vegas, so both co
 
 - CLV by sport (avg cents or % vs. close), and share of bets beating the close.
 - Calibration chart (10 bins) and Brier score vs. the market's Brier score.
-- ★ pick ROI, with sample size shown; no conclusions under \~200 bets.
+- ★ pick ROI, with sample size shown; no conclusions without 150+ bets and 95% confidence. At -110 a true 55% bettor needs about 1,400 bets to prove it, 54% about 3,600.
 - Any input that changed sign or blew up (data feed errors, stale injuries).
 - Re-estimate home field and key-number frequencies each season.
 
@@ -138,8 +140,9 @@ Your live models and dashboard compared against this playbook. ✓ = already mat
 | --- | --- | --- | --- |
 | Market as baseline | Blend model with market | Dashboard win % = market moved toward model by a fitted weight (about 0 in every league right now) | ✓ |
 | Grade on CLV | CLV is the #1 metric | CLV logs for NFL, NCAAF, NBA, NCAAB, MLB; ★ rule needs the line to move toward the model 55%+ | ✓ |
+| ★ bar | 150+ graded picks and 95% confidence | Same bar for the model rules and the night-before line alerts since Dec 23 (was 40 picks at 53%) | Fixed |
 | Calibration | Brier / log loss vs market | Model eval scores every league; NFL spread SD raised to 15.5 for calibration | ✓ |
-| Bet sizing | 1/4 to 1/2 Kelly | Quarter Kelly, capped 2% (proven) / 0.5% (testing) | ✓ |
+| Bet sizing | 1/4 to 1/2 Kelly | Quarter Kelly, capped 2% (proven); no spread ★ while a rule is testing | ✓ |
 | NFL home field | 1.5 to 2 pts | Fitted 2.09 (sim 2.1) | Test 1.7 |
 | NFL key numbers | Price off the margin distribution (3 and 7) | Cover % uses a smooth normal curve | Test |
 | NFL rest / travel | Bye edge mostly gone | Tested and rejected Oct 2026 | ✓ |
@@ -154,6 +157,26 @@ Your live models and dashboard compared against this playbook. ✓ = already mat
 | NHL | xG share + GSAx, confirm starter | 0.25 goals + 0.75 xG since Dec 12 (better in all 3 holdout seasons); starting-goalie term tested and dropped (tiny gain even with known starters); MoneyPuck xG tested Dec 14 and rejected (worse in all 3 holdout seasons) | ✓ |
 | Soccer | Dixon-Coles on xG | No model yet (scores tab only) | Open |
 | UFC / PGA | Market as prior / not researched | Not audited | Open |
+
+## 7. Backtest of the Dec 23, 2026 fixes
+
+About 2,600 graded picks with a Vegas number and 4,119 graded Kalshi props. One partial season; the props cover about 10 days.
+
+| Idea | Result | Decision |
+| --- | --- | --- |
+| Stricter ★ bar | Old bar replayed: 40-47 (-12% ROI). False alarms with a no-skill model: old bar 76-79%, 200-pick minimum 41-46%, 150 picks + 95% confidence 6-8% | Adopted |
+| Distrust big model-vs-Vegas gaps | Model 10+ pts above Vegas: model said 64%, Vegas 48%, won 47% | Already done (win % leans on the market) |
+| NBA line moves reverse | No sign of it in 158 games where the line moved | Dropped |
+| College hoops line moves reverse | About a third of the move gave back, but only in the first half of the sample | Watch |
+| Resting orders on Kalshi | Same 327 props: -6.0% at the posted price, -2.0% at the midpoint, if every order filled | Adopted (smaller loss, not an edge) |
+| No combos | -6% straight, -12% 2-leg, -20% 3-leg | Adopted |
+| Fade hot last-10s | Props with a last-10 rate 20+ pts over the season rate: -15% on 64 picks vs -4% on the rest; could be luck | Watch |
+
+The cost of the strict bar is speed: with a true 55% edge it would turn on only about a third of the time in a sample this size.
+
+**Props:** backing out the vig misleads on thin or one-sided markets such as home runs, and recent game logs can hide a player who was playing hurt (Risk Takers Podcast ep. 50).
+
+**Legal and tax (checked Dec 23, 2026):** Texas has no legal sportsbooks; the next session opens January 2027. Kalshi is open to Texans while a Senate committee studies it. For 2026 only 90% of gambling losses are deductible, up to winnings, and only if you itemize. The IRS hasn't said how it treats Kalshi sports contracts: ask a CPA.
 
 ## Sources
 

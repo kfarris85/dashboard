@@ -6,12 +6,23 @@ data/model_eval.json, built by model_eval.py). So:
   * pm   = the model's own % (kept so the card can show it)
   * mkt  = the market's % for the pick
   * best = ★ only when the model-vs-line gap clears a rule that has paid at the pick-time number (model_eval rules);
-           value = {side, gap, status} says which spread side and whether the rule is 'testing' or 'proven'
+           value = {side, gap, status} says which spread side and the rule's status (only 'proven' rules give a ★ since Dec 23 2026)
   * bestOld = the model's old ★ (high-confidence winner), kept for the record
 
 Pure functions; used by publish_data.py and the daily model wrappers. Test: python3 -I scripts/market_layer.py --test
 """
 import os, re, sys, json, math
+
+# Dec 23 2026 (Kyle): one bar for every spread ★ - 150+ graded picks AND better than break-even with 95% confidence.
+# Backtest: the old bar (40 picks, 53%) turned on for a no-skill model 76-79% of the time and its replayed college hoops
+# ★ went 40-47; a bigger minimum alone (200 picks) still fired 41-46%; this bar fires 6-8%.
+STAR_MIN_N, STAR_Z, BREAK_EVEN = 150, 1.645, 110 / 210
+
+
+def clears_bar(w, l):
+    n = w + l
+    return n >= STAR_MIN_N and (w / n - BREAK_EVEN) / math.sqrt(BREAK_EVEN * (1 - BREAK_EVEN) / n) >= STAR_Z
+
 
 CUTOVER = '2026-12-12'   # first day ★ means a value pick
 NO_GAP = {'nhl', 'ufc', 'mlb', 'epl', 'mls'}   # soccer: a 3-way moneyline, no point spread   # their "line" is a puck/run line or a moneyline, not a point spread
@@ -125,9 +136,9 @@ def apply(lg, games, ev):
         if not (st and _same(st, g.get(side))):   # the sheet's spread pick must be the model's side vs the line
             continue
         # Dec 12 2026: a rule model_eval switched off (live ★ under break-even) gives no ★
-        if rule and rule.get('status') != 'off' and rule.get('gap_min') is not None and gap >= float(rule['gap_min']):
+        if rule and rule.get('status') == 'proven' and rule.get('gap_min') is not None and gap >= float(rule['gap_min']):
             g['best'] = True
-            g['value'] = {'side': g['spreadPick'], 'gap': gap, 'status': rule.get('status', 'testing'), 'min': rule['gap_min']}
+            g['value'] = {'side': g['spreadPick'], 'gap': gap, 'status': 'proven', 'min': rule['gap_min']}
     return games
 
 
@@ -171,11 +182,16 @@ if __name__ == '__main__' and '--test' in sys.argv:
     assert home_margin_from_line('ISU PK', 'ISU', 'IOWA') == 0.0
     assert home_margin_from_line('Vikings -4.5', 'Vikings', 'Patriots') == -4.5
     g = {'away': 'CHI', 'home': 'ORL', 'proj': [104, 107], 'line': 'ORL -8.5', 'spreadPick': 'CHI +8.5', 'win': 70, 'vegas': 78}
-    ev = {'leagues': {'nba': {'w_use': 0.0}}, 'rules': {'nba': {'gap_min': 5, 'status': 'testing'}}}
+    ev = {'leagues': {'nba': {'w_use': 0.0}}, 'rules': {'nba': {'gap_min': 5, 'status': 'proven'}}}
     apply('nba', [g], ev)
     assert home_margin_from_line('LA -6.5', 'LAC', 'LA') == 6.5 and home_margin_from_line('SAC -5', 'SA', 'SAC') == 5.0
     assert g['gap'] == 5.5 and g['best'] and g['value']['side'] == 'CHI +8.5' and g['win'] == 78.0 and g['pm'] == 70, g
     g2 = dict(g, spreadPick='ORL -8.5'); g2.pop('pm'); g2.pop('bestOld'); apply('nba', [g2], ev)
     assert not g2['best'], 'side mismatch must not get a star'
     assert anchor(60, 50, 0.5) > 50 and anchor(60, 50, 0) == 50.0
+    for st in ('testing', 'off'):
+        g3 = dict(g); apply('nba', [g3], {'leagues': {}, 'rules': {'nba': {'gap_min': 5, 'status': st}}})
+        assert not g3['best'] and 'value' not in g3, f'a {st} rule must not give a star'
+    assert not clears_bar(0, 0) and not clears_bar(100, 49) and not clears_bar(68, 70) and not clears_bar(80, 70)
+    assert clears_bar(90, 60) and not clears_bar(110, 90) and clears_bar(120, 80)
     print('market_layer tests ok')

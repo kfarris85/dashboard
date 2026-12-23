@@ -21,12 +21,14 @@ RNG = random.Random(12)  # fixed seed: the same data always gives the same file
 LGS = ['NFL', 'NCAA', 'NBA', 'NCAAB', 'MLB', 'NHL', 'UFC', 'EPL', 'MLS']
 DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb', 'NHL': 'nhl', 'UFC': 'ufc', 'EPL': 'epl', 'MLS': 'mls'}
 # A gap rule earns a ★ only with this much evidence at the pick-time number (graded, pushes out):
-RULE_MIN_N, RULE_MIN_ATS, RULE_MIN_MOVED = 40, 0.53, 0.55
+# Dec 23 2026 (Kyle): no more 'testing' ★. A rule needs 150+ graded games and 95% confidence before it stars anything
+# (was 40 games at 53%). Same bar as market_layer.STAR_MIN_N / STAR_Z, which the night-before line alerts use too.
+RULE_MIN_N, RULE_MIN_MOVED = 150, 0.55
 PROVEN_N, PROVEN_Z = 150, 1.645          # one-sided 95% vs break-even
-# Dec 12 2026 (evening): auto-demote. The ★ value picks actually published since the cutover are the real test.
-# Once DEMOTE_N of them are graded and they're under break-even, the rule is switched off (no ★) until the live
-# record climbs back to REVIVE_ATS. Every status change sends one phone alert.
-LIVE_START, DEMOTE_N, REVIVE_ATS = '2026-12-12', 50, 0.535
+# Auto-demote: a rule that stars picks is graded from the day it turned on ('since'). Once DEMOTE_N games at its gap are
+# graded after that day and they're under break-even, it's switched off (no ★) until that record climbs to REVIVE_ATS.
+# Dec 23 2026: the record comes from the pick-time line log, not the published ★, so it keeps moving while the ★ is off.
+DEMOTE_N, REVIVE_ATS = 50, 0.535
 try:
     OLD_RULES = (json.load(open(os.path.join(DATA, 'model_eval.json'))).get('rules') or {})
 except Exception:
@@ -186,7 +188,7 @@ for lg, d in (('NCAAB', 'cbb'), ('NBA', 'nba')):
     for f in sorted(glob.glob(os.path.join(DATA, d, 'clv', 'results_*.csv'))):
         for r in csv.DictReader(open(f, encoding='utf-8')):
             try:
-                gaps[lg].append(dict(gap=float(r['model_edge']), res=r.get('side_result', ''), beat=r.get('beat_close', ''),
+                gaps[lg].append(dict(date=r.get('game_date', ''), gap=float(r['model_edge']), res=r.get('side_result', ''), beat=r.get('beat_close', ''),
                                      clv=float(r['clv_pts']) if r.get('clv_pts') not in ('', None) else None))
             except (ValueError, KeyError):
                 pass
@@ -213,8 +215,8 @@ for lg, d, sub, label in (('cbb', 'cbb', 'clv_eve', 'night before (~8:40 PM)'), 
 out = {'updated': datetime.now(ZoneInfo('America/Chicago')).isoformat(timespec='seconds'), 'break_even': round(100 * BE, 2),
        'how': 'Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model '
               'that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than '
-              'break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model '
-              '55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.',
+              'break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving '
+              'toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.',
        'leagues': {}, 'rules': {}}
 
 for lg in LGS:
@@ -262,39 +264,41 @@ for lg in LGS:
                                      'clv': clv_stats(sum(g['beat'] == '✓' for g in B), sum(g['beat'] == '✗' for g in B),
                                                       sum(g['beat'] not in ('✓', '✗') for g in B),
                                                       [g['clv'] for g in B if g['clv'] is not None])})
-        rule = None
-        for t in GAP_STEPS:
-            B = [g for g in G if g['gap'] >= t]
-            wv, lv = sum(g['res'] == '✓' for g in B), sum(g['res'] == '✗' for g in B)
-            bt, ls = sum(g['beat'] == '✓' for g in B), sum(g['beat'] == '✗' for g in B)
+        def gap_rec(t, since=''):   # W, L, line moved toward, line moved away for picks t+ pts off the line after a date
+            B = [g for g in G if g['gap'] >= t and g['date'] > since]
+            return (sum(g['res'] == '✓' for g in B), sum(g['res'] == '✗' for g in B),
+                    sum(g['beat'] == '✓' for g in B), sum(g['beat'] == '✗' for g in B))
+        rule, prev = None, OLD_RULES.get(DASH[lg]) or {}
+        if not prev.get('since'):   # rules from before Dec 23 2026 were 'testing' rules: they start over under the new bar
+            prev = {}
+        for t in ([prev['gap_min']] if prev else GAP_STEPS):   # a rule that's on (or demoted) keeps its gap
+            wv, lv, bt, ls = gap_rec(t)
             if wv + lv < RULE_MIN_N:
                 break
-            if wv / (wv + lv) >= RULE_MIN_ATS and (bt + ls) and bt / (bt + ls) >= RULE_MIN_MOVED:
-                s = ats_stats(wv, lv)
-                rule = {'league': DASH[lg], 'gap_min': t, 'ats': s, 'moved_toward_pct': round(100 * bt / (bt + ls), 1),
-                        'status': 'proven' if (wv + lv >= PROVEN_N and s['z'] >= PROVEN_Z) else 'testing',
-                        'basis': f'{wv + lv} graded games at the pick-time line since the CLV log began'}
-                pg = (BT.get(DASH[lg]) or {}).get('gap')
-                if pg and isinstance(pg.get('min'), (int, float)) and pg['min'] <= t:   # closest past-season evidence
-                    rule['past'] = dict(ats_stats(pg['w'], pg['l']), gap_min=pg['min'], line=BT[DASH[lg]].get('line'))
-                    rule['with_past'] = ats_stats(wv + pg['w'], lv + pg['l'])
-                    if rule['with_past']['z'] < PROVEN_Z:
-                        rule['status'] = 'testing'
+            s = ats_stats(wv, lv)
+            moved = bt / (bt + ls) if bt + ls else 0
+            new = {'league': DASH[lg], 'gap_min': t, 'ats': s, 'moved_toward_pct': round(100 * moved, 1), 'status': 'proven',
+                   'since': prev.get('since') or datetime.now(ZoneInfo('America/Chicago')).date().isoformat(),
+                   'basis': f'{wv + lv} graded games at the pick-time line since the CLV log began'}
+            pg = (BT.get(DASH[lg]) or {}).get('gap')
+            if pg and isinstance(pg.get('min'), (int, float)) and pg['min'] <= t:   # closest past-season evidence
+                new['past'] = dict(ats_stats(pg['w'], pg['l']), gap_min=pg['min'], line=BT[DASH[lg]].get('line'))
+                new['with_past'] = ats_stats(wv + pg['w'], lv + pg['l'])
+            ok = (s['z'] >= PROVEN_Z and moved >= RULE_MIN_MOVED
+                  and new.get('with_past', s)['z'] >= PROVEN_Z)
+            if ok or prev.get('status') == 'off':
+                rule = new
                 break
-        # live record of the ★ value picks that were actually published (history rows since the cutover that carry bestOld)
-        lw = sum(1 for r in H if r.get('lg') == lg and r.get('date', '') >= LIVE_START and r.get('best') and 'bestOld' in r and r.get('ats') == '✓')
-        ll = sum(1 for r in H if r.get('lg') == lg and r.get('date', '') >= LIVE_START and r.get('best') and 'bestOld' in r and r.get('ats') == '✗')
-        if lw + ll:
-            live = ats_stats(lw, ll)
-            was_off = (OLD_RULES.get(DASH[lg]) or {}).get('status') == 'off'
-            bar = REVIVE_ATS if was_off else BE
-            if lw + ll >= DEMOTE_N and lw / (lw + ll) < bar:
-                rule = dict(rule or {'league': DASH[lg], 'gap_min': None})
+        if rule:
+            lw, ll, _, _ = gap_rec(rule['gap_min'], rule['since'])
+            was_off = prev.get('status') == 'off'
+            if lw + ll:
+                rule['live'] = ats_stats(lw, ll)
+            # a demoted rule stays off until its record since it turned on is back up AND it still clears the full bar
+            if (lw + ll >= DEMOTE_N and lw / (lw + ll) < (REVIVE_ATS if was_off else BE)) or (was_off and not ok):
                 rule['status'] = 'off'
-                rule['off_reason'] = (f'the live ★ picks are {lw}-{ll} ({live["pct"]}%) against the spread, under the '
-                                      f'{"53.5% needed to switch back on" if was_off else "52.4% break-even"} after {lw + ll} graded games')
-            if rule:
-                rule['live'] = live
+                rule['off_reason'] = (f'{lw}-{ll} against the spread since {rule["since"]}; back on at '
+                                      f'{round(100 * REVIVE_ATS, 1)}% with the full bar cleared')
         if rule:
             out['rules'][DASH[lg]] = rule
     if DASH[lg] in early:
@@ -310,7 +314,7 @@ out['leagues'].setdefault('cfb', {})['opener_backtest'] = dict(CFB_OPENER, ats=a
 # phone heads-up when a ★ rule changes status (on / off / proven / gone)
 def _rule_txt(lg, r):
     if not r:
-        return f'{lg.upper()}: no ★ value rule right now (no model-vs-line gap has paid lately)'
+        return f'{lg.upper()}: ★ spread picks are off until a rule has 150+ graded games and beats break-even with 95% confidence'
     st = r.get('status')
     lv = r.get('live') or {}
     lt = f" · live ★ {lv['w']}-{lv['l']} ({lv['pct']}%)" if lv.get('w') is not None and (lv['w'] + lv['l']) else ''

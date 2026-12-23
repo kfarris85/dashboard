@@ -620,7 +620,7 @@ function leanLimit(p,lg){ // college total lean (pace model 6+ off the total)
 }
 // straight-up chance for the pick: the card's win % is already the market's no-vig % nudged by only as much
 // model as has earned it (model_eval w_use), so it's the honest number to price against
-/* ---- 3. stake sizer: quarter Kelly, capped at 2% (proven rules) or 0.5% (testing) ---- */
+/* ---- 3. stake sizer: quarter Kelly, capped at 2% (proven rules; spread rules never star while testing) ---- */
 function curSideLine(g,team){ const h=homeSpreadFrom((g.odds||{}).details,g), s=sideOf(team,g); return h==null||!s?null:s==='home'?h:-h; }
 function priceRows(g,p,lg){   // extra rows for the model block
   const rows=[]; if(!p||g.state==='post') return rows;
@@ -2009,7 +2009,7 @@ function marketCardHTML(){
     const ats=a?`ATS ${a.w}–${a.l} (${a.pct}%)`:'';
     const mv=c&&c.beat_pct!=null?`line moved toward pick <b class="${c.z>=1.96?'good':''}">${c.beat_pct}%</b> (${c.beat}–${c.lost})`:'';
     const tl=e.totals?` · total leans since Dec 12: ${e.totals.w}–${e.totals.l}`:'';
-    const lv=r&&r.live&&(r.live.w+r.live.l)?` <span class="muted">· live ★ since Dec 12: ${r.live.w}–${r.live.l} (${r.live.pct}%)</span>`:'';
+    const lv=r&&r.live&&(r.live.w+r.live.l)?` <span class="muted">· since it turned on ${esc(String(r.since||'').slice(5))}: ${r.live.w}–${r.live.l} (${r.live.pct}%)</span>`:'';
     const verdict=r&&r.status==='off'?`<b class="bad">★ switched off</b> <span class="muted">· ${esc(r.off_reason||'')}</span>`:r?`<b class="good">★ ${r.gap_min}+ pts off the line: ${r.ats.w}–${r.ats.l} ATS (${r.status})</b>${lv}${r.past?` <span class="muted">· past seasons, ${r.past.gap_min}+ pt gap at the close: ${r.past.pct}% (${r.past.w+r.past.l} games)</span>`:''}`:(c&&c.z>=1.96?'Line moves its way, but no ATS edge yet':'<span class="muted">Market-level: no edge shown yet</span>');
     const el=e.early_line&&e.early_line.ats?(x=>`<div class="muted">Earlier line, ${esc(x.line)}: ATS ${x.ats.w}–${x.ats.l} (${x.ats.pct}%)${x.clv&&x.clv.beat_pct!=null?` · moved toward pick ${x.clv.beat_pct}%`:''}${x.by_gap&&x.by_gap['5']?` · 5+ pt gap ${x.by_gap['5'].w}–${x.by_gap['5'].l}`:''}</div>`)(e.early_line):'';
     const bt=e.backtest&&e.backtest.ats?`<div class="muted">Past seasons (walk-forward, ${esc(e.backtest.line||'close')}): ATS ${e.backtest.ats.pct}% over ${e.backtest.games.toLocaleString()} games${e.backtest.su_model!=null?` · right ${e.backtest.su_model}% vs Vegas fav ${e.backtest.su_vegas}%`:''}</div>`:'';
@@ -2018,7 +2018,7 @@ function marketCardHTML(){
   const op=S.histOpen&&S.histOpen.mkt===false?'':' open';
   return `<details class="panel hdeet" data-hs="mkt"${op}><summary><div><h3>Model vs market</h3><p class="sub">The real scorecard. Break-even against the spread is ${E.break_even}%.</p></div></summary><div class="dbody">
     <div class="mk-list">${order.map(row).join('')}</div>
-    <p class="sub" style="margin-top:8px">Win % vs market compares how well-calibrated the percentages are (log loss) against the no-vig Vegas %. Every pick's % on the board is now the market's % nudged by the model only as much as its record earns (${order.filter(k=>k!=='ufc').map(k=>`${HLG[k]||k} ${Math.round(100*(E.leagues[k].w_use||0))}%`).join(', ')}; UFC: the line plus 26% of the model's lean, fit on 2,765 past fights). ★ marks only a model-vs-line gap that has beaten the spread at the pick-time number (UFC: 4+ pts over the line, graded straight up), and it only counts as proven when this season plus past seasons' backtests clear break-even too; "testing" until it has 150+ games and clears break-even with 95% confidence. Updated ${esc(String(E.updated||'').slice(0,10))}.</p></div></details>`;
+    <p class="sub" style="margin-top:8px">Win % vs market compares how well-calibrated the percentages are (log loss) against the no-vig Vegas %. Every pick's % on the board is now the market's % nudged by the model only as much as its record earns (${order.filter(k=>k!=='ufc').map(k=>`${HLG[k]||k} ${Math.round(100*(E.leagues[k].w_use||0))}%`).join(', ')}; UFC: the line plus 26% of the model's lean, fit on 2,765 past fights). ★ on a spread needs a model-vs-line gap with 150+ graded picks that beats break-even with 95% confidence, with past seasons' backtests counted too (UFC: 4+ pts over the line, graded straight up). Until a rule clears that, there are no spread ★. Updated ${esc(String(E.updated||'').slice(0,10))}.</p></div></details>`;
 }
 /* ---------- Dec 12 2026: the fun stuff - badges, pretend bankroll, Bad Beat Hall of Fame, Robbery of the Week ---------- */
 const THIN={nba:2,cbb:2,nfl:3,cfb:3,nhl:1,mlb:1,ufc:0};   // "lost by a whisker": a bucket, a field goal, one goal or run
@@ -3845,7 +3845,7 @@ function oppIntro(){
     ${(()=>{ const L=(S.evalJson&&S.evalJson.leagues)||{}, NM={nfl:'NFL',cfb:'College FB',nba:'NBA',cbb:'College hoops',nhl:'NHL',ufc:'UFC',mlb:'MLB'};
       const it=Object.keys(NM).filter(k=>L[k]&&L[k].cal).map(k=>{ const c=L[k].cal; return c.applied?`${NM[k]}: corrected (×${c.b.toFixed(2)})`:c.n>=c.min_n?`${NM[k]}: checked, already accurate`:`${NM[k]}: ${c.n}/${c.min_n}`; });
       return it.length?`<p class="lc-note" style="margin:6px 0 0"><b>Win % self-check</b> (Dec 16): once a model has ${(Object.values(L).find(x=>x.cal)||{cal:{min_n:300}}).cal.min_n} graded picks, its win % is rescaled to match what it actually wins, but only if that beats the raw % on its newest 30% of picks. It never changes who the model picks. ${it.join(' · ')}.</p>`:''; })()}
-    <p class="sub" style="margin:8px 0 0">So most days nothing clears the bar here. That’s the honest answer, and it updates by itself as more picks are graded. The rules that <i>have</i> beaten the line are in ★ Value picks and Today’s plays. Spreads and totals left out (near break-even). Statistical output, not betting advice.</p>`; }
+    <p class="sub" style="margin:8px 0 0">So most days nothing clears the bar here. That’s the honest answer, and it updates by itself as more picks are graded. A rule has to prove it beats the line before it shows in ★ Value picks. Spreads and totals left out (near break-even). Statistical output, not betting advice.</p>`; }
 /* situations (scripts/situations.py, every publish): proven spots tag today's picks; the rest is shown as tested */
 S.sit=null;
 function loadSit(){ if(S.sit!==null) return; S.sit=0; fetch('data/situations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ S.sit=j||{}; boRerender(); }).catch(()=>{ S.sit={}; }); }
@@ -3899,7 +3899,7 @@ function earlyHTML(){
   const tw=O[0]?Math.round(100*O[0].moved_toward/Math.max(1,O[0].moved_toward+O[0].moved_away)):null;
   return `<div class="panel"><h3 style="margin:0 0 4px">⏰ Lead to test: college hoops early</h3>
     <p class="sub" style="margin:0 0 8px">The one place the model shows signs of an edge${tw!=null?`: in the backfill, lines it was 3+ pts off moved toward it ${tw}% of the time`:''}. That backfill had a look-ahead, so the real test starts with the night-before runs (5:41 and 8:41 PM CT). Graded at the number in the alert, not the opener, since that’s what can actually be bet. Not proven:</p>${live}${tbl}
-    <h4 style="margin:12px 0 2px">Early ★ (model 5+ pts off the night-before line)</h4>${rows||'<p class="muted" style="margin:0">None posted yet. The night-before runs are 5:41 PM and 8:41 PM CT, and they send a phone alert.</p>'}
+    <h4 style="margin:12px 0 2px">Early ★ (only once a rule is proven)</h4>${rows||'<p class="muted" style="margin:0">None. Since Dec 23 a spread ★ needs 150+ graded picks and 95% confidence. The night-before picks are still logged and graded in the table above.</p>'}
     <p class="lc-note">“Still at the early number” = the value is still there. A line that has moved toward the model means the market agreed and the extra value is gone. Early numbers have lower limits and move fast. Statistical output, not betting advice.</p></div>`;
 }
 function renderOpp(){
@@ -3979,7 +3979,7 @@ function renderStars(){
   S.league=savedLg;
 
   const intro=S.stBusy?'<div class="stars-intro"><div class="sub muted">Loading live scores…</div></div>':'';
-  el.innerHTML=recapHTML()+tiles+intro+(rows.length?body:`<div class="empty">No ${BM?'✓ best picks':'★ value picks'} in the next 3 days yet. They appear as soon as a model run publishes them.</div>`);
+  el.innerHTML=recapHTML()+tiles+intro+(rows.length?body:`<div class="empty">No ${BM?'✓ best picks':'★ value picks'} in the next 3 days${BM?' yet. They appear as soon as a model run publishes them':'. A spread ★ now needs a rule with 150+ graded picks that beats break-even with 95% confidence, and none has cleared it. Every pick is still logged and graded'}.</div>`);
 }
 
 /* ---------- UFC (fight cards + model from data/ufc.json, live status from ESPN) ---------- */

@@ -1,3 +1,10 @@
+# ★ needs proof (Dec 23, 2026)
+
+- Kyle approved after a backtest: a spread ★ now needs a rule with 150+ graded picks and 95% confidence over break-even (was 40 picks at 53%). One bar, `clears_bar` in scripts/market_layer.py, covers the model-vs-line rules (model_eval.py) and the college hoops night-before line alerts (publish_data.py), which were 68-70 and supplied every ★ on the board. Result today: no spread ★. UFC's ★ is unchanged (straight-up picks, own backtest).
+- Picks are still logged and graded every night, so the pre-registered night-before test carries on and a rule turns itself on if it earns it. Once on, it is graded from that day and switches off under 52.4% after 50 games.
+- The phone's ★ alerts (morning digest, new ★, 30-minute warning) go quiet for spreads while nothing is starred.
+- PLAYBOOK.md: the new bar, maker fee correction, no combos, backtest results (Section 7). Page wording updated. BUILD 2026-12-23-st1.
+
 # MLB matchup cards say runs (Dec 22, 2026)
 
 - Dec 23: Streak Board now runs on real DraftKings/Kalshi lines (its repo: scripts/dk_props.py). The History page's Streak Board panel follows its new record, real lines only since Dec 23. BUILD 2026-12-23-sb1.

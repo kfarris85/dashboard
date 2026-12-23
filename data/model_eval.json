@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T17:07:59-06:00",
+ "updated": "2026-12-23T05:43:43-06:00",
  "break_even": 52.38,
- "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. Gap rules need n >= 40, ATS >= 53% and the line moving toward the model 55%+ of the time to give a ★ (testing); n >= 150 and z >= 1.645 to be proven.",
+ "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
   "nfl": {
    "n": 115,
@@ -876,18 +876,5 @@
    }
   }
  },
- "rules": {
-  "cbb": {
-   "league": "cbb",
-   "gap_min": null,
-   "status": "off",
-   "off_reason": "the live ★ picks are 51-56 (47.7%) against the spread, under the 53.5% needed to switch back on after 107 graded games",
-   "live": {
-    "w": 51,
-    "l": 56,
-    "pct": 47.7,
-    "z": -0.98
-   }
-  }
- }
+ "rules": {}
 }

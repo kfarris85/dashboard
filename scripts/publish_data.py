@@ -788,10 +788,28 @@ step('CFB ranks', cfb_ranks)
 # Dec 18 2026 (Kyle's weakness review #1): the model's win % adds nothing over the market, but its picks beat the
 # closing line (college hoops 427-323, z 3.8). The ★ now follows the line-move signal: the pre-registered night-before
 # alert (data/cbb/clv_eve/picks_<date>.csv, rule eve_g3 = model 3+ pts off the night-before number, locked Dec 12,
-# graded at that number in data/situations.json). Status stays 'testing' until that test passes (final n 1,160).
+# graded at that number in data/situations.json).
+# Dec 23 2026 (Kyle): no ★ until that log clears the shared bar (150+ graded, 95% confidence: market_layer.clears_bar).
+# It was 68-70 when this shipped. Picks are still logged and graded every night, so the pre-registered test carries on.
 EVE_MIN = 3.0
+def eve_record():
+    import csv as _csv, glob as _glob
+    w = l = 0
+    for f in _glob.glob(os.path.join(DATA, 'cbb', 'clv_eve', 'results_*.csv')):
+        for r in _csv.DictReader(open(f, encoding='utf-8')):
+            try:
+                if float(r.get('model_edge') or 'nan') >= EVE_MIN:
+                    w += r.get('side_result') == '✓'; l += r.get('side_result') == '✗'
+            except ValueError:
+                pass
+    return w, l
+
 def line_alerts(games):
     import csv as _csv
+    w, l = eve_record()
+    if not ML.clears_bar(w, l):
+        log(f'line alerts: no ★ (night-before rule is {w}-{l}; needs {ML.STAR_MIN_N}+ graded and 95% confidence)')
+        return
     by = {}
     for g in games:
         d = str(g.get('date') or '')[:10]
@@ -807,7 +825,7 @@ def line_alerts(games):
         if not (edge >= EVE_MIN) or sp != sp: continue
         side = f"{r['side']} {'PK' if sp == 0 else ('+' if sp > 0 else '') + format(sp, 'g')}"
         g['best'] = True
-        g['value'] = {'side': side, 'gap': round(edge, 1), 'status': 'testing', 'min': EVE_MIN, 'kind': 'alert',
+        g['value'] = {'side': side, 'gap': round(edge, 1), 'status': 'proven', 'min': EVE_MIN, 'kind': 'alert',
                       'at': r.get('captured_at_ct', ''), 'rule': 'eve_g3'}
         n += 1
     log(f'line alerts: {n} college hoops ★ from the night-before log')
