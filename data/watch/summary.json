@@ -1,0 +1,73 @@
+{
+ "updated": "2026-12-23T06:13-06:00",
+ "start": "2026-12-23",
+ "bar": "150+ graded and 95% confidence",
+ "tests": [
+  {
+   "id": "nfl_next",
+   "name": "NFL underdogs the upgraded model likes by 3+",
+   "past": {
+    "w": 373,
+    "l": 276,
+    "pct": 57.5,
+    "z": 2.6,
+    "roi": 9.7
+   },
+   "past_note": "2013–2026 backtest; 86–87 since 2023",
+   "now": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "next": [
+    "ARI +6"
+   ],
+   "passed": false
+  },
+  {
+   "id": "nfl_live",
+   "name": "Same, current NFL model",
+   "past": null,
+   "past_note": "",
+   "now": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "next": [],
+   "passed": false
+  },
+  {
+   "id": "nba_fade",
+   "name": "NBA: against a side with 65–71% of tickets",
+   "past": {
+    "w": 520,
+    "l": 424,
+    "pct": 55.1,
+    "roi": 5.2
+   },
+   "past_note": "2021–25 backtest",
+   "now": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "next": [],
+   "check": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "check_note": "2025–26 on, not used to find it",
+   "passed": false
+  }
+ ]
+}

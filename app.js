@@ -3902,6 +3902,17 @@ function earlyHTML(){
     <h4 style="margin:12px 0 2px">Early ★ (only once a rule is proven)</h4>${rows||'<p class="muted" style="margin:0">None. Since Dec 23 a spread ★ needs 150+ graded picks and 95% confidence. The night-before picks are still logged and graded in the table above.</p>'}
     <p class="lc-note">“Still at the early number” = the value is still there. A line that has moved toward the model means the market agreed and the extra value is gone. Early numbers have lower limits and move fast. Statistical output, not betting advice.</p></div>`;
 }
+/* Dec 23 2026: ideas being tested, no stars (scripts/watch.py -> data/watch/summary.json) */
+S.watch=null;
+function loadWatch(){ if(S.watchAt&&Date.now()-S.watchAt<15*60e3) return; S.watchAt=Date.now(); fetch('data/watch/summary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.watch=j; boRerender(); } }).catch(()=>{}); }
+function watchHTML(){
+  const W=S.watch; if(!W||!W.tests) return '';
+  const r=x=>x&&x.w+x.l?`<b>${x.w}–${x.l}</b> (${x.pct}%)`:'<span class="muted">none yet</span>';
+  return `<div class="panel"><h3 style="margin:0 0 4px">🧪 Being tested (no stars)</h3>
+    <p class="sub" style="margin:0 0 8px">Ideas that looked good on past games and now have to do it live. Each needs ${esc(W.bar)} against the 52.4% break-even.</p>
+    <div class="tbl"><table class="btable"><thead><tr><th>Idea</th><th>Past</th><th>Since ${esc(W.start.slice(5))}</th></tr></thead><tbody>${W.tests.map(t=>`<tr><td>${esc(t.name)}${t.next&&t.next.length?`<small class="muted" style="display:block">This week: ${t.next.map(esc).join(' · ')}</small>`:''}</td><td>${t.past?r(t.past)+`<small class="muted" style="display:block">${esc(t.past_note)}</small>`:'—'}${t.check&&t.check.w+t.check.l?`<div>${r(t.check)}<small class="muted" style="display:block">${esc(t.check_note)}</small></div>`:''}</td><td>${r(t.now)}${t.passed?' ✅':''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="lc-note">Statistical output, not betting advice.</p></div>`;
+}
 function renderOpp(){
   const el=$('hist'); if(!el) return;
   const chips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="false">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="false">✓ Best picks</button><button class="fchip" type="button" data-stm="opp" aria-pressed="true">🎯 Best bets</button></div>`;
@@ -3910,7 +3921,7 @@ function renderOpp(){
   const all=boOpps()||[], pos=all.filter(o=>o.ev>0&&o.edge>0), rest=all.filter(o=>!(o.ev>0&&o.edge>0)).sort((a,b)=>(b.w/100-b.nv)-(a.w/100-a.nv));
   const body=pos.length?`<div class="bo-l">${pos.slice(0,12).map(boCard).join('')}</div>`:'<div class="panel"><p class="muted" style="margin:0">No moneyline on today’s slate clears the bar once the model is checked against its history. Every pick is below, with its history and matchup.</p></div>';
   const close=rest.length?`<details class="panel hdeet"${pos.length?'':' open'}><summary><div><h3>${pos.length?'Didn’t make the cut':'Today’s picks, checked'} (${rest.length})</h3><p class="sub">Sorted by the model’s edge over the price. Its history says that edge mostly doesn’t show up.</p></div></summary><div class="dbody"><div class="bo-l">${rest.slice(0,15).map((o,i)=>boCard(o,pos.length+i)).join('')}</div></div></details>`:'';
-  loadSit(); el.innerHTML=chips+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitTestHTML()+close;
+  loadSit(); loadWatch(); el.innerHTML=chips+watchHTML()+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitTestHTML()+close;
 }
 function renderStars(){
   if(S.stMode==='opp') return renderOpp();

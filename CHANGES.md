@@ -1,3 +1,9 @@
+# Watch list and upgraded NFL model (Dec 23, 2026)
+
+- Kyle asked for a no-star tracker of two ideas. New workflow **Watch List** (scripts/watch.py, 9:10 AM and 4:10 PM CT) writes data/watch/ only, and Best bets shows a "Being tested (no stars)" panel. No stars, no phone alerts, no change to any pick.
+- **scripts/nfl_next.py**: an upgraded NFL model that runs next to the live one (10-game memory, steadier QB rating, success rate, special teams, power rating from past closing lines). 2020-26 backtest: 10.02 pts average miss vs 10.14 for the live settings, 9.71 for Vegas. The live NFL model (Drive scripts) is unchanged.
+- NBA ticket % comes from Action Network's public feed (undocumented, like ESPN's; the run fails loudly if it goes away). Run the workflow with "backfill" to load past days. BUILD 2026-12-23-wl1.
+
 # ★ needs proof (Dec 23, 2026)
 
 - Kyle approved after a backtest: a spread ★ now needs a rule with 150+ graded picks and 95% confidence over break-even (was 40 picks at 53%). One bar, `clears_bar` in scripts/market_layer.py, covers the model-vs-line rules (model_eval.py) and the college hoops night-before line alerts (publish_data.py), which were 68-70 and supplied every ★ on the board. Result today: no spread ★. UFC's ★ is unchanged (straight-up picks, own backtest).
