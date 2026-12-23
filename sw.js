@@ -1,7 +1,7 @@
 // Model Game Center service worker: makes the dashboard installable and lets it open with the last
 // data it saw when signal is bad. Network first for everything on this site (always fresh when online);
 // the cached copy is the fallback when a request fails or stalls (Dec 19 2026: a stalled signal used to leave a blank page forever). ESPN and other outside sites are never touched.
-const CACHE = 'gc-v1220';
+const CACHE = 'gc-v1221';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png'];   // Dec 15 2026: page split into index.html + app.css + app.js (arena.js is cached the first time the Arena opens)   // history.js/picks.js (Nov 5 snapshots) dropped Dec 11 2026
 // the page asks for its files as app.js?v=BUILD, and the browser may serve those from memory without asking here, so save them by that exact name at install
 self.addEventListener('install', e => { e.waitUntil((async () => {
