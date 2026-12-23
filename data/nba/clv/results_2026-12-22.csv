@@ -1,0 +1,4 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NBA,2026-27,401910169,2026-12-22,6:00 PM,TOR,WSH,pm,2026-12-22 15:07,ESPN scoreboard,TOR,53,,TOR,1.5,-101,48.2,2.5,hoopR-nba-raw pickcenter (DraftKings),-1.5,-121,52.5,3.0,4.3,✓,TOR 102–WSH 109,✗
+NBA,2026-27,401910170,2026-12-22,7:00 PM,DET,OKC,pm,2026-12-22 15:07,ESPN scoreboard,OKC,52,,DET,1.5,+100,48.0,0.5,hoopR-nba-raw pickcenter (DraftKings),-1.5,-121,52.5,3.0,4.5,✓,DET 127–OKC 117,✓
+NBA,2026-27,401910171,2026-12-22,9:30 PM,DAL,GS,pm,2026-12-22 15:07,ESPN scoreboard,DAL,53,,GS,2.5,+119,43.8,1.5,hoopR-nba-raw pickcenter (DraftKings),3.5,129,41.9,-1.0,-1.9,✗,DAL 128–GS 118,✗
