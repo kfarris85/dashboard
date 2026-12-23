@@ -19,9 +19,7 @@
   "OKC|Cason Wallace": "Out",
   "OKC|Chet Holmgren": "Out",
   "DAL|Tarik Biberovic": "Out",
-  "DAL|Naji Marshall": "Day-To-Day",
   "DAL|Jett Howard": "Out",
-  "DAL|Sergio de Larrea": "Out",
   "DAL|Kyrie Irving": "Out",
   "DAL|Dereck Lively II": "Out",
   "DAL|P.J. Washington": "Out",
@@ -162,7 +160,7 @@
   "SAC|Domantas Sabonis": "23",
   "SAC|Daeqwon Plowden": "23"
  },
- "last_trigger": 1797990558,
+ "last_trigger": 1797992357,
  "triggers": [
   {
    "at": "17:04",
@@ -180,6 +178,12 @@
    "at": "19:49",
    "why": [
     "GS Charles Bassey (22 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "20:19",
+   "why": [
+    "DAL Naji Marshall (21 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
