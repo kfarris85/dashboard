@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:43:43-06:00",
+ "updated": "2026-12-23T08:03:50-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -197,30 +197,30 @@
     }
    },
    "backtest": {
-    "games": 1849,
-    "seasons": "2025 holdout + 2026 to Dec 1",
+    "games": 1871,
+    "seasons": "2025 + 2026 to Dec 22",
     "line": "close",
     "ats": {
-     "w": 891,
-     "l": 958,
-     "pct": 48.2,
-     "z": -3.61
+     "w": 918,
+     "l": 924,
+     "pct": 49.8,
+     "z": -2.19
     },
-    "su_model": 75.8,
-    "su_vegas": 76.9,
-    "source": "Drive: NCAA football backtest_summary.csv (Dec 1 2026)"
+    "su_model": 76.0,
+    "su_vegas": 77.6,
+    "source": "scripts/cfb_backtest.py (Dec 23 2026 model)"
    },
    "opener_backtest": {
     "gap_min": 7,
-    "w": 174,
-    "l": 130,
-    "where": "opening line (Sunday run); ~50% at the close",
-    "source": "NCAA evaluate.py walk-forward 2023-26, Oct 25 2026",
+    "w": 167,
+    "l": 124,
+    "where": "opening line; ~50% at the close",
+    "source": "scripts/cfb_backtest.py walk-forward 2023-26, Dec 23 2026",
     "ats": {
-     "w": 174,
-     "l": 130,
-     "pct": 57.2,
-     "z": 1.7
+     "w": 167,
+     "l": 124,
+     "pct": 57.4,
+     "z": 1.71
     }
    }
   },
@@ -763,57 +763,57 @@
    }
   },
   "nhl": {
-   "n": 121,
-   "acc_model": 60.3,
-   "acc_market": 61.2,
-   "logloss_model": 0.6639,
-   "logloss_market": 0.6516,
-   "brier_model": 0.2359,
-   "brier_market": 0.23,
+   "n": 132,
+   "acc_model": 57.6,
+   "acc_market": 59.1,
+   "logloss_model": 0.6698,
+   "logloss_market": 0.6618,
+   "brier_model": 0.2389,
+   "brier_market": 0.2349,
    "cal": {
-    "n": 121,
+    "n": 132,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 65,
-      "said": 54.2,
-      "won": 56.9
+      "n": 74,
+      "said": 54.4,
+      "won": 52.7
      },
      {
       "band": "60-70",
-      "n": 45,
+      "n": 46,
       "said": 63.6,
-      "won": 64.4
+      "won": 63.0
      },
      {
       "band": "70-80",
-      "n": 11,
-      "said": 73.5,
-      "won": 63.6
+      "n": 12,
+      "said": 73.2,
+      "won": 66.7
      }
     ],
-    "why": "needs 300 graded picks, has 121"
+    "why": "needs 300 graded picks, has 132"
    },
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
-    0.65
+    0.9
    ],
    "w_use": 0.0,
    "zones": {
     "favorite_80": null,
     "dog_40_50": {
-     "w": 4,
-     "l": 5,
-     "roi": -7.2
+     "w": 5,
+     "l": 7,
+     "roi": -13.8
     },
     "disagrees": {
-     "w": 4,
-     "l": 5,
-     "roi": -7.2
+     "w": 5,
+     "l": 7,
+     "roi": -13.8
     }
    }
   },
