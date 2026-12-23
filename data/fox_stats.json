@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:43:06+00:00",
+ "updated": "2026-12-23T16:43:27+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1358,7 +1358,7 @@
     [
      "APG",
      "16.7",
-     "17.0"
+     "17.1"
     ],
     [
      "TPG",
@@ -1453,6 +1453,48 @@
      "PPG Allowed",
      "57.6",
      "72.4"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "268646",
+   "date": "2026-12-23",
+   "slug": "boise-state-broncos-vs-new-mexico-lobos-dec-23-2026",
+   "url": "https://www.foxsports.com/college-basketball/boise-state-broncos-vs-new-mexico-lobos-dec-23-2026-game-boxscore-268646",
+   "teams": [
+    "BSU",
+    "UNM"
+   ],
+   "standing": [
+    "5TH PAC-12",
+    "3RD MWC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "90.4",
+     "85.7"
+    ],
+    [
+     "RPG",
+     "32.5",
+     "32.6"
+    ],
+    [
+     "APG",
+     "18.4",
+     "15.9"
+    ],
+    [
+     "TPG",
+     "10.5",
+     "9.9"
+    ],
+    [
+     "PPG Allowed",
+     "75.0",
+     "76.3"
     ]
    ]
   },
@@ -3083,6 +3125,468 @@
      "OPP RUSH YARDS",
      "125.7",
      "131.5"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45152",
+   "date": "2026-12-26",
+   "slug": "tampa-bay-lightning-vs-florida-panthers-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/tampa-bay-lightning-vs-florida-panthers-dec-26-2026-game-boxscore-45152",
+   "teams": [
+    "TB",
+    "FLA"
+   ],
+   "standing": [
+    "3RD EAST, ATLANTIC",
+    "2ND EAST, ATLANTIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.1",
+     "3.3"
+    ],
+    [
+     "SPG",
+     "28.7",
+     "29.0"
+    ],
+    [
+     "SV",
+     "817",
+     "861"
+    ],
+    [
+     "A",
+     "5.1",
+     "5.5"
+    ],
+    [
+     "GAA",
+     "2.9",
+     "2.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45153",
+   "date": "2026-12-26",
+   "slug": "new-jersey-devils-vs-buffalo-sabres-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/new-jersey-devils-vs-buffalo-sabres-dec-26-2026-game-boxscore-45153",
+   "teams": [
+    "NJ",
+    "BUF"
+   ],
+   "standing": [
+    "2ND EAST, METROPOLITAN",
+    "5TH EAST, ATLANTIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.9",
+     "3.3"
+    ],
+    [
+     "SPG",
+     "31.3",
+     "27.1"
+    ],
+    [
+     "SV",
+     "875",
+     "906"
+    ],
+    [
+     "A",
+     "6.3",
+     "5.6"
+    ],
+    [
+     "GAA",
+     "2.8",
+     "3.2"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45154",
+   "date": "2026-12-26",
+   "slug": "toronto-maple-leafs-vs-montreal-canadiens-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/toronto-maple-leafs-vs-montreal-canadiens-dec-26-2026-game-boxscore-45154",
+   "teams": [
+    "TOR",
+    "MTL"
+   ],
+   "standing": [
+    "8TH EAST, ATLANTIC",
+    "4TH EAST, ATLANTIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.8",
+     "2.9"
+    ],
+    [
+     "SPG",
+     "26.7",
+     "27.0"
+    ],
+    [
+     "SV",
+     "1024",
+     "922"
+    ],
+    [
+     "A",
+     "4.9",
+     "4.9"
+    ],
+    [
+     "GAA",
+     "3.4",
+     "3.0"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45155",
+   "date": "2026-12-26",
+   "slug": "pittsburgh-penguins-vs-carolina-hurricanes-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/pittsburgh-penguins-vs-carolina-hurricanes-dec-26-2026-game-boxscore-45155",
+   "teams": [
+    "PIT",
+    "CAR"
+   ],
+   "standing": [
+    "8TH EAST, METROPOLITAN",
+    "1ST EAST, METROPOLITAN"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.0",
+     "4.0"
+    ],
+    [
+     "SPG",
+     "27.9",
+     "34.0"
+    ],
+    [
+     "SV",
+     "902",
+     "751"
+    ],
+    [
+     "A",
+     "5.5",
+     "6.6"
+    ],
+    [
+     "GAA",
+     "3.4",
+     "2.1"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45156",
+   "date": "2026-12-26",
+   "slug": "winnipeg-jets-vs-minnesota-wild-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/winnipeg-jets-vs-minnesota-wild-dec-26-2026-game-boxscore-45156",
+   "teams": [
+    "WPG",
+    "MIN"
+   ],
+   "standing": [
+    "7TH WEST, CENTRAL",
+    "1ST WEST, CENTRAL"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.0",
+     "3.5"
+    ],
+    [
+     "SPG",
+     "27.2",
+     "29.3"
+    ],
+    [
+     "SV",
+     "1025",
+     "870"
+    ],
+    [
+     "A",
+     "5.0",
+     "5.8"
+    ],
+    [
+     "GAA",
+     "3.1",
+     "2.7"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45157",
+   "date": "2026-12-26",
+   "slug": "columbus-blue-jackets-vs-washington-capitals-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/columbus-blue-jackets-vs-washington-capitals-dec-26-2026-game-boxscore-45157",
+   "teams": [
+    "CBJ",
+    "WSH"
+   ],
+   "standing": [
+    "6TH EAST, METROPOLITAN",
+    "5TH EAST, METROPOLITAN"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.7",
+     "3.6"
+    ],
+    [
+     "SPG",
+     "26.9",
+     "28.9"
+    ],
+    [
+     "SV",
+     "900",
+     "758"
+    ],
+    [
+     "A",
+     "4.6",
+     "5.8"
+    ],
+    [
+     "GAA",
+     "3.2",
+     "3.3"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45158",
+   "date": "2026-12-26",
+   "slug": "new-york-islanders-vs-boston-bruins-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/new-york-islanders-vs-boston-bruins-dec-26-2026-game-boxscore-45158",
+   "teams": [
+    "NYI",
+    "BOS"
+   ],
+   "standing": [
+    "3RD EAST, METROPOLITAN",
+    "6TH EAST, ATLANTIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.9",
+     "3.3"
+    ],
+    [
+     "SPG",
+     "27.1",
+     "26.9"
+    ],
+    [
+     "SV",
+     "981",
+     "938"
+    ],
+    [
+     "A",
+     "4.7",
+     "5.6"
+    ],
+    [
+     "GAA",
+     "2.8",
+     "3.2"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45159",
+   "date": "2026-12-26",
+   "slug": "detroit-red-wings-vs-nashville-predators-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/detroit-red-wings-vs-nashville-predators-dec-26-2026-game-boxscore-45159",
+   "teams": [
+    "DET",
+    "NSH"
+   ],
+   "standing": [
+    "7TH EAST, ATLANTIC",
+    "4TH WEST, CENTRAL"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.7",
+     "3.2"
+    ],
+    [
+     "SPG",
+     "28.4",
+     "27.5"
+    ],
+    [
+     "SV",
+     "811",
+     "961"
+    ],
+    [
+     "A",
+     "4.6",
+     "5.4"
+    ],
+    [
+     "GAA",
+     "3.0",
+     "2.9"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45160",
+   "date": "2026-12-26",
+   "slug": "vancouver-canucks-vs-calgary-flames-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/vancouver-canucks-vs-calgary-flames-dec-26-2026-game-boxscore-45160",
+   "teams": [
+    "VAN",
+    "CGY"
+   ],
+   "standing": [
+    "8TH WEST, PACIFIC",
+    "7TH WEST, PACIFIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "2.6",
+     "2.5"
+    ],
+    [
+     "SPG",
+     "23.0",
+     "27.9"
+    ],
+    [
+     "SV",
+     "994",
+     "1017"
+    ],
+    [
+     "A",
+     "4.4",
+     "4.3"
+    ],
+    [
+     "GAA",
+     "4.2",
+     "3.6"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45161",
+   "date": "2026-12-26",
+   "slug": "vegas-golden-knights-vs-san-jose-sharks-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/vegas-golden-knights-vs-san-jose-sharks-dec-26-2026-game-boxscore-45161",
+   "teams": [
+    "VGK",
+    "SJ"
+   ],
+   "standing": [
+    "2ND WEST, PACIFIC",
+    "3RD WEST, PACIFIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.3",
+     "2.8"
+    ],
+    [
+     "SPG",
+     "29.1",
+     "27.5"
+    ],
+    [
+     "SV",
+     "879",
+     "1060"
+    ],
+    [
+     "A",
+     "5.7",
+     "4.8"
+    ],
+    [
+     "GAA",
+     "2.9",
+     "3.7"
+    ]
+   ]
+  },
+  {
+   "lg": "nhl",
+   "fox": "45162",
+   "date": "2026-12-26",
+   "slug": "utah-mammoth-vs-los-angeles-kings-dec-26-2026",
+   "url": "https://www.foxsports.com/nhl/utah-mammoth-vs-los-angeles-kings-dec-26-2026-game-boxscore-45162",
+   "teams": [
+    "UTA",
+    "LA"
+   ],
+   "standing": [
+    "6TH WEST, CENTRAL",
+    "6TH WEST, PACIFIC"
+   ],
+   "stats": [
+    [
+     "GPG",
+     "3.1",
+     "3.1"
+    ],
+    [
+     "SPG",
+     "28.5",
+     "28.3"
+    ],
+    [
+     "SV",
+     "876",
+     "870"
+    ],
+    [
+     "A",
+     "5.4",
+     "5.2"
+    ],
+    [
+     "GAA",
+     "3.3",
+     "3.3"
     ]
    ]
   }
