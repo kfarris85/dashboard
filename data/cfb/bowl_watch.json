@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:33:18-06:00",
+ "updated": "2026-12-22T18:33:24-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874410": {
@@ -586,6 +586,13 @@
      "h": "Sources: Missouri quarterback Austin Simmons, 21, declares for NFL draft",
      "d": "2026-12-07",
      "link": "https://www.espn.com/college-football/story/_/id/50717033/missouri-qb-austin-simmons-declares-nfl-draft"
+    },
+    {
+     "team": "MIZ",
+     "kind": "coach",
+     "h": "Missouri promotes QB coach Garrett Riley to offensive coordinator",
+     "d": "2026-12-22",
+     "link": "https://www.espn.com/college-football/story/_/id/50859146/missouri-promotes-garrett-riley-offensive-coordinator"
     },
     {
      "team": "BAY",
