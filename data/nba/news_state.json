@@ -17,6 +17,7 @@
   "CHI|Jalen Smith": "Out",
   "CLE|Jaylon Tyson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
+  "DAL|Tobi Lawal": "Out",
   "DAL|Tarik Biberovic": "Out",
   "DAL|Jett Howard": "Out",
   "DAL|Naji Marshall": "Day-To-Day",
@@ -106,8 +107,8 @@
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
+  "TOR|Jakob Poeltl": "Out",
   "TOR|Jamison Battle": "Day-To-Day",
-  "TOR|Jakob Poeltl": "Day-To-Day",
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Scottie Barnes": "Out",
   "TOR|Kawhi Leonard": "Out",
@@ -241,9 +242,10 @@
   "WSH|Anthony Davis": "27",
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "DAL|Tobi Lawal": "6"
  },
- "last_trigger": 1798067956,
+ "last_trigger": 1798069770,
  "triggers": [
   {
    "at": "16:49",
@@ -258,10 +260,14 @@
     "HOU Tari Eason (24 mpg): Day-To-Day -> off the list",
     "WSH Anthony Davis (36 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "17:49",
+   "why": [
+    "BOS Neemias Queta (23 mpg): Day-To-Day -> off the list",
+    "CLE Peyton Watson (26 mpg): Day-To-Day -> off the list",
+    "TOR Jakob Poeltl (28 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "BOS Neemias Queta (23 mpg): Day-To-Day -> off the list",
-  "CLE Peyton Watson (26 mpg): Day-To-Day -> off the list"
  ]
 }
