@@ -237,12 +237,14 @@ def parse_nhl(js):
     return teams
 
 def nhl_games(cache):
-    """Finished NHL games day by day since Oct 1; re-checks from 3 days before the newest cached game."""
+    """Finished NHL games day by day since Sep 20; re-checks from 3 days before the newest cached game."""
     out = []
-    season0 = dt.date(NOW.year if NOW.month >= 8 else NOW.year - 1, 10, 1)
+    # Dec 23 2026: was Oct 1, but the 2026-27 season opened Sep 29, so eight-odd games were missing. Preseason games
+    # in this window are dropped by the season-type check below. "from" makes the longer window get read once.
+    season0 = dt.date(NOW.year if NOW.month >= 8 else NOW.year - 1, 9, 20)
     known = [g.get("d") for g in (cache.get("games") or {}).values() if g.get("d")]
     start = season0
-    if known and all("h" in g for g in (cache.get("games") or {}).values()):
+    if known and cache.get("from") == season0.isoformat() and all("h" in g for g in (cache.get("games") or {}).values()):
         k = max(known); start = max(season0, dt.date(int(k[:4]), int(k[4:6]), int(k[6:8])) - dt.timedelta(days=3))
     day, end = start, NOW.astimezone(CT).date()
     while day <= end:
@@ -405,6 +407,7 @@ def run(lg):
                 for r in t["p"]:
                     if not r[1] and r[0] in pos_of: r[1] = pos_of[r[0]]
     extra = {"pos": pos_of, "rt": cache.get("rt", []), "rtd": cache.get("rtd", "")} if lg == "cfb" else {}
+    if lg == "nhl": extra["from"] = dt.date(NOW.year if NOW.month >= 8 else NOW.year - 1, 9, 20).isoformat()
     jsave(cache_p, {"games": games, "names": names, **extra, "updated": NOW.isoformat(timespec="seconds")})
     if not games: log(lg, "no games, outputs left as they were"); return
     if lg == "mlb":   # keep last season until this one has 300 games, so April logs aren't empty
