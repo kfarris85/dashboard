@@ -3910,7 +3910,9 @@ function watchHTML(){
   const r=x=>x&&x.w+x.l?`<b>${x.w}–${x.l}</b> (${x.pct}%)`:'<span class="muted">none yet</span>';
   return `<div class="panel"><h3 style="margin:0 0 4px">🧪 Being tested (no stars)</h3>
     <p class="sub" style="margin:0 0 8px">Ideas that looked good on past games and now have to do it live. Each needs ${esc(W.bar)} against the 52.4% break-even.</p>
-    <div class="tbl"><table class="btable"><thead><tr><th>Idea</th><th>Past</th><th>Since ${esc(W.start.slice(5))}</th></tr></thead><tbody>${W.tests.map(t=>`<tr><td>${esc(t.name)}${t.next&&t.next.length?`<small class="muted" style="display:block">This week: ${t.next.map(esc).join(' · ')}</small>`:''}</td><td>${t.past?r(t.past)+`<small class="muted" style="display:block">${esc(t.past_note)}</small>`:'—'}${t.check&&t.check.w+t.check.l?`<div>${r(t.check)}<small class="muted" style="display:block">${esc(t.check_note)}</small></div>`:''}</td><td>${r(t.now)}${t.passed?' ✅':''}</td></tr>`).join('')}</tbody></table></div>
+    <div class="mk-list">${W.tests.map(t=>`<div class="mk-row"><div><b>${esc(t.name)}</b></div>
+      <div>Since ${esc(W.start.slice(5))}: ${r(t.now)}${t.passed?' ✅ passed':''}${t.next&&t.next.length?` · this week: <b>${t.next.map(esc).join(', ')}</b>`:''}</div>
+      ${t.past?`<div class="muted">Past: ${r(t.past)} · ${esc(t.past_note)}</div>`:''}${t.check&&t.check.w+t.check.l?`<div class="muted">Check: ${r(t.check)} · ${esc(t.check_note)}</div>`:''}</div>`).join('')}</div>
     <p class="lc-note">Statistical output, not betting advice.</p></div>`;
 }
 function renderOpp(){

@@ -178,6 +178,40 @@ The cost of the strict bar is speed: with a true 55% edge it would turn on only 
 
 **Legal and tax (checked Dec 23, 2026):** Texas has no legal sportsbooks; the next session opens January 2027. Kalshi is open to Texans while a Senate committee studies it. For 2026 only 90% of gambling losses are deductible, up to winnings, and only if you itemize. The IRS hasn't said how it treats Kalshi sports contracts: ask a CPA.
 
+## 8. Public betting, better team, and better stats (Dec 23, 2026)
+
+**Fading the public.** NBA, real ticket percentages, final pregame split and line:
+
+| Side's share of tickets | 2021-25 (4,829 games) | 2025-26 | 2026-27 to Dec 22 |
+| --- | --- | --- | --- |
+| Fade every popular side | 2,450-2,378 (50.7%), -3.0% | | |
+| Fade 65-71% | 520-424 (55.1%), +5.2% | 136-107 (56.0%) | 43-48 (47.3%) |
+| Fade 72-79% | 410-399 (50.7%), -3.2% | 78-81 | 35-46 |
+
+- Only the 65-71% range is worth watching. On games not used to find it: 179-155 (53.6%). Not proven; on the watch list.
+- NBA totals and moneylines: fading loses 6-7%. NFL: 615-604 (50.5%) over 2021-25 once games with no data are left out.
+
+**Betting the better team.** Better record against the spread: NFL 49.6% (1999-2026), NBA 49.8% (2011-21). The line already has it.
+
+**Better stats, NFL.** Tuned on 2013-19, checked on 2020-26 (1,839 games). Average miss in points, lower is better; the live settings are 10.137 and Vegas is 9.713.
+
+| Change | Miss 2020-26 | Keep? |
+| --- | --- | --- |
+| Longer team memory (10 games, was 6) | 10.126 | Yes, small |
+| Steadier QB rating (more pull to a replacement QB) | 10.120 | Yes |
+| Special teams EPA | 10.117 | Yes |
+| Success rate next to EPA | 10.057 | Yes |
+| Power rating read from past closing lines | 10.012 | Yes, biggest |
+| Pass / run split | 10.060 | Helps alone, not on top of the others |
+| Turnover luck removed, big plays capped, pull teams to average | 10.16-10.22 | No |
+| Missing non-QB starters | -0.015 more at best, worse in 2013-19 | No; Vegas already has it |
+| **All kept changes together** | **10.017** | Runs as scripts/nfl_next.py, side by side with the live model |
+
+- Winners: live settings 64.5%, upgraded 65.7%, Vegas 66.8%. Mixing the upgraded model with Vegas has not beaten Vegas alone since 2020.
+- Its underdogs, 3+ pts off the closing line: 373-276 (57.5%) for 2013-26, but 86-87 since 2023. On the watch list.
+- **To replace the live NFL model:** a full season of side-by-side picks with a smaller average miss and at least as many winners.
+- **Next to test, same method:** NBA expected-lineup minutes; QB draft position and age for new starters; MLB starters on SIERA or xFIP.
+
 ## Sources
 
 - [Rotowire: Q&A with Rufus Peabody](https://www.rotowire.com/football/article.php?id=40172)
