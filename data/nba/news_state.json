@@ -15,7 +15,6 @@
   "DAL|Kyrie Irving": "Out",
   "DAL|Dereck Lively II": "Out",
   "DAL|P.J. Washington": "Out",
-  "DET|John Collins": "Day-To-Day",
   "DET|Jalen Duren": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
@@ -161,12 +160,18 @@
   "IND|Johnny Furphy": "11",
   "IND|Ivica Zubac": "11"
  },
- "last_trigger": 1797980660,
+ "last_trigger": 1797986057,
  "triggers": [
   {
    "at": "17:04",
    "why": [
     "TOR Jakob Poeltl (28 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "18:34",
+   "why": [
+    "DET John Collins (27 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
