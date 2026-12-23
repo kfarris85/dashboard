@@ -1,0 +1,43 @@
+name: Lines History (research)
+
+# One-off pulls of past closing lines for back-tests. Saves to the branch research-lines, never to the site.
+on:
+  workflow_dispatch:
+    inputs:
+      what: {description: 'cbb, nba, nhl, mlb or soccer', required: true}
+      first: {description: 'first season', default: '2014'}
+      last: {description: 'last season', default: '2027'}
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pull
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          WHAT: ${{ inputs.what }}
+          FIRST: ${{ inputs.first }}
+          LAST: ${{ inputs.last }}
+        run: python3 -I scripts/lines_history.py "$RUNNER_TEMP/out" "$WHAT" "$FIRST" "$LAST"
+      - name: Save to the research branch
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          cd "$GITHUB_WORKSPACE"
+          for i in 1 2 3 4 5; do
+            if git fetch origin research-lines; then git checkout -f -B research-lines origin/research-lines; else git checkout --orphan research-lines; git rm -rfq .; fi
+            cp "$RUNNER_TEMP"/out/* . && git add -A && (git commit -m "lines history [skip ci]" || exit 0)
+            git push origin research-lines && exit 0
+            sleep $((RANDOM % 10 + 5))
+          done
+          exit 1
