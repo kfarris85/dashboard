@@ -1,6 +1,6 @@
 name: Watch List
 
-# Ideas being tested with no stars (Dec 23 2026): the upgraded NFL model, 3+ pt NFL underdogs, NBA public-betting fades.
+# Ideas being tested with no stars (Dec 23 2026): the upgraded NFL model, 3+ pt NFL underdogs, the upgraded CFB model, NBA public-betting fades.
 # Writes data/watch/ only. Started by the Dashboard Clock (UTC): 9:10 AM and 4:10 PM CT.
     # clock: '10 15 * 1-6,9-12 *'
     # clock: '10 22 * 1-2,9-12 *'
@@ -9,6 +9,9 @@ on:
     inputs:
       backfill:
         description: 'NBA days to backfill: "YYYY-MM-DD YYYY-MM-DD" (blank = normal run)'
+        default: ''
+      cfb:
+        description: 'yes = run college football now (it normally runs in the morning only)'
         default: ''
 
 permissions:
@@ -31,9 +34,12 @@ jobs:
       - name: Run
         env:
           BACKFILL: ${{ inputs.backfill }}
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          CFB_NOW: ${{ inputs.cfb }}
         run: |
           args=""
           if [[ "$BACKFILL" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then args="--backfill $BACKFILL"; fi
+          if [ "$CFB_NOW" = "yes" ]; then args="$args --cfb"; fi
           python3 scripts/watch.py . $args || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"
       - name: Commit
         run: |

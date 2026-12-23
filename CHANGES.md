@@ -1,3 +1,9 @@
+# Upgraded college football model on the watch list (Dec 23, 2026)
+
+- **scripts/cfb_next.py** runs next to the live CFB model, which is unchanged. 2021-26 backtest, 5,528 games: 12.65 pts average miss vs 12.99 live, 12.08 Vegas; better than live in all 12 seasons from 2015. Not better than the closing line (49.4% on 3+ gaps; 51.9% at openers), so no stars.
+- Watch List workflow: the morning run logs FBS games up to 7 days out and grades them (data/watch/cfb_next.csv). Four CollegeFootballData calls a day at most, in season only. "cfb: yes" on a manual run forces it. data/watch/cfb_qb.json overrides the assumed starter. data/watch/cfb_next_state.json holds end-of-2025 ratings and the weights; it rolls forward by itself each August.
+- PLAYBOOK.md Section 8 has the full test. BUILD 2026-12-23-wl4.
+
 # Watch list and upgraded NFL model (Dec 23, 2026)
 
 - Kyle asked for a no-star tracker of two ideas. New workflow **Watch List** (scripts/watch.py, 9:10 AM and 4:10 PM CT) writes data/watch/ only, and Best bets shows a "Being tested (no stars)" panel. No stars, no phone alerts, no change to any pick.

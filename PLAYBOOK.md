@@ -210,6 +210,24 @@ The cost of the strict bar is speed: with a true 55% edge it would turn on only 
 - Winners: live settings 64.5%, upgraded 65.7%, Vegas 66.8%. Mixing the upgraded model with Vegas has not beaten Vegas alone since 2020.
 - Its underdogs, 3+ pts off the closing line: 373-276 (57.5%) for 2013-26, but 86-87 since 2023. On the watch list.
 - **To replace the live NFL model:** a full season of side-by-side picks with a smaller average miss and at least as many winners.
+**Better stats, college football.** Tuned on 2015-20, checked on 2021-26 (5,528 games). The live model's average miss is 12.985, Vegas is 12.083. Rebuilding the live model gave the saved backtest numbers exactly.
+
+| Change, on top of the live model | Miss 2021-26 | Keep? |
+| --- | --- | --- |
+| Score memory 200 days (was 90), recruiting bonus 2 (was 4), carryover 0.6 (was 0.7) | 12.902 | Yes |
+| Power rating read from past closing lines (first version) | 12.770 | Yes, biggest |
+| Those plus a line-and-score blend | 12.708 | Yes |
+| FBS vs FCS and early-season corrections | 12.683 | Yes, small |
+| Quarterback change (expected starter vs what the team has played with) | 12.651 | Yes; games with a new starter 12.53 to 12.32 |
+| EPA per play, yards per play, success rate, pass/run split | 12.93-12.94 | No, nothing on top of plain re-weighting |
+| Special teams EPA | 12.895 | Helps alone, not on top of the others |
+| Blowout cap, shorter memory, bigger recruiting bonus | 13.17-13.27 | No, worse |
+
+- **All kept changes: 12.651**, smaller miss than the live model in all 12 seasons tested. Winners 75.2% vs 74.5% live and 75.8% Vegas. Closes about a third of the gap to Vegas.
+- It does not beat the closing line: 3+ pt gaps went 1,165-1,194 (49.4%) in 2021-26, underdogs 740-750. Mixing it with Vegas makes Vegas worse.
+- Against opening lines, 3+ gaps went 1,026-952 (51.9%), still under break-even, and the line moved its way 59% of the time. That is the only version worth tracking, and early in the week is the only time to look.
+- Runs as scripts/cfb_next.py next to the live model. Weak spot: it assumes the last game's main passer starts. Bowl opt-outs, transfers and late injuries need an override in data/watch/cfb_qb.json; there is no reliable free college injury feed.
+- **To replace the live CFB model:** it's better on accuracy in every season tested, so this is Kyle's call. It changes winners and win %, not betting results.
 - **Next to test, same method:** NBA expected-lineup minutes; QB draft position and age for new starters; MLB starters on SIERA or xFIP.
 
 ## Sources

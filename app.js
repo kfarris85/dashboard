@@ -3912,8 +3912,8 @@ function watchHTML(){
   return `<div class="panel"><h3 style="margin:0 0 4px">🧪 Being tested (no stars)</h3>
     <p class="sub" style="margin:0 0 8px">Ideas that looked good on past games and now have to do it live. Each needs ${esc(W.bar)} against the 52.4% break-even.</p>
     <div class="mk-list">${W.tests.map(t=>`<div class="mk-row"><div><b>${esc(t.name)}</b></div>
-      <div>Since ${esc(W.start.slice(5))}: ${r(t.now)}${t.passed?' ✅ passed':''}${t.next&&t.next.length?` · this week: <b>${t.next.map(esc).join(', ')}</b>`:''}</div>
-      ${t.past?`<div class="muted">Past: ${r(t.past)} · ${esc(t.past_note)}</div>`:''}${t.check&&t.check.w+t.check.l?`<div class="muted">Check: ${r(t.check)} · ${esc(t.check_note)}</div>`:''}</div>`).join('')}</div>
+      <div>Since ${esc(W.start.slice(5))}: ${r(t.now)}${t.passed?' ✅ passed':''}${t.next&&t.next.length?` · up next: <b>${t.next.map(esc).join(', ')}</b>`:''}</div>
+      ${t.past?`<div class="muted">Past: ${r(t.past)} · ${esc(t.past_note)}</div>`:''}${t.check&&t.check.w+t.check.l?`<div class="muted">Check: ${r(t.check)} · ${esc(t.check_note)}</div>`:''}${t.note?`<div class="muted">${esc(t.note)}</div>`:''}</div>`).join('')}</div>
     <p class="lc-note">Statistical output, not betting advice.</p></div>`;
 }
 function renderOpp(){

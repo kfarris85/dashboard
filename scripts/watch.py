@@ -7,6 +7,9 @@
 2. nfl_next    the upgraded NFL model (nfl_next.py) on underdogs it likes 3+ pts more than the line. First run from Wednesday on
                is the pick-time record. data/watch/nfl_next.csv. 2013-26 backtest: 373-276 (57.5%), but 86-87 since 2023.
 3. nfl_live    the live NFL model's underdogs, 3+ pts, from data/nfl/clv/results_*.csv
+4. cfb_next    the upgraded college football model (cfb_next.py), 3+ pts off the line when first logged (up to 7 days out). data/watch/cfb_next.csv.
+               2021-26 backtest: 1026-952 (51.9%) against opening lines, 1165-1194 (49.4%) against closing ones. Four CFBD calls a day, morning run.
+               data/watch/cfb_qb.json {"<team id>": "<passer's athlete id>"} overrides the assumed starter (last game's main passer).
 data/watch/summary.json feeds the "Being tested" panel. A rule passes only with 150+ graded picks and 95% confidence
 (market_layer.clears_bar) on games logged since START; it still gets no star without Kyle's OK.
 """
@@ -21,6 +24,8 @@ AN = 'https://api.actionnetwork.com/web/v2/scoreboard/publicbetting/nba?bookIds=
 NBA_F, NFL_F = os.path.join(D, 'nba_public.csv'), os.path.join(D, 'nfl_next.csv')
 NBA_C = ['id', 'date', 'away', 'home', 'home_spread', 'home_odds', 'away_odds', 'home_tix', 'home_money', 'bets', 'away_pts', 'home_pts']
 NFL_C = ['game_id', 'gameday', 'away', 'home', 'logged', 'model_home_margin', 'line', 'gap', 'side', 'side_spread', 'dog3', 'close', 'home_margin', 'result', 'away_qb', 'home_qb']
+CFB_F = os.path.join(D, 'cfb_next.csv')
+CFB_C = ['game_id', 'date', 'away', 'home', 'logged', 'model_home_margin', 'live_home_margin', 'line', 'gap', 'side', 'side_spread', 'off3', 'close', 'home_margin', 'result', 'away_qb', 'home_qb']
 problems = []
 
 
@@ -139,6 +144,71 @@ def nfl():
     return R
 
 
+def cfbd(path, year, kind):
+    req = urllib.request.Request(f'https://api.collegefootballdata.com/{path}?year={year}&seasonType={kind}',
+                                 headers={'Authorization': 'Bearer ' + os.environ['CFBD_API_KEY'], 'Accept': 'application/json'})
+    return json.load(urllib.request.urlopen(req, timeout=90))
+
+
+def cfb():
+    import statistics, pandas as pd, cfb_next as X
+    rows = {r['game_id']: r for r in read(CFB_F)}; today = NOW.date().isoformat()
+    season = NOW.year if NOW.month >= 8 else NOW.year - 1
+    late = NOW.month in (12, 1); kinds = ('regular', 'postseason') if late else ('regular',)
+    open_ = any(not r['result'] for r in rows.values())
+    if not os.environ.get('CFBD_API_KEY') or NOW.hour >= 13 and '--cfb' not in sys.argv or not (NOW.month >= 9 or (NOW.month == 8 and NOW.day >= 22) or NOW.month == 1 or open_):
+        return sorted(rows.values(), key=lambda r: (r['date'], r['game_id']))
+    G, L = [], {}
+    for k in kinds:
+        G += cfbd('games', season, k)
+        for g in cfbd('lines', season, k):
+            c = [float(l['spread']) for l in g.get('lines') or [] if l.get('spread') is not None]
+            if c:
+                L[int(g['id'])] = statistics.median(c)
+    G = {int(g['id']): g for g in G}
+    ex = pd.DataFrame([dict(game_id=i, game_date=g['startDate'], neutral_site=bool(g.get('neutralSite')), home_id=g['homeId'], away_id=g['awayId'],
+                            home_score=g.get('homePoints') if g.get('completed') else None, away_score=g.get('awayPoints') if g.get('completed') else None) for i, g in G.items()])
+    st = json.load(open(os.path.join(D, 'cfb_next_state.json')))
+    while st['season'] < season - 1:       # a new season: roll last season's ratings forward once
+        y = st['season'] + 1; old = {int(r['game_id']): float(r['close']) for r in read(os.path.join(D, 'cfb_lines.csv')) if int(r['season']) == y}
+        if y == season - 1:
+            for k in ('regular', 'postseason'):
+                for g in cfbd('lines', y, k):
+                    c = [float(l['spread']) for l in g.get('lines') or [] if l.get('spread') is not None]
+                    if c:
+                        old[int(g['id'])] = statistics.median(c)
+        st = X.end_state(st, y, old); json.dump(st, open(os.path.join(D, 'cfb_next_state.json'), 'w'), separators=(',', ':'))
+    now = pd.Timestamp(NOW.replace(tzinfo=None)); fbs = lambda g: 'fbs' in (str(g.get('homeClassification')).lower(), str(g.get('awayClassification')).lower())
+    S = X.season_games(season, L, ex)
+    need = [r.game_id for r in S.itertuples() if r.margin != r.margin and r.line == r.line and now < r.date <= now + pd.Timedelta(days=7) and str(r.game_id) not in rows and fbs(G.get(r.game_id, {}))]
+    if need:
+        f = os.path.join(D, 'cfb_qb.json'); qb = {int(k): str(v) for k, v in json.load(open(f)).items()} if os.path.exists(f) else {}
+        for r in X.predict(st, S, need, starters=qb).itertuples():
+            g = G[r.game_id]; gap = round(r.margin - r.line, 1); home = gap > 0
+            rows[str(r.game_id)] = dict(game_id=str(r.game_id), date=S.loc[S.game_id == r.game_id, 'date'].iloc[0].date().isoformat(), away=g['awayTeam'], home=g['homeTeam'],
+                                        logged=NOW.strftime('%Y-%m-%d %H:%M'), model_home_margin=round(r.margin, 1), live_home_margin=round(r.live, 1), line=r.line, gap=abs(gap),
+                                        side=g['homeTeam'] if home else g['awayTeam'], side_spread=(-r.line if home else r.line) + 0., off3='1' if abs(gap) >= 3 else '',
+                                        close='', home_margin='', result='', away_qb=r.away_qb, home_qb=r.home_qb)
+        print('cfb logged', len(need))
+    F = S.set_index('game_id')
+    for k, r in rows.items():
+        k = int(k)
+        if r['result'] or k not in F.index or F.at[k, 'margin'] != F.at[k, 'margin']:
+            continue
+        m = float(F.at[k, 'margin']); r['home_margin'] = m; r['close'] = F.at[k, 'line'] if F.at[k, 'line'] == F.at[k, 'line'] else ''
+        c = (m if r['side'] == r['home'] else -m) + float(r['side_spread']); r['result'] = 'P' if c == 0 else '✓' if c > 0 else '✗'
+    R = sorted(rows.values(), key=lambda r: (r['date'], r['game_id'])); write(CFB_F, R, CFB_C)
+    return R
+
+
+def cfb_miss(R):
+    x = [r for r in R if r['result'] and r['date'] >= START]
+    if not x:
+        return 'Average miss on 5,528 games, 2021–26: new model 12.65, current model 12.99, Vegas 12.08'
+    a = lambda c: sum(abs(float(r[c]) - float(r['home_margin'])) for r in x) / len(x)
+    return f"Average miss, {len(x)} games since {START[5:]}: new model {a('model_home_margin'):.1f}, current model {a('live_home_margin'):.1f}, Vegas {a('line'):.1f}"
+
+
 def nfl_live():
     out = []; seen = set()
     for f in sorted(glob.glob(os.path.join(REPO, 'data', 'nfl', 'clv', 'results_*.csv'))):
@@ -167,6 +237,10 @@ def main():
             traceback.print_exc(); problems.append('nfl_next'); F = read(NFL_F)
     else:
         F = read(NFL_F)
+    try:
+        C = read(CFB_F) if '--backfill' in sys.argv else cfb()
+    except Exception:
+        traceback.print_exc(); problems.append('cfb_next'); C = read(CFB_F)
     P = json.load(open(os.path.join(D, 'nfl_next_params.json')))['backtest']['dogs3']
     f = fades(N); fr = lambda x: [a for a in x if a[0] >= START]
     V = {'✓': 1, '✗': -1, 'P': 0}
@@ -177,6 +251,9 @@ def main():
              past_note='2013–2026 backtest; %d–%d since 2023' % tuple(P['2023-26']), now=rec(fr(dogs)),
              next=[f"{r['side']} +{float(r['side_spread']):g}" for r in F if r['dog3'] and not r['result'] and r['gameday'] >= today]),
         dict(id='nfl_live', name='Same, current NFL model', past=None, past_note='', now=rec(fr(nfl_live())), next=[]),
+        dict(id='cfb_next', name='College football: upgraded model 3+ off the line', past=dict(w=1026, l=952, pct=51.9, roi=None), past_note='2021–26 backtest at opening lines; 49.4% at closing lines',
+             now=rec(fr([(r['date'], V[r['result']], 1 + 100 / 110) for r in C if r['off3'] and r['result'] in V])), note=cfb_miss(C),
+             next=[f"{r['side']} {float(r['side_spread']):+g}" for r in C if r['off3'] and not r['result'] and r['date'] >= today]),
         dict(id='nba_fade', name='NBA: against a side with 65–71% of tickets', past=dict(w=520, l=424, pct=55.1, roi=5.2), past_note='2021–25 backtest',
              now=rec(fr(f)), next=[], check=rec([a for a in f if a[0] < START]), check_note='2025–26 on, not used to find it'),
     ]
