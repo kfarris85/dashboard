@@ -722,6 +722,7 @@ function modelHTML(g,p){
   if(L){ let delta='', big=false;
     if(L.diff!=null){ const d=Math.abs(L.diff); delta=d<0.05?'same as market':`${d.toFixed(1)} pt${d<0.95||d>=1.05?'s':''} toward ${esc(L.diff>0?L.home:L.away)}`; big=L.M*L.market<0; }
     rows.push(['Model line',`<b>${L.txt}</b>${delta?` <span class="muted delta">· ${delta}</span>`:''}`,'',big?'big':'']); }
+  { const kb=kalBuy(g,p); if(kb) rows.push(['Coinbase',`<b>${kbC(kb.c)}</b> · needs ${Math.round(kb.need)}% with the 2¢ fee · edge ${kbE(kb.e)}${kb.e>=8?' <span class="muted">big gap, check the news</span>':''}`,'']); }
   { const kp=kalshiPickPct(g,p);   // Kalshi replaces the Vegas number on the card when Kalshi lists the game
     if(kp!=null) rows.push(['Kalshi',`${kp}% on pick${p.agrees===false?' · <span class="dis">Model disagrees with Vegas</span>':''}`,'']);
     else if(p.vegas!=null||p.agrees===false) rows.push(['Vegas',`${p.vegas!=null?`${p.vegas}% on pick`:''}${p.agrees===false?`${p.vegas!=null?' · ':''}<span class="dis">Model disagrees</span>`:''}`,'']); }
@@ -920,12 +921,21 @@ function kalshiFor(g,lg){
   const d=etYmd(g.date), ds=[d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)];
   let hit=null;
   for(const k of L){ if(!ds.includes(k.d)) continue;
-    if(kTeamIs(k.a,g.away)&&kTeamIs(k.h,g.home)){ hit={pa:k.pa,ph:k.ph,pd:k.pd,sp:k.sp,tot:k.tot}; break; }
-    if(kTeamIs(k.a,g.home)&&kTeamIs(k.h,g.away)){ hit={pa:k.ph,ph:k.pa,pd:k.pd,sp:k.sp,tot:k.tot}; break; } }
+    if(kTeamIs(k.a,g.away)&&kTeamIs(k.h,g.home)){ hit={pa:k.pa,ph:k.ph,ca:k.ca,ch:k.ch,pd:k.pd,sp:k.sp,tot:k.tot}; break; }
+    if(kTeamIs(k.a,g.home)&&kTeamIs(k.h,g.away)){ hit={pa:k.ph,ph:k.pa,ca:k.ch,ch:k.ca,pd:k.pd,sp:k.sp,tot:k.tot}; break; } }
   if(hit&&hit.sp){ const t=kTeamIs(hit.sp,g.home)?g.home:kTeamIs(hit.sp,g.away)?g.away:null; hit.spTeam=t?t.abbr:(hit.sp.c||hit.sp.n); }
   S.kalIx[ck]=hit; return hit;
 }
 function kalshiPickPct(g,p,lg){ const k=kalshiFor(g,lg); if(!k||!p) return null; const s=sideOf(p.pick,g); const v=s==='home'?k.ph:s==='away'?k.pa:null; return v==null?null:Math.round(v); }
+/* Dec 23 2026: Kyle bets through Coinbase, which routes to Kalshi. What the pick costs there, what it has to win with the fee in,
+   and the edge against the card's win %. Coinbase charged a flat 2¢ a contract on all three receipts he sent. Pregame only; ★ and
+   the records still use Vegas lines. */
+const CB_FEE=2;
+function kalBuy(g,p,lg){
+  if(NOODDS||!p||p.win==null||g.state!=='pre') return null; const k=kalshiFor(g,lg), s=k&&sideOf(p.pick,g), c=s==='home'?k.ch:s==='away'?k.ca:null;
+  if(c==null) return null; const need=c+CB_FEE; return {c,need,e:Math.round((+p.win-need)*10)/10};
+}
+const kbC=c=>`${Number.isInteger(c)?c:c.toFixed(1)}¢`, kbE=e=>`<span class="${e>0?'good':'muted'}">${e>0?'+':''}${e.toFixed(1)}${Math.abs(e)>=8?' ?':''}</span>`;
 function kalshiLine(g,lg){ if(NOODDS) return '';
   const k=kalshiFor(g,lg); if(!k) return '';
   const fav=k.ph!=null&&k.pa!=null?(k.ph>=k.pa?g.home:g.away):null, fp=fav?Math.round(Math.max(k.ph,k.pa)):null;
@@ -1006,7 +1016,7 @@ document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dat
 function gcCall(g,p){
   if(!p||!p.pick) return `<div class="gc-call gc-none">${g.state==='pre'?'No model pick yet':'No model pick'}</div>`;
   const sd=sideOf(p.pick,g), t=sd?g[sd]:null, ab=t?esc(t.abbr||t.short||''):esc(p.pick), win=Math.round(+p.win);
-  const m=NOODDS?null:xoMkt(g,p), mod=p.pm!=null?Math.round(+p.pm):win, gap=m?mod-m.v:null, r=g.state==='pre'?{}:grade(g,p);
+  const kb=kalBuy(g,p), m=NOODDS?null:xoMkt(g,p), mod=p.pm!=null?Math.round(+p.pm):win, gap=m?mod-m.v:null, r=g.state==='pre'?{}:grade(g,p);
   const al=p.value&&p.value.kind==='alert';
   const tag=bowlHold(g,S.league,p)?'<span class="xo-tag">⏸ on hold</span>':p.best&&!NOODDS?`<span class="xo-tag">${al?`★ Line alert: ${esc(p.value.side)}`:'★ Value'}</span>`:'';
   let right='';
@@ -1016,7 +1026,7 @@ function gcCall(g,p){
   const sub=p.agrees===false?`Model ${mod}% · ${m?m.n:'the market'} favors the other side`:m?`Model ${mod}% · ${m.n} ${m.v}% · ${Math.abs(gap)<3?'agree':gap>0?`model ${gap} pts higher`:`${m.n} ${-gap} pts higher`}`:(mod!==win?`Model ${mod}%`:'');
   const col=t&&/^[0-9a-f]{6}$/i.test(t.color||'')?`#${t.color}`:'var(--accent)';
   return `<div class="gc-call"><div class="gc-h"><span><b>${ab} ${win}%</b>${p.conf?` · ${esc(p.conf)}`:''} ${tag}${ssBadge(S.league)}</span>${right}</div>
-  <div class="gc-bar" role="img" aria-label="${ab} ${win}% to win"><i style="width:${Math.max(2,Math.min(98,win))}%;background:${col}"></i></div>${sub?`<div class="gc-sub">${sub}</div>`:''}</div>`;
+  <div class="gc-bar" role="img" aria-label="${ab} ${win}% to win"><i style="width:${Math.max(2,Math.min(98,win))}%;background:${col}"></i></div>${sub?`<div class="gc-sub">${sub}</div>`:''}${kb?`<div class="gc-sub">Coinbase ${kbC(kb.c)} · needs ${Math.round(kb.need)}% with the fee · edge ${kbE(kb.e)}</div>`:''}</div>`;
 }
 function gcFacts(g,p){
   const o=g.odds||{}, lg=S.league, tiles=[];
@@ -3546,12 +3556,12 @@ S.sbTrack=null;
 function sbRecordHTML(){
   if(S.sbTrack===null){ S.sbTrack=0; fetch(SB_URL+'data/track.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ S.sbTrack=j||{}; if(S.league==='hist') renderHistory(); }).catch(()=>{ S.sbTrack={}; }); return ''; }
   const T=S.sbTrack; if(!T||!T.picks||!T.picks.length) return '';
-  const by={}; for(const x of T.picks){ if((x.res!=='hit'&&x.res!=='miss')||!x.book||x.d<'20261223') continue; const b=by[x.lg]||(by[x.lg]={h:0,n:0}); b.n++; if(x.res==='hit') b.h++; }
+  const by={}; for(const x of T.picks){ if((x.res!=='hit'&&x.res!=='miss')||x.book!=='Kalshi'||x.d<'20261223') continue; const b=by[x.lg]||(by[x.lg]={h:0,n:0}); b.n++; if(x.res==='hit') b.h++; }
   const all=Object.values(by).reduce((a,b)=>({h:a.h+b.h,n:a.n+b.n}),{h:0,n:0}), pc=(h,n)=>n?Math.round(100*h/n)+'%':'—';
   if(!all.n) return '';
   const lgs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([lg,b])=>`<span class="pill">${esc(HLG[lg]||lg)} ${b.h}–${b.n-b.h} · ${pc(b.h,b.n)}</span>`).join('');
   return `<div class="panel sbrec"><div class="hm-h"><h3>\u{1F525} Streak Board record</h3><a class="muted" href="${SB_URL}#record" target="_blank" rel="noopener">Full record ↗</a></div>
-    <p class="sub">Its top 25 props each morning on a real DraftKings or Kalshi line, graded at the final. New record since Dec 23.</p>
+    <p class="sub">Its top 25 props each morning on a Kalshi line, graded at the final. New record since Dec 23.</p>
     <div class="sbrec-n"><b>${all.h}–${all.n-all.h}</b><span>${pc(all.h,all.n)} hit</span></div>
     <div class="sbrec-l">${lgs}</div></div>`;
 }
@@ -4705,7 +4715,8 @@ function nxRowCard(g){
   const val=(t,side)=>{ if(sc) return esc(t.score); if(pre&&p&&p.proj) return `<span class="pj">${esc(side==='away'?p.proj[0]:p.proj[1])}</span>`; return ''; };
   const tr=(t,side,me,op)=>`<span class="nr-t${sc&&me<op?' lo':''}"><span class="ab">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="nm">${t.rank&&t.rank<=25?`<span class="rk">${t.rank}</span>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?' <span class="fv">★</span>':''}</span><span class="sc mono">${val(t,side)}</span></span>`;
   let pk='', ps='', two='';
-  const ml=nxML(g,p), mlSt=()=>!ml?'':pre?nxHeatW(ml.m):g.state==='in'?`<span>${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}</span>`:(r.su==='win'?'<span class="good">✓</span>':r.su==='loss'?'<span class="bad">✗</span>':'');
+  const kbL=()=>kb?`<span class="nr-ln kb-c" title="Coinbase price, and your edge after the 2¢ fee"><span class="mono">${kbC(kb.c)}</span><span>edge ${kbE(kb.e)}</span></span>`:'';
+  const ml=nxML(g,p), kb=kalBuy(g,p), mlSt=()=>!ml?'':pre?nxHeatW(ml.m):g.state==='in'?`<span>${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}</span>`:(r.su==='win'?'<span class="good">✓</span>':r.su==='loss'?'<span class="bad">✗</span>':'');
   const alert=!NOODDS&&p&&p.best&&p.value&&p.value.kind==='alert';   // Dec 20 2026: the spread side shows only on a line alert (spreads hit 50.6%, below break-even)
   if(p&&p.spreadPick&&alert){ pk='★ '+esc(nxAbbrPick(p.value.side||p.spreadPick,g)); const mv=nxMoveVal(lg,g,p);
     if(g.state==='post') { pk+=r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''; ps=r.ats==='win'?'covered':r.ats==='loss'?'missed':r.ats==='push'?'push':''; }
@@ -4718,9 +4729,9 @@ function nxRowCard(g){
   const quick='';
   const wE=S.nxView==='match'?wrEdges(lg,g):null;   // Dec 19 2026: Matchup view
   if(wE){ const ln=s=>`<span class="nr-ln">${s}</span>`, hp=/</.test(ps)?ps:ps?`<span>${esc(ps)}</span>`:'';
-    const pick=NOODDS?'':!p?`<span class="wc-pk"><span class="wc-no">${pre?'No model pick yet':'No model pick'}</span></span>`:`<span class="wc-pk">${two==='ml1'?ln(`<i>ML</i><b class="mono">${pk}</b>${hp}`):ln(`<b class="mono wc-sp ${pc}">${pk}</b>${hp}`)+(two||'')}</span>`;
+    const pick=NOODDS?'':!p?`<span class="wc-pk"><span class="wc-no">${pre?'No model pick yet':'No model pick'}</span></span>`:`<span class="wc-pk">${two==='ml1'?ln(`<i>ML</i><b class="mono">${pk}</b>${hp}`)+kbL():ln(`<b class="mono wc-sp ${pc}">${pk}</b>${hp}`)+(two||'')}</span>`;
     return wrCard(g,{E:wE,q,st,va:val(g.away,'away'),vh:val(g.home,'home'),la:sc&&as<hs,lh:sc&&hs<as,pick,quick}); }
-  return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span></span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
+  return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span>${kbL()}</span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
 }
 /* Dec 13 2026: Line check and Game sim inside each game's quick panel, set up for that game
    (same math as the Line check and Game sim pages: normal margin/total, LC_SD spreads, 10,000 sims). */

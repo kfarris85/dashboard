@@ -6,6 +6,7 @@ Public, no-auth API (https://api.elections.kalshi.com/trade-api/v2). For each le
 (one market per team, plus a Tie market in soccer), and where Kalshi lists them the spread ladder
 ("TEAM wins by over X.5") and the total ladder ("Over X.5").
   price  = mid of bid/ask when both are quoted and the quote is no wider than 20c, else last trade if > 0, else none
+  ca/ch  = cost of one Yes contract on the away / home team in cents (Dec 23 2026: Kyle bets these through Coinbase)
   win %  = the team prices normalized to 100 (soccer: home / draw / away)
   line   = the "wins by over X.5" market priced closest to 50c (only if 35-65c) -> "TEAM -X.5"
   total  = the "Over X.5" market priced closest to 50c (only if 35-65c)
@@ -69,6 +70,16 @@ def price(m):
     return last if last and last > 0 else None
 
 
+def ask_cents(m):
+    """The price you'd pay for Yes, in cents. None when nobody is offering or the quote is over 10c wide (not a real price)."""
+    b, a = f(m.get('yes_bid_dollars', m.get('yes_bid'))), f(m.get('yes_ask_dollars', m.get('yes_ask')))
+    if b is not None and b > 1: b /= 100
+    if a is not None and a > 1: a /= 100
+    if not a or a >= 1 or not b or a - b > 0.10:
+        return None
+    return round(100 * a, 1)
+
+
 def key(ticker):
     """KXNBAGAME-26DEC05BOSDET -> ('2026-12-05', 'BOSDET')"""
     m = re.match(r'^[A-Z0-9]+-(\d\d)([A-Z]{3})(\d\d)([A-Z0-9]+)$', ticker or '')
@@ -105,7 +116,7 @@ def league(lg, pre):
             p = price(m)
             if code in ('TIE', 'DRAW') or nm.lower() in ('tie', 'draw'):
                 draw = p; continue
-            teams[nm] = (code, p)
+            teams[nm] = (code, p, ask_cents(m))
         if len(teams) != 2 or not away_n or not home_n:
             continue
         a = teams.get(away_n.strip()); h = teams.get(home_n.strip())
@@ -126,6 +137,9 @@ def league(lg, pre):
             if draw is None:
                 x = a[1] if a[1] is not None else 1 - h[1]
                 g['pa'], g['ph'] = round(100 * x, 1), round(100 * (1 - x), 1)
+        for k, t in (('ca', a), ('ch', h)):      # what a Yes contract on that team costs right now, in cents
+            if t[2] is not None:
+                g[k] = t[2]
         if raw:
             games[pair + '|' + d] = g
     for kind in ('SPREAD', 'TOTAL'):

@@ -1823,3 +1823,5 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 .wr-frame{display:block;width:100%;min-height:420px;border:0;background:var(--bg)}
 @media(min-width:900px){.wr-wrap{margin:0 0 -24px}.wr-frame{border:1px solid var(--line);border-radius:16px}}
 .nx-sw>button{border:0;background:transparent;cursor:pointer}
+/* Dec 23 2026: Coinbase price + edge under the pick */
+.kb-c{font-size:12px;color:var(--muted)}.kb-c .good{color:var(--good)}

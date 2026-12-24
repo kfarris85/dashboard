@@ -43,6 +43,7 @@
 
 # MLB matchup cards say runs (Dec 22, 2026)
 
+- Dec 23: Kyle bets through Coinbase (Kalshi's markets, flat 2¢ a contract). Game rows, open cards and the model block show the Yes price on the pick, the win % it needs with the fee, and the edge vs the card's win % (kalBuy; prices ca/ch in data/kalshi.json from scripts/kalshi_feed.py, none when the quote is over 10¢ wide). Pregame only. Picks, ★ and records still use Vegas. The Streak Board panel counts Kalshi lines only.
 - Dec 23: NFL briefing no longer prints "Jr." as a last name (nfl_weekly.py patches the downloaded scripts). Clock heartbeat no longer sends false "Clock is not running" alerts when the newest run is a short duplicate.
 - Dec 23: Streak Board now runs on real DraftKings/Kalshi lines (its repo: scripts/dk_props.py). The History page's Streak Board panel follows its new record, real lines only since Dec 23. BUILD 2026-12-23-sb1.
 - Dec 23: NHL box scores now start Sep 20, not Oct 1 (scripts/player_splits.py). The season opened Sep 29, so opening-week games were missing from season hit rates, defense ranks and splits.
