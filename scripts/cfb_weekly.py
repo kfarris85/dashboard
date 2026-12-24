@@ -10,7 +10,13 @@ against the Claude task's newest "{SEASON} CFB Week N Picks (...) data.csv": sam
 win % within 0.2 pts. Finals after that sheet was made are left out of the comparison run so both see the same games.
 Dec 23 2026: build_ratings.py now runs the upgraded model; a fallback to the old one fails this run (phone alert).
 Shadow only: writes nothing to Drive or the site; files go to _cfb_run/ (workflow artifact).
-Local test Dec 18 2026 on the Dec 17 slate: 15 of 15 games identical (pick, margin, win %).
+Dec 18: 15 of 15 games identical (pick, margin, win %). Dec 24: 15 of 15 again.
+
+Live mode (Dec 24 2026, scripts/cfb_live.py):  --live | --test   with --run thu | sun | reprice
+  thu      grade last week, price every FBS game through Wednesday, log lines, PDF, record, phone summary
+  sun      price the coming week at the opening lines and log them; phone list of games 7+ pts off
+  reprice  this week's games that haven't kicked off, at current lines (after a CFP round, say); the original picks stay the graded ones
+  --test   the same into _cfb_run/data_cfb, nothing committed or sent, plus a check against what the Claude tasks saved in Drive
 """
 import sys, os, re, csv, json, time, shutil, hashlib, subprocess, tempfile, urllib.request, py_compile
 from datetime import datetime, timedelta, timezone
@@ -19,13 +25,15 @@ from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
 REPO = os.path.abspath(sys.argv[1])
+TEST = '--test' in sys.argv; LIVE = '--live' in sys.argv or TEST
 CT = ZoneInfo('America/Chicago'); NOW = datetime.now(CT); TODAY = NOW.date()
 SEASON = TODAY.year if TODAY.month >= 3 else TODAY.year - 1
+RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else 'sun' if TODAY.weekday() == 6 else 'thu'
 TMP = tempfile.mkdtemp(prefix='cfb_'); DATA, OUT, SCR = (os.path.join(TMP, d) for d in ('data', 'out', 'scripts'))
 for d in (DATA, OUT, SCR): os.makedirs(d)
 ART = os.path.join(REPO, '_cfb_run'); os.makedirs(ART, exist_ok=True)
 SCRIPTS_FOLDER, MODEL_FILES, WEEKLY_PICKS = '1iwyJB3FGrwlnXjjyGumx-eTHkZh48mbn', '10BV3urulJ_KV2E0FfVsaBTbaUj8XzjxC', '1hXyrZWt0QIPmmdXjPdoHDe5MYlghgqt_'
-NAMES = ['model.py', 'teams.py', 'build_ratings.py', 'picks.py', 'fetch_data.sh']
+NAMES = ['model.py', 'teams.py', 'build_ratings.py', 'picks.py', 'fetch_data.sh'] + (['grade.py', 'players.py', 'report.py'] if LIVE else [])
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=400&dates='
 S = AuthorizedSession(service_account.Credentials.from_service_account_info(
     json.loads(os.environ['GOOGLE_SA_JSON']), scopes=['https://www.googleapis.com/auth/drive.readonly']))
@@ -74,6 +82,8 @@ def scripts():
     p = newest(ls(MODEL_FILES), 'params.json')
     if not p: raise RuntimeError('params.json missing from model files')
     open(os.path.join(SCR, 'params.json'), 'wb').write(dl(p))
+    for n in ['backtest_summary.csv', 'backtest_extra.csv', 'best_pick_tiers.csv', 'calibration.csv'] if LIVE else []:
+        open(os.path.join(SCR, n), 'wb').write(dl(newest(ls(MODEL_FILES), n)))
     bad = []
     for line in open(os.path.join(SCR, 'MANIFEST.sha256')):
         h, _, n = line.strip().partition('  ')
@@ -166,7 +176,32 @@ def compare(mine, f):
     log(f"\n=== shadow vs Claude: {f['name']}: {same} of {n} games match ===")
     return dict(sheet=f['name'], games=n, match=same, diffs=diffs)
 
+def live():
+    log(f"college football {RUN} run, {'test' if TEST else 'live'}, {NOW:%Y-%m-%d %H:%M} CT, season {SEASON}")
+    scripts()
+    run('bash', os.path.join(SCR, 'fetch_data.sh'), DATA, SEASON - 4, SEASON)
+    ex = extra_finals(None)
+    run(sys.executable, '-I', os.path.join(SCR, 'build_ratings.py'), DATA, OUT, SEASON, os.path.join(SCR, 'params.json'), ex, env={'CFB_DATA': DATA})
+    if 'fallback' in json.load(open(os.path.join(OUT, 'state.json'))).get('model', 'old'):
+        raise SystemExit('the upgraded model could not run (see WARNING above): nothing saved')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cfb_live
+    src = os.path.join(REPO, 'data', 'cfb'); d = os.path.join(ART, 'data_cfb') if TEST else src
+    if TEST: shutil.copytree(src, d, dirs_exist_ok=True)
+    L = cfb_live.Live(sys.modules[__name__], d, TEST)
+    bad = L.check(ex) if TEST else 0
+    L.go(RUN, ex)
+    for n in L.notes: log('note:', n)
+    if TEST:
+        for root, _, fs in sorted(os.walk(d)):
+            for fn in sorted(fs):
+                fp = os.path.join(root, fn); log(f'\n--- {os.path.relpath(fp, d)} ({os.path.getsize(fp):,} bytes) ---')
+                if fn.endswith('.csv') or fn == 'record.json': log(''.join(open(fp, encoding='utf-8').readlines()[:5 if fn.endswith('.csv') else 90]))
+    if L.problems or bad: raise SystemExit('PROBLEMS: ' + ('; '.join(L.problems) or f'{bad} checks differ from the Claude tasks'))
+
+
 def main():
+    if LIVE: return live()
     scripts()
     run('bash', os.path.join(SCR, 'fetch_data.sh'), DATA, SEASON - 4, SEASON)
     sh = claude_sheet()

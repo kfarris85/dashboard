@@ -170,10 +170,15 @@ def nfl_rows():
 
 
 # ---------------- NCAA football ----------------
+REPO_CFB = os.path.join(os.path.dirname(REPO_NFL), 'cfb')
+
+
 def cfb_rows():
     files = ls(F['cfb_picks'], since=(NOW - dt.timedelta(days=24)).strftime('%Y-%m-%dT00:00:00Z'))
     res = [f for f in files if re.fullmatch(rf'{SEASON} CFB Week (\d+) Results data\.csv', f['name']) and f['createdTime'] > CUTOFF]
-    if not res:
+    local = {int(m.group(1)): p for p in glob.glob(os.path.join(REPO_CFB, 'results', f'{SEASON}_wk*.csv')) for m in [re.search(r'_wk(\d+)\.csv$', p)]}
+    lread = lambda p: list(csv.DictReader(open(p, encoding='utf-8')))
+    if not res and not local:
         return {}
     reports = ls(F['cfb_reports']); clvf = ls(F['clv'])
     clv = {}
@@ -181,14 +186,22 @@ def cfb_rows():
         if re.fullmatch(r'NCAAF CLV Results \(\d{4}-\d{2}-\d{2}\) data\.csv', f['name']):   # Thursday files only (not "Sun open")
             for x in csvfile(f['id']):
                 clv[x['game_key']] = x
+    for p in glob.glob(os.path.join(REPO_CFB, 'clv', 'results_????-??-??.csv')):   # Thursday logs graded by the GitHub model
+        for x in lread(p):
+            clv[x['game_key']] = x
     out = {}
-    for f in res:
-        wk = int(re.search(r'Week (\d+)', f['name']).group(1))
+    # Dec 24 2026: weeks graded by the GitHub college football model (data/cfb/results) come first, then the Claude task's Drive files
+    todo = [(wk, f'{SEASON} CFB Week {wk} Results data.csv', lread(p)) for wk, p in sorted(local.items())]
+    todo += [(wk, f['name'], csvfile(f['id'])) for f in res for wk in [int(re.search(r'Week (\d+)', f['name']).group(1))] if wk not in local]
+    for wk, fname, graded in todo:
         pk = newest(files, lambda n, wk=wk: re.fullmatch(rf'{SEASON} CFB Week {wk} Picks \([A-Z][a-z]{{2}} \d{{2}}\)', n) is not None)
         picks = {(p['Away'], p['Home']): p for p in (sheet(pk['id']) if pk else [])}
+        lp = os.path.join(REPO_CFB, 'picks', f'{SEASON}_wk{wk:02d}.csv')
+        if os.path.exists(lp):
+            picks = {(p['away'], p['home']): {'Formula Total': p['formula_total'], 'Market Total': p['market_total'], 'Total Lean': p['total_lean']} for p in lread(lp)}
         rp = newest(reports, lambda n, wk=wk: n == f'{SEASON} NCAA Week {wk} Report data.csv')
         rep = {(x['game_date'], x['away'], x['home']): x for x in (csvfile(rp['id']) if rp else [])}
-        for r in csvfile(f['id']):
+        for r in graded:
             if r.get('result') not in ('✓', '✗', 'T'):
                 continue
             gk = f"{r['game_date']}_{r['away']}_{r['home']}"
@@ -206,7 +219,7 @@ def cfb_rows():
             out[k] = [k, 'NCAA', str(SEASON), r['game_date'], r['away'], r['home'], r['pick'], fmt(100 * num(r['model_wp'])) if num(r.get('model_wp')) is not None else '',
                       fmt(100 * num(r['vegas_wp'])) if num(r.get('vegas_wp')) is not None else '', r.get('best_pick', ''), r.get('final', ''), r['result'],
                       sp, r.get('ats', ''), fmt(p.get('Formula Total')), fmt(p.get('Market Total')), act, lean, tr,
-                      fmt(c.get('clv_pts')) if c.get('clv_pts') not in (None, '') else '', c.get('beat_close', ''), f['name']]
+                      fmt(c.get('clv_pts')) if c.get('clv_pts') not in (None, '') else '', c.get('beat_close', ''), fname]
     return out
 
 

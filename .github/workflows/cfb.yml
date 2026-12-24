@@ -2,14 +2,27 @@ name: College Football Model
 
 # Dec 18 2026 (Kyle's weakness review #3): the Claude task "Weekly NCAA Football Model" on GitHub. SHADOW MODE:
 # scripts/cfb_weekly.py runs the same Drive scripts on the same data and checks every game against the Claude task's
-# newest picks sheet; nothing is written to Drive or the site. Switch to live once a few Thursdays match.
+# newest picks sheet; nothing is written to Drive or the site. Matched 15 of 15 on Dec 18 and again on Dec 24.
+# Dec 24 2026: live mode built (scripts/cfb_live.py). To go live: MODE below to live, and swap the clock line for the two live ones.
 on:
   # Started by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax):
     # clock: '25 14 * 1,8-12 4'    # Thursday 8:25 AM CT, after the Claude task's ~7:40 AM run
+    # live: '36 13 * 1,8-12 4' (Thu 7:36 AM CT) and '37 1 * 1,8-12 1' (Sun 7:37 PM CT), the Claude tasks' times
   workflow_dispatch:
+    inputs:
+      run:
+        description: 'thu = the week''s picks; sun = opening lines; reprice = this week''s remaining games at current lines'
+        type: choice
+        options: [auto, thu, sun, reprice]
+        default: auto
+      mode:
+        description: 'blank = the MODE setting; test = live path, nothing committed or sent'
+        type: choice
+        options: ['', shadow, test, live]
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: cfb-model
@@ -21,17 +34,38 @@ jobs:
     timeout-minutes: 30
     env:
       MODE: shadow
+      NTFY_TOPIC: kfarris-models-47a9150568a2
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install
-        run: pip install -q pandas pyarrow numpy google-auth requests
-      - name: Run the college football model (shadow)
+        run: pip install -q pandas pyarrow numpy google-auth requests reportlab pypdf
+      - name: Run the college football model 
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-        run: python3 -I scripts/cfb_weekly.py .
+          RUN_INPUT: ${{ inputs.run }}
+          MODE_INPUT: ${{ inputs.mode }}
+        run: |
+          M="${MODE_INPUT:-$MODE}"; A=""
+          [ "$M" = live ] && A="--live"; [ "$M" = test ] && A="--test"
+          if [ -n "$RUN_INPUT" ] && [ "$RUN_INPUT" != auto ]; then A="$A --run $RUN_INPUT"; fi
+          python3 -I scripts/cfb_weekly.py . $A
+      - name: Commit and push (live only)
+        if: (inputs.mode || env.MODE) == 'live'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/cfb
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "College football model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,8 +73,8 @@ jobs:
           path: _cfb_run/
           retention-days: 30
       - name: Phone alert if this run failed
-        if: failure()
+        if: failure() && (inputs.mode || env.MODE) != 'test'
         run: |
           curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Shadow run didn't match the Claude task or broke. Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             "https://ntfy.sh/kfarris-models-47a9150568a2" || true

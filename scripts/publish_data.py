@@ -441,23 +441,47 @@ def pk_nba():
     picks['nba'] = {'sheet': name, 'url': url, 'games': [g for g in byid.values() if keep_date(g)]}
 
 
+def cfb_repo(suf=''):
+    """Dec 24 2026: the college football model's own saved picks, data/cfb/picks/<season>_wk<NN>[_upd].csv (scripts/cfb_live.py).
+    Returns (season, week, rows in the Drive sheet's column names) for the newest week, or None."""
+    wk = [(int(m.group(1)), int(m.group(2)), p) for p in glob.glob(os.path.join(DATA, 'cfb', 'picks', f'*{suf}.csv'))
+          for m in [re.search(rf'(\d{{4}})_wk(\d+){suf}\.csv$', p)] if m]
+    if not wk:
+        return None
+    s, w, p = max(wk); P = lambda v: '' if v in ('', None) else round(100 * float(v), 1)
+    return s, w, [{'Date': r['game_date'], 'Kickoff': r['kickoff'], 'Away': r['away'], 'Home': r['home'], 'Pick': r['pick'], 'Model Win %': P(r['model_wp']),
+                   'Vegas Win % (pick)': P(r['vegas_wp']), 'Line': r['line'], 'Proj Margin': r['proj_margin'], 'Confidence': r['confidence'],
+                   'Agrees w/ Vegas': 'No' if r['agree'] == 'False' else 'Yes', 'Best Pick': '★' if r['best_pick'] == 'True' else '', 'Why': r['why'],
+                   'Formula Total': r['formula_total'], 'Market Total': r['market_total']} for r in csv.DictReader(open(p, encoding='utf-8'))]
+
+
 def pk_cfb():
     if not (NOW.month >= 8 or NOW.month == 1):
         picks['cfb'] = {'sheet': '', 'url': '', 'games': []}; return
     files = ls('1hXyrZWt0QIPmmdXjPdoHDe5MYlghgqt_')
     pat = re.compile(r'^(\d{4}) CFB Week (\d+) Picks \((\w{3} \d{1,2})\)$')
     sh = newest([f for f in files if f['mimeType'].endswith('spreadsheet')], lambda n: bool(pat.match(n)))
-    if not sh:
+    repo, upd = cfb_repo(), cfb_repo('_upd')
+    if sh and repo and tuple(map(int, pat.match(sh['name']).group(1, 2))) > repo[:2]:
+        repo = None     # Drive has a later week
+    if not sh and not repo:
         picks['cfb'] = {'sheet': '', 'url': '', 'games': []}; return
-    dates = {}
-    dc = newest(files, lambda n: n == sh['name'] + ' data.csv')
+    cur = repo[:2] if repo else tuple(map(int, pat.match(sh['name']).group(1, 2)))
+    if repo:
+        sh = {'name': f'{cur[0]} CFB Week {cur[1]} Picks (GitHub model)', 'webViewLink': 'https://github.com/kfarris85/dashboard/tree/main/data/cfb/picks', 'createdTime': NOW.isoformat()}
+    rows = repo[2] if repo else sheet_rows(sh['id'])
+    if upd and upd[:2] == cur:      # re-priced games replace the saved ones on the site; the saved ones are still graded
+        new = {(r['Away'], r['Home']): r for r in upd[2]}
+        rows = [new.get((r['Away'], r['Home']), r) for r in rows]
+    dates = {(r['Away'], r['Home']): r['Date'] for r in rows if r.get('Date')}
+    dc = None if repo else newest(files, lambda n: n == sh['name'] + ' data.csv')
     if dc:
         for r in csv.DictReader(io.StringIO(download(dc).decode('utf-8-sig'))):
-            dates[(r['away'], r['home'])] = r['game_date']
+            dates.setdefault((r['away'], r['home']), r['game_date'])
     sd = date.fromisoformat(sh['createdTime'][:10])
     wd = {'Mon': 0, 'Tue': 1, 'Wed': 2, 'Thu': 3, 'Fri': 4, 'Sat': 5, 'Sun': 6}
     out = []
-    for r in sheet_rows(sh['id']):
+    for r in rows:
         d = dates.get((r['Away'], r['Home']))
         if not d:  # fall back: kickoff weekday -> next such date after the sheet date
             m = re.search(r'(Mon|Tue|Wed|Thu|Fri|Sat|Sun)', r.get('Kickoff', ''))
