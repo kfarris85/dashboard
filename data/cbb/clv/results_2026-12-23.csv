@@ -1,0 +1,10 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NCAAB,2026-27,401920874,2026-12-23,12:00 PM,NJIT,WAG,am,2026-12-23 08:10,ESPN scoreboard,WAG,72.2,,WAG,-3.5,,,2.8,hoopR-mbb-raw pickcenter,-4.5,-217,65.6,1.0,,✓,NJIT 69–WAG 71,✗
+NCAAB,2026-27,401928827,2026-12-23,1:00 PM,OHIO,RMU,am,2026-12-23 08:10,ESPN scoreboard,OHIO,73.0,★,OHIO,-6.5,,,0.0,hoopR-mbb-raw pickcenter,-6.5,-274,70.2,0.0,,=,OHIO 92–RMU 74,✓
+NCAAB,2026-27,401920578,2026-12-23,2:00 PM,GTWN,CONN,am,2026-12-23 08:10,ESPN scoreboard,CONN,96.0,★,CONN,-14.5,,,4.3,hoopR-mbb-raw pickcenter,-13.5,-940,87.3,-1.0,,✗,GTWN 63–CONN 87,✓
+NCAAB,2026-27,401929173,2026-12-23,2:30 PM,UNM,BOIS,am,2026-12-23 08:10,ESPN scoreboard,UNM,57.5,,BOIS,3.5,,,1.5,hoopR-mbb-raw pickcenter,3.5,130,41.5,0.0,,=,UNM 73–BOIS 61,✗
+NCAAB,2026-27,401920576,2026-12-23,5:00 PM,MARQ,BTLR,am,2026-12-23 08:10,ESPN scoreboard,MARQ,72.8,★,BTLR,8.5,,,2.0,hoopR-mbb-raw pickcenter,7.5,283,25.1,1.0,,✓,MARQ 80–BTLR 77,✓
+NCAAB,2026-27,401917589,2026-12-23,5:00 PM,SCU,ORST,am,2026-12-23 08:10,ESPN scoreboard,ORST,55.7,,SCU,2.5,,,1.0,hoopR-mbb-raw pickcenter,2.5,129,41.7,0.0,,=,SCU 100–ORST 85,✓
+NCAAB,2026-27,401911194,2026-12-23,6:00 PM,SELA,DAY,am,2026-12-23 08:10,ESPN scoreboard,DAY,94.6,★,DAY,-16.5,,,0.6,hoopR-mbb-raw pickcenter,-15.5,-1660,91.6,-1.0,,✗,SELA 54–DAY 71,✓
+NCAAB,2026-27,401920577,2026-12-23,7:00 PM,SJU,HALL,am,2026-12-23 08:10,ESPN scoreboard,SJU,79.0,★,SJU,-8.5,,,0.1,hoopR-mbb-raw pickcenter,-8.5,-349,74.6,0.0,,=,SJU 75–HALL 68,✗
+NCAAB,2026-27,401921738,2026-12-23,7:00 PM,IDHO,ASU,am,2026-12-23 08:10,ESPN scoreboard,ASU,96.8,★,IDHO,21.5,,,1.8,hoopR-mbb-raw pickcenter,22.5,2200,4.2,-1.0,,✗,IDHO 60–ASU 72,✓
