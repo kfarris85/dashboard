@@ -94,11 +94,7 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
-  "IND|Kelly Oubre Jr.": "Day-To-Day",
-  "IND|T.J. McConnell": "Day-To-Day",
-  "IND|Johnny Furphy": "Day-To-Day",
-  "IND|Braden Smith": "Day-To-Day",
-  "IND|Ivica Zubac": "Day-To-Day",
+  "IND|Braden Smith": "Out",
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
@@ -110,10 +106,9 @@
   "PHX|Dillon Brooks": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Collin Gillespie": "Out",
-  "PHX|Miles Bridges": "Day-To-Day",
   "PHX|Mark Williams": "Out",
-  "SAC|Leaky Black": "Out",
   "SAC|Keegan Murray": "Out",
+  "SAC|Leaky Black": "Out",
   "SAC|Ben Simmons": "Out"
  },
  "tid": {
@@ -244,7 +239,7 @@
   "CHA|Grayson Allen": "30",
   "CHA|Coby White": "30"
  },
- "last_trigger": 1798071557,
+ "last_trigger": 1798075159,
  "triggers": [
   {
    "at": "16:49",
@@ -275,6 +270,14 @@
     "MEM Jaylen Wells (23 mpg): Day-To-Day -> off the list",
     "MIN Bones Hyland (25 mpg): Day-To-Day -> off the list",
     "TOR Jamison Battle (24 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "19:19",
+   "why": [
+    "IND Ivica Zubac (28 mpg): Day-To-Day -> off the list",
+    "IND Kelly Oubre Jr. (30 mpg): Day-To-Day -> off the list",
+    "PHX Miles Bridges (31 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
