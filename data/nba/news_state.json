@@ -60,18 +60,16 @@
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
   "LAL|Adou Thiero": "Day-To-Day",
-  "MEM|Jaylen Wells": "Day-To-Day",
   "MEM|Quinten Post": "Out",
-  "MEM|Cedric Coward": "Day-To-Day",
   "MEM|Karim Lopez": "Out",
   "MEM|Lawson Lovering": "Day-To-Day",
   "MEM|Ty Jerome": "Out",
   "MEM|GG Jackson": "Out",
   "MEM|Richie Saunders": "Out",
+  "MIL|Nate Ament": "Out",
   "MIL|Tyler Herro": "Out",
   "MIL|Caris LeVert": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
-  "MIL|Nate Ament": "Day-To-Day",
   "MIL|Myles Turner": "Out",
   "MIN|Terrence Shannon Jr.": "Out",
   "MIN|Anthony Edwards": "Out",
@@ -244,7 +242,7 @@
   "WSH|Jamir Watkins": "27",
   "DAL|Tobi Lawal": "6"
  },
- "last_trigger": 1798069770,
+ "last_trigger": 1798071557,
  "triggers": [
   {
    "at": "16:49",
@@ -267,10 +265,15 @@
     "CLE Peyton Watson (26 mpg): Day-To-Day -> off the list",
     "TOR Jakob Poeltl (28 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "18:19",
+   "why": [
+    "MEM Cedric Coward (31 mpg): Day-To-Day -> off the list",
+    "MEM Jaylen Wells (23 mpg): Day-To-Day -> off the list",
+    "MIN Bones Hyland (25 mpg): Day-To-Day -> off the list",
+    "TOR Jamison Battle (24 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "MIN Bones Hyland (25 mpg): Day-To-Day -> off the list",
-  "TOR Jamison Battle (24 mpg): Day-To-Day -> Out"
  ]
 }
