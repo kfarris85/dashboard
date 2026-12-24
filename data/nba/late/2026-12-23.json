@@ -1,70 +1,25 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 19:19",
+ "updated": "2026-12-23 21:20",
  "by": "news",
  "notes": [
-  "official report 08:15PM ET"
+  "official report 10:15PM ET"
  ],
  "games": {
-  "401910183": {
-   "winner": "PHX",
-   "win": 51.0,
-   "proj": [
-    112,
-    112
-   ],
-   "spread_pick": "IND +1.5",
-   "why": "IND team form +0.1; IND rated higher by past lines +1.1; home court +2.0; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out; Dillon Brooks (PHX) out; Collin Gillespie (PHX) out; Mark Williams (PHX) out",
-   "was": {
-    "winner": "PHX",
-    "win": 54.0
-   },
-   "moved": -3.0
-  },
-  "401910184": {
-   "winner": "LAL",
-   "win": 63.0,
-   "proj": [
-    115,
-    119
-   ],
-   "spread_pick": "LAL -3.5",
-   "why": "DEN lineup +1.7 pts; LAL team form +1.4; LAL rated higher by past lines +2.3; home court +2.0; Trevon Brazile (DEN) out",
-   "was": {
-    "winner": "LAL",
-    "win": 63.0
-   },
-   "moved": 0.0
-  },
-  "401910185": {
-   "winner": "DAL",
-   "win": 68.0,
-   "proj": [
-    116,
-    110
-   ],
-   "spread_pick": "SAC +7.5",
-   "why": "DAL lineup +2.1 pts; DAL team form +2.6; DAL rated higher by past lines +4.8; home court +2.0; DAL on back-to-back; Kyrie Irving (DAL) out; P.J. Washington (DAL) out; Keegan Murray (SAC) out",
-   "was": {
-    "winner": "DAL",
-    "win": 69.0
-   },
-   "moved": -1.0
-  },
   "401910186": {
    "winner": "GS",
-   "win": 56.0,
+   "win": 62.0,
    "proj": [
-    115,
+    117,
     113
    ],
-   "spread_pick": "LAC +4.5",
-   "why": "GS lineup +0.9 pts; GS team form +1.4; GS rated higher by past lines +2.4; home court +2.0; GS on back-to-back; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Stephen Curry (GS) 50% to play; Draymond Green (GS) 50% to play; Bradley Beal (LAC) out; Jordan Miller (LAC) out; Keaton Wagler (LAC) out",
+   "spread_pick": "LAC +5.5",
+   "why": "GS lineup +1.6 pts; GS team form +1.4; GS rated higher by past lines +3.9; home court +2.0; GS on back-to-back; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Bradley Beal (LAC) out; Jordan Miller (LAC) out; Keaton Wagler (LAC) out",
    "was": {
     "winner": "GS",
     "win": 56.0
    },
-   "moved": 0.0
+   "moved": 6.0
   }
  }
 }
