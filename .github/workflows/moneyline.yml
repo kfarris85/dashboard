@@ -38,7 +38,7 @@ jobs:
             echo "no change"
           fi
       - name: Phone alert if this run failed
-        if: failure()
+        if: failure() || cancelled()
         run: |
           curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
             -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \

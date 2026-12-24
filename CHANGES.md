@@ -1,3 +1,14 @@
+# Self-learning, and a three-site bug check (Dec 24, 2026)
+
+- Kyle: make the dashboard, War Room and Streak Board self learning, and update models when necessary.
+- **scripts/learn.py** (new; end of the Watch List workflow, twice a day) grades the upgraded and old model on the same games. **College hoops, NBA and NHL switch by themselves** when the benched model leads over 150+ games with a t score of 3+, and can switch back the same way. College football (Drive) and soccer send a phone alert instead. College hoops ratings can also stretch or shrink (0.85 to 1.25) if projected margins run too small or too big, only when it wins on the newest 30% of 300+ games. An alert goes out if a live model slips against the line. State and history: data/learn/state.json; Best bets shows it under the upgraded models. `python3 -I scripts/learn.py --test` runs first; if it fails, nothing changes.
+- Simulated seasons: equal models switched 3 of 200 times, a clearly worse model was rolled back 40 of 40, a better one promoted 38 of 40.
+- Tested and not used: following the market when the model disagrees (134-121, not significant), and per-stat corrections for Streak Board props (log loss 0.6765 vs 0.6760 for the price alone).
+- War Room re-tests its stat weights monthly (its scripts/relearn.py). Streak Board already refits its chance and its trust in the model daily.
+- **Fixed:** Home's Today cards named the side the market-blended % favored, not the pick (a Rams pick, 21.3-20.4, read "Model SEA 63%"), and marked it right or wrong for that side. They now show the pick, like the score strip and the record.
+- **Fixed:** jobs that ran out of time were "cancelled", which skipped the phone alert. Streak Board lost its Dec 22 log this way. Alerts now cover timeouts.
+- BUILD 2026-12-24-sl1.
+
 # College hoops, NBA and NHL switched to the upgraded models (Dec 23, 2026)
 
 - Kyle OK'd it. Picks, win %, spread picks and power ratings now come from the upgraded versions. Formats and page layouts are unchanged; picks already posted were not touched.

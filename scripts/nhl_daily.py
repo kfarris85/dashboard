@@ -17,6 +17,7 @@ import pandas as pd
 import math
 import nhl_model as M
 import next_models as NX
+import learn
 LOG = []
 
 REPO, DATA = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -100,7 +101,8 @@ def price(R, g, rank, tired=frozenset()):
     pr = M.probs(e[0], e[1], R['p']['ot_k']); p_old = pr['win']
     # Dec 23 2026 (Kyle's OK): back-to-backs. The win chance moves about 6 points against a tired team (scripts/next_models.py nhl_win), and the
     # expected goals shift to match it, so the puck line and projected score agree. Better in 12 of 13 seasons, 2015-27.
-    bh, ba = g['home'] in tired, g['away'] in tired; target = NX.nhl_win(p_old, bh, ba); lo, hi = -0.6, 0.6
+    bh, ba = g['home'] in tired, g['away'] in tired; p_new = NX.nhl_win(p_old, bh, ba); lo, hi = -0.6, 0.6
+    target = p_old if learn.use(REPO, 'nhl') == 'old' else p_new      # Dec 24 2026: scripts/learn.py rolls it back if it stops helping
     for _ in range(30):
         s = (lo + hi) / 2
         if M.probs(e[0] * math.exp(s), e[1] * math.exp(-s), R['p']['ot_k'])['win'] < target: lo = s
@@ -122,7 +124,7 @@ def price(R, g, rank, tired=frozenset()):
         why.append(f"{g['home'] if bh else g['away']} on a back-to-back")
     if vegas is not None and vegas < 50:
         why.append(f"Vegas favors {g['home'] if pick == g['away'] else g['away']} — lower confidence")
-    LOG.append(dict(id=g['id'], date=str(g['start'].date()), away=g['away'], home=g['home'], new=round(pr['win'], 4), old=round(p_old, 4), line='' if nv is None else round(nv, 4)))
+    LOG.append(dict(id=g['id'], date=str(g['start'].date()), away=g['away'], home=g['home'], new=round(p_new, 4), old=round(p_old, 4), line='' if nv is None else round(nv, 4)))
     return {'Game ID': g['id'], 'Date': str(g['start'].date()), 'Start (CT)': g['start'].strftime('%-I:%M %p'), 'Away': g['away'], 'Home': g['home'],
             'Proj Away': round(e[1], 2), 'Proj Home': round(e[0], 2), 'Probable Winner': pick, 'Win %': win, 'Confidence': conf(win),
             'Away ML': '' if g['aml'] is None else int(g['aml']), 'Home ML': '' if g['hml'] is None else int(g['hml']),

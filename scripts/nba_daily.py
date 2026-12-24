@@ -774,6 +774,10 @@ def main():
             os.path.join(data, 'injuries_raw.json'), out, str(TODAY)] + ([off_csv] if off_csv else [])
     run(*args)
     upgraded = json.load(open(os.path.join(out, 'model_info.json'))).get('model') == 'upgraded'
+    new_out = out; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import learn
+    if upgraded and learn.use(REPO, 'nba') == 'old':      # Dec 24 2026: rolled back by scripts/learn.py. The upgraded run above still gets logged and graded.
+        os.environ.pop('NBA_LINES'); out = out.rstrip('/') + '_old'; os.makedirs(out, exist_ok=True)
+        args[args.index(new_out)] = out; run(*args); log('picks from the OLD model (self-learning rollback)')
     if not upgraded:
         problems.append('The upgraded NBA model could not run, so these picks use the OLD model (see WARNING in the log)')
 
@@ -849,7 +853,7 @@ def main():
     if upgraded:      # new model beside the old one, graded by the Watch List
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import next_models as NX
         ids = {str(s['Game ID']) for s in sheet}
-        NX.log_games(REPO, 'nba', [dict(id=r.game_id, date=r.date, away=r.away, home=r.home, new=r.margin, old=r.margin_old, line=-r.spread) for r in pk.itertuples() if r.game_id in ids and pd.notna(r.spread)], NOW)
+        NX.log_games(REPO, 'nba', [dict(id=r.game_id, date=r.date, away=r.away, home=r.home, new=r.margin, old=r.margin_old, line=-r.spread) for r in pd.read_csv(os.path.join(new_out, 'picks.csv'), dtype={'game_id': str}).itertuples() if r.game_id in ids and pd.notna(r.spread)], NOW)
     pw = list(csv.DictReader(open(os.path.join(out, 'power.csv'))))
     write_csv(os.path.join(OUT, 'power', f'{tag}.csv'), pw, list(pw[0].keys()))
     captured = datetime.fromtimestamp(os.path.getmtime(os.path.join(data, 'sb_today.json')), CT).strftime('%Y-%m-%d %H:%M')

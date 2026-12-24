@@ -197,7 +197,7 @@ def scoreboard(d):
 
 def model_run(sbt, pt, p1, p2, day=None, upgraded=True):
     pre = [e for e in sbt.get('events', []) if ((e.get('status') or {}).get('type') or {}).get('state') == 'pre']
-    sc = os.path.join(TMP, 'scripts'); os.makedirs(sc)
+    sc = os.path.join(TMP, 'scripts'); os.makedirs(sc, exist_ok=True)
     files = ls(SCRIPTS)
     for n in ('model.py', 'predict.py', 'dashboard_json.py', 'params.json', 'MANIFEST.sha256'):
         f = newest(files, lambda x, n=n: x == n)
@@ -211,11 +211,11 @@ def model_run(sbt, pt, p1, p2, day=None, upgraded=True):
     if not pre:
         log('no upcoming games today')
         return None
-    data = os.path.join(TMP, 'data'); os.makedirs(data)
+    data = os.path.join(TMP, 'data'); os.makedirs(data, exist_ok=True)
     for y in (SEASON, SEASON - 1, SEASON - 2):
         fetch_file(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb/schedules/parquet/mbb_schedule_{y}.parquet',
                    os.path.join(data, f'mbb_schedule_{y}.parquet'))
-    out = os.path.join(TMP, 'out')
+    out = os.path.join(TMP, 'out' if upgraded else 'out_old')
     env = {k: v for k, v in os.environ.items() if k != 'CBB_NET'}
     if upgraded:      # Dec 23 2026: upgraded ratings (scripts/next_models.py). If they can't be built the old model runs and the phone gets a warning.
         try:
@@ -223,6 +223,10 @@ def model_run(sbt, pt, p1, p2, day=None, upgraded=True):
             net, n, nl = NX.cbb_net(REPO, NOW, day)
             if len(net) < 340:
                 raise RuntimeError(f'only {len(net)} teams rated')
+            import learn
+            k = learn.stretch(REPO)          # Dec 24 2026: self-tuned size of the projected margins (data/learn/state.json); 1 = no change
+            if k != 1:
+                net = {t: round(v * k, 3) for t, v in net.items()}; log(f'self-tuned: ratings x{k:g}')
             env['CBB_NET'] = os.path.join(TMP, 'cbb_net.json'); json.dump(net, open(env['CBB_NET'], 'w'))
             log(f'upgraded ratings: {len(net)} teams from {n} games, {nl} with a closing line')
         except Exception as e:
@@ -671,6 +675,9 @@ def eve():
 
 
 # ================= run =================
+NEW_RUN = []      # the upgraded model's run, kept for grading when the old one makes the picks
+
+
 def main():
     if EVE:
         return eve()
@@ -684,6 +691,9 @@ def main():
     _, p2 = scoreboard(Y2)
     try:
         res = model_run(sbt, pt, p1, p2)
+        import learn
+        if res and learn.use(REPO, 'cbb') == 'old':      # Dec 24 2026: rolled back by scripts/learn.py. The upgraded model still gets logged and graded.
+            NEW_RUN.append(res); res = model_run(sbt, pt, p1, p2, upgraded=False); log('picks from the OLD model (self-learning rollback)')
     except Exception as e:   # a failed model check publishes no picks, but grading still runs
         problems.append(f'today\'s picks NOT published: {e}')
         res = None
@@ -713,9 +723,10 @@ def main():
         write_csv(os.path.join(OUT, 'power', f'{TODAY}.csv'), power, list(power[0].keys()))
         if not any('OLD model' in w for w in warnings):
             import next_models as NX
-            om = json.load(open(os.path.join(out, 'old_margins.json')))
+            np_, _, nout = NEW_RUN[0] if NEW_RUN else (picks, power, out)      # the upgraded model's numbers, whichever one made the picks
+            om = json.load(open(os.path.join(nout, 'old_margins.json')))
             NX.log_games(REPO, 'cbb', [dict(id=p['Game ID'], date=p['Date'], away=p['Away'], home=p['Home'], new=round(float(p['Proj Home']) - float(p['Proj Away']), 1), old=om.get(p['Game ID'], ''),
-                                            line=-float(p['Home Spread'])) for p in picks if num(p['Home Spread']) is not None], NOW)
+                                            line=-float(p['Home Spread'])) for p in np_ if num(p['Home Spread']) is not None], NOW)
         write_csv(os.path.join(OUT, 'clv', f'picks_{TODAY}.csv'), clv_rows(picks, captured), CLV_COLS)
         # Dec 12 2026: the phone alert follows the dashboard's ★ — a model-vs-line gap that has beaten the spread at the
         # pick-time number (rule in data/model_eval.json) — not the model's old high-confidence ★ (still in the CSV).

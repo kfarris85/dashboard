@@ -278,3 +278,7 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 - [theScore: GSAx and win value](https://thescore.com/nhl/news/2866089)
 - [Aalborg thesis: Poisson/Dixon-Coles vs bookmakers](https://fr.slideshare.net/RasmusBangOlesen/assessingthenumberofgoalsinsoccermatches-67774892)
 - [CMU: UFC random-effects model](https://www.stat.cmu.edu/capstoneresearch/460files_s25/team11.pdf)
+
+## Section 10. Self-learning (Dec 24, 2026)
+
+scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.

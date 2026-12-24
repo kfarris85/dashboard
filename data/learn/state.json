@@ -1,0 +1,62 @@
+{
+ "models": {
+  "cbb": {
+   "use": "new",
+   "since": "2026-12-23",
+   "auto": true,
+   "n": 9,
+   "t": -0.69,
+   "gain": -0.7111,
+   "need": 150,
+   "tune_note": "9 of 300 games"
+  },
+  "nba": {
+   "use": "new",
+   "since": "2026-12-23",
+   "auto": true,
+   "n": 15,
+   "t": 1.07,
+   "gain": 0.3667,
+   "need": 150
+  },
+  "nhl": {
+   "use": "new",
+   "since": "2026-12-23",
+   "auto": true,
+   "n": 0,
+   "t": 0.0,
+   "gain": 0,
+   "need": 150
+  },
+  "cfb": {
+   "use": "new",
+   "since": "2026-12-23",
+   "auto": false,
+   "n": 4,
+   "t": -0.47,
+   "gain": -0.325,
+   "need": 150
+  },
+  "epl": {
+   "use": "old",
+   "since": "2026-12-23",
+   "auto": false,
+   "n": 0,
+   "t": 0.0,
+   "gain": 0,
+   "need": 150
+  },
+  "mls": {
+   "use": "old",
+   "since": "2026-12-23",
+   "auto": false,
+   "n": 0,
+   "t": 0.0,
+   "gain": 0,
+   "need": 150
+  }
+ },
+ "log": [],
+ "updated": "2026-12-24T17:53-06:00",
+ "bar": "150+ games and a clear lead"
+}

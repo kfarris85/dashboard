@@ -3915,7 +3915,7 @@ function earlyHTML(){
 }
 /* Dec 23 2026: ideas being tested, no stars (scripts/watch.py -> data/watch/summary.json) */
 S.watch=null;
-function loadWatch(){ if(S.watchAt&&Date.now()-S.watchAt<15*60e3) return; S.watchAt=Date.now(); fetch('data/watch/summary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.watch=j; boRerender(); } }).catch(()=>{}); }
+function loadWatch(){ if(S.watchAt&&Date.now()-S.watchAt<15*60e3) return; S.watchAt=Date.now(); fetch('data/learn/state.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.learn=j; boRerender(); } }).catch(()=>{}); fetch('data/watch/summary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.watch=j; boRerender(); } }).catch(()=>{}); }
 function watchHTML(){
   const W=S.watch; if(!W||!W.tests) return '';
   const r=x=>x&&x.w+x.l?`<b>${x.w}–${x.l}</b> (${x.pct}%)`:'<span class="muted">none yet</span>';
@@ -3930,11 +3930,18 @@ function watchHTML(){
 function modelsHTML(M){   // Dec 23 2026: upgraded models running beside the live ones
   if(!M||!M.length) return '';
   const f=(m,v)=>m.unit==='pts'?Number(v).toFixed(2):Number(v).toFixed(3);
+  // Dec 24 2026: scripts/learn.py picks the model in use, and changes it by itself when the other one clearly wins
+  const LM=(S.learn&&S.learn.models)||{}, lu=m=>{ const L=LM[m.id]; if(!L) return m.live?'now live':'side by side'; return (L.use==='new'?'now live':L.auto?'old one live':'side by side')+(L.stretch&&L.stretch!==1?` · margins x${L.stretch}`:''); };
   const line=(m,a)=>`upgraded <b>${f(m,a[0])}</b>, ${m.live?'old':'live'} ${f(m,a[1])}, Vegas ${f(m,a[2])}`;
-  const grp=(u,t)=>{ const x=M.filter(m=>m.unit===u); return x.length?`<p class="sub" style="margin:10px 0 4px">${t}</p><div class="mk-list">${x.map(m=>`<div class="mk-row"><div><b>${esc(m.name)}</b> <span class="muted">${m.live?'now live':'side by side'}</span></div>
+  const grp=(u,t)=>{ const x=M.filter(m=>m.unit===u); return x.length?`<p class="sub" style="margin:10px 0 4px">${t}</p><div class="mk-list">${x.map(m=>`<div class="mk-row"><div><b>${esc(m.name)}</b> <span class="muted">${lu(m)}</span></div>
     <div>Since 12-23, ${m.n} game${m.n===1?'':'s'}: ${m.n?line(m,m.now):'<span class="muted">none graded yet</span>'}</div>
     <div class="muted">Past: ${line(m,m.past)} · ${Number(m.past_n).toLocaleString()} games, ${esc(m.span)}</div></div>`).join('')}</div>`:''; };
-  return `<h3 style="margin:14px 0 4px">🔧 Upgraded models vs the old ones</h3>${grp('pts','Average miss in points. Lower is better.')}${grp('ll','Win-chance error (log loss). Lower is better; small gaps matter.')}`;
+  return `<h3 style="margin:14px 0 4px">🔧 Upgraded models vs the old ones</h3>${grp('pts','Average miss in points. Lower is better.')}${grp('ll','Win-chance error (log loss). Lower is better; small gaps matter.')}${learnHTML()}`;
+}
+function learnHTML(){
+  const L=S.learn; if(!L||!L.models) return '';
+  const c=(L.log||[]).slice(0,4);
+  return `<p class="sub" style="margin:10px 0 4px">Self-learning: checked daily. College hoops, NBA and NHL switch models by themselves after ${esc(L.bar)}; the others send you an alert.</p>${c.length?`<div class="mk-list">${c.map(x=>`<div class="mk-row"><div class="muted">${esc(x.date.slice(5,10))}</div><div>${esc(x.text)}</div></div>`).join('')}</div>`:'<p class="muted" style="margin:0">No changes yet.</p>'}`;
 }
 function renderOpp(){
   const el=$('hist'); if(!el) return;
@@ -4500,15 +4507,18 @@ S.hx=S.hx||{lg:store.get('hxlg')||'all',f:''};
 const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
 const hxInt=x=>(x.p&&x.p.best?4:0)+(x.p&&x.p.pick?2:0)+((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?1:0);
 const hxGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score); return isNaN(a)||isNaN(h)?99:Math.abs(a-h)/(x.lg==='nba'||x.lg==='cbb'?3:1); };
+/* Dec 24 2026: the card names the model's actual pick, like the score strip, the sport pages and the record. It used to name whichever side the
+   market-blended % favored, so a Rams pick (21.3-20.4) read "Model SEA 63%" and was marked right or wrong for the other team. */
+const hxPick=(g,p)=>{ const ml=nxML(g,p); return ml&&{sd:ml.sd,pct:Math.round(ml.m)}; };
 function hxCard(x){
-  const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:ycModel(g,p), on=mvHas(lg,g.id), w=hxWin(g), mab=ml?esc(g[ml.sd].abbr||g[ml.sd].short||''):'';   // the side the model favors by its %
+  const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:hxPick(g,p), on=mvHas(lg,g.id), w=hxWin(g), mab=ml?esc(g[ml.sd].abbr||g[ml.sd].short||''):'';
   const tm=(t,side)=>{ const v=!pre?esc(t.score||''):(p&&p.proj&&!NOODDS?`<i>${esc(side==='away'?p.proj[0]:p.proj[1])}</i>`:'');
     return `<span class="hx-t${!pre&&w&&w!==side?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<b class="hx-nl"></b>'}<b>${esc(t.abbr||t.short||'')}</b>${t.rank&&t.rank<=25?`<em>${t.rank}</em>`:'<em></em>'}<span class="mono">${v}</span></span>`; };
   let foot='';
   if(ml){
-    foot=pre?`<span class="hx-pk"><i>Model</i> <b>${mab}</b> ${ml.pct}%</span>`
-      :g.state==='in'?`<span class="hx-pk"><i>Model</i> <b>${mab}</b> ${!w?'tied':w===ml.sd?'<span class="good">ahead</span>':'<span class="bad">behind</span>'}</span>`
-      :`<span class="hx-pk"><i>Model</i> <b>${mab}</b> ${!w?'':w===ml.sd?'<span class="good">✓</span>':'<span class="bad">✗</span>'}</span>`;
+    foot=pre?`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${ml.pct}%</span>`
+      :g.state==='in'?`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${!w?'tied':w===ml.sd?'<span class="good">ahead</span>':'<span class="bad">behind</span>'}</span>`
+      :`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${!w?'':w===ml.sd?'<span class="good">✓</span>':'<span class="bad">✗</span>'}</span>`;
     if(p.best&&p.value) foot+='<span class="hx-star" title="Value pick">★</span>'; }
   else if(!NOODDS) foot='<span class="hx-pk"><i>No pick</i></span>';
   const st=g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));

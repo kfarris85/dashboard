@@ -41,11 +41,12 @@ jobs:
           if [[ "$BACKFILL" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then args="--backfill $BACKFILL"; fi
           if [ "$CFB_NOW" = "yes" ]; then args="$args --cfb"; fi
           python3 scripts/watch.py . $args || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"
+          python3 -I scripts/learn.py --test > /dev/null && python3 scripts/learn.py . || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"   # Dec 24 2026: self-learning; a broken copy changes nothing
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/watch
+          git add data/watch data/learn
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Watch list ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
