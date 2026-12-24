@@ -43,6 +43,7 @@
 
 # MLB matchup cards say runs (Dec 22, 2026)
 
+- Dec 23: NFL briefing no longer prints "Jr." as a last name (nfl_weekly.py patches the downloaded scripts). Clock heartbeat no longer sends false "Clock is not running" alerts when the newest run is a short duplicate.
 - Dec 23: Streak Board now runs on real DraftKings/Kalshi lines (its repo: scripts/dk_props.py). The History page's Streak Board panel follows its new record, real lines only since Dec 23. BUILD 2026-12-23-sb1.
 - Dec 23: NHL box scores now start Sep 20, not Oct 1 (scripts/player_splits.py). The season opened Sep 29, so opening-week games were missing from season hit rates, defense ranks and splits.
 - Dec 22: Arena college football timeouts (Kyle: not accurate). ESPN's college feed doesn't reset them at halftime, so the scoreboard now counts them from the play-by-play (arTos): 3 a half, 1 per overtime for the first two, then 1 for the rest; the automatic two-minute stoppage and double-logged entries aren't charged. NFL still uses ESPN's number. BUILD 2026-12-22-to1.

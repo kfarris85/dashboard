@@ -129,6 +129,21 @@ def norm(n):
 
 
 # ---------- 1. scripts ----------
+def fix_last_names():
+    """Dec 23 2026: the briefing said "D. Jones for Jr." because the Drive scripts take the last word of a name. Patches the
+    downloaded copies (Drive's stay as they are) so Michael Penix Jr. reads "Penix"."""
+    ln = "def _ln(n):\n    w = [x for x in str(n).split() if x.strip('.').lower() not in ('jr', 'sr', 'ii', 'iii', 'iv', 'v')]\n    return w[-1] if w else str(n)\n"
+    for n, anchor, pat, rep in (('report.py', 'nick = lambda full', r'str\((backup\[a\]\[1\]|q1?)\)\.split\(\)\[-1\]', r'_ln(\1)'),
+                                ('build.py', 'SN = lambda t', r'str\(n\)\.split\(" "\)\[-1\]', '_ln(n)')):
+        f = os.path.join(SCR, n); t = open(f, encoding='utf-8').read()
+        new, k = re.subn(pat, rep, t)
+        if not k or anchor not in new: log(f'{n}: last-name fix not applied (script changed)'); continue
+        new = new.replace(anchor, ln + anchor, 1)
+        try: compile(new, n, 'exec')
+        except SyntaxError as e: log(f'{n}: last-name fix skipped ({e})'); continue
+        open(f, 'w', encoding='utf-8').write(new)
+
+
 def scripts():
     files = ls(SCRIPTS_FOLDER)
     for n in NAMES:
@@ -138,6 +153,7 @@ def scripts():
         open(os.path.join(SCR, n), 'wb').write(dl(f))   # dl() checks the byte size against Drive's
         if n.endswith('.py'):
             py_compile.compile(os.path.join(SCR, n), doraise=True)
+    fix_last_names()
     for n in ('model_v2.json', 'backtest_summary.json'):
         shutil.copy(os.path.join(SCR, n), OUT)
     log(f'scripts: {len(NAMES)} files, sizes match Drive, all compile')
