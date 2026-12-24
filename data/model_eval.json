@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:37:38-06:00",
+ "updated": "2026-12-24T17:07:36-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -105,36 +105,36 @@
    }
   },
   "cfb": {
-   "n": 139,
-   "acc_model": 75.5,
-   "acc_market": 74.8,
-   "logloss_model": 0.5179,
-   "logloss_market": 0.509,
-   "brier_model": 0.1727,
-   "brier_market": 0.1701,
+   "n": 154,
+   "acc_model": 75.3,
+   "acc_market": 74.7,
+   "logloss_model": 0.5185,
+   "logloss_market": 0.5089,
+   "brier_model": 0.1732,
+   "brier_market": 0.1697,
    "cal": {
-    "n": 139,
+    "n": 154,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 25,
-      "said": 55.5,
+      "n": 30,
+      "said": 55.4,
       "won": 60.0
      },
      {
       "band": "60-70",
-      "n": 23,
-      "said": 64.4,
-      "won": 69.6
+      "n": 28,
+      "said": 64.5,
+      "won": 67.9
      },
      {
       "band": "70-80",
-      "n": 35,
-      "said": 75.4,
-      "won": 74.3
+      "n": 38,
+      "said": 75.3,
+      "won": 76.3
      },
      {
       "band": "80-90",
@@ -144,56 +144,56 @@
      },
      {
       "band": "90-100",
-      "n": 21,
+      "n": 23,
       "said": 95.0,
-      "won": 95.2
+      "won": 95.7
      }
     ],
-    "why": "needs 300 graded picks, has 139"
+    "why": "needs 300 graded picks, has 154"
    },
    "blend_w": 0.15,
    "blend_ci90": [
     -0.5,
-    1.0
+    0.95
    ],
-   "w_use": 0.047,
+   "w_use": 0.051,
    "ats": {
-    "w": 66,
-    "l": 70,
-    "pct": 48.5,
-    "z": -0.9
+    "w": 73,
+    "l": 78,
+    "pct": 48.3,
+    "z": -0.99
    },
    "clv": {
-    "n": 119,
-    "beat": 54,
-    "lost": 40,
-    "flat": 25,
-    "beat_pct": 57.4,
-    "z": 1.44,
-    "avg_pts": 0.39
+    "n": 134,
+    "beat": 62,
+    "lost": 44,
+    "flat": 28,
+    "beat_pct": 58.5,
+    "z": 1.75,
+    "avg_pts": 0.44
    },
    "totals": {
-    "w": 3,
-    "l": 0,
-    "pct": 100.0,
-    "z": 1.65,
+    "w": 8,
+    "l": 1,
+    "pct": 88.9,
+    "z": 2.19,
     "since": "2026-12-12"
    },
    "zones": {
     "favorite_80": {
-     "w": 47,
+     "w": 48,
      "l": 7,
-     "roi": -1.0
+     "roi": -0.8
     },
     "dog_40_50": {
-     "w": 3,
-     "l": 1,
-     "roi": 61.4
+     "w": 5,
+     "l": 2,
+     "roi": 52.2
     },
     "disagrees": {
-     "w": 3,
-     "l": 2,
-     "roi": 29.1
+     "w": 5,
+     "l": 4,
+     "roi": 18.4
     }
    },
    "backtest": {
@@ -225,42 +225,42 @@
    }
   },
   "nba": {
-   "n": 416,
-   "acc_model": 65.9,
-   "acc_market": 67.3,
-   "logloss_model": 0.6166,
-   "logloss_market": 0.6006,
-   "brier_model": 0.2143,
-   "brier_market": 0.2075,
+   "n": 431,
+   "acc_model": 65.7,
+   "acc_market": 67.1,
+   "logloss_model": 0.6174,
+   "logloss_market": 0.6016,
+   "brier_model": 0.2147,
+   "brier_market": 0.208,
    "cal": {
-    "n": 416,
+    "n": 431,
     "min_n": 300,
-    "b": 1.0,
-    "applied": false,
+    "b": 0.935,
+    "applied": true,
     "bands": [
      {
       "band": "50-60",
-      "n": 125,
-      "said": 54.7,
-      "won": 56.0
+      "n": 129,
+      "said": 54.8,
+      "won": 55.8
      },
      {
       "band": "60-70",
-      "n": 127,
-      "said": 64.2,
-      "won": 63.8
+      "n": 131,
+      "said": 64.3,
+      "won": 63.4
      },
      {
       "band": "70-80",
-      "n": 103,
+      "n": 108,
       "said": 74.1,
-      "won": 68.9
+      "won": 68.5
      },
      {
       "band": "80-90",
-      "n": 56,
+      "n": 58,
       "said": 84.0,
-      "won": 83.9
+      "won": 84.5
      },
      {
       "band": "90-100",
@@ -269,31 +269,32 @@
       "won": 100.0
      }
     ],
-    "holdout_n": 125,
-    "holdout_b": 1.045,
-    "holdout_ll_raw": 0.6548,
-    "holdout_ll_cal": 0.6568,
-    "why": "the raw % already did as well on the newest 30% of picks"
+    "holdout_n": 130,
+    "holdout_b": 0.99,
+    "holdout_ll_raw": 0.6397,
+    "holdout_ll_cal": 0.6394,
+    "why": "beats the raw % on the newest 30% of picks"
    },
-   "blend_w": -0.45,
+   "logloss_model_cal": 0.6171,
+   "blend_w": -0.4,
    "blend_ci90": [
     -0.5,
-    0.1
+    0.15
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 213,
-    "l": 203,
-    "pct": 51.2,
-    "z": -0.48
+    "w": 220,
+    "l": 211,
+    "pct": 51.0,
+    "z": -0.56
    },
    "clv": {
-    "n": 382,
-    "beat": 87,
-    "lost": 74,
-    "flat": 221,
-    "beat_pct": 54.0,
-    "z": 1.02,
+    "n": 397,
+    "beat": 90,
+    "lost": 77,
+    "flat": 230,
+    "beat_pct": 53.9,
+    "z": 1.01,
     "avg_pts": 0.07
    },
    "totals": {
@@ -305,9 +306,9 @@
    },
    "zones": {
     "favorite_80": {
-     "w": 51,
-     "l": 9,
-     "roi": 0.5
+     "w": 40,
+     "l": 7,
+     "roi": -0.7
     },
     "dog_40_50": {
      "w": 12,
@@ -456,22 +457,22 @@
    }
   },
   "cbb": {
-   "n": 1880,
+   "n": 1889,
    "acc_model": 74.3,
-   "acc_market": 74.7,
-   "logloss_model": 0.4862,
-   "logloss_market": 0.4601,
-   "brier_model": 0.1648,
-   "brier_market": 0.1565,
+   "acc_market": 74.8,
+   "logloss_model": 0.4853,
+   "logloss_market": 0.4594,
+   "brier_model": 0.1645,
+   "brier_market": 0.1562,
    "cal": {
-    "n": 1880,
+    "n": 1889,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 429,
+      "n": 431,
       "said": 55.1,
       "won": 53.4
      },
@@ -483,9 +484,9 @@
      },
      {
       "band": "70-80",
-      "n": 356,
+      "n": 360,
       "said": 74.9,
-      "won": 71.1
+      "won": 71.4
      },
      {
       "band": "80-90",
@@ -495,48 +496,48 @@
      },
      {
       "band": "90-100",
-      "n": 452,
+      "n": 455,
       "said": 96.1,
       "won": 96.9
      }
     ],
-    "holdout_n": 564,
+    "holdout_n": 567,
     "holdout_b": 0.985,
-    "holdout_ll_raw": 0.4385,
-    "holdout_ll_cal": 0.4387,
+    "holdout_ll_raw": 0.4365,
+    "holdout_ll_cal": 0.4367,
     "why": "the raw % already did as well on the newest 30% of picks"
    },
    "blend_w": -0.15,
    "blend_ci90": [
     -0.4,
-    0.05
+    0.0
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 942,
-    "l": 938,
-    "pct": 50.1,
-    "z": -1.97
+    "w": 948,
+    "l": 941,
+    "pct": 50.2,
+    "z": -1.91
    },
    "clv": {
-    "n": 1715,
-    "beat": 511,
-    "lost": 388,
-    "flat": 816,
-    "beat_pct": 56.8,
-    "z": 4.1,
+    "n": 1724,
+    "beat": 513,
+    "lost": 391,
+    "flat": 820,
+    "beat_pct": 56.7,
+    "z": 4.06,
     "avg_pts": 0.2
    },
    "totals": {
     "w": 15,
-    "l": 10,
-    "pct": 60.0,
-    "z": 0.76,
+    "l": 11,
+    "pct": 57.7,
+    "z": 0.54,
     "since": "2026-12-12"
    },
    "zones": {
     "favorite_80": {
-     "w": 672,
+     "w": 675,
      "l": 51,
      "roi": -1.7
     },
@@ -800,7 +801,7 @@
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
-    1.0
+    0.9
    ],
    "w_use": 0.0,
    "zones": {
