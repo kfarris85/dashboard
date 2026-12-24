@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:43:28+00:00",
+ "updated": "2026-12-24T23:43:16+00:00",
  "season": 2026,
  "source": "CollegeFootballData.com",
  "teams": {
@@ -120,7 +120,7 @@
     "havoc": 16.8,
     "rush": -0.022,
     "pass": 0.262,
-    "ppaRk": 86
+    "ppaRk": 85
    },
    "def": {
     "ppa": 0.073,
@@ -260,7 +260,7 @@
     "havoc": 16.8,
     "rush": 0.039,
     "pass": 0.188,
-    "ppaRk": 87
+    "ppaRk": 86
    },
    "def": {
     "ppa": 0.164,
@@ -1286,7 +1286,7 @@
     "havoc": 17.7,
     "rush": 0.118,
     "pass": 0.192,
-    "ppaRk": 87
+    "ppaRk": 86
    },
    "sp": {
     "rating": -8.4,
@@ -1625,7 +1625,7 @@
     "havoc": 14.5,
     "rush": 0.171,
     "pass": 0.11,
-    "ppaRk": 72
+    "ppaRk": 73
    },
    "def": {
     "ppa": 0.084,
@@ -1776,7 +1776,7 @@
     "havoc": 16.2,
     "rush": 0.098,
     "pass": 0.182,
-    "ppaRk": 81
+    "ppaRk": 82
    },
    "sp": {
     "rating": 6.8,
@@ -2091,7 +2091,7 @@
     "havoc": 15.7,
     "rush": 0.221,
     "pass": 0.011,
-    "ppaRk": 82
+    "ppaRk": 83
    },
    "sp": {
     "rating": 8.8,
@@ -2570,7 +2570,7 @@
     "havoc": 15.0,
     "rush": 0.146,
     "pass": 0.14,
-    "ppaRk": 69
+    "ppaRk": 70
    },
    "def": {
     "ppa": -0.105,
@@ -3515,7 +3515,7 @@
     "havoc": 15.0,
     "rush": 0.177,
     "pass": 0.109,
-    "ppaRk": 68
+    "ppaRk": 69
    },
    "def": {
     "ppa": 0.142,
@@ -3760,7 +3760,7 @@
     "havoc": 14.5,
     "rush": 0.143,
     "pass": 0.056,
-    "ppaRk": 88
+    "ppaRk": 87
    },
    "def": {
     "ppa": -0.132,
@@ -3997,26 +3997,26 @@
    "school": "Tulane",
    "conf": "American Athletic",
    "off": {
-    "ppa": 0.095,
-    "sr": 36.3,
-    "expl": 1.447,
-    "ppo": 2.85,
-    "start": 71.8,
-    "havoc": 18.6,
-    "rush": 0.09,
-    "pass": 0.136,
-    "ppaRk": 85
+    "ppa": 0.091,
+    "sr": 36.4,
+    "expl": 1.426,
+    "ppo": 2.99,
+    "start": 72.6,
+    "havoc": 18.5,
+    "rush": 0.076,
+    "pass": 0.138,
+    "ppaRk": 89
    },
    "def": {
-    "ppa": 0.122,
-    "sr": 43.1,
-    "expl": 1.202,
-    "ppo": 3.6,
-    "start": 70.1,
-    "havoc": 14.3,
-    "rush": 0.108,
-    "pass": 0.19,
-    "ppaRk": 86
+    "ppa": 0.129,
+    "sr": 43.4,
+    "expl": 1.2,
+    "ppo": 3.66,
+    "start": 70,
+    "havoc": 14.0,
+    "rush": 0.102,
+    "pass": 0.213,
+    "ppaRk": 87
    },
    "sp": {
     "rating": -9.1,
@@ -4110,7 +4110,7 @@
     "havoc": 17.5,
     "rush": 0.016,
     "pass": 0.193,
-    "ppaRk": 89
+    "ppaRk": 88
    },
    "def": {
     "ppa": 0.092,
@@ -4530,7 +4530,7 @@
     "havoc": 15.6,
     "rush": 0.031,
     "pass": 0.245,
-    "ppaRk": 73
+    "ppaRk": 74
    },
    "def": {
     "ppa": 0.119,
@@ -4541,7 +4541,7 @@
     "havoc": 19.8,
     "rush": 0.085,
     "pass": 0.198,
-    "ppaRk": 83
+    "ppaRk": 84
    },
    "sp": {
     "rating": -0.4,
@@ -4600,7 +4600,7 @@
     "havoc": 15.8,
     "rush": 0.033,
     "pass": 0.245,
-    "ppaRk": 70
+    "ppaRk": 71
    },
    "def": {
     "ppa": 0.021,
@@ -4705,7 +4705,7 @@
     "havoc": 13.7,
     "rush": 0.123,
     "pass": 0.171,
-    "ppaRk": 71
+    "ppaRk": 72
    },
    "def": {
     "ppa": 0.098,
@@ -4802,26 +4802,26 @@
    "school": "Wyoming",
    "conf": "Mountain West",
    "off": {
-    "ppa": 0.117,
-    "sr": 45.2,
-    "expl": 1.086,
-    "ppo": 3.44,
-    "start": 69.8,
-    "havoc": 13.7,
-    "rush": 0.127,
-    "pass": 0.127,
-    "ppaRk": 74
+    "ppa": 0.126,
+    "sr": 45.4,
+    "expl": 1.093,
+    "ppo": 3.53,
+    "start": 69.6,
+    "havoc": 13.3,
+    "rush": 0.118,
+    "pass": 0.159,
+    "ppaRk": 68
    },
    "def": {
-    "ppa": 0.119,
-    "sr": 43.3,
-    "expl": 1.155,
-    "ppo": 3.34,
-    "start": 71.8,
-    "havoc": 15.6,
-    "rush": 0.16,
-    "pass": 0.125,
-    "ppaRk": 84
+    "ppa": 0.114,
+    "sr": 42.9,
+    "expl": 1.16,
+    "ppo": 3.43,
+    "start": 72.6,
+    "havoc": 15.8,
+    "rush": 0.145,
+    "pass": 0.128,
+    "ppaRk": 81
    },
    "sp": {
     "rating": -4.1,
