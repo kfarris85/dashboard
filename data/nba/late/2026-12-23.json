@@ -1,145 +1,25 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 18:19",
+ "updated": "2026-12-23 19:19",
  "by": "news",
  "notes": [
-  "official report 07:15PM ET"
+  "official report 08:15PM ET"
  ],
  "games": {
-  "401910175": {
-   "winner": "BOS",
-   "win": 78.0,
-   "proj": [
-    104,
-    113
-   ],
-   "spread_pick": "POR +10.5",
-   "why": "BOS lineup +4.7 pts; BOS team form +0.8; BOS rated higher by past lines +1.7; home court +2.0; Damian Lillard (POR) out; Ja Morant (POR) out",
-   "was": {
-    "winner": "BOS",
-    "win": 78.0
-   },
-   "moved": 0.0
-  },
-  "401910176": {
-   "winner": "SA",
-   "win": 81.0,
-   "proj": [
-    114,
-    103
-   ],
-   "spread_pick": "BKN +11.5",
-   "why": "SA lineup +6.2 pts; SA team form +0.9; SA rated higher by past lines +5.7; home court +2.0; De'Aaron Fox (SA) out; Nolan Traore (BKN) out",
-   "was": {
-    "winner": "SA",
-    "win": 81.0
-   },
-   "moved": 0.0
-  },
-  "401910177": {
-   "winner": "MIA",
-   "win": 77.0,
-   "proj": [
-    113,
-    122
-   ],
-   "spread_pick": "MIA -8.5",
-   "why": "MIA lineup +2.7 pts; MIA team form +0.4; MIA rated higher by past lines +4.0; home court +2.0; Jalen Smith (CHI) out; Patrick Williams (CHI) out; Caleb Wilson (CHI) out",
-   "was": {
-    "winner": "MIA",
-    "win": 76.0
-   },
-   "moved": 1.0
-  },
-  "401910178": {
-   "winner": "NY",
-   "win": 78.0,
-   "proj": [
-    109,
-    118
-   ],
-   "spread_pick": "NY -8.5",
-   "why": "NY lineup +4.9 pts; NY rated higher by past lines +2.2; home court +2.0; Darryn Peterson (UTAH) out; Miles McBride (NY) out; Landry Shamet (NY) out",
-   "was": {
-    "winner": "NY",
-    "win": 75.0
-   },
-   "moved": 3.0
-  },
-  "401910179": {
-   "winner": "HOU",
-   "win": 72.0,
-   "proj": [
-    116,
-    109
-   ],
-   "spread_pick": "HOU -6.5",
-   "why": "HOU lineup +2.7 pts; HOU team form +1.8; HOU rated higher by past lines +4.5; home court +2.0; Jabari Smith Jr. (HOU) out; Joel Embiid (PHI) out; LeBron James (PHI) out",
-   "was": {
-    "winner": "HOU",
-    "win": 72.0
-   },
-   "moved": 0.0
-  },
-  "401910180": {
-   "winner": "MEM",
-   "win": 73.0,
-   "proj": [
-    106,
-    113
-   ],
-   "spread_pick": "TOR +7.5",
-   "why": "MEM lineup +1.4 pts; MEM team form +0.8; MEM rated higher by past lines +1.1; home court +2.0; TOR on back-to-back; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Ty Jerome (MEM) out",
-   "was": {
-    "winner": "MEM",
-    "win": 68.0
-   },
-   "moved": 5.0
-  },
-  "401910181": {
-   "winner": "MIN",
-   "win": 84.0,
-   "proj": [
-    120,
-    108
-   ],
-   "spread_pick": "MIN -11.5",
-   "why": "MIN lineup +3.5 pts; MIN team form +2.4; MIN rated higher by past lines +8.1; home court +2.0; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Tyler Herro (MIL) out; Jaime Jaquez Jr. (MIL) out; Myles Turner (MIL) out",
-   "was": {
-    "winner": "MIN",
-    "win": 84.0
-   },
-   "moved": 0.0
-  },
-  "401910182": {
-   "winner": "OKC",
-   "win": 58.0,
-   "proj": [
-    114,
-    112
-   ],
-   "spread_pick": "OKC -2.5",
-   "why": "OKC lineup +3.4 pts; OKC team form +0.8; OKC rated higher by past lines +2.2; home court +2.0; OKC on back-to-back; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out; Zion Williamson (NO) out",
-   "was": {
-    "winner": "OKC",
-    "win": 58.0
-   },
-   "moved": 0.0
-  },
   "401910183": {
    "winner": "PHX",
-   "win": 54.0,
+   "win": 51.0,
    "proj": [
     112,
-    113
+    112
    ],
    "spread_pick": "IND +1.5",
-   "why": "IND team form +0.1; home court +2.0; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out; Kelly Oubre Jr. (IND) 50% to play; Ivica Zubac (IND) 50% to play; Dillon Brooks (PHX) out; Mark Williams (PHX) out; Miles Bridges (PHX) 50% to play; Collin Gillespie (PHX) 50% to play",
+   "why": "IND team form +0.1; IND rated higher by past lines +1.1; home court +2.0; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out; Dillon Brooks (PHX) out; Collin Gillespie (PHX) out; Mark Williams (PHX) out",
    "was": {
     "winner": "PHX",
     "win": 54.0
    },
-   "moved": 0.0
+   "moved": -3.0
   },
   "401910184": {
    "winner": "LAL",
