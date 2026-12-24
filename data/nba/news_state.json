@@ -98,10 +98,7 @@
   "SAC|Keegan Murray": "Out",
   "SAC|Leaky Black": "Out",
   "SAC|Ben Simmons": "Out",
-  "GS|Charles Bassey": "Day-To-Day",
   "GS|De'Anthony Melton": "Out",
-  "GS|Draymond Green": "Out",
-  "GS|Stephen Curry": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
@@ -240,7 +237,7 @@
   "BOS|Derrick White": "2",
   "OKC|Bennett Stirtz": "25"
  },
- "last_trigger": 1798075159,
+ "last_trigger": 1798082376,
  "triggers": [
   {
    "at": "16:49",
@@ -279,6 +276,14 @@
     "IND Ivica Zubac (28 mpg): Day-To-Day -> off the list",
     "IND Kelly Oubre Jr. (30 mpg): Day-To-Day -> off the list",
     "PHX Miles Bridges (31 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "21:19",
+   "why": [
+    "GS Charles Bassey (22 mpg): Day-To-Day -> off the list",
+    "GS Draymond Green (26 mpg): Out -> off the list",
+    "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
