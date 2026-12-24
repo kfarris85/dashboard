@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T12:40:22-06:00",
+"updated": "2026-12-24T05:40:21-06:00",
 "home_adv_goals": 0.236,
 "teams": {
 "359": {
@@ -15,7 +15,7 @@
 "rank": 2,
 "abbr": "MNC",
 "team": "Manchester City",
-"att": 0.401,
+"att": 0.4,
 "def": 0.253,
 "rating": 0.653,
 "cur": true
@@ -71,7 +71,7 @@
 "team": "Leeds United",
 "att": 0.018,
 "def": 0.246,
-"rating": 0.264,
+"rating": 0.263,
 "cur": true
 },
 "361": {
@@ -79,7 +79,7 @@
 "abbr": "NEW",
 "team": "Newcastle United",
 "att": 0.174,
-"def": 0.051,
+"def": 0.05,
 "rating": 0.225,
 "cur": true
 },

@@ -1,7 +1,7 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2026-12-23T12:40:22-06:00",
+"updated": "2026-12-24T05:40:21-06:00",
 "games": [
 {
 "id": "401878731",
@@ -484,7 +484,7 @@
 1.6,
 0.75
 ],
-"fTotal": 2.4,
+"fTotal": 2.3,
 "total": 2.5,
 "lean": "Under",
 "why": "power #1 ARS vs #16 FUL; expected goals 1.6–0.7; draw 27%; home field"
