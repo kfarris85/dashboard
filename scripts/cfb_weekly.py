@@ -197,6 +197,10 @@ def live():
             for fn in sorted(fs):
                 fp = os.path.join(root, fn); log(f'\n--- {os.path.relpath(fp, d)} ({os.path.getsize(fp):,} bytes) ---')
                 if fn.endswith('.csv') or fn == 'record.json': log(''.join(open(fp, encoding='utf-8').readlines()[:5 if fn.endswith('.csv') else 90]))
+        import base64, io, tarfile      # the artifact can't always be downloaded, so the log carries the files too
+        b = io.BytesIO()
+        with tarfile.open(fileobj=b, mode='w:gz') as t: t.add(d, 'cfb')
+        log('FILES64 ' + base64.b64encode(b.getvalue()).decode())
     if L.problems or bad: raise SystemExit('PROBLEMS: ' + ('; '.join(L.problems) or f'{bad} checks differ from the Claude tasks'))
 
 

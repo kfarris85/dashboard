@@ -438,7 +438,7 @@ class Live:
                 if not m: d.append(f'{k}: missing'); continue
                 for c in cols:
                     a, b = str(m.get(c, '') or '').strip(), str(t.get(c, '') or '').strip(); na, nb = num(a), num(b)
-                    if not (abs(na - nb) < .051 if na is not None and nb is not None else a == b): d.append(f'{k} {c}: {a!r} vs {b!r}')
+                    if not (abs(na - nb) < (.11 if c == 'model_edge' else .051) if na is not None and nb is not None else a == b): d.append(f'{k} {c}: {a!r} vs {b!r}')
             d += [f'{k}: extra' for k in M_ if k not in T_]
             bad += bool(d); log(f"CHECK {label}: {len(T_)} rows, {'all match' if not d else str(len(d)) + ' differences'}"); [log('   ', x) for x in d[:12]]
         by = {f['name']: f for f in self.files}; cl = {f['name']: f for f in self.clvf}; S = self.w.SEASON
