@@ -151,7 +151,7 @@ class Live:
             if only is not None and k not in only: continue
             o = (c.get('odds') or [None])[0] or {}
             d = self.w.ct_of(e['date'])
-            bowl = next((n.get('headline') for n in c.get('notes') or [] if n.get('headline')), '')
+            bowl = next((n.get('headline') for n in c.get('notes') or [] if n.get('headline')), '').replace('\u02bb', "'")
             info[k] = dict(event_id=str(e['id']), bowl=bowl, market=num(o.get('overUnder')), src=((o.get('provider') or {}).get('name') or 'ESPN'))
             rows.append((e['date'], dict(game_date=d.strftime('%Y-%m-%d'), kickoff=self.w.kick(d), away=k[0], home=k[1], neutral=int(bool(c.get('neutralSite'))),
                          away_ml=self.w.side_ml(o, 'away'), home_ml=self.w.side_ml(o, 'home'), home_spread=self.w.home_spread(o, h['team'].get('abbreviation', '')))))
