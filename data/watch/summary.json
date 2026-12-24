@@ -12,11 +12,11 @@
    ],
    "past_n": 29210,
    "span": "2021–22 to now",
-   "n": 0,
+   "n": 9,
    "now": [
-    null,
-    null,
-    null
+    6.71,
+    7.42,
+    7.28
    ]
   },
   {
@@ -96,7 +96,7 @@
    ]
   }
  ],
- "updated": "2026-12-23T16:10-06:00",
+ "updated": "2026-12-24T09:10-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -149,20 +149,19 @@
    },
    "past_note": "2021–26 backtest at opening lines; 49.4% at closing lines",
    "now": {
-    "w": 0,
-    "l": 0,
-    "pct": null,
-    "z": null,
-    "roi": null
+    "w": 1,
+    "l": 2,
+    "pct": 33.3,
+    "z": -0.66,
+    "roi": -36.4
    },
-   "note": "Average miss on 5,528 games, 2021–26: this model 12.65, the old one 12.99, Vegas 12.08",
+   "note": "Average miss, 4 games since 12-23: this model 15.0, the old one 15.3, Vegas 12.6",
    "next": [
-    "UTSA +10",
-    "New Mexico +3.5",
-    "Oregon State -1.5",
     "Illinois +6.5",
     "Oklahoma State +2.5",
-    "Oregon -3.5"
+    "Oregon -3.5",
+    "Louisville +7.5",
+    "Penn State +3"
    ],
    "passed": false
   },
@@ -177,11 +176,11 @@
    },
    "past_note": "2021–25 backtest",
    "now": {
-    "w": 0,
+    "w": 1,
     "l": 0,
-    "pct": null,
-    "z": null,
-    "roi": null
+    "pct": 100.0,
+    "z": 0.95,
+    "roi": 94.3
    },
    "next": [],
    "check": {
