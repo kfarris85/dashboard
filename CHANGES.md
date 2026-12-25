@@ -1,3 +1,11 @@
+# Picks follow the Vegas favorite (Dec 24, 2026)
+
+- Kyle OK'd it: when a model picks against the Vegas favorite, the pick shown is the favorite. Those picks went 121-134. Applies to games from Dec 25 on in NFL, CFB, NBA, CBB, NHL and MLB; not soccer (three-way) or UFC. Older results are unchanged.
+- `follow` in scripts/market_layer.py turns the pick around in picks.json, `follow_history` grades history.json the same way. The model's own side stays in modelPick / modelWin, in every league's CSV files and in the Season Tracker, and model_eval.py still scores and calibrates that. Spread picks, projected scores and stars don't change.
+- Open cards say "Vegas favorite, model leaned LAR 52%". NBA, NFL and CFB phone messages name the same pick as the dashboard. learn.py counts the switched games and sends an alert if the model's side starts winning them.
+- Record lines in the NBA, NFL and CFB phone messages, the weekly PDFs and the Season Tracker still grade the model's own side. To undo: set FOLLOW to an empty set.
+- BUILD 2026-12-24-fv1.
+
 # Self-learning, and a three-site bug check (Dec 24, 2026)
 
 - Kyle: make the dashboard, War Room and Streak Board self learning, and update models when necessary.

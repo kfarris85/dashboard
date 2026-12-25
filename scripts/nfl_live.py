@@ -11,7 +11,7 @@ login can read Drive but cannot create Drive files):
   record.json                                season record (saved Wed + Sat picks), win % bands, CLV summary
 Drive is still read for everything the Claude tasks saved before the move (Results sheets, CLV files, picks sheets).
 """
-import os, re, csv, json, math, glob, urllib.request
+import os, re, csv, json, math, glob, sys, urllib.request
 from datetime import datetime
 
 NICK = {'Cardinals': 'ARI', 'Falcons': 'ATL', 'Ravens': 'BAL', 'Bills': 'BUF', 'Panthers': 'CAR', 'Bears': 'CHI', 'Bengals': 'CIN', 'Browns': 'CLE',
@@ -392,7 +392,10 @@ class Live:
             ch = [f"{self.clean(p['Away'])} @ {self.clean(p['Home'])}: {p['Changed vs Wed']}" for p in picks if p.get('Changed vs Wed') not in ('No change', None, '')]
             lines += ['What changed since Wednesday:'] + (ch or ['no changes to picks']) + ['']
         lines += ['Best Picks: ' + (', '.join(f"{p['Probable Winner']} {p['Win %']} (Vegas {p['Vegas Win % (pick)']})" for p in best) or 'none')]
-        lines += [f"{self.clean(p['Away'])} @ {self.clean(p['Home'])} → {p['Probable Winner']} {p['Win %']}{' ★' if '★' in str(p.get('Confidence', '')) else ''}"
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import market_layer as ML
+        def sh(p):      # what the dashboard shows: the Vegas favorite when the model goes against it
+            a, w, t = ML.shown(self.clean(p['Probable Winner']), self.clean(p['Away']), self.clean(p['Home']), p['Win %'], p['Vegas Win % (pick)']); return f"{a} {w}{'%' if t else ''}{t}"
+        lines += [f"{self.clean(p['Away'])} @ {self.clean(p['Home'])} → {sh(p)}{' ★' if '★' in str(p.get('Confidence', '')) else ''}"
                   f" · {p.get('Spread') or '—'} · tot {p.get('Formula Total') or '—'}/{p.get('Market Total') or '—'}" for p in picks]
         lines.append('')
         if graded:

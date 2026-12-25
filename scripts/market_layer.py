@@ -142,6 +142,60 @@ def apply(lg, games, ev):
     return games
 
 
+# Dec 24 2026 (Kyle): when the model picks against the Vegas favorite, the pick is the favorite. Picks against Vegas went 121-134.
+# From FOLLOW_START on; the model's files (data/<league>/picks, results, CLV) and the Season Tracker keep the model's own side, so it is still
+# graded and tuned on what it said. Soccer (three-way) and UFC are left alone.
+FOLLOW_START, FOLLOW = '2026-12-25', {'nfl', 'cfb', 'nba', 'cbb', 'nhl', 'mlb'}
+
+
+def against(v):
+    """True when the market gives this side under 50%"""
+    v = _num(v)
+    return v is not None and 0 < v and round(v) < 50
+
+
+def swap(r, keys):
+    """Turn a row around to the other team. False if its pick isn't one of the two teams."""
+    if r.get('pick') not in (r.get('away'), r.get('home')) or r.get('away') == r.get('home'):
+        return False
+    r['modelPick'], r['followed'] = r['pick'], True
+    r['pick'] = r['home'] if r['pick'] == r['away'] else r['away']
+    for k in keys:
+        if _num(r.get(k)) is not None:
+            v = round(100 - _num(r[k]), 1); r[k] = int(v) if v == int(v) else v
+    return True
+
+
+def follow(lg, games):
+    """picks.json: after apply(). Returns how many picks moved to the favorite."""
+    n = 0
+    for g in games:
+        if lg not in FOLLOW or g.get('followed') or str(g.get('date') or '') < FOLLOW_START or not against(g.get('vegas')):
+            continue
+        own = _num(g.get('pm')) if _num(g.get('pm')) is not None else _num(g.get('win'))
+        if swap(g, ('win', 'pm', 'pmRaw', 'vegas', 'mkt')):
+            g['modelWin'], g['agrees'], g['bestOld'] = own, True, False; g.pop('was', None); n += 1
+            g['why'] = f"Vegas favors {g['pick']}, so that's the pick. The model leaned {g['modelPick']}: {g.get('why') or ''}".strip()
+    return n
+
+
+def follow_history(rows, names):
+    """history.json: the same rule on graded games, so the record grades the pick that was shown."""
+    n = 0
+    for r in rows:
+        if names.get(r.get('lg')) in FOLLOW and not r.get('followed') and str(r.get('date') or '') >= FOLLOW_START and against(r.get('vegas')) and r.get('result') in ('✓', '✗'):
+            if swap(r, ('win', 'vegas')):
+                r['result'], r['bestOld'] = ('✗' if r['result'] == '✓' else '✓'), False; n += 1
+    return n
+
+
+def shown(pick, away, home, win, vegas, date=''):
+    """(team, win %, note) for phone messages"""
+    if str(date or '9') < FOLLOW_START or not against(vegas) or _num(win) is None or pick not in (away, home):
+        return pick, win, ''
+    return (home if pick == away else away), f'{_num(vegas) * -1 + 100:.0f}', f' (Vegas favorite; model leaned {pick})'
+
+
 def value_key(lg, g):
     """Season Tracker key where one exists, so history rows can be matched; otherwise league~date~away~home."""
     gid = str(g.get('id') or '').strip()
@@ -194,4 +248,11 @@ if __name__ == '__main__' and '--test' in sys.argv:
         assert not g3['best'] and 'value' not in g3, f'a {st} rule must not give a star'
     assert not clears_bar(0, 0) and not clears_bar(100, 49) and not clears_bar(68, 70) and not clears_bar(80, 70)
     assert clears_bar(90, 60) and not clears_bar(110, 90) and clears_bar(120, 80)
+    g = {'date': '2026-12-25', 'away': 'Rams', 'home': 'Seahawks', 'pick': 'Rams', 'win': 37.2, 'pm': 52, 'vegas': 37, 'mkt': 37.0, 'agrees': False, 'why': 'x'}
+    assert follow('nfl', [g]) == 1 and (g['pick'], g['win'], g['pm'], g['vegas'], g['modelPick'], g['modelWin']) == ('Seahawks', 62.8, 48, 63, 'Rams', 52), g
+    assert follow('nfl', [g]) == 0 and follow('epl', [dict(g, followed=False, vegas=40)]) == 0
+    assert follow('nfl', [dict(date='2026-12-24', away='A', home='B', pick='A', win=40, vegas=40)]) == 0 and not against(50) and not against(None) and not against('')
+    h = {'lg': 'NFL', 'date': '2026-12-25', 'away': 'LAR', 'home': 'SEA', 'pick': 'LAR', 'win': 52, 'vegas': 37, 'result': '✗'}
+    assert follow_history([h], {'NFL': 'nfl'}) == 1 and h['pick'] == 'SEA' and h['result'] == '✓' and h['vegas'] == 63
+    assert shown('Rams', 'Rams', 'Seahawks', 52, 37)[:2] == ('Seahawks', '63') and shown('Rams', 'Rams', 'Seahawks', 52, 60)[:2] == ('Rams', 52)
     print('market_layer tests ok')

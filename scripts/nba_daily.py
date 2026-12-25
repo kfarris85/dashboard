@@ -637,7 +637,9 @@ def phone_summary(sheet, L):
     if not topic:
         return
     W = lambda x: f'{x[0]}–{x[1]}'
-    lines = [f"{s['Tip (CT)']} {s['Away']} @ {s['Home']} → {s['Probable Winner']} {s['Win %']}%"
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import market_layer as ML
+    sh = {s['Game ID']: ML.shown(s['Probable Winner'], s['Away'], s['Home'], s['Win %'], s['Vegas Win % (pick)'], s['Date']) for s in sheet}      # what the dashboard shows
+    lines = [f"{s['Tip (CT)']} {s['Away']} @ {s['Home']} → {sh[s['Game ID']][0]} {sh[s['Game ID']][1]}%{sh[s['Game ID']][2]}"
              f"{' ★' if s['Best Pick'] else ''} · {s['Home']} {s['Home Spread'] or '—'} · tot {s['Formula Total'] or '—'}/{s['Market Total'] or '—'}" for s in sheet]
     last = L.get('last') or {}
     rec = (f"Last slate ({last.get('label', '—')}): {W(last.get('all', [0, 0]))}, ★ {W(last.get('best', [0, 0]))} · "

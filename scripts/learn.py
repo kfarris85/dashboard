@@ -11,6 +11,8 @@ Every game is priced by two models before it starts (data/watch/next_<league>.cs
 3. DRIFT   Has the live model got much worse against the line over its last 60 games than before? Alert only.
 The bar is high because it's checked every day: SW_N games and a t score of SW_T. With no real difference between two models
 that fires in about 1 season in 50. After any change the count starts over.
+4. RULE    Since Dec 25 2026 a pick against Vegas becomes the Vegas favorite (market_layer.follow). If the model's own side starts
+           winning those games (60+ of them, t score 2+), an alert suggests turning the rule off.
 Already learning before this: win % correction, market blend and star rules (model_eval.py); team ratings (every run).
 Statistical output, not betting advice.
 """
@@ -131,6 +133,18 @@ def step(lg, m, G, stamp):
     return out
 
 
+def rule(st, repo, stamp):
+    """The follow-the-favorite rule, graded on the games it changed."""
+    try:
+        R = [r for r in json.load(open(os.path.join(repo, 'data', 'history.json'), encoding='utf-8'))['rows'] if r.get('followed')]
+    except Exception:
+        return []
+    w = sum(r['result'] == '✓' for r in R); n = len(R); q = st.setdefault('follow', {}); q.update(n=n, favorite=w, model=n - w)
+    if n >= 60 and (n - 2 * w) / math.sqrt(n) >= 2 and not q.get('asked'):
+        q['asked'] = stamp; return [('rule', f'Model picks against Vegas would have gone {n - w}-{w} since Dec 25. Worth turning off the follow-the-favorite rule; tell Claude.')]
+    return []
+
+
 def main(repo):
     now = dt.datetime.now(ZoneInfo('America/Chicago')); stamp = now.strftime('%Y-%m-%d %H:%M'); st = load(repo); M = st['models']; changes = []
     for lg in NAME:
@@ -138,6 +152,8 @@ def main(repo):
         for kind, text in step(lg, m, games(repo, lg), stamp):
             changes.append(dict(date=stamp, lg=lg, kind=kind, text=text))
         print(lg, m)
+    for kind, text in rule(st, repo, stamp):
+        changes.append(dict(date=stamp, lg='all', kind=kind, text=text))
     st['log'] = (changes + st.get('log', []))[:40]; st.update(updated=now.isoformat(timespec='minutes'), bar=f'{SW_N}+ games and a clear lead')
     d = os.path.join(repo, 'data', 'learn'); os.makedirs(d, exist_ok=True)
     json.dump(st, open(os.path.join(d, 'state.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

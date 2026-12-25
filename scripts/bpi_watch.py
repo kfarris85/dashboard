@@ -172,7 +172,7 @@ def row_for(lg, gid, g, pr):
     flip = same(g['home'], pr['away']) and not same(g['home'], pr['home'])
     home_pct = 100 - h if flip else h
     pick_home = nrm(g.get('pick')) == nrm(g.get('home'))
-    row = {'lg': lg, 'id': gid, 'date': g.get('date'), 'away': g.get('away'), 'home': g.get('home'), 'pick': g.get('pick'),
+    row = {'lg': lg, 'id': gid, 'date': g.get('date'), 'away': g.get('away'), 'home': g.get('home'), 'pick': g.get('pick'), 'followed': bool(g.get('followed')),
            'espn_pick_pct': round(home_pct if pick_home else 100 - home_pct, 1),
            'best': bool(g.get('bestOld')), 'value': bool(g.get('best') and g.get('value')),
            'at': NOW.astimezone(CT).isoformat(timespec='minutes')}
@@ -287,6 +287,8 @@ def grade(log):
         if not h:
             continue
         row['su'] = h.get('result')
+        if bool(h.get('followed')) != bool(row.get('followed')):      # logged before the pick moved to the Vegas favorite: grade the side in this row
+            row['su'] = {'✓': '✗', '✗': '✓'}.get(row['su'], row['su'])
         row['ats'] = h.get('ats')
         if row.get('best') and row['su'] in ('✓', '✗'):
             agree = row['espn_pick_pct'] > 50

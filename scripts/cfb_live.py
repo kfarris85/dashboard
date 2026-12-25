@@ -421,7 +421,10 @@ class Live:
         best = [r for r in rows if yes(r['best_pick'])]
         show = rows if len(rows) <= 26 else [r for r in rows if yes(r['best_pick']) or min(num(r['away_rank']) or 999, num(r['home_rank']) or 999) <= 25]
         L = ['Best Picks: ' + (', '.join(f"{r['pick']} {100 * num(r['model_wp']):.0f}% (Vegas {100 * num(r['vegas_wp']):.0f}%)" for r in best) or 'none')]
-        L += [f"{r['kickoff']} {r['away']} @ {r['home']} → {r['pick']} {100 * num(r['model_wp']):.0f}%{' ★' if yes(r['best_pick']) else ''} · {r['line']}{' · vs Vegas' if r['agree'] == 'False' else ''}{' · QB news' if 'QB NEWS' in r['why'] else ''}" for r in show]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import market_layer as ML
+        def sh(r):      # what the dashboard shows: the Vegas favorite when the model goes against it
+            v = num(r['vegas_wp']); a, w, t = ML.shown(r['pick'], r['away'], r['home'], 100 * num(r['model_wp']), None if v is None else 100 * v); return f'{a} {float(w):.0f}%{t}'
+        L += [f"{r['kickoff']} {r['away']} @ {r['home']} → {sh(r)}{' ★' if yes(r['best_pick']) else ''} · {r['line']}{' · QB news' if 'QB NEWS' in r['why'] else ''}" for r in show]
         if len(show) < len(rows): L.append(f'+ {len(rows) - len(show)} more on the dashboard')
         self.phone(f"College football Week {wk}: {len(rows)} games, {len(best)} best pick{'s' * (len(best) != 1)}", L + [''] + self.rec_lines(rec, new) + ['', f'PDF: {PAGES}{fn}', 'Stats only, not betting advice.'], PAGES + fn)
         return rec

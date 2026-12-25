@@ -293,6 +293,9 @@ def history():
             raise RuntimeError(f'row {r["key"]} missing date/away/home/pick/result')
     if old and len(rows) < len(old.get('rows', [])):
         raise RuntimeError(f'Log has {len(rows)} graded rows, fewer than the {len(old["rows"])} already published')
+    fl = ML.follow_history(rows, dict(lgmap, NHL='nhl'))   # Dec 24 2026: games where the pick shown was the Vegas favorite
+    if fl:
+        log(f'history: {fl} picks graded as the Vegas favorite')
     emit('history.json', {'updated': stamp(), 'source': 'Season Tracker Log', 'rows': rows},
          lambda o, n: o.get('rows') == n['rows'])
 
@@ -864,6 +867,9 @@ def market_layer():
         ML.apply(lg, block.get('games', []), ev)
         if lg == 'cbb':
             line_alerts(block.get('games', []))
+        fl = ML.follow(lg, block.get('games', []))
+        if fl:
+            log(f'{lg}: {fl} picks follow the Vegas favorite')
         ML.log_values(vlog, lg, block.get('games', []), TODAY.isoformat(), stamp())
     stars = sum(g.get('best', False) for b in new_picks['leagues'].values() for g in b.get('games', []))
     log(f'market layer: weights {json.dumps({k: v.get("w_use") for k, v in ev.get("leagues", {}).items()})}; '

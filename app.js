@@ -490,7 +490,7 @@ function matchGame(g,q){
   return hay.some(h=>h&&String(h).toLowerCase().includes(q));
 }
 function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g);
-  switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'fav':return isFav(S.league,g.away)||isFav(S.league,g.home);case 'dis':return !!(p&&p.agrees===false);case 'picked':return !!p;default:return true;} }
+  switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'fav':return isFav(S.league,g.away)||isFav(S.league,g.home);case 'dis':return !!(p&&(p.agrees===false||p.followed));case 'picked':return !!p;default:return true;} }
 /* Dec 14 2026: page history (see NAV_OK above) */
 function navScr(){ if(!S.navScroll){ try{ S.navScroll=JSON.parse(sessionStorage.getItem('mgc_navscroll')||'{}'); }catch(e){ S.navScroll={}; } } return S.navScroll; }
 function navRoute(){ return '#/'+S.league+(S.league==='arena'&&S.ar&&S.ar.sel?'/'+encodeURIComponent(S.ar.sel):S.league==='war'&&S.warSub?'/'+S.warSub:''); }
@@ -1023,7 +1023,7 @@ function gcCall(g,p){
   if(g.state==='in'){ const sm=S.sum[g.id], w=sm&&sm.wp&&sm.wp.length?sm.wp[sm.wp.length-1]:null, lw=w==null||!sd?null:Math.round(100*(sd==='home'?w:1-w));
     right=`<span class="gc-st ${r.su==='win'?'good':r.su==='loss'?'bad':''}">pick ${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}${lw!=null?` · live ${lw}%`:''}</span>`; }
   else if(g.state==='post') right=r.su==='win'?'<span class="gc-st good">✓ Hit</span>':r.su==='loss'?'<span class="gc-st bad">✗ Miss</span>':'';
-  const sub=p.agrees===false?`Model ${mod}% · ${m?m.n:'the market'} favors the other side`:m?`Model ${mod}% · ${m.n} ${m.v}% · ${Math.abs(gap)<3?'agree':gap>0?`model ${gap} pts higher`:`${m.n} ${-gap} pts higher`}`:(mod!==win?`Model ${mod}%`:'');
+  const sub=p.followed?`Vegas favorite · model leaned ${esc(p.modelPick)}${p.modelWin!=null?` ${Math.round(p.modelWin)}%`:''}`:p.agrees===false?`Model ${mod}% · ${m?m.n:'the market'} favors the other side`:m?`Model ${mod}% · ${m.n} ${m.v}% · ${Math.abs(gap)<3?'agree':gap>0?`model ${gap} pts higher`:`${m.n} ${-gap} pts higher`}`:(mod!==win?`Model ${mod}%`:'');
   const col=t&&/^[0-9a-f]{6}$/i.test(t.color||'')?`#${t.color}`:'var(--accent)';
   return `<div class="gc-call"><div class="gc-h"><span><b>${ab} ${win}%</b>${p.conf?` · ${esc(p.conf)}`:''} ${tag}${ssBadge(S.league)}</span>${right}</div>
   <div class="gc-bar" role="img" aria-label="${ab} ${win}% to win"><i style="width:${Math.max(2,Math.min(98,win))}%;background:${col}"></i></div>${sub?`<div class="gc-sub">${sub}</div>`:''}${kb?`<div class="gc-sub">Coinbase ${kbC(kb.c)} · needs ${Math.round(kb.need)}% with the fee · edge ${kbE(kb.e)}</div>`:''}</div>`;
@@ -3941,7 +3941,7 @@ function modelsHTML(M){   // Dec 23 2026: upgraded models running beside the liv
 function learnHTML(){
   const L=S.learn; if(!L||!L.models) return '';
   const c=(L.log||[]).slice(0,4);
-  return `<p class="sub" style="margin:10px 0 4px">Self-learning: checked daily. College hoops, NBA and NHL switch models by themselves after ${esc(L.bar)}; the others send you an alert.</p>${c.length?`<div class="mk-list">${c.map(x=>`<div class="mk-row"><div class="muted">${esc(x.date.slice(5,10))}</div><div>${esc(x.text)}</div></div>`).join('')}</div>`:'<p class="muted" style="margin:0">No changes yet.</p>'}`;
+  return `<p class="sub" style="margin:10px 0 4px">Self-learning: checked daily. College hoops, NBA and NHL switch models by themselves after ${esc(L.bar)}; the others send you an alert.${L.follow&&L.follow.n?` Games switched to the Vegas favorite: ${L.follow.favorite}–${L.follow.model}.`:' When the model goes against Vegas, the pick is the favorite (since Dec 25).'}</p>${c.length?`<div class="mk-list">${c.map(x=>`<div class="mk-row"><div class="muted">${esc(x.date.slice(5,10))}</div><div>${esc(x.text)}</div></div>`).join('')}</div>`:'<p class="muted" style="margin:0">No changes yet.</p>'}`;
 }
 function renderOpp(){
   const el=$('hist'); if(!el) return;

@@ -73,7 +73,7 @@ for r in H:
         continue
     gid = r['key'].split('|')[1]
     d = dt.date.fromisoformat(r['date'])
-    x = dict(lg=lg, d=d, home=r['home'], away=r['away'], pick=r['pick'])
+    x = dict(lg=lg, d=d, home=r['home'], away=r['away'], pick=r.get('modelPick') or r['pick'])
     m = re.match(r'^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$', r.get('spreadPick') or '')
     if m and r.get('ats') in ('✓', '✗'):
         x.update(st=m.group(1), sn=float(m.group(2)), ats=r['ats'] == '✓')

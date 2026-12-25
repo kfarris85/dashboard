@@ -153,6 +153,8 @@ TOT_START = '2026-12-12'   # leans before this came from the old totals formulas
 rows = []
 H = json.load(open(os.path.join(DATA, 'history.json')))['rows']
 for r in H:
+    if r.get('followed'):   # Dec 24 2026: the record grades the Vegas favorite here; the scorecard still grades what the model said
+        r = dict(r, win=100 - float(r['win']), vegas=100 - float(r['vegas']), result='✗' if r['result'] == '✓' else '✓')
     if r.get('result') not in ('✓', '✗') or r.get('win') in (None, '') or r.get('vegas') in (None, ''):
         continue
     if r['lg'] == 'NHL':   # Dec 18 2026 audit: NHL comes from data/nhl/results below; reading it here too counted every game twice

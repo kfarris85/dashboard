@@ -139,6 +139,7 @@ try:
     check(not noproj, "every team-sport pick has a projected score" + (f" - {len(noproj)} missing, e.g. {noproj[0]}" if noproj else ""))
     flip = [(lg, g.get("away"), g.get("home"), g.get("pick"), g.get("proj")) for lg in ("nfl", "cfb", "nba", "cbb") for g in (P.get(lg) or {}).get("games") or []
             if isinstance(g.get("proj"), list) and len(g["proj"]) == 2 and g.get("pick") in (g.get("away"), g.get("home"))
+            and not g.get("followed")        # pick moved to the Vegas favorite (Dec 24 2026); the score is still the model's
             and g["proj"][0] != g["proj"][1]   # a dead-even projection (Gonzaga 76.8-76.8 at Michigan St, Dec 19) is a coin flip, not a flip
             and ((g["pick"] == g["home"]) != (g["proj"][1] > g["proj"][0]))]
     check(not flip, "projected scores agree with the picked winner" + (f" - {len(flip)} flipped, e.g. {flip[0]}" if flip else ""))
