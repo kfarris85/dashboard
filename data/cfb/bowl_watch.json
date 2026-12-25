@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-24T18:33:31-06:00",
+ "updated": "2026-12-25T10:33:16-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874416": {
-   "name": "Sheraton Hawaiʻi Bowl",
-   "date": "2026-12-25T00:00Z",
-   "away": {
-    "id": "21",
-    "abbr": "SDSU",
-    "name": "San Diego State Aztecs"
-   },
-   "home": {
-    "id": "2439",
-    "abbr": "UNLV",
-    "name": "UNLV Rebels"
-   },
-   "items": []
-  },
   "401874417": {
    "name": "Bad Boy Mowers Pinstripe Bowl",
    "date": "2026-12-26T17:00Z",
