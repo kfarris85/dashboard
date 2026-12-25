@@ -16,7 +16,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cbase_history as H
 
-CT = ZoneInfo('America/Chicago'); NOW = dt.datetime.now(CT); TODAY = NOW.date()
+CT, ET = ZoneInfo('America/Chicago'), ZoneInfo('America/New_York'); NOW = dt.datetime.now(CT); TODAY = NOW.date()
 POW, LAM, RHO, B = .7, 10., .95, .59          # squeeze, pull toward the prior (games), carry-over, win-chance slope
 RUNS = 1.87                                   # real runs per squeezed run (2022-24)
 PCOL = ['Game ID', 'Date', 'Start (CT)', 'Away', 'Home', 'Proj Away', 'Proj Home', 'Pick', 'Win %', 'Vegas %', 'Confidence', 'Total', 'Why']
@@ -25,7 +25,8 @@ problems = []
 
 
 def day(iso):
-    return dt.datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(CT).date()
+    """ESPN's slate day is Eastern; a game with no time yet is stamped midnight Eastern, which is still the day before in Central"""
+    return dt.datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(ET).date()
 
 
 def rows(p):
@@ -125,7 +126,7 @@ def price(R, e, date, rank):
     pk, ot = ('home', 'away') if hp else ('away', 'home'); why = [f"power #{rank.get(i[pk], '?')} vs #{rank.get(i[ot], '?')}", 'neutral site' if neutral else 'home field' if hp else 'on the road']
     if any(x not in R.ix for x in i.values()):
         why.append('one team has no rating yet')
-    return {'Game ID': e['id'], 'Date': date.isoformat(), 'Start (CT)': dt.datetime.fromisoformat(e['date'].replace('Z', '+00:00')).astimezone(CT).strftime('%-I:%M %p'), 'Away': n['away'], 'Home': n['home'],
+    return {'Game ID': e['id'], 'Date': date.isoformat(), 'Start (CT)': 'TBD' if c.get('timeValid') is False else dt.datetime.fromisoformat(e['date'].replace('Z', '+00:00')).astimezone(CT).strftime('%-I:%M %p'), 'Away': n['away'], 'Home': n['home'],
             'Proj Away': round(a, 1), 'Proj Home': round(b, 1), 'Pick': n[pk], 'Win %': round(100 * w, 1), 'Vegas %': '' if v is None else v,
             'Confidence': 'Toss-up' if w < .55 else 'Lean' if w < .62 else 'Solid' if w < .72 else 'Strong', 'Total': round(t, 1), 'Why': '; '.join(why)}
 
@@ -177,7 +178,7 @@ def main(repo, date):
         r = price(R, e, date, rank)
         if r:
             have[r['Game ID']] = r; n += 1
-    P = sorted(have.values(), key=lambda r: (dt.datetime.strptime(r['Start (CT)'], '%I:%M %p'), r['Game ID']))
+    P = sorted(have.values(), key=lambda r: (dt.datetime.max if r['Start (CT)'] == 'TBD' else dt.datetime.strptime(r['Start (CT)'], '%I:%M %p'), r['Game ID']))
     print(date, len(ev), 'games listed,', n, 'priced;', len(G), 'results this season; home field', round(R.home * RUNS, 2), 'runs; average total', round(R.mu, 1))
     print('top 10:', ', '.join(f'{R.info[i][0]} {RUNS * R.r[R.ix[i]]:+.1f}' for i in order[:10]))
     if not live:

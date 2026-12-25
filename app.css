@@ -1825,3 +1825,4 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 .nx-sw>button{border:0;background:transparent;cursor:pointer}
 /* Dec 23 2026: Coinbase price + edge under the pick */
 .kb-c{font-size:12px;color:var(--muted)}.kb-c .good{color:var(--good)}
+.cb-top th:nth-child(2),.cb-top td:nth-child(2){text-align:left}

@@ -5,7 +5,7 @@
 - **No stars and no follow-the-favorite:** ESPN has no college baseball betting lines, so there is nothing to compare with. If lines show up the picks file fills in Vegas % by itself; adding cbase to FOLLOW in market_layer.py is a separate decision.
 - Not in the model: starting pitchers (not listed ahead of time). Not added: brackets, War Room, Kalshi prices, Worth a bet.
 - data/cbase/games_<year>.csv holds 2021-26 results (scripts/cbase_history.py). Before 2026 ESPN only covered about 3,000 of the games.
-- BUILD 2026-12-24-cb1.
+- BUILD 2026-12-24-cb2.
 
 # Email alerts, Worth a bet, NFL self-learning (Dec 24, 2026)
 

@@ -75,7 +75,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
 const parseYmd=s=>new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));
-const fmtKick=d=>d.toLocaleString([], {weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
+const fmtKick=d=>d.tbd?d.toLocaleDateString([], {weekday:'short',month:'numeric',day:'numeric'})+', TBD':d.toLocaleString([], {weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
 
 /* Dec 18 2026 (weakness review #4): every ESPN scoreboard that loads is also kept on this device (Cache API, by URL).
    If ESPN fails (error, timeout, or a scoreboard with no events list), the last good copy is used and the page says so.
@@ -143,7 +143,8 @@ function norm(ev){
   const c=(ev.competitions&&ev.competitions[0])||{}; const cs=c.competitors||[];
   const home=cs.find(x=>x.homeAway==='home')||cs[0], away=cs.find(x=>x.homeAway==='away')||cs[1];
   const st=(ev.status&&ev.status.type)||(c.status&&c.status.type)||{};
-  return {id:String(ev.id),date:new Date(ev.date),state:st.state,detail:st.shortDetail||st.detail||'',home:team(home),away:team(away),
+  const when=new Date(ev.date); if(c.timeValid===false&&st.state==='pre'){ when.setTime(+when+12*36e5); when.tbd=true; when.toLocaleTimeString=()=>'TBD'; }   // Dec 24 2026: no start time yet = midnight Eastern in the feed, the day before in Central
+  return {id:String(ev.id),date:when,state:st.state,detail:st.shortDetail||st.detail||'',home:team(home),away:team(away),
     venue:c.venue,indoor:c.venue&&c.venue.indoor,odds:NOODDS?null:c.odds&&c.odds[0],situation:c.situation,neutral:c.neutralSite,
     tv:(c.broadcasts||[]).flatMap(b=>b.names||[]).join(', '),leaders:c.leaders||[],
     period:+((ev.status||c.status||{}).period)||0,clock:(ev.status||c.status||{}).displayClock||'',
@@ -1044,7 +1045,7 @@ function cardOpen(g){
   const v=g.venue, w=S.wx[g.id];
   const place=[v&&v.fullName,v&&v.address&&[v.address.city,v.address.state].filter(Boolean).join(', ')].filter(Boolean).map(esc).join(' · ');
   const wxl=w&&!g.indoor?`${w.temp}°F ${esc(w.sky)}, wind ${w.wind} mph`:'';
-  const venue=`<div class="venue-l">\u{1F4CD} <b>${place||'Venue TBA'}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
+  const venue=`<div class="venue-l">\u{1F4CD} <b>${place||(S.league==='cbase'?'At '+esc(g.home.short||g.home.loc||''):'Venue TBA')}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
   return `<article class="game xo gc s-${g.state}${top?' top':''}${val?' val':''}" data-id="${g.id}">
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${gcMenu(S.league,g,p)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
@@ -1174,7 +1175,7 @@ function detail(g,p){
   const v=g.venue; const w=S.wx[g.id];
   const place=[v&&v.fullName,v&&v.address&&[v.address.city,v.address.state].filter(Boolean).join(', ')].filter(Boolean).map(esc).join(' · ');
   const wxl=w&&!g.indoor?`${w.temp}°F ${esc(w.sky)}, wind ${w.wind}${w.gust>w.wind+5?` (gusts ${w.gust})`:''} mph, rain ${w.rain}%`:'';
-  const venue=`<div class="venue-l">\u{1F4CD} <b>${place||'Venue TBA'}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
+  const venue=`<div class="venue-l">\u{1F4CD} <b>${place||(S.league==='cbase'?'At '+esc(g.home.short||g.home.loc||''):'Venue TBA')}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
   return `<div class="detail${S.justOpen===g.id?' d-in':''}">${bar}<div class="dpane">${out.filter(Boolean).join('')||'<p class="muted">Nothing here for this game yet.</p>'}</div>${venue}</div>`;
 }
 // Dec 5 2026: the Streak Board's top props for this game (its "Board export" job writes them every 2 hours).
@@ -2624,7 +2625,7 @@ function cbaseTop(){
   const R=cbaseRanks(); if(!R) return '';
   const t=Object.entries(R.teams).sort((a,b)=>a[1].rank-b[1].rank).slice(0,25);
   return `<section class="panel"><h3 style="margin:0 0 4px">⚾ Model power rankings</h3><p class="sub" style="margin:0 0 8px">${R.pre?`Preseason: last year’s final ratings. ${esc(R.pre)}`:'Updated every morning.'} Rating = runs better than an average team.</p>
-    <div class="tbl"><table class="btable"><thead><tr><th>#</th><th>Team</th><th>Rating</th><th>${R.pre?'Last year':'Record'}</th></tr></thead><tbody>${t.map(([id,v])=>`<tr><td>${v.rank}</td><td><button class="linkbtn" type="button" data-team="cbase|${esc(id)}|${esc(v.abbr)}|${esc(v.team)}">${esc(v.team)}</button></td><td>${v.rating>0?'+':''}${v.rating.toFixed(1)}</td><td>${esc(v.rec)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    <div class="tbl"><table class="btable cb-top"><thead><tr><th>#</th><th>Team</th><th>Rating</th><th>${R.pre?'Last year':'Record'}</th></tr></thead><tbody>${t.map(([id,v])=>`<tr><td>${v.rank}</td><td><button class="linkbtn" type="button" data-team="cbase|${esc(id)}|${esc(v.abbr)}|${esc(v.team)}">${esc(v.team)}</button></td><td>${v.rating>0?'+':''}${v.rating.toFixed(1)}</td><td>${esc(v.rec)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 /* ---------- Team pages ---------- */
 function teamRanks(lg){ return lg==='nfl'?S.nflRanks:lg==='nba'?S.nbaRanks:lg==='cfb'?S.cfbRanks:lg==='cbb'?S.cbbRanks:lg==='cbase'?cbaseRanks():null; }
