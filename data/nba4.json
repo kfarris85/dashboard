@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:43:28+00:00",
+ "updated": "2026-12-25T16:44:43+00:00",
  "season": 2027,
  "source": "hoopR (ESPN box scores)",
  "teams": {
@@ -366,7 +366,7 @@
    "tov": 17.2,
    "tovD": 14.8,
    "orb": 27.7,
-   "orbD": 27.1,
+   "orbD": 27.0,
    "ftr": 23.4,
    "ftrD": 25.3,
    "p3a": 49.5,
