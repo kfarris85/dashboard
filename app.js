@@ -386,25 +386,45 @@ async function parseSum(d,lg){
   o.series=(d.seasonseries||[]).filter(x=>x.type!=='current').map(x=>({type:x.type,ev:(x.events||[]).map(e=>h2hEv(e,e.competitors,(e.statusType&&e.statusType.state)||e.status))}));
   return o;
 }
-async function geo(city,st){
-  const k=city+'|'+st; if(k in S.geo) return S.geo[k];
-  try{ const d=await getJSON(GEO+'count=10&language=en&format=json&countryCode=US&name='+encodeURIComponent(city));
-    const full=STATES[st]||st; const rs=d.results||[]; const r=rs.find(x=>x.admin1===full)||rs[0];
-    S.geo[k]=r?{lat:r.latitude,lon:r.longitude}:null; }catch(e){ S.geo[k]=null; }
+async function geo(city,st,ctry){
+  const us=!ctry||/^(usa?|united states)$/i.test(ctry), k=city+'|'+st+(us?'':'|'+ctry); if(k in S.geo) return S.geo[k];
+  try{ const d=await getJSON(GEO+'count=10&language=en&format=json'+(us?'&countryCode=US':'')+'&name='+encodeURIComponent(city));
+    const full=STATES[st]||st; const rs=d.results||[]; const r=us?rs.find(x=>x.admin1===full)||rs[0]:rs.find(x=>String(x.country||'').toLowerCase()===ctry.toLowerCase())||rs[0];
+    S.geo[k]=r?{lat:r.latitude,lon:r.longitude}:null; }catch(e){ return null; }   // a failed lookup is tried again next time
   return S.geo[k];
 }
-async function loadWx(g){
-  if(!LEAGUES[S.league].wx||g.indoor||g.state==='post') return false;
+/* Dec 24 2026: covers the whole game, not just the kickoff hour (Texans at Eagles read "Overcast" with rain on both sides of kickoff), and is
+   read again every 30 minutes (an open page used to keep its first forecast). temp, wind and sky are still the kickoff hour, which is what the
+   wind adjustment to totals was tested on; rain, gust and code are the worst of the game. */
+const WX_HRS={nfl:4,cfb:4,mlb:3}, WX_BAD=[95,96,99,66,67,56,57,75,86,73,85,71,77,82,65,81,63,80,61,55,53,51];
+async function loadWx(g,lg){
+  lg=lg||S.league; if(!(LEAGUES[lg]||{}).wx||g.indoor||g.state==='post') return false;
   const a=g.venue&&g.venue.address; if(!a||!a.city) return false;
-  const when=g.state==='in'?new Date():g.date; if(when-Date.now()>15*864e5) return false;
-  const hour=new Date(Math.round(when/36e5)*36e5).toISOString().slice(0,13)+':00';
-  const key=g.id+'|'+hour; if(S.wx[g.id]&&S.wx[g.id].key===key) return false;
-  const p=await geo(a.city,a.state); if(!p) return false;
-  try{ const day=hour.slice(0,10);
-    const d=await getJSON(`${WX}latitude=${p.lat}&longitude=${p.lon}&hourly=temperature_2m,precipitation_probability,wind_speed_10m,wind_gusts_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=GMT&start_date=${day}&end_date=${day}`);
-    const i=(d.hourly&&d.hourly.time||[]).indexOf(hour); if(i<0) return false;
-    const h=d.hourly; S.wx[g.id]={key,temp:Math.round(h.temperature_2m[i]),rain:h.precipitation_probability[i],wind:Math.round(h.wind_speed_10m[i]),gust:Math.round(h.wind_gusts_10m[i]),sky:WMO[h.weather_code[i]]||'',code:h.weather_code[i]};
+  const now=Date.now(), when=g.state==='in'?now:+g.date; if(when-now>15*864e5) return false;
+  const H=36e5, t0=Math.floor(when/H)*H, t1=Math.max(t0,Math.floor((+g.date+(WX_HRS[lg]||3)*H-1)/H)*H), iso=t=>new Date(t).toISOString().slice(0,13)+':00';
+  const key=g.id+'|'+iso(t0), old=S.wx[g.id]; if(old&&old.key===key&&now-old.at<30*6e4) return false;
+  const p=await geo(a.city,a.state,a.country); if(!p) return false;
+  try{
+    const d=await getJSON(`${WX}latitude=${p.lat}&longitude=${p.lon}&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=GMT&start_date=${iso(t0).slice(0,10)}&end_date=${iso(t1).slice(0,10)}`);
+    const h=d.hourly||{}, T=h.time||[], i=T.indexOf(iso(t0)); if(i<0) return false; let k=T.indexOf(iso(t1)); if(k<i) k=T.length-1;
+    const R=[]; for(let n=i;n<=k;n++) R.push({t:t0+(n-i)*H,r:+h.precipitation_probability[n]||0,a:+(h.precipitation||[])[n]||0,g:+h.wind_gusts_10m[n]||0,c:h.weather_code[n]});
+    const rain=Math.max(...R.map(x=>x.r)), code=WX_BAD.find(c=>R.some(x=>x.c===c&&x.r>=30)), wet=R.find(x=>x.r>=50);
+    S.wx[g.id]={key,at:now,temp:Math.round(h.temperature_2m[i]),wind:Math.round(h.wind_speed_10m[i]),sky:WMO[h.weather_code[i]]||'',rain0:R[0].r,rain,amt:R.reduce((x,y)=>x+y.a,0),
+      gust:Math.round(Math.max(...R.map(x=>x.g))),code:code!=null?code:h.weather_code[i],wetAt:wet&&wet!==R[0]?wet.t:null};
     return true; }catch(e){ return false; }
+}
+// "Rain 93%", "Rain by 9 PM (80%)", "Storms 60%": the wet part of a forecast, or '' under 30%
+function wxWet(w){
+  if(!w||!(w.rain>=30)) return ''; const c=w.code;
+  const what=[95,96,99].includes(c)?'⚡ Storms':[56,57,66,67].includes(c)?'🧊 Ice':[71,73,75,77,85,86].includes(c)?'❄️ Snow':'🌧️ Rain';
+  const amt=w.amt>=.05&&!/Snow|Ice/.test(what)?`, about ${w.amt<.1?w.amt.toFixed(2):w.amt.toFixed(1)} in`:'';
+  return w.wetAt?`${what} by ${new Date(w.wetAt).toLocaleTimeString([], {hour:'numeric'})} (${w.rain}%${amt})`:`${what} ${w.rain}%${amt}`;
+}
+const wxSky=w=>w.rain>=50?'':w.sky;
+// one line for the closed cards; colored when it's worth knowing before a bet
+function wxRow(g){
+  const w=S.wx[g.id]; if(!LEAGUES[S.league].wx||g.indoor||!w||g.state==='post') return '';
+  return `<span class="wx-r${wxWarn(g)?' warn':''}">${[wxWet(w),[`${w.temp}°F`,wxSky(w)].filter(Boolean).join(' '),`wind ${w.wind} mph${w.gust>w.wind+5?`, gusts ${w.gust}`:''}`].filter(Boolean).map(esc).join(' · ')}</span>`;
 }
 async function enrich(tok){
   const evs=S.events; const small=evs.length<=16;
@@ -744,20 +764,20 @@ function wxText(g){
   if(LEAGUES[S.league].wx===false) return '';
   if(g.indoor) return '<span>Indoors</span>';
   const w=S.wx[g.id]; if(!w) return '';
-  return `<span>${w.temp}°F ${esc(w.sky)} · Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''} · Rain ${w.rain}%</span>`;
+  return `<span>${w.temp}°F${wxSky(w)?' '+esc(wxSky(w)):''} · Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''} · ${esc(wxWet(w)||`Rain ${w.rain}%`)}</span>`;
 }
 // Bad-weather warning for outdoor games — picks the single most relevant
 // condition to flag (storms/snow/ice beat wind/rain/temp) so the badge stays
 // scannable rather than listing every threshold that happens to be crossed.
-function wxWarn(g){
-  if(LEAGUES[S.league].wx===false||g.indoor) return null;
+function wxWarn(g,lg){
+  if((LEAGUES[lg||S.league]||{}).wx===false||g.indoor) return null;
   const w=S.wx[g.id]; if(!w) return null;
-  const c=w.code;
-  if(c===95||c===96||c===99) return {lab:'⚡ Storms',det:`Thunderstorms in the forecast · ${w.temp}°F`};
-  if([71,73,75,77,85,86].includes(c)) return {lab:'❄️ Snow',det:`${w.sky} expected · ${w.temp}°F`};
+  const c=w.code, wet=w.rain>=50, windy=w.wind>=15||w.gust>=25;
+  if(c===95||c===96||c===99) return {lab:'⚡ Storms',det:`Thunderstorms in the forecast (${w.rain}%) · ${w.temp}°F`};
+  if([71,73,75,77,85,86].includes(c)) return {lab:'❄️ Snow',det:`${WMO[c]} expected (${w.rain}%) · ${w.temp}°F`};
   if([56,57,66,67].includes(c)) return {lab:'🧊 Ice',det:`Freezing precipitation · ${w.temp}°F`};
-  if(w.wind>=15||w.gust>=25) return {lab:'💨 High wind',det:`Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''}${(S.league==='nfl'||S.league==='cfb')&&w.wind>WX_KNOT?` · about ${(-WX_PER_MPH*(Math.min(w.wind,30)-WX_KNOT)).toFixed(1)} pts off the total`:''}`};
-  if(w.rain>=50) return {lab:'🌧️ Rain likely',det:`${w.rain}% chance of rain`};
+  if(windy) return {lab:wet?'🌧️ Rain and wind':'💨 High wind',det:`${wet?wxWet(w).replace(/^\S+ /,'')+' · ':''}Wind ${w.wind} mph${w.gust>w.wind+5?` (gusts ${w.gust})`:''}${(S.league==='nfl'||S.league==='cfb')&&w.wind>WX_KNOT?` · about ${(-WX_PER_MPH*(Math.min(w.wind,30)-WX_KNOT)).toFixed(1)} pts off the total`:''}`};
+  if(w.rain>=50) return {lab:'🌧️ Rain likely',det:wxWet(w).replace(/^\S+ /,'')};
   if(w.temp<=25) return {lab:'🥶 Extreme cold',det:`${w.temp}°F`};
   if(w.temp>=100) return {lab:'🥵 Extreme heat',det:`${w.temp}°F`};
   return null;
@@ -1022,8 +1042,8 @@ function gcFacts(g,p){
     tiles.push([g.state==='pre'?'Model score':'Model had',`${g.away.abbr||''} ${f(p.proj[0])} – ${g.home.abbr||''} ${f(p.proj[1])}`]); }
   else if(p&&p.fTotal!=null) tiles.push(['Model total',String(p.fTotal)]);
   const w=S.wx[g.id];
-  if(w&&!g.indoor&&g.state!=='post'&&w.temp!=null) tiles.push(['Weather',`${w.temp}°F · wind ${w.wind} mph`]);
-  return tiles.length?`<div class="gc-facts">${tiles.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'';
+  if(w&&!g.indoor&&g.state!=='post'&&w.temp!=null) tiles.push(['Weather',[wxWet(w),`${w.temp}°F${wxSky(w)?' '+wxSky(w):''}`,`wind ${w.wind} mph`].filter(Boolean).join(' · ')]);
+  return tiles.length?`<div class="gc-facts">${tiles.map(([k,v])=>`<div${k==='Weather'?' class="wx"':''}><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'';
 }
 function gcWhy(p){
   if(!p||!p.why) return ''; const s=String(p.why);
@@ -1060,7 +1080,7 @@ function cardOpen(g){
   const tool=canT&&t?`<div class="gc-tool"><div class="gc-th"><b>${t==='lc'?'Line check':'Simulate'}</b><button type="button" data-nxtool="${g.id}|${t}" aria-label="Close">✕</button></div><div class="nt-body">${t==='lc'?nxLCHTML(g,p):nxSimHTML(g,p)}</div></div>`:'';
   const v=g.venue, w=S.wx[g.id];
   const place=[v&&v.fullName,v&&v.address&&[v.address.city,v.address.state].filter(Boolean).join(', ')].filter(Boolean).map(esc).join(' · ');
-  const wxl=w&&!g.indoor?`${w.temp}°F ${esc(w.sky)}, wind ${w.wind} mph`:'';
+  const wxl=w&&!g.indoor?`${w.temp}°F${wxSky(w)?' '+esc(wxSky(w)):''}, wind ${w.wind} mph${wxWet(w)?', '+esc(wxWet(w)):''}`:'';
   const venue=`<div class="venue-l">\u{1F4CD} <b>${place||(S.league==='cbase'?'At '+esc(g.home.short||g.home.loc||''):'Venue TBA')}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
   return `<article class="game xo gc s-${g.state}${top?' top':''}${val?' val':''}" data-id="${g.id}">
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${gcMenu(S.league,g,p)}</span></div>
@@ -1190,7 +1210,7 @@ function detail(g,p){
   const out=detailTab(g,p,s,L,cur);
   const v=g.venue; const w=S.wx[g.id];
   const place=[v&&v.fullName,v&&v.address&&[v.address.city,v.address.state].filter(Boolean).join(', ')].filter(Boolean).map(esc).join(' · ');
-  const wxl=w&&!g.indoor?`${w.temp}°F ${esc(w.sky)}, wind ${w.wind}${w.gust>w.wind+5?` (gusts ${w.gust})`:''} mph, rain ${w.rain}%`:'';
+  const wxl=w&&!g.indoor?`${w.temp}°F${wxSky(w)?' '+esc(wxSky(w)):''}, wind ${w.wind}${w.gust>w.wind+5?` (gusts ${w.gust})`:''} mph, ${esc(wxWet(w)||`rain ${w.rain}%`)}`:'';
   const venue=`<div class="venue-l">\u{1F4CD} <b>${place||(S.league==='cbase'?'At '+esc(g.home.short||g.home.loc||''):'Venue TBA')}</b>${g.indoor?' · Indoors':''}${g.neutral?' · Neutral site':''}${wxl?` · ${wxl}`:''} · <a href="https://www.espn.com/${L.web}/${L.gp||'game'}/_/gameId/${g.id}" target="_blank" rel="noopener">ESPN</a></div>`;
   return `<div class="detail${S.justOpen===g.id?' d-in':''}">${bar}<div class="dpane">${out.filter(Boolean).join('')||'<p class="muted">Nothing here for this game yet.</p>'}</div>${venue}</div>`;
 }
@@ -1436,7 +1456,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySele
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-l],[data-f],[data-more],[data-hl]'); if(!t) return;
+  const t=e.target.closest('[data-l],[data-f],[data-cbs],[data-more],[data-hl]'); if(!t) return;
   if(t.dataset.hl){ S.hLg=t.dataset.hl; renderHistory(); return; }
   if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
   else if(t.dataset.cbs){ store.set('cbscope',t.dataset.cbs); render(); }
@@ -3129,7 +3149,7 @@ function mvTile(x){
    TV · weather · the model pick. Stats only. */
 const MV_FX=a=>(8+Math.max(0,Math.min(100,a))*0.84).toFixed(2)+'%';
 function mvFoot(g){
-  const W=S.wx&&S.wx[g.id], wx=g.indoor?'Indoors':W?`${W.temp}°F ${W.sky||''}`.trim():g.wx&&g.wx.t!=null?`${g.wx.t}°F ${g.wx.d||''}`.trim():'';
+  const W=S.wx&&S.wx[g.id], wx=g.indoor?'Indoors':W?`${W.temp}°F ${wxWet(W)||W.sky||''}`.trim():g.wx&&g.wx.t!=null?`${g.wx.t}°F ${g.wx.d||''}`.trim():'';
   return [g.tv?`<span class="m2-tv">${esc(g.tv.split(',')[0])}</span>`:'',wx?`<span class="m2-wx">${esc(wx)}</span>`:''].filter(Boolean).join('');
 }
 function mvStrip(x,g){
@@ -4514,7 +4534,7 @@ function hxCard(x){
   const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:hxPick(g,p), on=mvHas(lg,g.id), w=hxWin(g), mab=ml?esc(g[ml.sd].abbr||g[ml.sd].short||''):'';
   const tm=(t,side)=>{ const v=!pre?esc(t.score||''):(p&&p.proj&&!NOODDS?`<i>${esc(side==='away'?p.proj[0]:p.proj[1])}</i>`:'');
     return `<span class="hx-t${!pre&&w&&w!==side?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<b class="hx-nl"></b>'}<b>${esc(t.abbr||t.short||'')}</b>${t.rank&&t.rank<=25?`<em>${t.rank}</em>`:'<em></em>'}<span class="mono">${v}</span></span>`; };
-  let foot='';
+  let foot=''; const ww=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
   if(ml){
     foot=pre?`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${ml.pct}%</span>`
       :g.state==='in'?`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${!w?'tied':w===ml.sd?'<span class="good">ahead</span>':'<span class="bad">behind</span>'}</span>`
@@ -4522,9 +4542,14 @@ function hxCard(x){
     if(p.best&&p.value) foot+='<span class="hx-star" title="Value pick">★</span>'; }
   else if(!NOODDS) foot='<span class="hx-pk"><i>No pick</i></span>';
   const st=g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
-  return `<div class="hx-c s-${g.state}${nxFav(lg,g)?' fav':''}"><button class="hx-o" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}" aria-label="${esc((g.away.short||g.away.abbr||'')+' at '+(g.home.short||g.home.abbr||''))}"><span class="hx-h"><span class="hx-lg">${esc(HLG[lg]||lg.toUpperCase())}</span><span class="hx-st">${st}</span></span>${tm(g.away,'away')}${tm(g.home,'home')}${foot?`<span class="hx-f">${foot}</span>`:''}</button><button class="hx-mv" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
+  return `<div class="hx-c s-${g.state}${nxFav(lg,g)?' fav':''}"><button class="hx-o" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}" aria-label="${esc((g.away.short||g.away.abbr||'')+' at '+(g.home.short||g.home.abbr||''))}"><span class="hx-h"><span class="hx-lg">${esc(HLG[lg]||lg.toUpperCase())}</span><span class="hx-st">${st}</span></span>${tm(g.away,'away')}${tm(g.home,'home')}${ww?`<span class="hx-w">${esc(ww.lab)}</span>`:''}${foot?`<span class="hx-f">${foot}</span>`:''}</button><button class="hx-mv" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
+}
+function hxWx(xs){   // Dec 24 2026: bad-weather flags on Home, today's outdoor games only
+  const z=xs.filter(x=>(LEAGUES[x.lg]||{}).wx&&!x.g.indoor&&x.g.state!=='post').slice(0,24); if(!z.length||S.hxWxAt&&Date.now()-S.hxWxAt<10*6e4) return; S.hxWxAt=Date.now();
+  Promise.all(z.map(x=>loadWx(x.g,x.lg))).then(r=>{ if(r.some(Boolean)&&S.league==='home') renderHome(); });
 }
 function hxToday(xs){
+  hxWx(xs);
   const lgs=HOME_LG.filter(l=>xs.some(x=>x.lg===l)); if(S.hx.lg!=='all'&&!lgs.includes(S.hx.lg)) S.hx.lg='all';
   const inL=S.hx.lg==='all'?xs:xs.filter(x=>x.lg===S.hx.lg);
   const by={in:inL.filter(x=>x.g.state==='in'),pre:inL.filter(x=>x.g.state==='pre'),post:inL.filter(x=>x.g.state==='post')};
@@ -4741,7 +4766,7 @@ function nxRowCard(g){
   if(wE){ const ln=s=>`<span class="nr-ln">${s}</span>`, hp=/</.test(ps)?ps:ps?`<span>${esc(ps)}</span>`:'';
     const pick=NOODDS?'':!p?`<span class="wc-pk"><span class="wc-no">${pre?'No model pick yet':'No model pick'}</span></span>`:`<span class="wc-pk">${two==='ml1'?ln(`<i>ML</i><b class="mono">${pk}</b>${hp}`)+kbL():ln(`<b class="mono wc-sp ${pc}">${pk}</b>${hp}`)+(two||'')}</span>`;
     return wrCard(g,{E:wE,q,st,va:val(g.away,'away'),vh:val(g.home,'home'),la:sc&&as<hs,lh:sc&&hs<as,pick,quick}); }
-  return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span>${kbL()}</span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
+  return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}${wxRow(g)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span>${kbL()}</span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
 }
 /* Dec 13 2026: Line check and Game sim inside each game's quick panel, set up for that game
    (same math as the Line check and Game sim pages: normal margin/total, LC_SD spreads, 10,000 sims). */
@@ -4876,7 +4901,7 @@ function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge, ab=t=>esc(t.a
   const big=[...E.u].sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0], bt=big.d>0?g.home:g.away, low=s=>/^\d/.test(s)?s:s.toLowerCase();
   const say=`Biggest gap: ${esc(low(big.label))}, <b>${ab(bt)} by ${wrAmt(big.d,D)} ${pts}</b>`;   // Dec 22 2026: no season-stats total here; it left out home advantage and could name a different team than the pick
   const bars=E.u.map(u=>{ const p=Math.max(6,100*Math.abs(u.d)/E.max); return `<span><u>${u.d<0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('');
-  return `<article class="game nx-row wc s-${g.state}${x.q?' nr-open':''}" data-id="${g.id}" style="${wrColors(lg,g,E)}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${x.st}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m">${row(g.away,E.A,x.va,x.la)}${row(g.home,E.H,x.vh,x.lh)}</span><span class="wc-b" aria-hidden="true">${bars}</span><span class="wc-f">${say}</span></button><div class="wc-p">${x.pick}<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${ab(g.away)} at ${ab(g.home)}"><span>Full&nbsp;</span>Matchup ›</a></div>${x.quick}</article>`; }
+  return `<article class="game nx-row wc s-${g.state}${x.q?' nr-open':''}" data-id="${g.id}" style="${wrColors(lg,g,E)}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${x.st}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m">${row(g.away,E.A,x.va,x.la)}${row(g.home,E.H,x.vh,x.lh)}</span><span class="wc-b" aria-hidden="true">${bars}</span><span class="wc-f">${say}${wxRow(g)}</span></button><div class="wc-p">${x.pick}<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${ab(g.away)} at ${ab(g.home)}"><span>Full&nbsp;</span>Matchup ›</a></div>${x.quick}</article>`; }
 card=function(g){ return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: one tap on a row opens the card
 
 /* Dec 13 2026: the sport button in the phone tab bar opens a sport picker (the league tabs across the top are gone) */

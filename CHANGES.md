@@ -1,3 +1,11 @@
+# Weather on the cards (Dec 24, 2026)
+
+- The owner saw no rain on the Texans at Eagles card. The Matchup and List cards never showed weather, and an opened card's Weather box left rain out.
+- Every outdoor NFL, college football and MLB card now has a weather line, amber when it matters (rain 50%+, storms, snow, ice, wind, extreme temperatures). Home tiles show the flag.
+- The forecast covers the whole game (4 hours for football, 3 for baseball), not just the kickoff hour, and refreshes every 30 minutes. Rain and wind can show together; wind used to hide rain.
+- The wind adjustment to football totals still uses kickoff-hour wind, as tested. Rain doesn't change picks.
+- Also fixed: the All D1 button on college basketball did nothing. BUILD 2026-12-24-wx1.
+
 # College basketball: Division 1 only, Top 25 first (Dec 24, 2026)
 
 - Games against schools outside Division 1 are gone from the sport page, Home, Arena, ticker, search and Multiview's list. The list of 365 D1 teams is data/cbb_d1.json, rebuilt nightly by season_sim.py from the conference schedules. If it can't be read, nothing is dropped.
