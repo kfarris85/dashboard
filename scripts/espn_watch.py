@@ -17,7 +17,7 @@ API = "https://site.api.espn.com/apis/site/v2/sports/"
 LG = {  # path, extra query, months in season
     "nfl": ("football/nfl", "", (9, 10, 11, 12, 1, 2)), "cfb": ("football/college-football", "groups=80&limit=400", (8, 9, 10, 11, 12, 1)),
     "nba": ("basketball/nba", "", (10, 11, 12, 1, 2, 3, 4, 5, 6)), "cbb": ("basketball/mens-college-basketball", "groups=50&limit=400", (11, 12, 1, 2, 3, 4)),
-    "nhl": ("hockey/nhl", "", (10, 11, 12, 1, 2, 3, 4, 5, 6)), "mlb": ("baseball/mlb", "", (3, 4, 5, 6, 7, 8, 9, 10)),
+    "nhl": ("hockey/nhl", "", (10, 11, 12, 1, 2, 3, 4, 5, 6)), "mlb": ("baseball/mlb", "", (3, 4, 5, 6, 7, 8, 9, 10)), "cbase": ("baseball/college-baseball", "", (3, 4, 5)),
     "epl": ("soccer/eng.1", "", (8, 9, 10, 11, 12, 1, 2, 3, 4, 5)),
 }
 

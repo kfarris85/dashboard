@@ -98,7 +98,7 @@ with sync_playwright() as p:
         pg.evaluate("l=>{ const b=document.querySelector('[data-l=\"'+l+'\"]'); if(b) b.click(); }", l)
 
     sports = pg.evaluate("()=>[...document.querySelectorAll('#tabs [data-l]')].map(b=>b.dataset.l)")
-    LG = [l for l in ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls", "mlb") if l in sports]
+    LG = [l for l in ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls", "mlb", "cbase") if l in sports]
     for lg in LG:
         home(); where[0] = lg.upper(); open_view(lg); pg.wait_for_timeout(9000); wide(pg)
         rows = pg.locator("button.nr-main, button.wc-main").count()

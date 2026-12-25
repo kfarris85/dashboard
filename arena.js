@@ -776,7 +776,7 @@ function arRZBar(){
   if(!S.ar.rz) return '';
   if(!S.ar.rzOn) return `<div class="ar-rzbar idle"><i></i>Red Zone mode is on. Watching for scoring chances…</div>`;
   const [lg,id]=S.ar.rzOn.split('|'), g=((S.home.ev||{})[lg]||[]).find(e=>e.id===id); const [hl,hid]=String(S.ar.rzHome||'').split('|'), hg=((S.home.ev||{})[hl]||[]).find(e=>e.id===hid);
-  return `<div class="ar-rzbar"><i></i><b>Red Zone</b><span>${g?esc(`${g.away.abbr} @ ${g.home.abbr}`):''}${lg==='mlb'?' · runners in scoring position':''}</span>${hg?`<button type="button" data-arrzback="1">Back to ${esc(hg.away.abbr+' @ '+hg.home.abbr)}</button>`:''}</div>`;
+  return `<div class="ar-rzbar"><i></i><b>Red Zone</b><span>${g?esc(`${g.away.abbr} @ ${g.home.abbr}`):''}${lg==='mlb'||lg==='cbase'?' · runners in scoring position':''}</span>${hg?`<button type="button" data-arrzback="1">Back to ${esc(hg.away.abbr+' @ '+hg.home.abbr)}</button>`:''}</div>`;
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-arrz],[data-aral],[data-arrzback]'); if(!t) return;
   if(t.dataset.arrz){ S.ar.rz=!S.ar.rz; store.set('arrz',S.ar.rz?'1':'0'); arRZ(); renderArena(); loadArena(true); return; }

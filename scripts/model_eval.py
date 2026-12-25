@@ -19,7 +19,7 @@ DATA = os.path.join(REPO, 'data')
 BE = 110 / 210           # break-even win rate at -110
 RNG = random.Random(12)  # fixed seed: the same data always gives the same file
 LGS = ['NFL', 'NCAA', 'NBA', 'NCAAB', 'MLB', 'NHL', 'UFC', 'EPL', 'MLS']
-DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb', 'NHL': 'nhl', 'UFC': 'ufc', 'EPL': 'epl', 'MLS': 'mls'}
+DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb', 'CBASE': 'cbase', 'NHL': 'nhl', 'UFC': 'ufc', 'EPL': 'epl', 'MLS': 'mls'}
 # A gap rule earns a ★ only with this much evidence at the pick-time number (graded, pushes out):
 # Dec 23 2026 (the owner): no more 'testing' ★. A rule needs 150+ graded games and 95% confidence before it stars anything
 # (was 40 games at 53%). Same bar as market_layer.STAR_MIN_N / STAR_Z, which the night-before line alerts use too.

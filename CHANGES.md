@@ -1,3 +1,12 @@
+# College baseball (Dec 24, 2026)
+
+- New sport `cbase` (NCAA Division I baseball): scores, inning lines, box scores, team pages, Home, Arena, Multiview, Track record. ESPN path baseball/college-baseball. Off-season July to January; the season opens Feb 19, 2027. Until then the tab shows last year's final power rankings.
+- **Model:** scripts/cbase_daily.py, workflow "College Baseball Model" (8:20 AM and 12:20 PM Central, Feb-Jun). Team ratings from results only, opponent strength solved for all teams at once. Backtest in PLAYBOOK.md section 9. Picks go to data/cbase/picks, results to data/cbase/results, and straight into history.json (not the Season Tracker sheet).
+- **No stars and no follow-the-favorite:** ESPN has no college baseball betting lines, so there is nothing to compare with. If lines show up the picks file fills in Vegas % by itself; adding cbase to FOLLOW in market_layer.py is a separate decision.
+- Not in the model: starting pitchers (not listed ahead of time). Not added: brackets, War Room, Kalshi prices, Worth a bet.
+- data/cbase/games_<year>.csv holds 2021-26 results (scripts/cbase_history.py). Before 2026 ESPN only covered about 3,000 of the games.
+- BUILD 2026-12-24-cb1.
+
 # Email alerts, Worth a bet, NFL self-learning (Dec 24, 2026)
 
 - **Phone alerts are gone** in all three repos (pick summaries, morning digest, star pings, Monday recap, failure alerts). The Multiview list still posts to its own ntfy topic; the Android widget reads it.

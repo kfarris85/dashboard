@@ -110,12 +110,12 @@ except Exception as e:
 def in_season(lg):
     m = NOW.month
     return {"nfl": m in (9, 10, 11, 12, 1, 2), "cfb": m in (8, 9, 10, 11, 12, 1), "nba": m in (10, 11, 12, 1, 2, 3, 4, 5, 6),
-            "cbb": m in (11, 12, 1, 2, 3, 4), "nhl": m in (10, 11, 12, 1, 2, 3, 4, 5, 6), "mlb": m in (3, 4, 5, 6, 7, 8, 9, 10),
+            "cbb": m in (11, 12, 1, 2, 3, 4), "nhl": m in (10, 11, 12, 1, 2, 3, 4, 5, 6), "mlb": m in (3, 4, 5, 6, 7, 8, 9, 10), "cbase": m in (2, 3, 4, 5, 6),
             "epl": m in (8, 9, 10, 11, 12, 1, 2, 3, 4, 5), "mls": m in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11)}[lg]
 
 
 ESPN = {"nba": ("basketball/nba", ""), "cbb": ("basketball/mens-college-basketball", "groups=50&limit=400&"),
-        "nfl": ("football/nfl", None), "cfb": ("football/college-football", None), "nhl": ("hockey/nhl", ""), "mlb": ("baseball/mlb", ""),
+        "nfl": ("football/nfl", None), "cfb": ("football/college-football", None), "nhl": ("hockey/nhl", ""), "mlb": ("baseball/mlb", ""), "cbase": ("baseball/college-baseball", "limit=400&"),
         "epl": ("soccer/eng.1", ""), "mls": ("soccer/usa.1", "")}
 
 
@@ -134,7 +134,7 @@ def espn_games(lg):
 # Each problem the owner found first (CFB scores missing, a stale CFP field) now has a check.
 try:
     P = jget(GCD + "picks.json").get("leagues") or {}
-    TEAM = ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls")
+    TEAM = ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls", "cbase")
     noproj = [(lg, g.get("away"), g.get("home")) for lg in TEAM for g in (P.get(lg) or {}).get("games") or []
               if not (isinstance(g.get("proj"), list) and len(g["proj"]) == 2 and all(isinstance(x, (int, float)) and x >= 0 for x in g["proj"]))]
     check(not noproj, "every team-sport pick has a projected score" + (f" - {len(noproj)} missing, e.g. {noproj[0]}" if noproj else ""))
@@ -149,7 +149,7 @@ try:
     check(len(far) <= 2, "model win % within 30 pts of the market (more usually means a side or data mix-up)" + (f" - {len(far)} far apart, e.g. {far[0]}" if far else ""))
     # freshness: daily models must have picks for today (Central) once their run is done; weekly ones within their cycle
     ct = NOW - dt.timedelta(hours=6); today = ct.strftime("%Y-%m-%d")
-    DAILY = {"nba": 17, "cbb": 12, "nhl": 16}          # CT hour after which today's picks should be up
+    DAILY = {"nba": 17, "cbb": 12, "nhl": 16, "cbase": 11}          # CT hour after which today's picks should be up
     for lg, hr in DAILY.items():
         if not in_season(lg) or ct.hour < hr: continue
         n_espn = espn_games(lg)
@@ -191,7 +191,7 @@ with sync_playwright() as p:
     def open_view(l):
         pg.evaluate("l=>{ const b=document.querySelector('[data-l=\"'+l+'\"]'); if(b) b.click(); }", l)
 
-    for lg in ("nba", "cbb", "nfl", "cfb", "nhl", "mlb", "epl", "mls"):
+    for lg in ("nba", "cbb", "nfl", "cfb", "nhl", "mlb", "epl", "mls", "cbase"):
         if not in_season(lg):
             continue
         errs.clear()

@@ -39,7 +39,8 @@ const API=PROXY?'/api/espn/':'https://site.api.espn.com/apis/site/v2/sports/';
 const GEO=PROXY?'/api/geo?':'https://geocoding-api.open-meteo.com/v1/search?';
 const WX=PROXY?'/api/wx?':'https://api.open-meteo.com/v1/forecast?';
 const WEBAPI=PROXY?'/api/espnweb/':'https://site.web.api.espn.com/apis/';
-const LG_BY_ID={'28':'nfl','23':'cfb','46':'nba','41':'cbb','10':'mlb'};
+const isBB=l=>l==='mlb'||l==='cbase';   // baseball rules: innings, runs, pitchers
+const LG_BY_ID={'28':'nfl','23':'cfb','46':'nba','41':'cbb','10':'mlb','14':'cbase'};
 const ESPNV2=PROXY?'/api/espnv2/':'https://site.api.espn.com/apis/v2/sports/';
 const LEAGUES={
   nfl:{label:'NFL',path:'football/nfl',web:'nfl',nav:'week',wx:true,stats:['totalYards','netPassingYards','rushingYards','firstDowns','thirdDownEff','turnovers','totalPenaltiesYards','possessionTime']},
@@ -47,6 +48,7 @@ const LEAGUES={
   nba:{label:'NBA',path:'basketball/nba',web:'nba',nav:'day',wx:false,stats:['fieldGoalsMade-fieldGoalsAttempted','fieldGoalPct','threePointFieldGoalsMade-threePointFieldGoalsAttempted','threePointFieldGoalPct','totalRebounds','assists','turnovers','steals','blocks']},
   cbb:{label:'College BB',path:'basketball/mens-college-basketball',web:'mens-college-basketball',nav:'day',wx:false,params:{groups:'50',limit:'400'},stats:['fieldGoalsMade-fieldGoalsAttempted','fieldGoalPct','threePointFieldGoalsMade-threePointFieldGoalsAttempted','threePointFieldGoalPct','totalRebounds','assists','turnovers','steals','blocks']},
   mlb:{label:'MLB',path:'baseball/mlb',web:'mlb',nav:'day',wx:true,stats:['hits','runs','errors','homeRuns','strikeouts','walks']},
+  cbase:{label:'College Baseball',path:'baseball/college-baseball',web:'college-baseball',nav:'day',wx:false,reg:9,params:{limit:'400'},stats:['hits','runs','errors','homeRuns','strikeouts','walks']},   // Dec 24 2026: model in scripts/cbase_daily.py; ESPN has no venues or betting lines for it
   // Dec 5 2026: scores-only tabs (no model yet). Everything comes straight from ESPN in the browser.
   nhl:{label:'NHL',path:'hockey/nhl',web:'nhl',nav:'day',wx:false,reg:3,stats:['shotsTotal','powerPlayGoals','powerPlayOpportunities','powerPlayPct','faceoffPercent','hits','blockedShots','takeaways','giveaways','penaltyMinutes']},
   epl:{label:'Premier League',path:'soccer/eng.1',web:'soccer',gp:'match',nav:'day',wx:false,reg:2,soccer:true,stats:['possessionPct','totalShots','shotsOnTarget','wonCorners','foulsCommitted','yellowCards','redCards','offsides','saves']},
@@ -331,7 +333,7 @@ async function parseSum(d,lg){
       def.forEach(a=>players.push({id:val(a,'athlete','id'),name:nm(a),pos:ps(a),role:'defense',line:pickStats(L,a.stats,want)}));
       if(players.length) o.top.push({abbr,players});
     }
-  } else if(lg==='mlb'){
+  } else if(isBB(lg)){
     /* starting pitcher + the 4 hitters who did the most damage that game */
     for(const t of bp){
       const cats=t.statistics||[]; const players=[]; const abbr=t.team&&t.team.abbreviation;
@@ -519,11 +521,11 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):[['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]]));
+  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
-  cbb:{t:11,txt:'around 9:30–10:30 AM'},nhl:{t:15,txt:'around 2–3 PM'},mlb:{t:11.5,txt:'late morning'},
+  cbb:{t:11,txt:'around 9:30–10:30 AM'},nhl:{t:15,txt:'around 2–3 PM'},mlb:{t:11.5,txt:'late morning'},cbase:{t:10,txt:'around 9 AM'},
   nfl:{t:null,txt:'Wednesday morning, with a Saturday update'},cfb:{t:null,txt:'Thursday morning'}};
 function pendingNote(evs){
   if(NOODDS) return '';
@@ -844,12 +846,12 @@ function ageTxt(){ const t=S.last?Math.round((Date.now()-S.last)/1000):null; ret
 // line score: one column per period, totals last; the current period is highlighted
 function lineScoreHTML(g){
   const A=g.away.ls||[], H=g.home.ls||[]; const n=Math.max(A.length,H.length); if(!n||g.state==='pre') return '';
-  const lg=S.league, reg=(LEAGUES[lg]&&LEAGUES[lg].reg)||(lg==='cbb'?2:lg==='mlb'?9:4), cols=g.state==='in'?Math.max(n,reg):n;
-  const lab=i=>lg==='mlb'?String(i+1):(LEAGUES[lg]&&LEAGUES[lg].soccer)?(i<2?(i?'2H':'1H'):(i<4?'ET':'PK')):lg==='nhl'&&i>=3?(i===3?'OT':'SO'):i<reg?String(i+1):(i===reg?'OT':(i-reg+1)+'OT');
+  const lg=S.league, reg=(LEAGUES[lg]&&LEAGUES[lg].reg)||(lg==='cbb'?2:isBB(lg)?9:4), cols=g.state==='in'?Math.max(n,reg):n;
+  const lab=i=>isBB(lg)?String(i+1):(LEAGUES[lg]&&LEAGUES[lg].soccer)?(i<2?(i?'2H':'1H'):(i<4?'ET':'PK')):lg==='nhl'&&i>=3?(i===3?'OT':'SO'):i<reg?String(i+1):(i===reg?'OT':(i-reg+1)+'OT');
   const cur=g.state==='in'?n-1:-1;
   const cell=(v,i)=>`<td class="${i===cur?'cur':''}">${v==null||v===''?'':esc(v)}</td>`;
   const row=t=>`<tr><th>${esc(t.abbr||'')}</th>${Array.from({length:cols},(_,i)=>cell((t.ls||[])[i],i)).join('')}<td class="tot">${esc(t.score??'')}</td></tr>`;
-  return `<div class="ls-wrap"><table class="ls"><thead><tr><th></th>${Array.from({length:cols},(_,i)=>`<td class="${i===cur?'cur':''}">${lab(i)}</td>`).join('')}<td class="tot">${lg==='mlb'?'R':'T'}</td></tr></thead><tbody>${row(g.away)}${row(g.home)}</tbody></table></div>`;
+  return `<div class="ls-wrap"><table class="ls"><thead><tr><th></th>${Array.from({length:cols},(_,i)=>`<td class="${i===cur?'cur':''}">${lab(i)}</td>`).join('')}<td class="tot">${isBB(lg)?'R':'T'}</td></tr></thead><tbody>${row(g.away)}${row(g.home)}</tbody></table></div>`;
 }
 // live strip: scoring run + hot hands (basketball) or QB lines (football)
 function liveStripHTML(g){
@@ -999,7 +1001,7 @@ function gcFacts(g,p){
   const o=g.odds||{}, lg=S.league, tiles=[];
   const line=o.details&&o.details!=='EVEN'?o.details:(p&&p.line)||'', tot=p&&p.total!=null?p.total:o.overUnder;
   if(!NOODDS&&(line||tot!=null)) tiles.push(['Line · total',[line||'—',tot!=null&&tot!==''?String(tot):''].filter(Boolean).join(' · ')]);
-  if(p&&Array.isArray(p.proj)&&p.proj[0]!=null){ const d=lg==='nhl'||lg==='mlb'||(LEAGUES[lg]&&LEAGUES[lg].soccer)?1:0, f=v=>(+v).toFixed(d);
+  if(p&&Array.isArray(p.proj)&&p.proj[0]!=null){ const d=lg==='nhl'||isBB(lg)||(LEAGUES[lg]&&LEAGUES[lg].soccer)?1:0, f=v=>(+v).toFixed(d);
     tiles.push([g.state==='pre'?'Model score':'Model had',`${g.away.abbr||''} ${f(p.proj[0])} – ${g.home.abbr||''} ${f(p.proj[1])}`]); }
   else if(p&&p.fTotal!=null) tiles.push(['Model total',String(p.fTotal)]);
   const w=S.wx[g.id];
@@ -1371,7 +1373,7 @@ function detailTab(g,p,s,L,cur){
   }
   if(!p) out.push(sbPropsHTML(g));
   const plink=(n,id)=>`<button class="plink" type="button" data-pname="${esc(n)}"${id?` data-pid="${esc(id)}"`:''} data-plg="${esc(S.league)}" title="Open ${esc(n)} in Props">${esc(n)}</button>`;
-  const topTitle=(lg=>lg==='nfl'||lg==='cfb'?'Starting QB · RB · WR · TE':lg==='nba'||lg==='cbb'?'2 offense · 2 defense':lg==='mlb'?'Starting pitcher · top 4 hitters':'Top players')(S.league);
+  const topTitle=(lg=>lg==='nfl'||lg==='cfb'?'Starting QB · RB · WR · TE':lg==='nba'||lg==='cbb'?'2 offense · 2 defense':isBB(lg)?'Starting pitcher · top 4 hitters':'Top players')(S.league);
   const posTag=p=>{ const r=String(p.role||'').toUpperCase(), pos=String(p.pos||'').toUpperCase(); if(!pos||pos===r) return esc(p.pos||p.role||''); return `${esc(p.pos)} · ${esc(p.role)}`; };
   if(s.top&&s.top.length){
     out.push(`<div><h4>${esc(topTitle)} · ${g.state==='in'?'live':'this game'}</h4><div class="injcols">${s.top.map(t=>`<div><b>${esc(t.abbr)}</b><ul>${t.players.map(p=>`<li>${plink(p.name,p.id)} <span>${posTag(p)}</span><br><span class="sl">${p.line.map(x=>`${esc(x.k)} <b>${esc(x.v)}</b>`).join(' · ')||'—'}</span>${wavHTML(p.id,p.role)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
@@ -1542,7 +1544,7 @@ function wavCols(lg,role){
     return {anchor:['REC'],cols:[['REC',['receptions']],['YDS',['receivingYards']],['TD',['receivingTouchdowns']]]};
   }
   if(lg==='nba'||lg==='cbb') return {anchor:[],cols:[['PTS',['points']],['REB',['totalRebounds','rebounds']],['AST',['assists']],['MIN',['minutes']]]};
-  if(lg==='mlb'&&(role==='sp'||role==='pitcher')) return {anchor:[],cols:[['IP',['innings']],['ER',['earnedRuns']],['K',['strikeouts']],['BB',['walks']]]};
+  if(isBB(lg)&&(role==='sp'||role==='pitcher')) return {anchor:[],cols:[['IP',['innings']],['ER',['earnedRuns']],['K',['strikeouts']],['BB',['walks']]]};
   return {anchor:[],cols:[['H',['hits']],['HR',['homeRuns']],['RBI',['RBIs','RBI','runsBattedIn']]]};
 }
 function colIndex(labels,names,label,cands,anchor){
@@ -1563,8 +1565,8 @@ function modelRankHTML(g){
     <ul class="rk-m" style="margin-top:8px">${ml(A,g.away,g.home,H)}${ml(H,g.home,g.away,A)}</ul>${thru?`<p class="vs-note">EPA per play, games through ${thru}. Longer bar = better rank.</p>`:''}</div>`;
 }
 function powerOnlyHTML(g){
-  const lg=S.league; const R=lg==='nba'?S.nbaRanks:lg==='cfb'?S.cfbRanks:lg==='cbb'?S.cbbRanks:null; if(!R||!R.teams) return '';
-  const get=t=>(lg==='cfb'||lg==='cbb')?R.teams[String(t.id)]:R.teams[t.abbr]; const A=get(g.away), H=get(g.home); if(!A&&!H) return '';
+  const lg=S.league; const R=lg==='nba'?S.nbaRanks:lg==='cfb'?S.cfbRanks:lg==='cbb'?S.cbbRanks:lg==='cbase'?cbaseRanks():null; if(!R||!R.teams) return '';
+  const get=t=>(lg==='cfb'||lg==='cbb'||lg==='cbase')?R.teams[String(t.id)]:R.teams[t.abbr]; const A=get(g.away), H=get(g.home); if(!A&&!H) return '';
   const n=R.n||Object.keys(R.teams).length;
   const sg=x=>x==null?'':(x>=0?'+':'')+x;
   const asof=R.asof?new Date(R.asof+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):R.through?new Date(String(R.through).slice(0,10)+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'}):'';
@@ -1577,12 +1579,12 @@ function powerOnlyHTML(g){
     name='college hoops';
     rows=[rankRow('Power',A,H,'rank',n,t=>sg(t.rating)),rankRow('Offense',A,H,'offRank',n,t=>sg(t.off)),rankRow('Defense',A,H,'defRank',n,t=>sg(t.def))];
   } else {
-    name='college football';
+    name=lg==='cbase'?'college baseball':'college football';
     rows=[rankRow('Power',A,H,'rank',n,t=>sg(t.rating))];
   }
   let gap='';
-  if(A&&H){ const a=lg==='nba'?A.powerNow:A.rating, h=lg==='nba'?H.powerNow:H.rating; if(a!=null&&h!=null){ const d=h-a; gap=`<p class="vs-say"><b>${esc(d>=0?g.home.abbr:g.away.abbr)}</b> rates <b>${Math.abs(d).toFixed(1)} pts</b> better${lg==='nba'?' tonight':''}, before home field.</p>`; } }
-  return `<div><h4>Your ${name} model · rank of ${n}</h4>${vsHTML(g,rows)}${gap}<p class="vs-note">${asof?`${asof} run. `:''}Longer bar = better. Small number = points vs an average team.</p></div>`;
+  if(A&&H){ const a=lg==='nba'?A.powerNow:A.rating, h=lg==='nba'?H.powerNow:H.rating; if(a!=null&&h!=null){ const d=h-a; gap=`<p class="vs-say"><b>${esc(d>=0?g.home.abbr:g.away.abbr)}</b> rates <b>${Math.abs(d).toFixed(1)} ${isBB(lg)?'runs':'pts'}</b> better${lg==='nba'?' tonight':''}, before home field.</p>`; } }
+  return `<div><h4>Your ${name} model · rank of ${n}</h4>${vsHTML(g,rows)}${gap}<p class="vs-note">${asof?`${asof} run. `:''}Longer bar = better. Small number = ${isBB(lg)?'runs':'points'} vs an average team.</p></div>`;
 }
 /* Dec 18 2026 (the owner: "add back the defensive and offensive matchups on the game cards"): each offense unit vs the
    other team's matching defense unit. Ranks are computed over every team in the source file (1 = best for that unit).
@@ -1596,7 +1598,7 @@ function scoreRankHTML(g){
     return S.defFail===lg?'':'<div><h4>Scoring ranks</h4><p class="muted">Loading…</p></div>'; }
   const A=d.teams[g.away.id], H=d.teams[g.home.id];
   if(!A&&!H) return '';
-  const unit=lg==='mlb'?'runs':'pts';
+  const unit=isBB(lg)?'runs':'pts';
   const f1=x=>x==null?'':x.toFixed(1);
   const net=t=>t&&t.pf!=null?t.pf-t.pa:null;
   const mline=(o,od,dn,dd)=>o&&dd&&o.oRank?`<li><b>${esc(od.abbr)}</b> offense <b>#${o.oRank}</b> vs <b>${esc(dn.abbr)}</b> defense <b>#${dd.rank}</b> <span class="muted">· ${edge(o.oRank,dd.rank,d.nO,d.n)}</span></li>`:'';
@@ -1642,7 +1644,7 @@ async function loadH2H(gid){
 function h2hLast(lg,d){
   const o={}; const pc=(d.pickcenter||[])[0]; if(pc&&pc.details) o.line=pc.details;
   const bp=(d.boxscore&&d.boxscore.players)||[]; const nm=a=>(a&&a.athlete&&(a.athlete.displayName||a.athlete.shortName))||'';
-  if(lg==='mlb') o.sp=bp.map(t=>{const c=(t.statistics||[]).find(x=>x.type==='pitching'||(x.labels||[]).includes('IP')); if(!c) return null;
+  if(isBB(lg)) o.sp=bp.map(t=>{const c=(t.statistics||[]).find(x=>x.type==='pitching'||(x.labels||[]).includes('IP')); if(!c) return null;
     const a=(c.athletes||[]).find(x=>x.starter)||(c.athletes||[])[0]; if(!a) return null; const L=c.labels||[]; const v=l=>{const i=L.indexOf(l); return i>=0?a.stats[i]:''};
     return {abbr:t.team&&t.team.abbreviation,name:nm(a),line:`${v('IP')} IP, ${v('ER')} ER, ${v('K')} K`};}).filter(Boolean);
   if(lg==='nba'||lg==='cbb') o.dnp=bp.map(t=>({abbr:t.team&&t.team.abbreviation,list:(((t.statistics||[])[0]||{}).athletes||[]).filter(a=>a.didNotPlay&&!/coach/i.test(a.reason||'')).map(a=>nm(a))})).filter(t=>t.list.length);
@@ -1659,13 +1661,13 @@ function h2hHTML(g){
   r.meets.forEach(m=>m.c.forEach(c=>{ if(c.win&&w[c.id]!=null) w[c.id]++; if(pts[c.id]!=null) pts[c.id]+=(+c.score||0); }));
   const ab={[A]:g.away.abbr,[H]:g.home.abbr}; const n=r.meets.length;
   const lead=w[A]===w[H]?`Tied ${w[A]}–${w[H]}`:(w[A]>w[H]?`${esc(ab[A])} leads ${w[A]}–${w[H]}`:`${esc(ab[H])} leads ${w[H]}–${w[A]}`);
-  const unit=lg==='mlb'?'runs':'pts';
+  const unit=isBB(lg)?'runs':'pts';
   const avg=n>1?`<li>Avg score: ${esc(ab[A])} ${(pts[A]/n).toFixed(1)} – ${esc(ab[H])} ${(pts[H]/n).toFixed(1)} ${unit}</li>`:'';
   const dt=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
   const row=m=>{const a=m.c.find(c=>c.ha==='away')||m.c[0], h=m.c.find(c=>c.ha==='home')||m.c[1]; const t=c=>c.win?`<b>${esc(c.abbr)} ${esc(c.score)}</b>`:`${esc(c.abbr)} ${esc(c.score)}`;
     return `<li><span class="muted">${dt(m.date)}</span> ${t(a)} ${m.neutral?'vs':'@'} ${t(h)}${m.neutral?' <span class="muted">(neutral)</span>':''}</li>`;};
   const shown=r.meets.slice(-5).reverse(); const lm=r.meets[n-1]; const L=r.last||{}; const extra=[];
-  if(L.line&&L.line!=='EVEN'&&lg!=='mlb'){ const ats=h2hATS(L.line,lm); extra.push(`<li>Last meeting line: ${esc(L.line)}${ats?` · <b>${esc(ats)}</b>`:''}</li>`); }
+  if(L.line&&L.line!=='EVEN'&&!isBB(lg)){ const ats=h2hATS(L.line,lm); extra.push(`<li>Last meeting line: ${esc(L.line)}${ats?` · <b>${esc(ats)}</b>`:''}</li>`); }
   if(L.sp&&L.sp.length) extra.push(`<li>Last meeting starters: ${L.sp.map(p=>`${esc(p.abbr)} ${esc(p.name)} <span class="muted">(${esc(p.line)})</span>`).join(' · ')}</li>`);
   if(L.dnp&&L.dnp.length) extra.push(`<li>Sat out last meeting: ${L.dnp.map(t=>`${esc(t.abbr)} ${t.list.map(esc).join(', ')}`).join(' · ')}</li>`);
   const vrows=[{lab:'Wins',a:String(w[A]),h:String(w[H]),av:w[A],hv:w[H]}];
@@ -1867,7 +1869,7 @@ document.addEventListener('toggle',e=>{
   if(!d.matches||!d.matches('[data-hs]')) return;
   S.histOpen=S.histOpen||{}; S.histOpen[d.dataset.hs]=d.open;
 },true);
-const HLG={nfl:'NFL',cfb:'CFB',nba:'NBA',cbb:'CBB',mlb:'MLB',nhl:'NHL',epl:'EPL',mls:'MLS',ufc:'UFC'};
+const HLG={nfl:'NFL',cfb:'CFB',nba:'NBA',cbb:'CBB',mlb:'MLB',cbase:'CBSB',nhl:'NHL',epl:'EPL',mls:'MLS',ufc:'UFC'};
 const hkey=(lg,d,a,h)=>lg+'|'+d+'|'+nrm(a)+'|'+nrm(h);
 const ynMap=v=>{v=String(v==null?'':v).trim(); return v==='✓'?'W':v==='✗'?'L':v==='P'?'P':v==='T'?'T':v==='='?'E':null;};
 function baseHistory(){ return baseHistory0().filter(r=>r.lg!=='ufc').concat(ufcHistRows()); }
@@ -1998,7 +2000,7 @@ function marketCardHTML(){
     <p class="sub" style="margin-top:8px">Win % vs market compares how well-calibrated the percentages are (log loss) against the no-vig Vegas %. Every pick's % on the board is now the market's % nudged by the model only as much as its record earns (${order.filter(k=>k!=='ufc').map(k=>`${HLG[k]||k} ${Math.round(100*(E.leagues[k].w_use||0))}%`).join(', ')}; UFC: the line plus 26% of the model's lean, fit on 2,765 past fights). ★ on a spread needs a model-vs-line gap with 150+ graded picks that beats break-even with 95% confidence, with past seasons' backtests counted too (UFC: 4+ pts over the line, graded straight up). Until a rule clears that, there are no spread ★. Updated ${esc(String(E.updated||'').slice(0,10))}.</p></div></details>`;
 }
 /* ---------- Dec 12 2026: the fun stuff - badges, pretend bankroll, Bad Beat Hall of Fame, Robbery of the Week ---------- */
-const THIN={nba:2,cbb:2,nfl:3,cfb:3,nhl:1,mlb:1,ufc:0};   // "lost by a whisker": a bucket, a field goal, one goal or run
+const THIN={nba:2,cbb:2,nfl:3,cfb:3,nhl:1,mlb:1,cbase:1,ufc:0};   // "lost by a whisker": a bucket, a field goal, one goal or run
 function scoreOf(r){   // {my, opp, side} from "AWAY 20–HOME 17" (away first), from the pick's side
   const m=/^\s*(.+?)\s+(\d+)\s*[–-]\s*(.+?)\s+(\d+)/.exec(String(r.final||'')); if(!m) return null;
   const nm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''), pk=nm(r.pick), a=nm(r.away), h=nm(r.home);
@@ -2267,7 +2269,7 @@ document.addEventListener('input',e=>{
 /* ================= dashboard extras (Dec 2026): data from the "Live Lines & Alerts" and "Season Sim & Ratings" Actions ================= */
 
 /* ---------- menu: four groups, icon + label + one-line purpose ---------- */
-const MENU_ICON={nfl:'\u{1F3C8}',cfb:'\u{1F3C8}',nba:'\u{1F3C0}',cbb:'\u{1F3C0}',mlb:'⚾',nhl:'\u{1F3D2}',epl:'⚽',mls:'⚽'};
+const MENU_ICON={nfl:'\u{1F3C8}',cfb:'\u{1F3C8}',nba:'\u{1F3C0}',cbb:'\u{1F3C0}',mlb:'⚾',cbase:'⚾',nhl:'\u{1F3D2}',epl:'⚽',mls:'⚽'};
 function menuHTML(){ return nxMenuHTML(); }
 const XLG={nfl:'NFL',cfb:'College FB',nba:'NBA',cbb:'College BB',mlb:'MLB'};
 function linesFor(lg,id,away,home){
@@ -2616,8 +2618,16 @@ function renderCFP(tog){
     ${mine&&T[mine]?`<div class="lc-card"><h4>Your champion</h4><div><b>${esc(T[mine].team)}</b> · model gives ${T[mine].champ}% <button class="linkbtn" type="button" data-cfp="">clear</button></div></div>`:''}
     <p class="lc-note">${esc(C.note)}</p></div>`;
 }
+/* ---------- College baseball ratings (Dec 24 2026, scripts/cbase_daily.py) ---------- */
+function cbaseRanks(){ if(!S.cbaseAt||Date.now()-S.cbaseAt>30*60e3){ S.cbaseAt=Date.now(); fetch('data/cbase/ranks.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.teams){ S.cbaseR=j; if(S.league==='cbase') render(); else if(S.league==='team') renderTeam(); } }).catch(()=>{}); } return S.cbaseR||null; }
+function cbaseTop(){
+  const R=cbaseRanks(); if(!R) return '';
+  const t=Object.entries(R.teams).sort((a,b)=>a[1].rank-b[1].rank).slice(0,25);
+  return `<section class="panel"><h3 style="margin:0 0 4px">⚾ Model power rankings</h3><p class="sub" style="margin:0 0 8px">${R.pre?`Preseason: last year’s final ratings. ${esc(R.pre)}`:'Updated every morning.'} Rating = runs better than an average team.</p>
+    <div class="tbl"><table class="btable"><thead><tr><th>#</th><th>Team</th><th>Rating</th><th>${R.pre?'Last year':'Record'}</th></tr></thead><tbody>${t.map(([id,v])=>`<tr><td>${v.rank}</td><td><button class="linkbtn" type="button" data-team="cbase|${esc(id)}|${esc(v.abbr)}|${esc(v.team)}">${esc(v.team)}</button></td><td>${v.rating>0?'+':''}${v.rating.toFixed(1)}</td><td>${esc(v.rec)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
 /* ---------- Team pages ---------- */
-function teamRanks(lg){ return lg==='nfl'?S.nflRanks:lg==='nba'?S.nbaRanks:lg==='cfb'?S.cfbRanks:lg==='cbb'?S.cbbRanks:null; }
+function teamRanks(lg){ return lg==='nfl'?S.nflRanks:lg==='nba'?S.nbaRanks:lg==='cfb'?S.cfbRanks:lg==='cbb'?S.cbbRanks:lg==='cbase'?cbaseRanks():null; }
 function teamRankRow(lg,T){ const R=teamRanks(lg); if(!R||!R.teams) return null;
   if(lg==='nfl') return R.teams[NFLV[T.abbr]||T.abbr]||null; if(lg==='nba') return R.teams[T.abbr]||null;
   return R.teams[String(T.id)]||Object.values(R.teams).find(v=>v.abbr===T.abbr)||null; }
@@ -2692,9 +2702,9 @@ const ST_FILES=[
   ['NBA ratings','data/nba_ranks.json',30,'nba'],['College BB ratings','data/cbb_ranks.json',30,'cbb'],
   ['NFL defensive splits','data/nfl_dsplits.json',80,'nfl'],['NBA defensive splits','data/nba_dsplits.json',30,'nba'],['College BB defensive splits','data/cbb_dsplits.json',30,'cbb'],
   ['College FB defensive splits','data/cfb_dsplits.json',8*24,'cfb'],['MLB defensive splits','data/mlb_dsplits.json',30,'mlb'],
-  ['UFC model','data/ufc.json',8*24],
+  ['UFC model','data/ufc.json',8*24],['College baseball ratings','data/cbase/ranks.json',30,'cbase'],
 ];
-function stInSeason(lg){ const mo=new Date().getMonth()+1; return ({nfl:mo>=9||mo<=2,cfb:mo>=8||mo===1,nba:mo>=10||mo<=6,cbb:mo>=11||mo<=4,mlb:mo>=3&&mo<=10})[lg]??true; }
+function stInSeason(lg){ const mo=new Date().getMonth()+1; return ({nfl:mo>=9||mo<=2,cfb:mo>=8||mo===1,nba:mo>=10||mo<=6,cbb:mo>=11||mo<=4,mlb:mo>=3&&mo<=10,cbase:mo>=2&&mo<=6})[lg]??true; }
 /* Dec 18 2026: ESPN feed watch (scripts/espn_watch.py via Live Lines) on the Status page */
 function espnWatchRows(){ const W=S.espnW; if(!W) return '';
   const fails=Object.entries(W.failing||{}), age=Date.parse(W.updated);
@@ -2729,9 +2739,9 @@ async function loadStatus(){
 function stAge(t){ if(!t) return 'no timestamp'; const h=(Date.now()-t)/36e5; return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?h.toFixed(h<10?1:0)+' h ago':Math.round(h/24)+' days ago'; }
 function stFileLevel(f){ if(f.lg&&!stInSeason(f.lg)) return 'off'; if(f.err) return f.err==='missing'?'warn':'bad'; if(!f.t) return 'warn'; const h=(Date.now()-f.t)/36e5; return h<=f.maxH?'ok':h<=f.maxH*2?'warn':'bad'; }
 // longest normal gap between runs (hours, Central time) - past it the job is overdue. Off-season jobs and hand-run tools aren't timed.
-const ST_MAXH={'Live Lines & Alerts':1,'Dashboard Data Publish':13,'Dashboard Clock':7,'Streak Board Clock':7,'NBA Model':26,'NHL Model':26,'College Basketball Model':26,
+const ST_MAXH={'Live Lines & Alerts':1,'Dashboard Data Publish':13,'Dashboard Clock':7,'Streak Board Clock':7,'NBA Model':26,'NHL Model':26,'College Basketball Model':26,'College Baseball Model':26,
   'Player Splits':26,'Season Sim & Ratings':26,'Defensive Splits Publish':14,'Kalshi lines':10,'Board export':10,'Track record':26,'Second Opinion + Bowl Watch':26};
-const ST_LG={'NBA Model':'nba','NHL Model':'nhl','College Basketball Model':'cbb'};
+const ST_LG={'NBA Model':'nba','NHL Model':'nhl','College Basketball Model':'cbb','College Baseball Model':'cbase'};
 function stOverdue(r){ const mx=ST_MAXH[r.name]; if(!mx||!r.t||r.manual||(ST_LG[r.name]&&!stInSeason(ST_LG[r.name]))) return false;
   const h=(Date.now()-r.t)/36e5; return r.status==='completed'?h>mx:h>mx+1; }   // a Clock run lasts ~6 h, then hands off
 function stRunLevel(r){ if(r.none||r.manual) return 'ok'; if(stOverdue(r)) return 'warn'; if(r.status!=='completed') return 'ok'; return r.concl==='success'?'ok':r.concl==='cancelled'||r.concl==='skipped'?'warn':'bad'; }
@@ -2816,7 +2826,7 @@ function missData(g,p){
     add('rushing yards',pnum(A.rushingYards),pnum(B.rushingYards),50,false);
     add('3rd-down %',effPct(A.thirdDownEff),effPct(B.thirdDownEff),15,false,pc);
     add('penalty yards',sndNum(A.totalPenaltiesYards),sndNum(B.totalPenaltiesYards),30,true);
-  } else if(lg==='mlb'){
+  } else if(isBB(lg)){
     add('hits',pnum(A.hits),pnum(B.hits),3,false); add('home runs',pnum(A.homeRuns),pnum(B.homeRuns),1,false); add('errors',pnum(A.errors),pnum(B.errors),1,true);
   }
   d.swings.sort((x,y)=>y.w-x.w);
@@ -3534,9 +3544,9 @@ function sbRecordHTML(){
 
 
 /* ---------- Home (Dec 4 2026): today, this week and the big updates across every sport ---------- */
-const HOME_LG=['nfl','cfb','nba','cbb','mlb','nhl','epl','mls'];
-const HOME_NEWS={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',mlb:'baseball/mlb',nhl:'hockey/nhl',epl:'soccer/eng.1',mls:'soccer/usa.1'};
-function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2})[lg]; }
+const HOME_LG=['nfl','cfb','nba','cbb','mlb','cbase','nhl','epl','mls'];
+const HOME_NEWS={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',mlb:'baseball/mlb',cbase:'baseball/college-baseball',nhl:'hockey/nhl',epl:'soccer/eng.1',mls:'soccer/usa.1'};
+function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2,cbase:mo<2||mo>6})[lg]; }
 S.home=S.home||{ev:{},news:{},t:0};
 async function loadHome(force){
   if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<60000){ if(S.league==='home') renderHome(); return; }
@@ -3613,7 +3623,7 @@ function tickerItems(){
   else if(LEAGUES[S.league]) src=S.events.map(g=>({lg:S.league,g}));
   else return [];
   /* Dec 13 2026 (the owner): live games only; with nothing live, the next scheduled games. No finals. */
-  const keep=({lg,g,p})=>!(lg==='cfb'||lg==='cbb')||g.state==='in'||p||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);
+  const keep=({lg,g,p})=>!(lg==='cfb'||lg==='cbb'||lg==='cbase')||g.state==='in'||p||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);
   const live=src.filter(({g})=>g.state==='in').map(x=>Object.assign(x,{p:findPick(x.g,x.lg)}));
   if(live.length) return live.sort((a,b)=>a.g.date-b.g.date).slice(0,40);
   const now=Date.now();
@@ -3789,7 +3799,7 @@ function boMatchup(o){
   const d=S.def&&S.def[o.lg]; if(!d||d.v!==3){ if(!S.defLoading&&!(S.boDefTried||{})[o.lg]){ S.boDefTried=Object.assign(S.boDefTried||{},{[o.lg]:1}); S.defLoading=true;
       defense(o.lg).then(()=>{ S.defLoading=false; boRerender(); }).catch(()=>{ S.defLoading=false; }); } return ''; }
   const me=o.g[o.side], op=o.g[o.side==='home'?'away':'home'], A=d.teams[me.id], B=d.teams[op.id]; if(!A||!B) return '';
-  const u=o.lg==='mlb'?'runs':o.lg==='nhl'?'goals':o.lg==='epl'||o.lg==='mls'?'goals':'pts', f=x=>x==null?'—':(+x).toFixed(1);
+  const u=isBB(o.lg)?'runs':o.lg==='nhl'?'goals':o.lg==='epl'||o.lg==='mls'?'goals':'pts', f=x=>x==null?'—':(+x).toFixed(1);
   const r=(t,k,n)=>t[k]?` <span class="muted">#${t[k]}/${n}</span>`:'';
   const offEdge=A.oRank&&B.rank?(A.oRank/d.nO)-(B.rank/d.n):null, defEdge=B.oRank&&A.rank?(A.rank/d.n)-(B.oRank/d.nO):null;
   const say=[]; if(offEdge!=null&&offEdge<=-.25) say.push(`${esc(me.abbr)} offense has the edge`); if(defEdge!=null&&defEdge<=-.25) say.push(`${esc(me.abbr)} defense has the edge`);
@@ -3819,7 +3829,7 @@ function oppIntro(){
   return `<p class="sub" style="margin:0 0 8px">Today’s moneyline picks (next ${BO_HOURS} h), ranked by expected return at the real price. The chance used starts from the market’s no-vig number and adds only as much of the model’s disagreement as has actually shown up in its graded picks. When the model and Vegas disagree, Vegas has been closer:</p>${t}
     <p class="lc-note" style="margin:6px 0 0">Vegas % is the no-vig chance where a moneyline exists. College hoops games mostly have only a spread, so their Vegas % is converted from the spread; over ${I?I.rows.filter(x=>x.lg==='cbb'&&x.v!=null).length.toLocaleString():'—'} graded college picks it ran about ${(()=>{ const r=I?I.rows.filter(x=>x.lg==='cbb'&&x.v!=null):[]; return r.length?(r.reduce((a,x)=>a+x.v,0)/r.length-100*r.filter(x=>x.ok).length/r.length).toFixed(1):'—'; })()} pts above results.${(()=>{ const r=I?I.rows.filter(x=>x.v!=null):[]; if(!r.length) return ''; const br=f=>r.reduce((a,x)=>a+(f(x)-(x.ok?1:0))**2,0)/r.length;
       return ` Accuracy over all ${r.length.toLocaleString()} graded picks with a Vegas number (Brier score, lower = better): model ${br(x=>x.w/100).toFixed(3)}, Vegas ${br(x=>x.v/100).toFixed(3)}, half-and-half ${br(x=>(x.w+x.v)/200).toFixed(3)}.`; })()}</p>
-    ${(()=>{ const L=(S.evalJson&&S.evalJson.leagues)||{}, NM={nfl:'NFL',cfb:'College FB',nba:'NBA',cbb:'College hoops',nhl:'NHL',ufc:'UFC',mlb:'MLB'};
+    ${(()=>{ const L=(S.evalJson&&S.evalJson.leagues)||{}, NM={nfl:'NFL',cfb:'College FB',nba:'NBA',cbb:'College hoops',nhl:'NHL',ufc:'UFC',mlb:'MLB',cbase:'College baseball'};
       const it=Object.keys(NM).filter(k=>L[k]&&L[k].cal).map(k=>{ const c=L[k].cal; return c.applied?`${NM[k]}: corrected (×${c.b.toFixed(2)})`:c.n>=c.min_n?`${NM[k]}: checked, already accurate`:`${NM[k]}: ${c.n}/${c.min_n}`; });
       return it.length?`<p class="lc-note" style="margin:6px 0 0"><b>Win % self-check</b> (Dec 16): once a model has ${(Object.values(L).find(x=>x.cal)||{cal:{min_n:300}}).cal.min_n} graded picks, its win % is rescaled to match what it actually wins, but only if that beats the raw % on its newest 30% of picks. It never changes who the model picks. ${it.join(' · ')}.</p>`:''; })()}
     <p class="sub" style="margin:8px 0 0">So most days nothing clears the bar here. That’s the honest answer, and it updates by itself as more picks are graded. A rule has to prove it beats the line before it shows in ★ Value picks. Spreads and totals left out (near break-even). Statistical output, not betting advice.</p>`; }
@@ -4282,7 +4292,7 @@ document.addEventListener('click',e=>{
    The owner approved the "blend" mockup: sidebar menu, league tabs across the top, Home = featured game + game tables,
    record & system tucked in the menu. Also: live mode, line-move badges, My teams pinned, search across both sites,
    Multiview "Add games". Classic design is untouched when the flag is off. ===== */
-const NX_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb'];
+const NX_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb','cbase'];
 const NXI={
   arena:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 6v12M18 6v12M12 6v12"/></svg>',
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>',
@@ -4406,8 +4416,8 @@ function nxTodayGames(){
    page and only matters on that one page). State, the sport list and colors stay here because Home and Multiview use
    them too. Everything the Arena needs from the Game Center is handed over in window.__GC. */
 S.ar=S.ar||{sum:{},sel:store.get('arsel')||'',f:store.get('arf')||'all',t:0,open:{},bAt:{}};
-const AR_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb'];
-const AR_KIND={nfl:'fb',cfb:'fb',nba:'bb',cbb:'bb',nhl:'hk',epl:'sc',mls:'sc',mlb:'bs'};
+const AR_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb','cbase'];
+const AR_KIND={nfl:'fb',cfb:'fb',nba:'bb',cbb:'bb',nhl:'hk',epl:'sc',mls:'sc',mlb:'bs',cbase:'bs'};
 const arCol=c=>c&&/^[0-9a-f]{6}$/i.test(c)?'#'+c:'var(--panel2)';
 let AR_JS=null;
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-noodds]'); if(!t) return;
@@ -4564,13 +4574,13 @@ function hmTeams(){
   const rows=F.map(t=>{ const k=t.lg+'|'+t.id, I=H.info[k], sp=hmSpark(t.lg,t), od=hmOdds(t.lg,t)||(I&&esc(I.stand))||'', nm=esc((I&&I.name)||t.name||t.abbr||''), logo=dkLogo(I&&I.logo)||(t.lg==='nfl'?nflLogo(NFLV[t.abbr]||t.abbr):'');
     return `<div class="mt-r"><button class="mt-o" type="button" data-team="${esc(k)}|${esc(t.abbr||'')}|${esc(t.name||'')}">${logo?`<img src="${esc(logo)}" alt="" loading="lazy">`:'<span class="mt-nl"></span>'}<span class="mt-m"><span class="mt-n"><b>${nm}</b>${I&&I.rec?`<em>${esc(I.rec)}</em>`:''}</span>${od?`<span>${od}</span>`:''}<span class="mt-g">${hmNext(t.lg,t,I)}</span></span></button>${ed?`<button class="mt-x" type="button" data-fav="${esc(k)}|${esc(t.abbr||'')}|${esc(t.name||'')}" aria-label="Remove ${nm}">✕</button>`:sp?`<span class="mt-t" title="Your model's power rating since early November">${sp.svg}<span class="mono">${sp.now>0?'+':''}${sp.now.toFixed(1)}</span></span>`:''}</div>`; }).join('');
   let add=''; if(ed){ const L=H.lists[H.addLg]; if(!L) hmList(H.addLg);
-    add=`<div class="mt-add"><select id="mtlg" aria-label="Sport">${['nfl','cfb','nba','cbb','mlb','nhl'].map(l=>`<option value="${l}"${l===H.addLg?' selected':''}>${HLG[l]}</option>`).join('')}</select><select id="mtteam" aria-label="Add a team"><option value="">${L?'Add a team…':'Loading…'}</option>${(L||[]).filter(x=>!S.fav[H.addLg+'|'+x.id]).map(x=>`<option value="${esc(H.addLg+'|'+x.id+'|'+x.abbr+'|'+x.name)}">${esc(x.name)}</option>`).join('')}</select></div>`; }
+    add=`<div class="mt-add"><select id="mtlg" aria-label="Sport">${['nfl','cfb','nba','cbb','mlb','cbase','nhl'].map(l=>`<option value="${l}"${l===H.addLg?' selected':''}>${HLG[l]}</option>`).join('')}</select><select id="mtteam" aria-label="Add a team"><option value="">${L?'Add a team…':'Loading…'}</option>${(L||[]).filter(x=>!S.fav[H.addLg+'|'+x.id]).map(x=>`<option value="${esc(H.addLg+'|'+x.id+'|'+x.abbr+'|'+x.name)}">${esc(x.name)}</option>`).join('')}</select></div>`; }
   return `<section class="nx-card mt" aria-label="My teams"><div class="nx-sh"><h2>My teams</h2><button class="go" type="button" data-mtedit="1">${ed?'Done':'Edit'}</button><span class="s">Rating trend and season odds from your model. Green or red = last 2 weeks.</span></div>${rows||'<p class="nx-mu">Tap Edit to add your teams.</p>'}${add}</section>`;
 }
 function hmList(lg){
   const H=S.hm3; if(H['b_'+lg]) return; H['b_'+lg]=1;
   const put=a=>{ H.lists[lg]=a.sort((x,y)=>x.name.localeCompare(y.name)); if(S.league==='home') renderHome(); };
-  if(lg==='cfb'||lg==='cbb'){ const go=()=>{ const R=teamRanks(lg); if(R&&R.teams) put(Object.entries(R.teams).map(([id,v])=>({id,abbr:v.abbr||'',name:v.team||v.abbr||id}))); else H['b_'+lg]=0; }; setTimeout(go,0); return; }
+  if(lg==='cfb'||lg==='cbb'||lg==='cbase'){ const go=()=>{ const R=teamRanks(lg); if(R&&R.teams) put(Object.entries(R.teams).map(([id,v])=>({id,abbr:v.abbr||'',name:v.team||v.abbr||id}))); else H['b_'+lg]=0; }; setTimeout(go,0); return; }
   getJSON(ESPNV2+LEAGUES[lg].path+'/standings',15000).then(j=>{ const out=[], walk=n=>{ if(!n) return; ((n.standings||{}).entries||[]).forEach(e=>{ const t=e.team||{}; if(t.id) out.push({id:String(t.id),abbr:t.abbreviation||'',name:t.displayName||t.name||''}); }); (n.children||[]).forEach(walk); }; walk(j); if(!out.length) throw new Error('no teams'); put(out); }).catch(()=>{ setTimeout(()=>{ H['b_'+lg]=0; },15000); });
 }
 /* Dec 22 2026 (the owner): playoff brackets on Home, one button per sport. NFL, NBA and MLB come from data/brackets.json (scripts/brackets.py,

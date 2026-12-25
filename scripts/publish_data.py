@@ -291,8 +291,13 @@ def history():
     for r in rows:
         if not all(r.get(k) not in (None, '') for k in ('date', 'away', 'home', 'pick', 'result')):
             raise RuntimeError(f'row {r["key"]} missing date/away/home/pick/result')
-    if old and len(rows) < len(old.get('rows', [])):
-        raise RuntimeError(f'Log has {len(rows)} graded rows, fewer than the {len(old["rows"])} already published')
+    was = [r for r in (old or {}).get('rows', []) if r.get('lg') != 'CBASE']      # college baseball is added below, not from the tracker
+    if len(rows) < len(was):
+        raise RuntimeError(f'Log has {len(rows)} graded rows, fewer than the {len(was)} already published')
+    for f in sorted(glob.glob(os.path.join(DATA, 'cbase', 'results', '*.csv'))):
+        for r in csv.DictReader(open(f, encoding='utf-8')):
+            rows.append({'key': f"CBASE|{r['Game ID']}", 'lg': 'CBASE', 'season': r['Date'][:4], 'date': r['Date'], 'away': r['Away'], 'home': r['Home'], 'pick': r['Pick'], 'win': num(r['Win %']), 'vegas': num(r['Vegas %']),
+                         'bestOld': False, 'best': False, 'final': r['Final'], 'result': r['Result'], 'spreadPick': '', 'ats': '', 'fTotal': num(r['Total']), 'mTotal': None, 'aTotal': num(r['Actual Total']), 'lean': '', 'ou': '', 'clv': None, 'beat': ''})
     fl = ML.follow_history(rows, dict(lgmap, NHL='nhl'))   # Dec 24 2026: games where the pick shown was the Vegas favorite
     if fl:
         log(f'history: {fl} picks graded as the Vegas favorite')
@@ -779,6 +784,12 @@ if nhl and isinstance(nhl.get('games'), list):
     new_picks['leagues']['nhl'] = {k: nhl[k] for k in ('sheet', 'url', 'games')}
 elif existing['leagues'].get('nhl'):
     new_picks['leagues']['nhl'] = existing['leagues']['nhl']
+# College baseball (Dec 24 2026): "College Baseball Model" workflow -> data/cbase/block.json
+cbase = read_json(os.path.join('cbase', 'block.json'))
+if cbase and isinstance(cbase.get('games'), list):
+    new_picks['leagues']['cbase'] = {k: cbase[k] for k in ('sheet', 'url', 'games')}
+elif existing['leagues'].get('cbase'):
+    new_picks['leagues']['cbase'] = existing['leagues']['cbase']
 # Premier League + MLS (Dec 16 2026): built on GitHub by the "Soccer Models" workflow -> data/soccer/<lg>/block.json
 for _lg in ('epl', 'mls'):
     _b = read_json(os.path.join('soccer', _lg, 'block.json'))

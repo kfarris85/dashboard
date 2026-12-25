@@ -16,6 +16,7 @@ on:
       - 'NBA Model'
       - 'NFL Model'
       - 'NHL Model'
+      - 'College Baseball Model'
       - 'Page Test'
       - 'Deploy site'
       - 'PGA Model'
