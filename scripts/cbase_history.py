@@ -23,7 +23,10 @@ def get(url):
 def parse(js):
     out = []
     for e in js.get('events') or []:
-        c = e['competitions'][0]; st = c.get('status') or e.get('status') or {}; T = {x['homeAway']: x for x in c['competitors']}
+        c = (e.get('competitions') or [None])[0]
+        if not c:
+            continue
+        st = c.get('status') or e.get('status') or {}; T = {x['homeAway']: x for x in c.get('competitors') or []}
         if not (st.get('type') or {}).get('completed') or set(T) != {'home', 'away'}:
             continue
         try:
