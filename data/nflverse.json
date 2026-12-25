@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T12:43:35+00:00",
+ "updated": "2026-12-25T12:44:29+00:00",
  "season": 2026,
- "through_week": 15,
+ "through_week": 16,
  "source": "nflverse play-by-play",
  "garbage": "4th-quarter plays at <5% or >95% win chance left out",
  "teams": {
@@ -19,7 +19,7 @@
     "sack": 7.0,
     "to": 2.48,
     "tdDrive": 17.0,
-    "epaRk": 28,
+    "epaRk": 27,
     "passRk": 27,
     "rushRk": 19
    },
@@ -72,7 +72,7 @@
     "tdDrive": 27.6,
     "epaRk": 23,
     "passRk": 25,
-    "rushRk": 19
+    "rushRk": 20
    },
    "net": -0.141,
    "netRk": 28
@@ -286,8 +286,8 @@
     "sack": 8.0,
     "to": 1.75,
     "tdDrive": 20.6,
-    "epaRk": 12,
-    "passRk": 12,
+    "epaRk": 13,
+    "passRk": 13,
     "rushRk": 17
    },
    "net": 0.0,
@@ -439,39 +439,39 @@
   },
   "34": {
    "abbr": "HOU",
-   "gp": 14,
+   "gp": 15,
    "off": {
-    "plays": 826,
-    "epa": 0.019,
-    "sr": 41.8,
-    "pass": 0.09,
-    "rush": -0.118,
+    "plays": 891,
+    "epa": 0.013,
+    "sr": 41.4,
+    "pass": 0.081,
+    "rush": -0.112,
     "expl": 7.9,
-    "d3": 39.2,
-    "sack": 4.6,
-    "to": 1.33,
-    "tdDrive": 23.1,
+    "d3": 38.8,
+    "sack": 4.3,
+    "to": 1.23,
+    "tdDrive": 22.3,
     "epaRk": 16,
-    "passRk": 11,
-    "rushRk": 30
+    "passRk": 14,
+    "rushRk": 29
    },
    "def": {
-    "plays": 795,
-    "epa": 0.007,
-    "sr": 41.4,
-    "pass": 0.02,
-    "rush": -0.011,
-    "expl": 9.6,
-    "d3": 40.5,
-    "sack": 7.3,
-    "to": 1.51,
-    "tdDrive": 20.0,
-    "epaRk": 13,
-    "passRk": 13,
-    "rushRk": 20
+    "plays": 852,
+    "epa": -0.011,
+    "sr": 40.7,
+    "pass": -0.005,
+    "rush": -0.018,
+    "expl": 9.4,
+    "d3": 38.5,
+    "sack": 7.4,
+    "to": 1.41,
+    "tdDrive": 19.0,
+    "epaRk": 12,
+    "passRk": 11,
+    "rushRk": 19
    },
-   "net": 0.012,
-   "netRk": 15
+   "net": 0.024,
+   "netRk": 13
   },
   "11": {
    "abbr": "IND",
@@ -487,7 +487,7 @@
     "sack": 6.6,
     "to": 2.73,
     "tdDrive": 17.8,
-    "epaRk": 29,
+    "epaRk": 28,
     "passRk": 31,
     "rushRk": 7
    },
@@ -596,7 +596,7 @@
     "to": 1.76,
     "tdDrive": 29.1,
     "epaRk": 8,
-    "passRk": 14,
+    "passRk": 13,
     "rushRk": 2
    },
    "def": {
@@ -611,7 +611,7 @@
     "to": 2.45,
     "tdDrive": 17.7,
     "epaRk": 9,
-    "passRk": 11,
+    "passRk": 12,
     "rushRk": 8
    },
    "net": 0.107,
@@ -646,7 +646,7 @@
     "sack": 4.7,
     "to": 2.42,
     "tdDrive": 30.1,
-    "epaRk": 26,
+    "epaRk": 27,
     "passRk": 27,
     "rushRk": 22
    },
@@ -669,7 +669,7 @@
     "tdDrive": 23.7,
     "epaRk": 20,
     "passRk": 16,
-    "rushRk": 29
+    "rushRk": 30
    },
    "def": {
     "plays": 771,
@@ -720,7 +720,7 @@
     "tdDrive": 32.8,
     "epaRk": 29,
     "passRk": 30,
-    "rushRk": 24
+    "rushRk": 25
    },
    "net": -0.216,
    "netRk": 32
@@ -740,7 +740,7 @@
     "to": 2.4,
     "tdDrive": 18.2,
     "epaRk": 26,
-    "passRk": 25,
+    "passRk": 24,
     "rushRk": 21
    },
    "def": {
@@ -759,7 +759,7 @@
     "rushRk": 13
    },
    "net": 0.02,
-   "netRk": 13
+   "netRk": 14
   },
   "17": {
    "abbr": "NE",
@@ -776,7 +776,7 @@
     "to": 3.22,
     "tdDrive": 24.4,
     "epaRk": 14,
-    "passRk": 12,
+    "passRk": 11,
     "rushRk": 24
    },
    "def": {
@@ -848,7 +848,7 @@
     "to": 1.63,
     "tdDrive": 22.5,
     "epaRk": 13,
-    "passRk": 13,
+    "passRk": 12,
     "rushRk": 22
    },
    "def": {
@@ -867,7 +867,7 @@
     "rushRk": 18
    },
    "net": 0.016,
-   "netRk": 14
+   "netRk": 15
   },
   "20": {
    "abbr": "NYJ",
@@ -907,38 +907,38 @@
   },
   "21": {
    "abbr": "PHI",
-   "gp": 14,
+   "gp": 15,
    "off": {
-    "plays": 739,
-    "epa": -0.064,
-    "sr": 37.9,
-    "pass": -0.04,
+    "plays": 796,
+    "epa": -0.077,
+    "sr": 37.4,
+    "pass": -0.061,
     "rush": -0.104,
     "expl": 6.5,
-    "d3": 36.7,
-    "sack": 8.5,
-    "to": 1.76,
-    "tdDrive": 20.4,
-    "epaRk": 27,
-    "passRk": 24,
+    "d3": 35.0,
+    "sack": 8.6,
+    "to": 1.63,
+    "tdDrive": 19.4,
+    "epaRk": 29,
+    "passRk": 25,
     "rushRk": 28
    },
    "def": {
-    "plays": 856,
-    "epa": 0.068,
-    "sr": 44.7,
-    "pass": 0.112,
-    "rush": 0.006,
-    "expl": 9.0,
-    "d3": 41.6,
-    "sack": 6.4,
-    "to": 1.05,
-    "tdDrive": 25.4,
-    "epaRk": 27,
+    "plays": 921,
+    "epa": 0.059,
+    "sr": 44.2,
+    "pass": 0.102,
+    "rush": 0.0,
+    "expl": 8.9,
+    "d3": 41.1,
+    "sack": 6.0,
+    "to": 0.98,
+    "tdDrive": 24.4,
+    "epaRk": 26,
     "passRk": 26,
-    "rushRk": 25
+    "rushRk": 23
    },
-   "net": -0.132,
+   "net": -0.136,
    "netRk": 27
   },
   "23": {
@@ -1116,7 +1116,7 @@
     "tdDrive": 32.3,
     "epaRk": 30,
     "passRk": 28,
-    "rushRk": 23
+    "rushRk": 24
    },
    "net": -0.128,
    "netRk": 26
