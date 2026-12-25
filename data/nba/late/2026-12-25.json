@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-25",
+ "updated": "2026-12-25 17:47",
+ "by": "clock",
+ "notes": [
+  "official report 06:45PM ET"
+ ],
+ "games": {
+  "401909100": {
+   "winner": "MIN",
+   "win": 62.0,
+   "proj": [
+    110,
+    114
+   ],
+   "spread_pick": "OKC +4.5",
+   "why": "MIN team form +0.9; MIN rated higher by past lines +0.7; home court +2.0; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out; Anthony Edwards (MIN) out; Bones Hyland (MIN) out; Jonathan Kuminga (MIN) out; Terrence Shannon Jr. (MIN) out",
+   "was": {
+    "winner": "MIN",
+    "win": 61.0
+   },
+   "moved": 1.0
+  },
+  "401909101": {
+   "winner": "DEN",
+   "win": 59.0,
+   "proj": [
+    119,
+    116
+   ],
+   "spread_pick": "GS +4.5",
+   "why": "DEN lineup +3.4 pts; GS team form +0.1; DEN rated higher by past lines +0.6; home court +2.0; Trevon Brazile (DEN) out; Rui Hachimura (DEN) out; Jimmy Butler III (GS) out; De'Anthony Melton (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Stephen Curry (GS) 50% to play",
+   "was": {
+    "winner": "DEN",
+    "win": 59.0
+   },
+   "moved": 0.0
+  }
+ }
+}
