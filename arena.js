@@ -6,7 +6,7 @@
    ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
 function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
   if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
-const {S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD}=window.__GC;
+const {cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD}=window.__GC;
 /* Dec 13 2026: Arena (the owner approved the mockup). Pick a game and watch it on its own surface, refreshed every 12 s
    while live. Football: ball spot, line to gain, red zone, the drive drawn play by play. Basketball: shot chart on a
    full court (each team on the half it shoots at). Hockey: rink with shots and goals. Soccer: pitch with shots,
@@ -35,12 +35,12 @@ const arX=a=>((10+Math.max(0,Math.min(100,a)))/1.2).toFixed(3)+'%';
 const arKey=x=>x.lg+'|'+x.g.id;
 function arList(lg){
   const now=Date.now(), today=ymd(new Date()), fb=AR_KIND[lg]==='fb';
-  return ((S.home.ev||{})[lg]||[]).filter(g=>g.state==='in'||ymd(g.date)===today||(g.state==='pre'&&g.date-now<(fb?36:20)*36e5)||(g.state==='post'&&now-g.date<20*36e5)).map(g=>({lg,g}));
+  return ((S.home.ev||{})[lg]||[]).filter(g=>cbKeep(lg,g)).filter(g=>g.state==='in'||ymd(g.date)===today||(g.state==='pre'&&g.date-now<(fb?36:20)*36e5)||(g.state==='post'&&now-g.date<20*36e5)).map(g=>({lg,g}));
 }
 function arGames(f){
   f=f||S.ar.f; const r={in:0,pre:1,post:2};
   let xs=[]; for(const lg of AR_LG) if(f==='all'||f===lg) xs=xs.concat(arList(lg));
-  if(!xs.length&&f!=='all'){ xs=((S.home.ev||{})[f]||[]).filter(g=>g.state==='post').sort((a,b)=>b.date-a.date).slice(0,6).map(g=>({lg:f,g})); }
+  if(!xs.length&&f!=='all'){ xs=((S.home.ev||{})[f]||[]).filter(g=>cbKeep(f,g)&&g.state==='post').sort((a,b)=>b.date-a.date).slice(0,6).map(g=>({lg:f,g})); }
   return xs.sort((a,b)=>(r[a.g.state]??3)-(r[b.g.state]??3)||(a.g.state==='post'?b.g.date-a.g.date:a.g.date-b.g.date)||AR_LG.indexOf(a.lg)-AR_LG.indexOf(b.lg));
 }
 function arSel(){
@@ -55,7 +55,7 @@ async function loadArena(force){
     const days=L.nav!=='day'?[null]:d0.getHours()<6?[ymd(y),ymd(d0)]:[ymd(d0)];   // Dec 22 2026: until 6 AM also ask for yesterday (ESPN refuses a date range), so a game still going past midnight stays in the Arena
     return Promise.all(days.map(dt=>{ const q=new URLSearchParams(L.params||{}); if(dt) q.set('dates',dt); return getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>d.events||[],()=>null); })).then(rs=>{ if(!rs[rs.length-1]) return; const seen=new Set(), ev=[];
       for(const e of rs.flatMap(r=>r||[])) if(!seen.has(e.id)){ seen.add(e.id); ev.push(e); }
-      S.home.ev[lg]=ev.map(norm); S.ar.bAt[lg]=Date.now(); }); }));
+      S.home.ev[lg]=d1Only(lg,ev.map(norm)); S.ar.bAt[lg]=Date.now(); }); }));
   arRZ(); const x=arSel(); if(S.league==='arena') renderArena();
   if(x&&x.g.state!=='pre'){ const k=arKey(x), c=S.ar.sum[k];
     if(!c||x.g.state==='in'||Date.now()-c.t>10*60e3){ try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+x.g.id,15000); S.ar.sum[k]=arParse(d,x.lg); S.ar.err=false; }catch(e){ S.ar.err=true; } } }

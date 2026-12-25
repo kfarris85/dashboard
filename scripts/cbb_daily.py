@@ -185,7 +185,22 @@ def scoreboard(d):
     return j, p
 
 
+def d1_only(sbt, pt):
+    """Dec 24 2026: no picks on games against schools outside Division 1 (data/cbb_d1.json; everything stays if it can't be read)."""
+    try:
+        d1 = set(json.load(open(os.path.join(REPO, 'data', 'cbb_d1.json')))['teams'])
+    except Exception:
+        d1 = set()
+    if len(d1) < 300:
+        return
+    ids = lambda e: [str(c['team']['id']) for c in e['competitions'][0]['competitors']]
+    keep = [e for e in sbt.get('events', []) if all(i in d1 for i in ids(e))]
+    log(f"Division 1 only: {len(sbt.get('events', [])) - len(keep)} games dropped"); sbt['events'] = keep; json.dump(sbt, open(pt, 'w'))
+
+
 def model_run(sbt, pt, p1, p2, day=None, upgraded=True):
+    if day is None:      # the night-before test keeps the slate it was registered with
+        d1_only(sbt, pt)
     pre = [e for e in sbt.get('events', []) if ((e.get('status') or {}).get('type') or {}).get('state') == 'pre']
     sc = os.path.join(TMP, 'scripts'); os.makedirs(sc, exist_ok=True)
     files = ls(SCRIPTS)

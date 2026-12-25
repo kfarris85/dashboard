@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/season_sim.json data/cbb_bracket.json data/cfp_bracket.json data/ratings_hist.json data/extras_state.json data/brackets.json 2>/dev/null || true
+          git add data/cbb_d1.json data/season_sim.json data/cbb_bracket.json data/cfp_bracket.json data/ratings_hist.json data/extras_state.json data/brackets.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Season sim & ratings ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

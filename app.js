@@ -132,6 +132,20 @@ function sbBanner(){ try{ for(const [k,f] of SB.fail) if(Date.now()-f.at>18e4) S
     :`Couldn’t reach ESPN just now, usually a weak signal. These scores were saved ${ago} ago. Trying again.`;
   if(el.textContent!==tx) el.textContent=tx; }catch(e){} }
 
+/* ---------- college basketball trim (Dec 24 2026) ----------
+   ESPN's Division 1 feed includes D1 teams playing smaller schools (Bob Jones, Dallas Christian). Those games are dropped everywhere; the
+   D1 list is data/cbb_d1.json (season_sim.py, nightly) and nothing is dropped if it can't be read. On top of that the sport page opens on
+   Top 25 games with an All D1 button, and Home, the Arena, the ticker and Multiview's list show Top 25, My teams and games you've added. */
+let D1=null; const d1Load=fetch('data/cbb_d1.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&Array.isArray(j.teams)&&j.teams.length>300) D1=new Set(j.teams.map(String)); }).catch(()=>{});
+const d1Only=(lg,evs)=>lg==='cbb'&&D1?evs.filter(g=>D1.has(String(g.home.id))&&D1.has(String(g.away.id))):evs;
+const isTop25=g=>(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25)||g.stype===3;   // 3 = the tournament
+const cbKeep=(lg,g)=>lg!=='cbb'||isTop25(g)||isFav(lg,g.home)||isFav(lg,g.away)||(S.mv||[]).some(x=>x.lg===lg&&String(x.id)===g.id);
+const cbScope=()=>store.get('cbscope')==='all'?'all':'top';
+function cbScopeHTML(evs){
+  if(S.league!=='cbb'||!evs.length) return ''; const n=evs.filter(g=>cbKeep('cbb',g)).length, on=cbScope()==='all'||!n;
+  const b=(k,t,p)=>`<button class="fchip" type="button" data-cbs="${k}" aria-pressed="${p}">${t}</button>`;
+  return `<div class="hchips" style="margin:0 0 10px">${b('top',`Top 25 · ${n}`,!on)}${b('all',`All D1 · ${evs.length}`,on)}</div>${!n&&cbScope()==='top'?'<p class="sub" style="margin:0 0 10px">No Top 25 teams play this day, so here’s all of Division 1.</p>':''}`;
+}
 /* ---------- normalize ESPN ---------- */
 // Dec 4 2026: ESPN squeezes some small-school names into vowel-less stubs ("Jarvis Chrstn").
 // When that happens, use the school's full location name if it's short enough to fit the card.
@@ -237,7 +251,8 @@ async function loadBoard(){
   try{
     const d=await getJSON(API+L.path+'/scoreboard?'+q).finally(()=>{ S.busy=false; });
     if(tok!==S.token) return;
-    S.events=(d.events||[]).map(norm).sort((a,b)=>a.date-b.date);
+    if(S.league==='cbb'&&!D1) await d1Load; if(tok!==S.token) return;
+    S.events=d1Only(S.league,(d.events||[]).map(norm)).sort((a,b)=>a.date-b.date);
     S.evTok=tok;   // Dec 19 2026: games for this board are in (until then the page says Loading, not "No games")
     S.events.forEach(liveFix);
     S.weekNum=d.week&&d.week.number!=null?d.week.number:S.weekNum;
@@ -460,6 +475,7 @@ function matchGame(g,q){
   return hay.some(h=>h&&String(h).toLowerCase().includes(q));
 }
 function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g);
+  if(S.league==='cbb'&&!S.q&&(S.filter==='all'||S.filter==='live')&&cbScope()==='top'&&!S.open.has(g.id)&&!cbKeep('cbb',g)&&S.events.some(x=>cbKeep('cbb',x))) return false;
   switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'fav':return isFav(S.league,g.away)||isFav(S.league,g.home);case 'dis':return !!(p&&(p.agrees===false||p.followed));case 'picked':return !!p;default:return true;} }
 /* Dec 14 2026: page history (see NAV_OK above) */
 function navScr(){ if(!S.navScroll){ try{ S.navScroll=JSON.parse(sessionStorage.getItem('mgc_navscroll')||'{}'); }catch(e){ S.navScroll={}; } } return S.navScroll; }
@@ -498,7 +514,7 @@ function render(){
   if(isH){ if(S.league==='home') renderHome(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='lines') renderLines(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='bracket') renderBracket(); else if(S.league==='arena') renderArena(); else if(S.league==='fan') renderFan(); else if(S.league==='war') renderWar(); else renderHistory(); return; }
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
-  document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
+  document.querySelectorAll('.fchip[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
   $('err').innerHTML=S.err?`<div class="err">${esc(S.err)}</div>`:'';
   // summary
   const evs=S.events; const live=evs.filter(g=>g.state==='in').length; const rec={su:[0,0],ats:[0,0],tot:[0,0]}; let picked=0,best=0,bestW=0,bestDone=0;
@@ -522,7 +538,7 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])));
+  patchGames([['cbscope',cbScopeHTML(evs)],['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
@@ -1423,6 +1439,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-l],[data-f],[data-more],[data-hl]'); if(!t) return;
   if(t.dataset.hl){ S.hLg=t.dataset.hl; renderHistory(); return; }
   if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  else if(t.dataset.cbs){ store.set('cbscope',t.dataset.cbs); render(); }
   else if(t.dataset.f){ S.filter=t.dataset.f; render(); }
   else if(t.dataset.more){ const id=t.dataset.more; const closing=S.open.has(id)&&!t.dataset.dtabGo;
     if(closing) S.open.delete(id); else { if(!S.open.has(id)) S.justOpen=id; S.open.add(id); if(t.dataset.dtabGo) S.dtab[id]=t.dataset.dtabGo; }
@@ -3555,7 +3572,7 @@ async function loadHome(force){
   if(!S.dataAt) loadData().then(()=>{ if(S.league==='home') renderHome(); });
   const jobs=[], news=[];   // Dec 12 2026: headlines no longer hold up the scores (they fill in when they land)
   for(const lg of HOME_LG){ if(!inSeason(lg)) continue; const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
-    jobs.push(getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>{ S.home.ev[lg]=(d.events||[]).map(norm); if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }).catch(()=>{}));
+    jobs.push(getJSON(API+L.path+'/scoreboard?'+q,15000).then(async d=>{ if(lg==='cbb'&&!D1) await d1Load; S.home.ev[lg]=d1Only(lg,(d.events||[]).map(norm)); if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }).catch(()=>{}));
     if(HOME_NEWS[lg]) news.push(getJSON(API+HOME_NEWS[lg]+'/news?limit=6',12000).then(d=>{ S.home.news[lg]=(d.articles||[]).filter(a=>a.headline&&a.links&&a.links.web&&!/^(preview|recap)$/i.test(a.type||'')).slice(0,6); /* skip auto-written game previews/recaps */ }).catch(()=>{})); }
   if(news.length) Promise.all(news).then(()=>{ if(tok===S.token&&S.league==='home'&&S.home.t) renderHome(); });
   await Promise.all(jobs); S.homeFlight=false; S.home.t=Date.now(); S.last=new Date();
@@ -3564,7 +3581,7 @@ async function loadHome(force){
   clearTimeout(S.homeTimer); const live=Object.values(S.home.ev).some(a=>a.some(g=>g.state==='in'));
   S.homeTimer=setTimeout(()=>{ if(S.league==='home'&&!document.hidden) loadHome(true); },live?45000:300000);
 }
-function homeGames(){ const out=[]; for(const lg of HOME_LG) for(const g of (S.home.ev[lg]||[])) out.push({lg,g,p:findPick(g,lg)}); return out; }
+function homeGames(all){ const out=[]; for(const lg of HOME_LG) for(const g of (S.home.ev[lg]||[])) if(all||cbKeep(lg,g)) out.push({lg,g,p:findPick(g,lg)}); return out; }
 function homeRow(x){
   const {lg,g,p}=x; const t=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.state==='in'?(g.detail||'Live'):'Final';
   const day=g.state==='pre'&&ymd(g.date)!==ymd(new Date())?g.date.toLocaleDateString([], {weekday:'short'})+' ':'';
@@ -3623,6 +3640,7 @@ function tickerItems(){
   if(S.league==='home'||S.league==='arena') src=HOME_LG.flatMap(lg=>(S.home.ev[lg]||[]).map(g=>({lg,g})));
   else if(LEAGUES[S.league]) src=S.events.map(g=>({lg:S.league,g}));
   else return [];
+  src=src.filter(({lg,g})=>cbKeep(lg,g));
   /* Dec 13 2026 (the owner): live games only; with nothing live, the next scheduled games. No finals. */
   const keep=({lg,g,p})=>!(lg==='cfb'||lg==='cbb'||lg==='cbase')||g.state==='in'||p||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);
   const live=src.filter(({g})=>g.state==='in').map(x=>Object.assign(x,{p:findPick(x.g,x.lg)}));
@@ -4316,7 +4334,7 @@ function nxLastLg(){ const l=store.get('nxlast'); return LEAGUES[l]&&inSeason(l)
 function nxMenuHTML(){
   const it=(l,ic,label,sub,extra)=>`<button class="tab" role="tab" type="button" data-l="${l}" aria-selected="${S.league===l}">${ic}<span class="ml">${label}</span>${extra||''}${sub?`<span class="ms">${sub}</span>`:''}</button>`;
   const tag=t=>`<span class="nx-tag">${t}</span>`, ic=k=>`<span class="nx-ic">${NXI[k]}</span>`, blank='<span class="nx-ic"></span>';
-  const mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);
+  const mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in'&&cbKeep(l,g)).length,0);
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season')).join('');
   const sbh=document.documentElement.classList.contains('sbh');
   return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
@@ -4350,7 +4368,7 @@ function nxChrome(){
   const h=b('home','Home')+NX_LG.filter(inSeason).map(k=>b(k,esc(LEAGUES[k].label))).join('')+b('ufc','UFC')+b('pga','PGA');
   if(strip.__h!==h){ strip.innerHTML=h; strip.__h=h; }
   let bb=$('nxbb'); if(!bb){ bb=document.createElement('nav'); bb.id='nxbb'; bb.className='nxbb'; bb.setAttribute('aria-label','Main'); document.body.appendChild(bb); }
-  const last=nxLastLg(), mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);   // Dec 13: Arena in the phone bar
+  const last=nxLastLg(), mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in'&&cbKeep(l,g)).length,0);   // Dec 13: Arena in the phone bar
   const bh=`<button type="button" data-l="home" aria-current="${S.league==='home'}">${NXI.home}Home</button>`
     +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (the owner): always "Sports" with a trophy */
     +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
@@ -4446,7 +4464,7 @@ function loadFan(force){ return fanLoad().then(()=>window.__GC_FAN.loadFan(force
 function arenaLoad(){
   if(window.__GC_AR) return Promise.resolve();
   if(!AR_JS) AR_JS=new Promise((res,rej)=>{
-    window.__GC={S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD};
+    window.__GC={cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD};
     const s=document.createElement('script'); s.src='arena.js?v='+encodeURIComponent(BUILD);
     s.onload=()=>window.__GC_AR?res():rej(new Error('arena.js loaded without the Arena'));
     s.onerror=()=>rej(new Error('arena.js could not load')); document.head.appendChild(s);
@@ -4899,7 +4917,7 @@ renderMV=function(){
 function nxFind(q){
   if(!q||q.length<3) return '';
   if(!S.sbTop.data) loadStreakTop();
-  const games=homeGames().filter(x=>x.lg!==S.league&&matchGame(x.g,q)).slice(0,6);
+  const games=homeGames(true).filter(x=>x.lg!==S.league&&matchGame(x.g,q)).slice(0,6);
   const d=S.sbTop.data, props=d?Object.entries(d.games).flatMap(([k,rs])=>rs.map(r=>({k,r}))).filter(({r})=>(r.name+' '+r.team).toLowerCase().includes(q)).slice(0,6):[];
   let h='';
   if(games.length) h+=`<div class="nx-x"><h3>Games in other sports</h3>${games.map(({lg,g})=>`<button class="nx-xr" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><b>${esc(HLG[lg])}</b> ${esc(g.away.short||g.away.abbr)} at ${esc(g.home.short||g.home.abbr)}<span class="s">${g.state==='in'?'Live':g.state==='post'?'Final':esc(nxDay(g.date)+nxTime(g.date))}</span></button>`).join('')}</div>`;

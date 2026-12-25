@@ -235,6 +235,8 @@ def sim_cbb():
         x = x.sort_values(["title", "projW"], ascending=False)
         confs.append(dict(conf=cname, teams=x.to_dict("records")))
     confs.sort(key=lambda c: -max(t["rating"] for t in c["teams"]))
+    d1 = sorted({t["id"] for t in out})      # Dec 24 2026: every team with a conference schedule = Division 1; the site and the picks drop other games
+    if len(d1) > 300: jsave(os.path.join(D, "cbb_d1.json"), dict(updated=NOW.isoformat(timespec="seconds"), teams=d1))
     return dict(season=f"{y-1}-{str(y)[2:]}", conferences=confs,
                 note="Conference regular-season title odds (any share of first place; outright shown separately). Ratings = your model's net rating; home court 3.6; game SD 10.7.")
 

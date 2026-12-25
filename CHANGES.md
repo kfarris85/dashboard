@@ -1,3 +1,11 @@
+# College basketball: Division 1 only, Top 25 first (Dec 24, 2026)
+
+- Games against schools outside Division 1 are gone from the sport page, Home, Arena, ticker, search and Multiview's list. The list of 365 D1 teams is data/cbb_d1.json, rebuilt nightly by season_sim.py from the conference schedules. If it can't be read, nothing is dropped.
+- The sport page opens on **Top 25** games (either team ranked, plus My teams and Multiview games) with an **All D1** button; the choice is remembered. Value picks, Best picks, My teams and search still look through all of D1. A day with no ranked teams shows all of D1.
+- Home, Arena, the ticker and Multiview's list show Top 25 only. Worth a bet and the record still use every D1 pick.
+- cbb_daily.py makes no new picks on non-D1 games. Already graded ones stay in the record. The night-before test (locked Dec 12) keeps its original slate. Team ranks count D1 only.
+- BUILD 2026-12-24-d11.
+
 # College baseball (Dec 24, 2026)
 
 - New sport `cbase` (NCAA Division I baseball): scores, inning lines, box scores, team pages, Home, Arena, Multiview, Track record. ESPN path baseball/college-baseball. Off-season July to January; the season opens Feb 19, 2027. Until then the tab shows last year's final power rankings.

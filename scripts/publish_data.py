@@ -586,6 +586,13 @@ def cbb():
             raise RuntimeError(f'cbb game missing a field: {g.get("id")}')
     if len(ranks.get('teams', {})) < 300:
         raise RuntimeError(f'cbb_ranks has only {len(ranks.get("teams", {}))} teams')
+    d1 = set((read_json('cbb_d1.json') or {}).get('teams') or [])
+    if len(d1) > 300:      # Dec 24 2026: ranks count Division 1 only
+        T = {k: v for k, v in ranks['teams'].items() if k in d1}
+        for f in ('rank', 'offRank', 'defRank'):
+            for i, v in enumerate(sorted((v for v in T.values() if v.get(f) is not None), key=lambda v: v[f])):
+                v[f] = i + 1
+        ranks['teams'] = T; ranks['n'] = len(T)
     picks['cbb'] = block
     emit('cbb_ranks.json', ranks, lambda o, n: o.get('teams') == n.get('teams'))
 
