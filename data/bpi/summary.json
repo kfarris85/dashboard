@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-24T16:33:14-06:00",
+ "updated": "2026-12-24T18:33:29-06:00",
  "how": "ESPN pregame win % (BPI/FPI) captured before each game. Best picks: agree = ESPN has the same favorite (graded straight up). Value picks: agree = ESPN gives the value side a better chance than the market (graded against the spread, 52.4% breaks even).",
  "logged": 641,
  "best": {
   "agree": {
-   "w": 261,
-   "l": 31,
-   "pct": 89.4
+   "w": 275,
+   "l": 32,
+   "pct": 89.6
   },
   "disagree": {
    "w": 0,
@@ -29,9 +29,9 @@
  "by_lg": {
   "cbb": {
    "agree": {
-    "w": 239,
+    "w": 245,
     "l": 23,
-    "pct": 91.2
+    "pct": 91.4
    },
    "disagree": {
     "w": 0,
@@ -41,7 +41,7 @@
   },
   "cfb": {
    "agree": {
-    "w": 2,
+    "w": 5,
     "l": 0,
     "pct": 100.0
    },
@@ -53,9 +53,9 @@
   },
   "nba": {
    "agree": {
-    "w": 20,
-    "l": 8,
-    "pct": 71.4
+    "w": 25,
+    "l": 9,
+    "pct": 73.5
    },
    "disagree": {
     "w": 0,
@@ -67,175 +67,175 @@
  "blend": {
   "how": "Win chance for the pick from the market, the model, ESPN (BPI/FPI), and 50/50 mixes. Log loss: lower is better. Read it once a league has 300+ games; a mix that keeps beating \"model\" is a candidate for the monthly review.",
   "all": {
-   "n": 471,
+   "n": 509,
    "market": {
-    "logloss": 0.4354,
-    "brier": 0.1454
+    "logloss": 0.4415,
+    "brier": 0.1475
    },
    "model": {
-    "logloss": 0.4532,
-    "brier": 0.1517
+    "logloss": 0.4584,
+    "brier": 0.1536
    },
    "espn": {
-    "logloss": 0.454,
-    "brier": 0.1519
+    "logloss": 0.4608,
+    "brier": 0.1545
    },
    "model+espn": {
-    "logloss": 0.452,
-    "brier": 0.1512
+    "logloss": 0.458,
+    "brier": 0.1534
    },
    "market+espn": {
-    "logloss": 0.4417,
-    "brier": 0.1476
+    "logloss": 0.4482,
+    "brier": 0.1499
    },
    "best": "market"
   },
   "by_lg": {
    "cbb": {
-    "n": 400,
+    "n": 409,
     "market": {
-     "logloss": 0.4055,
-     "brier": 0.1343
+     "logloss": 0.4035,
+     "brier": 0.1333
     },
     "model": {
-     "logloss": 0.4273,
-     "brier": 0.1419
+     "logloss": 0.4244,
+     "brier": 0.1407
     },
     "espn": {
-     "logloss": 0.4253,
-     "brier": 0.141
+     "logloss": 0.4231,
+     "brier": 0.14
     },
     "model+espn": {
-     "logloss": 0.4249,
-     "brier": 0.1409
+     "logloss": 0.4224,
+     "brier": 0.1398
     },
     "market+espn": {
-     "logloss": 0.4124,
-     "brier": 0.1366
+     "logloss": 0.4103,
+     "brier": 0.1356
     },
     "best": "market"
    },
    "cfb": {
-    "n": 3,
+    "n": 17,
     "market": {
-     "logloss": 0.3343,
-     "brier": 0.0823
+     "logloss": 0.4944,
+     "brier": 0.159
     },
     "model": {
-     "logloss": 0.3397,
-     "brier": 0.0849
+     "logloss": 0.507,
+     "brier": 0.1688
     },
     "espn": {
-     "logloss": 0.3033,
-     "brier": 0.069
+     "logloss": 0.5321,
+     "brier": 0.1774
     },
     "model+espn": {
-     "logloss": 0.3205,
-     "brier": 0.076
+     "logloss": 0.5177,
+     "brier": 0.172
     },
     "market+espn": {
-     "logloss": 0.3184,
-     "brier": 0.0753
+     "logloss": 0.5087,
+     "brier": 0.1658
     },
-    "best": "espn"
+    "best": "market"
    },
    "nba": {
-    "n": 68,
+    "n": 83,
     "market": {
-     "logloss": 0.6156,
-     "brier": 0.2133
+     "logloss": 0.6181,
+     "brier": 0.215
     },
     "model": {
-     "logloss": 0.6108,
-     "brier": 0.212
+     "logloss": 0.6159,
+     "brier": 0.2144
     },
     "espn": {
-     "logloss": 0.6297,
-     "brier": 0.2199
+     "logloss": 0.6318,
+     "brier": 0.2213
     },
     "model+espn": {
-     "logloss": 0.6172,
-     "brier": 0.2148
+     "logloss": 0.6212,
+     "brier": 0.2168
     },
     "market+espn": {
-     "logloss": 0.62,
-     "brier": 0.2155
+     "logloss": 0.6225,
+     "brier": 0.2171
     },
     "best": "model"
    }
   },
   "rating": {
    "cbb": {
-    "n": 368,
+    "n": 377,
     "market": {
-     "logloss": 0.4028,
-     "brier": 0.1329
+     "logloss": 0.4006,
+     "brier": 0.1319
     },
     "model": {
-     "logloss": 0.4275,
-     "brier": 0.1419
+     "logloss": 0.4245,
+     "brier": 0.1405
     },
     "espn": {
-     "logloss": 0.4258,
-     "brier": 0.1411
+     "logloss": 0.4235,
+     "brier": 0.1401
     },
     "model+espn": {
-     "logloss": 0.4254,
-     "brier": 0.141
+     "logloss": 0.4227,
+     "brier": 0.1398
     },
     "market+espn": {
-     "logloss": 0.4112,
-     "brier": 0.136
+     "logloss": 0.409,
+     "brier": 0.1349
     },
     "rating": {
-     "logloss": 0.4333,
-     "brier": 0.1427
+     "logloss": 0.4317,
+     "brier": 0.1419
     },
     "model+rating": {
-     "logloss": 0.4279,
-     "brier": 0.1414
+     "logloss": 0.4256,
+     "brier": 0.1403
     },
     "model+espn+rating": {
-     "logloss": 0.4254,
-     "brier": 0.1406
+     "logloss": 0.4231,
+     "brier": 0.1395
     },
     "best": "market"
    },
    "cfb": {
-    "n": 3,
+    "n": 17,
     "market": {
-     "logloss": 0.3343,
-     "brier": 0.0823
+     "logloss": 0.4944,
+     "brier": 0.159
     },
     "model": {
-     "logloss": 0.3397,
-     "brier": 0.0849
+     "logloss": 0.507,
+     "brier": 0.1688
     },
     "espn": {
-     "logloss": 0.3033,
-     "brier": 0.069
+     "logloss": 0.5321,
+     "brier": 0.1774
     },
     "model+espn": {
-     "logloss": 0.3205,
-     "brier": 0.076
+     "logloss": 0.5177,
+     "brier": 0.172
     },
     "market+espn": {
-     "logloss": 0.3184,
-     "brier": 0.0753
+     "logloss": 0.5087,
+     "brier": 0.1658
     },
     "rating": {
-     "logloss": 0.3094,
-     "brier": 0.0709
+     "logloss": 0.6025,
+     "brier": 0.2071
     },
     "model+rating": {
-     "logloss": 0.3234,
-     "brier": 0.0768
+     "logloss": 0.5469,
+     "brier": 0.1854
     },
     "model+espn+rating": {
-     "logloss": 0.3164,
-     "brier": 0.0738
+     "logloss": 0.5409,
+     "brier": 0.182
     },
-    "best": "espn"
+    "best": "market"
    }
   }
  }
