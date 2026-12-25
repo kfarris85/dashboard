@@ -4,7 +4,7 @@
 - The sport page opens on **Top 25** games (either team ranked, plus My teams and Multiview games) with an **All D1** button; the choice is remembered. Value picks, Best picks, My teams and search still look through all of D1. A day with no ranked teams shows all of D1.
 - Home, Arena, the ticker and Multiview's list show Top 25 only. Worth a bet and the record still use every D1 pick.
 - cbb_daily.py makes no new picks on non-D1 games. Already graded ones stay in the record. The night-before test (locked Dec 12) keeps its original slate. Team ranks count D1 only.
-- BUILD 2026-12-24-d11.
+- BUILD 2026-12-24-d12.
 
 # College baseball (Dec 24, 2026)
 

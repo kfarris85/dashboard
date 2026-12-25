@@ -144,7 +144,7 @@ const cbScope=()=>store.get('cbscope')==='all'?'all':'top';
 function cbScopeHTML(evs){
   if(S.league!=='cbb'||!evs.length) return ''; const n=evs.filter(g=>cbKeep('cbb',g)).length, on=cbScope()==='all'||!n;
   const b=(k,t,p)=>`<button class="fchip" type="button" data-cbs="${k}" aria-pressed="${p}">${t}</button>`;
-  return `<div class="hchips" style="margin:0 0 10px">${b('top',`Top 25 · ${n}`,!on)}${b('all',`All D1 · ${evs.length}`,on)}</div>${!n&&cbScope()==='top'?'<p class="sub" style="margin:0 0 10px">No Top 25 teams play this day, so here’s all of Division 1.</p>':''}`;
+  return `<div class="hchips" style="margin:0 0 10px;display:flex;gap:8px">${b('top',`Top 25 · ${n}`,!on)}${b('all',`All D1 · ${evs.length}`,on)}</div>${!n&&cbScope()==='top'?'<p class="sub" style="margin:0 0 10px">No Top 25 teams play this day, so here’s all of Division 1.</p>':''}`;
 }
 /* ---------- normalize ESPN ---------- */
 // Dec 4 2026: ESPN squeezes some small-school names into vowel-less stubs ("Jarvis Chrstn").
@@ -2427,7 +2427,7 @@ function renderOdds(){
 function myBk(){ try{ return JSON.parse(store.get('bkMine')||'{}')||{}; }catch(e){ return {}; } }
 function renderBracket(){
   const box=$('hist'), B=S.bk; const which=S.bkWhich||(S.cfp?'cfp':'ncaa');
-  const tog=`<div class="hchips" style="margin:0 0 10px"><button class="fchip" type="button" data-bkw="cfp" aria-pressed="${which==='cfp'}">\u{1F3C8} College Football Playoff</button><button class="fchip" type="button" data-bkw="ncaa" aria-pressed="${which==='ncaa'}">\u{1F3C0} March (NCAA)</button></div>`;
+  const tog=`<div class="hchips" style="margin:0 0 10px;display:flex;gap:8px"><button class="fchip" type="button" data-bkw="cfp" aria-pressed="${which==='cfp'}">\u{1F3C8} College Football Playoff</button><button class="fchip" type="button" data-bkw="ncaa" aria-pressed="${which==='ncaa'}">\u{1F3C0} March (NCAA)</button></div>`;
   if(which==='cfp'){ renderCFP(tog); return; }
   setTimeout(()=>{ const h=box.querySelector('.panel'); if(h&&!h.querySelector('[data-bkw]')) h.insertAdjacentHTML('afterbegin',tog); },0);
   if(!B||!B.teams){ box.innerHTML='<div class="panel"><p class="muted" style="margin:0">The bracket appears after the nightly "Season Sim & Ratings" run.</p></div>'; return; }
