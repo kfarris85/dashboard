@@ -1,4 +1,4 @@
-"""Ideas being tested, no stars (Dec 23 2026, Kyle). Workflow "Watch List", 9:10 AM and 4:10 PM CT. Statistical test, not betting advice.
+"""Ideas being tested, no stars (Dec 23 2026, the owner). Workflow "Watch List", 9:10 AM and 4:10 PM CT. Statistical test, not betting advice.
 
     python3 scripts/watch.py <repo> [--backfill YYYY-MM-DD YYYY-MM-DD]
 
@@ -11,7 +11,7 @@
                2021-26 backtest: 1026-952 (51.9%) against opening lines, 1165-1194 (49.4%) against closing ones. Four CFBD calls a day, morning run.
                data/watch/cfb_qb.json {"<team id>": "<passer's athlete id>"} overrides the assumed starter (last game's main passer).
 data/watch/summary.json feeds the "Being tested" panel. A rule passes only with 150+ graded picks and 95% confidence
-(market_layer.clears_bar) on games logged since START; it still gets no star without Kyle's OK.
+(market_layer.clears_bar) on games logged since START; it still gets no star without the owner's OK.
 """
 import csv, glob, json, math, os, re, sys, time, traceback, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo

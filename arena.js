@@ -2,12 +2,12 @@
    opens; gets the Game Center's shared state and helpers from window.__GC and hands back renderArena/loadArena. */
 (function(){
 'use strict';
-/* Dec 15 2026 (Kyle): ESPN writes the yard line with a short code that can differ from the team abbreviation
+/* Dec 15 2026 (the owner): ESPN writes the yard line with a short code that can differ from the team abbreviation
    ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
 function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
   if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
 const {S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD}=window.__GC;
-/* Dec 13 2026: Arena (Kyle approved the mockup). Pick a game and watch it on its own surface, refreshed every 12 s
+/* Dec 13 2026: Arena (the owner approved the mockup). Pick a game and watch it on its own surface, refreshed every 12 s
    while live. Football: ball spot, line to gain, red zone, the drive drawn play by play. Basketball: shot chart on a
    full court (each team on the half it shoots at). Hockey: rink with shots and goals. Soccer: pitch with shots,
    goals and corners. Baseball: spray chart on the diamond, runners and count, and the current at-bat's pitches in the
@@ -119,11 +119,11 @@ function arFieldHTML(x,sm){
   if(si.possession&&(pm||/^50$/.test(String(si.possessionText||'').trim()))){
     poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&fbOwnSide(pm[1],pt,pt===A?H:A);
     ball=abs(pm?(own?100-n2:n2):50,poss);
-    if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (Kyle): & Goal = line to gain on the goal line
+    if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (the owner): & Goal = line to gain on the goal line
   } else if(plays.length){ const lp=plays[plays.length-1], k=arKind(lp);
     if(lp.e){ poss=lp.e.team; ball=k==='td'?(dirOf(lp.s?lp.s.team:poss)>0?100:0):abs(lp.e.ytez,lp.e.team);
       if(lp.e.down>0&&lp.e.dist!=null&&k!=='td'&&g.state==='in') fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
-  // Dec 15 2026 (Kyle): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
+  // Dec 15 2026 (the owner): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
   // down and distance after the drive's last real play, so the yellow line stays on the field.
   if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ if(/timeout|end of|official/i.test(plays[i].ty||'')) continue; const e=plays[i].e; if(!e||!(e.down>0)||e.dist==null) continue;   // timeouts carry no real down: skip them
     if(String(e.team)===poss) fd=/goal/i.test(e.sdd||e.dd||'')?(dirOf(poss)>0?100:0):abs(e.ytez,e.team)+dirOf(poss)*(+e.dist);
@@ -142,7 +142,7 @@ const arPreOv=x=>x.g.state==='pre'?`<div class="ar-pre"><b>${AR_START[AR_KIND[x.
 const arDot=(cx,cy,r,col,filled,extra,title)=>`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" style="fill:${filled?col:'none'};stroke:${filled?'#fff':col}" stroke-width="${filled?r*0.28:r*0.35}" ${extra||''}>${title?`<title>${esc(title)}</title>`:''}</circle>`;
 const arTeamLeg=(g,ac,extra)=>`<div class="ar-leg"><span><i class="c" style="background:${ac.a}"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:${ac.h}"></i>${esc(g.home.abbr||'')}</span><span><i class="c f"></i>${extra&&extra[0]||'Made'}</span><span><i class="c o"></i>${extra&&extra[1]||'Missed'}</span>${extra&&extra[2]?`<span class="mu">${extra[2]}</span>`:''}</div>`;
 /* ---------- basketball ---------- */
-/* Dec 16 2026 (Kyle): the court got a real look. Hardwood floor, painted keys and center circle in the home team's
+/* Dec 16 2026 (the owner): the court got a real look. Hardwood floor, painted keys and center circle in the home team's
    color, a team-colored apron with the shooting directions, made shots as filled discs and misses as an X in team
    colors, and a Hot zones view: paint, mid-range and 3s per team, shaded against the league's usual FG%. */
 const arFT=p=>/free ?throw/i.test(p.ty)||/free throw/i.test(p.txt)||p.pa===1;   // college tags every free throw 'MadeFreeThrow', made or not
@@ -197,7 +197,7 @@ function arBBStats(g,sm,college){
   return `<section class="nx-card ar-st"><div class="ar-h"><span>Shooting (from the play by play)</span>${run?`<em class="hot">${esc(run.t)} ${run.pts}-0 run</em>`:''}</div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Field goals',a.fg,h.fg)}${row('FG %',a.fgp,h.fgp)}${row('In the paint',a.pt,h.pt)}${row('Mid-range',a.md,h.md)}${row('3-pointers',a.t3,h.t3)}${row('Free throws',a.ft,h.ft)}</tbody></table></section>`;
 }
 /* ---------- hockey ---------- */
-/* Dec 16 2026 (Kyle): the rink got the basketball treatment. Boards in the home team's color, nets and painted creases,
+/* Dec 16 2026 (the owner): the rink got the basketball treatment. Boards in the home team's color, nets and painted creases,
    the home logo in center ice, shots in team colors (on goal = disc, missed = X, blocked = small faded ring, goal = star),
    and a Danger zones view: each team's attempts and goals from the slot ("home plate": goal posts, faceoff dots, top of
    the circles), the perimeter and the point. NHL coordinates are feet from center ice, goal lines at x = +-89. */
@@ -253,7 +253,7 @@ function arHKStats(g,sm){
   return `<section class="nx-card ar-st"><div class="ar-h"><span>Shots (from the play by play)</span>${lg&&lg.str&&!/even/i.test(lg.str)?`<em>last goal: ${esc(lg.str)}</em>`:''}</div><table><thead><tr><th></th><th>${esc(g.away.abbr||'')}</th><th>${esc(g.home.abbr||'')}</th></tr></thead><tbody>${row('Shots on goal',sog(aid),sog(hid))}${row('Shot attempts',att(aid),att(hid))}${row('From the slot',slot(aid),slot(hid))}${row('Hits',c(aid,/^hit/i),c(hid,/^hit/i))}${row('Penalties',pim(aid),pim(hid))}</tbody></table></section>`;
 }
 /* ---------- soccer ---------- */
-/* Dec 16 2026 (Kyle): nets behind the goal lines, a home-colored border, the home crest in the center circle. Shot
+/* Dec 16 2026 (the owner): nets behind the goal lines, a home-colored border, the home crest in the center circle. Shot
    markers are sized by where they came from (6-yard box biggest, then the penalty box, then outside), corners are off
    by default (Corners switch), and every shot on target gets a faint line to the spot ESPN says it reached. ESPN
    gives only the side-to-side spot in the goal, not the height, so there is no goal-mouth view. */
@@ -399,7 +399,7 @@ function arChip(x,on){
   const sc=t=>g.state==='pre'?'':esc(t.score);
   return `<button type="button" class="ar-chip${on?' on':''}" data-arsel="${x.lg}|${g.id}" aria-pressed="${on}"><span class="ar-ct"><span>${esc(HLG[x.lg]||x.lg.toUpperCase())}</span>${st}</span><span class="ar-cs"><span>${esc(g.away.abbr||'')}</span><b class="mono">${sc(g.away)}</b></span><span class="ar-cs"><span>${esc(g.home.abbr||'')}</span><b class="mono">${sc(g.home)}</b></span>${mini}${sub?`<span class="ar-cd">${esc(sub)}</span>`:''}</button>`;
 }
-/* Dec 13 2026: Arena styled after ESPN's Gamecast (Kyle's reference): big scoreboard header with logos, records,
+/* Dec 13 2026: Arena styled after ESPN's Gamecast (the owner's reference): big scoreboard header with logos, records,
    timeouts and the line score; a "Current drive" card with the field in perspective (team-name end zones, goal posts,
    yard numbers underneath, a message on the field), the last play with ESPN's win %; Play-by-play with Scoring plays /
    All plays; Game leaders (no headshots: a team-colored jersey number instead). */
@@ -420,7 +420,7 @@ function arLS(g,lg){
 }
 const arLogo=(t,cls)=>t.logo?`<img class="${cls||'ar-lg'}" src="${esc(t.logo)}" alt="" loading="lazy">`:`<span class="${cls||'ar-lg'} ar-lgf" style="background:${arCol(t.color)}">${esc((t.abbr||'').slice(0,3))}</span>`;
 function arStatusTxt(g){ return g.state==='in'?(/half/i.test(g.detail||'')?'Halftime':liveClock(g)):g.state==='post'?(g.detail||'Final'):nxDay(g.date)+nxTime(g.date); }
-/* Timeouts left, {a,h,of}. Dec 22 2026 (Kyle: "not accurate on time outs remaining in CFB"): ESPN's college feed never gives them back at
+/* Timeouts left, {a,h,of}. Dec 22 2026 (the owner: "not accurate on time outs remaining in CFB"): ESPN's college feed never gives them back at
    halftime (it said 0 and 0 in the 4th of ASU-WASH when ASU had 1 and WASH had 2), so college counts them from the plays: 3 a half; 1 in
    each of the first two overtimes, then 1 for the rest of the game. A "timeout" at exactly 2:00 of the 2nd or 4th is the automatic
    two-minute stoppage, which ESPN logs under the offense, so it isn't charged. The NFL still uses ESPN's own number. */
@@ -470,11 +470,11 @@ function arFieldCard(x,sm){
   if(si.possession&&(pm||/^50$/.test(String(si.possessionText||'').trim()))){
     poss=String(si.possession); const pt=poss===aid?A:H; const n2=pm?+pm[2]:50, own=pm&&fbOwnSide(pm[1],pt,pt===A?H:A);
     ball=abs(pm?(own?100-n2:n2):50,poss);
-    if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (Kyle): & Goal = line to gain on the goal line
+    if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (the owner): & Goal = line to gain on the goal line
   } else if(plays.length&&g.state==='in'){ let lp=null; for(let i=plays.length-1;i>=0&&!lp;i--) if(plays[i].e&&!/timeout|end of|end period|two-minute|official|coin toss/i.test(plays[i].ty||'')) lp=plays[i];   // Dec 22 2026: a timeout's spot is bogus (ESPN gave GASO's own 8 as TOL 8): place the ball from the last real play
     const k=lp&&arKind(lp);
     if(lp&&k!=='td'){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null) fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
-  // Dec 15 2026 (Kyle): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
+  // Dec 15 2026 (the owner): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
   // down and distance after the drive's last real play, so the yellow line stays on the field.
   if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ if(/timeout|end of|official/i.test(plays[i].ty||'')) continue; const e=plays[i].e; if(!e||!(e.down>0)||e.dist==null) continue;   // timeouts carry no real down: skip them
     if(String(e.team)===poss) fd=/goal/i.test(e.sdd||e.dd||'')?(dirOf(poss)>0?100:0):abs(e.ytez,e.team)+dirOf(poss)*(+e.dist);
@@ -591,7 +591,7 @@ function arTimeline(x,sm){
     <svg viewBox="0 0 ${W} 140" role="img" aria-label="Match timeline: ${esc(g.home.abbr||'')} above, ${esc(g.away.abbr||'')} below, goals and cards marked"><line x1="8" y1="${mid}" x2="${W-8}" y2="${mid}" class="ax"/><line x1="${X(45)}" y1="6" x2="${X(45)}" y2="134" class="ht"/>${bars}${mk}<text x="8" y="138" class="tk">KO</text><text x="${X(45)}" y="138" class="tk" text-anchor="middle">HT</text><text x="${W-8}" y="138" class="tk" text-anchor="end">FT</text></svg>
     <div class="ar-tlh"><span><i style="background:var(--ca)"></i>${esc(g.away.abbr||'')}</span></div></section>`;
 }
-/* Dec 13 2026 (nx24): Arena extras (Kyle: "more fun, more eye appealing" → do them all).
+/* Dec 13 2026 (nx24): Arena extras (the owner: "more fun, more eye appealing" → do them all).
    Play animation (pass arc / run slide / ball travel), celebration burst + BIG PLAY banner, shot-map filters (team,
    period) + basketball shot zones + MLB pitcher's whole-game map and pitch mix, momentum chart (ESPN win %, team-color
    fill, scoring marks, biggest swing), model tracker (cover meter, projection vs now, scoring pace), team-color header
@@ -698,9 +698,9 @@ function arTracker(x){
 /* ---------- football drive chart ---------- */
 function arDriveChart(x,sm){
   if(!sm||sm.k!=='fb') return '';
-  const g=x.g, aid=String(g.away.id), all=(sm.drives||[]).concat(sm.cur?[sm.cur]:[]).reverse();   // Dec 14 2026 (Kyle): newest drive on top
+  const g=x.g, aid=String(g.away.id), all=(sm.drives||[]).concat(sm.cur?[sm.cur]:[]).reverse();   // Dec 14 2026 (the owner): newest drive on top
   const abs=(ytez,tid)=>String(tid)===aid?100-ytez:ytez;
-  const cls=d=>{ const r=(d.res||'')+' '+(d.desc||''); if(d.live) return 'lv'; if(/(interception|fumble|blocked|punt|kickoff|safety).*touchdown|return touchdown/i.test(d.res||'')) return 'to'; if(/touchdown/i.test(r)) return 'td';   /* Dec 15 2026 (Kyle): a pick-six or fumble-return TD is the OTHER team's score: show it as a turnover, not a TD drive */ if(/field goal/i.test(d.res||'')&&!/miss|block/i.test(d.res||'')) return 'fg'; if(/punt/i.test(r)) return 'pt'; if(/interception|fumble|turnover|blocked/i.test(r)) return 'to'; if(/downs|missed|safety/i.test(r)) return 'dn'; return 'ot'; };
+  const cls=d=>{ const r=(d.res||'')+' '+(d.desc||''); if(d.live) return 'lv'; if(/(interception|fumble|blocked|punt|kickoff|safety).*touchdown|return touchdown/i.test(d.res||'')) return 'to'; if(/touchdown/i.test(r)) return 'td';   /* Dec 15 2026 (the owner): a pick-six or fumble-return TD is the OTHER team's score: show it as a turnover, not a TD drive */ if(/field goal/i.test(d.res||'')&&!/miss|block/i.test(d.res||'')) return 'fg'; if(/punt/i.test(r)) return 'pt'; if(/interception|fumble|turnover|blocked/i.test(r)) return 'to'; if(/downs|missed|safety/i.test(r)) return 'dn'; return 'ot'; };
   const rows=all.map(d=>{ const pl=d.plays.filter(p=>p.s&&!arNoBar(p.ty)); if(!pl.length) return '';
     const T=d.tid===aid?g.away:g.home, dir=d.tid===aid?1:-1, s=abs(pl[0].s.ytez,pl[0].s.team), c=cls(d);
     const lp=pl[pl.length-1]; let e=c==='td'?(dir>0?100:0):(lp.e?abs(lp.e.ytez,lp.e.team):s);
@@ -790,7 +790,7 @@ function arMix(pg,si){
   const L=Object.entries(by).sort((a,b)=>b[1].n-a[1].n), who=si&&si.pitcher&&si.pitcher.athlete?(si.pitcher.athlete.shortName||si.pitcher.athlete.displayName):'';
   return `<div class="ar-mix"><div class="ar-mixh">${who?esc(who)+' · ':''}${pg.length} pitches · mph</div>${L.map(([n,o])=>`<div class="ar-mixr" title="${Math.round(o.s/o.n*100)}% strikes"><span>${esc(n)}</span><b class="mono">${Math.round(o.n/pg.length*100)}%</b><em class="mono">${o.vn?Math.round(o.v/o.vn):''}</em><i style="width:${Math.round(o.n/pg.length*100)}%"></i></div>`).join('')}</div>`;
 }
-/* Dec 13 2026 (Kyle): arrows step through the game picker; ←/→ keys do the same on desktop. */
+/* Dec 13 2026 (the owner): arrows step through the game picker; ←/→ keys do the same on desktop. */
 function arStep(d){
   const x=arSel(); if(!x) return; let xs=arGames(); if(!xs.some(y=>arKey(y)===arKey(x))) xs=[x].concat(xs);
   const i=xs.findIndex(y=>arKey(y)===arKey(x)), j=Math.max(0,Math.min(xs.length-1,i+d)); if(j===i) return;

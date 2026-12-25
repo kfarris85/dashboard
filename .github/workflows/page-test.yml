@@ -1,7 +1,7 @@
 name: Page Test
 # Nightly: opens the live Game Center and Streak Board in a headless browser, clicks through Home, each
 # in-season sport (and a game's details), Track record, UFC, every menu page and the Streak Board's tabs.
-# Fails with a phone alert on any JavaScript error, a sport page with no cards when ESPN has games, or a
+# Fails (and emails the owner) on any JavaScript error, a sport page with no cards when ESPN has games, or a
 # stale data file (scripts/page_test.py). Read-only: commits nothing.
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
@@ -29,9 +29,3 @@ jobs:
         env:
           GC_URL: ${{ github.event.inputs.gc_url }}
         run: python3 scripts/page_test.py $GC_URL
-      - name: Phone alert if a check failed
-        if: failure() && github.event.inputs.gc_url == ''   # no phone alert when testing a new build at another address
-        run: |
-          curl -s -m 20 -H "Title: Dashboard page test failed" -H "Priority: high" -H "Tags: warning" \
-            -d "A page check failed. Open the run for which one: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

@@ -4,7 +4,7 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 
 ## Who and how
 
-- **Owner:** Kyle Farris (GitHub kfarris85). Works from an Android phone between jobs, Central time. He wants short, direct replies and usually accepts a build as delivered, so build it, test it and ship it; don't wait for a sign-off.
+- **Owner:** GitHub kfarris85. Works from an Android phone between jobs, Central time. He wants short, direct replies and usually accepts a build as delivered, so build it, test it and ship it; don't wait for a sign-off.
 - **Repos:**
   - kfarris85/dashboard (Game Center): https://kfarris85.github.io/dashboard
   - kfarris85/streak-board (Streak Board): https://kfarris85.github.io/streak-board
@@ -57,13 +57,13 @@ git add -A && git commit -m "…" && git pull -q --rebase origin main && git -c 
 
 ## PC copy
 
-The PC copy is `C:\Users\farri\Documents\Sports Dashboard\Sports Dashboard.html`, a single self-contained file.
+The PC copy is `Documents\Sports Dashboard\Sports Dashboard.html`, a single self-contained file.
 
 1. Build it: `python3 scripts/bundle_pc.py "/mnt/user-data/outputs/Sports Dashboard.html"`. This inlines app.css and app.js, and embeds arena.js so it runs without other files. CHANGES.md's Dec 15 note about needing the three files next to it is out of date.
 2. Stage the PC file with `device_stage_files` to get its mtimeMs.
 3. Write it back with `device_commit_files`, passing that mtimeMs as `expectedMtimeMs`.
 
-The computer is often offline. When it is, build the file anyway and tell Kyle to say "update pc" later.
+The computer is often offline. When it is, build the file anyway and tell the owner to say "update pc" later.
 
 ## Testing (local)
 
@@ -123,9 +123,9 @@ The computer is often offline. When it is, build the file anyway and tell Kyle t
 - Tab `#/fan`; odds-off switch `mgc_noodds` (`NOODDS` in app.js, `html.noodds` in CSS). See CHANGES.md.
 - Player files: `scripts/fantasy_build.py` in the Player Splits workflow → `data/fantasy_<lg>.json`.
 - Leagues: add ids to `data/fantasy_cfg.json` (`{"espn":[{"id":"…","sport":"nfl"}]}`); private ESPN leagues need ESPN_S2 / ESPN_SWID secrets. Workflow Fantasy Leagues writes `data/fantasy_league.json`. Yahoo not built yet (needs a Yahoo developer app + OAuth refresh token as secrets).
-- **Waiting on Kyle:** ESPN league ids and public/private; Yahoo league ids.
+- **Waiting on the owner:** ESPN league ids and public/private; Yahoo league ids.
 
-## Open items / ideas Kyle has seen
+## Open items / ideas the owner has seen
 
 - **Verify live:** hockey Danger zones and the soccer changes during a real game. Also check the widget's ESPN score calls on a real game.
 - **Baseball (offered, not built):** color the spray chart by hit type with fly-ball arcs. Color strike-zone pitches by type, with speed on the last pitch.

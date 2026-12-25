@@ -1,7 +1,7 @@
 name: Bug Sweep
 # Run by hand: a deeper click-through than the nightly Page Test (scripts/bug_sweep.py). Taps game rows, details
 # tabs, card tools, the ... menu, player names and every menu page on a phone-size screen; reports JavaScript and
-# console errors, files that fail to load, and pages that scroll sideways. Read-only, no phone alert.
+# console errors, files that fail to load, and pages that scroll sideways. Read-only, run by hand.
 on:
   workflow_dispatch:
     inputs:

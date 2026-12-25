@@ -150,7 +150,7 @@ function streaksFor(lg,id){
 }
 
 /* ---------------- league (ESPN / Yahoo, from data/fantasy_league.json) ---------------- */
-/* Dec 18 2026 (Kyle: per-device leagues): "Add league" on the Fantasy tab saves an ESPN league id on THIS device only
+/* Dec 18 2026 (the owner: per-device leagues): "Add league" on the Fantasy tab saves an ESPN league id on THIS device only
    (localStorage 'fanleagues') and reads it straight from ESPN's fantasy API in the browser. Works for leagues that are
    viewable to the public; private leagues answer 401 (a web page can't send ESPN's sign-in cookies) and still go through
    data/fantasy_cfg.json + the GitHub job. Same league shape as scripts/fantasy_league.py. */
@@ -202,7 +202,7 @@ function pendingHTML(lg){
 function lidParse(v){ v=String(v||'').trim(); const m=/leagueId=(\d+)/i.exec(v)||/^(\d{3,12})$/.exec(v); return m?m[1]:null; }
 function addLeagueBox(lg){
   const mine=F.loc.filter(x=>x.sport===lg);
-  const errTxt={private:'is private. ESPN only shows private leagues to members, so this page can’t read it. The commissioner can turn on “Make league viewable to public” (League → Settings → Basic Settings), or Kyle can connect it for everyone.',
+  const errTxt={private:'is private. ESPN only shows private leagues to members, so this page can’t read it. The commissioner can turn on “Make league viewable to public” (League → Settings → Basic Settings), or the owner can connect it for everyone.',
     notfound:`wasn’t found for the ${LAB[lg]} ${fSeason(lg)} season. Check the number and that you’re on the right sport tab.`,down:'couldn’t be reached (ESPN or connection). It’ll retry.'};
   const rows=mine.map(x=>{ const k=x.sport+'|'+x.id, L=(F.locD[k]||{}).L, er=F.locErr[k];
     return `<div class="fan-lr"><span>${esc(x.id)}</span><b>${esc(L?L.name:er?'Not loaded':'Loading…')}</b><button class="linkbtn" type="button" data-fanlrm="${esc(k)}">Remove</button></div>${er?`<p class="nx-mu fan-lerr">League ${esc(x.id)} ${errTxt[er]}</p>`:''}`; }).join('');
@@ -269,7 +269,7 @@ function playerDetail(lg,id){
     <div class="fan-tw"><table class="fan-t"><thead><tr><th>Date</th><th>Opp</th><th>FPts</th>${show.map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${log}</tbody></table></div>
     ${st?`<h4>Hit rates</h4><ul class="fan-st">${st}</ul>`:''}</div>`;
 }
-/* Dec 18 2026 (Kyle: "a simple way to do this"): paste the roster copied from the ESPN or Yahoo app; names are matched to
+/* Dec 18 2026 (the owner: "a simple way to do this"): paste the roster copied from the ESPN or Yahoo app; names are matched to
    the player file. No sign-in, works for private leagues and any site. Replaces this device's list by default. */
 const impN=t=>' '+String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,' ').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()+' ';
 function impMatch(lg,text){

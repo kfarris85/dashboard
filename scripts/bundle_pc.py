@@ -1,6 +1,6 @@
 """Build the single-file PC copy (Sports Dashboard.html) from the split page.
 
-Dec 15 2026: the site is index.html + app.css + app.js + arena.js. Kyle's PC copy stays one file, so this inlines
+Dec 15 2026: the site is index.html + app.css + app.js + arena.js. The owner's PC copy stays one file, so this inlines
 the stylesheet and app.js, and carries arena.js as an inline text block that arenaLoad() runs instead of fetching.
 Dec 16 2026: fantasy.js (Fantasy tab) rides along the same way, run by fanLoad().
 

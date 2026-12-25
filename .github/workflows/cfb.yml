@@ -1,6 +1,6 @@
 name: College Football Model
 
-# Dec 18 2026 (Kyle's weakness review #3): the Claude task "Weekly NCAA Football Model" on GitHub. SHADOW MODE:
+# Dec 18 2026 (the owner's weakness review #3): the Claude task "Weekly NCAA Football Model" on GitHub. SHADOW MODE:
 # scripts/cfb_weekly.py runs the same Drive scripts on the same data and checks every game against the Claude task's
 # newest picks sheet; nothing is written to Drive or the site. Matched 15 of 15 on Dec 18 and again on Dec 24.
 # Dec 24 2026: live mode built (scripts/cfb_live.py). To go live: MODE below to live, and swap the clock line for the two live ones.
@@ -34,7 +34,6 @@ jobs:
     timeout-minutes: 30
     env:
       MODE: shadow
-      NTFY_TOPIC: kfarris-models-47a9150568a2
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -72,9 +71,3 @@ jobs:
           name: cfb-run
           path: _cfb_run/
           retention-days: 30
-      - name: Phone alert if this run failed
-        if: failure() && (inputs.mode || env.MODE) != 'test'
-        run: |
-          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

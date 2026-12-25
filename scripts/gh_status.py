@@ -11,7 +11,7 @@ import sys, os, json, urllib.request, datetime as dt
 
 TOKEN = os.environ.get("GH_TOKEN", "")
 REPOS = ["kfarris85/dashboard", "kfarris85/streak-board"]
-MANUAL = {"Drive Access Check", "Send Test Phone Alert"}   # started by hand only
+MANUAL = {"Drive Access Check", "Email alerts"}   # started by hand only
 
 def api(path):
     req = urllib.request.Request("https://api.github.com/" + path, headers={

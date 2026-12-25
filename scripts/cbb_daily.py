@@ -1,7 +1,7 @@
 """Daily men's college basketball model run (GitHub Actions).
 
 Replaces the Claude scheduled task "Daily NCAA Basketball Model". The model's code stays
-in Kyle's Drive ("NCAA Basketball Daily Model" -> scripts) and is downloaded and checked
+in the owner's Drive ("NCAA Basketball Daily Model" -> scripts) and is downloaded and checked
 against MANIFEST.sha256 on every run; it is never copied into this (public) repo.
 
 Each run:
@@ -18,11 +18,11 @@ Each run:
      updates the season ledger
   6. upserts graded games into the Season Tracker Log (same rules as Season Tracker Sync:
      new key -> append, existing key -> fill blank cells only, never overwrite)
-  7. phone alert via ntfy only on days with a ★ Best Pick (or if something fails)
+  7. an email (scripts/notify.py) if something needs a look
 
 usage: python3 -I scripts/cbb_daily.py <repo dir> [--shadow]
   --shadow  run steps 1-3, compare with the Claude run's picks file in Drive, write nothing
-env: GOOGLE_SA_JSON, NTFY_TOPIC (optional), DASH_URL
+env: GOOGLE_SA_JSON, GH_TOKEN (for emails), DASH_URL
 """
 import sys, os, re, io, csv, json, math, time, hashlib, subprocess, tempfile, urllib.request, urllib.parse
 from datetime import datetime, timedelta, date
@@ -152,16 +152,6 @@ def novig(a, b):
         return None
 
 
-def ntfy(title, body, prio='default', tags=''):
-    topic = os.environ.get('NTFY_TOPIC')
-    if not topic or SHADOW:
-        return
-    req = urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode('utf-8'), method='POST',
-                                 headers={'Title': title.encode('utf-8'), 'Priority': prio, 'Tags': tags, 'Click': DASH, 'Markdown': 'yes'})
-    try:
-        urllib.request.urlopen(req, timeout=20)
-    except Exception as e:
-        log(f'ntfy failed: {e}')
 
 
 # ---------- repo-or-Drive lookups (Drive holds everything before the move) ----------
@@ -665,13 +655,6 @@ def eve():
             kept = []
     json.dump({'date': D.isoformat(), 'captured': captured, 'games': kept + early}, open(ep, 'w'), indent=1)
     log(f'early ★ for {D}: {len(early)} new, {len(kept) + len(early)} in all')
-    if early:
-        rule = (ev.get('rules') or {}).get('cbb')
-        lines = [f"{g['tip']} · {g['away']} @ {g['home']} → ★ **{g['side']}** · model {g['gap']} pts off tonight's line" for g in sorted(early, key=lambda g: -g['gap'])[:12]]
-        if rule:
-            lines.append(f"Same rule as the morning ★ ({rule['gap_min']}+ pts off the line, {rule['status']}); graded at tonight's number.")
-        ntfy(f"College hoops — early ★ for {D.strftime('%a %b %-d')}: {len(early)}",
-             '\n'.join(lines) + "\nLines can move by morning; the 8 AM picks may differ. Statistical model, not betting advice.", tags='basketball')
 
 
 # ================= run =================
@@ -792,20 +775,6 @@ def main():
     except Exception as e:
         # picks are already published and committed by now, so a tracker hiccup is a heads-up, not a failed run
         warnings.append(f'Season Tracker not updated: {e}')
-    # phone alert only on ★ days. Dec 12 2026 (evening): off by default - the one morning digest (live_tracker.py,
-    # ~10:30 AM) now carries the college ★ with their good-down-to numbers. CBB_PHONE_SUMMARY=1 turns this back on.
-    if best and os.environ.get('CBB_PHONE_SUMMARY') == '1':
-        top = sorted(best, key=lambda p: -p['_value']['gap'])
-        lines = [f"{p['Tip (CT)']} · {p['Away']} @ {p['Home']} → ★ **{p['_value']['side']}** · model {p['_value']['gap']} pts off the line ({p['Line']})" for p in top[:12]]
-        if rule:
-            lines.append(f"Rule: {rule['gap_min']}+ pts off the line, {rule['ats']['w']}–{rule['ats']['l']} ATS so far ({rule['status']})")
-        more = f'\n+{len(top) - 12} more on the dashboard' if len(top) > 12 else ''
-        yl = L.get('last') or {}
-        rec = (f"\nYesterday: {yl.get('all', [0, 0])[0]}–{yl.get('all', [0, 0])[1]} (★ {yl.get('best', [0, 0])[0]}–{yl.get('best', [0, 0])[1]}) · "
-               f"Season: {L['all'][0]}–{L['all'][1]} (★ {L['best'][0]}–{L['best'][1]}, ATS {L['ats'][0]}–{L['ats'][1]})") if L['all'][0] else ''
-        cl = clv_line(L['clv'])
-        ntfy(f"College hoops — {NOW.strftime('%a %b %-d')}: {len(best)} ★ value",
-             '\n'.join(lines) + more + rec + (('\n' + cl) if cl else '') + '\nStatistical model, not betting advice.', tags='basketball')
 
 
 try:
@@ -817,9 +786,10 @@ for n in notes:
 if warnings:
     log('WARNINGS:\n  ' + '\n  '.join(warnings))
     if not problems:
-        ntfy('College hoops model: picks published, one thing to check', '\n'.join(warnings)[:900], prio='high', tags='warning')
+        import notify
+        if not SHADOW:
+            notify.email('College hoops picks need a look', 'Picks were published, with this note:\n\n' + '\n'.join(warnings)[:900])
 if problems:
     problems += warnings
     log('PROBLEMS:\n  ' + '\n  '.join(problems))
-    ntfy('College hoops model: run failed', '\n'.join(problems)[:900], prio='high', tags='warning')
     sys.exit(1)

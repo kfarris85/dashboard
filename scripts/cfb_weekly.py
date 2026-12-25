@@ -1,8 +1,8 @@
-"""College football weekly model on GitHub (Dec 18 2026, Kyle's weakness review #3). SHADOW MODE.
+"""College football weekly model on GitHub (Dec 18 2026, the owner's weakness review #3). SHADOW MODE.
 
     GOOGLE_SA_JSON=... python3 -I scripts/cfb_weekly.py <repo_root> [--compare-only]
 
-Same model as the Claude task "Weekly NCAA Football Model": downloads Kyle's scripts from Drive
+Same model as the Claude task "Weekly NCAA Football Model": downloads the owner's scripts from Drive
 ("NCAA Football Weekly Model" / scripts, newest of each name, sizes + MANIFEST.sha256 checked) and params.json
 (model files), the cfbfastR-cfb-data season files (fetch_data.sh), adds ESPN finals the feed hasn't caught up on,
 prices every FBS game on ESPN's scoreboard for the next 7 days (bowls and CFP included), then checks every game

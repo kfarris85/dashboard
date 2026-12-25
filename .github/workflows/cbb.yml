@@ -27,14 +27,13 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: cbb
   cancel-in-progress: false
 
 env:
-  # Phone alerts: install the ntfy app and subscribe to this topic (not a secret; it only carries picks).
-  NTFY_TOPIC: kfarris-models-47a9150568a2
   DASH_URL: https://kfarris85.github.io/dashboard/
 
 jobs:
@@ -50,6 +49,7 @@ jobs:
       - name: Run model, double-check, grade
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          GH_TOKEN: ${{ github.token }}
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
         run: |
           flag=""; [ "${{ inputs.mode }}" = "shadow" ] && flag="--shadow"
@@ -69,12 +69,6 @@ jobs:
             sleep 10
           done
           exit 1
-      - name: Fail the run if anything failed (GitHub emails you; ntfy alert already sent)
+      - name: Fail the run if anything failed (the Email alerts workflow sends the email)
         if: env.CBB_FAILED == '1'
         run: exit 1
-      - name: Phone alert if this run failed
-        if: failure() && env.CBB_FAILED != '1'
-        run: |
-          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

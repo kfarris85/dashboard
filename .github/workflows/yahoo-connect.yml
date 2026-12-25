@@ -1,6 +1,6 @@
 name: Yahoo connect
 
-# Dec 18 2026: one-time Yahoo Fantasy sign-in for the Fantasy tab. Kyle signs in at Yahoo (link on the Fantasy tab),
+# Dec 18 2026: one-time Yahoo Fantasy sign-in for the Fantasy tab. The owner signs in at Yahoo (link on the Fantasy tab),
 # Yahoo shows a short code, he pastes it here (Actions -> Yahoo connect -> Run workflow). This trades the code for a
 # refresh token and saves it ENCRYPTED in data/yahoo_token.enc (key = YAHOO_CLIENT_SECRET), because a workflow can't
 # write repo secrets. The code works once and expires in minutes. Nothing secret is printed.

@@ -1,6 +1,6 @@
 """Dashboard data publish (GitHub Actions) — replaces the Claude task "Dashboard Data Publish".
 
-Reads Kyle's model output from Google Drive / Sheets with the dashboard-bot service
+Reads the owner's model output from Google Drive / Sheets with the dashboard-bot service
 account and writes the dashboard's data files:
   data/history.json   Season Tracker Log (once a day, after the 4:41 PM sync)
   data/picks.json     current picks for nfl / cfb / nba / cbb / mlb
@@ -812,11 +812,11 @@ step('CFB ranks', cfb_ranks)
 # Every graded game says the market's win % beats the models' (data/model_eval.json). Each pick's win % is now the
 # market's no-vig % moved toward the model by the league's fitted weight, and ★ marks only a model-vs-line gap that
 # has paid at the pick-time number. The model's own % (pm) and old ★ (bestOld) stay in the file.
-# Dec 18 2026 (Kyle's weakness review #1): the model's win % adds nothing over the market, but its picks beat the
+# Dec 18 2026 (the owner's weakness review #1): the model's win % adds nothing over the market, but its picks beat the
 # closing line (college hoops 427-323, z 3.8). The ★ now follows the line-move signal: the pre-registered night-before
 # alert (data/cbb/clv_eve/picks_<date>.csv, rule eve_g3 = model 3+ pts off the night-before number, locked Dec 12,
 # graded at that number in data/situations.json).
-# Dec 23 2026 (Kyle): no ★ until that log clears the shared bar (150+ graded, 95% confidence: market_layer.clears_bar).
+# Dec 23 2026 (the owner): no ★ until that log clears the shared bar (150+ graded, 95% confidence: market_layer.clears_bar).
 # It was 68-70 when this shipped. Picks are still logged and graded every night, so the pre-registered test carries on.
 EVE_MIN = 3.0
 def eve_record():

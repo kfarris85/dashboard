@@ -368,16 +368,11 @@ class Live:
         els += [Table(t, style=ST, repeatRows=1), Spacer(1, 8), Paragraph('Simple average formula, informational only (FCS games count in the averages). Backtest (Oct 25, 2026): less accurate than the closing total (2026: 12.7 vs 12.1 pts average miss); O/U leans hit 50–52%, break-even 52.4%.', P)]
         SimpleDocTemplate(path, pagesize=landscape(letter), leftMargin=36, rightMargin=36, topMargin=30, bottomMargin=30).build(els)
 
-    # ---------- phone ----------
-    def phone(self, title, lines, click=None):
+    # ---------- run summary (log only) ----------
+    def summary(self, title, lines, click=None):
         body = '\n'.join(lines + ([''] + ['⚠ ' + n for n in self.problems + self.notes[:4]] if self.problems or self.notes else []))
         while len(body.encode()) > 3900: body = body[:-60] + '…'
-        topic = os.environ.get('NTFY_TOPIC')
-        if self.test or not topic: self.w.log(f'\n--- phone summary (not sent) ---\n{title}\n{body}'); return
-        try:
-            urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode(), headers={'Title': title.encode('ascii', 'ignore').decode(), 'Tags': 'football',
-                                   'Click': click or 'https://kfarris85.github.io/dashboard/'}), timeout=20)
-        except Exception as e: self.w.log('ntfy failed:', e)
+        self.w.log(f'\n--- run summary ---\n{title}\n{body}')
 
     def rec_lines(self, rec, new):
         t, l, c = rec['total'], rec['last'], rec['clv']['thu']
@@ -400,12 +395,12 @@ class Live:
                 o = old[(r['away_id'], r['home_id'])]
                 if o['pick'] != r['pick'] or o['line'] != r['line'] or yes(o['best_pick']) != yes(r['best_pick']):
                     ch.append(f"{r['away']} @ {r['home']}: {o['pick']} {100 * num(o['model_wp']):.0f}% ({o['line']}) → {r['pick']} {100 * num(r['model_wp']):.0f}% ({r['line']}){' ★' if yes(r['best_pick']) else ''}")
-            self.phone(f'College football Week {wk}: {len(rows)} games re-priced', (ch or ['No lines or picks changed.']) + ['', 'The original picks are still the ones graded.'])
+            self.summary(f'College football Week {wk}: {len(rows)} games re-priced', (ch or ['No lines or picks changed.']) + ['', 'The original picks are still the ones graded.'])
             return rec
         path, info = self.slate(range(1, 8) if run == 'sun' else range(0, 7))
         if not info:
             self.w.log('no college football games in the window')
-            if new: self.phone('College football: no games left to price', self.rec_lines(rec, new))
+            if new: self.summary('College football: no games left to price', self.rec_lines(rec, new))
             return rec
         rows = self.price(path, info, extra)
         if run == 'sun':
@@ -414,19 +409,16 @@ class Live:
             L = ['7+ pts off the opening line:'] + ([f"{r['away']} @ {r['home']} ({r['kickoff_ct']}): {r['side']} {num(r['side_spread_at_pick']):+g}, {r['model_edge']} pts" for r in big] or ['none'])
             L += [f"{sum(5 <= num(r['model_edge']) < 7 for r in log)} more at 5–7 pts", '', 'Openers so far: ' + self.clv_line(c), f"  7+ pts off: {self.clv_line(c['edge'])}",
                   '2023–26 test: 7+ pt gaps went 174–130 at the opener, about 50% at the close.', 'Stats only, not betting advice.']
-            self.phone(f'College football openers: {len(log)} games, {len(big)} at 7+ pts', L); return rec
+            self.summary(f'College football openers: {len(log)} games, {len(big)} at 7+ pts', L); return rec
         wk = self.week(datetime.fromisoformat(min(r['game_date'] for r in rows)).date())
         self.save_picks(rows, wk); self.log_clv(rows, 'Thu')
         fn = self.pdf(rows, wk, rec, allr)
         best = [r for r in rows if yes(r['best_pick'])]
         show = rows if len(rows) <= 26 else [r for r in rows if yes(r['best_pick']) or min(num(r['away_rank']) or 999, num(r['home_rank']) or 999) <= 25]
         L = ['Best Picks: ' + (', '.join(f"{r['pick']} {100 * num(r['model_wp']):.0f}% (Vegas {100 * num(r['vegas_wp']):.0f}%)" for r in best) or 'none')]
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import market_layer as ML
-        def sh(r):      # what the dashboard shows: the Vegas favorite when the model goes against it
-            v = num(r['vegas_wp']); a, w, t = ML.shown(r['pick'], r['away'], r['home'], 100 * num(r['model_wp']), None if v is None else 100 * v); return f'{a} {float(w):.0f}%{t}'
-        L += [f"{r['kickoff']} {r['away']} @ {r['home']} → {sh(r)}{' ★' if yes(r['best_pick']) else ''} · {r['line']}{' · QB news' if 'QB NEWS' in r['why'] else ''}" for r in show]
+        L += [f"{r['kickoff']} {r['away']} @ {r['home']} → {r['pick']} {100 * num(r['model_wp']):.0f}%{' ★' if yes(r['best_pick']) else ''} · {r['line']}{' · QB news' if 'QB NEWS' in r['why'] else ''}" for r in show]
         if len(show) < len(rows): L.append(f'+ {len(rows) - len(show)} more on the dashboard')
-        self.phone(f"College football Week {wk}: {len(rows)} games, {len(best)} best pick{'s' * (len(best) != 1)}", L + [''] + self.rec_lines(rec, new) + ['', f'PDF: {PAGES}{fn}', 'Stats only, not betting advice.'], PAGES + fn)
+        self.summary(f"College football Week {wk}: {len(rows)} games, {len(best)} best pick{'s' * (len(best) != 1)}", L + [''] + self.rec_lines(rec, new) + ['', f'PDF: {PAGES}{fn}', 'Stats only, not betting advice.'], PAGES + fn)
         return rec
 
     # ---------- test: redo what the Claude tasks saved in Drive and compare ----------

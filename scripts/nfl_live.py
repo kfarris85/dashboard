@@ -11,7 +11,7 @@ login can read Drive but cannot create Drive files):
   record.json                                season record (saved Wed + Sat picks), win % bands, CLV summary
 Drive is still read for everything the Claude tasks saved before the move (Results sheets, CLV files, picks sheets).
 """
-import os, re, csv, json, math, glob, sys, urllib.request
+import os, re, csv, json, math, glob, urllib.request
 from datetime import datetime
 
 NICK = {'Cardinals': 'ARI', 'Falcons': 'ATL', 'Ravens': 'BAL', 'Bills': 'BUF', 'Panthers': 'CAR', 'Bears': 'CHI', 'Bengals': 'CIN', 'Browns': 'CLE',
@@ -383,44 +383,3 @@ class Live:
                'note': 'Saved Wednesday picks from Week 7 on (Weeks 1-6 were rebuilt with hindsight QBs and are not counted). Stats only, not betting advice.'}
         json.dump(rec, open(os.path.join(self.D, 'record.json'), 'w'), indent=1, ensure_ascii=False)
         return rec
-
-    def phone(self, run, week, picks, rec, pdf_name, graded=None, clv_graded=None):
-        X = lambda v: f'{v[0]}–{v[1]}'
-        best = [p for p in picks if '★' in str(p.get('Confidence', ''))]
-        lines = []
-        if run == 'sat':
-            ch = [f"{self.clean(p['Away'])} @ {self.clean(p['Home'])}: {p['Changed vs Wed']}" for p in picks if p.get('Changed vs Wed') not in ('No change', None, '')]
-            lines += ['What changed since Wednesday:'] + (ch or ['no changes to picks']) + ['']
-        lines += ['Best Picks: ' + (', '.join(f"{p['Probable Winner']} {p['Win %']} (Vegas {p['Vegas Win % (pick)']})" for p in best) or 'none')]
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import market_layer as ML
-        def sh(p):      # what the dashboard shows: the Vegas favorite when the model goes against it
-            a, w, t = ML.shown(self.clean(p['Probable Winner']), self.clean(p['Away']), self.clean(p['Home']), p['Win %'], p['Vegas Win % (pick)']); return f"{a} {w}{'%' if t else ''}{t}"
-        lines += [f"{self.clean(p['Away'])} @ {self.clean(p['Home'])} → {sh(p)}{' ★' if '★' in str(p.get('Confidence', '')) else ''}"
-                  f" · {p.get('Spread') or '—'} · tot {p.get('Formula Total') or '—'}/{p.get('Market Total') or '—'}" for p in picks]
-        lines.append('')
-        if graded:
-            g = graded['rows']; c = lambda k: X([sum(1 for r in g if r[k] == '✓'), sum(1 for r in g if r[k] == '✗')])
-            gb = [r for r in g if r['Wed Best Pick']]
-            lines.append(f"Week {graded['week']} (saved Wed picks): {c('Wed Win')}, ★ {X([sum(1 for r in gb if r['Wed Win'] == '✓'), sum(1 for r in gb if r['Wed Win'] == '✗')])}, ATS {c('Wed ATS')}")
-        lines.append(f"Season (Wk {rec['weeks']}): {X(rec['wed']['all'])}, ★ {X(rec['wed']['best'])}, ATS {X(rec['wed']['ats'])}")
-        lines.append('By win %: ' + ' · '.join(f'{b} {X(v)}' for b, v in rec['bands'].items() if sum(v)))
-        lines.append(self.clv_line(rec['clv'].get('Wed'), 'Wed picks'))
-        if rec['clv'].get('Sat', {}).get('n'):
-            lines.append(self.clv_line(rec['clv'].get('Sat'), 'Sat update'))
-        if clv_graded:
-            lines.append(f"Graded line moves for {', '.join(t for t, _, _ in clv_graded)}")
-        lines += ['', f'Briefing PDF: {PAGES}{pdf_name}', 'Dashboard: https://kfarris85.github.io/dashboard/ · stats only, not betting advice']
-        if self.w.problems:
-            lines += [''] + ['⚠ ' + x for x in self.w.problems]
-        title = f"NFL Week {week} {'— Saturday update' if run == 'sat' else 'picks'}: {len(picks)} games, {len(best)} best pick{'s' if len(best) != 1 else ''}"
-        body = '\n'.join(lines)
-        topic = os.environ.get('NTFY_TOPIC')
-        if self.test or not topic:
-            self.w.log(f'\n--- phone summary (not sent{" - test run" if self.test else ""}) ---\n{title}\n{body}')
-            return
-        try:
-            urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode(),
-                                   headers={'Title': title.replace('—', '-').encode('ascii', 'ignore').decode(), 'Tags': 'football',
-                                            'Click': PAGES + pdf_name}), timeout=20)
-        except Exception as e:
-            self.w.log('ntfy failed:', e)

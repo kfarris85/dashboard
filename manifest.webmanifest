@@ -1,7 +1,7 @@
 {
   "name": "Model Game Center",
   "short_name": "Game Center",
-  "description": "Kyle's sports model picks, odds and simulators.",
+  "description": "the owner's sports model picks, odds and simulators.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

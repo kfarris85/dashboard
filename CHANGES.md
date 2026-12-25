@@ -1,6 +1,17 @@
+# Email alerts, Worth a bet, NFL self-learning (Dec 24, 2026)
+
+- **Phone alerts are gone** in all three repos (pick summaries, morning digest, star pings, Monday recap, failure alerts). The Multiview list still posts to its own ntfy topic; the Android widget reads it.
+- **Email alerts instead:** scripts/notify.py + workflow "Email alerts". GitHub only emails whoever started a run, and the Clock starts nearly all of them, so failures never reached the owner. Now a failed or timed-out job opens an issue assigned to the owner, which GitHub emails (12 h apart at most); it closes itself when the job works. Model changes, star rule changes, ESPN feed problems and Clock problems use the same path. Issues are public: nothing personal goes in them.
+- **Worth a bet** (top of Best bets): picks whose win % beats the Coinbase price plus the 2 cent fee. Gaps of 8+ are left out. scripts/bets.py logs the first qualifying price every 15 min and settles it from history.json into data/bets.json. Paper record only.
+- **NFL now self-learns.** nfl_weekly.py logs both models' margins (data/nfl/both.json); when the upgraded model leads over 150+ games at t 3+, its margin replaces the old one in the workbook, so picks, win %, stars and the PDF follow. If the upgraded model fails to run, the old picks are used and the run reports it. About 16 games a week, so no decision before roughly mid-season 2027.
+- **MLB starting lineups tested, not used** (PLAYBOOK.md section 9).
+- **Page Test** now opens War Room too (one game per sport, every tab) and checks Worth a bet.
+- **Removed:** MoneyLine feed (3 games and 0 props a day), the UFCStats feed (bot check since Dec 14, never used for picks), light and auto themes on War Room and Streak Board, the owner's name and PC path from code and notes.
+- BUILD 2026-12-24-wb1.
+
 # Picks follow the Vegas favorite (Dec 24, 2026)
 
-- Kyle OK'd it: when a model picks against the Vegas favorite, the pick shown is the favorite. Those picks went 121-134. Applies to games from Dec 25 on in NFL, CFB, NBA, CBB, NHL and MLB; not soccer (three-way) or UFC. Older results are unchanged.
+- The owner OK'd it: when a model picks against the Vegas favorite, the pick shown is the favorite. Those picks went 121-134. Applies to games from Dec 25 on in NFL, CFB, NBA, CBB, NHL and MLB; not soccer (three-way) or UFC. Older results are unchanged.
 - `follow` in scripts/market_layer.py turns the pick around in picks.json, `follow_history` grades history.json the same way. The model's own side stays in modelPick / modelWin, in every league's CSV files and in the Season Tracker, and model_eval.py still scores and calibrates that. Spread picks, projected scores and stars don't change.
 - Open cards say "Vegas favorite, model leaned LAR 52%". NBA, NFL and CFB phone messages name the same pick as the dashboard. learn.py counts the switched games and sends an alert if the model's side starts winning them.
 - Record lines in the NBA, NFL and CFB phone messages, the weekly PDFs and the Season Tracker still grade the model's own side. To undo: set FOLLOW to an empty set.
@@ -8,7 +19,7 @@
 
 # Self-learning, and a three-site bug check (Dec 24, 2026)
 
-- Kyle: make the dashboard, War Room and Streak Board self learning, and update models when necessary.
+- The owner: make the dashboard, War Room and Streak Board self learning, and update models when necessary.
 - **scripts/learn.py** (new; end of the Watch List workflow, twice a day) grades the upgraded and old model on the same games. **College hoops, NBA and NHL switch by themselves** when the benched model leads over 150+ games with a t score of 3+, and can switch back the same way. College football (Drive) and soccer send a phone alert instead. College hoops ratings can also stretch or shrink (0.85 to 1.25) if projected margins run too small or too big, only when it wins on the newest 30% of 300+ games. An alert goes out if a live model slips against the line. State and history: data/learn/state.json; Best bets shows it under the upgraded models. `python3 -I scripts/learn.py --test` runs first; if it fails, nothing changes.
 - Simulated seasons: equal models switched 3 of 200 times, a clearly worse model was rolled back 40 of 40, a better one promoted 38 of 40.
 - Tested and not used: following the market when the model disagrees (134-121, not significant), and per-stat corrections for Streak Board props (log loss 0.6765 vs 0.6760 for the price alone).
@@ -19,7 +30,7 @@
 
 # College hoops, NBA and NHL switched to the upgraded models (Dec 23, 2026)
 
-- Kyle OK'd it. Picks, win %, spread picks and power ratings now come from the upgraded versions. Formats and page layouts are unchanged; picks already posted were not touched.
+- The owner OK'd it. Picks, win %, spread picks and power ratings now come from the upgraded versions. Formats and page layouts are unchanged; picks already posted were not touched.
 - **College hoops:** cbb_daily.py builds the ratings (next_models.cbb_net) and hands them to predict.py in Drive. **NBA:** the upgrade is inside predict.py in Drive, turned on by NBA_LINES. **NHL:** nhl_daily.py adjusts for back-to-backs, and the projected goals and puck line move with it. The "Why" line names the new reasons.
 - If an upgrade can't run, the old model fills in and the phone gets an alert.
 - data/watch/next_<league>.csv now holds new (live) against old for every lined game. scripts/nba_next.py removed.
@@ -35,7 +46,7 @@
 
 # College football switched to the upgraded model (Dec 23, 2026)
 
-- Kyle OK'd it. The Drive script build_ratings.py now carries a copy of scripts/cfb_next.py, so the Thursday picks, the Sunday opener run, the site's CFB ranks, the playoff odds and the GitHub shadow run all use it. picks.py, params.json (win % spread 15.25, home field 3.5 / 2.5) and every sheet format are unchanged. Picks already posted were not touched.
+- The owner OK'd it. The Drive script build_ratings.py now carries a copy of scripts/cfb_next.py, so the Thursday picks, the Sunday opener run, the site's CFB ranks, the playoff odds and the GitHub shadow run all use it. picks.py, params.json (win % spread 15.25, home field 3.5 / 2.5) and every sheet format are unchanged. Picks already posted were not touched.
 - It reads two files here: data/watch/cfb_next_state.json and data/watch/cfb_lines.csv. The Watch List's morning run adds each finished game's closing line to cfb_lines.csv. If either file can't be read, build_ratings.py prints WARNING and uses the old ratings.
 - scripts/cfb_backtest.py: full walk-forward test from public files; it also writes the backtest tables in the weekly PDF. **If scripts/cfb_next.py changes, build_ratings.py and MANIFEST.sha256 in Drive must change with it.**
 - The panel's CFB row now tracks the live model against the old one. Fixed: the tracker was asking for the schedule file at the wrong address and relying on CollegeFootballData alone.
@@ -48,40 +59,40 @@
 
 # Watch list and upgraded NFL model (Dec 23, 2026)
 
-- Kyle asked for a no-star tracker of two ideas. New workflow **Watch List** (scripts/watch.py, 9:10 AM and 4:10 PM CT) writes data/watch/ only, and Best bets shows a "Being tested (no stars)" panel. No stars, no phone alerts, no change to any pick.
+- The owner asked for a no-star tracker of two ideas. New workflow **Watch List** (scripts/watch.py, 9:10 AM and 4:10 PM CT) writes data/watch/ only, and Best bets shows a "Being tested (no stars)" panel. No stars, no phone alerts, no change to any pick.
 - **scripts/nfl_next.py**: an upgraded NFL model that runs next to the live one (10-game memory, steadier QB rating, success rate, special teams, power rating from past closing lines). 2020-26 backtest: 10.02 pts average miss vs 10.14 for the live settings, 9.71 for Vegas. The live NFL model (Drive scripts) is unchanged.
 - Fix: Best bets opened straight from a link or the ★ page (without Home first) stayed on "Loading".
 - NBA ticket % comes from Action Network's public feed (undocumented, like ESPN's; the run fails loudly if it goes away). Run the workflow with "backfill" to load past days. BUILD 2026-12-23-wl3.
 
 # ★ needs proof (Dec 23, 2026)
 
-- Kyle approved after a backtest: a spread ★ now needs a rule with 150+ graded picks and 95% confidence over break-even (was 40 picks at 53%). One bar, `clears_bar` in scripts/market_layer.py, covers the model-vs-line rules (model_eval.py) and the college hoops night-before line alerts (publish_data.py), which were 68-70 and supplied every ★ on the board. Result today: no spread ★. UFC's ★ is unchanged (straight-up picks, own backtest).
+- The owner approved after a backtest: a spread ★ now needs a rule with 150+ graded picks and 95% confidence over break-even (was 40 picks at 53%). One bar, `clears_bar` in scripts/market_layer.py, covers the model-vs-line rules (model_eval.py) and the college hoops night-before line alerts (publish_data.py), which were 68-70 and supplied every ★ on the board. Result today: no spread ★. UFC's ★ is unchanged (straight-up picks, own backtest).
 - Picks are still logged and graded every night, so the pre-registered night-before test carries on and a rule turns itself on if it earns it. Once on, it is graded from that day and switches off under 52.4% after 50 games.
 - The phone's ★ alerts (morning digest, new ★, 30-minute warning) go quiet for spreads while nothing is starred.
 - PLAYBOOK.md: the new bar, maker fee correction, no combos, backtest results (Section 7). Page wording updated. BUILD 2026-12-23-st1.
 
 # MLB matchup cards say runs (Dec 22, 2026)
 
-- Dec 24: **College football model, live mode built** (scripts/cfb_live.py; still in shadow until Kyle OKs the switch). The Dec 24 shadow run matched the Claude task 15 of 15, after 15 of 15 on Dec 18. Three runs: Thursday picks (grades last week, PDF, line log, phone summary), Sunday opening lines, and "reprice" for the games left this week. Saves to data/cfb/ (picks, results, clv, briefings, record.json). A test run redid what the Claude tasks saved: weeks 15-17 grades, five line-tracking files, today's line log, formula totals and the week number all match (line edges can differ by 0.1 from rounding). publish_data.py and tracker_sync.py read the repo's files first and Drive's when there are none. To go live: MODE in cfb.yml, and the two clock lines noted there.
-- Dec 23: Kyle bets through Coinbase (Kalshi's markets, flat 2¢ a contract). Game rows, open cards and the model block show the Yes price on the pick, the win % it needs with the fee, and the edge vs the card's win % (kalBuy; prices ca/ch in data/kalshi.json from scripts/kalshi_feed.py, none when the quote is over 10¢ wide). Pregame only. Picks, ★ and records still use Vegas. The Streak Board panel counts Kalshi lines only.
+- Dec 24: **College football model, live mode built** (scripts/cfb_live.py; still in shadow until the owner OKs the switch). The Dec 24 shadow run matched the Claude task 15 of 15, after 15 of 15 on Dec 18. Three runs: Thursday picks (grades last week, PDF, line log, phone summary), Sunday opening lines, and "reprice" for the games left this week. Saves to data/cfb/ (picks, results, clv, briefings, record.json). A test run redid what the Claude tasks saved: weeks 15-17 grades, five line-tracking files, today's line log, formula totals and the week number all match (line edges can differ by 0.1 from rounding). publish_data.py and tracker_sync.py read the repo's files first and Drive's when there are none. To go live: MODE in cfb.yml, and the two clock lines noted there.
+- Dec 23: the owner bets through Coinbase (Kalshi's markets, flat 2¢ a contract). Game rows, open cards and the model block show the Yes price on the pick, the win % it needs with the fee, and the edge vs the card's win % (kalBuy; prices ca/ch in data/kalshi.json from scripts/kalshi_feed.py, none when the quote is over 10¢ wide). Pregame only. Picks, ★ and records still use Vegas. The Streak Board panel counts Kalshi lines only.
 - Dec 23: NFL briefing no longer prints "Jr." as a last name (nfl_weekly.py patches the downloaded scripts). Clock heartbeat no longer sends false "Clock is not running" alerts when the newest run is a short duplicate.
 - Dec 23: Streak Board now runs on real DraftKings/Kalshi lines (its repo: scripts/dk_props.py). The History page's Streak Board panel follows its new record, real lines only since Dec 23. BUILD 2026-12-23-sb1.
 - Dec 23: NHL box scores now start Sep 20, not Oct 1 (scripts/player_splits.py). The season opened Sep 29, so opening-week games were missing from season hit rates, defense ranks and splits.
-- Dec 22: Arena college football timeouts (Kyle: not accurate). ESPN's college feed doesn't reset them at halftime, so the scoreboard now counts them from the play-by-play (arTos): 3 a half, 1 per overtime for the first two, then 1 for the rest; the automatic two-minute stoppage and double-logged entries aren't charged. NFL still uses ESPN's number. BUILD 2026-12-22-to1.
-- Dec 22: dark mode only (Kyle). Removed the Dark / Light / Auto switch, nxTheme(), the data-theme attribute, every light and auto style, the old design's unused color set and its Barlow fonts, and the dead nxoff/nxon switch. All colors now sit in one :root block. index.html still writes mgc_theme=dark because War Room (same site) reads it. Home's NFL, NBA and MLB logos use ESPN's dark-background versions. BUILD 2026-12-22-dk2.
-- Dec 22: **Playoff bracket** on Home, between Who to root for and Last night, with buttons for NFL, CFB, CBB, NBA and MLB (Kyle). NFL, NBA and MLB come from the new scripts/brackets.py (runs in season.yml after the sim, writes data/brackets.json): ESPN's official seeds as if the season ended today, then real results once the playoffs start, and the finished bracket stays up until the next season is under way. MLB results come from MLB's public stats feed. CFB uses cfpModel() with live scores. CBB shows the nightly projected field by region; the official field still needs data/cbb_bracket_field.json in March.
-- Dec 22: new lower half of Home (Kyle: "I want something different below that. I don't like your call or edge"; he picked three). **My teams**: followed teams with record, season odds, next game or last result, and the rating line since early November (green/red = moved half a point or more in two weeks); tap = team page; Edit removes teams or adds any NFL, CFB, NBA, CBB, MLB or NHL team. Astros, Bills, 49ers, Lions and Chiefs are followed once automatically per device (store key favseed). **Who to root for**: NFL games left this week that move your teams' playoff, division or #1-seed odds. season_sim.py's new nfl_root() (100,000 runs, own random stream) writes season_sim.json "root"; only effects of 1+ point and 4 standard errors are kept. **Last night**: your teams' results, then biggest upset (by the pick's win %), comeback (from the score after each period), closest finish and blowout. Removed: Your call, Edges, todaysPlays() and the three downloads only they used. BUILD 2026-12-22-hm2 (hm1 asked ESPN's plain team page, which refuses web pages; it now uses the team's schedule, and the standings for the add list).
+- Dec 22: Arena college football timeouts (the owner: not accurate). ESPN's college feed doesn't reset them at halftime, so the scoreboard now counts them from the play-by-play (arTos): 3 a half, 1 per overtime for the first two, then 1 for the rest; the automatic two-minute stoppage and double-logged entries aren't charged. NFL still uses ESPN's number. BUILD 2026-12-22-to1.
+- Dec 22: dark mode only (the owner). Removed the Dark / Light / Auto switch, nxTheme(), the data-theme attribute, every light and auto style, the old design's unused color set and its Barlow fonts, and the dead nxoff/nxon switch. All colors now sit in one :root block. index.html still writes mgc_theme=dark because War Room (same site) reads it. Home's NFL, NBA and MLB logos use ESPN's dark-background versions. BUILD 2026-12-22-dk2.
+- Dec 22: **Playoff bracket** on Home, between Who to root for and Last night, with buttons for NFL, CFB, CBB, NBA and MLB (the owner). NFL, NBA and MLB come from the new scripts/brackets.py (runs in season.yml after the sim, writes data/brackets.json): ESPN's official seeds as if the season ended today, then real results once the playoffs start, and the finished bracket stays up until the next season is under way. MLB results come from MLB's public stats feed. CFB uses cfpModel() with live scores. CBB shows the nightly projected field by region; the official field still needs data/cbb_bracket_field.json in March.
+- Dec 22: new lower half of Home (the owner: "I want something different below that. I don't like your call or edge"; he picked three). **My teams**: followed teams with record, season odds, next game or last result, and the rating line since early November (green/red = moved half a point or more in two weeks); tap = team page; Edit removes teams or adds any NFL, CFB, NBA, CBB, MLB or NHL team. Astros, Bills, 49ers, Lions and Chiefs are followed once automatically per device (store key favseed). **Who to root for**: NFL games left this week that move your teams' playoff, division or #1-seed odds. season_sim.py's new nfl_root() (100,000 runs, own random stream) writes season_sim.json "root"; only effects of 1+ point and 4 standard errors are kept. **Last night**: your teams' results, then biggest upset (by the pick's win %), comeback (from the score after each period), closest finish and blowout. Removed: Your call, Edges, todaysPlays() and the three downloads only they used. BUILD 2026-12-22-hm2 (hm1 asked ESPN's plain team page, which refuses web pages; it now uses the team's schedule, and the standings for the add list).
 - Dec 22: game cards no longer show the season-stats total ("DET by 0.4 points on season stats"). It left out home advantage and injuries, so it could point the other way from the pick. The bars and the biggest gap stay; War Room has the full comparison. BUILD 2026-12-22-gap1.
-- Dec 22: Arena bug check (Kyle: "Bug check the arena"). Fixes: during a timeout ESPN's situation drops the ball spot and the timeout play carries a bogus one, so the field put GA Southern's ball at the TOL 8 (red zone lit) instead of its own 8; the field now places the ball from the last real play. Day-by-day sports (NBA, college hoops, NHL, soccer) now also load yesterday's scoreboard until 6 AM, so a game still going past midnight doesn't vanish from the Arena. The header no longer sits on "Loading…" in the Arena (shows Updated N min ago) or Fantasy. Live Moneyline shows "Vegas 70%" instead of "V70". BUILD 2026-12-22-ar1. ar2: ESPN refuses a date range for those sports, so the after-midnight load asks for the two days separately (ar1 left them empty between midnight and 6 AM).
-- Dec 22: trim (Kyle: "trim any unnecessary stuff"). Removed classic.html (old design copy, frozen since Dec 13; still in git history) and its menu link; the one-off NHL backtests (nhl-mp-bt.yml, nhl_mp_bt.py, nhl_goalie_bt.py and their result files) and data/ufc_backtest.json (nothing read them); dead nxFeatured() and the unused .xo-act CSS. Fantasy Leagues no longer runs every 15 minutes (no data/fantasy_cfg.json, so every run skipped). All workflows moved to actions/checkout@v5 and setup-python@v6 (GitHub is retiring the Node 20 versions).
+- Dec 22: Arena bug check (the owner: "Bug check the arena"). Fixes: during a timeout ESPN's situation drops the ball spot and the timeout play carries a bogus one, so the field put GA Southern's ball at the TOL 8 (red zone lit) instead of its own 8; the field now places the ball from the last real play. Day-by-day sports (NBA, college hoops, NHL, soccer) now also load yesterday's scoreboard until 6 AM, so a game still going past midnight doesn't vanish from the Arena. The header no longer sits on "Loading…" in the Arena (shows Updated N min ago) or Fantasy. Live Moneyline shows "Vegas 70%" instead of "V70". BUILD 2026-12-22-ar1. ar2: ESPN refuses a date range for those sports, so the after-midnight load asks for the two days separately (ar1 left them empty between midnight and 6 AM).
+- Dec 22: trim (the owner: "trim any unnecessary stuff"). Removed classic.html (old design copy, frozen since Dec 13; still in git history) and its menu link; the one-off NHL backtests (nhl-mp-bt.yml, nhl_mp_bt.py, nhl_goalie_bt.py and their result files) and data/ufc_backtest.json (nothing read them); dead nxFeatured() and the unused .xo-act CSS. Fantasy Leagues no longer runs every 15 minutes (no data/fantasy_cfg.json, so every run skipped). All workflows moved to actions/checkout@v5 and setup-python@v6 (GitHub is retiring the Node 20 versions).
 - Dec 22: War Room shipped its embed=1 mode (title and theme button hidden, theme read from mgc_theme, "Back" button), so the dashboard's frame no longer hides or clicks things inside War Room; it only keeps links to the dashboard in-page and the address bar in step.
-- Dec 22: War Room inside the dashboard (Kyle picked "Embed the live War Room"). The War Room button (bottom bar, side menu switch) and every "Full matchup / War Room ›" link open it as a dashboard page (#/war, #/war/<lg>/<id>) in a same-origin frame: dashboard header, menu, bottom bar and theme around it; its title and theme button hidden; its theme follows the dashboard's; links back to the dashboard stay here. War Room itself still lives in kfarris85/war-room (other chat).
+- Dec 22: War Room inside the dashboard (the owner picked "Embed the live War Room"). The War Room button (bottom bar, side menu switch) and every "Full matchup / War Room ›" link open it as a dashboard page (#/war, #/war/<lg>/<id>) in a same-origin frame: dashboard header, menu, bottom bar and theme around it; its title and theme button hidden; its theme follows the dashboard's; links back to the dashboard stay here. War Room itself still lives in kfarris85/war-room (other chat).
 - War Room now rates MLB teams (lineup, starting pitching, bullpen), so the Matchup card on the MLB page will show bars once games start in the spring. The card's edge reads in runs with two decimals, like goals in hockey and soccer.
 
 # Simpler game cards (Dec 20, 2026)
 
-- Dec 22: interactive Home (Kyle: "Make me a more interactive home screen, I want to keep the multiview"). My Multiview stays on top; then Today (swipeable game cards from every sport, sport chips, Live / Up next / Final, + adds to Multiview), Your call (pick today's 5 closest games, then the model and Kalshi show; You vs the model record kept on the device) and Edges (Plays / Line moves / Streaks tabs).
-- Kyle: simplify the game cards, more like War Room, keep the helpful information. He picked all seven ideas.
+- Dec 22: interactive Home (the owner: "Make me a more interactive home screen, I want to keep the multiview"). My Multiview stays on top; then Today (swipeable game cards from every sport, sport chips, Live / Up next / Final, + adds to Multiview), Your call (pick today's 5 closest games, then the model and Kalshi show; You vs the model record kept on the device) and Edges (Plays / Line moves / Streaks tabs).
+- The owner: simplify the game cards, more like War Room, keep the helpful information. He picked all seven ideas.
 - **One tap opens the card.** The quick panel and "Full details" were two layers; now a row (List or Matchup) opens one card. "Close" at the bottom.
 - **One win %.** The headline is the number the ★ uses (model blended with the market), with one bar in the pick team's color. One line under it: raw model %, Vegas/Kalshi %, agree or how far apart. Live: "pick ahead · live 80%" (ESPN live win chance for the pick). Final: ✓ Hit / ✗ Miss. The rows show the same % (they used to show the raw model %).
 - **One facts line:** Line · total, and the model's projected score (plus weather for outdoor games). The model spread/total rows and Kalshi numbers moved to the Model tab's table.
@@ -90,7 +101,7 @@
 - Line check, Simulate and Arena moved into the ⋯ menu with Multiview and Follow; the tool opens inside the card with a ✕.
 - Removed: live win-probability bar (now a number), injury flag list (Injuries tab has them, with a count), moneyline bars box, quick-panel weather box. 89 lines of dead JS and 58 CSS rules.
 - page_test.py / bug_sweep.py open games with one tap.
-- Dec 20: List view removed (Kyle: "Take off the list view."). Matchup is the only game view; the Matchup/List switch is gone. Games without War Room ratings (small schools, UFC, golf) still show as a compact row.
+- Dec 20: List view removed (the owner: "Take off the list view."). Matchup is the only game view; the Matchup/List switch is gone. Games without War Room ratings (small schools, UFC, golf) still show as a compact row.
 - Fix (gc3/gc4): college hoops cards asked for data/torvik.json (not published) while cbbd.json was still loading; T-Rank is now only tried if CBBD fails.
 - Fix (gc2): during and after a game the comparison uses the pregame Vegas % (Kalshi is a live price once play starts); the live player line got its spacing back (it shared a class with the line value note).
 
@@ -101,12 +112,12 @@
 - Saturday formula totals now count this week's finished games (the Claude Saturday task's rule). It only affects teams that already played, whose games aren't in the Saturday file.
 - **Test runs** (mode=test, grade_week=14): Week 14 grade 15 of 15 games identical to the Claude "2026 Week 14 Results"; CLV results 15 of 15 (Dec 9 Wed) and 14 of 14 (Dec 12 Sat) identical; season record 84–31, Best Picks 37–6, ATS 58–54 (same as the Claude label).
 - publish_data.py reads data/nfl/picks/ first (Saturday rows over Wednesday's) and falls back to the Drive sheets; tracker_sync.py adds repo-graded weeks. Both change nothing until data/nfl has files.
-- **Dec 20, 10:40 AM ET: Kyle said yes. MODE: live** at Wed 7:36 AM / Sat 6:37 PM CT; the Claude tasks "Weekly NFL 25-Game Team Stats" and "Saturday NFL Picks Update" are turned off; the "Weekly NFL Results Report", "Monthly Model Review" and "Season Tracker Sync" prompts point at data/nfl/.
+- **Dec 20, 10:40 AM ET: the owner said yes. MODE: live** at Wed 7:36 AM / Sat 6:37 PM CT; the Claude tasks "Weekly NFL 25-Game Team Stats" and "Saturday NFL Picks Update" are turned off; the "Weekly NFL Results Report", "Monthly Model Review" and "Season Tracker Sync" prompts point at data/nfl/.
 - nfl.yml: mode input (shadow / test / live), grade_week input, commit step and failure alert for live, NTFY_TOPIC.
 
 # Yahoo projections on the player card (Dec 19, 2026, night)
 
-- Kyle: fantasy projections for Yahoo, shown when he searches a player, checked against his models, without Yahoo's own numbers (Yahoo's terms don't allow a job that copies them).
+- The owner: fantasy projections for Yahoo, shown when he searches a player, checked against his models, without Yahoo's own numbers (Yahoo's terms don't allow a job that copies them).
 - **Search a player → Yahoo projection** (NFL QB/RB/WR/TE and NBA): next game, projected points in Yahoo default scoring (NFL half-PPR; NBA points league and High Score), the middle-half range, the projected stat line, and what his game model's team score did to it. Out players show 0 and "if he played".
 - Math: `ypCalc()` in app.js; the numbers and the test results are in the comment above it. Game model's team score is used at half strength (square root of score / team average). Defense vs position was tested for the NFL and hurt, so it's out.
 - Checked on this season only (not used to build it). Average miss (RMSE): NFL 6.90 vs 7.16 for the Fantasy tab's formula (1,455 player games); NBA 10.17 vs 10.34 (4,630). With his models' saved pregame scores: NBA 10.14 vs 10.17 without; NFL 6.91 vs 6.93 (likely, not proven). Range holds 48% / 51% of results vs a target of 50%.
@@ -116,7 +127,7 @@
 
 # Weak signal and push grades (Dec 19, 2026, night)
 
-- Kyle: nothing loading on the dashboard and War Room. Both sites and ESPN were up; his connection was the likely cause. But the apps only used their saved copies when a request failed, not when it stalled, so a stalled signal left a blank page.
+- The owner: nothing loading on the dashboard and War Room. Both sites and ESPN were up; his connection was the likely cause. But the apps only used their saved copies when a request failed, not when it stalled, so a stalled signal left a blank page.
 - **Fixed (sw.js):** a stalled page or data file gives way to the saved copy after 4 s (0.5 s for the rest of the page once the page itself has stalled). The network copy still lands and is kept. A file asked for with ?v= only falls back to that same version.
 - **Fixed (sw.js):** each release deleted every saved copy on kfarris85.github.io, including War Room's and the saved scores (gc-sb-backup). Now only old gc-v* shells go, and the last data files carry over to the new one. The versioned app.css / app.js are saved at install. loadData() gives up on a stalled file after 20 s.
 - **Fixed (app.js getJSON):** if ESPN is slow, the saved scores show after 4 s and the live ones replace them when they land (was 12 s of nothing).
@@ -133,7 +144,7 @@
 
 # War Room replaces Streaks in the menus (Dec 19, 2026)
 
-- Kyle: change Streaks on the dashboard menus to War Room.
+- The owner: change Streaks on the dashboard menus to War Room.
 - Phone bottom bar: "Streaks" → "War Room" (target icon), opens https://kfarris85.github.io/war-room/?from=dash. With betting odds off, that slot still shows Fantasy.
 - Side menu switch: "Game Center | Streak Board" → "Game Center | War Room".
 - Streak Board is still one tap away from Home ("Longest prop streaks → Board"), player names, and the Streak Board record on Track record.
@@ -141,7 +152,7 @@
 
 # Cards view removed, sport pages trimmed (Dec 19, 2026)
 
-- Kyle: take Cards off, keep Matchup and List, trim anything clunky.
+- The owner: take Cards off, keep Matchup and List, trim anything clunky.
 - **View switch** is Matchup | List. Anyone saved on Cards lands on Matchup. Full details still opens the full card.
 - **Top of sport pages:** the count chips no longer repeat the filter row (model picks, best picks, top plays, best payouts, value dropped; games, live and the day's records stay). Line value is one line: "Line value ✓: beats the close 56.9% (427–323 · avg +0.21 pts) · ATS 816–795 (50.7%, need 52.4%)".
 - **Quick panel:** no weather box on indoor games (it only ever said "No weather effect"); no six-color "Cover % colors" legend; the moneyline box keeps its one-line model-vs-Vegas sentence (the season accuracy paragraph lives on Track record).
@@ -160,7 +171,7 @@
 
 # Cleanup 2: stake sizing, hot/cold, Game sim, Matchup, Player props, old design (Dec 19, 2026)
 
-- Kyle approved cuts 1, 2, 3, 4, 6 and 7 from the cleanup list (kept Arena and Multiview).
+- The owner approved cuts 1, 2, 3, 4, 6 and 7 from the cleanup list (kept Arena and Multiview).
 - **Stake sizing:** the "stake $X / % of bankroll" note is gone from value picks and total leans. "Good to" numbers stay.
 - **Hot/cold icons** (🔥/🧊 in the menus) and the "Hottest sport" streak box are gone; the other streak boxes stay.
 - **Game sim and Matchup pages** removed; Line check stays (its "Simulate this game" link is gone). The in-card Simulate tab on game cards is unchanged.
@@ -172,7 +183,7 @@
 
 # Cleanup: parlay builder, My bets and the Today heat map removed (Dec 19, 2026)
 
-- Kyle asked to remove the **Parlay builder**, **My bets** and the **heat map** (the red-to-green Today tile grid on Home).
+- The owner asked to remove the **Parlay builder**, **My bets** and the **heat map** (the red-to-green Today tile grid on Home).
 - Gone with them: the "+ Log bet" buttons and the bet sheet on game cards, the ⋯ menu's "Log a bet", the props page's "+ Parlay" button, the hidden play-money slip (SLIP_OFF code), and the classic Home (`renderHomeClassic`; the classic design was already retired).
 - A reachability pass deleted every function nothing could reach any more: 103 declarations, about 1,050 lines of app.js (6,700 → 5,655) and 107 CSS rules. Some of it was already dead before today (old model-line chips, an injury alert row, Fox stats block, the old Home spotlight).
 - The ⋯ menu on cards now holds Multiview and Follow team. Home keeps My Multiview, Today's plays, line moves, prop streaks and saved props.
@@ -182,7 +193,7 @@
 
 # Week sports open on today (Dec 19, 2026)
 
-- Kyle: past games sat at the top of the list. NFL and College FB now open on **today's games only**. The other days of that week are buttons beside the week arrows (Thu 17, Today, Sun 20…), plus **All week**. The arrows still change the week; another week opens on All week, with a Today button to come back.
+- The owner: past games sat at the top of the list. NFL and College FB now open on **today's games only**. The other days of that week are buttons beside the week arrows (Thu 17, Today, Sun 20…), plus **All week**. The arrows still change the week; another week opens on All week, with a Today button to come back.
 - No games today: it opens on the next day that has some, or the last day once the week is over. A game still being played after midnight stays on Today.
 - The filters (Live, Value picks, Best picks, My teams) and search look through the whole week unless a day was tapped. Opening a game from Home or a link switches to that game's day.
 - Bowl season: ESPN files every bowl (Dec 15 to Jan 26) under one week, so there the button says **All bowls** and January days carry the month (Fri Jan 1).
@@ -190,14 +201,14 @@
 
 # ESPN warning: retry first, then say what actually happened (Dec 19, 2026)
 
-- Kyle saw "ESPN isn't responding" while ESPN was up. Cause: any single missed scoreboard request (a phone waking up, a weak signal) put the warning up at once, and nothing retried for up to 2 minutes.
+- The owner saw "ESPN isn't responding" while ESPN was up. Cause: any single missed scoreboard request (a phone waking up, a weak signal) put the warning up at once, and nothing retried for up to 2 minutes.
 - Now a missed scoreboard is asked for again after 1.2 s before anything shows. If that fails too, the saved copy is used and the page keeps trying by itself: 8 s, 15 s, then every 30 s, and right away when the phone wakes or its signal returns.
 - The message now says which it is: you're offline, one sport's scores didn't load, or ESPN couldn't be reached. Requests lost while the page is in the background are ignored. Failures are tracked per feed (`SB` in app.js, replaces `S.sbBackup`).
 - The header's "Updated" time now shows the saved copy's age instead of "just now".
 
 # Matchup view: War Room game cards (Dec 19, 2026)
 
-- **New Matchup view** on every sport page, beside List and Cards (Kyle: "I love the game cards, can you integrate them to the dashboard?"). Each card shows record and power rank, a bar per area (up = away team better, down = home), who is better overall on season stats, the biggest gap, then the model's pick, cover % and moneyline as in List. Everyone starts on it once (`mgc_nxview_m`); the List / Cards choice is remembered as before.
+- **New Matchup view** on every sport page, beside List and Cards (the owner: "I love the game cards, can you integrate them to the dashboard?"). Each card shows record and power rank, a bar per area (up = away team better, down = home), who is better overall on season stats, the biggest gap, then the model's pick, cover % and moneyline as in List. Everyone starts on it once (`mgc_nxview_m`); the List / Cards choice is remembered as before.
 - Tap a card for the same quick panel as List. **Matchup ›** opens War Room's full-screen comparison (`war-room/?from=dash#/<lg>/<ESPN id>`), where Back returns here. The expanded card has the same link.
 - **Data:** `https://kfarris85.github.io/war-room/data/cards.json` (35 KB, built by the war-room repo 4x a day), re-read every 10 min. If it can't load, or a team isn't in it (MLB, non-D1 opponents), the game shows as a List row. The "on season stats" number comes from War Room's ratings, has no home field or injuries in it, and is separate from the model's projected score.
 - Works with the odds-off switch (the pick line disappears). Code: `wr*` functions next to `S.nxView` in app.js, `.wc*` in app.css. Page Test checks that the cards draw.
@@ -265,7 +276,7 @@ Basketball, hockey, soccer and baseball now get the same treatment as football: 
 
 # Arena looks like ESPN's Gamecast (Dec 13, 2026)
 
-Kyle's reference: ESPN Gamecast. Arena now has the game strip on top, then a big scoreboard (logos, full names, records, scores, timeout dots, who has the ball, the line score by quarter / period / inning, TV), a **Current drive** card with the field in perspective (light turf in light mode, slate in dark; end zones in team colors with the team name, goal posts, yard numbers underneath, the down & distance on the field, the drive drawn play by play), the last play with ESPN's win %, **Play-by-play** with Scoring plays / All plays (football, hockey, soccer, baseball), and **Game leaders** (passing / rushing / receiving; points / rebounds / assists; goals / assists / points; soccer's top three). No player photos: a team-colored jersey number stands in. Model picks, win % line and drive / sport stats sit in the side column on a computer and below on a phone.
+The owner's reference: ESPN Gamecast. Arena now has the game strip on top, then a big scoreboard (logos, full names, records, scores, timeout dots, who has the ball, the line score by quarter / period / inning, TV), a **Current drive** card with the field in perspective (light turf in light mode, slate in dark; end zones in team colors with the team name, goal posts, yard numbers underneath, the down & distance on the field, the drive drawn play by play), the last play with ESPN's win %, **Play-by-play** with Scoring plays / All plays (football, hockey, soccer, baseball), and **Game leaders** (passing / rushing / receiving; points / rebounds / assists; goals / assists / points; soccer's top three). No player photos: a team-colored jersey number stands in. Model picks, win % line and drive / sport stats sit in the side column on a computer and below on a phone.
 
 # Line check and Simulate game in Cards view (Dec 13, 2026)
 
@@ -330,15 +341,15 @@ Open any game row (tap it) and the quick panel now has **Line check** and **Simu
 
 # New design is permanent (Dec 13, 2026)
 
-Kyle made the new design permanent on both sites. `index.html` always opens in it (the `?new=` switch is gone). The classic design is saved as **classic.html** on each site (dashboard/classic.html, streak-board/classic.html), the same code with the new design turned off; the menu links to it as "Old design (saved copy)". The PC copy of the classic page is Documents\Sports Dashboard\Sports Dashboard (classic).html.
+The owner made the new design permanent on both sites. `index.html` always opens in it (the `?new=` switch is gone). The classic design is saved as **classic.html** on each site (dashboard/classic.html, streak-board/classic.html), the same code with the new design turned off; the menu links to it as "Old design (saved copy)". The PC copy of the classic page is Documents\Sports Dashboard\Sports Dashboard (classic).html.
 
 # Cover % colors (Dec 13, 2026)
 
-New design only: the model's cover % is color-coded everywhere it shows (game rows, Home tables, featured game), blue (worst) to green (best): blue under 50, light blue 50 to 52.4 (break-even), teal 52.4 to 55, mint 55 to 60, green 60 to 65, solid green 65+. (First version was a blue-to-red temperature scale; Kyle asked for blue to green.) The open row shows the legend; hovering a chip explains break-even and that spreads have hit 50.9% overall. Light-theme shades are darker for contrast.
+New design only: the model's cover % is color-coded everywhere it shows (game rows, Home tables, featured game), blue (worst) to green (best): blue under 50, light blue 50 to 52.4 (break-even), teal 52.4 to 55, mint 55 to 60, green 60 to 65, solid green 65+. (First version was a blue-to-red temperature scale; the owner asked for blue to green.) The open row shows the legend; hovering a chip explains break-even and that spreads have hit 50.9% overall. Light-theme shades are darker for contrast.
 
 # New design preview, round 3: game rows (Dec 13, 2026)
 
-Kyle picked option A from the card mockups. With the new design on (`?new=1`), every sport page shows each game as a scoreboard row: time or live clock, both teams with score (faded projection before kickoff), and the model's spread pick with cover % (✓/✗ once final, covering/not covering while live). Tap a row for the quick panel: line, total with model number, model confidence, **weather** (kickoff-hour forecast or live conditions, "Indoors" for domes and indoor sports, plus the wind adjustment when the model applied one), the first lines of the model's reasoning, injury/weather alerts, + Multiview and Full details. Full details opens the full card with its tabs; Hide details goes back to the row. Classic design unchanged.
+The owner picked option A from the card mockups. With the new design on (`?new=1`), every sport page shows each game as a scoreboard row: time or live clock, both teams with score (faded projection before kickoff), and the model's spread pick with cover % (✓/✗ once final, covering/not covering while live). Tap a row for the quick panel: line, total with model number, model confidence, **weather** (kickoff-hour forecast or live conditions, "Indoors" for domes and indoor sports, plus the wind adjustment when the model applied one), the first lines of the model's reasoning, injury/weather alerts, + Multiview and Full details. Full details opens the full card with its tabs; Hide details goes back to the row. Classic design unchanged.
 
 # NBA news-triggered re-price + ESPN blend test: Dec 13, 2026
 
@@ -347,7 +358,7 @@ Kyle picked option A from the card mockups. With the new design on (`?new=1`), e
 
 # Cards: Kalshi net and Price rows removed: Dec 13, 2026
 
-Kyle's call: the Kalshi after-fee row (added this morning) and the ✓ best-pick "Price" row (fair price / worth it at) are off the cards. "Good to" on ★ value picks and the Kalshi % row stay.
+The owner's call: the Kalshi after-fee row (added this morning) and the ✓ best-pick "Price" row (fair price / worth it at) are off the cards. "Good to" on ★ value picks and the Kalshi % row stay.
 
 # Kalshi after-fee check + season-sim fix: Dec 13, 2026
 
@@ -362,7 +373,7 @@ Kyle's call: the Kalshi after-fee row (added this morning) and the ✓ best-pick
 
 # New design preview (soft launch): Dec 13, 2026
 
-Open either site with `?new=1` to turn it on for that browser (both sites share the switch), `?new=0` or the link at the bottom of the menu to go back. With it off, nothing changes. Kyle approved the "blend" mockup: sidebar menu from Midnight Pro, page layout from Graphite Signal.
+Open either site with `?new=1` to turn it on for that browser (both sites share the switch), `?new=0` or the link at the bottom of the menu to go back. With it off, nothing changes. The owner approved the "blend" mockup: sidebar menu from Midnight Pro, page layout from Graphite Signal.
 
 1. **Look:** navy / gold / sky blue, Inter type, dark by default with Light and Auto in the menu.
 2. **Menu:** Game Center ↔ Streak Board switch, Home and Multiview (with count) on top, Sports, Tools, then a closed "Record & system" group (Track record, My bets, System status; the dot shows system health). Phone: tab bar with Home, last sport, Multiview, Streaks, Menu.
@@ -571,12 +582,12 @@ Statistical model output, not betting advice.
 - The public-ESPN "Add a league" box is now a collapsed option on the tab.
 
 ## Fantasy: private ESPN + Yahoo leagues through GitHub (Dec 18, 2026)
-- data/fantasy_cfg.json: two leagues (removed later the same day at Kyle's request). Every device sees them and picks its own team.
+- data/fantasy_cfg.json: two leagues (removed later the same day at the owner's request). Every device sees them and picks its own team.
 - scripts/fantasy_league.py: Yahoo reader (XML API: standings, rosters with week points, scoreboard); Yahoo players mapped to ESPN ids by name+position
   so the tab's player data lines up. OAuth refresh token kept ENCRYPTED in data/yahoo_token.enc (key = YAHOO_CLIENT_SECRET secret).
   fantasy_league.json gets "pending" for leagues waiting on setup; the Fantasy tab shows what's missing.
 - New workflow "Yahoo connect": paste the one-time code Yahoo shows; it saves the sign-in and reads the leagues right away.
-- Needs from Kyle: ESPN_S2 + ESPN_SWID secrets; a Yahoo developer app (Installed Application, Fantasy Sports read, redirect oob),
+- Needs from the owner: ESPN_S2 + ESPN_SWID secrets; a Yahoo developer app (Installed Application, Fantasy Sports read, redirect oob),
   Yahoo's Fantasy API confirmation form, YAHOO_CLIENT_ID + YAHOO_CLIENT_SECRET secrets, then the sign-in.
 
 ## Fantasy: add your own ESPN league on each device (Dec 18, 2026)
@@ -730,7 +741,7 @@ It shows two columns on a phone and wider cards on a computer. The button at the
 - sw cache gc-v1157.
 
 ## 2026-12-14 nx34 — CFBD key in; college hoops from CollegeBasketballData
-- CFBD_API_KEY added by Kyle. cfbd.json: 138 FBS teams, all matched to ESPN (CFBD ids are ESPN ids).
+- CFBD_API_KEY added by the owner. cfbd.json: 138 FBS teams, all matched to ESPN (CFBD ids are ESPN ids).
 - New cbbd source in scripts/team_sources.py (same key): adjusted offense / defense / net ratings with ranks, pace, four factors, 3P% -> data/cbbd.json (363 of 365 matched; St. Thomas-Minnesota and New Orleans unmatched).
 - College hoops game details now show "Adjusted efficiency · college hoops" from CBBD (T-Rank used only if CBBD's file is missing).
 - CFB table: drive start shown as own yard line (CFBD gives yards to goal).

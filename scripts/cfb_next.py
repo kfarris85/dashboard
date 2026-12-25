@@ -1,4 +1,4 @@
-"""College football model, live since Dec 23 2026 (Kyle OK'd the switch). Statistical model, not betting advice.
+"""College football model, live since Dec 23 2026 (the owner OK'd the switch). Statistical model, not betting advice.
 The picks come from Drive: build_ratings.py there carries a copy of this file and turns the five pieces into one rating per team.
 Five pieces, blended with weights fitted on 2013-25 (data/watch/cfb_next_state.json):
   mar   opponent-adjusted scores (longer memory, smaller recruiting bonus than the live model)

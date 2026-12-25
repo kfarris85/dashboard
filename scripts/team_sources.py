@@ -1,4 +1,4 @@
-"""More team-stat sources for game details (Kyle, Dec 14 2026: "add all 3").
+"""More team-stat sources for game details (the owner, Dec 14 2026: "add all 3").
 
     python3 -I scripts/team_sources.py <repo dir> [torvik] [moneypuck] [cfbd]
 
@@ -25,7 +25,7 @@ import sys, os, re, json, csv, io, time, difflib, unicodedata, datetime as dt, u
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 # T-Rank answers GitHub's servers with 403 Forbidden (Dec 14 2026 run), so it is off by default; run it by name
 # (`... team_sources.py . torvik`) if Bart Torvik allows it. College hoops goes to CollegeBasketballData instead (same key as CFBD).
-ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd', 'nflverse', 'nba4', 'mls', 'ufcstats', 'pgastats'}
+ONLY = set(sys.argv[2:]) or {'moneypuck', 'cfbd', 'cbbd', 'nflverse', 'nba4', 'mls', 'pgastats'}
 DATA = os.path.join(ROOT, 'data')
 UA = 'Mozilla/5.0 (compatible; kfarris85-dashboard/1.0; +https://kfarris85.github.io/dashboard/)'
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -407,74 +407,6 @@ def mls():
     write('asa_mls.json', {'updated': NOW.isoformat(timespec='seconds'), 'season': season, 'source': 'American Soccer Analysis',
                            'stage': 'Regular Season', 'teams': teams})
 
-# ---------------------------------------------------------------- UFCStats (UFC fighters; Dec 14 2026: "UFC defensive stats")
-def ufcstats():
-    """Career strike / grappling numbers from UFCStats.com (the UFC's official stats site) for every fighter on the
-    upcoming cards in data/ufc.json, keyed by ESPN athlete id: SLpM, SApM, striking accuracy and defense, takedowns,
-    takedown accuracy and defense, submission attempts. These are raw career numbers (ESPN's on the cards are shrunk)."""
-    path = os.path.join(DATA, 'ufcstats.json')
-    U = json.load(open(os.path.join(DATA, 'ufc.json')))
-    want = {}
-    for ev in U.get('events', []):
-        for f in ev.get('fights', []):
-            if f.get('state') == 'post': continue
-            for k in ('a', 'b'):
-                x = f.get(k) or {}
-                if x.get('id') and x.get('name'): want[str(x['id'])] = x['name']
-    try: old = json.load(open(path))
-    except Exception: old = {}
-    if want and set(want) <= set(old.get('fighters', {})) and old.get('updated') and \
-            (NOW - dt.datetime.fromisoformat(old['updated'])).total_seconds() < 6 * 3600 and os.environ.get('FORCE') != '1':
-        print('ufcstats: same fighters, updated in the last 6 hours; skipped'); return
-    BASE = 'https://www.ufcstats.com'
-    links = {}   # normalized name -> fighter-details url, from the upcoming events' pages
-    up = get(f'{BASE}/statistics/events/upcoming')
-    # Dec 14 2026: UFCStats answers automated requests with a JavaScript "Checking your browser" bot check. We don't
-    # work around bot checks: log it, keep the last file, and let the UFC cards use ESPN's numbers. Resumes on its own
-    # if the site drops the check.
-    if 'Checking your browser' in up or ('requires JavaScript' in up and 'event-details' not in up):
-        print('ufcstats: the site is showing a bot check to automated requests; skipped (old file kept, cards use ESPN stats)')
-        return
-    evs = list(dict.fromkeys(re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/event-details/[0-9a-f]+)"', up)))[:4]
-    for u in evs:
-        h = get(u); time.sleep(1)
-        for href, nm in re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/fighter-details/[0-9a-f]+)"[^>]*>\s*([^<]+?)\s*<', h):
-            links.setdefault(norm(nm), href)
-    print(f'ufcstats: upcoming page {len(up)} chars, {len(evs)} event pages, {len(links)} fighter links on them; first event {evs[:1]}')
-    if not links: print('ufcstats: upcoming page starts:', re.sub(r'\s+', ' ', up[:400]))
-    def lookup(name):
-        k = norm(name)
-        if k in links: return links[k]
-        parts = name.split()
-        q = urllib.parse.quote(parts[-1] if parts else name)   # not on the event pages: the site search, full-name match only
-        try:
-            h = get(f'{BASE}/statistics/fighters/search?query={q}'); time.sleep(1)
-        except Exception: return None
-        rows = re.findall(r'<tr class="b-statistics__table-row">(.*?)</tr>', h, re.S)
-        for r in rows:
-            a = re.findall(r'href="(https?://(?:www\.)?ufcstats\.com/fighter-details/[0-9a-f]+)"[^>]*>\s*([^<]*?)\s*<', r)
-            if len(a) >= 2 and norm(a[0][1] + a[1][1]) == k: return a[0][0]
-        return None
-    lab = {'SLpM': 'slpm', 'Str. Acc.': 'acc', 'SApM': 'sapm', 'Str. Def': 'sdef', 'TD Avg.': 'td', 'TD Acc.': 'tdacc', 'TD Def.': 'tddef', 'Sub. Avg.': 'sub'}
-    out, miss = {}, []
-    for aid, name in want.items():
-        u = lookup(name)
-        if not u: miss.append(name); continue
-        try: h = get(u); time.sleep(1)
-        except Exception as e: miss.append(name + ' (page)'); continue
-        st = {}
-        for t, v in re.findall(r'<i class="b-list__box-item-title[^"]*">\s*([^<:]+?):?\s*</i>\s*([^<]+?)\s*</li>', h):
-            t = t.strip().rstrip(':')
-            if t in lab:
-                st[lab[t]] = num(v.replace('%', '').strip())
-        if not st: miss.append(name + ' (no stats)'); continue
-        if st.get('slpm') is not None and st.get('sapm') is not None: st['diff'] = rnd(st['slpm'] - st['sapm'], 2)
-        st['url'] = u
-        out[aid] = st
-    print(f'ufcstats: {len(want)} fighters on upcoming cards, found {len(out)}, missing {len(miss)}', miss[:20])
-    if want and len(out) < 0.5 * len(want): raise RuntimeError('found fewer than half the fighters; keeping the old file')
-    write('ufcstats.json', {'updated': NOW.isoformat(timespec='seconds'), 'source': 'UFCStats.com', 'fighters': out})
-
 # ---------------------------------------------------------------- ESPN golf season stats (PGA field; Dec 14 2026)
 def pgastats():
     """Season stats from ESPN's golf API for everyone in this week's field (data/pga/odds.json): driving distance and
@@ -516,7 +448,7 @@ def pgastats():
 
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True); bad = []
-    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd), ('nflverse', nflverse), ('nba4', nba4), ('mls', mls), ('ufcstats', ufcstats), ('pgastats', pgastats)):
+    for name, fn in (('torvik', torvik), ('moneypuck', moneypuck), ('cfbd', cfbd), ('cbbd', cbbd), ('nflverse', nflverse), ('nba4', nba4), ('mls', mls), ('pgastats', pgastats)):
         if name not in ONLY: continue
         try: fn()
         except Exception as e: bad.append(name); print(f'{name} FAILED: {type(e).__name__}: {e}')

@@ -1,17 +1,18 @@
-"""ESPN feed watch (Dec 18 2026, Kyle's weakness review #4).
+"""ESPN feed watch (Dec 18 2026, the owner's weakness review #4).
 
     python3 -I scripts/espn_watch.py <repo_root>
 
 The whole site runs on ESPN's undocumented feeds. Run by Live Lines every ~10 min: for each in-season league it checks
 that the scoreboard, game summary and odds still carry the fields the site reads (ids, teams, home/away, status, scores,
-box score, odds). Two failures in a row for the same check -> one phone alert (repeats at most every 6 h); a recovery
+box score, odds). Two failures in a row for the same check -> one email (repeats at most every 12 h); a recovery
 message when it passes again. State in data/espn_watch.json (also read by the Status page).
 """
-import sys, os, json, datetime as dt, urllib.request, subprocess
+import sys, os, json, datetime as dt, urllib.request
 
 ROOT = sys.argv[1]; P = os.path.join(ROOT, "data", "espn_watch.json")
 NOW = dt.datetime.now(dt.timezone.utc); M = NOW.month
-NTFY = "https://ntfy.sh/kfarris-models-47a9150568a2"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import notify
 API = "https://site.api.espn.com/apis/site/v2/sports/"
 LG = {  # path, extra query, months in season
     "nfl": ("football/nfl", "", (9, 10, 11, 12, 1, 2)), "cfb": ("football/college-football", "groups=80&limit=400", (8, 9, 10, 11, 12, 1)),
@@ -80,7 +81,7 @@ def run():
                 c = {"ok": NOW.isoformat(timespec="seconds")}
             checks[key] = c; out[key] = err
     for t, b in alerts[:4]:
-        subprocess.run(["curl", "-s", "-m", "20", "-H", f"Title: {t}", "-H", "Priority: high", "-H", "Tags: warning", "-d", b, NTFY], capture_output=True)
+        notify.email("ESPN feed changed or down", b) if "normal" not in t else notify.clear("ESPN feed changed or down", b)
     bad = {k: v for k, v in out.items() if v}
     json.dump({"updated": NOW.isoformat(timespec="seconds"), "ok": not bad, "failing": bad, "checks": checks}, open(P, "w"), indent=0)
     print(f"ESPN watch: {len(out)} checks, {len(bad)} failing" + (f": {bad}" if bad else ""))

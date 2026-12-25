@@ -4,13 +4,12 @@ name: NFL Model
 # runs the same Drive model scripts on the same nflverse data, builds the workbook and the 7-page briefing,
 # compares every game with the Claude task's saved picks sheet, and saves nothing (files are in the run's artifact).
 # Dec 20, 2026: live mode built (scripts/nfl_live.py): grades last week + CLV, saves picks / briefing / CLV log /
-# record.json under data/nfl/ and sends the phone summary. LIVE since Dec 20, 2026 (Kyle said yes; the two Claude
+# record.json under data/nfl/. LIVE since Dec 20, 2026 (the owner said yes; the two Claude
 # NFL tasks are turned off), at the Claude tasks' old times. Manual runs can pick mode=test (live path, nothing committed, no phone message)
 # and grade_week=N (re-grade week N and compare with the Claude task's Drive Results / CLV Results).
 # scripts/nfl_weekly.py has the details.
 env:
   MODE: live
-  NTFY_TOPIC: kfarris-models-47a9150568a2
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
     # live (Dec 20, 2026): the Claude tasks' old times (Sep-Jan only)
@@ -79,12 +78,6 @@ jobs:
             sleep 10
           done
           exit 1
-      - name: Phone alert if a live run failed
-        if: failure() && (github.event.inputs.mode || env.MODE) == 'live'
-        run: |
-          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/${NTFY_TOPIC}" || true
       - name: Keep the run's files (workbook, briefing PDF, picks CSV)
         if: always()
         uses: actions/upload-artifact@v4

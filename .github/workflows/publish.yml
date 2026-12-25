@@ -32,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: publish
@@ -54,6 +55,7 @@ jobs:
       - name: Build (each step independent; failures reported at the end)
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          GH_TOKEN: ${{ github.token }}
           FORCE_ALL: ${{ inputs.force_all && '1' || '0' }}
           RUN_MODE: ${{ inputs.mode || env.MODE }}
         run: |
@@ -82,9 +84,3 @@ jobs:
         run: |
           echo "A step failed a check or couldn't read its source — see the build log. Its published file was kept."
           exit 1
-      - name: Phone alert if this run failed
-        if: failure() || cancelled()
-        run: |
-          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

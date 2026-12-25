@@ -6,7 +6,7 @@ name: Fantasy Leagues
 on:
   # Started by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax): every 15 minutes.
     # Dec 22 2026 trim: the every-15-minutes clock line is off. No data/fantasy_cfg.json exists (league IDs were removed at
-    # Kyle's request; the Fantasy tab signs in from the browser), so every run only skipped. To bring it back, add the cfg
+    # The owner's request; the Fantasy tab signs in from the browser), so every run only skipped. To bring it back, add the cfg
     # file and restore:   clock: '7-59/15 * * * *'
   workflow_dispatch:
 

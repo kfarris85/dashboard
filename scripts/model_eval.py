@@ -21,7 +21,7 @@ RNG = random.Random(12)  # fixed seed: the same data always gives the same file
 LGS = ['NFL', 'NCAA', 'NBA', 'NCAAB', 'MLB', 'NHL', 'UFC', 'EPL', 'MLS']
 DASH = {'NFL': 'nfl', 'NCAA': 'cfb', 'NBA': 'nba', 'NCAAB': 'cbb', 'MLB': 'mlb', 'NHL': 'nhl', 'UFC': 'ufc', 'EPL': 'epl', 'MLS': 'mls'}
 # A gap rule earns a ★ only with this much evidence at the pick-time number (graded, pushes out):
-# Dec 23 2026 (Kyle): no more 'testing' ★. A rule needs 150+ graded games and 95% confidence before it stars anything
+# Dec 23 2026 (the owner): no more 'testing' ★. A rule needs 150+ graded games and 95% confidence before it stars anything
 # (was 40 games at 53%). Same bar as market_layer.STAR_MIN_N / STAR_Z, which the night-before line alerts use too.
 RULE_MIN_N, RULE_MIN_MOVED = 150, 0.55
 PROVEN_N, PROVEN_Z = 150, 1.645          # one-sided 95% vs break-even
@@ -313,7 +313,7 @@ for lg in LGS:
 
 out['leagues'].setdefault('cfb', {})['opener_backtest'] = dict(CFB_OPENER, ats=ats_stats(CFB_OPENER['w'], CFB_OPENER['l']))
 
-# phone heads-up when a ★ rule changes status (on / off / proven / gone)
+# email when a ★ rule changes status (on / off / proven / gone)
 def _rule_txt(lg, r):
     if not r:
         return f'{lg.upper()}: ★ spread picks are off until a rule has 150+ graded games and beats break-even with 95% confidence'
@@ -330,14 +330,9 @@ for lg in sorted(set(OLD_RULES) | set(out['rules'])):
         changes.append(_rule_txt(lg, b))
 if changes:
     print('rule changes:', changes)
-    if os.environ.get('GITHUB_ACTIONS') == 'true' and OLD_RULES is not None:
-        try:
-            import urllib.request
-            urllib.request.urlopen(urllib.request.Request(
-                'https://ntfy.sh/' + os.environ.get('NTFY_TOPIC', 'kfarris-models-47a9150568a2'), data='\n'.join(changes).encode('utf-8'),
-                method='POST', headers={'Title': 'Model rule change', 'Tags': 'star', 'Click': 'https://kfarris85.github.io/dashboard/?lg=hist'}), timeout=20)
-        except Exception as e:
-            print('ntfy failed', e)
+    if OLD_RULES:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import notify
+        notify.email('Star rule change ' + out['updated'][:10], '\n'.join(changes), 0)
 
 path = os.path.join(DATA, 'model_eval.json')
 old = None

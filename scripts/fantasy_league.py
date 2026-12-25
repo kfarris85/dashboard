@@ -96,7 +96,7 @@ def espn_league(cfg):
 
 
 # ----------------------------------------------------------------- Yahoo (Dec 18 2026)
-# OAuth 2.0 "installed application" flow, redirect_uri=oob. The one-time "Yahoo connect" workflow trades Kyle's sign-in
+# OAuth 2.0 "installed application" flow, redirect_uri=oob. The one-time "Yahoo connect" workflow trades the owner's sign-in
 # code for a refresh token and stores it ENCRYPTED in data/yahoo_token.enc (key = the YAHOO_CLIENT_SECRET repo secret),
 # because a workflow can't write repo secrets. Each run refreshes a 1-hour access token. Nothing is printed.
 YTOK = os.path.join(D, "yahoo_token.enc")

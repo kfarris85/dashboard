@@ -13,7 +13,7 @@ Pure functions; used by publish_data.py and the daily model wrappers. Test: pyth
 """
 import os, re, sys, json, math
 
-# Dec 23 2026 (Kyle): one bar for every spread ★ - 150+ graded picks AND better than break-even with 95% confidence.
+# Dec 23 2026 (the owner): one bar for every spread ★ - 150+ graded picks AND better than break-even with 95% confidence.
 # Backtest: the old bar (40 picks, 53%) turned on for a no-skill model 76-79% of the time and its replayed college hoops
 # ★ went 40-47; a bigger minimum alone (200 picks) still fired 41-46%; this bar fires 6-8%.
 STAR_MIN_N, STAR_Z, BREAK_EVEN = 150, 1.645, 110 / 210
@@ -142,7 +142,7 @@ def apply(lg, games, ev):
     return games
 
 
-# Dec 24 2026 (Kyle): when the model picks against the Vegas favorite, the pick is the favorite. Picks against Vegas went 121-134.
+# Dec 24 2026 (the owner): when the model picks against the Vegas favorite, the pick is the favorite. Picks against Vegas went 121-134.
 # From FOLLOW_START on; the model's files (data/<league>/picks, results, CLV) and the Season Tracker keep the model's own side, so it is still
 # graded and tuned on what it said. Soccer (three-way) and UFC are left alone.
 FOLLOW_START, FOLLOW = '2026-12-25', {'nfl', 'cfb', 'nba', 'cbb', 'nhl', 'mlb'}

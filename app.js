@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const PROXY=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-/* Dec 16 2026 (Kyle): odds-off switch. When on, every line, Kalshi price, model pick, cover % and edge is hidden
+/* Dec 16 2026 (the owner): odds-off switch. When on, every line, Kalshi price, model pick, cover % and edge is hidden
    site-wide and the betting pages leave the menu. Stats, scores, win probability and the Fantasy tab stay. */
 const NOODDS=(()=>{ try{ return localStorage.getItem('mgc_noodds')==='1'; }catch(e){ return false; } })();
 const ODDS_PAGES=['stars','lines','hist'];
@@ -58,7 +58,7 @@ const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48
 const store={get(k){try{return localStorage.getItem('mgc_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mgc_'+k,v)}catch(e){}}};
 const S={league:(LEAGUES[store.get('league')]||['hist','stars','mv','lines','odds','bracket','status','ufc','pga','arena','fan'].includes(store.get('league')))?store.get('league'):'nfl',hLg:'all',hRows:null,hLive:0,hBusy:false,filter:'all',date:null,week:null,seasontype:null,events:[],open:new Set(),sum:{},wx:{},geo:{},err:null,last:null,timer:null,tick:null,next:0,token:0,weekNum:null,moneyline:null,props:{lg:null,id:null,name:'',img:'',q:'',stat:null,lines:{},top:[],find:null,ctx:null,ctxKey:null,busy:false,err:null}};
 S.league='home'; // Dec 4 2026: the dashboard opens on Home …
-/* Dec 14 2026 (Kyle): … unless the address says which page. Every page change writes #/<page> (Arena adds the game),
+/* Dec 14 2026 (the owner): … unless the address says which page. Every page change writes #/<page> (Arena adds the game),
    so a refresh stays put, the browser / phone back gesture steps back through pages, and links can be bookmarked. */
 const NAV_OK=l=>(!NOODDS||!ODDS_PAGES.includes(l))&&(!!LEAGUES[l]||['home','hist','stars','mv','lines','odds','bracket','status','ufc','pga','arena','fan','war'].includes(l));
 function navParse(h){ const m=/^#\/([a-z0-9]+)(?:\/(.+))?$/.exec(h||''); return m?{lg:m[1],sub:m[2]?decodeURIComponent(m[2]):null}:null; }
@@ -83,7 +83,7 @@ async function sbSave(key,j){ try{ if(!('caches' in window)) return; const c=awa
   await c.put(key,new Response(JSON.stringify({t:Date.now(),j}),{headers:{'Content-Type':'application/json'}})); }catch(e){} }
 async function sbLoad(key){ try{ if(!('caches' in window)) return null; const c=await caches.open(SB_CACHE), r=await c.match(key); if(!r) return null;
   const o=await r.json(); return o&&o.j&&Date.now()-o.t<36*36e5?o:null; }catch(e){ return null; } }
-/* Dec 19 2026 (Kyle: "why is ESPN not responding"): ESPN was up. One missed request out of seven or so put the warning up, and
+/* Dec 19 2026 (the owner: "why is ESPN not responding"): ESPN was up. One missed request out of seven or so put the warning up, and
    nothing retried for up to 2 min. Now a miss is retried once on the spot; if that fails too, the saved copy is used, the page
    keeps trying on its own (8 s, 15 s, then every 30 s, plus right away when the phone wakes or its signal returns), and the
    message says what actually happened: offline, one sport's scores, or ESPN as a whole. Failures are tracked per feed, so one
@@ -209,39 +209,6 @@ function grade(g,p){
 }
 function resText(r,state){ if(!r) return ''; if(state==='post') return r==='win'?'W':r==='loss'?'L':'P'; return r==='win'?'ahead':r==='loss'?'behind':'even'; }
 
-/* ---------- MoneyLine real sportsbook data (data/moneyline.json, free-tier budget-capped) ---------- */
-function mlRec(p){
-  const ml=S.moneyline; if(!p||!ml||!ml.games) return null;
-  return ml.games.find(m=>m.matched&&m.lg===S.league&&m.away===p.away&&m.home===p.home)||null;
-}
-function mlMarket(odds,type){
-  // one representative price per market, preferring the book with the
-  // freshest lastUpdate; mainPoint (when present) is the cross-book consensus line
-  if(!odds||!odds.bookmakers||!odds.bookmakers.length) return null;
-  let best=null;
-  for(const bk of odds.bookmakers){
-    const mk=(bk.markets||[]).find(x=>x.marketType===type); if(!mk) continue;
-    if(!best||new Date(mk.lastUpdate||0)>new Date(best.mk.lastUpdate||0)) best={bk,mk};
-  }
-  return best;
-}
-function mlLineHTML(g,p){
-  const rec=mlRec(p); if(!rec||!rec.odds) return '';
-  const o=rec.odds; const away=o.awayTeamName||p.away, home=o.homeTeamName||p.home;
-  const ml=mlMarket(o,'moneyline'), sp=mlMarket(o,'spread'), tot=mlMarket(o,'total');
-  const outFor=(mkt,name)=>mkt&&mkt.mk.outcomes.find(x=>x.name===name);
-  const bits=[];
-  if(sp){ const mp=sp.mk.mainPoint; const aOut=outFor(sp,away); const favHome=mp!=null?mp<0===((aOut&&aOut.point||0)>0):null;
-    bits.push(`<span class="chip">Spread ${mp!=null?(mp>0?'+':'')+mp+' '+esc(mp<0?home:away):esc(sp.bk.bookmakerName)}</span>`); }
-  if(tot){ const mp=tot.mk.mainPoint; if(mp!=null) bits.push(`<span class="chip">O/U ${mp}</span>`); }
-  if(ml){ const h=outFor(ml,home), a=outFor(ml,away);
-    const fmt=x=>x==null?'':(x>0?'+':'')+x;
-    if(h&&a) bits.push(`<span class="chip">ML ${esc(g.away.abbr||away)} ${fmt(a.price)} / ${esc(g.home.abbr||home)} ${fmt(h.price)}</span>`); }
-  if(!bits.length) return '';
-  const books=new Set(o.bookmakers.map(b=>b.bookmakerName)).size;
-  return `<div><h4>Live sportsbook line <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· ${books} book${books===1?'':'s'}</span></h4><div class="chips">${bits.join('')}</div></div>`;
-}
-function mlBadge(p){ return mlRec(p)&&mlRec(p).odds?'<span class="mv good" title="Real sportsbook line available in details">📡 Live line</span>':''; }
 /* ---------- data loads ---------- */
 // NBA late update (Dec 12 2026): the 5:47 PM CT re-price with the newest injury news. Display only; 3 PM picks stay graded.
 function loadNbaLate(){
@@ -457,7 +424,7 @@ function nxDayParts(gs){ const out=[]; let cur=null;
       out.push(['day'+k,`<h3 class="nx-dayh">${nxDayLbl(g.date)}<em>${n.length} game${n.length>1?'s':''}${lv?` · <i>${lv} live</i>`:''}</em></h3>`]); }
     out.push(['g'+g.id,card(g)]); }
   return out; }
-/* Dec 19 2026 (Kyle: "todays games on the page and the other games by using the week selector"): week sports (NFL, college football)
+/* Dec 19 2026 (the owner: "todays games on the page and the other games by using the week selector"): week sports (NFL, college football)
    open on today. The other days of that week are buttons beside the week arrows; All week shows everything. No games today: the next
    day that has some. Other weeks open on All week. A filter or a search looks through the whole week unless a day was tapped.
    S.wkDay: null = automatic, 'all', or YYYYMMDD. A game still being played always counts as today's (late starts run past midnight). */
@@ -500,7 +467,7 @@ function navSync(){
   if(location.hash===r){ if(!st.r){ try{ history.replaceState({r,d:0},'',r); }catch(e){} } navBackBtn(); return; }
   const same=st.r&&st.r.split('/')[1]===r.split('/')[1];
   try{ if(!S.navInit||same) history.replaceState({r,d:st.d||0},'',r);
-    else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); } }catch(e){}   // Dec 15 2026 (Kyle): a new page opens at its top
+    else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); } }catch(e){}   // Dec 15 2026 (the owner): a new page opens at its top
   S.navInit=true; navBackBtn();
 }
 window.addEventListener('popstate',()=>{
@@ -543,9 +510,9 @@ function render(){
   if(L.nav==='week'&&S.weekNum!=null&&picked&&P){ const wm=/Week\s*(\d+)/i.exec(P.sheet||''); if(wm&&+wm[1]!==S.weekNum){ $('navlbl').innerHTML=`Week ${S.weekNum}<small style="display:block;font-size:10px;font-weight:500;letter-spacing:0;opacity:.7">sheet: Week ${wm[1]}</small>`; $('navlbl').title=`ESPN calls this Week ${S.weekNum}; the model sheet calls it Week ${wm[1]}`; } }
   $('note').innerHTML=NOODDS?'<span>ESPN · Open-Meteo</span>':P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
   // live first, then green top plays, purple best payouts, other ★ picks, the rest, finals last; kickoff order within each
-  // Dec 2 2026: Kyle wants tip-time order. Live first, then upcoming by start time, finals last; green/purple boxes still mark the standouts.
+  // Dec 2 2026: the owner wants tip-time order. Live first, then upcoming by start time, finals last; green/purple boxes still mark the standouts.
   const grp=g=>g.state==='in'?0:g.state==='post'?2:1;
-  // Dec 17 2026 (Kyle): My teams no longer pinned to the top (the My teams filter stays). List view groups games by day:
+  // Dec 17 2026 (the owner): My teams no longer pinned to the top (the My teams filter stays). List view groups games by day:
   // days in order, and within a day live first, then upcoming by start time, finals last.
   const listV=true, dk=g=>ymd(g.date);
   const day=wkSel(), shown=evs.filter(g=>(day==='all'||gDay(g)===day)&&visible(g)).sort((a,b)=>(listV&&dk(a)!==dk(b)?a.date-b.date:0)||grp(a)-grp(b)||a.date-b.date);
@@ -927,7 +894,7 @@ function kalshiFor(g,lg){
   S.kalIx[ck]=hit; return hit;
 }
 function kalshiPickPct(g,p,lg){ const k=kalshiFor(g,lg); if(!k||!p) return null; const s=sideOf(p.pick,g); const v=s==='home'?k.ph:s==='away'?k.pa:null; return v==null?null:Math.round(v); }
-/* Dec 23 2026: Kyle bets through Coinbase, which routes to Kalshi. What the pick costs there, what it has to win with the fee in,
+/* Dec 23 2026: the owner bets through Coinbase, which routes to Kalshi. What the pick costs there, what it has to win with the fee in,
    and the edge against the card's win %. Coinbase charged a flat 2¢ a contract on all three receipts he sent. Pregame only; ★ and
    the records still use Vegas lines. */
 const CB_FEE=2;
@@ -942,7 +909,7 @@ function kalshiLine(g,lg){ if(NOODDS) return '';
   return ['Kalshi '+(fav?`${fav.abbr} ${fp}%`:'')+(k.pd!=null?` · draw ${Math.round(k.pd)}%`:''),k.sp?`${k.spTeam} -${k.sp.x}`:'',k.tot?`O/U ${k.tot.x}`:''].filter(Boolean).join(' · ');
 }
 function card(g){
-  if(S.open.has(g.id)) return cardOpen(g);   // Dec 14 2026 (Kyle): cleaner expanded card
+  if(S.open.has(g.id)) return cardOpen(g);   // Dec 14 2026 (the owner): cleaner expanded card
   const p=findPick(g); const open=S.open.has(g.id); const o=g.odds||{};
   const status=g.state==='pre'?fmtKick(g.date):g.state==='in'?liveClock(g):g.detail;
   const line=kalshiLine(g)||[o.details&&o.details!=='EVEN'?'Line '+o.details:o.details,o.overUnder?'O/U '+o.overUnder:''].filter(Boolean).join(' · ');
@@ -951,19 +918,19 @@ function card(g){
   <div class="g-top"><span class="status">${g.state==='in'?`<b class="lv-clk">${esc(status)}</b><span class="lv-age" data-age="1">${ageTxt()}</span>`:esc(status)}</span><span class="g-tr"><span>${esc(g.tv)}</span>${actMenu(S.league,g)}</span></div>
   <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
   ${restHTML(g)}${lineScoreHTML(g)}${liveStripHTML(g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${bowlHTML(g,S.league,p)}${modelHTML(g,p)}${lateHTML(g,p)}
-  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${lineSpark(g)}${nxMove(S.league,g,p)}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+  <div class="meta">${line?`<span>${esc(line)}</span>`:''}${lineSpark(g)}${nxMove(S.league,g,p)}${wxText(g)}${injCount(g)}</div>
   ${nxToolsHTML(g,p)}
   <button class="more" type="button" data-more="${g.id}" aria-expanded="${open}">${open?'Hide details':'Details'}</button>
   ${open?detail(g,p):''}
   </article>`;
 }
-/* Dec 14 2026 (Kyle): the expanded card, cleaned up (mockup option A). One verdict up top (pick, model vs
+/* Dec 14 2026 (the owner): the expanded card, cleaned up (mockup option A). One verdict up top (pick, model vs
    market, edge or no edge), then tabs that each fit about one phone screen. The old model block, line charts,
    power trend, rest notes and the rest sit under "Full model detail" so nothing is lost. Stats only. */
 S.xoMore=S.xoMore||{};
 /* Dec 20 2026: Kalshi is a live price once a game starts; compare with the pregame line then */
 function xoMkt(g,p){ const k=g.state==='pre'?kalshiPickPct(g,p):null; return k!=null?{v:k,n:'Kalshi'}:p&&p.vegas!=null?{v:Math.round(+p.vegas),n:'Vegas'}:null; }
-/* Dec 18 2026 (Kyle's weakness review #6): models with few graded picks get an "early" badge so they don't read as solid
+/* Dec 18 2026 (the owner's weakness review #6): models with few graded picks get an "early" badge so they don't read as solid
    as college hoops (1,600+ graded). Threshold = the win % self-check's 300 (model_eval CAL_MIN). */
 const SS_MIN=300;
 function ssN(lg){ const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg]; return e&&e.n!=null?+e.n:0; }
@@ -1006,12 +973,12 @@ function xoModel(g,p){
     out.push(`<div class="xo-tbl"><span></span><span class="xo-th">Model</span><span class="xo-th">${m?m.n:'Market'}</span>${rows.map(([a,b,c])=>`<span class="xo-k">${a}</span><span class="mono">${b}</span><span class="mono">${c}</span>`).join('')}</div><p class="xo-note">Spread and total are info only, not picks${p.lean&&p.fTotal!=null?` · total lean ${esc(p.lean)} is still testing`:''}.</p>`);
   }
   out.push(xoChanges(g,p));
-  const more=[p?modelHTML(g,p):'',p?modelDetailHTML(g,p):'',p?infoATSHTML(g,p):'',p?mlLineHTML(g,p):'',sbPropsHTML(g),linePathHTML(S.league,linesFor(S.league,g.id,g.away,g.home)),ratingTrendHTML(g),restHTML(g),bowlHTML(g,S.league,p),lateHTML(g,p),g.state!=='post'?`<div class="meta">${lineSpark(g)}${wxText(g)}</div>`:''].filter(Boolean).join('');
+  const more=[p?modelHTML(g,p):'',p?modelDetailHTML(g,p):'',p?infoATSHTML(g,p):'',sbPropsHTML(g),linePathHTML(S.league,linesFor(S.league,g.id,g.away,g.home)),ratingTrendHTML(g),restHTML(g),bowlHTML(g,S.league,p),lateHTML(g,p),g.state!=='post'?`<div class="meta">${lineSpark(g)}${wxText(g)}</div>`:''].filter(Boolean).join('');
   if(more) out.push(`<details class="xo-more" data-xomore="${g.id}"${S.xoMore[g.id]?' open':''}><summary>Full model detail</summary><div class="xo-mb">${more}</div></details>`);
   return out;
 }
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.xomore) S.xoMore[d.dataset.xomore]=d.open; },true);
-/* Dec 20 2026 (Kyle: "simplify the game cards ... more like the War Room cards"): one win %, one facts line, one
+/* Dec 20 2026 (the owner: "simplify the game cards ... more like the War Room cards"): one win %, one facts line, one
    reason line, one matchup summary. Model vs market numbers, alerts and the full model detail sit in the tabs. */
 function gcCall(g,p){
   if(!p||!p.pick) return `<div class="gc-call gc-none">${g.state==='pre'?'No model pick yet':'No model pick'}</div>`;
@@ -1225,7 +1192,7 @@ function sbPropsHTML(g){
   const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book&&r.price!=null?`${esc(r.book)} ${am(r.price)}`:r.book?`${esc(r.book)} line`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
   return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}?game=${encodeURIComponent(S.league+'|'+g.id)}#board" target="_blank" rel="noopener">All props for this game on the Streak Board ↗</a></div>`;
 }
-/* Dec 14 2026 (Kyle): Fox Sports as a second source for pre-game team stats (data/fox_stats.json, built on GitHub
+/* Dec 14 2026 (the owner): Fox Sports as a second source for pre-game team stats (data/fox_stats.json, built on GitHub
    by scripts/fox_stats.py from Fox's public game pages). Shown next to ESPN's season numbers with a check mark
    when the two agree and a flag when they don't. Fox's NFL passing yards are net of sack yards (the league's
    official team figure); ESPN's pre-game passing yards are before sacks, so those two rows differ by design. */
@@ -1253,7 +1220,7 @@ const FOX_ESPN={
 FOX_ESPN.cfb=FOX_ESPN.nfl; FOX_ESPN.cbb=FOX_ESPN.nba;
 const FOX_LAB={'PTS/G':'Points / game','PASS YARDS':'Pass yards / game','RUSH YARDS':'Rush yards / game','OPP PTS/G':'Points allowed / game','OPP PASS YARDS':'Pass yards allowed','OPP RUSH YARDS':'Rush yards allowed',
   'PPG':'Points / game','RPG':'Rebounds / game','APG':'Assists / game','TPG':'Turnovers / game','PPG Allowed':'Points allowed / game','GPG':'Goals / game','SPG':'Shots / game','SV':'Saves','A':'Assists / game','GAA':'Goals against avg'};
-/* Dec 14 2026 (Kyle: "too many items under the game cards"): Fox Sports no longer gets its own table. ESPN and Fox
+/* Dec 14 2026 (the owner: "too many items under the game cards"): Fox Sports no longer gets its own table. ESPN and Fox
    report the same official numbers, so averaging them adds nothing; Fox is used as a cross-check instead: one line
    under ESPN's team stats, naming any number that disagrees. */
 function foxCheckHTML(g,s){
@@ -1273,7 +1240,7 @@ function foxCheckHTML(g,s){
   return bad.length?`<p class="fx-chk"><b class="fx-no">⚠ Fox Sports differs on ${bad.length}</b> · ${esc(bad.join(' · '))} ${link}</p>`
     :`<p class="fx-chk"><b class="fx-ok">✓ Fox Sports agrees</b> on all ${agree} numbers it has ${link}</p>`;
 }
-/* Dec 14 2026 (Kyle: "add all 3"): more team-stat sources in game details → Game tab, built on GitHub by
+/* Dec 14 2026 (the owner: "add all 3"): more team-stat sources in game details → Game tab, built on GitHub by
    scripts/team_sources.py: T-Rank for college hoops (data/torvik.json), MoneyPuck for the NHL (data/moneypuck.json),
    CollegeFootballData for college football (data/cfbd.json). Stats only; the better side of each row is bold. */
 S.src=S.src||{};
@@ -1334,7 +1301,7 @@ function cfbdHTML(g){
     {lab:'Defensive havoc rate',a:d(A,'havoc'),h:d(H,'havoc'),b:'hi',f:pc},
     {lab:'Avg. drive start',tip:'own yard line',a:o(A,'start')!=null?100-o(A,'start'):null,h:o(H,'start')!=null?100-o(H,'start'):null,b:'hi',f:x=>'own '+Math.round(x)}]);
 }
-/* Dec 14 2026 (Kyle: "add sources for the best team stats"): NFL from nflverse play-by-play (data/nflverse.json) and NBA
+/* Dec 14 2026 (the owner: "add sources for the best team stats"): NFL from nflverse play-by-play (data/nflverse.json) and NBA
    possession-based ratings + four factors from hoopR box scores (data/nba4.json), both built by scripts/team_sources.py. */
 function nflvHTML(g){
   const D=loadSrc('nflverse'); if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
@@ -1369,7 +1336,7 @@ function nba4HTML(g){
     {lab:'Free throws per FGA',a:v(A,'ftr'),h:v(H,'ftr'),b:'hi',f:p1},{lab:'Opp. free throws per FGA',a:v(A,'ftrD'),h:v(H,'ftrD'),b:'lo',f:p1},
     {lab:'3-point attempt rate',a:v(A,'p3a'),h:v(H,'p3a'),f:pc}]);
 }
-/* Dec 14 2026 (Kyle: "Add MLS"): expected goals from American Soccer Analysis (data/asa_mls.json, scripts/team_sources.py). */
+/* Dec 14 2026 (the owner: "Add MLS"): expected goals from American Soccer Analysis (data/asa_mls.json, scripts/team_sources.py). */
 function mlsHTML(g){
   const D=loadSrc('asa_mls'); if(!D) return ''; const A=D.teams[String(g.away.id)], H=D.teams[String(g.home.id)]; if(!A&&!H) return '';
   const v=(t,k)=>t?t[k]:null, p2=x=>x.toFixed(2), sg=x=>(x>0?'+':'')+x.toFixed(2), pc=x=>x.toFixed(1)+'%';
@@ -1387,7 +1354,7 @@ function srcHTML(g){ return S.league==='cbb'?torvikHTML(g):S.league==='nhl'?mpHT
 function detailTab(g,p,s,L,cur){
   const out=[];
   if(cur==='model'){
-    if(p){ out.push(missDetailHTML(g,p)); out.push(modelDetailHTML(g,p)); out.push(infoATSHTML(g,p)); out.push(mlLineHTML(g,p)); out.push(sbPropsHTML(g)); }
+    if(p){ out.push(missDetailHTML(g,p)); out.push(modelDetailHTML(g,p)); out.push(infoATSHTML(g,p)); out.push(sbPropsHTML(g)); }
     out.push(linePathHTML(S.league,linesFor(S.league,g.id,g.away,g.home)));
     out.push(ratingTrendHTML(g));
     return out;
@@ -1617,7 +1584,7 @@ function powerOnlyHTML(g){
   if(A&&H){ const a=lg==='nba'?A.powerNow:A.rating, h=lg==='nba'?H.powerNow:H.rating; if(a!=null&&h!=null){ const d=h-a; gap=`<p class="vs-say"><b>${esc(d>=0?g.home.abbr:g.away.abbr)}</b> rates <b>${Math.abs(d).toFixed(1)} pts</b> better${lg==='nba'?' tonight':''}, before home field.</p>`; } }
   return `<div><h4>Your ${name} model · rank of ${n}</h4>${vsHTML(g,rows)}${gap}<p class="vs-note">${asof?`${asof} run. `:''}Longer bar = better. Small number = points vs an average team.</p></div>`;
 }
-/* Dec 18 2026 (Kyle: "add back the defensive and offensive matchups on the game cards"): each offense unit vs the
+/* Dec 18 2026 (the owner: "add back the defensive and offensive matchups on the game cards"): each offense unit vs the
    other team's matching defense unit. Ranks are computed over every team in the source file (1 = best for that unit).
    Bar leans toward whoever has the edge: offense rank percentile minus defense rank percentile. */
 function rankHTML(g){
@@ -1743,7 +1710,7 @@ function avgStats(labels,rows,wfn){
   });
 }
 /* ---------- Yahoo fantasy projection on the player card (Dec 19 2026) ----------
-   Kyle: "add fantasy projections for Yahoo ... when I search a player", from his own models (Yahoo's terms don't allow copying
+   The owner: "add fantasy projections for Yahoo ... when I search a player", from his own models (Yahoo's terms don't allow copying
    their projections onto this site, so none of their numbers are used). NFL and NBA, next game, in Yahoo default scoring.
      NFL  per-game average of each stat, recent games counting more (half weight 8 games back), pulled toward the position
           average by 2 games' worth. Half-PPR, INT -1, fumble lost -2, 2-pt 2.
@@ -2164,13 +2131,12 @@ async function loadData(){
   // Dec 4 2026: remember which files failed so the board can say "couldn't load" instead of "not posted yet".
   S.dataFail=S.dataFail||new Set();
   const get=u=>fetch(u,{cache:'no-cache',signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}) /* a stalled file can't hold the page forever; revalidate with ETag: only changed files re-download */.then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ S.dataFail.delete(u); return j; }).catch(e=>{ S.dataFail.add(u); console.warn('Could not load '+u,e); return null; });
-  const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,ml,uh,ln,ij,ps,ev]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/moneyline.json'),get('data/ufc_history.json'),
+  const [p,hj,nr,br,cr,kr,nd,kd,bd,fd,md,uh,ln,ij,ps,ev]=await Promise.all([get('data/picks.json'),Promise.resolve(null) /* history.json loads after first paint, below */,get('data/nfl_ranks.json'),get('data/nba_ranks.json'),get('data/cfb_ranks.json'),get('data/cbb_ranks.json'),get('data/nfl_dsplits.json'),get('data/cbb_dsplits.json'),get('data/nba_dsplits.json'),get('data/cfb_dsplits.json'),get('data/mlb_dsplits.json'),get('data/ufc_history.json'),
     get('data/lines.json'),get('data/injuries.json'),get('data/pick_seen.json'),get('data/model_eval.json')]);   // Dec 12 2026: one batch (was two in a row)
   if(uh&&Array.isArray(uh.rows)){ S.ufcHist=uh; S.hRows=null; S._heatRows=null; }
   loadKalshi();
   { if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; if(ev&&ev.leagues) S.evalJson=ev; }
   if(nr&&nr.teams) S.nflRanks=nr; if(br&&br.teams) S.nbaRanks=br; if(cr&&cr.teams) S.cfbRanks=cr; if(kr&&kr.teams) S.cbbRanks=kr;
-  if(ml&&ml.games) S.moneyline=ml;
   S.dsp=S.dsp||{}; if(nd&&nd.teams) S.dsp.nfl=nd; if(kd&&kd.teams) S.dsp.cbb=kd; if(bd&&bd.teams) S.dsp.nba=bd; if(fd&&fd.teams) S.dsp.cfb=fd; if(md&&md.teams) S.dsp.mlb=md;
   if(p&&p.leagues){ window.MODEL_PICKS=Object.assign({},window.MODEL_PICKS||{},p.leagues); }
   // Dec 4 2026: history.json (~0.5 MB) no longer blocks the first paint. The board shows right away;
@@ -2550,7 +2516,7 @@ function raceHTML(all){
 }
 /* ---------- College Football Playoff view (Bracket tab) ---------- */
 function cfpMine(){ try{ return store.get('cfpMine')||''; }catch(e){ return ''; } }
-/* Dec 18 2026 (Kyle: "update the dashboard with CFP picks"): round-by-round CFP picks.
+/* Dec 18 2026 (the owner: "update the dashboard with CFP picks"): round-by-round CFP picks.
    First round = the picks sheet (line, market-blended win %, ★, flags). Later rounds = model ratings at a neutral site.
    ESPN's postseason scoreboard supplies kickoff, live/final scores and real winners; later rounds use whoever actually won. */
 const CFP_SD=15.25, CFP_HFA=3.5, CFP_FR=[[8,9],[5,12],[6,11],[7,10]];
@@ -2726,7 +2692,7 @@ const ST_FILES=[
   ['NBA ratings','data/nba_ranks.json',30,'nba'],['College BB ratings','data/cbb_ranks.json',30,'cbb'],
   ['NFL defensive splits','data/nfl_dsplits.json',80,'nfl'],['NBA defensive splits','data/nba_dsplits.json',30,'nba'],['College BB defensive splits','data/cbb_dsplits.json',30,'cbb'],
   ['College FB defensive splits','data/cfb_dsplits.json',8*24,'cfb'],['MLB defensive splits','data/mlb_dsplits.json',30,'mlb'],
-  ['Sportsbook odds (MoneyLine)','data/moneyline.json',30],['UFC model','data/ufc.json',8*24],
+  ['UFC model','data/ufc.json',8*24],
 ];
 function stInSeason(lg){ const mo=new Date().getMonth()+1; return ({nfl:mo>=9||mo<=2,cfb:mo>=8||mo===1,nba:mo>=10||mo<=6,cbb:mo>=11||mo<=4,mlb:mo>=3&&mo<=10})[lg]??true; }
 /* Dec 18 2026: ESPN feed watch (scripts/espn_watch.py via Live Lines) on the Status page */
@@ -2764,7 +2730,7 @@ function stAge(t){ if(!t) return 'no timestamp'; const h=(Date.now()-t)/36e5; re
 function stFileLevel(f){ if(f.lg&&!stInSeason(f.lg)) return 'off'; if(f.err) return f.err==='missing'?'warn':'bad'; if(!f.t) return 'warn'; const h=(Date.now()-f.t)/36e5; return h<=f.maxH?'ok':h<=f.maxH*2?'warn':'bad'; }
 // longest normal gap between runs (hours, Central time) - past it the job is overdue. Off-season jobs and hand-run tools aren't timed.
 const ST_MAXH={'Live Lines & Alerts':1,'Dashboard Data Publish':13,'Dashboard Clock':7,'Streak Board Clock':7,'NBA Model':26,'NHL Model':26,'College Basketball Model':26,
-  'Player Splits':26,'Season Sim & Ratings':26,'MoneyLine Odds Publish':26,'Defensive Splits Publish':14,'Kalshi lines':10,'Board export':10,'Track record':26,'Second Opinion + Bowl Watch':26};
+  'Player Splits':26,'Season Sim & Ratings':26,'Defensive Splits Publish':14,'Kalshi lines':10,'Board export':10,'Track record':26,'Second Opinion + Bowl Watch':26};
 const ST_LG={'NBA Model':'nba','NHL Model':'nhl','College Basketball Model':'cbb'};
 function stOverdue(r){ const mx=ST_MAXH[r.name]; if(!mx||!r.t||r.manual||(ST_LG[r.name]&&!stInSeason(ST_LG[r.name]))) return false;
   const h=(Date.now()-r.t)/36e5; return r.status==='completed'?h>mx:h>mx+1; }   // a Clock run lasts ~6 h, then hands off
@@ -3060,7 +3026,7 @@ document.addEventListener('change',e=>{ if(e.target&&e.target.id==='propStat') p
 S.mv=(()=>{ try{ const a=JSON.parse(store.get('mv')||'[]'); const cut=ymd(new Date(Date.now()-36*36e5)); return Array.isArray(a)?a.filter(x=>x&&x.lg&&x.id&&LEAGUES[x.lg]&&x.d>=cut):[]; }catch(e){ return []; } })();
 S.mvEv={};
 function mvSave(){ store.set('mv',JSON.stringify(S.mv)); mvSyncSoon(); }
-/* Dec 15 2026 (Kyle): Multiview -> Android widget. The list (teams, start time, model pick; no scores) is posted to a
+/* Dec 15 2026 (the owner): Multiview -> Android widget. The list (teams, start time, model pick; no scores) is posted to a
    public ntfy.sh topic that only this dashboard and the widget use. Anyone with the topic name could read the game
    list, nothing else. Posted when the list changes, when team names fill in, and every 6 h so ntfy's 12 h cache keeps it. */
 const MV_SYNC='https://ntfy.sh/mgc-mv-4rjygvdfruerc6';
@@ -3123,12 +3089,12 @@ function mvTile(x){
     ${head}
     <div class="teams">${trow(g.away,g,p)}${trow(g.home,g,p)}</div>
     ${mvCardLive(x,g)}${sitHTML(g)}${wpHTML(g)}${liveProjHTML(g,p)}${alertsHTML(g)}${bowlHTML(g,S.league,p)}${modelHTML(g,p)}
-    <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}${p?mlBadge(p):''}</div>
+    <div class="meta">${line?`<span>${esc(line)}</span>`:''}${wxText(g)}${injCount(g)}</div>
   </article>`;
   S.league=savedLg;
   return html;
 }
-/* Dec 13 2026 (Kyle, after the SuperFan Sports app): Multiview rows/cards get a live strip per game.
+/* Dec 13 2026 (the owner, after the SuperFan Sports app): Multiview rows/cards get a live strip per game.
    Football: mini field with team-color end zones, this drive's arrow from its start to the ball, the ball, the yellow
    line to gain, red-zone tint and a TOUCHDOWN / FIELD GOAL tag. Baseball: diamond with runners + count + outs.
    Basketball / hockey / soccer: ESPN win % bar in team colors. Then the last play on one line, and a footer with
@@ -3646,7 +3612,7 @@ function tickerItems(){
   if(S.league==='home'||S.league==='arena') src=HOME_LG.flatMap(lg=>(S.home.ev[lg]||[]).map(g=>({lg,g})));
   else if(LEAGUES[S.league]) src=S.events.map(g=>({lg:S.league,g}));
   else return [];
-  /* Dec 13 2026 (Kyle): live games only; with nothing live, the next scheduled games. No finals. */
+  /* Dec 13 2026 (the owner): live games only; with nothing live, the next scheduled games. No finals. */
   const keep=({lg,g,p})=>!(lg==='cfb'||lg==='cbb')||g.state==='in'||p||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);
   const live=src.filter(({g})=>g.state==='in').map(x=>Object.assign(x,{p:findPick(x.g,x.lg)}));
   if(live.length) return live.sort((a,b)=>a.g.date-b.g.date).slice(0,40);
@@ -3663,11 +3629,11 @@ function tickerItemHTML({lg,g,p}){
     :`<span class="tk-s">${esc((ymd(g.date)===ymd(new Date())?'':g.date.toLocaleDateString([], {weekday:'short'})+' ')+g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</span>`;
   const mark=g.state==='in'&&r?`<i class="tk-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`
     :g.state==='post'&&r?`<b class="tk-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:p&&p.best&&g.state==='pre'?'<b class="tk-star">★</b>':'';
-  const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (Kyle): ticker taps open the Arena
+  const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (the owner): ticker taps open the Arena
   return `<button class="tk-i${g.state==='in'?' in':''}${chg?' chg':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
 }
 const tkReduced=()=>false; // Dec 4 2026: drift even with Reduce Motion / Remove animations on (Android battery saver turns it on); it is slow and stops on touch
-/* Dec 13 2026: scoreboard ticker (started as an LED look after Kyle's Glance Scroll reference; nx23 made it HD). Black panel,
+/* Dec 13 2026: scoreboard ticker (started as an LED look after the owner's Glance Scroll reference; nx23 made it HD). Black panel,
    team abbreviations in team colors brightened for a dark sign, white scores, amber clocks, a red-zone flag, the model
    pick's dot, and a dot-mask over the whole strip so logos and letters read as LED pixels. On in the new design (Menu
    turns it off). Same data, order, drift and taps as the old ticker. */
@@ -3690,7 +3656,7 @@ function ledItemHTML({lg,g,p}){
   const sub=g.state==='in'&&si.shortDownDistanceText?si.shortDownDistanceText+(si.possessionText?' '+si.possessionText:''):g.state==='in'&&si.outs!=null?`${si.balls}-${si.strikes} ${si.outs} OUT`:g.state==='pre'&&p&&p.spreadPick?nxAbbrPick(p.spreadPick,g):g.tv&&g.state==='pre'?g.tv:'';
   const rz=g.state==='in'&&si.isRedZone;
   const mark=g.state==='in'&&r?`<i class="lt-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`:g.state==='post'&&r?`<b class="lt-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:'';
-  const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (Kyle): ticker taps open the Arena
+  const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (the owner): ticker taps open the Arena
   return `<button class="tk-i lt${g.state==='in'?' in':''}${chg?' chg':''}${rz?' rz':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}"><span class="lt-gm">${row(g.away,'away')}${row(g.home,'home')}</span><span class="lt-st">${multi?`<span class="lt-lg">${esc(HLG[lg])}</span>`:''}<b class="${g.state==='in'?'lv':''}">${esc(String(clk).toUpperCase())}</b>${rz?'<span class="lt-rz">RED ZONE</span>':sub?`<span>${esc(String(sub).toUpperCase())}</span>`:''}</span>${mark}</button>`;
 }
 function ledApply(){ const b=$('ticker'); if(b) b.classList.toggle('led',!!S.ledTk); }
@@ -3941,7 +3907,20 @@ function modelsHTML(M){   // Dec 23 2026: upgraded models running beside the liv
 function learnHTML(){
   const L=S.learn; if(!L||!L.models) return '';
   const c=(L.log||[]).slice(0,4);
-  return `<p class="sub" style="margin:10px 0 4px">Self-learning: checked daily. College hoops, NBA and NHL switch models by themselves after ${esc(L.bar)}; the others send you an alert.${L.follow&&L.follow.n?` Games switched to the Vegas favorite: ${L.follow.favorite}–${L.follow.model}.`:' When the model goes against Vegas, the pick is the favorite (since Dec 25).'}</p>${c.length?`<div class="mk-list">${c.map(x=>`<div class="mk-row"><div class="muted">${esc(x.date.slice(5,10))}</div><div>${esc(x.text)}</div></div>`).join('')}</div>`:'<p class="muted" style="margin:0">No changes yet.</p>'}`;
+  return `<p class="sub" style="margin:10px 0 4px">Self-learning: checked daily. College hoops, NBA, NHL and NFL switch models by themselves after ${esc(L.bar)}; the others email you.${L.models.nfl?` NFL: ${L.models.nfl.n||0} of ${L.models.nfl.need||150} games.`:''}${L.follow&&L.follow.n?` Games switched to the Vegas favorite: ${L.follow.favorite}–${L.follow.model}.`:' When the model goes against Vegas, the pick is the favorite (since Dec 25).'}</p>${c.length?`<div class="mk-list">${c.map(x=>`<div class="mk-row"><div class="muted">${esc(x.date.slice(5,10))}</div><div>${esc(x.text)}</div></div>`).join('')}</div>`:'<p class="muted" style="margin:0">No changes yet.</p>'}`;
+}
+/* Dec 24 2026: picks that beat the Coinbase price after the fee, and what they'd have returned (scripts/bets.py keeps the record) */
+function loadBets(){ if(S.betsAt&&Date.now()-S.betsAt<5*60e3) return; S.betsAt=Date.now(); fetch('data/bets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.bets=j; boRerender(); } }).catch(()=>{}); const u=S.kal&&S.kal.updated; loadKalshi().then(()=>{ if(S.kal&&S.kal.updated!==u) boRerender(); }); }
+function betsHTML(){
+  if(NOODDS) return ''; loadBets();
+  let priced=0,big=0; const L=[];
+  for(const {lg,g} of pbGames()){ const p=findPick(g,lg), k=p&&kalBuy(g,p,lg); if(!k) continue; priced++; if(k.e>=8) big++; else if(k.e>0) L.push({lg,g,p,k}); }
+  L.sort((a,b)=>b.k.e-a.k.e);
+  const J=S.bets, B=(J&&J.bets)||[], d=B.filter(b=>b.ret!=null), w=d.filter(b=>b.won).length, r=d.reduce((a,b)=>a+b.ret,0)*10, M=v=>(v<0?'−$':'+$')+Math.abs(v).toFixed(2);
+  const row=o=>`<button class="hm-row" type="button" data-hgo="${o.lg}|${o.g.id}|${ymd(o.g.date)}"><span class="hm-lg">${esc(HLG[o.lg]||o.lg)}</span><span class="hm-m"><b>${esc(o.p.pick)} at ${kbC(o.k.c)}</b><span class="muted">${esc(o.g.away.abbr||'')} @ ${esc(o.g.home.abbr||'')} · ${o.g.date.toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})} · pick ${Math.round(o.p.win)}%, needs ${Math.round(o.k.need)}%</span></span><span>${kbE(o.k.e)}</span></button>`;
+  return `<div class="panel" id="bets"><h3 style="margin:0 0 4px">💵 Worth a bet</h3><p class="sub" style="margin:0 0 8px">Picks whose win % beats the Coinbase price plus the ${CB_FEE}¢ fee. ${priced?`${L.length} of ${priced} priced picks clear it right now.`:'No prices on upcoming picks yet.'}${big?` ${big} left out: a gap of 8+ is usually news the model hasn’t seen.`:''}</p>
+    ${L.length?`<div class="hm-list">${L.slice(0,12).map(row).join('')}</div>`:priced?'<p class="muted" style="margin:0">Nothing today. Skipping is the right play when the price is already fair.</p>':''}
+    <p class="sub" style="margin:8px 0 0"><b>Track record:</b> ${d.length?`${w}–${d.length-w}, <b class="${r>=0?'good':'bad'}">${M(r)}</b> if you’d put $10 on each (${r>=0?'+':'−'}${Math.abs(r/d.length*10).toFixed(1)}%)`:'none finished yet'}${B.length>d.length?` · ${B.length-d.length} waiting on a result`:''}. ${d.length<100?'Too few to prove anything until about 100. ':''}Paper record since ${J&&J.since?esc(J.since.slice(5)):'12-24'}, at the first price that cleared.</p></div>`;
 }
 function renderOpp(){
   const el=$('hist'); if(!el) return;
@@ -3951,7 +3930,7 @@ function renderOpp(){
   const all=boOpps()||[], pos=all.filter(o=>o.ev>0&&o.edge>0), rest=all.filter(o=>!(o.ev>0&&o.edge>0)).sort((a,b)=>(b.w/100-b.nv)-(a.w/100-a.nv));
   const body=pos.length?`<div class="bo-l">${pos.slice(0,12).map(boCard).join('')}</div>`:'<div class="panel"><p class="muted" style="margin:0">No moneyline on today’s slate clears the bar once the model is checked against its history. Every pick is below, with its history and matchup.</p></div>';
   const close=rest.length?`<details class="panel hdeet"${pos.length?'':' open'}><summary><div><h3>${pos.length?'Didn’t make the cut':'Today’s picks, checked'} (${rest.length})</h3><p class="sub">Sorted by the model’s edge over the price. Its history says that edge mostly doesn’t show up.</p></div></summary><div class="dbody"><div class="bo-l">${rest.slice(0,15).map((o,i)=>boCard(o,pos.length+i)).join('')}</div></div></details>`:'';
-  loadSit(); loadWatch(); el.innerHTML=chips+watchHTML()+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitTestHTML()+close;
+  loadSit(); loadWatch(); el.innerHTML=chips+betsHTML()+watchHTML()+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitTestHTML()+close;
 }
 function renderStars(){
   if(S.stMode==='opp') return renderOpp();
@@ -4041,7 +4020,7 @@ const parTxt=n=>n==null?'—':n===0?'E':(n>0?'+'+n:String(n));
 function renderPGA(){ return renderPGA2(); }
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.sx){ S.sxOpen=S.sxOpen||{}; S.sxOpen[d.dataset.sx]=d.open; } },true);
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(!b) return; S.pgOpen=S.pgOpen===b.dataset.pg?null:b.dataset.pg; renderPGA(); });
-/* Dec 13 2026 (Kyle: "do this"): PGA tab, new design.
+/* Dec 13 2026 (the owner: "do this"): PGA tab, new design.
    Header with the leader card · model odds bars (win + top 10) · race chart of the top 10 through the event ·
    leaderboard rows (position, movement since the round began, total, today with a holes-done ring, odds, rounds,
    an 18-square strip of this round) · projected cut line in rounds 1–2, missed-cut divider after · starred players
@@ -4213,8 +4192,6 @@ function ufRes(f){ const L=ufState(f), P=ufPick(f); if(L.state!=='post'||!P.pick
 function ufVisible(f){ const P=ufPick(f);
   if(S.q&&![f.a.name,f.b.name,f.wc].some(x=>String(x||'').toLowerCase().includes(S.q))) return false;
   switch(S.ufFilter||'all'){ case 'best': return !!P.best; case 'value': return !!f.value; case 'dis': return P.agrees===false||(P.vegas!=null&&P.vegas<50); case 'live': return ufState(f).state==='in'; default: return true; } }
-function loadUfcStats(){ const c=S.ufStats||(S.ufStats={d:null,at:0}); if(Date.now()-c.at>6e5){ c.at=Date.now();
-  getJSON('data/ufcstats.json?t='+Math.floor(Date.now()/6e5)).then(j=>{ if(j&&j.fighters){ c.d=j.fighters; if(S.league==='ufc') renderUFC(); } }).catch(()=>{}); } return c.d; }
 function ufTape(f){
   const a=f.a,b=f.b; const g={away:{abbr:a.short||a.name},home:{abbr:b.short||b.name}};
   const n=v=>v==null||v===''||isNaN(v)?null:+v;
@@ -4234,17 +4211,11 @@ function ufTape(f){
     R('Sub attempts / 15',n(a.sub),n(b.sub),f2(a.sub,2),f2(b.sub,2)),
     R('KO/TKO rate',n(a.ko),n(b.ko),f2(a.ko,0,'%'),f2(b.ko,0,'%'),{nob:true}),
     R('Decision rate',n(a.dec),n(b.dec),f2(a.dec,0,'%'),f2(b.dec,0,'%'),{nob:true})];
-  const U=loadUfcStats(), ua=U&&U[a.id], ub=U&&U[b.id];   // Dec 14 2026: UFCStats.com career numbers, the defensive side ESPN doesn't give
-  if(ua||ub){ const u=(x,k)=>x&&x[k]!=null?+x[k]:null;
-    rows.push(R('Strikes absorbed / min',u(ua,'sapm'),u(ub,'sapm'),f2(u(ua,'sapm'),2),f2(u(ub,'sapm'),2),{lower:true}),
-      R('Strike differential',u(ua,'diff'),u(ub,'diff'),u(ua,'diff')==null?null:(u(ua,'diff')>0?'+':'')+u(ua,'diff').toFixed(2),u(ub,'diff')==null?null:(u(ub,'diff')>0?'+':'')+u(ub,'diff').toFixed(2)),
-      R('Striking defense',u(ua,'sdef'),u(ub,'sdef'),f2(u(ua,'sdef'),0,'%'),f2(u(ub,'sdef'),0,'%')),
-      R('Takedown defense',u(ua,'tddef'),u(ub,'tddef'),f2(u(ua,'tddef'),0,'%'),f2(u(ub,'tddef'),0,'%'))); }
   const l3=x=>(x.last3&&x.last3.length)?x.last3.map(r=>`<span class="l3 ${/^w/i.test(r)?'W':/^l/i.test(r)?'L':''}">${esc(r)}</span>`).join(''):'—';
   const txt=(lab,x,y)=>(x||y)?`<span class="ut-a">${x||'—'}</span><span class="ut-l">${lab}</span><span class="ut-b">${y||'—'}</span>`:'';
   return `<div class="detail"><div><h4>Tale of the tape</h4>${vsHTML(g,rows)}
     <div class="ut-txt">${txt('Last 3',l3(a),l3(b))}${txt('Stance',esc(a.stance||''),esc(b.stance||''))}${txt('Camp',esc(a.camp||''),esc(b.camp||''))}</div>
-    <p class="vs-note">ESPN career stats, pulled toward the UFC average for fighters with few UFC fights${ua||ub?'; absorbed, differential and defense rows are raw career numbers from <a href="https://www.ufcstats.com" target="_blank" rel="noopener">UFCStats.com</a>':''}. — = no UFC stats yet.</p></div></div>`;
+    <p class="vs-note">ESPN career stats, pulled toward the UFC average for fighters with few UFC fights. — = no UFC stats yet.</p></div></div>`;
 }
 function ufRow(t,f,P,L){
   const lost=L.state==='post'&&L.win&&L.win[t.id]===false&&Object.values(L.win).some(v=>v===true);
@@ -4308,7 +4279,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ===== Dec 13 2026: new design, soft launch (html.nx). ?new=1 turns it on for this browser, ?new=0 turns it off.
-   Kyle approved the "blend" mockup: sidebar menu, league tabs across the top, Home = featured game + game tables,
+   The owner approved the "blend" mockup: sidebar menu, league tabs across the top, Home = featured game + game tables,
    record & system tucked in the menu. Also: live mode, line-move badges, My teams pinned, search across both sites,
    Multiview "Add games". Classic design is untouched when the flag is off. ===== */
 const NX_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb'];
@@ -4325,7 +4296,7 @@ const NXI={
   chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   go:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
-/* Dec 15 2026 (Kyle): ESPN writes the yard line with a short code that can differ from the team abbreviation
+/* Dec 15 2026 (the owner): ESPN writes the yard line with a short code that can differ from the team abbreviation
    ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
 function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
   if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
@@ -4338,7 +4309,7 @@ function nxMenuHTML(){
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season')).join('');
   const sbh=document.documentElement.classList.contains('sbh');
   return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
-    +(NOODDS?'':`<div class="nx-sw"><button type="button" data-l="home"${S.league!=='war'?' class="on"':''}>Game Center</button><button type="button" data-l="war"${S.league==='war'?' class="on"':''}>War Room</button></div>`)   /* Dec 19 2026 (Kyle): War Room replaces Streak Board here */
+    +(NOODDS?'':`<div class="nx-sw"><button type="button" data-l="home"${S.league!=='war'?' class="on"':''}>Game Center</button><button type="button" data-l="war"${S.league==='war'?' class="on"':''}>War Room</button></div>`)   /* Dec 19 2026 (the owner): War Room replaces Streak Board here */
     +it('home',ic('home'),'Home','')
     +it('mv',ic('mv'),'Multiview','',mvN?`<span class="nx-n">${mvN}</span>`:'')
     +it('arena',ic('arena'),'Arena','',arN?`<span class="nx-n lv" title="${arN} live">${arN}</span>`:'')
@@ -4370,10 +4341,10 @@ function nxChrome(){
   let bb=$('nxbb'); if(!bb){ bb=document.createElement('nav'); bb.id='nxbb'; bb.className='nxbb'; bb.setAttribute('aria-label','Main'); document.body.appendChild(bb); }
   const last=nxLastLg(), mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in').length,0);   // Dec 13: Arena in the phone bar
   const bh=`<button type="button" data-l="home" aria-current="${S.league==='home'}">${NXI.home}Home</button>`
-    +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (Kyle): always "Sports" with a trophy */
+    +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (the owner): always "Sports" with a trophy */
     +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
     +`<button type="button" data-l="arena" aria-current="${S.league==='arena'}">${NXI.arena}Arena${arN?`<span class="nx-n lv">${arN}</span>`:''}</button>`
-    +(NOODDS?`<button type="button" data-l="fan" aria-current="${S.league==='fan'}">${NXI.fan}Fantasy</button>`:`<button type="button" data-l="war" aria-current="${S.league==='war'}">${NXI.war}War Room</button>`)   /* Dec 19 2026 (Kyle): War Room replaces Streaks */
+    +(NOODDS?`<button type="button" data-l="fan" aria-current="${S.league==='fan'}">${NXI.fan}Fantasy</button>`:`<button type="button" data-l="war" aria-current="${S.league==='war'}">${NXI.war}War Room</button>`)   /* Dec 19 2026 (the owner): War Room replaces Streaks */
     +`<button type="button" data-nxmenu="1" aria-current="false">${NXI.menu}Menu</button>`;
   if(bb.__h!==bh){ bb.innerHTML=bh; bb.__h=bh; }
 }
@@ -4391,7 +4362,7 @@ function nxMove(lg,g,p){
 const nxAbbrPick=(sp,g)=>{ const m=/^(.*?)\s*([+\-\u2212]?\d+(?:\.\d+)?)\s*$/.exec(String(sp)); if(!m) return sp; const sd=sideOf(m[1],g); const t=sd?g[sd]:null; return (t&&t.abbr?t.abbr:m[1])+' '+m[2]; };
 /* Dec 13 2026: color scale for the model's cover %: red (worst) to green (best); break-even 52.4% is where it turns amber */
 const nxHeat=c=>{ c=parseFloat(c); if(isNaN(c)) return ''; const k=c<50?0:c<52.4?1:c<55?2:c<60?3:c<65?4:5; return `<span class="nx-heat h${k}" title="Model's chance to cover. Break-even is 52.4%; spreads have hit 50.9% overall.">${Math.round(c)}%</span>`; };
-/* Dec 13 2026: moneyline beside the cover % (Kyle approved the mockup). The model's OWN win % (pm) for the team it
+/* Dec 13 2026: moneyline beside the cover % (the owner approved the mockup). The model's OWN win % (pm) for the team it
    favors, next to Vegas's no-vig % (vegas). Since Dec 12 the site's "win %" follows Vegas (model_eval), so the model's
    number is shown as a projection, not an edge. Colors: <50, 50-55, 55-60, 60-70, 70-80, 80+. */
 const nxWk=w=>w<50?0:w<55?1:w<60?2:w<70?3:w<80?4:5;
@@ -4422,7 +4393,7 @@ function nxMoveVal(lg,g,p){
 const nxMatch=g=>`${esc(g.away.short||g.away.abbr||'')} at ${esc(g.home.short||g.home.abbr||'')}`;
 const nxWhen=g=>g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
 function nxSec(title,sub,body,more){ return body?`<section class="nx-card"><div class="nx-sh"><h2>${title}</h2>${sub?`<span class="s">${sub}</span>`:''}${more||''}</div>${body}</section>`:''; }
-/* Dec 13 2026: Home "Today" grid (Kyle approved the mockup). Summary chips, sport tabs, ★ your games (My teams +
+/* Dec 13 2026: Home "Today" grid (the owner approved the mockup). Summary chips, sport tabs, ★ your games (My teams +
    Multiview) first, then tiles by kickoff window colored red -> green by the model's cover %. Tiles show the pick
    before kickoff, score + covering while live, score + ✓/✗ at the final. Tap = open that game's row on its sport page. */
 const NX_RAMP=['#9F1239','#B4441A','#A16207','#65770F','#2F7D32','#22C55E'];
@@ -4493,14 +4464,14 @@ function nxMyMV(){
   const hd=`<div class="nx-sh"><h2>My Multiview</h2><span class="s">${mv.length?`${mv.length} game${mv.length===1?'':'s'}`:''}</span><button class="go" type="button" data-l="mv">Open →</button></div>`;
   if(!mv.length) return `<section class="nx-mymv">${hd}<div class="nx-empty">No games picked yet. Add the games you want to follow and they’ll sit here at the top.<div style="margin-top:10px"><button class="nx-btn pri" type="button" data-nxaddmv="1">+ Add games</button></div></div></section>`;
   const ord=x=>x?(x.g.state==='in'?0:x.g.state==='pre'?1:2):3;
-  /* Dec 13 2026 (Kyle): Home's Multiview uses the same live rows as the Multiview tab */
+  /* Dec 13 2026 (the owner): Home's Multiview uses the same live rows as the Multiview tab */
   const rows=items.map((x,i)=>x?{x:{lg:x.lg,id:x.g.id},g:x.g}:{x:mv[i],g:null}).sort((a,b)=>ord(a.g?a:null)-ord(b.g?b:null)||((a.g&&b.g)?a.g.date-b.g.date:0)).map(r=>mvRow2(r.x,{g:r.g,home:true})).join('');
   return `<section class="nx-mymv" aria-label="My Multiview">${hd}<div class="mvl mvl-home">${rows}</div></section>`;
 }
 document.addEventListener('click',e=>{ const h=e.target.closest('[data-mvhopen]'); if(!h||e.target.closest('.mvx')) return; const k=h.dataset.mvhopen; if(S.mvOpen.has(k)) S.mvOpen.delete(k); else S.mvOpen.add(k); if(S.league==='home') renderHome(); });
 document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.closest('[data-mvhopen]'); if(h&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); h.click(); } });
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
-/* Dec 22 2026 (Kyle: "Make me a more interactive home screen, I want to keep the multiview"): Home = My Multiview, then
+/* Dec 22 2026 (the owner: "Make me a more interactive home screen, I want to keep the multiview"): Home = My Multiview, then
    Today (swipeable game cards from every sport with sport chips and Live / Up next / Final; tap = open the game,
    + = add to Multiview), then My teams, Who to root for, the playoff bracket and Last night (they replaced Your call and Edges the same day). */
 S.hx=S.hx||{lg:store.get('hxlg')||'all',f:''};
@@ -4541,7 +4512,7 @@ function hxToday(xs){
   return `<section class="nx-card hx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2>${sub?`<span class="s">${sub}</span>`:''}</div><div class="hx-chips" id="hxchips" role="group" aria-label="Sport">${chips}</div><div class="nx-seg hx-seg" role="group" aria-label="Show">${seg('in','Live')}${seg('pre','Up next')}${seg('post','Final')}</div><div class="hx-rail" id="hxrail">${list.slice(0,CAP).map(hxCard).join('')}${end}</div></section>`;
 }
 const ycModel=(g,p)=>{ const ml=nxML(g,p); if(!ml) return null; const o=ml.sd==='home'?'away':'home'; return ml.m>=50?{sd:ml.sd,pct:Math.round(ml.m)}:{sd:o,pct:Math.round(100-ml.m)}; };
-/* Dec 22 2026 (Kyle: something different below Today; "I don't like your call or edge", then picked these three):
+/* Dec 22 2026 (the owner: something different below Today; "I don't like your call or edge", then picked these three):
    My teams (followed teams: rating, trend since early Nov, season odds, next game), Last night (biggest upset, comeback,
    closest finish, blowout) and Who to root for (this week's NFL games that move your teams' playoff odds). */
 S.hm3=S.hm3||{info:{},at:{},edit:false,all:false,addLg:'nfl',lists:{}};
@@ -4602,7 +4573,7 @@ function hmList(lg){
   if(lg==='cfb'||lg==='cbb'){ const go=()=>{ const R=teamRanks(lg); if(R&&R.teams) put(Object.entries(R.teams).map(([id,v])=>({id,abbr:v.abbr||'',name:v.team||v.abbr||id}))); else H['b_'+lg]=0; }; setTimeout(go,0); return; }
   getJSON(ESPNV2+LEAGUES[lg].path+'/standings',15000).then(j=>{ const out=[], walk=n=>{ if(!n) return; ((n.standings||{}).entries||[]).forEach(e=>{ const t=e.team||{}; if(t.id) out.push({id:String(t.id),abbr:t.abbreviation||'',name:t.displayName||t.name||''}); }); (n.children||[]).forEach(walk); }; walk(j); if(!out.length) throw new Error('no teams'); put(out); }).catch(()=>{ setTimeout(()=>{ H['b_'+lg]=0; },15000); });
 }
-/* Dec 22 2026 (Kyle): playoff brackets on Home, one button per sport. NFL, NBA and MLB come from data/brackets.json (scripts/brackets.py,
+/* Dec 22 2026 (the owner): playoff brackets on Home, one button per sport. NFL, NBA and MLB come from data/brackets.json (scripts/brackets.py,
    nightly); college football from cfpModel() (live scores included); college basketball from cbb_bracket.json, one region at a time.
    All five are turned into the same shape: rounds of games, each {t:[id,id], proj:[bool,bool], p: % for the first team, pick, w, s:[..], st}. */
 const HB_LG=['nfl','cfb','cbb','nba','mlb'];
@@ -4808,9 +4779,9 @@ document.addEventListener('input',e=>{
 });
 const cardClassic=card;
 /* Dec 13 2026: List / Cards switch on sport pages (like the Streak Board). Remembered per device; first visit = List on phones, Cards on wider screens. */
-// Dec 20 2026 (Kyle: "Take off the list view."): Matchup is the only view. Games War Room has no ratings for still show as a compact row.
+// Dec 20 2026 (the owner: "Take off the list view."): Matchup is the only view. Games War Room has no ratings for still show as a compact row.
 S.nxView='match'; store.set('nxview','match');
-/* Dec 19 2026 (Kyle: "I love the game cards, can you integrate them to the dashboard?"): Matchup view = the War Room card.
+/* Dec 19 2026 (the owner: "I love the game cards, can you integrate them to the dashboard?"): Matchup view = the War Room card.
    Ratings come from one small file War Room publishes (data/cards.json, 4x a day): each team's power rank, colors, and points
    (goals) better than average in each area. Sports or teams that aren't in it fall back to the List row. Everyone starts on
    this view once; List and Cards are a tap away and remembered as before. */
@@ -4823,7 +4794,7 @@ function wrEdges(lg,g){ wrLoad(); const D=WR.data&&WR.data.lg[lg], A=D&&g.away&&
   return {u,D,A,H,tot:u.reduce((s,x)=>s+x.d,0),max:Math.max(...u.map(x=>Math.abs(x.d)))}; }
 const wrHref=(lg,g)=>`#/war/${lg}/${g.id}`,   // Dec 22 2026: opens War Room inside the dashboard
  wrHas=(lg,g)=>!!(WR.data&&WR.data.lg[lg]&&g.away&&g.home&&WR.data.lg[lg].t[g.away.id]&&WR.data.lg[lg].t[g.home.id]);
-/* Dec 22 2026 (Kyle: "integrate the war room into this repo so that it feels like its part of the dashboard"; he picked
+/* Dec 22 2026 (the owner: "integrate the war room into this repo so that it feels like its part of the dashboard"; he picked
    "Embed the live War Room"). War Room stays its own site, built in another chat, and shows here in a frame on the same
    origin (kfarris85.github.io), so the other chat's updates appear right away. The dashboard header, menu, bottom bar
    and theme sit around it; its own title and theme button are hidden, it runs dark like the dashboard, the address

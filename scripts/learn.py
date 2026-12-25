@@ -1,10 +1,10 @@
-"""Self-learning (Dec 24 2026, Kyle: "self learning and when necessary update models"). Runs after watch.py in the Watch List workflow.
+"""Self-learning (Dec 24 2026, the owner: "self learning and when necessary update models"). Runs after watch.py in the Watch List workflow.
 
-    python3 scripts/learn.py <repo>          grades, decides, writes data/learn/state.json, one phone alert per change
+    python3 scripts/learn.py <repo>          grades, decides, writes data/learn/state.json, one email per change
     python3 -I scripts/learn.py --test       checks the decision rules on made-up seasons
 
 Every game is priced by two models before it starts (data/watch/next_<league>.csv, cfb_next.csv), so each day this asks:
-1. SWITCH  Is the model making the picks the better of the two? College hoops, NBA and NHL change over by themselves.
+1. SWITCH  Is the model making the picks the better of the two? College hoops, NBA, NHL and NFL change over by themselves.
            College football and soccer live elsewhere (Drive, soccer_model.py), so those send an alert and wait for an OK.
 2. TUNE    College hoops: are the projected margins too big or too small overall? A stretch on the team ratings, fit on the
            older 70% of games since the last change, is kept only if it also wins on the newest 30%.
@@ -16,15 +16,15 @@ that fires in about 1 season in 50. After any change the count starts over.
 Already learning before this: win % correction, market blend and star rules (model_eval.py); team ratings (every run).
 Statistical output, not betting advice.
 """
-import csv, json, math, os, sys, datetime as dt
+import csv, glob, json, math, os, sys, datetime as dt
 from zoneinfo import ZoneInfo
 
 SW_N, SW_T = 150, 3.0
 TU_N, TU_T, TU_LO, TU_HI = 300, 3.0, .85, 1.25
 DR_N, DR_T = 60, 3.0
-NAME = {'cbb': 'College hoops', 'nba': 'NBA', 'nhl': 'NHL', 'cfb': 'College football', 'epl': 'Premier League', 'mls': 'MLS'}
-AUTO = {'cbb', 'nba', 'nhl'}                 # switched by cbb_daily.py, nba_daily.py, nhl_daily.py through use()
-START = {'cbb': 'new', 'nba': 'new', 'nhl': 'new', 'cfb': 'new', 'epl': 'old', 'mls': 'old'}
+NAME = {'cbb': 'College hoops', 'nba': 'NBA', 'nhl': 'NHL', 'nfl': 'NFL', 'cfb': 'College football', 'epl': 'Premier League', 'mls': 'MLS'}
+AUTO = {'cbb', 'nba', 'nhl', 'nfl'}          # switched by cbb_daily.py, nba_daily.py, nhl_daily.py, nfl_weekly.py through use()
+START = {'cbb': 'new', 'nba': 'new', 'nhl': 'new', 'cfb': 'new', 'epl': 'old', 'mls': 'old', 'nfl': 'old'}
 SINCE = '2026-12-23'
 
 
@@ -64,7 +64,29 @@ def num(v):
         return None
 
 
+def nfl_games(repo):
+    """the upgraded model's log (watch.py) next to the current model's margin (both.json; the saved Wednesday picks before that existed)"""
+    old, out = {}, []
+    for f in sorted(glob.glob(os.path.join(repo, 'data', 'nfl', 'picks', '*_wed.csv'))):
+        for r in csv.DictReader(open(f, encoding='utf-8')):
+            h, a = num(r.get('Proj Home')), num(r.get('Proj Away'))
+            if h is not None and a is not None:
+                old[r.get('Game ID')] = h - a
+    try:
+        old.update({k: v['old'] for k, v in json.load(open(os.path.join(repo, 'data', 'nfl', 'both.json'))).items()})
+    except Exception:
+        pass
+    f = os.path.join(repo, 'data', 'watch', 'nfl_next.csv')
+    for r in csv.DictReader(open(f, encoding='utf-8')) if os.path.exists(f) else []:
+        n, l, y, o = num(r.get('model_home_margin')), num(r.get('line')), num(r.get('home_margin')), old.get(r['game_id'])
+        if None not in (n, y, o):
+            out.append(dict(date=r['gameday'], logged=r['logged'], new=abs(n - y), old=abs(o - y), line=None if l is None else abs(l - y), pred=n, y=y))
+    return sorted(out, key=lambda r: (r['date'], r['logged']))
+
+
 def games(repo, lg):
+    if lg == 'nfl':
+        return nfl_games(repo)
     f = os.path.join(repo, 'data', 'watch', 'cfb_next.csv' if lg == 'cfb' else f'next_{lg}.csv')
     if not os.path.exists(f):
         return []
@@ -105,7 +127,7 @@ def tune(G, cur):
 def step(lg, m, G, stamp):
     """Update one league's state in place. Returns what changed: [(kind, text)]."""
     out = []; new_run = [g for g in G if g['logged'] >= m['since']]; live = m['use']; other = 'old' if live == 'new' else 'new'
-    d = [g[live] - g[other] for g in new_run]; t = tstat(d); n = len(d); unit = 'pts' if lg in ('cbb', 'nba', 'cfb') else 'log loss'
+    d = [g[live] - g[other] for g in new_run]; t = tstat(d); n = len(d); unit = 'pts' if lg in ('cbb', 'nba', 'cfb', 'nfl') else 'log loss'
     gain = sum(d) / n if n else 0          # above 0: the model on the bench is doing better
     m.update(n=n, t=round(t, 2), gain=round(gain, 4), need=SW_N)
     if n >= SW_N and t >= SW_T:
@@ -157,13 +179,10 @@ def main(repo):
     st['log'] = (changes + st.get('log', []))[:40]; st.update(updated=now.isoformat(timespec='minutes'), bar=f'{SW_N}+ games and a clear lead')
     d = os.path.join(repo, 'data', 'learn'); os.makedirs(d, exist_ok=True)
     json.dump(st, open(os.path.join(d, 'state.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    if changes and os.environ.get('GITHUB_ACTIONS') == 'true':
-        import urllib.request
-        try:
-            urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/' + os.environ.get('NTFY_TOPIC', 'kfarris-models-47a9150568a2'), method='POST',
-                data='\n'.join(c['text'] for c in changes).encode(), headers={'Title': 'Model update', 'Tags': 'wrench'}), timeout=20)
-        except Exception as e:
-            print('ntfy failed', e)
+    if changes:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import notify
+        for c in changes:
+            notify.email(f"Model update: {NAME.get(c['lg'], 'All sports')} {now:%b} {now.day}", c['text'], 0)
     print('changes:', changes)
 
 

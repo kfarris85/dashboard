@@ -99,7 +99,7 @@ def price(R, g, rank, tired=frozenset()):
     if not e:
         problems.append(f"no rating for {g['away']} @ {g['home']}"); return None
     pr = M.probs(e[0], e[1], R['p']['ot_k']); p_old = pr['win']
-    # Dec 23 2026 (Kyle's OK): back-to-backs. The win chance moves about 6 points against a tired team (scripts/next_models.py nhl_win), and the
+    # Dec 23 2026 (the owner's OK): back-to-backs. The win chance moves about 6 points against a tired team (scripts/next_models.py nhl_win), and the
     # expected goals shift to match it, so the puck line and projected score agree. Better in 12 of 13 seasons, 2015-27.
     bh, ba = g['home'] in tired, g['away'] in tired; p_new = NX.nhl_win(p_old, bh, ba); lo, hi = -0.6, 0.6
     target = p_old if learn.use(REPO, 'nhl') == 'old' else p_new      # Dec 24 2026: scripts/learn.py rolls it back if it stops helping

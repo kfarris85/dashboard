@@ -1,4 +1,4 @@
-"""Fox Sports season team stats, as a second source next to ESPN (Kyle, Dec 14 2026).
+"""Fox Sports season team stats, as a second source next to ESPN (the owner, Dec 14 2026).
 
     python3 -I scripts/fox_stats.py <repo dir>
 
@@ -89,7 +89,7 @@ def slug_date(slug, year_hint):
     return dt.date(int(m.group(3)), MON[m.group(1)], int(m.group(2)))
 
 def main():
-    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6))).date()   # Central (Kyle's day)
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6))).date()   # Central (the owner's day)
     try: old = json.load(open(OUT))
     except Exception: old = {'games': []}
     keep = {g['fox']: g for g in old.get('games', []) if g.get('date') and dt.date.fromisoformat(g['date']) >= today - dt.timedelta(days=1)}

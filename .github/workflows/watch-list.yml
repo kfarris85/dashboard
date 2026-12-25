@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: watch-list
@@ -35,6 +36,7 @@ jobs:
         env:
           BACKFILL: ${{ inputs.backfill }}
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
           CFB_NOW: ${{ inputs.cfb }}
         run: |
           args=""

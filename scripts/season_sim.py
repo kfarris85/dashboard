@@ -11,7 +11,6 @@ Writes (each step independent; a failure keeps that step's existing file):
                          S-curve seeding). Drop data/cbb_bracket_field.json (64 rows: region, seed, id)
                          in March to use the real bracket.
   data/ratings_hist.json daily power-rating history per team (backfilled from git history first run)
-  Monday: phone recap of last week's graded picks via ntfy (NTFY_TOPIC env), once per week.
 Statistical model output only, not betting advice.
 """
 import sys, os, json, math, subprocess, datetime as dt, urllib.request, io
@@ -375,35 +374,6 @@ def ratings_history():
     hist["updated"] = NOW.isoformat(timespec="seconds")
     jsave(p, hist); log("ratings history", {k: len(v) for k, v in hist.items() if isinstance(v, dict)})
 
-# ----------------------------------------------------------------- Monday recap (ntfy)
-def ntfy(title, body, tags="bar_chart"):
-    topic = os.environ.get("NTFY_TOPIC")
-    if not topic or OFF: log("ntfy (not sent):", title, "|", body.replace("\n", " / ")); return
-    req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode("utf-8"), method="POST",
-                                 headers={"Title": title.encode("utf-8").decode("latin-1", "ignore"), "Tags": tags, "Click": os.environ.get("DASH_URL", "")})
-    try: urllib.request.urlopen(req, timeout=20)
-    except Exception as e: log("ntfy failed", e)
-
-def monday_recap():
-    if NOW.weekday() != 0 and not os.environ.get("FORCE_RECAP"): return
-    st_p = os.path.join(D, "extras_state.json"); st = jload(st_p, {}) or {}
-    wk = (NOW.date() - dt.timedelta(days=7)).isoformat()
-    if st.get("recap") == wk and not os.environ.get("FORCE_RECAP"): return
-    H = (jload(os.path.join(D, "history.json"), {}) or {}).get("rows", [])
-    lo, hi = (NOW.date() - dt.timedelta(days=7)).isoformat(), (NOW.date() - dt.timedelta(days=1)).isoformat()
-    rs = [r for r in H if lo <= str(r.get("date", "")) <= hi and r.get("result") in ("✓", "✗")]
-    if not rs: return
-    w = sum(r["result"] == "✓" for r in rs); b = [r for r in rs if r.get("best")]; bw = sum(r["result"] == "✓" for r in b)
-    clv = [float(r["clv"]) for r in rs if str(r.get("clv", "")).replace(".", "", 1).replace("-", "", 1).isdigit()]
-    by = {}
-    for r in rs: by.setdefault(r["lg"], [0, 0])[0 if r["result"] == "✓" else 1] += 1
-    body = f"{w}-{len(rs)-w} ({100*w/len(rs):.0f}%) straight up"
-    if b: body += f"\n★ Best picks {bw}-{len(b)-bw}"
-    if clv: body += f"\nClosing-line value {(sum(clv)/len(clv)) or 0:+.2f}".replace("-0.00", "+0.00")
-    body += "\n" + " · ".join(f"{k} {v[0]}-{v[1]}" for k, v in sorted(by.items()))
-    ntfy(f"Week in review · {lo} to {hi}", body)
-    st["recap"] = wk; jsave(st_p, st)
-
 # ----------------------------------------------------------------- main
 if __name__ == "__main__":
     failed = []
@@ -423,6 +393,4 @@ if __name__ == "__main__":
     except Exception as e: failed.append("cfp"); log("cfp FAILED:", repr(e))
     try: ratings_history()
     except Exception as e: failed.append("ratings"); log("ratings history FAILED:", repr(e))
-    try: monday_recap()
-    except Exception as e: failed.append("recap"); log("recap FAILED:", repr(e))
     if failed: print("FAILED:", failed); sys.exit(1)

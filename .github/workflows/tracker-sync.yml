@@ -5,7 +5,6 @@ name: Season Tracker Sync (football)
 # rows are already written by their own model runs. Starts in shadow mode (compares, writes nothing).
 env:
   MODE: live
-  NTFY_TOPIC: kfarris-models-47a9150568a2
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
     # clock: '51 22 * * *'   # 4:51 PM CT, after the Claude task's 4:41 PM run

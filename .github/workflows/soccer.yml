@@ -4,8 +4,6 @@ name: Soccer Models
 # The Dashboard Data Publish workflow starts right after this one and puts each block.json into picks.json.
 # Run by hand with "backtest" to re-tune the model and rebuild data/soccer/<league>/backtest.json (walk-forward,
 # against Pinnacle closing odds from football-data.co.uk). scripts/soccer_model.py has the details.
-env:
-  NTFY_TOPIC: kfarris-models-47a9150568a2
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
     # clock: '40 11 * * *'    # 5:40 AM CT, before the 6:30 AM CT Premier League kickoffs
@@ -53,9 +51,3 @@ jobs:
             sleep 5
           done
           exit 1
-      - name: Phone alert if it failed
-        if: failure() || cancelled()
-        run: |
-          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/${NTFY_TOPIC}" || true

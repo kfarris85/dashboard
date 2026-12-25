@@ -1,8 +1,8 @@
-"""Nightly page test (workflow "Page Test"): opens the live Game Center and Streak Board in a headless browser,
-clicks through the main views, and fails (phone alert) on any JavaScript error, an empty view that should have
+"""Nightly page test (workflow "Page Test"): opens the live Game Center, Streak Board and War Room in a headless browser,
+clicks through the main views, and fails (emails the owner) on any JavaScript error, an empty view that should have
 games, or a data file that has gone stale.
 
-    python3 scripts/page_test.py [dashboard_url] [streak_board_url]
+    python3 scripts/page_test.py [dashboard_url] [streak_board_url] [war_room_url]
 
 ESPN blocks browser requests from GitHub's servers, so ESPN calls are fetched here and handed to the page
 (same as the Streak Board's track_snapshot.py). Prints one line per check; exit 1 if any check failed.
@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 
 GC = sys.argv[1] if len(sys.argv) > 1 else "https://kfarris85.github.io/dashboard/"
 SB = sys.argv[2] if len(sys.argv) > 2 else "https://kfarris85.github.io/streak-board/"
+WR = sys.argv[3] if len(sys.argv) > 3 else "https://kfarris85.github.io/war-room/"
 NOW = dt.datetime.now(dt.timezone.utc)
 fails, notes = [], []
 
@@ -130,7 +131,7 @@ def espn_games(lg):
 
 
 # Dec 18 2026 (weakness review #5): check that the numbers make sense, not just that pages open.
-# Each problem Kyle found first (CFB scores missing, a stale CFP field) now has a check.
+# Each problem the owner found first (CFB scores missing, a stale CFP field) now has a check.
 try:
     P = jget(GCD + "picks.json").get("leagues") or {}
     TEAM = ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls")
@@ -174,7 +175,7 @@ except Exception as e:
 with sync_playwright() as p:
     b = p.chromium.launch()
     # --- Game Center ---
-    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block", timezone_id="America/Chicago")   # Kyle's clock: the runner is UTC, which flips to tomorrow's slate at 6 PM CT
+    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block", timezone_id="America/Chicago")   # The owner's clock: the runner is UTC, which flips to tomorrow's slate at 6 PM CT
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     pg.route("https://site.api.espn.com/**", espn)
@@ -227,6 +228,11 @@ with sync_playwright() as p:
         open_view(view)
         pg.wait_for_timeout(7000)
         check(not errs, f"{name} loads without errors" + (f": {errs[0]}" if errs else ""))
+        if view == "stars":   # Dec 24 2026: Worth a bet
+            pg.evaluate("()=>{ const b=document.querySelector('[data-stm=opp]'); if(b) b.click(); }")
+            pg.wait_for_timeout(5000)
+            t = pg.evaluate("()=>{ const e=document.getElementById('bets'); return e?e.innerText.replace(/\\s+/g,' '):''; }")
+            check(not errs and "Track record" in t and "NaN" not in t and "undefined" not in t, "Best bets shows Worth a bet" + (f": {errs[0]}" if errs else f": {t[:150]}"))
         if view == "bracket":   # Dec 18 2026: CFP picks + the March Madness side
             check(pg.locator(".cfp-picks .cfp-m").count() >= 7 or pg.locator("[data-bkw]").count() > 0, "Brackets shows the CFP picks")
             for w in ("cbb", "cfp"):
@@ -258,7 +264,7 @@ with sync_playwright() as p:
     pg.close()
 
     # --- Streak Board ---
-    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block", timezone_id="America/Chicago")   # Kyle's clock: the runner is UTC, which flips to tomorrow's slate at 6 PM CT
+    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block", timezone_id="America/Chicago")   # The owner's clock: the runner is UTC, which flips to tomorrow's slate at 6 PM CT
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     pg.route("https://site.api.espn.com/**", espn)
@@ -279,6 +285,37 @@ with sync_playwright() as p:
             pg.evaluate("h=>{ location.hash=h; }", h)
             pg.wait_for_timeout(3000)
             check(not errs, f"Streak Board {h} loads without errors" + (f": {errs[0]}" if errs else ""))
+    # --- War Room (Dec 24 2026) ---
+    pg = b.new_page(viewport={"width": 400, "height": 900}, service_workers="block", timezone_id="America/Chicago")
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    pg.route("https://site.api.espn.com/**", espn); pg.route("https://site.web.api.espn.com/**", espn); pg.route("https://sports.core.api.espn.com/**", espn)
+    pg.goto(WR + "?t=" + str(int(time.time())))
+    pg.wait_for_timeout(12000)
+    check(not errs and pg.locator("#wr-head").count() > 0, "War Room loads without errors" + (f": {errs[0]}" if errs else ""))
+    check(pg.evaluate("document.documentElement.dataset.theme") == "dark", "War Room is dark")
+    links = [x for x in pg.evaluate("[...document.querySelectorAll('[data-go]')].map(e=>e.dataset.go)") if re.match(r"#/[a-z]+/\w", x)]
+    seen, pick = set(), []
+    for x in links:   # one game per sport
+        if x.split("/")[1] not in seen:
+            seen.add(x.split("/")[1]); pick.append(x)
+    print(f"     War Room lists {len(links)} games: {', '.join(sorted(seen)) or 'none today'}")
+    for x in pick[:6]:
+        errs.clear()
+        pg.evaluate("h=>{ location.hash=h; }", x)
+        pg.wait_for_timeout(5000)
+        tabs = pg.evaluate("[...document.querySelectorAll('[data-tab]')].map(e=>e.dataset.tab)")
+        bad = []
+        for t in tabs:
+            pg.evaluate("t=>{ const e=document.querySelector('[data-tab=\"'+t+'\"]'); if(e) e.click(); }", t)
+            pg.wait_for_timeout(1200)
+            txt = pg.inner_text("#app")
+            if len(txt) < 80 or "NaN" in txt or "undefined" in txt:
+                bad.append(t)
+        check(len(tabs) > 1 and not errs and not bad, f"War Room {x.split('/')[1].upper()} game opens with {len(tabs)} tabs" + (f": {errs[0]}" if errs else f": bad {bad}" if bad else ""))
+    errs.clear()
+    pg.evaluate("location.hash='#/how'"); pg.wait_for_timeout(1500)
+    check(not errs and len(pg.inner_text("#app")) > 300, "War Room 'How it works' opens")
     b.close()
 
 print(f"\n{len(fails)} problem(s)" if fails else "\nall checks passed")

@@ -2,11 +2,10 @@ name: NBA Model
 
 # Took over from the Claude scheduled task "Daily NBA Model Briefing" on Dec 5, 2026 (shadow runs
 # Dec 2-5 matched its picks). Live: saves picks/power/CLV log to data/nba/, grades past slates and
-# line movement, keeps data/nba/record.json, fills the Season Tracker, and sends a phone summary.
+# line movement, keeps data/nba/record.json and fills the Season Tracker.
 # Model code is downloaded from Drive and checked against MANIFEST.sha256 every run (never stored here).
 env:
   MODE: live
-  NTFY_TOPIC: kfarris-models-47a9150568a2
 
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
@@ -82,9 +81,3 @@ jobs:
             sleep 10
           done
           exit 1
-      - name: Phone alert if this run failed
-        if: failure() && (inputs.mode || env.MODE) == 'live'
-        run: |
-          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

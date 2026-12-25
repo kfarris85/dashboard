@@ -16,7 +16,6 @@ usage: python3 -I scripts/nba_daily.py <repo dir> <hoopr-nba-data dir> [--shadow
      -> data/nba/results/<date>.csv; grade line-movement logs against hoopR-nba-raw closing lines
      -> data/nba/clv/results_<tag>.csv; season ledger data/nba/record.json (seeded from the Claude
      task's last "NBA Record" ledger in Drive); upsert graded games into the Season Tracker Log;
-     phone summary via ntfy on slate runs
 Statistical model only - not betting advice.
 """
 import sys, os, io, csv, json, time, hashlib, subprocess, tempfile, urllib.request
@@ -632,40 +631,10 @@ def grade_all():
     return L
 
 
-def phone_summary(sheet, L):
-    topic = os.environ.get('NTFY_TOPIC')
-    if not topic:
-        return
-    W = lambda x: f'{x[0]}–{x[1]}'
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import market_layer as ML
-    sh = {s['Game ID']: ML.shown(s['Probable Winner'], s['Away'], s['Home'], s['Win %'], s['Vegas Win % (pick)'], s['Date']) for s in sheet}      # what the dashboard shows
-    lines = [f"{s['Tip (CT)']} {s['Away']} @ {s['Home']} → {sh[s['Game ID']][0]} {sh[s['Game ID']][1]}%{sh[s['Game ID']][2]}"
-             f"{' ★' if s['Best Pick'] else ''} · {s['Home']} {s['Home Spread'] or '—'} · tot {s['Formula Total'] or '—'}/{s['Market Total'] or '—'}" for s in sheet]
-    last = L.get('last') or {}
-    rec = (f"Last slate ({last.get('label', '—')}): {W(last.get('all', [0, 0]))}, ★ {W(last.get('best', [0, 0]))} · "
-           f"Season {W(L['all'])}, ★ {W(L['best'])}")
-    bands = ' · '.join(f"{b} {W(v)}" for b, v in L['bands'].items() if v[0] + v[1])
-    body = '\n'.join(lines + ['', rec, 'By win %: ' + (bands or '—'), clv_line(L['clv'])] +
-                     (['Morning line: ' + clv_line(L['clv_am'])[5:]] if L.get('clv_am', {}).get('n') else []) + ([''] + ['⚠ ' + w for w in warnings] if warnings else []) +
-                     ['', 'Dashboard: https://kfarris85.github.io/dashboard/ · stats only, not betting advice'])
-    nb = sum(1 for s in sheet if s['Best Pick'])
-    title = f"NBA {'early games' if RUN == 'am' else 'picks'} {TODAY:%b} {TODAY.day}: {len(sheet)} games, {nb} best pick{'s' if nb != 1 else ''}"
-    try:
-        urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode(),
-                               headers={'Title': title, 'Tags': 'basketball_and_hoop'}), timeout=20)
-    except Exception as e:
-        log('ntfy failed:', e)
-
-
 def late_update(sheet, path):
     """Display-only re-price: what changed since the 3 PM picks (late scratches, the newest official report)."""
     old = {r['Game ID']: r for r in picks_for(TODAY) or []}
     games, flips = {}, []
-    try:   # Dec 13 2026: re-prices can run several times a night; alert only on flips not already sent
-        prev = {k: v.get('winner') for k, v in json.load(open(path)).get('games', {}).items()}
-    except Exception:
-        prev = {}
-    new_flips = []
     for s in sheet:
         o = old.get(str(s['Game ID']))
         win, was = float(s['Win %']), None
@@ -676,8 +645,6 @@ def late_update(sheet, path):
             moved = win - ow if same else win - (100 - ow)   # change in the 3 PM pick's chance, from its side
             if not same:
                 flips.append(f"{s['Away']} @ {s['Home']}: now {s['Probable Winner']} {win:.0f}% (3 PM: {o['Probable Winner']} {ow:.0f}%)")
-                if prev.get(str(s['Game ID'])) != s['Probable Winner']:
-                    new_flips.append(flips[-1])
         games[str(s['Game ID'])] = {'winner': s['Probable Winner'], 'win': win, 'proj': [s['Proj Away'], s['Proj Home']],
                                     'spread_pick': s['Spread Pick'], 'why': s['Why'], 'was': was,
                                     'moved': None if not o else round(moved, 1)}
@@ -688,15 +655,6 @@ def late_update(sheet, path):
     json.dump({'date': str(TODAY), 'updated': upd, 'by': 'news' if FORCE else 'clock', 'notes': notes, 'games': games}, open(path, 'w'), indent=1)
     big = [g for g in games.values() if g['moved'] is not None and abs(g['moved']) >= 5]
     log(f'late update: {len(games)} games re-priced, {len(big)} moved 5+ pts, {len(flips)} flipped')
-    if new_flips:
-        topic = os.environ.get('NTFY_TOPIC')
-        if topic:
-            body = '\n'.join(new_flips) + '\nDisplay only: the 3 PM picks are still the graded picks.'
-            try:
-                urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=body.encode(),
-                                       headers={'Title': f'NBA late update: {len(new_flips)} pick(s) flipped', 'Tags': 'basketball'}), timeout=20)
-            except Exception as e:
-                notes.append(f'late alert not sent: {e}')
 
 
 def main():
@@ -862,7 +820,6 @@ def main():
     cr = clv_rows(sheet, captured, 'early' if RUN == 'am' else 'pm')
     write_csv(os.path.join(OUT, 'clv', f'picks_{tag}.csv'), cr, CLV_COLS)
     log(f'saved data/nba/picks/{tag}.csv, power, CLV log ({len(cr)} rows); notes: ' + ' | '.join(notes))
-    phone_summary(sheet, L or load_ledger())
 
 
 if __name__ == '__main__':
@@ -872,11 +829,4 @@ if __name__ == '__main__':
         problems.append(str(e))
     if problems:
         log('PROBLEMS:\n- ' + '\n- '.join(problems))
-        topic = os.environ.get('NTFY_TOPIC')
-        if topic and not SHADOW:
-            try:
-                urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=('\n'.join(problems)).encode(),
-                                       headers={'Title': 'NBA model problem', 'Priority': 'high', 'Tags': 'warning'}), timeout=20)
-            except Exception:
-                pass
         sys.exit(1)

@@ -14,8 +14,8 @@ usage: python3 -I scripts/nfl_weekly.py <repo dir> --run wed|sat [--shadow | --t
   6. shadow: compare every game with the Claude task's saved picks sheet for the same week/run and write nothing
      except the run's files as a downloadable artifact
   7. live (Dec 20, 2026, scripts/nfl_live.py): grade last week (Wednesday run) + CLV logs, save the picks, the briefing PDF
-     and workbook, the CLV log and record.json under data/nfl/, phone summary via ntfy. --test runs the live path into
-     _nfl_run/data_nfl (not committed, no phone message); --grade-week N re-grades week N and the CLV files of that week
+     and workbook, the CLV log and record.json under data/nfl/. --test runs the live path into
+     _nfl_run/data_nfl (not committed); --grade-week N re-grades week N and the CLV files of that week
      and compares them with the Claude task's Drive Results / CLV Results (test check)
 Statistical model only - not betting advice.
 """
@@ -402,6 +402,84 @@ def kickoff(g):
         return str(g.gameday)
 
 
+def recalc(xlsx):
+    """LibreOffice works out every formula; returns the path of the calculated copy (always the same path)."""
+    lo = os.path.join(TMP, 'lo'); os.makedirs(os.path.join(lo, 'user'), exist_ok=True)
+    open(os.path.join(lo, 'user', 'registrymodifications.xcu'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?><oor:items xmlns:oor="http://openoffice.org/2001/registry" '
+        'xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+        '<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="OOXMLRecalcMode" oor:op="fuse"><value>0</value></prop></item>'
+        '</oor:items>')
+    rc = os.path.join(TMP, 'recalc'); os.makedirs(rc, exist_ok=True)
+    run('soffice', f'-env:UserInstallation=file://{lo}', '--headless', '--calc', '--convert-to', 'xlsx:Calc MS Excel 2007 XML', '--outdir', rc, xlsx)
+    out = os.path.join(rc, os.path.basename(xlsx))
+    from openpyxl import load_workbook
+    errs = sum(1 for ws in load_workbook(out, data_only=True) for row in ws.iter_rows(values_only=True)
+               for v in row if isinstance(v, str) and re.match(r'^#(REF|DIV/0|VALUE|NAME|N/A|NUM|NULL)', v))
+    if errs:
+        raise RuntimeError(f'{errs} formula errors after recalculation')
+    return out
+
+
+def upgraded(week, by_name):
+    """{game id: home margin} from the upgraded model (nfl_next.py), with this run's starting QB changes."""
+    import nfl_next as X
+    p = json.load(open(os.path.join(REPO, 'data', 'watch', 'nfl_next_params.json'))); g = X.games()
+    R = pd.read_parquet(os.path.join(DATA, f'roster_weekly_{SEASON}.parquet')); ids = {(X.FX.get(t, t), n): i for t, n, i in zip(R.team, R.full_name, R.gsis_id)}
+    now = (g.season == SEASON) & (g.week == week)
+    for t, n in by_name.items():
+        t = X.FX.get(t, t)
+        for side in ('home', 'away'):
+            g.loc[now & (g[side + '_team'] == t), [side + '_qb_id', side + '_qb_name']] = [ids.get((t, n)), n]
+    T, Q = X.load_pbp(range(SEASON - 6, SEASON + 1))
+    return {r.game_id: float(r.margin) for r in X.predict(g, T, Q, SEASON, week, p).itertuples()}
+
+
+def learned_margins(xlsx, xlsx_rc, G, week, by_name, use=None):
+    """Self-learning (learn.py). Logs this model's margins next to the upgraded model's; when the upgraded one has earned the job, its
+    margin goes into the workbook, and win %, spread pick, stars and the PDF all follow from it. Projected totals don't change."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import learn, nfl_live
+    from openpyxl import load_workbook
+    use = use or learn.use(REPO, 'nfl'); ids = {}
+    for _, g in G[(G.season == SEASON) & (G.week == week) & (G.game_type == 'REG')].iterrows():
+        ids[(nfl_live.NAME.get(g.away_team), nfl_live.NAME.get(g.home_team))] = g.game_id
+    calc = load_workbook(xlsx_rc, data_only=True)['Matchups']; col = {c.value: c.column for c in calc[7] if c.value}; rows = {}
+    for r in range(8, calc.max_row + 1):
+        if not calc.cell(r, 2).value:
+            break
+        k = ids.get(tuple(nfl_live.Live.clean(calc.cell(r, col[x]).value) for x in ('Away', 'Home')))      # drops the * on a backup QB's team
+        if not k:
+            problems.append(f"no schedule game for {calc.cell(r, col['Away']).value} @ {calc.cell(r, col['Home']).value}")
+        else:
+            rows[k] = (r, float(calc.cell(r, col['Proj Home']).value), float(calc.cell(r, col['Proj Away']).value))
+    if not SHADOW and not TEST:
+        f = os.path.join(REPO, 'data', 'nfl', 'both.json')
+        try:
+            both = json.load(open(f))
+        except Exception:
+            both = {}
+        for k, (_, h, a) in rows.items():
+            both.setdefault(k, dict(old=round(h - a, 2), logged=NOW.strftime('%Y-%m-%d %H:%M')))
+        json.dump(both, open(f, 'w'), indent=0)
+    if use != 'new':
+        return
+    try:
+        new = upgraded(week, by_name)
+        if set(rows) - set(new):
+            raise RuntimeError('no upgraded margin for ' + ', '.join(sorted(set(rows) - set(new))))
+    except Exception as e:
+        problems.append(f'picks use the OLD NFL model, the upgraded one failed: {e}'); return
+    wb = load_workbook(xlsx); ws = wb['Matchups']
+    for k, (r, h, a) in rows.items():
+        t, m = h + a, new[k]
+        ws.cell(r, col['Proj Home']).value = round((t + m) / 2, 3); ws.cell(r, col['Proj Away']).value = round((t - m) / 2, 3)
+        w = ws.cell(r, col['Why']); why = re.split(r' ?Model (?:has it|likes) ', str(w.value or ''))[0]
+        if (h - a >= 0) != (m >= 0):
+            fav = nfl_live.Live.clean(calc.cell(r, col['Home' if m >= 0 else 'Away']).value); why = f'The upgraded model has the {fav} by {abs(m):.1f}.'
+        w.value = why
+    wb.save(xlsx); recalc(xlsx); log(f'upgraded NFL model used for {len(rows)} games')
+
+
 # ---------- 6. picks from the recalculated workbook ----------
 def picks_from_workbook(xlsx, ft, G, week):
     from openpyxl import load_workbook
@@ -565,20 +643,8 @@ def main():
     short_asof = f"{NOW:%b %-d, %Y}" + (' (Sat update)' if RUN == 'sat' else '')
     run(sys.executable, '-I', os.path.join(SCR, 'build.py'), DATA, OUT, xlsx, long_asof, week, short_asof)
     # LibreOffice recalculation (the workbook is all formulas; openpyxl writes no cached values)
-    lo = os.path.join(TMP, 'lo'); os.makedirs(os.path.join(lo, 'user'))
-    open(os.path.join(lo, 'user', 'registrymodifications.xcu'), 'w').write(
-        '<?xml version="1.0" encoding="UTF-8"?><oor:items xmlns:oor="http://openoffice.org/2001/registry" '
-        'xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-        '<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="OOXMLRecalcMode" oor:op="fuse"><value>0</value></prop></item>'
-        '</oor:items>')
-    rc = os.path.join(TMP, 'recalc'); os.makedirs(rc)
-    run('soffice', f'-env:UserInstallation=file://{lo}', '--headless', '--calc', '--convert-to', 'xlsx:Calc MS Excel 2007 XML', '--outdir', rc, xlsx)
-    xlsx_rc = os.path.join(rc, os.path.basename(xlsx))
-    from openpyxl import load_workbook
-    errs = sum(1 for ws in load_workbook(xlsx_rc, data_only=True) for row in ws.iter_rows(values_only=True)
-               for v in row if isinstance(v, str) and re.match(r'^#(REF|DIV/0|VALUE|NAME|N/A|NUM|NULL)', v))
-    if errs:
-        raise RuntimeError(f'{errs} formula errors after recalculation')
+    xlsx_rc = recalc(xlsx)
+    learned_margins(xlsx, xlsx_rc, G, week, by_name)
     shutil.copy(xlsx_rc, xlsx)
     report_asof = (f"Saturday update · final Friday injury reports · lines as of {NOW:%a %b %-d}" if RUN == 'sat'
                    else f"Through Week {week - 1} · lines as of {NOW:%a %b %-d}")
@@ -627,7 +693,6 @@ def main():
         rec = L.record(res_rows, wp_rows, L.clv_summary())
         summary['record'] = rec
         log(L.clv_line(rec['clv'].get('Wed'), 'Wed picks'))
-        L.phone(RUN, week, saved, rec, os.path.basename(pdf), graded, clv_graded)
         log(f"live run: saved under {'_nfl_run/data_nfl (test, not committed)' if TEST else 'data/nfl'}")
         if TEST:   # show what a live run would commit (artifacts can't always be downloaded)
             for root, _, fs in sorted(os.walk(L.D)):

@@ -297,11 +297,4 @@ if __name__ == '__main__':
         problems.append(str(e))
     if problems:
         log('PROBLEMS:\n- ' + '\n- '.join(problems))
-        topic = os.environ.get('NTFY_TOPIC')
-        if topic and not SHADOW:
-            try:
-                urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data='\n'.join(problems)[:900].encode(),
-                                       headers={'Title': 'Season Tracker sync (football) failed', 'Priority': 'high', 'Tags': 'warning'}), timeout=20)
-            except Exception:
-                pass
         sys.exit(1)

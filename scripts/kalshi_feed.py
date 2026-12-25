@@ -6,7 +6,7 @@ Public, no-auth API (https://api.elections.kalshi.com/trade-api/v2). For each le
 (one market per team, plus a Tie market in soccer), and where Kalshi lists them the spread ladder
 ("TEAM wins by over X.5") and the total ladder ("Over X.5").
   price  = mid of bid/ask when both are quoted and the quote is no wider than 20c, else last trade if > 0, else none
-  ca/ch  = cost of one Yes contract on the away / home team in cents (Dec 23 2026: Kyle bets these through Coinbase)
+  ca/ch  = cost of one Yes contract on the away / home team in cents (Dec 23 2026: the owner bets these through Coinbase)
   win %  = the team prices normalized to 100 (soccer: home / draw / away)
   line   = the "wins by over X.5" market priced closest to 50c (only if 35-65c) -> "TEAM -X.5"
   total  = the "Over X.5" market priced closest to 50c (only if 35-65c)

@@ -1,20 +1,15 @@
 name: Live Lines & Alerts
 
 # Every 15 minutes: line snapshots (data/lines.json), injury status changes (data/injuries.json),
-# pick first-seen times (data/pick_seen.json) and phone alerts via ntfy for ★ picks
-# (line moving toward the pick, key player ruled out after the pick, upset watch < 30%, finals).
+# and pick first-seen times (data/pick_seen.json). Phone alerts were removed Dec 24 2026.
 on:
   schedule:
     - cron: '4-59/15 * * * *'   # :04 :19 :34 :49 - off the busiest minutes
   workflow_dispatch:
-    inputs:
-      alerts:
-        description: 'Send phone alerts this run'
-        type: boolean
-        default: true
 
 permissions:
   contents: write
+  issues: write
   actions: write   # Dec 13 2026: the NBA news trigger starts the NBA Model workflow
 
 concurrency:
@@ -22,7 +17,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NTFY_TOPIC: kfarris-models-47a9150568a2
   DASH_URL: https://kfarris85.github.io/dashboard/
 
 jobs:
@@ -42,11 +36,10 @@ jobs:
           age=$(python3 -c "import json,datetime as d;u=d.datetime.fromisoformat(json.load(open('data/lines.json'))['updated']);print(int((d.datetime.now(d.timezone.utc)-u).total_seconds()))" 2>/dev/null || echo 99999)
           echo "lines.json is ${age}s old"
           if [ "$age" -lt 480 ]; then echo "SKIP=1" >> "$GITHUB_ENV"; fi
-      - name: Snapshot lines, injuries, alerts
+      - name: Snapshot lines and injuries
         if: env.SKIP != '1'
         run: |
-          flag=""; [ "${{ inputs.alerts }}" = "false" ] && flag="--no-alerts"
-          python3 -I scripts/live_tracker.py . $flag || echo "LIVE_FAILED=1" >> "$GITHUB_ENV"
+          python3 -I scripts/live_tracker.py . || echo "LIVE_FAILED=1" >> "$GITHUB_ENV"
       - name: NBA news trigger (re-price tonight's games when a rotation player's status changes; display only)
         if: env.SKIP != '1'
         env:
@@ -55,9 +48,14 @@ jobs:
       - name: Kalshi prices for the cards (display only)
         if: env.SKIP != '1'
         run: python3 -I scripts/kalshi_feed.py . || echo "Kalshi feed failed - cards keep the last prices"
+      - name: Worth a bet (paper record at Coinbase prices)
+        if: env.SKIP != '1'
+        run: python3 -I scripts/bets.py . || echo "bets.py failed - the record waits for the next run"
       - name: Archive line histories of finished games (opening-line scorecard)
         run: python3 -I scripts/lines_archive.py . || echo "lines archive failed - nothing lost, lines.json still has open games"
-      - name: ESPN feed watch (Dec 18 2026) - phone alert if ESPN's feeds change shape or go down
+      - name: ESPN feed watch (Dec 18 2026) - email if ESPN's feeds change shape or go down
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 -I scripts/espn_watch.py . || true
       - name: GitHub job status for the System status page (latest run of every workflow, both repos)
         env:
@@ -70,7 +68,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Dec 13 2026: add each path only if it exists. One missing path (data/nba/news_state.json, before its first
           # write) made the whole git add fail, so from 8:04 AM CT nothing was saved: lines, injuries, alerts, job status.
-          for f in data/espn_watch.json data/gh_status.json data/lines_archive data/lines.json data/injuries.json data/pick_seen.json data/alerts_state.json data/kalshi.json data/nba/news_state.json; do
+          for f in data/espn_watch.json data/gh_status.json data/lines_archive data/lines.json data/injuries.json data/pick_seen.json data/kalshi.json data/bets.json data/nba/news_state.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
@@ -84,9 +82,3 @@ jobs:
       - name: Fail the run if a step failed (GitHub emails you)
         if: env.LIVE_FAILED == '1'
         run: exit 1
-      - name: Phone alert if this run failed
-        if: failure() || cancelled()
-        run: |
-          curl -s -m 20 -H "Title: Dashboard job failed: ${{ github.workflow }}" -H "Priority: high" -H "Tags: warning" \
-            -d "Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/kfarris-models-47a9150568a2" || true

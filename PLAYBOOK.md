@@ -1,6 +1,6 @@
 # Sports prediction playbook
 
-Dec 12, 2026 · @Kyle Farris
+Dec 12, 2026 · the owner
 
 The rulebook every model run (NFL, NBA, MLB, NCAAF, NCAAB, NHL, soccer, UFC) should load before pricing a slate. Built from research papers, pro-bettor interviews and podcasts, and the standard modeling books. Rules first, then sport by sport, then the reading list.
 
@@ -227,7 +227,7 @@ The cost of the strict bar is speed: with a true 55% edge it would turn on only 
 - It does not beat the closing line: 3+ pt gaps went 1,165-1,194 (49.4%) in 2021-26, underdogs 740-750. Mixing it with Vegas makes Vegas worse.
 - Against opening lines, 3+ gaps went 1,026-952 (51.9%), still under break-even, and the line moved its way 59% of the time. That is the only version worth tracking, and early in the week is the only time to look.
 - Runs from Drive (scripts/build_ratings.py carries a copy of scripts/cfb_next.py). Win % still uses a 15.25-pt spread of results; it fit best for the new model too. Weak spot: it assumes the last game's main passer starts. Bowl opt-outs, transfers and late injuries need an override in data/watch/cfb_qb.json; there is no reliable free college injury feed.
-- **Switched Dec 23, 2026** (Kyle's OK). scripts/cfb_backtest.py rebuilds the whole test from public files; the version that went live measured 12.63 against 12.99. At opening lines, 7+ pt gaps in 2023-26 went 167-124 (old model 297-241 on the same lines).
+- **Switched Dec 23, 2026** (the owner's OK). scripts/cfb_backtest.py rebuilds the whole test from public files; the version that went live measured 12.63 against 12.99. At opening lines, 7+ pt gaps in 2023-26 went 167-124 (old model 297-241 on the same lines).
 - **To undo:** put the Dec 1, 2026 build_ratings.py and MANIFEST.sha256 back in the Drive scripts folder.
 - **Next to test, same method:** QB draft position and age for new starters; MLB starters on SIERA or xFIP.
 
@@ -249,8 +249,9 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 
 - **None of these beats the closing line.** College hoops first looked like 54% on 3+ pt gaps (5,101 games). Part of that was bad data: 1-5% of games a season had a spread that contradicted the moneyline. On clean, non-neutral games it was 1,791-1,615 (52.6%), about break-even. NBA: 48.5%.
 - Tested and rejected: NBA rest days beyond back-to-backs, season phase, longer form memory; NHL past-line ratings (helped 2015-22, hurt since), starting goalies (tiny gain), rest beyond back-to-backs; hoops pace-adjusted margin, blowout cap, recency; MLB market ratings for teams and starting pitchers.
+- MLB starting lineups (Dec 24, 2026): a rating for every batter in the posted lineup on top of team, starter and park. Ten seasons of Retrosheet game logs, tuned on 2017-19, checked on 11,372 games from 2021-23 and 2025-26: log loss .6796 to .6793 (t 1.7), winners 56.8% both ways. Not worth building.
 - UFC was not retested: its win % already starts from the closing line. Golf was not tested.
-- **Live since Dec 23, 2026 (Kyle's OK): college hoops, NBA and NHL.** Soccer still runs beside the live model; it has to prove itself first. The Best bets page grades every game, new against old.
+- **Live since Dec 23, 2026 (the owner's OK): college hoops, NBA and NHL.** Soccer still runs beside the live model; it has to prove itself first. The Best bets page grades every game, new against old.
 - Win % settings were re-checked and stay: college hoops 10.7, NBA 12.1. The NBA 2-to-4-point line blend still helps (10.57 to 10.54), so it stays.
 - The night-before college hoops test (locked Dec 12) stays on the old model until it finishes; so does the NBA Morning Line Log task. Every other pick record from here on mixes picks made by both models.
 - **To undo one:** college hoops or NBA, put the older predict.py and MANIFEST.sha256 back as the newest files in that Drive scripts folder. NHL, have nhl_win() in scripts/next_models.py return p.

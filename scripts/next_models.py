@@ -1,4 +1,4 @@
-"""Upgraded models (Dec 23 2026, Kyle). Research, all walk-forward: PLAYBOOK.md Section 9.
+"""Upgraded models (Dec 23 2026, the owner). Research, all walk-forward: PLAYBOOK.md Section 9.
 College hoops, NBA and NHL are LIVE: cbb_daily.py uses cbb_net(), nhl_daily.py uses nhl_win(), and the NBA one is inside predict.py in Drive.
 Soccer runs beside the live model, with no picks and no stars. watch.py calls run(), which grades every game new against old.
 
