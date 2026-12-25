@@ -1,5 +1,5 @@
 game_id,gameday,away,home,logged,model_home_margin,line,gap,side,side_spread,dog3,close,home_margin,result,away_qb,home_qb
-2026_16_HOU_PHI,2026-12-24,HOU,PHI,2026-12-23 06:13,-5.65,-7.0,1.3,PHI,7.0,,,,,C.J. Stroud,Joe Milton III
+2026_16_HOU_PHI,2026-12-24,HOU,PHI,2026-12-23 06:13,-5.65,-7.0,1.3,PHI,7.0,,-6.5,-4.0,✓,C.J. Stroud,Joe Milton III
 2026_16_BUF_DEN,2026-12-25,BUF,DEN,2026-12-23 06:13,-3.49,-3.0,0.5,BUF,-3.0,,,,,Josh Allen,Bo Nix
 2026_16_GB_CHI,2026-12-25,GB,CHI,2026-12-23 06:13,5.69,3.5,2.2,CHI,-3.5,,,,,Jordan Love,Caleb Williams
 2026_16_LA_SEA,2026-12-25,LA,SEA,2026-12-23 06:13,2.77,3.5,0.7,LA,3.5,,,,,Matthew Stafford,Sam Darnold

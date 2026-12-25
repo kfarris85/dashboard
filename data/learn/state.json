@@ -32,9 +32,9 @@
    "use": "new",
    "since": "2026-12-23",
    "auto": false,
-   "n": 4,
-   "t": -0.47,
-   "gain": -0.325,
+   "n": 6,
+   "t": -0.7,
+   "gain": -0.3333,
    "need": 150
   },
   "epl": {
@@ -54,9 +54,23 @@
    "t": 0.0,
    "gain": 0,
    "need": 150
+  },
+  "nfl": {
+   "use": "old",
+   "since": "2026-12-23",
+   "auto": true,
+   "n": 1,
+   "t": 0.0,
+   "gain": 1.15,
+   "need": 150
   }
  },
  "log": [],
- "updated": "2026-12-24T17:56-06:00",
- "bar": "150+ games and a clear lead"
+ "updated": "2026-12-25T09:10-06:00",
+ "bar": "150+ games and a clear lead",
+ "follow": {
+  "n": 0,
+  "favorite": 0,
+  "model": 0
+ }
 }

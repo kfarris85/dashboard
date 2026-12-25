@@ -96,7 +96,7 @@
    ]
   }
  ],
- "updated": "2026-12-24T17:56-06:00",
+ "updated": "2026-12-25T09:10-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -155,13 +155,14 @@
     "z": -0.66,
     "roi": -36.4
    },
-   "note": "Average miss, 4 games since 12-23: this model 15.0, the old one 15.3, Vegas 12.6",
+   "note": "Average miss, 6 games since 12-23: this model 14.7, the old one 15.0, Vegas 12.8",
    "next": [
     "Illinois +6.5",
     "Oklahoma State +2.5",
     "Oregon -3.5",
     "Louisville +7.5",
-    "Penn State +3"
+    "Penn State +3",
+    "SMU +4.5"
    ],
    "passed": false
   },
