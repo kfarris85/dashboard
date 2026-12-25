@@ -1,6 +1,9 @@
 {
  "date": "2026-12-25",
  "seen": {
+  "LAL|Luka Doncic": "Out",
+  "PHI|Joel Embiid": "Out",
+  "PHI|Ariel Hukporti": "Out",
   "DEN|Rui Hachimura": "Out",
   "DEN|Spencer Jones": "Out",
   "DEN|Trevon Brazile": "Out",
@@ -11,7 +14,6 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
-  "LAL|Luka Doncic": "Out",
   "MIN|Jonathan Kuminga": "Out",
   "MIN|Donte DiVincenzo": "Out",
   "MIN|Terrence Shannon Jr.": "Out",
@@ -23,9 +25,7 @@
   "OKC|Jalen Williams": "Out",
   "OKC|Thomas Sorber": "Out",
   "OKC|Cason Wallace": "Out",
-  "OKC|Chet Holmgren": "Out",
-  "PHI|Joel Embiid": "Out",
-  "PHI|Ariel Hukporti": "Out"
+  "OKC|Chet Holmgren": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
@@ -140,7 +140,8 @@
   "WSH|Anthony Davis": "27",
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "WSH|Kyshawn George": "27"
  },
  "last_trigger": 0,
  "triggers": []
