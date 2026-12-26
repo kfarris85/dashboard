@@ -40,6 +40,9 @@ jobs:
         if: env.SKIP != '1'
         run: |
           python3 -I scripts/live_tracker.py . || echo "LIVE_FAILED=1" >> "$GITHUB_ENV"
+      - name: Early lines (price every new line from the saved ratings, Dec 26 2026)
+        if: env.SKIP != '1'
+        run: python3 -I scripts/early_lines.py . || echo "early lines failed - the board keeps its last version"
       - name: NBA news trigger (re-price tonight's games when a rotation player's status changes; display only)
         if: env.SKIP != '1'
         env:
@@ -68,7 +71,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Dec 13 2026: add each path only if it exists. One missing path (data/nba/news_state.json, before its first
           # write) made the whole git add fail, so from 8:04 AM CT nothing was saved: lines, injuries, alerts, job status.
-          for f in data/espn_watch.json data/gh_status.json data/lines_archive data/lines.json data/injuries.json data/pick_seen.json data/kalshi.json data/bets.json data/nba/news_state.json; do
+          for f in data/early/log.csv data/early/board.json data/espn_watch.json data/gh_status.json data/lines_archive data/lines.json data/injuries.json data/pick_seen.json data/kalshi.json data/bets.json data/nba/news_state.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "no change"; exit 0; fi

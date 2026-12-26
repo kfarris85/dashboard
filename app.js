@@ -2216,7 +2216,7 @@ function lcGames(){
     if([...have].some(h=>{ const [l,a,hh]=h.split('|'); return l===lg&&(r.an||[r.away]).some(n=>nrm(n)===a)&&(r.hn||[r.home]).some(n=>nrm(n)===hh); })) continue;
     const ra=lcRating(lg,r.away), rh=lcRating(lg,r.home); if(ra==null||rh==null) continue;
     const last=r.s&&r.s.length?r.s[r.s.length-1]:null, hs=last?last[1]:null, tot=last?last[2]:null;
-    const M=rh-ra+(LC_HFA[lg]||0), sd=(LC_SD[lg]||LC_SD.nfl).m;
+    const M=rh-ra+(r.nt?0:(LC_HFA[lg]||0)), sd=(LC_SD[lg]||LC_SD.nfl).m;
     if(tot==null) continue;   // need a market total to build a projected score
     const proj=[+((tot-M)/2).toFixed(1),+((tot+M)/2).toFixed(1)], pick=M>=0?r.home:r.away;
     const line=hs==null?'':hs===0?'PK':hs<0?`${r.home} ${hs}`:`${r.away} -${hs}`;
@@ -2733,7 +2733,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator
 // Data files and how old they can get before they're worth a look (hours). inSeason() skips leagues that are off.
 const ST_FILES=[
   ['Model picks (all sports)','data/picks.json',30],['Graded results / history','data/history.json',30],
-  ['Live lines tracker','data/lines.json',1.5],['Injury tracker','data/injuries.json',1.5],
+  ['Live lines tracker','data/lines.json',1.5],['Early lines','data/early/board.json',1.5],['NFL early projections','data/early/nfl.json',30,'nfl'],['Injury tracker','data/injuries.json',1.5],
   ['Season odds','data/season_sim.json',26],['NCAA bracket odds','data/cbb_bracket.json',26],['CFP bracket odds','data/cfp_bracket.json',26,'cfb'],['NFL, NBA, MLB brackets','data/brackets.json',26],
   ['Rating history','data/ratings_hist.json',26],
   ['NFL power ratings','data/nfl_ranks.json',8*24,'nfl'],['College FB ratings','data/cfb_ranks.json',8*24,'cfb'],
@@ -3971,6 +3971,30 @@ function betsHTML(){
     ${L.length?`<div class="hm-list">${L.slice(0,12).map(row).join('')}</div>`:priced?'<p class="muted" style="margin:0">Nothing today. Skipping is the right play when the price is already fair.</p>':''}
     <p class="sub" style="margin:8px 0 0"><b>Track record:</b> ${d.length?`${w}–${d.length-w}, <b class="${r>=0?'good':'bad'}">${M(r)}</b> if you’d put $10 on each (${r>=0?'+':'−'}${Math.abs(r/d.length*10).toFixed(1)}%)`:'none finished yet'}${B.length>d.length?` · ${B.length-d.length} waiting on a result`:''}. ${d.length<100?'Too few to prove anything until about 100. ':''}Paper record since ${J&&J.since?esc(J.since.slice(5)):'12-24'}, at the first price that cleared.</p></div>`;
 }
+/* Dec 26 2026: early lines. scripts/early_lines.py prices every game within 15 min of its line posting (data/early/board.json). */
+function loadEL(){ if(S.elAt&&Date.now()-S.elAt<5*60e3) return; S.elAt=Date.now(); fetch('data/early/board.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.elB=j; boRerender(); } }).catch(()=>{}); }
+const EL_BIG=lg=>lg==='nhl'?5:3;
+function earlyLinesHTML(){
+  if(NOODDS) return ''; loadEL(); const J=S.elB; if(!J) return '';
+  const now=Date.now(), G=(J.games||[]).filter(g=>Date.parse(g.start)>now), lgs=['nfl','cfb','nba','cbb','nhl'].filter(l=>G.some(g=>g.lg===l)), sg=v=>v===0?'PK':(v>0?'+':'')+v, f=S.elLg&&lgs.includes(S.elLg)?S.elLg:'all';
+  const L=G.filter(g=>f==='all'||g.lg===f).sort((a,b)=>(a.news||0)-(b.news||0)||b.gap/EL_BIG(b.lg)-a.gap/EL_BIG(a.lg)), big=L.filter(g=>!g.news&&g.gap>=EL_BIG(g.lg)), N=S.elAll?L.length:Math.min(L.length,8);
+  const fav=(g,m)=>Math.abs(m)<.05?'even':m>0?`${g.home} by ${m.toFixed(1)}`:`${g.away} by ${(-m).toFixed(1)}`;
+  const row=g=>{ const h=g.lg==='nhl', d=new Date(g.start), mv=g.moved, soon=d-now<6*864e5, op=g.open==null||h||g.open===g.line?null:(g.side===g.home?g.open:-g.open);
+    const move=!mv?'':mv>0?`<b class="bad">${mv.toFixed(1)} gone</b> since first priced`:`<b class="good">${(-mv).toFixed(1)} better</b> than first priced`;
+    const bits=[`${esc(g.away)} @ ${esc(g.home)}`,d.toLocaleString([],soon?{weekday:'short',hour:'numeric',minute:'2-digit'}:{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})], b2=[h?`model ${(g.side===g.home?g.proj:100-g.proj).toFixed(0)}%, market ${g.num.toFixed(0)}%`:`model ${esc(fav(g,g.proj))}`];
+    if(op!=null) b2.push(`opened ${sg(op)}`); if(g.total!=null&&g.proj_total!=null) b2.push(`total ${g.total}, model ${g.proj_total}`); if(move) b2.push(move); if(g.news) b2.push('big gap, usually news the model can’t see'); if(g.note) b2.push(`<b class="bad">${esc(g.note)}</b>`);
+    return `<button class="hm-row" type="button" data-hgo="${g.lg}|${esc(g.id)}|${ymd(d)}"><span class="hm-lg">${esc(HLG[g.lg]||g.lg)}</span><span class="hm-m"><b>${esc(g.side)}${h?'':' '+sg(g.num)}${g.fresh?' <span class="good" style="font-size:11px">NEW</span>':''}</b><span class="muted">${bits.join(' · ')}</span><span class="muted">${b2.join(' · ')}</span></span><span${g.news?' class="muted"':''} style="text-align:right"><b>${g.gap.toFixed(1)}</b><small class="muted" style="display:block">${h?'% off':'pts off'}</small></span></button>`; };
+  const R=J.record||{}, P=J.past||{}, rec=(x)=>x&&x.n?`${x.w}–${x.l}`:'', cl=x=>`${x.clv>0?'+':''}${x.clv.toFixed(2)}`;
+  const tr=['nfl','cfb','nba','cbb','nhl'].flatMap(l=>{ const a=R[l]&&R[l].big, b=P[l], o=[]; if(b) o.push(`<tr><td>${HLG[l]} <small class="muted">replay</small></td><td>${b.toward}–${b.away}</td><td>${cl(b)}</td><td>${rec(b)}</td></tr>`); if(a) o.push(`<tr><td>${HLG[l]} <small class="muted">live</small></td><td>${a.toward}–${a.away}</td><td>${cl(a)}</td><td>${rec(a)}</td></tr>`); return o; }).join('');
+  const up=new Date(J.updated);
+  return `<div class="panel" id="earlyLines"><h3 style="margin:0 0 4px">⏰ Early lines</h3><p class="sub" style="margin:0 0 8px">Every game is priced within 15 minutes of its line posting. ${big.length} of ${L.length} ${big.length===1?'is':'are'} 3+ points off the line now${lgs.includes('nhl')&&(f==='all'||f==='nhl')?' (NHL: 5+ %)':''}. Updated ${up.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.</p>
+    ${lgs.length>1?`<div class="hchips" style="margin-bottom:8px">${['all',...lgs].map(l=>`<button class="fchip" type="button" data-ellg="${l}" aria-pressed="${l===f}">${l==='all'?'All':HLG[l]}</button>`).join('')}</div>`:''}
+    ${L.length?`<div class="hm-list">${L.slice(0,N).map(row).join('')}</div>${L.length>8?`<button class="linkbtn" type="button" data-elall="1" style="margin-top:6px">${S.elAll?'Show fewer':`Show all ${L.length}`}</button>`:''}`:'<p class="muted" style="margin:0">No lines up yet.</p>'}
+    ${tr?`<details class="hdeet" style="margin-top:8px"><summary><div><h4 style="margin:0">Does getting in early pay?</h4><p class="sub" style="margin:0">Not proven. Early numbers beat the close in college hoops, but the bets are near break-even.</p></div></summary><div class="dbody"><div class="tbl"><table class="btable"><thead><tr><th>3+ off</th><th>With–vs</th><th>Avg</th><th>Record</th></tr></thead><tbody>${tr}</tbody></table></div>
+    <p class="lc-note">With–vs = games where the line then moved toward or away from the model, and Avg is how far. Replay = your archived lines, Dec 2–25. Graded at the first number, never changed after. Break-even at −110 is 52.4%. NHL counts 5+ % and grades the winner, not a price.</p></div></details>`:''}
+    <p class="lc-note">These use the model’s newest saved ratings, so late injuries and lineups may be missing. Your official picks, stars and records don’t change. Statistical output, not betting advice.</p></div>`;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-ellg],[data-elall]'); if(!t) return; if(t.dataset.ellg){ S.elLg=t.dataset.ellg; S.elAll=false; } else S.elAll=!S.elAll; boRerender(); });
 function renderOpp(){
   const el=$('hist'); if(!el) return;
   const chips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="false">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="false">✓ Best picks</button><button class="fchip" type="button" data-stm="opp" aria-pressed="true">🎯 Best bets</button></div>`;
@@ -3979,7 +4003,7 @@ function renderOpp(){
   const all=boOpps()||[], pos=all.filter(o=>o.ev>0&&o.edge>0), rest=all.filter(o=>!(o.ev>0&&o.edge>0)).sort((a,b)=>(b.w/100-b.nv)-(a.w/100-a.nv));
   const body=pos.length?`<div class="bo-l">${pos.slice(0,12).map(boCard).join('')}</div>`:'<div class="panel"><p class="muted" style="margin:0">No moneyline on today’s slate clears the bar once the model is checked against its history. Every pick is below, with its history and matchup.</p></div>';
   const close=rest.length?`<details class="panel hdeet"${pos.length?'':' open'}><summary><div><h3>${pos.length?'Didn’t make the cut':'Today’s picks, checked'} (${rest.length})</h3><p class="sub">Sorted by the model’s edge over the price. Its history says that edge mostly doesn’t show up.</p></div></summary><div class="dbody"><div class="bo-l">${rest.slice(0,15).map((o,i)=>boCard(o,pos.length+i)).join('')}</div></div></details>`:'';
-  loadSit(); loadWatch(); el.innerHTML=chips+betsHTML()+watchHTML()+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitTestHTML()+close;
+  loadSit(); loadWatch(); el.innerHTML=chips+earlyLinesHTML()+betsHTML()+watchHTML()+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitTestHTML()+close;
 }
 function renderStars(){
   if(S.stMode==='opp') return renderOpp();

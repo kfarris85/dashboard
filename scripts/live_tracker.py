@@ -42,6 +42,24 @@ def get(url, name):
 def qs(d): return "&".join(f"{k}={v}" for k, v in d.items())
 
 # ---------------------------------------------------------------- ESPN parsing (mirrors the dashboard's own parser)
+def opener(odds):
+    """ESPN's opening [home spread, total] when the feed has it (Dec 26 2026)."""
+    def n(*path):
+        x = odds
+        for k in path: x = (x or {}).get(k) if isinstance(x, dict) else None
+        m = re.search(r"[+-]?\d+(?:\.\d+)?", str(x if x is not None else ""))
+        return float(m.group(0)) if m else (0.0 if re.match(r"^(EVEN|PK|PICK)", str(x or ""), re.I) else None)
+    o = [n("pointSpread", "home", "open", "line"), n("total", "over", "open", "line")]
+    return o if o != [None, None] else None
+
+def next_week(js):
+    """(season type, week) after the one ESPN's football scoreboard is showing, or None. Lines for next week's NFL games are
+    up while this week is still being played; the default scoreboard only flips to them on Tuesday night (Dec 26 2026)."""
+    w, t = ((js.get("week") or {}).get("number"), (js.get("season") or {}).get("type"))
+    if not w or t not in (2, 3): return None
+    last = 18 if t == 2 else 5
+    return (t, w + 1) if w < last else ((3, 1) if t == 2 else None)
+
 def parse_events(js):
     out = []
     for ev in js.get("events", []) or []:
@@ -54,7 +72,8 @@ def parse_events(js):
         nm = lambda x: [v for v in [(x.get("team") or {}).get(k) for k in ("abbreviation", "displayName", "shortDisplayName", "name", "location")] if v]
         out.append(dict(id=str(ev.get("id")), date=ev.get("date"), state=st.get("state"), completed=bool(st.get("completed")),
                         home=ab(home), away=ab(away), home_names=nm(home), away_names=nm(away), home_id=str((home.get("team") or {}).get("id", "")), away_id=str((away.get("team") or {}).get("id", "")),
-                        hs=home.get("score"), as_=away.get("score"), details=odds.get("details"), ou=odds.get("overUnder")))
+                        hs=home.get("score"), as_=away.get("score"), details=odds.get("details"), ou=odds.get("overUnder"),
+                        neutral=bool(c.get("neutralSite")), open=opener(odds)))
     return out
 
 def home_spread(details, home, away):
@@ -78,7 +97,10 @@ def scoreboards():
         else: urls = [(f"{API}{path}/scoreboard?{qs(extra)}" if extra else f"{API}{path}/scoreboard", f"{lg}_week.json")]
         for u, name in urls:
             try:
-                for e in parse_events(get(u, name)): games[f"{lg}|{e['id']}"] = dict(e, lg=lg)
+                js = get(u, name)
+                if lg == "nfl" and name.endswith("_week.json") and next_week(js):
+                    t, w = next_week(js); urls.append((f"{API}{path}/scoreboard?seasontype={t}&week={w}", "nfl_next.json"))
+                for e in parse_events(js): games[f"{lg}|{e['id']}"] = dict(e, lg=lg)
             except FileNotFoundError: pass
             except Exception as ex: log("scoreboard", lg, name, "failed:", repr(ex)[:120])
     return games
@@ -92,10 +114,14 @@ def update_lines(games):
         try: ou = float(g["ou"]) if g["ou"] not in (None, "") else None
         except Exception: ou = None
         if k in G: G[k]["state"] = g["state"]   # keep the state current even when no new snapshot is added (was stuck on "pre")
+        if k in G and g["completed"] and "f" not in G[k]:   # final score, so early_lines.py can grade (Dec 26 2026)
+            try: G[k]["f"] = [int(g["hs"]), int(g["as_"])]
+            except Exception: pass
         if hs is None and ou is None: continue
         if g["state"] == "post": continue
         rec = G.setdefault(k, dict(home=g["home"], away=g["away"], hn=g.get("home_names", []), an=g.get("away_names", []), date=g["date"], s=[]))
-        rec["state"] = g["state"]
+        rec["state"] = g["state"]; rec.update(date=g["date"], nt=int(g["neutral"]), ids=[g["home_id"], g["away_id"]])
+        if g["open"] and "o" not in rec: rec["o"] = g["open"]
         last = rec["s"][-1] if rec["s"] else None
         if not last or last[1] != hs or last[2] != ou:
             rec["s"].append([TS, hs, ou]); added += 1

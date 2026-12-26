@@ -1,3 +1,14 @@
+# Early lines: every game priced as its line posts (Dec 26, 2026)
+
+- The owner asked for the models to run in time for the early line. The full models run at fixed times (NFL Wednesday 7:36 AM, NBA 10:07 AM and 3:07 PM, hoops 8:11 AM), while lines post earlier: hoops and NBA the day before, NFL more than a week out.
+- **Best bets > Early lines** (scripts/early_lines.py, every 15 min inside Live Lines & Alerts): NFL, college football, NBA, college hoops, NHL. Each new line is priced from the model's newest saved ratings. The first price is written once to data/early/log.csv, then graded against the close and the result within 15 min of the final. Upcoming games are in data/early/board.json.
+- **NFL**: new job "Early NFL" (scripts/early_nfl.py, 6:20 AM, 11:20 AM, 4:20 PM CT, Sep-Jan) projects this week and next with the upgraded margin and total models. nflverse refreshes about 4 AM CT, so 6:20 has last night's games. Playoffs use the power ratings.
+- **Line tracker**: also reads next week's NFL games (ESPN's default page flips Tuesday night, which is when the tracker used to see them first), and now stores ESPN's opening number, neutral site and the final score.
+- **How close is a ratings price to the full model?** Hoops 0.14 pts on average (951 games), bowls 0.03 (15), NBA 1.1 (123, lineup news), NHL 0.18 goals (24).
+- **Replay on archived lines, Dec 2-25**, ratings on file before the line showed up, 3+ off: hoops line moved with the model 173, against 82, avg +0.66 pts, but 178-168 ATS (51.4%, below break-even). NBA 5-7, 14-9 ATS, too few. So early numbers beat the close in hoops; a profit is not proven anywhere.
+- Unchanged: official picks, stars, records, the PDF, the locked hoops night-before test (5:41 and 8:41 PM). MLB, soccer and college baseball aren't on the board (MLB is out of season, soccer already prices games days ahead, college baseball has no lines).
+- Line check no longer gives a home edge on neutral fields. BUILD 2026-12-26-el1.
+
 # NFL totals: upgraded projection beside the formula (Dec 26, 2026)
 
 - The owner OK'd testing a better NFL game total. scripts/nfl_totals.py starts from an opponent-adjusted scoring rating and adds pace, EPA per play, both starting quarterbacks, regulars who are out, wind, roof and division games. The points formula on the PDF, the picks and the O/U leans are unchanged.

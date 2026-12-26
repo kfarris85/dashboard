@@ -1,0 +1,40 @@
+name: Early NFL
+
+# NFL projections for this week and next, so the 15-minute Early lines board can price a line as soon as it posts (Dec 26 2026).
+# Writes data/early/nfl.json only; the Wednesday and Saturday picks are not touched. scripts/early_nfl.py has the details.
+# nflverse refreshes its play-by-play about 4 AM CT, so 6:20 AM is the first run that has last night's games.
+# Started by the Dashboard Clock (UTC): 6:20 AM, 11:20 AM and 4:20 PM CT (an hour later in daylight saving).
+    # clock: '20 12 * 1,9-12 *'
+    # clock: '20 17 * 1,9-12 *'
+    # clock: '20 22 * 1,9-12 *'
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: early-nfl
+  cancel-in-progress: false
+jobs:
+  early:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pandas numpy pyarrow scipy
+      - run: python3 scripts/early_nfl.py .
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f data/early/nfl.json ]; then git add data/early/nfl.json; fi
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Early NFL projections ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1

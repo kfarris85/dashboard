@@ -27,6 +27,7 @@ on:
       - 'Season Tracker Sync (football)'
       - 'UFC Model Publish'
       - 'Watch List'
+      - 'Early NFL'
       - 'Second Opinion + Bowl Watch'
     types: [completed]
   workflow_dispatch:

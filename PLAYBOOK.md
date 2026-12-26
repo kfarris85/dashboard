@@ -286,3 +286,10 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 ## Section 10. Self-learning (Dec 24, 2026)
 
 scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.
+
+## Early lines (Dec 26 2026)
+
+- data/early/log.csv keeps the first price of every game. Never edit it, and never re-price a logged game: that is what makes it a fair test.
+- CLV is points moved toward the model's side after the first price. Read it before the record: it settles in weeks, the record takes a season.
+- A 7+ gap in the NFL or NBA, 8+ in college football or 12+ % in the NHL is tagged as news and sorted last.
+- No stars from this board until a league clears the normal star bar at the first price.
