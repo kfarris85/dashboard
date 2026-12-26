@@ -10,7 +10,6 @@
   "BKN|Nolan Traore": "Out",
   "CHI|Noa Essengue": "Day-To-Day",
   "CHI|Patrick Williams": "Out",
-  "CHI|Caleb Wilson": "Out",
   "CHI|Jalen Smith": "Out",
   "DAL|Tobi Lawal": "Day-To-Day",
   "DAL|Kyrie Irving": "Out",
@@ -157,19 +156,26 @@
   "MIL|Ousmane Dieng": "15",
   "MIL|Kyle Kuzma": "15",
   "MIL|Kel'el Ware": "15",
-  "SA|Victor Wembanyama": "24"
+  "SA|Victor Wembanyama": "24",
+  "OKC|Isaiah Hartenstein": "25",
+  "OKC|Alex Caruso": "25",
+  "OKC|Shai Gilgeous-Alexander": "25"
  },
- "last_trigger": 1798327158,
+ "last_trigger": 1798328958,
  "triggers": [
   {
    "at": "17:19",
    "why": [
     "TOR Jamison Battle (24 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "17:49",
+   "why": [
+    "CHI Caleb Wilson (31 mpg): Out -> off the list",
+    "DAL Naji Marshall (20 mpg): Day-To-Day -> off the list",
+    "TOR Jakob Poeltl (28 mpg): Out -> off the list"
+   ]
   }
- ],
- "pending": [
-  "DAL Naji Marshall (20 mpg): Day-To-Day -> off the list",
-  "TOR Jakob Poeltl (28 mpg): Out -> off the list"
  ]
 }
