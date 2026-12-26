@@ -115,7 +115,7 @@
    ]
   }
  ],
- "updated": "2026-12-25T23:38-06:00",
+ "updated": "2026-12-26T09:10-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -181,7 +181,8 @@
     "Oregon -3.5",
     "Louisville +7.5",
     "Penn State +3",
-    "SMU +4.5"
+    "SMU +4.5",
+    "BYU +17.5"
    ],
    "passed": false
   },
