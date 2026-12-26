@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:44:29+00:00",
+ "updated": "2026-12-26T16:45:03+00:00",
  "season": 2026,
  "source": "CollegeFootballData.com",
  "teams": {
@@ -29,12 +29,12 @@
     "ppaRk": 47
    },
    "sp": {
-    "rating": 3.4,
-    "rank": 56,
-    "off": 28.8,
-    "offRk": 49,
-    "def": 26,
-    "defRk": 71,
+    "rating": 3.5,
+    "rank": 55,
+    "off": 28.9,
+    "offRk": 50,
+    "def": 25.9,
+    "defRk": 68,
     "st": 0.6
    }
   },
@@ -99,12 +99,12 @@
     "ppaRk": 16
    },
    "sp": {
-    "rating": 23.8,
-    "rank": 6,
-    "off": 36.7,
-    "offRk": 17,
-    "def": 14.4,
-    "defRk": 11,
+    "rating": 23.4,
+    "rank": 8,
+    "off": 37,
+    "offRk": 16,
+    "def": 15.2,
+    "defRk": 13,
     "st": 1.5
    }
   },
@@ -135,11 +135,11 @@
    },
    "sp": {
     "rating": -4.8,
-    "rank": 90,
+    "rank": 89,
     "off": 20.9,
     "offRk": 102,
     "def": 25.6,
-    "defRk": 64,
+    "defRk": 65,
     "st": -0.1
    }
   },
@@ -169,12 +169,12 @@
     "ppaRk": 20
    },
    "sp": {
-    "rating": 17.8,
+    "rating": 18,
     "rank": 17,
-    "off": 37.9,
-    "offRk": 11,
-    "def": 21.1,
-    "defRk": 41,
+    "off": 38,
+    "offRk": 10,
+    "def": 21,
+    "defRk": 38,
     "st": 1
    }
   },
@@ -204,12 +204,12 @@
     "ppaRk": 44
    },
    "sp": {
-    "rating": -0.3,
-    "rank": 72,
+    "rating": -0.1,
+    "rank": 73,
     "off": 24.9,
-    "offRk": 82,
-    "def": 25.3,
-    "defRk": 59,
+    "offRk": 81,
+    "def": 25.2,
+    "defRk": 58,
     "st": 0.2
    }
   },
@@ -239,10 +239,10 @@
     "ppaRk": 112
    },
    "sp": {
-    "rating": -6,
-    "rank": 96,
+    "rating": -6.1,
+    "rank": 94,
     "off": 21.9,
-    "offRk": 99,
+    "offRk": 98,
     "def": 27.6,
     "defRk": 85,
     "st": -0.3
@@ -274,11 +274,11 @@
     "ppaRk": 107
    },
    "sp": {
-    "rating": -9,
+    "rating": -9.1,
     "rank": 103,
     "off": 22.5,
     "offRk": 92,
-    "def": 30.5,
+    "def": 30.6,
     "defRk": 105,
     "st": -1
    }
@@ -309,13 +309,13 @@
     "ppaRk": 124
    },
    "sp": {
-    "rating": -1.8,
-    "rank": 77,
-    "off": 28.3,
-    "offRk": 55,
-    "def": 30.4,
+    "rating": -0.3,
+    "rank": 74,
+    "off": 28.8,
+    "offRk": 51,
+    "def": 30.3,
     "defRk": 104,
-    "st": 0.4
+    "st": 1.2
    }
   },
   "2": {
@@ -344,10 +344,10 @@
     "ppaRk": 56
    },
    "sp": {
-    "rating": 10.6,
+    "rating": 10.5,
     "rank": 30,
-    "off": 28.8,
-    "offRk": 49,
+    "off": 28.7,
+    "offRk": 53,
     "def": 19.4,
     "defRk": 28,
     "st": 1.2
@@ -414,12 +414,12 @@
     "ppaRk": 19
    },
    "sp": {
-    "rating": 8.7,
-    "rank": 40,
-    "off": 27.6,
-    "offRk": 63,
-    "def": 19.1,
-    "defRk": 25,
+    "rating": 8.9,
+    "rank": 38,
+    "off": 27.7,
+    "offRk": 62,
+    "def": 19,
+    "defRk": 24,
     "st": 0.2
    }
   },
@@ -449,13 +449,13 @@
     "ppaRk": 89
    },
    "sp": {
-    "rating": 14.7,
-    "rank": 22,
-    "off": 39,
-    "offRk": 6,
-    "def": 25.6,
-    "defRk": 64,
-    "st": 1.4
+    "rating": 11.3,
+    "rank": 28,
+    "off": 37.2,
+    "offRk": 15,
+    "def": 26.8,
+    "defRk": 76,
+    "st": 0.9
    }
   },
   "103": {
@@ -484,12 +484,12 @@
     "ppaRk": 98
    },
    "sp": {
-    "rating": -11.5,
+    "rating": -11.4,
     "rank": 115,
     "off": 19.4,
-    "offRk": 106,
+    "offRk": 107,
     "def": 29.5,
-    "defRk": 95,
+    "defRk": 97,
     "st": -1.3
    }
   },
@@ -554,13 +554,13 @@
     "ppaRk": 53
    },
    "sp": {
-    "rating": -5.7,
-    "rank": 93,
-    "off": 19.2,
-    "offRk": 110,
-    "def": 25.2,
-    "defRk": 58,
-    "st": 0.2
+    "rating": -6.2,
+    "rank": 95,
+    "off": 19.7,
+    "offRk": 104,
+    "def": 26.6,
+    "defRk": 74,
+    "st": 0.7
    }
   },
   "252": {
@@ -589,13 +589,13 @@
     "ppaRk": 39
    },
    "sp": {
-    "rating": 20.5,
-    "rank": 12,
-    "off": 34.4,
-    "offRk": 22,
-    "def": 15.3,
-    "defRk": 14,
-    "st": 1.4
+    "rating": 20.6,
+    "rank": 11,
+    "off": 34.8,
+    "offRk": 21,
+    "def": 15.7,
+    "defRk": 15,
+    "st": 1.5
    }
   },
   "25": {
@@ -629,7 +629,7 @@
     "off": 18.9,
     "offRk": 114,
     "def": 31.4,
-    "defRk": 107,
+    "defRk": 106,
     "st": -1.4
    }
   },
@@ -661,7 +661,7 @@
    "sp": {
     "rating": -12.2,
     "rank": 116,
-    "off": 16.9,
+    "off": 17,
     "offRk": 123,
     "def": 27.6,
     "defRk": 85,
@@ -694,11 +694,11 @@
     "ppaRk": 117
    },
    "sp": {
-    "rating": -24.8,
+    "rating": -24.9,
     "rank": 135,
-    "off": 15.2,
+    "off": 15.1,
     "offRk": 125,
-    "def": 40.3,
+    "def": 40.4,
     "defRk": 137,
     "st": 0.3
    }
@@ -729,13 +729,13 @@
     "ppaRk": 133
    },
    "sp": {
-    "rating": -2.2,
-    "rank": 79,
-    "off": 31.5,
-    "offRk": 32,
-    "def": 33.7,
+    "rating": -2.5,
+    "rank": 80,
+    "off": 31.8,
+    "offRk": 30,
+    "def": 33.9,
     "defRk": 117,
-    "st": -0.1
+    "st": -0.4
    }
   },
   "228": {
@@ -768,7 +768,7 @@
     "rank": 61,
     "off": 19.3,
     "offRk": 109,
-    "def": 17.9,
+    "def": 17.8,
     "defRk": 22,
     "st": 1.1
    }
@@ -800,8 +800,8 @@
    },
    "sp": {
     "rating": -10.5,
-    "rank": 110,
-    "off": 22,
+    "rank": 109,
+    "off": 21.9,
     "offRk": 98,
     "def": 33.2,
     "defRk": 115,
@@ -834,11 +834,11 @@
     "ppaRk": 73
    },
    "sp": {
-    "rating": -2.7,
-    "rank": 82,
+    "rating": -2.6,
+    "rank": 81,
     "off": 26.4,
     "offRk": 71,
-    "def": 27.8,
+    "def": 27.7,
     "defRk": 87,
     "st": -1.3
    }
@@ -872,8 +872,8 @@
     "rating": -14.6,
     "rank": 120,
     "off": 29.1,
-    "offRk": 45,
-    "def": 43.6,
+    "offRk": 46,
+    "def": 43.5,
     "defRk": 138,
     "st": -0.2
    }
@@ -909,7 +909,7 @@
     "off": 27.5,
     "offRk": 64,
     "def": 33.9,
-    "defRk": 119,
+    "defRk": 117,
     "st": -1.2
    }
   },
@@ -942,7 +942,7 @@
     "rating": 6.6,
     "rank": 46,
     "off": 28.1,
-    "offRk": 59,
+    "offRk": 61,
     "def": 21,
     "defRk": 38,
     "st": -0.5
@@ -974,12 +974,12 @@
     "ppaRk": 26
    },
    "sp": {
-    "rating": -4.7,
+    "rating": -4.8,
     "rank": 89,
     "off": 18.5,
     "offRk": 116,
     "def": 23.9,
-    "defRk": 49,
+    "defRk": 50,
     "st": 0.6
    }
   },
@@ -1009,11 +1009,11 @@
     "ppaRk": 91
    },
    "sp": {
-    "rating": -17.3,
-    "rank": 126,
-    "off": 15,
-    "offRk": 126,
-    "def": 32.2,
+    "rating": -17.2,
+    "rank": 125,
+    "off": 15.1,
+    "offRk": 125,
+    "def": 32.1,
     "defRk": 111,
     "st": -0.1
    }
@@ -1079,12 +1079,12 @@
     "ppaRk": 121
    },
    "sp": {
-    "rating": 3.5,
-    "rank": 54,
-    "off": 33.3,
-    "offRk": 26,
-    "def": 30.8,
-    "defRk": 106,
+    "rating": 0.9,
+    "rank": 70,
+    "off": 31.7,
+    "offRk": 31,
+    "def": 31.7,
+    "defRk": 108,
     "st": 0.9
    }
   },
@@ -1114,12 +1114,12 @@
     "ppaRk": 51
    },
    "sp": {
-    "rating": -9.8,
-    "rank": 107,
+    "rating": -9.9,
+    "rank": 106,
     "off": 18.1,
     "offRk": 119,
     "def": 26.3,
-    "defRk": 72,
+    "defRk": 71,
     "st": -1.6
    }
   },
@@ -1154,7 +1154,7 @@
     "off": 27.7,
     "offRk": 62,
     "def": 26.3,
-    "defRk": 72,
+    "defRk": 71,
     "st": 0.8
    }
   },
@@ -1184,13 +1184,13 @@
     "ppaRk": 79
    },
    "sp": {
-    "rating": 0.9,
-    "rank": 69,
-    "off": 28.1,
-    "offRk": 59,
-    "def": 27.2,
-    "defRk": 80,
-    "st": 0.1
+    "rating": 2.9,
+    "rank": 59,
+    "off": 29,
+    "offRk": 47,
+    "def": 25.9,
+    "defRk": 68,
+    "st": -0.2
    }
   },
   "61": {
@@ -1219,7 +1219,7 @@
     "ppaRk": 8
    },
    "sp": {
-    "rating": 36,
+    "rating": 36.1,
     "rank": 1,
     "off": 42.3,
     "offRk": 1,
@@ -1257,7 +1257,7 @@
     "rating": 9.7,
     "rank": 37,
     "off": 31.6,
-    "offRk": 31,
+    "offRk": 32,
     "def": 21,
     "defRk": 38,
     "st": -0.9
@@ -1289,12 +1289,12 @@
     "ppaRk": 85
    },
    "sp": {
-    "rating": -8.4,
+    "rating": -8.5,
     "rank": 101,
-    "off": 27.2,
+    "off": 27.1,
     "offRk": 67,
     "def": 34.6,
-    "defRk": 122,
+    "defRk": 123,
     "st": -0.9
    }
   },
@@ -1394,12 +1394,12 @@
     "ppaRk": 120
    },
    "sp": {
-    "rating": 13.2,
-    "rank": 27,
-    "off": 37.4,
-    "offRk": 13,
-    "def": 25.6,
-    "defRk": 64,
+    "rating": 13.4,
+    "rank": 26,
+    "off": 37.5,
+    "offRk": 12,
+    "def": 25.4,
+    "defRk": 61,
     "st": 1.4
    }
   },
@@ -1429,7 +1429,7 @@
     "ppaRk": 123
    },
    "sp": {
-    "rating": 3.7,
+    "rating": 3.8,
     "rank": 52,
     "off": 27.3,
     "offRk": 66,
@@ -1464,13 +1464,13 @@
     "ppaRk": 17
    },
    "sp": {
-    "rating": 22.9,
+    "rating": 21.4,
     "rank": 10,
-    "off": 33.9,
-    "offRk": 25,
-    "def": 10.4,
-    "defRk": 2,
-    "st": -0.6
+    "off": 33.6,
+    "offRk": 26,
+    "def": 11.7,
+    "defRk": 5,
+    "st": -0.5
    }
   },
   "2294": {
@@ -1499,13 +1499,13 @@
     "ppaRk": 12
    },
    "sp": {
-    "rating": 20.3,
-    "rank": 13,
-    "off": 30.8,
-    "offRk": 36,
-    "def": 11.2,
-    "defRk": 5,
-    "st": 0.8
+    "rating": 19.1,
+    "rank": 15,
+    "off": 30.3,
+    "offRk": 38,
+    "def": 11.6,
+    "defRk": 4,
+    "st": 0.3
    }
   },
   "66": {
@@ -1534,12 +1534,12 @@
     "ppaRk": 111
    },
    "sp": {
-    "rating": -1,
-    "rank": 75,
+    "rating": -0.9,
+    "rank": 76,
     "off": 28.6,
-    "offRk": 53,
-    "def": 29.5,
-    "defRk": 95,
+    "offRk": 55,
+    "def": 29.4,
+    "defRk": 96,
     "st": -0.1
    }
   },
@@ -1569,11 +1569,11 @@
     "ppaRk": 41
    },
    "sp": {
-    "rating": 5.5,
+    "rating": 5.6,
     "rank": 48,
     "off": 28.4,
-    "offRk": 54,
-    "def": 23.9,
+    "offRk": 56,
+    "def": 23.8,
     "defRk": 49,
     "st": 1
    }
@@ -1610,7 +1610,7 @@
     "offRk": 23,
     "def": 20.9,
     "defRk": 37,
-    "st": 0.9
+    "st": 1
    }
   },
   "2305": {
@@ -1639,12 +1639,12 @@
     "ppaRk": 58
    },
    "sp": {
-    "rating": 3.2,
-    "rank": 57,
-    "off": 28.7,
+    "rating": 3.4,
+    "rank": 56,
+    "off": 28.8,
     "offRk": 51,
-    "def": 25.3,
-    "defRk": 59,
+    "def": 25.2,
+    "defRk": 58,
     "st": -0.3
    }
   },
@@ -1674,12 +1674,12 @@
     "ppaRk": 116
    },
    "sp": {
-    "rating": 2.4,
-    "rank": 62,
-    "off": 28.1,
+    "rating": 2.6,
+    "rank": 61,
+    "off": 28.2,
     "offRk": 59,
-    "def": 26.7,
-    "defRk": 75,
+    "def": 26.6,
+    "defRk": 74,
     "st": 1
    }
   },
@@ -1709,13 +1709,13 @@
     "ppaRk": 77
    },
    "sp": {
-    "rating": -5.9,
-    "rank": 94,
-    "off": 24.4,
-    "offRk": 86,
-    "def": 29.6,
-    "defRk": 99,
-    "st": -0.6
+    "rating": -6.3,
+    "rank": 96,
+    "off": 24.1,
+    "offRk": 88,
+    "def": 30,
+    "defRk": 100,
+    "st": -0.4
    }
   },
   "2309": {
@@ -1744,7 +1744,7 @@
     "ppaRk": 67
    },
    "sp": {
-    "rating": -23.2,
+    "rating": -23.1,
     "rank": 132,
     "off": 10.4,
     "offRk": 136,
@@ -1779,10 +1779,10 @@
     "ppaRk": 81
    },
    "sp": {
-    "rating": 6.8,
+    "rating": 6.7,
     "rank": 45,
     "off": 30,
-    "offRk": 40,
+    "offRk": 41,
     "def": 23,
     "defRk": 45,
     "st": -0.2
@@ -1814,11 +1814,11 @@
     "ppaRk": 30
    },
    "sp": {
-    "rating": 18.6,
+    "rating": 18.7,
     "rank": 16,
     "off": 35,
-    "offRk": 18,
-    "def": 17.2,
+    "offRk": 19,
+    "def": 17.1,
     "defRk": 20,
     "st": 0.9
    }
@@ -1849,12 +1849,12 @@
     "ppaRk": 18
    },
    "sp": {
-    "rating": 6.2,
+    "rating": 6.1,
     "rank": 47,
     "off": 32.3,
-    "offRk": 30,
+    "offRk": 29,
     "def": 25.8,
-    "defRk": 69,
+    "defRk": 67,
     "st": -0.3
    }
   },
@@ -1887,9 +1887,9 @@
     "rating": 1.1,
     "rank": 68,
     "off": 28.2,
-    "offRk": 57,
+    "offRk": 59,
     "def": 25.9,
-    "defRk": 70,
+    "defRk": 68,
     "st": -1.2
    }
   },
@@ -1919,11 +1919,11 @@
     "ppaRk": 38
    },
    "sp": {
-    "rating": 17.2,
+    "rating": 17.3,
     "rank": 20,
-    "off": 38.9,
-    "offRk": 8,
-    "def": 20.7,
+    "off": 39,
+    "offRk": 7,
+    "def": 20.6,
     "defRk": 35,
     "st": -1.1
    }
@@ -1955,12 +1955,12 @@
    },
    "sp": {
     "rating": 20,
-    "rank": 14,
+    "rank": 13,
     "off": 34.1,
     "offRk": 23,
     "def": 12.6,
     "defRk": 6,
-    "st": -1.5
+    "st": -1.6
    }
   },
   "276": {
@@ -1989,11 +1989,11 @@
     "ppaRk": 115
    },
    "sp": {
-    "rating": -9.8,
-    "rank": 107,
+    "rating": -9.9,
+    "rank": 106,
     "off": 22.5,
     "offRk": 92,
-    "def": 32.5,
+    "def": 32.6,
     "defRk": 112,
     "st": 0.2
    }
@@ -2024,10 +2024,10 @@
     "ppaRk": 92
    },
    "sp": {
-    "rating": -2.9,
-    "rank": 83,
-    "off": 26.3,
-    "offRk": 73,
+    "rating": -2.8,
+    "rank": 82,
+    "off": 26.4,
+    "offRk": 71,
     "def": 28.3,
     "defRk": 90,
     "st": -0.9
@@ -2060,10 +2060,10 @@
    },
    "sp": {
     "rating": -9.9,
-    "rank": 109,
+    "rank": 106,
     "off": 18.3,
     "offRk": 117,
-    "def": 28.1,
+    "def": 28,
     "defRk": 88,
     "st": -0.1
    }
@@ -2094,10 +2094,10 @@
     "ppaRk": 82
    },
    "sp": {
-    "rating": 8.8,
-    "rank": 38,
+    "rating": 8.7,
+    "rank": 40,
     "off": 37.3,
-    "offRk": 15,
+    "offRk": 14,
     "def": 28.3,
     "defRk": 90,
     "st": -0.2
@@ -2129,13 +2129,13 @@
     "ppaRk": 76
    },
    "sp": {
-    "rating": 24.7,
-    "rank": 5,
-    "off": 42.2,
+    "rating": 23.6,
+    "rank": 7,
+    "off": 41.8,
     "offRk": 2,
-    "def": 18.4,
-    "defRk": 24,
-    "st": 0.9
+    "def": 19.2,
+    "defRk": 26,
+    "st": 1
    }
   },
   "193": {
@@ -2164,12 +2164,12 @@
     "ppaRk": 62
    },
    "sp": {
-    "rating": -1.8,
-    "rank": 77,
+    "rating": -1.7,
+    "rank": 78,
     "off": 24.6,
-    "offRk": 83,
-    "def": 25.6,
-    "defRk": 64,
+    "offRk": 84,
+    "def": 25.5,
+    "defRk": 62,
     "st": -0.8
    }
   },
@@ -2200,11 +2200,11 @@
    },
    "sp": {
     "rating": 2.4,
-    "rank": 62,
+    "rank": 64,
     "off": 18.8,
     "offRk": 115,
     "def": 14.9,
-    "defRk": 12,
+    "defRk": 11,
     "st": -1.5
    }
   },
@@ -2237,9 +2237,9 @@
     "rating": -4.6,
     "rank": 88,
     "off": 19.4,
-    "offRk": 106,
+    "offRk": 107,
     "def": 25.3,
-    "defRk": 59,
+    "defRk": 60,
     "st": 1.3
    }
   },
@@ -2269,12 +2269,12 @@
     "ppaRk": 110
    },
    "sp": {
-    "rating": -9.4,
-    "rank": 106,
+    "rating": -9.3,
+    "rank": 105,
     "off": 24.6,
-    "offRk": 83,
+    "offRk": 84,
     "def": 35,
-    "defRk": 127,
+    "defRk": 126,
     "st": 1.1
    }
   },
@@ -2304,8 +2304,8 @@
     "ppaRk": 74
    },
    "sp": {
-    "rating": -3,
-    "rank": 84,
+    "rating": -3.1,
+    "rank": 83,
     "off": 19,
     "offRk": 113,
     "def": 23.4,
@@ -2340,11 +2340,11 @@
    },
    "sp": {
     "rating": 2.3,
-    "rank": 64,
+    "rank": 65,
     "off": 27,
     "offRk": 69,
     "def": 25.7,
-    "defRk": 68,
+    "defRk": 66,
     "st": 0.9
    }
   },
@@ -2375,7 +2375,7 @@
    },
    "sp": {
     "rating": 10.3,
-    "rank": 32,
+    "rank": 33,
     "off": 30.3,
     "offRk": 38,
     "def": 19.3,
@@ -2412,9 +2412,9 @@
     "rating": -15.4,
     "rank": 122,
     "off": 19.2,
-    "offRk": 110,
+    "offRk": 111,
     "def": 33.7,
-    "defRk": 117,
+    "defRk": 116,
     "st": -0.8
    }
   },
@@ -2444,13 +2444,13 @@
     "ppaRk": 129
    },
    "sp": {
-    "rating": -2.4,
-    "rank": 80,
-    "off": 31.1,
-    "offRk": 35,
-    "def": 33.2,
-    "defRk": 115,
-    "st": -0.3
+    "rating": -3.7,
+    "rank": 86,
+    "off": 30.7,
+    "offRk": 36,
+    "def": 33.9,
+    "defRk": 117,
+    "st": -0.5
    }
   },
   "152": {
@@ -2479,12 +2479,12 @@
     "ppaRk": 114
    },
    "sp": {
-    "rating": -2.4,
-    "rank": 80,
+    "rating": -2.3,
+    "rank": 79,
     "off": 27.1,
-    "offRk": 68,
+    "offRk": 67,
     "def": 30,
-    "defRk": 101,
+    "defRk": 100,
     "st": 0.6
    }
   },
@@ -2515,7 +2515,7 @@
    },
    "sp": {
     "rating": 12.9,
-    "rank": 28,
+    "rank": 27,
     "off": 29.9,
     "offRk": 42,
     "def": 16.2,
@@ -2549,8 +2549,8 @@
     "ppaRk": 49
    },
    "sp": {
-    "rating": -3.7,
-    "rank": 86,
+    "rating": -3.6,
+    "rank": 85,
     "off": 18.3,
     "offRk": 117,
     "def": 23.4,
@@ -2584,12 +2584,12 @@
     "ppaRk": 4
    },
    "sp": {
-    "rating": 14.5,
-    "rank": 23,
-    "off": 28.2,
-    "offRk": 57,
+    "rating": 14.7,
+    "rank": 22,
+    "off": 28.3,
+    "offRk": 58,
     "def": 13.8,
-    "defRk": 8,
+    "defRk": 9,
     "st": 0.1
    }
   },
@@ -2623,7 +2623,7 @@
     "rank": 129,
     "off": 17.5,
     "offRk": 121,
-    "def": 34.6,
+    "def": 34.5,
     "defRk": 122,
     "st": -1.6
    }
@@ -2654,10 +2654,10 @@
     "ppaRk": 55
    },
    "sp": {
-    "rating": 3.5,
+    "rating": 3.6,
     "rank": 54,
     "off": 28.7,
-    "offRk": 51,
+    "offRk": 53,
     "def": 23.5,
     "defRk": 48,
     "st": -1.6
@@ -2689,9 +2689,9 @@
     "ppaRk": 2
    },
    "sp": {
-    "rating": 10.3,
+    "rating": 10.4,
     "rank": 32,
-    "off": 26.5,
+    "off": 26.6,
     "offRk": 70,
     "def": 16.6,
     "defRk": 19,
@@ -2724,11 +2724,11 @@
     "ppaRk": 135
    },
    "sp": {
-    "rating": -27.4,
+    "rating": -27.3,
     "rank": 137,
     "off": 14.2,
     "offRk": 131,
-    "def": 39.9,
+    "def": 39.8,
     "defRk": 136,
     "st": -1.7
    }
@@ -2759,13 +2759,13 @@
     "ppaRk": 64
    },
    "sp": {
-    "rating": 3,
-    "rank": 59,
-    "off": 34.8,
-    "offRk": 20,
-    "def": 31.4,
+    "rating": 3.4,
+    "rank": 56,
+    "off": 35.3,
+    "offRk": 18,
+    "def": 31.5,
     "defRk": 107,
-    "st": -0.4
+    "st": -0.3
    }
   },
   "77": {
@@ -2795,11 +2795,11 @@
    },
    "sp": {
     "rating": 10.5,
-    "rank": 31,
+    "rank": 30,
     "off": 31.3,
     "offRk": 34,
     "def": 20.4,
-    "defRk": 33,
+    "defRk": 34,
     "st": -0.5
    }
   },
@@ -2829,12 +2829,12 @@
     "ppaRk": 7
    },
    "sp": {
-    "rating": 25.4,
+    "rating": 25.5,
     "rank": 2,
-    "off": 39,
+    "off": 39.1,
     "offRk": 6,
-    "def": 15.1,
-    "defRk": 13,
+    "def": 15,
+    "defRk": 12,
     "st": 1.5
    }
   },
@@ -2865,9 +2865,9 @@
    },
    "sp": {
     "rating": -1.6,
-    "rank": 76,
+    "rank": 77,
     "off": 25.6,
-    "offRk": 79,
+    "offRk": 78,
     "def": 27.3,
     "defRk": 82,
     "st": 0.1
@@ -2901,9 +2901,9 @@
    "sp": {
     "rating": 25.1,
     "rank": 4,
-    "off": 38.7,
-    "offRk": 10,
-    "def": 13.8,
+    "off": 38.8,
+    "offRk": 8,
+    "def": 13.7,
     "defRk": 8,
     "st": 0.1
    }
@@ -2937,9 +2937,9 @@
     "rating": 10,
     "rank": 35,
     "off": 24.3,
-    "offRk": 87,
-    "def": 15.4,
-    "defRk": 15,
+    "offRk": 86,
+    "def": 15.3,
+    "defRk": 14,
     "st": 1.1
    }
   },
@@ -2969,11 +2969,11 @@
     "ppaRk": 97
    },
    "sp": {
-    "rating": 14.1,
-    "rank": 24,
-    "off": 40.2,
+    "rating": 14.3,
+    "rank": 23,
+    "off": 40.3,
     "offRk": 5,
-    "def": 27,
+    "def": 26.9,
     "defRk": 77,
     "st": 0.9
    }
@@ -3004,12 +3004,12 @@
     "ppaRk": 21
    },
    "sp": {
-    "rating": -17.1,
+    "rating": -17.2,
     "rank": 125,
     "off": 12.7,
     "offRk": 134,
     "def": 28.1,
-    "defRk": 88,
+    "defRk": 89,
     "st": -1.8
    }
   },
@@ -3039,11 +3039,11 @@
     "ppaRk": 100
    },
    "sp": {
-    "rating": 17.6,
-    "rank": 19,
+    "rating": 17.7,
+    "rank": 18,
     "off": 36.9,
-    "offRk": 16,
-    "def": 20.7,
+    "offRk": 17,
+    "def": 20.6,
     "defRk": 35,
     "st": 1.5
    }
@@ -3074,11 +3074,11 @@
     "ppaRk": 32
    },
    "sp": {
-    "rating": 19.3,
-    "rank": 15,
+    "rating": 19.4,
+    "rank": 14,
     "off": 35,
-    "offRk": 18,
-    "def": 16.5,
+    "offRk": 19,
+    "def": 16.4,
     "defRk": 18,
     "st": 0.8
    }
@@ -3109,11 +3109,11 @@
     "ppaRk": 113
    },
    "sp": {
-    "rating": 7.4,
+    "rating": 7.6,
     "rank": 44,
-    "off": 34.7,
+    "off": 34.8,
     "offRk": 21,
-    "def": 27,
+    "def": 26.9,
     "defRk": 77,
     "st": -0.3
    }
@@ -3144,10 +3144,10 @@
     "ppaRk": 48
    },
    "sp": {
-    "rating": 11.1,
+    "rating": 11.2,
     "rank": 29,
-    "off": 29.6,
-    "offRk": 44,
+    "off": 29.7,
+    "offRk": 43,
     "def": 18.2,
     "defRk": 23,
     "st": -0.3
@@ -3179,12 +3179,12 @@
     "ppaRk": 23
    },
    "sp": {
-    "rating": 3.6,
+    "rating": 3.7,
     "rank": 53,
-    "off": 24.6,
+    "off": 24.7,
     "offRk": 83,
-    "def": 21.8,
-    "defRk": 44,
+    "def": 21.7,
+    "defRk": 43,
     "st": 0.7
    }
   },
@@ -3214,10 +3214,10 @@
     "ppaRk": 137
    },
    "sp": {
-    "rating": -8.5,
+    "rating": -8.6,
     "rank": 102,
     "off": 24.3,
-    "offRk": 87,
+    "offRk": 86,
     "def": 34.1,
     "defRk": 120,
     "st": 1.2
@@ -3249,10 +3249,10 @@
     "ppaRk": 122
    },
    "sp": {
-    "rating": -16.8,
+    "rating": -16.9,
     "rank": 124,
-    "off": 19.4,
-    "offRk": 106,
+    "off": 19.3,
+    "offRk": 109,
     "def": 34.7,
     "defRk": 124,
     "st": -1.5
@@ -3319,9 +3319,9 @@
     "ppaRk": 65
    },
    "sp": {
-    "rating": -26.4,
+    "rating": -26.3,
     "rank": 136,
-    "off": 8.8,
+    "off": 8.9,
     "offRk": 138,
     "def": 34.1,
     "defRk": 120,
@@ -3389,11 +3389,11 @@
     "ppaRk": 86
    },
    "sp": {
-    "rating": -5.5,
+    "rating": -5.4,
     "rank": 92,
-    "off": 21.6,
+    "off": 21.7,
     "offRk": 100,
-    "def": 28.6,
+    "def": 28.5,
     "defRk": 92,
     "st": 1.4
    }
@@ -3424,7 +3424,7 @@
     "ppaRk": 43
    },
    "sp": {
-    "rating": -13.3,
+    "rating": -13.2,
     "rank": 118,
     "off": 14.9,
     "offRk": 127,
@@ -3459,13 +3459,13 @@
     "ppaRk": 108
    },
    "sp": {
-    "rating": 7.7,
+    "rating": 7.8,
     "rank": 42,
     "off": 32.5,
-    "offRk": 29,
-    "def": 24.6,
+    "offRk": 27,
+    "def": 24.5,
     "defRk": 52,
-    "st": -0.2
+    "st": -0.3
    }
   },
   "6": {
@@ -3494,13 +3494,13 @@
     "ppaRk": 127
    },
    "sp": {
-    "rating": -9,
-    "rank": 103,
-    "off": 26.4,
-    "offRk": 71,
-    "def": 34.9,
-    "defRk": 126,
-    "st": -0.5
+    "rating": -11.1,
+    "rank": 111,
+    "off": 24.8,
+    "offRk": 82,
+    "def": 35.5,
+    "defRk": 128,
+    "st": -0.4
    }
   },
   "2579": {
@@ -3531,8 +3531,8 @@
    "sp": {
     "rating": 8.5,
     "rank": 41,
-    "off": 29.1,
-    "offRk": 45,
+    "off": 29,
+    "offRk": 47,
     "def": 21.7,
     "defRk": 43,
     "st": 1.2
@@ -3564,12 +3564,12 @@
     "ppaRk": 102
    },
    "sp": {
-    "rating": -15.6,
+    "rating": -15.7,
     "rank": 123,
     "off": 21.6,
-    "offRk": 100,
+    "offRk": 101,
     "def": 35.6,
-    "defRk": 130,
+    "defRk": 129,
     "st": -1.6
    }
   },
@@ -3599,10 +3599,10 @@
     "ppaRk": 63
    },
    "sp": {
-    "rating": 1.2,
-    "rank": 67,
-    "off": 25.4,
-    "offRk": 80,
+    "rating": 1.1,
+    "rank": 68,
+    "off": 25.3,
+    "offRk": 79,
     "def": 25.5,
     "defRk": 62,
     "st": 1.3
@@ -3634,10 +3634,10 @@
     "ppaRk": 134
    },
    "sp": {
-    "rating": -7.1,
-    "rank": 97,
-    "off": 25.8,
-    "offRk": 78,
+    "rating": -7,
+    "rank": 98,
+    "off": 25.9,
+    "offRk": 77,
     "def": 31.9,
     "defRk": 110,
     "st": -1
@@ -3674,7 +3674,7 @@
     "off": 23.9,
     "offRk": 90,
     "def": 29.8,
-    "defRk": 100,
+    "defRk": 99,
     "st": -1.3
    }
   },
@@ -3704,12 +3704,12 @@
     "ppaRk": 27
    },
    "sp": {
-    "rating": 2.3,
-    "rank": 64,
+    "rating": 2.5,
+    "rank": 63,
     "off": 22.4,
     "offRk": 94,
-    "def": 19.8,
-    "defRk": 32,
+    "def": 19.7,
+    "defRk": 30,
     "st": -0.3
    }
   },
@@ -3739,11 +3739,11 @@
     "ppaRk": 119
    },
    "sp": {
-    "rating": -10.7,
-    "rank": 111,
+    "rating": -10.8,
+    "rank": 110,
     "off": 24,
     "offRk": 89,
-    "def": 35.5,
+    "def": 35.6,
     "defRk": 129,
     "st": 0.8
    }
@@ -3774,13 +3774,13 @@
     "ppaRk": 1
    },
    "sp": {
-    "rating": 23.7,
-    "rank": 8,
-    "off": 33,
-    "offRk": 27,
-    "def": 10.9,
+    "rating": 22.8,
+    "rank": 9,
+    "off": 32.4,
+    "offRk": 28,
+    "def": 11.1,
     "defRk": 3,
-    "st": 1.6
+    "st": 1.5
    }
   },
   "251": {
@@ -3809,12 +3809,12 @@
     "ppaRk": 15
    },
    "sp": {
-    "rating": 23,
-    "rank": 9,
-    "off": 32.8,
-    "offRk": 28,
-    "def": 11.1,
-    "defRk": 4,
+    "rating": 24.4,
+    "rank": 5,
+    "off": 33.8,
+    "offRk": 25,
+    "def": 10.8,
+    "defRk": 2,
     "st": 1.3
    }
   },
@@ -3849,7 +3849,7 @@
     "off": 22.2,
     "offRk": 96,
     "def": 19.6,
-    "defRk": 30,
+    "defRk": 29,
     "st": 1.5
    }
   },
@@ -3879,11 +3879,11 @@
     "ppaRk": 90
    },
    "sp": {
-    "rating": 7.5,
-    "rank": 43,
-    "off": 37.8,
-    "offRk": 12,
-    "def": 28.6,
+    "rating": 7.8,
+    "rank": 42,
+    "off": 37.9,
+    "offRk": 11,
+    "def": 28.5,
     "defRk": 92,
     "st": -1.6
    }
@@ -3914,12 +3914,12 @@
     "ppaRk": 25
    },
    "sp": {
-    "rating": 21.1,
-    "rank": 11,
+    "rating": 20.5,
+    "rank": 12,
     "off": 38.8,
-    "offRk": 9,
-    "def": 19.4,
-    "defRk": 28,
+    "offRk": 8,
+    "def": 19.9,
+    "defRk": 32,
     "st": 1.6
    }
   },
@@ -3984,9 +3984,9 @@
     "ppaRk": 57
    },
    "sp": {
-    "rating": -17.9,
-    "rank": 127,
-    "off": 13.7,
+    "rating": -18,
+    "rank": 128,
+    "off": 13.6,
     "offRk": 132,
     "def": 30.1,
     "defRk": 102,
@@ -4019,12 +4019,12 @@
     "ppaRk": 87
    },
    "sp": {
-    "rating": -9.1,
-    "rank": 105,
+    "rating": -9.2,
+    "rank": 104,
     "off": 19.6,
-    "offRk": 104,
-    "def": 29.5,
-    "defRk": 95,
+    "offRk": 105,
+    "def": 29.6,
+    "defRk": 98,
     "st": 0.8
    }
   },
@@ -4056,11 +4056,11 @@
    "sp": {
     "rating": 4.1,
     "rank": 50,
-    "off": 30.1,
-    "offRk": 39,
-    "def": 25,
+    "off": 30.2,
+    "offRk": 40,
+    "def": 25.1,
     "defRk": 57,
-    "st": -1
+    "st": -1.1
    }
   },
   "5": {
@@ -4089,12 +4089,12 @@
     "ppaRk": 14
    },
    "sp": {
-    "rating": -5.2,
+    "rating": -5.3,
     "rank": 91,
     "off": 18.1,
     "offRk": 119,
     "def": 24.6,
-    "defRk": 52,
+    "defRk": 53,
     "st": 1.2
    }
   },
@@ -4124,12 +4124,12 @@
     "ppaRk": 66
    },
    "sp": {
-    "rating": 0.5,
-    "rank": 71,
-    "off": 27.4,
-    "offRk": 65,
-    "def": 27.2,
-    "defRk": 80,
+    "rating": 0.6,
+    "rank": 72,
+    "off": 27.5,
+    "offRk": 64,
+    "def": 27.1,
+    "defRk": 81,
     "st": 0.3
    }
   },
@@ -4161,7 +4161,7 @@
    "sp": {
     "rating": 15.5,
     "rank": 21,
-    "off": 29.1,
+    "off": 29.2,
     "offRk": 45,
     "def": 14,
     "defRk": 10,
@@ -4194,12 +4194,12 @@
     "ppaRk": 70
    },
    "sp": {
-    "rating": -0.4,
-    "rank": 73,
-    "off": 30,
-    "offRk": 40,
-    "def": 29.5,
-    "defRk": 95,
+    "rating": 1.4,
+    "rank": 67,
+    "off": 30.8,
+    "offRk": 35,
+    "def": 28.5,
+    "defRk": 92,
     "st": -0.9
    }
   },
@@ -4229,7 +4229,7 @@
     "ppaRk": 118
    },
    "sp": {
-    "rating": -23.7,
+    "rating": -23.8,
     "rank": 133,
     "off": 14.7,
     "offRk": 129,
@@ -4264,12 +4264,12 @@
     "ppaRk": 61
    },
    "sp": {
-    "rating": 0.6,
-    "rank": 70,
-    "off": 26,
-    "offRk": 76,
-    "def": 26.5,
-    "defRk": 74,
+    "rating": 0.7,
+    "rank": 71,
+    "off": 26.1,
+    "offRk": 75,
+    "def": 26.4,
+    "defRk": 73,
     "st": 1
    }
   },
@@ -4304,7 +4304,7 @@
     "off": 37.4,
     "offRk": 13,
     "def": 19.7,
-    "defRk": 31,
+    "defRk": 30,
     "st": 0
    }
   },
@@ -4334,11 +4334,11 @@
     "ppaRk": 37
    },
    "sp": {
-    "rating": 23.8,
+    "rating": 24.1,
     "rank": 6,
-    "off": 41.4,
+    "off": 41.5,
     "offRk": 3,
-    "def": 17.5,
+    "def": 17.3,
     "defRk": 21,
     "st": -0.1
    }
@@ -4369,12 +4369,12 @@
     "ppaRk": 42
    },
    "sp": {
-    "rating": -7.1,
+    "rating": -6.9,
     "rank": 97,
-    "off": 19.1,
-    "offRk": 112,
-    "def": 24.8,
-    "defRk": 55,
+    "off": 19.2,
+    "offRk": 111,
+    "def": 24.7,
+    "defRk": 54,
     "st": -1.4
    }
   },
@@ -4406,9 +4406,9 @@
    "sp": {
     "rating": -29.6,
     "rank": 138,
-    "off": 9.8,
+    "off": 9.9,
     "offRk": 137,
-    "def": 37.9,
+    "def": 37.8,
     "defRk": 135,
     "st": -1.6
    }
@@ -4441,10 +4441,10 @@
    "sp": {
     "rating": 3.1,
     "rank": 58,
-    "off": 30.7,
+    "off": 30.6,
     "offRk": 37,
-    "def": 27.3,
-    "defRk": 82,
+    "def": 27.4,
+    "defRk": 83,
     "st": -0.2
    }
   },
@@ -4474,12 +4474,12 @@
     "ppaRk": 72
    },
    "sp": {
-    "rating": -3,
-    "rank": 84,
-    "off": 22.2,
-    "offRk": 96,
+    "rating": -3.1,
+    "rank": 83,
+    "off": 22.1,
+    "offRk": 97,
     "def": 26.9,
-    "defRk": 76,
+    "defRk": 77,
     "st": 1.7
    }
   },
@@ -4509,11 +4509,11 @@
     "ppaRk": 54
    },
    "sp": {
-    "rating": 8.8,
+    "rating": 8.9,
     "rank": 38,
-    "off": 28.3,
-    "offRk": 55,
-    "def": 20.4,
+    "off": 28.4,
+    "offRk": 56,
+    "def": 20.3,
     "defRk": 33,
     "st": 0.8
    }
@@ -4545,11 +4545,11 @@
    },
    "sp": {
     "rating": -0.4,
-    "rank": 73,
+    "rank": 75,
     "off": 26.3,
-    "offRk": 73,
+    "offRk": 74,
     "def": 27,
-    "defRk": 77,
+    "defRk": 80,
     "st": 0.4
    }
   },
@@ -4579,11 +4579,11 @@
     "ppaRk": 31
    },
    "sp": {
-    "rating": 25.4,
+    "rating": 25.5,
     "rank": 2,
     "off": 40.4,
     "offRk": 4,
-    "def": 16.4,
+    "def": 16.3,
     "defRk": 17,
     "st": 1.4
    }
@@ -4614,10 +4614,10 @@
     "ppaRk": 28
    },
    "sp": {
-    "rating": 10.1,
+    "rating": 10.2,
     "rank": 34,
     "off": 29,
-    "offRk": 48,
+    "offRk": 47,
     "def": 19.1,
     "defRk": 25,
     "st": 0.3
@@ -4649,12 +4649,12 @@
     "ppaRk": 96
    },
    "sp": {
-    "rating": -13,
+    "rating": -12.8,
     "rank": 117,
-    "off": 17.3,
+    "off": 17.4,
     "offRk": 122,
-    "def": 28.7,
-    "defRk": 94,
+    "def": 28.6,
+    "defRk": 95,
     "st": -1.6
    }
   },
@@ -4689,7 +4689,7 @@
     "off": 20.8,
     "offRk": 103,
     "def": 35.3,
-    "defRk": 128,
+    "defRk": 127,
     "st": -0.1
    }
   },
@@ -4722,9 +4722,9 @@
     "rating": 2.7,
     "rank": 60,
     "off": 25.2,
-    "offRk": 81,
-    "def": 24,
-    "defRk": 51,
+    "offRk": 80,
+    "def": 23.9,
+    "defRk": 50,
     "st": 1.4
    }
   },
@@ -4754,11 +4754,11 @@
     "ppaRk": 136
    },
    "sp": {
-    "rating": -5.9,
-    "rank": 94,
+    "rating": -5.7,
+    "rank": 93,
     "off": 31.4,
     "offRk": 33,
-    "def": 37.3,
+    "def": 37.2,
     "defRk": 133,
     "st": 0.1
    }
@@ -4789,10 +4789,10 @@
     "ppaRk": 11
    },
    "sp": {
-    "rating": 13.9,
-    "rank": 26,
-    "off": 26.3,
-    "offRk": 73,
+    "rating": 14,
+    "rank": 25,
+    "off": 26.4,
+    "offRk": 71,
     "def": 13.6,
     "defRk": 7,
     "st": 1.2
@@ -4824,11 +4824,11 @@
     "ppaRk": 80
    },
    "sp": {
-    "rating": -4.1,
+    "rating": -4,
     "rank": 87,
     "off": 19.5,
-    "offRk": 105,
-    "def": 24.9,
+    "offRk": 106,
+    "def": 24.8,
     "defRk": 56,
     "st": 1.2
    }
