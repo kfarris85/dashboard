@@ -59,14 +59,14 @@
    "use": "old",
    "since": "2026-12-23",
    "auto": true,
-   "n": 2,
-   "t": -0.33,
-   "gain": -0.57,
+   "n": 4,
+   "t": 0.8,
+   "gain": 0.98,
    "need": 150
   }
  },
  "log": [],
- "updated": "2026-12-25T16:11-06:00",
+ "updated": "2026-12-25T23:39-06:00",
  "bar": "150+ games and a clear lead",
  "follow": {
   "n": 0,

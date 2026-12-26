@@ -94,9 +94,28 @@
     null,
     null
    ]
+  },
+  {
+   "id": "nfl_totals",
+   "live": 0,
+   "name": "NFL totals (over/under)",
+   "unit": "pts",
+   "past": [
+    10.51,
+    10.73,
+    10.31
+   ],
+   "past_n": 1809,
+   "span": "2020–26",
+   "n": 0,
+   "now": [
+    null,
+    null,
+    null
+   ]
   }
  ],
- "updated": "2026-12-25T16:10-06:00",
+ "updated": "2026-12-25T23:38-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
