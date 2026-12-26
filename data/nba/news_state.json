@@ -1,6 +1,12 @@
 {
  "date": "2026-12-26",
  "seen": {
+  "IND|Tyrese Haliburton": "Out",
+  "IND|Quenton Jackson": "Out",
+  "IND|Ben Sheppard": "Out",
+  "UTAH|Jusuf Nurkic": "Out",
+  "UTAH|Josh Green": "Out",
+  "UTAH|Darryn Peterson": "Out",
   "BKN|Nolan Traore": "Out",
   "CHI|Noa Essengue": "Day-To-Day",
   "CHI|Patrick Williams": "Out",
@@ -16,9 +22,6 @@
   "DET|Jalen Duren": "Out",
   "DET|Cade Cunningham": "Out",
   "DET|Taurean Prince": "Out",
-  "IND|Tyrese Haliburton": "Out",
-  "IND|Quenton Jackson": "Out",
-  "IND|Ben Sheppard": "Out",
   "LAC|Darius Garland": "Out",
   "LAC|Isaiah Jackson": "Out",
   "LAC|Bradley Beal": "Out",
@@ -44,10 +47,7 @@
   "TOR|Jakob Poeltl": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Scottie Barnes": "Out",
-  "TOR|Kawhi Leonard": "Out",
-  "UTAH|Jusuf Nurkic": "Out",
-  "UTAH|Josh Green": "Out",
-  "UTAH|Darryn Peterson": "Out"
+  "TOR|Kawhi Leonard": "Out"
  },
  "tid": {
   "ATL|Aaron Wiggins": "1",
