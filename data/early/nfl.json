@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-25T23:52-06:00",
+"updated": "2026-12-26T06:20-06:00",
 "through": "2026-12-25",
 "games": {
 "401873145": {
@@ -75,7 +75,7 @@
 0
 ],
 "qb_out": [],
-"total": 41.3
+"total": 40.9
 },
 "401873148": {
 "game": "2026_16_ARI_NO",
@@ -107,7 +107,7 @@
 0
 ],
 "qb_out": [],
-"total": 40.3
+"total": 40.2
 },
 "401873144": {
 "game": "2026_16_CAR_PIT",
@@ -122,7 +122,7 @@
 0
 ],
 "qb_out": [],
-"total": 44.9
+"total": 45.0
 },
 "401873152": {
 "game": "2026_16_TEN_LV",
@@ -152,7 +152,7 @@
 0
 ],
 "qb_out": [],
-"total": 51.6
+"total": 52.1
 },
 "401873154": {
 "game": "2026_16_JAX_DAL",
@@ -197,7 +197,7 @@
 0
 ],
 "qb_out": [],
-"total": 48.9
+"total": 48.4
 },
 "401873160": {
 "game": "2026_17_WAS_JAX",
@@ -212,12 +212,12 @@
 0
 ],
 "qb_out": [],
-"total": 46.3
+"total": 48.1
 },
 "401873158": {
 "game": "2026_17_KC_LAC",
 "week": 17,
-"margin": -6.3,
+"margin": -6.2,
 "qb": [
 "Patrick Mahomes",
 "Justin Herbert"
@@ -227,7 +227,7 @@
 0
 ],
 "qb_out": [],
-"total": 44.9
+"total": 44.8
 },
 "401873164": {
 "game": "2026_17_NO_ATL",
@@ -247,7 +247,7 @@
 "401873167": {
 "game": "2026_17_SEA_CAR",
 "week": 17,
-"margin": -2.9,
+"margin": -3.2,
 "qb": [
 "Sam Darnold",
 "Bryce Young"
@@ -257,12 +257,12 @@
 0
 ],
 "qb_out": [],
-"total": 52.0
+"total": 46.9
 },
 "401873162": {
 "game": "2026_17_IND_CLE",
 "week": 17,
-"margin": 0.7,
+"margin": 0.8,
 "qb": [
 "Anthony Richardson",
 "Shedeur Sanders"
@@ -292,7 +292,7 @@
 "401873161": {
 "game": "2026_17_BUF_MIA",
 "week": 17,
-"margin": -17.8,
+"margin": -17.5,
 "qb": [
 "Josh Allen",
 "Kyle McCord"
@@ -302,12 +302,12 @@
 0
 ],
 "qb_out": [],
-"total": 50.7
+"total": 45.1
 },
 "401873163": {
 "game": "2026_17_MIN_NYJ",
 "week": 17,
-"margin": -5.2,
+"margin": -5.3,
 "qb": [
 "Kirk Cousins",
 "Geno Smith"
@@ -322,7 +322,7 @@
 "401873159": {
 "game": "2026_17_LA_TB",
 "week": 17,
-"margin": -2.9,
+"margin": -3.2,
 "qb": [
 "Matthew Stafford",
 "Baker Mayfield"
@@ -332,12 +332,12 @@
 0
 ],
 "qb_out": [],
-"total": 46.7
+"total": 42.3
 },
 "401873166": {
 "game": "2026_17_PIT_TEN",
 "week": 17,
-"margin": -1.6,
+"margin": -1.5,
 "qb": [
 "Will Howard",
 "Cam Ward"
@@ -352,7 +352,7 @@
 "401873168": {
 "game": "2026_17_LV_ARI",
 "week": 17,
-"margin": 0.9,
+"margin": 0.8,
 "qb": [
 "Fernando Mendoza",
 "Kedon Slovis"
@@ -369,7 +369,7 @@
 "401873169": {
 "game": "2026_17_DET_CHI",
 "week": 17,
-"margin": 2.5,
+"margin": 2.3,
 "qb": [
 "Jared Goff",
 "Caleb Williams"
@@ -379,12 +379,12 @@
 0
 ],
 "qb_out": [],
-"total": 57.6
+"total": 52.4
 },
 "401873170": {
 "game": "2026_17_PHI_SF",
 "week": 17,
-"margin": 14.2,
+"margin": 14.1,
 "qb": [
 "Joe Milton III",
 "Brock Purdy"
@@ -409,12 +409,12 @@
 0
 ],
 "qb_out": [],
-"total": 46.3
+"total": 42.2
 },
 "401873171": {
 "game": "2026_17_HOU_GB",
 "week": 17,
-"margin": 2.5,
+"margin": 2.6,
 "qb": [
 "C.J. Stroud",
 "Jordan Love"
@@ -424,7 +424,7 @@
 0
 ],
 "qb_out": [],
-"total": 53.4
+"total": 47.8
 }
 }
 }
