@@ -12,9 +12,7 @@
   "CHI|Patrick Williams": "Out",
   "CHI|Caleb Wilson": "Out",
   "CHI|Jalen Smith": "Out",
-  "DAL|Tarik Biberovic": "Out",
   "DAL|Tobi Lawal": "Day-To-Day",
-  "DAL|Naji Marshall": "Day-To-Day",
   "DAL|Kyrie Irving": "Out",
   "DAL|Jett Howard": "Out",
   "DAL|Dereck Lively II": "Out",
@@ -44,7 +42,6 @@
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out",
   "TOR|Jamison Battle": "Out",
-  "TOR|Jakob Poeltl": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Scottie Barnes": "Out",
   "TOR|Kawhi Leonard": "Out"
@@ -170,5 +167,9 @@
     "TOR Jamison Battle (24 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "DAL Naji Marshall (20 mpg): Day-To-Day -> off the list",
+  "TOR Jakob Poeltl (28 mpg): Out -> off the list"
  ]
 }
