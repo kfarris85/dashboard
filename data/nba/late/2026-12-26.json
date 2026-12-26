@@ -1,25 +1,25 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 17:19",
- "by": "news",
+ "updated": "2026-12-26 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:15PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910191": {
    "winner": "ORL",
-   "win": 62.0,
+   "win": 61.0,
    "proj": [
     106,
-    110
+    109
    ],
    "spread_pick": "TOR +4.5",
-   "why": "ORL lineup +1.4 pts; ORL team form +0.5; home court +2.0; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out",
+   "why": "ORL lineup +1.1 pts; ORL team form +0.5; TOR rated higher by past lines +0.4; home court +2.0; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out",
    "was": {
     "winner": "ORL",
     "win": 60.0
    },
-   "moved": 2.0
+   "moved": 1.0
   },
   "401910192": {
    "winner": "DET",
