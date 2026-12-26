@@ -43,7 +43,7 @@
   "PHX|Dillon Brooks": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out",
-  "TOR|Jamison Battle": "Day-To-Day",
+  "TOR|Jamison Battle": "Out",
   "TOR|Jakob Poeltl": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Scottie Barnes": "Out",
@@ -162,6 +162,13 @@
   "MIL|Kel'el Ware": "15",
   "SA|Victor Wembanyama": "24"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798327158,
+ "triggers": [
+  {
+   "at": "17:19",
+   "why": [
+    "TOR Jamison Battle (24 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
