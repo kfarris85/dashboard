@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-25T12:40:22-06:00",
+"updated": "2026-12-26T05:40:38-06:00",
 "home_adv_goals": 0.236,
 "teams": {
 "359": {
@@ -15,7 +15,7 @@
 "rank": 2,
 "abbr": "MNC",
 "team": "Manchester City",
-"att": 0.4,
+"att": 0.401,
 "def": 0.253,
 "rating": 0.653,
 "cur": true
@@ -169,7 +169,7 @@
 "abbr": "CRY",
 "team": "Crystal Palace",
 "att": -0.031,
-"def": -0.16,
+"def": -0.161,
 "rating": -0.192,
 "cur": true
 },
