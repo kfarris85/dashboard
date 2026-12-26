@@ -210,6 +210,8 @@ The cost of the strict bar is speed: with a true 55% edge it would turn on only 
 - Winners: live settings 64.5%, upgraded 65.7%, Vegas 66.8%. Mixing the upgraded model with Vegas has not beaten Vegas alone since 2020.
 - Its underdogs, 3+ pts off the closing line: 373-276 (57.5%) for 2013-26, but 86-87 since 2023. On the watch list.
 - **To replace the live NFL model:** a full season of side-by-side picks with a smaller average miss and at least as many winners.
+**NFL game totals (Dec 26, 2026).** Every season predicted with weights from earlier seasons. 1,809 games, 2020-26: average miss 10.51, points formula 10.73, closing line 10.31. What helped: starting quarterbacks (most), EPA per play, regulars out, wind and roof. Pace alone added nothing. O/U against the line 891-900 (49.7%) vs 866-898 for the formula: better projections, no edge. Runs beside the formula as scripts/nfl_totals.py; no lean, no star.
+
 **Better stats, college football.** **Live since Dec 23, 2026.** Tuned on 2015-20, checked on 2021-26 (5,528 games). The old model's average miss is 12.985, Vegas is 12.083. Rebuilding the old model gave the saved backtest numbers exactly.
 
 | Change, on top of the old model | Miss 2021-26 | Keep? |

@@ -1,3 +1,11 @@
+# NFL totals: upgraded projection beside the formula (Dec 26, 2026)
+
+- The owner OK'd testing a better NFL game total. scripts/nfl_totals.py starts from an opponent-adjusted scoring rating and adds pace, EPA per play, both starting quarterbacks, regulars who are out, wind, roof and division games. The points formula on the PDF, the picks and the O/U leans are unchanged.
+- **Backtest** (each season predicted with weights from earlier seasons): 1,809 games, 2020-26, average miss 10.51 vs 10.73 for the formula and 10.31 for the line. Better than the formula in every season but 2017 (even) and 2022. Against the line it went 891-900 (49.7%), so it is not a betting edge and has no lean.
+- Runs in the Watch List job (9:10 AM and 4:10 PM CT). Games are logged from Wednesday, updated until kickoff, then graded in data/watch/nfl_totals.csv (new, old, line). It shows on Best bets under "Upgraded models vs the old ones" as NFL totals, side by side. It never replaces the formula by itself.
+- Who is out comes from data/injuries.json, wind from Open-Meteo (8 mph if the forecast fails). Weights are fixed in data/watch/nfl_totals_params.json; refit each August with `python3 scripts/nfl_totals.py --backtest --save`. `--test` runs offline checks.
+- No page files changed, so BUILD and the PC copy stay as they are.
+
 # Weather on the cards (Dec 24, 2026)
 
 - The owner saw no rain on the Texans at Eagles card. The Matchup and List cards never showed weather, and an opened card's Weather box left rain out.

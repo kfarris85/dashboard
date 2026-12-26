@@ -10,6 +10,7 @@
 4. cfb_next    the college football model (cfb_next.py, live since Dec 23 2026), 3+ pts off the line when first logged (up to 7 days out). data/watch/cfb_next.csv.
                2021-26 backtest: 1026-952 (51.9%) against opening lines, 1165-1194 (49.4%) against closing ones. Four CFBD calls a day, morning run.
                data/watch/cfb_qb.json {"<team id>": "<passer's athlete id>"} overrides the assumed starter (last game's main passer).
+5. nfl_totals  upgraded NFL game totals (nfl_totals.py) beside the points formula, every game, data/watch/nfl_totals.csv. No lean, no pick (Dec 26 2026).
 data/watch/summary.json feeds the "Being tested" panel. A rule passes only with 150+ graded picks and 95% confidence
 (market_layer.clears_bar) on games logged since START; it still gets no star without the owner's OK.
 """
@@ -267,7 +268,15 @@ def main():
     import next_models
     if '--backfill' not in sys.argv:
         next_models.run(REPO, D, NOW, problems)
-    out = dict(models=next_models.summary(D), updated=NOW.isoformat(timespec='minutes'), start=START, bar=f'{ML.STAR_MIN_N}+ graded and 95% confidence', tests=tests)
+    models = next_models.summary(D)
+    try:
+        import nfl_totals
+        if '--backfill' not in sys.argv:
+            nfl_totals.live(REPO, D, NOW)
+        models.append(nfl_totals.summary(D))
+    except Exception:
+        traceback.print_exc(); problems.append('nfl_totals')
+    out = dict(models=models, updated=NOW.isoformat(timespec='minutes'), start=START, bar=f'{ML.STAR_MIN_N}+ graded and 95% confidence', tests=tests)
     json.dump(out, open(os.path.join(D, 'summary.json'), 'w'), ensure_ascii=False, indent=1)
     for t in tests:
         print(t['name'], '| now', t['now'], '| check', t.get('check'), '| next', t['next'])
