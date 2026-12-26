@@ -20,8 +20,6 @@
   "DEN|Trevon Brazile": "Out",
   "DEN|DeMar DeRozan": "Out",
   "GS|De'Anthony Melton": "Out",
-  "GS|Draymond Green": "Out",
-  "GS|Stephen Curry": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out"
@@ -144,6 +142,14 @@
   "UTAH|Lauri Markkanen": "26",
   "UTAH|Jusuf Nurkic": "26"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798252457,
+ "triggers": [
+  {
+   "at": "20:34",
+   "why": [
+    "GS Draymond Green (27 mpg): Out -> off the list",
+    "GS Stephen Curry (28 mpg): Day-To-Day -> off the list"
+   ]
+  }
+ ]
 }
