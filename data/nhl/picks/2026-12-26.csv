@@ -1,0 +1,12 @@
+Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
+401892994,2026-12-26,5:00 PM,TB,FLA,3.27,3.09,TB,53,Toss-up,100,-120,48,,FLA -1.5,TB +1.5,72,6.37,5.5,Over,61,power #11 vs #5; model goals 3.3–3.1; road team; Vegas favors FLA — lower confidence
+401892995,2026-12-26,6:00 PM,NYI,BOS,3.18,3.28,BOS,52,Toss-up,110,-130,54,,BOS -1.5,NYI +1.5,68,6.45,6.5,Under,47,power #26 vs #25; model goals 3.2–3.3; home ice
+401892996,2026-12-26,6:00 PM,NJ,BUF,3.54,3.13,NJ,57,Lean,-142,120,56,,NJ -1.5,BUF +1.5,64,6.66,6.5,Under,50,power #15 vs #3; model goals 3.5–3.1; road team
+401892997,2026-12-26,6:00 PM,TOR,MTL,2.86,3.5,MTL,61,Solid,154,-185,62,★,MTL -1.5,TOR +1.5,61,6.36,6.5,Under,45,power #14 vs #27; model goals 2.9–3.5; home ice
+401892999,2026-12-26,6:00 PM,PIT,CAR,2.66,4.1,CAR,73,Strong,275,-345,74,★,CAR -1.5,CAR -1.5,52,6.75,6.5,Over,51,power #1 vs #16; model goals 2.7–4.1; home ice
+401893000,2026-12-26,6:00 PM,DET,NSH,3.02,3.19,NSH,53,Toss-up,120,-142,56,,NSH -1.5,DET +1.5,68,6.22,5.5,Over,59,power #18 vs #20; model goals 3.0–3.2; home ice
+401893001,2026-12-26,6:00 PM,WPG,MIN,2.78,3.49,MIN,62,Solid,180,-218,66,★,MIN -1.5,WPG +1.5,60,6.27,6.5,Under,44,power #6 vs #23; model goals 2.8–3.5; home ice
+401892998,2026-12-26,7:00 PM,CBJ,WSH,2.93,3.53,WSH,60,Solid,160,-192,63,★,WSH -1.5,CBJ +1.5,61,6.46,6.5,Under,47,power #9 vs #22; model goals 2.9–3.5; home ice
+401893002,2026-12-26,9:00 PM,VAN,CGY,2.93,3.26,CGY,56,Lean,150,-180,62,,CGY -1.5,VAN +1.5,66,6.19,6.5,Under,42,power #31 vs #32; model goals 2.9–3.3; home ice
+401893003,2026-12-26,9:00 PM,UTA,LA,3.13,3.01,UTA,52,Toss-up,-122,102,53,,UTA -1.5,LA +1.5,69,6.14,6.5,Under,42,power #13 vs #10; model goals 3.1–3.0; road team
+401893004,2026-12-26,9:00 PM,VGK,SJ,3.75,2.73,VGK,67,Strong,-166,140,60,★,VGK -1.5,SJ +1.5,55,6.48,6.5,Under,47,power #28 vs #4; model goals 3.7–2.7; road team
