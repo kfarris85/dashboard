@@ -1,0 +1,7 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge
+NBA,2026-27,401910189,2026-12-26,4:00 PM,IND,UTAH,pm,2026-12-26 15:07,ESPN scoreboard,IND,57,,UTAH,2.5,+125,42.7,0.5
+NBA,2026-27,401910190,2026-12-26,5:00 PM,NO,BKN,pm,2026-12-26 15:07,ESPN scoreboard,BKN,57,,BKN,-1.5,-129,54.1,0.5
+NBA,2026-27,401910191,2026-12-26,6:00 PM,TOR,ORL,pm,2026-12-26 15:07,ESPN scoreboard,ORL,60,,TOR,3.5,+142,39.7,0.5
+NBA,2026-27,401910192,2026-12-26,7:00 PM,DET,CHI,pm,2026-12-26 15:07,ESPN scoreboard,DET,63,,CHI,4.5,+150,38.4,0.5
+NBA,2026-27,401910193,2026-12-26,7:00 PM,PHX,DAL,pm,2026-12-26 15:07,ESPN scoreboard,DAL,61,,DAL,-2.5,-140,56.1,1.5
+NBA,2026-27,401910194,2026-12-26,9:30 PM,MEM,LAC,pm,2026-12-26 15:07,ESPN scoreboard,MEM,76,★,LAC,9.5,+295,24.3,0.5
