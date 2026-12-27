@@ -11,6 +11,9 @@
                2021-26 backtest: 1026-952 (51.9%) against opening lines, 1165-1194 (49.4%) against closing ones. Four CFBD calls a day, morning run.
                data/watch/cfb_qb.json {"<team id>": "<passer's athlete id>"} overrides the assumed starter (last game's main passer).
 5. nfl_totals  upgraded NFL game totals (nfl_totals.py) beside the points formula, every game, data/watch/nfl_totals.csv. No lean, no pick (Dec 26 2026).
+6. wind_under  NFL open-air games with 10+ mph wind in the last forecast before kickoff: bet under that total (Dec 27 2026, the owner). From nfl_totals.csv.
+               Written down Dec 27, so only games from Dec 28 on count. 2016-26 at closing totals: 354-261 (57.6%), but on recorded wind, not a forecast.
+7. totals      closing-line value and record for every league's game totals (totals_watch.py). Tracking only.
 data/watch/summary.json feeds the "Being tested" panel. A rule passes only with 150+ graded picks and 95% confidence
 (market_layer.clears_bar) on games logged since START; it still gets no star without the owner's OK.
 """
@@ -215,6 +218,18 @@ def cfb_miss(R):
     return f"Average miss, {len(x)} games since {START[5:]}: this model {a('model_home_margin'):.1f}, the old one {a('live_home_margin'):.1f}, Vegas {a('line'):.1f}"
 
 
+WIND_MIN, WIND_START = 10, '2026-12-28'
+
+
+def wind_under():
+    """-> graded bets, upcoming games. The wind and total are the last ones logged before kickoff."""
+    R = [r for r in read(os.path.join(D, 'nfl_totals.csv')) if r['date'] >= WIND_START and r['wind'] not in ('', None) and float(r['wind']) >= WIND_MIN]; out = []
+    for r in R:
+        if r['result']:
+            m = float(r['line']) - float(r['result']); out.append((r['date'], (m > 0) - (m < 0), dec(r.get('under_odds') or -110)))
+    return out, [f"{r['away']} @ {r['home']} under {float(r['line']):g} ({float(r['wind']):.0f} mph)" for r in R if not r['result']]
+
+
 def nfl_live():
     out = []; seen = set()
     for f in sorted(glob.glob(os.path.join(REPO, 'data', 'nfl', 'clv', 'results_*.csv'))):
@@ -276,7 +291,21 @@ def main():
         models.append(nfl_totals.summary(D))
     except Exception:
         traceback.print_exc(); problems.append('nfl_totals')
-    out = dict(models=models, updated=NOW.isoformat(timespec='minutes'), start=START, bar=f'{ML.STAR_MIN_N}+ graded and 95% confidence', tests=tests)
+    try:                       # after nfl_totals.live, so today's forecast and last night's results are in
+        w, up = wind_under()
+        tests.append(dict(id='wind_under', name='NFL unders in 10+ mph wind', start=WIND_START, past=rec([('', 1, dec(-110))] * 354 + [('', -1, dec(-110))] * 261),
+                          past_note='2016–26 at closing totals, on recorded wind; 2010–15 was 223–199', now=rec(w), next=up,
+                          note='Uses the forecast before kickoff, which can read higher or lower than the wind recorded at the stadium.'))
+        tests[-1]['passed'] = ML.clears_bar(tests[-1]['now']['w'], tests[-1]['now']['l'])
+    except Exception:
+        traceback.print_exc(); problems.append('wind_under')
+    tot = None
+    try:
+        import totals_watch
+        tot = totals_watch.summary(REPO)
+    except Exception:
+        traceback.print_exc(); problems.append('totals_watch')
+    out = dict(totals=tot, models=models, updated=NOW.isoformat(timespec='minutes'), start=START, bar=f'{ML.STAR_MIN_N}+ graded and 95% confidence', tests=tests)
     json.dump(out, open(os.path.join(D, 'summary.json'), 'w'), ensure_ascii=False, indent=1)
     for t in tests:
         print(t['name'], '| now', t['now'], '| check', t.get('check'), '| next', t['next'])

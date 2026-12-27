@@ -6,6 +6,7 @@ Writes (each step independent; a failure keeps that step's existing file):
   data/season_sim.json   remaining-season Monte Carlo (10,000 runs) from your model ratings
                          NFL: playoff / division / #1 seed odds   NBA: top-6 / play-in / #1 seed odds
                          College BB: conference regular-season title odds (ties count as a share)
+  data/nfl_whatif.json   schedule, results, ratings and win chances for the what-if simulator (whatif.js)
   data/cbb_bracket.json  NCAA tournament odds by round. Until the real field is out it uses a
                          projected 64-team field (best team per conference + best at-large by rating,
                          S-curve seeding). Drop data/cbb_bracket_field.json (64 rows: region, seed, id)
@@ -133,6 +134,19 @@ def nfl_root():
         out.append(dict(id=str(int(x.espn)) if pd.notna(x.espn) else None, date=str(x.gameday), time=str(x.gametime), home=x.home_team, away=x.away_team, pHome=round(100 * float(X["p"][j]), 1),
                         stakes=next(l for c, l in STAKES if big >= c), swing=round(big, 1), fx=fx))
     return dict(week=wk, games=out, base=base, runs=n, note="Odds if the home team wins, then if the away team wins. Ties in the standings use the NFL's tiebreakers.")
+
+def nfl_whatif():
+    """data/nfl_whatif.json for the what-if simulator (whatif.js): this season's schedule, results, ratings and win chances (Dec 27 2026)"""
+    from zoneinfo import ZoneInfo
+    X = nfl_runs(); teams = X["teams"]; ix = {t: i for i, t in enumerate(teams)}; dn = list(NFL_DIV); G = X["G"]; g = G[G.game_type == "REG"]
+    post = G[(G.game_type != "REG") & G.home_score.notna()]; out = []
+    for x in g.itertuples():
+        h, a = ix[x.home_team], ix[x.away_team]; mu = X["R"][x.home_team]["rating"] - X["R"][x.away_team]["rating"] + (0 if x.location == "Neutral" else NFL_HFA)
+        d = x.home_score - x.away_score; et = str(x.gametime) if ":" in str(x.gametime) else "13:00"
+        out.append(dict(id=str(int(x.espn)) if pd.notna(x.espn) else str(x.game_id), w=int(x.week), d=str(x.gameday), t=dt.datetime.fromisoformat(f"{x.gameday}T{et}").replace(tzinfo=ZoneInfo("America/New_York")).isoformat(),
+                        h=h, a=a, r=None if pd.isna(d) else 1 if d > 0 else 0 if d < 0 else .5, p=round(0.5 * (1 + math.erf(mu / NFL_SD / math.sqrt(2))), 4)))
+    known = [[ix[h], ix[a]] if x > y else [ix[a], ix[h]] for h, a, x, y in zip(post.home_team, post.away_team, post.home_score, post.away_score)]
+    return dict(season=X["season"], updated=NOW.isoformat(timespec="seconds"), teams=teams, div=[dn.index(X["div"][t]) for t in teams], rat=[X["R"][t]["rating"] for t in teams], hfa=NFL_HFA, sd=NFL_SD, games=out, known=known)
 
 # ----------------------------------------------------------------- NBA
 NBA_EAST = set("ATL BOS BKN CHA CHI CLE DET IND MIA MIL NY ORL PHI TOR WSH".split())
@@ -384,6 +398,8 @@ if __name__ == "__main__":
         except Exception as e: failed.append(lg); log(lg, "sim FAILED (kept previous):", repr(e))
     try: sim["root"] = nfl_root(); log("root ok", len(sim["root"]["games"]))
     except Exception as e: failed.append("root"); sim.pop("root", None); log("root FAILED:", repr(e))   # old effects would be for games already played
+    try: jsave(os.path.join(D, "nfl_whatif.json"), nfl_whatif()); log("what-if ok")
+    except Exception as e: failed.append("whatif"); log("what-if FAILED:", repr(e))
     sim["updated"] = NOW.isoformat(timespec="seconds"); sim["runs"] = N_SIM
     jsave(os.path.join(D, "season_sim.json"), sim)
     try:

@@ -27,6 +27,7 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 | app.js (~640 KB) | Game Center: Home, sport pages, Multiview, cards, nav, update banner, Multiview widget sync. |
 | arena.js (~100 KB) | The Arena. Loads lazily as an IIFE. Gets helpers from `window.__GC` and returns `window.__GC_AR={renderArena,loadArena}`. A new shared helper must be added to the list in `arenaLoad()` in app.js. |
 | props.js (~10 KB) | The Player props page (Dec 27 2026, replaced Fantasy). Lazy IIFE like arena.js: helpers from `window.__GC` (set in `propsLoad()` in app.js), returns `window.__GC_PROPS={renderProps,loadProps}`. |
+| whatif.js | NFL what-if simulator (Season odds > NFL > What if). Lazy IIFE like props.js: `wfLoad()` in app.js, returns `window.__GC_WF={html,load}`. `core()` mirrors scripts/nfl_tiebreak.py. |
 | sw.js | `const CACHE='gc-vNNNN'`. |
 | CHANGES.md | Newest entry at the top. Add one for every build. |
 | PLAYBOOK.md | Model rules: market baseline, CLV, calibration, Kalshi fees. |

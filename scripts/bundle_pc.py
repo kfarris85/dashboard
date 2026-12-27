@@ -15,7 +15,8 @@ css = (root / 'app.css').read_text(encoding='utf-8')
 app = (root / 'app.js').read_text(encoding='utf-8')
 arena = (root / 'arena.js').read_text(encoding='utf-8')
 props = (root / 'props.js').read_text(encoding='utf-8')
-for name, txt, tag in (('app.css', css, '</style'), ('app.js', app, '</script'), ('arena.js', arena, '</script'), ('props.js', props, '</script')):
+whatif = (root / 'whatif.js').read_text(encoding='utf-8')     # Dec 27 2026: the NFL what-if simulator, run by wfLoad()
+for name, txt, tag in (('app.css', css, '</style'), ('app.js', app, '</script'), ('arena.js', arena, '</script'), ('props.js', props, '</script'), ('whatif.js', whatif, '</script')):
     if tag in txt.lower():
         sys.exit(f'{name} contains {tag}; cannot inline')
 
@@ -30,11 +31,17 @@ if not old:
 app = app[:old.start()] + ("const s=document.createElement('script'); s.textContent=document.getElementById('gc-props-src').textContent; "
                            "document.head.appendChild(s); window.__GC_PROPS?res():rej(new Error('inline props failed'));") + app[old.end():]
 
+old = re.search(r"const s=document\.createElement\('script'\); s\.src='whatif\.js\?v='\+encodeURIComponent\(BUILD\);.*?document\.head\.appendChild\(s\);", app, re.S)
+if not old:
+    sys.exit('wfLoad() changed: update bundle_pc.py')
+app = app[:old.start()] + ("const s=document.createElement('script'); s.textContent=document.getElementById('gc-whatif-src').textContent; "
+                           "document.head.appendChild(s); window.__GC_WF?res():rej(new Error('inline what-if failed'));") + app[old.end():]
+
 css_tag = re.search(r'<link rel="stylesheet" href="app\.css\?v=[^"]*">', html)
 js_tag = re.search(r'<script src="app\.js\?v=[^"]*"></script>', html)
 if not css_tag or not js_tag:
     sys.exit('index.html changed: update bundle_pc.py')
-html = html.replace(js_tag.group(0), '<script type="text/plain" id="gc-arena-src">' + arena + '</script>\n<script type="text/plain" id="gc-props-src">' + props + '</script>\n<script>' + app + '</script>')
+html = html.replace(js_tag.group(0), '<script type="text/plain" id="gc-arena-src">' + arena + '</script>\n<script type="text/plain" id="gc-props-src">' + props + '</script>\n<script type="text/plain" id="gc-whatif-src">' + whatif + '</script>\n<script>' + app + '</script>')
 html = html.replace(css_tag.group(0), '<style>' + css + '</style>')
 out.write_text(html, encoding='utf-8')
 print(f'wrote {out} ({len(html):,} bytes)')

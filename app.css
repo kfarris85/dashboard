@@ -1774,3 +1774,16 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 /* NFL playoff path */
 .ppath th,.ppath td{padding:3px 4px}.ppath th{white-space:normal;letter-spacing:0}.ppath .pp-c{display:block;padding:5px 6px;border-radius:6px;background:color-mix(in srgb,var(--good) calc(var(--p)*.32),transparent);line-height:1.2}.ppath .pp-c b{font-weight:600}.ppath small{display:block;font-size:11.5px}.ppath small.good{color:var(--good)}.ppath small.bad{color:var(--bad)}.pp-s{display:none}
 @media(max-width:600px){.pp-l{display:none}.pp-s{display:inline}.ppath .pr-t{gap:6px}.ppath .pr-t img{width:22px;height:22px}.ppath th,.ppath td{padding-left:2px;padding-right:2px}.ppath thead th{font-size:11px}.ppath .pp-c{padding:5px 4px}}
+/* NFL what-if simulator */
+.wf-top{position:sticky;top:var(--wf-top,0px);z-index:3;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:44px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:14px}
+.wf-lb{color:var(--muted);font-size:12px}.wf-mv{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.wf-mv img{width:20px;height:20px;object-fit:contain}.wf-mv b{font-weight:600}
+.wf .good{color:var(--good)}.wf .bad{color:var(--bad)}
+.wf-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.wf-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}.wf-h h4{margin:0;font-size:15px}.wf-h>span{display:flex;gap:6px}.wf-h .fchip:disabled{opacity:.45;cursor:default}
+.wf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 14px;margin-top:10px}
+.wf-r>small{display:block;margin:0 0 3px;font-size:12px}.wf-r>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.wf-b{display:flex;align-items:center;gap:7px;min-height:46px;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:500 14px/1.2 var(--f-body);cursor:pointer}
+.wf-b img{width:24px;height:24px;object-fit:contain;flex:none}.wf-b b{font-weight:600}.wf-b span{margin-left:auto;color:var(--muted);font-size:12.5px}
+.wf-b[aria-pressed="true"]{background:var(--nx-hi);border-color:var(--nx-sky);color:var(--nx-hiink)}.wf-b[aria-pressed="true"] span{color:inherit}
+.wf-t .pr-t{cursor:default;min-height:40px}.wf-t .pr-t:hover b{text-decoration:none}
+@media(min-width:900px){.wf-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

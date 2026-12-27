@@ -2025,7 +2025,7 @@ function marketCardHTML(){
     const prob=e.logloss_model<=e.logloss_market?'<span class="good">better than the market</span>':'<span class="bad">worse than the market</span>';
     const ats=a?`ATS ${a.w}–${a.l} (${a.pct}%)`:'';
     const mv=c&&c.beat_pct!=null?`line moved toward pick <b class="${c.z>=1.96?'good':''}">${c.beat_pct}%</b> (${c.beat}–${c.lost})`:'';
-    const tl=e.totals?` · total leans since Dec 12: ${e.totals.w}–${e.totals.l}`:'';
+    const tl=e.totals?` · totals since ${esc(String(e.totals.since||'').slice(5))}: ${e.totals.w}–${e.totals.l} (${e.totals.pct}%)`:'';
     const lv=r&&r.live&&(r.live.w+r.live.l)?` <span class="muted">· since it turned on ${esc(String(r.since||'').slice(5))}: ${r.live.w}–${r.live.l} (${r.live.pct}%)</span>`:'';
     const verdict=r&&r.status==='off'?`<b class="bad">★ switched off</b> <span class="muted">· ${esc(r.off_reason||'')}</span>`:r?`<b class="good">★ ${r.gap_min}+ pts off the line: ${r.ats.w}–${r.ats.l} ATS (${r.status})</b>${lv}${r.past?` <span class="muted">· past seasons, ${r.past.gap_min}+ pt gap at the close: ${r.past.pct}% (${r.past.w+r.past.l} games)</span>`:''}`:(c&&c.z>=1.96?'Line moves its way, but no ATS edge yet':'<span class="muted">Market-level: no edge shown yet</span>');
     const el=e.early_line&&e.early_line.ats?(x=>`<div class="muted">Earlier line, ${esc(x.line)}: ATS ${x.ats.w}–${x.ats.l} (${x.ats.pct}%)${x.clv&&x.clv.beat_pct!=null?` · moved toward pick ${x.clv.beat_pct}%`:''}${x.by_gap&&x.by_gap['5']?` · 5+ pt gap ${x.by_gap['5'].w}–${x.by_gap['5'].l}`:''}</div>`)(e.early_line):'';
@@ -2429,7 +2429,7 @@ async function loadExtras(force){
 }
 const odP=v=>`<span class="od-p ${v>=60?'hi':v>=20?'mid':''}">${v>=99.95?'>99.9':v<0.05&&v>0?'<0.1':(+v).toFixed(v>=10||v===0?0:1)}%</span>`;
 /* NFL playoff path (Dec 27 2026): odds to reach each round and win the Super Bowl, with the change since this week's games began (season_sim.py) */
-const odSeg=()=>`<div class="hchips" style="margin-bottom:8px">${[['path','Playoff path'],['div','By division']].map(([k,n])=>`<button class="fchip" type="button" data-odv="${k}" aria-pressed="${(S.odV==='div'?'div':'path')===k}">${n}</button>`).join('')}</div>`;
+const odSeg=()=>`<div class="hchips" style="margin-bottom:8px">${[['path','Playoff path'],['what','What if'],['div','By division']].map(([k,n])=>`<button class="fchip" type="button" data-odv="${k}" aria-pressed="${(['div','what'].includes(S.odV)?S.odV:'path')===k}">${n}</button>`).join('')}</div>`;
 function nflPathHTML(d,X){ const conf=['AFC','NFC'].includes(S.odC)?S.odC:'all', C=[['playoff','Playoffs'],['divRd','Div. round'],['confGm','Conf. final'],['sb','Super Bowl'],['title','Win it all']];
   const T=d.teams.filter(t=>conf==='all'||t.div.startsWith(conf)).sort((a,b)=>b.title-a.title||b.sb-a.sb||b.playoff-a.playoff||b.wins-a.wins), live=T.filter(t=>t.playoff>=.05), out=T.filter(t=>t.playoff<.05);
   const P=v=>v>=99.95?'100%':v<.05?'0%':v<1?'<1%':v>99?'>99%':Math.round(v)+'%', cell=(t,k)=>{ const c=(t.chg||{})[k]; return `<td><span class="pp-c" style="--p:${Math.round(t[k])}%"><b>${P(t[k])}</b>${c!=null&&Math.abs(c)>=1?`<small class="${c>0?'good':'bad'}">${c>0?'▲':'▼'}${Math.abs(c).toFixed(0)}</small>`:''}</span></td>`; };
@@ -2440,13 +2440,31 @@ function nflPathHTML(d,X){ const conf=['AFC','NFC'].includes(S.odC)?S.odC:'all',
     ${out.length?`<p class="lc-note"><b>Out:</b> ${out.map(t=>esc(NFLN[t.team]||t.team)).join(', ')}</p>`:''}
     <p class="lc-note">Better seeds host, the bracket reseeds after each round, and the Super Bowl is at a neutral site. The #1 seeds skip the wild card round, so they count as reaching the divisional round. ${esc(d.note)}</p>`; }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-odv],[data-odc]'); if(!t) return; if(t.dataset.odv) S.odV=t.dataset.odv; else S.odC=t.dataset.odc; renderOdds(); });
+/* Dec 27 2026: NFL what-if simulator. Loads whatif.js the first time it opens, like Player props. */
+let WF_JS=null;
+function wfLoad(){
+  if(window.__GC_WF) return Promise.resolve();
+  if(!WF_JS) WF_JS=new Promise((res,rej)=>{
+    window.__GC=Object.assign(window.__GC||{},{S,store,esc,getJSON,API,NFLN,nflLogo});
+    const s=document.createElement('script'); s.src='whatif.js?v='+encodeURIComponent(BUILD);
+    s.onload=()=>window.__GC_WF?res():rej(new Error('whatif.js loaded without the page'));
+    s.onerror=()=>rej(new Error('whatif.js could not load')); document.head.appendChild(s);
+  }).catch(e=>{ WF_JS=null; throw e; });
+  return WF_JS;
+}
+function whatIfHTML(){
+  if(window.__GC_WF){ setTimeout(()=>window.__GC_WF.load(),0); return window.__GC_WF.html(); }
+  wfLoad().then(()=>{ if(S.league==='odds'&&S.odV==='what') renderOdds(); }).catch(()=>{ const b=$('wfBox'); if(b) b.innerHTML='<p class="muted">The simulator couldn’t load. Check the signal and tap ↻.</p>'; });
+  return '<div id="wfBox"><p class="muted">Loading the simulator…</p></div>';
+}
 function renderOdds(){
   const box=$('hist'), X=S.sim; S.odLg=S.odLg||'nfl';
   if(!X){ box.innerHTML='<div class="panel"><p class="muted" style="margin:0">Season odds appear after the nightly "Season Sim & Ratings" run.</p></div>'; return; }
   const lgs=['nfl','nba','cbb'].filter(k=>X[k]); if(!lgs.includes(S.odLg)) S.odLg=lgs[0];
   const chips=`<div class="hchips" style="margin-bottom:8px">${lgs.map(k=>`<button class="fchip" type="button" data-odlg="${k}" aria-pressed="${k===S.odLg}">${XLG[k]}</button>`).join('')}</div>`;
   let body='';
-  if(S.odLg==='nfl'&&X.nfl.teams[0].title!=null&&S.odV!=='div') body=odSeg()+nflPathHTML(X.nfl,X);
+  if(S.odLg==='nfl'&&X.nfl.teams[0].title!=null&&S.odV==='what') body=odSeg()+whatIfHTML();
+  else if(S.odLg==='nfl'&&X.nfl.teams[0].title!=null&&S.odV!=='div') body=odSeg()+nflPathHTML(X.nfl,X);
   else if(S.odLg==='nfl'){ const d=X.nfl; const divs=[...new Set(d.teams.map(t=>t.div))].sort();
     body=(d.teams[0].title!=null?odSeg():'')+`<p class="sub">${d.season} · ${d.gamesLeft} games left · ${(d.runs||X.runs).toLocaleString()} simulations</p>`+divs.map(v=>`<h4 class="od-h">${esc(v)}</h4><table class="od-tbl"><thead><tr><th>Team</th><th>W now</th><th>Proj W</th><th>Division</th><th>Playoffs</th><th>#1 seed</th></tr></thead><tbody>${d.teams.filter(t=>t.div===v).sort((a,b)=>b.wins-a.wins).map(t=>`<tr><td><b>${esc(t.team)}</b></td><td>${t.w}</td><td>${t.wins}</td><td>${odP(t.divWin)}</td><td>${odP(t.playoff)}</td><td>${odP(t.seed1)}</td></tr>`).join('')}</tbody></table>`).join('')+`<p class="lc-note">${esc(d.note)}</p>`; }
   else if(S.odLg==='nba'){ const d=X.nba;
@@ -2774,7 +2792,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator
 const ST_FILES=[
   ['Model picks (all sports)','data/picks.json',30],['Graded results / history','data/history.json',30],
   ['Live lines tracker','data/lines.json',1.5],['Early lines','data/early/board.json',1.5],['NFL early projections','data/early/nfl.json',30,'nfl'],['Injury tracker','data/injuries.json',1.5],
-  ['Season odds','data/season_sim.json',26],['NCAA bracket odds','data/cbb_bracket.json',26],['CFP bracket odds','data/cfp_bracket.json',26,'cfb'],['NFL, NBA, MLB brackets','data/brackets.json',26],
+  ['Season odds','data/season_sim.json',26],['NFL what-if data','data/nfl_whatif.json',26,'nfl'],['NCAA bracket odds','data/cbb_bracket.json',26],['CFP bracket odds','data/cfp_bracket.json',26,'cfb'],['NFL, NBA, MLB brackets','data/brackets.json',26],
   ['Rating history','data/ratings_hist.json',26],
   ['NFL power ratings','data/nfl_ranks.json',8*24,'nfl'],['College FB ratings','data/cfb_ranks.json',8*24,'cfb'],
   ['NBA ratings','data/nba_ranks.json',30,'nba'],['College BB ratings','data/cbb_ranks.json',30,'cbb'],
@@ -3977,10 +3995,15 @@ function watchHTML(){
   return `<div class="panel"><h3 style="margin:0 0 4px">🧪 Being tested (no stars)</h3>
     <p class="sub" style="margin:0 0 8px">Ideas that looked good on past games and now have to do it live. Each needs ${esc(W.bar)} against the 52.4% break-even.</p>
     <div class="mk-list">${W.tests.map(t=>`<div class="mk-row"><div><b>${esc(t.name)}</b></div>
-      <div>Since ${esc(W.start.slice(5))}: ${r(t.now)}${t.passed?' ✅ passed':''}${t.next&&t.next.length?` · up next: <b>${t.next.map(esc).join(', ')}</b>`:''}</div>
+      <div>Since ${esc((t.start||W.start).slice(5))}: ${r(t.now)}${t.passed?' ✅ passed':''}${t.next&&t.next.length?` · up next: <b>${t.next.map(esc).join(', ')}</b>`:''}</div>
       ${t.past?`<div class="muted">Past: ${r(t.past)} · ${esc(t.past_note)}</div>`:''}${t.check&&t.check.w+t.check.l?`<div class="muted">Check: ${r(t.check)} · ${esc(t.check_note)}</div>`:''}${t.note?`<div class="muted">${esc(t.note)}</div>`:''}</div>`).join('')}</div>
-    ${modelsHTML(W.models)}
+    ${totalsHTML(W.totals)}${modelsHTML(W.models)}
     <p class="lc-note">Statistical output, not betting advice.</p></div>`;
+}
+function totalsHTML(T){   // Dec 27 2026: closing-line value on game totals (scripts/totals_watch.py)
+  if(!T||!T.length) return ''; const cl=x=>x.clv==null?'—':`${x.clv>0?'+':''}${x.clv.toFixed(2)}`, tr=(t,x,n)=>`<tr><td>${esc(n)}</td><td>${x.n?`${x.toward}–${x.away}`:'—'}</td><td>${cl(x)}</td><td>${x.w+x.l?`${x.w}–${x.l} (${x.pct}%)`:'—'}</td></tr>`;
+  return `<h3 style="margin:14px 0 4px">↕️ Over/unders: does the line move the model’s way?</h3><div class="tbl"><table class="btable"><thead><tr><th>Totals</th><th>With–vs</th><th>Avg</th><th>O/U</th></tr></thead><tbody>${T.map(t=>tr(t,t.all,HLG[t.lg]||t.lg)+(t.big.w+t.big.l?tr(t,t.big,`${t.gap}+ off`):'')).join('')}</tbody></table></div>
+    <p class="lc-note">With–vs = games where the total then moved toward or away from the model, and Avg is how far. O/U is the model’s side at the number when the pick was saved; break-even is 52.4%. Every game counts, including ones with no lean shown. NHL closing totals start Dec 27.</p>`;
 }
 function modelsHTML(M){   // Dec 23 2026: upgraded models running beside the live ones
   if(!M||!M.length) return '';

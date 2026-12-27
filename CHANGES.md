@@ -1,3 +1,12 @@
+# NFL what-if simulator + totals tracking (Dec 27, 2026)
+
+- **Season odds > NFL > What if** (whatif.js, loaded when it first opens): tap winners for the games left and see how playoff, division, #1 seed and title odds move. 20,000 seasons run in a background worker on the device. Picks are kept on that device. Finals since the nightly run are read from ESPN and locked in. "Favorites win" fills the week that's open. Regular season only.
+- Its data is data/nfl_whatif.json, written nightly by season_sim.py. `core()` in whatif.js is a copy of scripts/nfl_tiebreak.py: **change one, change both.** Checked: same seeds and champion as the real 2020-25 seasons, within 0.8 points of the nightly odds.
+- **Totals CLV** (scripts/totals_watch.py, part of the Watch List job): for each league, did the total move toward the model's side after the pick was saved, and the over/under record at that number. Best bets > Being tested. NHL closing totals are kept in data/early/log.csv from Dec 27 on. Soccer is not covered: no closing totals are kept.
+- **NHL over/unders** are in model_eval.json and on the History scorecard (81-62 at the start).
+- **NFL wind unders** joined the watch list: 10+ mph in the last forecast before kickoff, bet under at that total. Counts games from Dec 28. nfl_totals.csv has a new last column, under_odds. The past record (354-261 since 2016) is at closing totals on recorded wind, so the live test decides.
+- No model, pick or star changed. BUILD 2026-12-27-wf1.
+
 # NFL playoff path (Dec 27, 2026)
 
 - **Season odds > NFL** opens on Playoff path: each team's odds to make the playoffs, reach the divisional round, conference final and Super Bowl, and win it. All / AFC / NFC, plus the old tables under By division. The team page has the new odds too.

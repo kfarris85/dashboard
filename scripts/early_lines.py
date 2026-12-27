@@ -112,7 +112,7 @@ def nhl_games(now, get):
             o = ((c.get('odds') or [{}])[0] or {}).get('moneyline') or {}; st = (e.get('status') or {}).get('type') or {}
             ab = lambda w: (s[w].get('team') or {}).get('abbreviation') or ''
             out[str(e['id'])] = dict(home=ab('home'), away=ab('away'), date=e['date'], nt=int(bool(c.get('neutralSite'))), state=st.get('state'), done=bool(st.get('completed')),
-                                     score=(num(s['home'].get('score')), num(s['away'].get('score'))), now=novig(o, 'close'), open=novig(o, 'open'))
+                                     score=(num(s['home'].get('score')), num(s['away'].get('score'))), now=novig(o, 'close'), open=novig(o, 'open'), total=num(((c.get('odds') or [{}])[0] or {}).get('overUnder')))
     return out
 
 
@@ -168,7 +168,7 @@ def run(repo, now, get, nhl=True):
     for lg, gid, g in items:
         k = lg + '|' + gid; start = when(g['date']); r = log.get(k)
         if lg == 'nhl':
-            line, tot, opn, m = g['now'], None, g['open'], nhl_win(g, R, H); p = None if m is None else dict(m=m, t=None, src='ratings', note='')
+            line, tot, opn, m = g['now'], g.get('total'), g['open'], nhl_win(g, R, H); p = None if m is None else dict(m=m, t=None, src='ratings', note='')
             fin = g['score'] if g['done'] and None not in g['score'] else None
         else:
             s = [x for x in g.get('s') or [] if x[0] < start]; line = next((x[1] for x in reversed(s) if x[1] is not None), None); tot = next((x[2] for x in reversed(s) if x[2] is not None), None)
@@ -194,6 +194,7 @@ def run(repo, now, get, nhl=True):
             if line is not None and lg != 'nhl':
                 r['close'] = line; r['close_total'] = '' if tot is None else tot
             elif lg == 'nhl' and not r['close'] and k in prev:
+                r['close_total'] = '' if prev[k].get('total') is None else prev[k]['total']     # Dec 27 2026: closing totals for totals_watch.py
                 r['close'] = prev[k]['line']                       # ESPN drops the pregame price after puck drop: keep the last one shown
             if fin and r['close'] != '':
                 c, f, home = num(r['close']), num(r['first_line']), r['side'] == r['home']; mv = (c - f if home else f - c) * (1 if lg == 'nhl' else -1)

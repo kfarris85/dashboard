@@ -168,7 +168,7 @@ for f in sorted(glob.glob(os.path.join(DATA, 'nhl', 'results', '*.csv'))):
         if r.get('Result') in ('✓', '✗') and r.get('Vegas %') and r.get('Win %'):
             rows.append(dict(lg='NHL', date=r['Date'], pm=float(r['Win %']) / 100, pv=float(r['Vegas %']) / 100,
                              y=1 if r['Result'] == '✓' else 0, best=bool((r.get('Best Pick') or '').strip()),
-                             ats=None, clv=None, beat=None))   # puck-line ATS is a different bet (usually the other team)
+                             ats=None, clv=None, beat=None, ou=r.get('O/U Result')))   # over/under since Dec 27 2026; puck-line ATS is a different bet (usually the other team)
 for lg_, d_ in (('EPL', 'epl'), ('MLS', 'mls')):   # Dec 16 2026: soccer picks = the more likely winner; a draw grades ✗
     for f in sorted(glob.glob(os.path.join(DATA, 'soccer', d_, 'results', '*.csv'))):
         for r in csv.DictReader(open(f, encoding='utf-8')):
@@ -251,7 +251,7 @@ for lg in LGS:
                              sum(x['beat'] not in ('✓', '✗') for x in c), [float(x['clv']) for x in c])
     t = [x for x in X if x.get('ou') in ('✓', '✗')]   # total leans from the pace model (CBB, testing since Dec 12)
     if t:
-        e['totals'] = dict(ats_stats(sum(x['ou'] == '✓' for x in t), sum(x['ou'] == '✗' for x in t)), since=TOT_START)
+        e['totals'] = dict(ats_stats(sum(x['ou'] == '✓' for x in t), sum(x['ou'] == '✗' for x in t)), since=TOT_START if lg != 'NHL' else min(x['date'] for x in t))
     e['zones'] = {'favorite_80': zone_roi([x for x in X if x['pm'] >= 0.8 and x['pv'] >= x['pm'] - 0.10]),
                   'dog_40_50': zone_roi([x for x in X if 0.40 <= x['pv'] < 0.50]),
                   'disagrees': zone_roi([x for x in X if x['pv'] < 0.50])}

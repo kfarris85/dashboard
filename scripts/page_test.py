@@ -247,6 +247,17 @@ with sync_playwright() as p:
                 check(not errs, f"Brackets {w.upper()} view opens without errors" + (f": {errs[0]}" if errs else ""))
         if view == "odds":   # Dec 27 2026: NFL playoff path
             check(pg.locator(".ppath tbody tr").count() >= 1, "Season odds shows the NFL playoff path")
+            if pg.locator("[data-odv=what]").count():     # Dec 27 2026: the what-if simulator runs in the browser
+                errs.clear(); pg.locator("[data-odv=what]").click()
+                try:
+                    pg.wait_for_selector(".wf-t tbody tr, #wfBox > p.muted:only-child", timeout=15000)
+                    left = pg.locator("[data-wfp]").count()
+                    if left:
+                        pg.locator("[data-wfp]").first.click(); pg.wait_for_selector(".wf-b[aria-pressed=true]", timeout=5000)
+                        pg.wait_for_function("!document.querySelector('.wf-top').innerText.includes('Updating')", timeout=20000); pg.locator("[data-wfa=clear]").click()
+                    check(not errs, "What-if simulator runs" + (f": {errs[0]}" if errs else ""))
+                except Exception as e:
+                    check(False, f"What-if simulator runs: {str(e)[:120]}")
         if view == "ranks":   # Dec 27 2026
             check(pg.locator(".pr .btable tbody tr").count() == 32, "Power ratings lists all 32 NFL teams")
         if view == "props":   # Dec 27 2026: replaces Fantasy; loads props.js and the Streak Board export

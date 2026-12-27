@@ -25,7 +25,7 @@ XY = dict(ARI=(33.53, -112.26), ATL=(33.76, -84.4), BAL=(39.28, -76.62), BUF=(42
           DAL=(32.75, -97.09), DEN=(39.74, -105.02), DET=(42.34, -83.05), GB=(44.5, -88.06), HOU=(29.68, -95.41), IND=(39.76, -86.16), JAX=(30.32, -81.64), KC=(39.05, -94.48),
           LA=(33.95, -118.34), LAC=(33.95, -118.34), LV=(36.09, -115.18), MIA=(25.96, -80.24), MIN=(44.97, -93.26), NE=(42.09, -71.26), NO=(29.95, -90.08), NYG=(40.81, -74.07),
           NYJ=(40.81, -74.07), PHI=(39.9, -75.17), PIT=(40.45, -80.02), SEA=(47.6, -122.33), SF=(37.4, -121.97), TB=(27.98, -82.5), TEN=(36.17, -86.77), WAS=(38.91, -76.86))
-COLS = ['id', 'date', 'away', 'home', 'logged', 'updated', 'new_first', 'line_first', 'new', 'old', 'line', 'wind', 'away_qb', 'home_qb', 'result', 'new_miss', 'old_miss', 'line_miss']
+COLS = ['id', 'date', 'away', 'home', 'logged', 'updated', 'new_first', 'line_first', 'new', 'old', 'line', 'wind', 'away_qb', 'home_qb', 'result', 'new_miss', 'old_miss', 'line_miss', 'under_odds']
 nm = lambda s: re.sub(r'[^a-z]', '', re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?', '', str(s).lower()))
 
 
@@ -203,7 +203,7 @@ def predict(repo, g, t, q, sn, now, p):
         if f.gp[i] < 1:
             continue
         out.append(dict(id=r.game_id, date=r.gameday, time=str(r.gametime), away=r.away_team, home=r.home_team, new=round(float(new[i]), 1), old=old[i], line=r.total_line,
-                        wind='' if np.isnan(f.wind[i]) else round(float(f.wind[i])), away_qb=r.away_qb_name, home_qb=r.home_qb_name))
+                        wind='' if np.isnan(f.wind[i]) else round(float(f.wind[i])), away_qb=r.away_qb_name, home_qb=r.home_qb_name, under_odds='' if pd.isna(r.get('under_odds')) else f"{r.under_odds:g}"))
     return out
 
 

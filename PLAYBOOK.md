@@ -287,6 +287,12 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 
 scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.
 
+## Game totals (Dec 27 2026)
+
+- Grade totals on CLV as well as record: scripts/totals_watch.py, on Best bets > Being tested. First read, college hoops 6+ points off: the total moved toward the model 14 times and away 29. Don't trust big hoops totals gaps.
+- Scoring spread: MLB totals need a negative binomial (variance about 2.2x the average). NHL is 0.85, so Poisson is fine.
+- Wind unders are a paper test, not a rule. Its count starts Dec 28 and uses the forecast, not the recorded wind.
+
 ## Early lines (Dec 26 2026)
 
 - data/early/log.csv keeps the first price of every game. Never edit it, and never re-price a logged game: that is what makes it a fair test.
