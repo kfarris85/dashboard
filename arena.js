@@ -64,7 +64,8 @@ async function loadArena(force){
     S.ar.timer=setTimeout(()=>{ if(S.league==='arena'&&!document.hidden) loadArena(); }, y&&y.g.state==='in'||anyLive?12000:60000); }
 }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.league==='arena'&&Date.now()-S.ar.t>12000) loadArena(true); });
-const arWPs=d=>(d.winprobability||[]).map(w=>{ let h=+w.homeWinPercentage; if(h<=1) h*=100; return {id:String(w.playId),h}; }).filter(w=>!isNaN(w.h));
+const arWPs=d=>(d.winprobability||[]).map(w=>{ let h=+w.homeWinPercentage; if(h<=1) h*=100; return {id:String(w.playId),h}; }).filter(w=>!isNaN(w.h)).map((w,i,L)=>{ const a=L[i-1], b=L[i+1];   // Dec 27 2026: ESPN's one-play glitches (96, 68, 96) are not swings
+  return a&&b&&Math.abs(w.h-a.h)>12&&Math.abs(w.h-b.h)>12&&Math.abs(a.h-b.h)<6?{id:w.id,h:(a.h+b.h)/2}:w; });
 function arParse(d,lg){
   const k=AR_KIND[lg], base={t:Date.now(),k,wp:arWPs(d),leaders:arLeadersOf(d),sp:arSPOf(d),box:((d.boxscore&&d.boxscore.teams)||[]).map(t=>({tid:String((t.team&&t.team.id)||''),s:Object.fromEntries((t.statistics||[]).map(z=>[z.name,z.displayValue]))}))};
   const tm=p=>p.team&&p.team.id!=null?String(p.team.id):null, q=p=>p.period&&p.period.number, clk=p=>(p.clock&&p.clock.displayValue)||'';

@@ -2,7 +2,8 @@
 
 - The owner switched to mockup 2. With two or more football games live, Home opens on `ofHero`: a lane per game (drive, ball, clock, down and distance, score, win %, pick) on one set of yard lines, ESPN's win-chance wave under each, then the biggest recent swings. A tap opens the Arena. Up to 8 lanes (followed teams, then the best games), in a fixed order; the rest are cards under Today.
 - With fewer than two football games live, the single top game from the entry below leads, so nothing there was removed.
-- Data: each lane's ESPN summary about every 90 s, one request at a time; the scoreboard moves the ball, score and newest win % every 12 s. BUILD 2026-12-27-of1.
+- Data: each lane's ESPN summary about every 90 s, one request at a time; the scoreboard moves the ball, score and newest win % every 12 s.
+- `arWPs` smooths ESPN's one-play win-chance glitches, so they no longer show as swings. BUILD 2026-12-27-of2.
 
 # Home: Center stage + momentum (Dec 27, 2026)
 
