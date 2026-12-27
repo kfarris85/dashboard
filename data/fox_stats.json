@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:44:55+00:00",
+ "updated": "2026-12-27T20:45:07+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1675,34 +1675,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "29.0",
-     "19.7"
+     "TOTAL YARDS",
+     "171",
+     "125"
+    ],
+    [
+     "TOTAL PLAYS",
+     "50",
+     "37"
+    ],
+    [
+     "YARDS PER PLAY",
+     "3.4",
+     "3.4"
     ],
     [
      "PASS YARDS",
-     "262.5",
-     "201.1"
+     "95",
+     "83"
     ],
     [
-     "RUSH YARDS",
-     "118.8",
-     "102.4"
+     "YARDS PER PASS",
+     "4.0",
+     "4.9"
     ],
     [
-     "OPP PTS/G",
-     "26.6",
-     "18.3"
+     "RUSHING YARDS",
+     "76",
+     "42"
     ],
     [
-     "OPP PASS YARDS",
-     "238.5",
-     "214.4"
+     "RUSH AVG",
+     "3.3",
+     "2.2"
     ],
     [
-     "OPP RUSH YARDS",
-     "123.4",
-     "83.6"
+     "TURNOVERS",
+     "1",
+     "2"
     ]
    ]
   },
@@ -1719,34 +1729,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "18.0",
-     "14.9"
+     "TOTAL YARDS",
+     "246",
+     "166"
+    ],
+    [
+     "TOTAL PLAYS",
+     "48",
+     "33"
+    ],
+    [
+     "YARDS PER PLAY",
+     "5.1",
+     "5.0"
     ],
     [
      "PASS YARDS",
-     "179.8",
-     "165.5"
+     "176",
+     "94"
     ],
     [
-     "RUSH YARDS",
-     "114.9",
-     "101.7"
+     "YARDS PER PASS",
+     "7.3",
+     "5.5"
     ],
     [
-     "OPP PTS/G",
-     "26.4",
-     "26.5"
+     "RUSHING YARDS",
+     "70",
+     "72"
     ],
     [
-     "OPP PASS YARDS",
-     "233.2",
-     "217.9"
+     "RUSH AVG",
+     "3.2",
+     "5.1"
     ],
     [
-     "OPP RUSH YARDS",
-     "118.5",
-     "117.8"
+     "TURNOVERS",
+     "0",
+     "1"
     ]
    ]
   },
@@ -1763,34 +1783,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "19.1",
-     "22.1"
+     "TOTAL YARDS",
+     "144",
+     "242"
+    ],
+    [
+     "TOTAL PLAYS",
+     "38",
+     "47"
+    ],
+    [
+     "YARDS PER PLAY",
+     "3.8",
+     "5.1"
     ],
     [
      "PASS YARDS",
-     "217.0",
-     "214.5"
+     "93",
+     "150"
     ],
     [
-     "RUSH YARDS",
-     "106.8",
-     "123.0"
+     "YARDS PER PASS",
+     "4.9",
+     "6.8"
     ],
     [
-     "OPP PTS/G",
-     "20.0",
-     "26.1"
+     "RUSHING YARDS",
+     "51",
+     "92"
     ],
     [
-     "OPP PASS YARDS",
-     "201.7",
-     "228.9"
+     "RUSH AVG",
+     "3.6",
+     "4.2"
     ],
     [
-     "OPP RUSH YARDS",
-     "113.6",
-     "102.2"
+     "TURNOVERS",
+     "0",
+     "1"
     ]
    ]
   },
@@ -1807,34 +1837,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "22.6",
-     "18.7"
+     "TOTAL YARDS",
+     "292",
+     "144"
+    ],
+    [
+     "TOTAL PLAYS",
+     "47",
+     "30"
+    ],
+    [
+     "YARDS PER PLAY",
+     "6.2",
+     "4.8"
     ],
     [
      "PASS YARDS",
-     "168.5",
-     "206.0"
+     "183",
+     "119"
     ],
     [
-     "RUSH YARDS",
-     "147.6",
-     "121.1"
+     "YARDS PER PASS",
+     "7.6",
+     "6.0"
     ],
     [
-     "OPP PTS/G",
-     "22.9",
-     "25.3"
+     "RUSHING YARDS",
+     "109",
+     "25"
     ],
     [
-     "OPP PASS YARDS",
-     "228.6",
-     "231.7"
+     "RUSH AVG",
+     "4.7",
+     "2.8"
     ],
     [
-     "OPP RUSH YARDS",
-     "93.9",
-     "117.4"
+     "TURNOVERS",
+     "0",
+     "0"
     ]
    ]
   },
@@ -1851,34 +1891,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "22.4",
-     "21.5"
+     "TOTAL YARDS",
+     "70",
+     "394"
+    ],
+    [
+     "TOTAL PLAYS",
+     "30",
+     "65"
+    ],
+    [
+     "YARDS PER PLAY",
+     "2.3",
+     "6.1"
     ],
     [
      "PASS YARDS",
-     "220.7",
-     "212.4"
+     "26",
+     "244"
     ],
     [
-     "RUSH YARDS",
-     "114.4",
-     "110.9"
+     "YARDS PER PASS",
+     "1.9",
+     "8.4"
     ],
     [
-     "OPP PTS/G",
-     "21.9",
-     "23.4"
+     "RUSHING YARDS",
+     "44",
+     "150"
     ],
     [
-     "OPP PASS YARDS",
-     "223.9",
-     "202.6"
+     "RUSH AVG",
+     "3.4",
+     "4.3"
     ],
     [
-     "OPP RUSH YARDS",
-     "112.1",
-     "123.1"
+     "TURNOVERS",
+     "1",
+     "1"
     ]
    ]
   },
@@ -1895,34 +1945,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "18.6",
-     "22.2"
+     "TOTAL YARDS",
+     "222",
+     "287"
+    ],
+    [
+     "TOTAL PLAYS",
+     "43",
+     "48"
+    ],
+    [
+     "YARDS PER PLAY",
+     "5.2",
+     "6.0"
     ],
     [
      "PASS YARDS",
-     "206.4",
-     "218.4"
+     "115",
+     "202"
     ],
     [
-     "RUSH YARDS",
-     "102.4",
-     "102.5"
+     "YARDS PER PASS",
+     "5.2",
+     "8.4"
     ],
     [
-     "OPP PTS/G",
-     "30.2",
-     "27.2"
+     "RUSHING YARDS",
+     "107",
+     "85"
     ],
     [
-     "OPP PASS YARDS",
-     "219.4",
-     "224.9"
+     "RUSH AVG",
+     "5.4",
+     "4.0"
     ],
     [
-     "OPP RUSH YARDS",
-     "125.1",
-     "133.9"
+     "TURNOVERS",
+     "3",
+     "0"
     ]
    ]
   },
