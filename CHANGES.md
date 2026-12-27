@@ -1,3 +1,10 @@
+# Home: the board covers every sport (Dec 27, 2026)
+
+- One field became the game board (`bdData`, `bdHTML`, `ofLane`): tabs for Live, Today and each sport with games. Each lane has its own field, court, rink or pitch. Football shows the drive and ball; basketball, hockey and soccer the latest shots (`shots` in arena.js); baseball the bases. ESPN's win-chance wave where it has one.
+- Live opens first; the choice lasts until the page is closed. Up to 12 live lanes, the rest as small cards. A sport with nothing live shows its next six games as lanes. Up next and Final are cards under the lanes, so the old Today section (and its + Multiview buttons, weather and value flags) lives here now.
+- The single top game leads only when fewer than two games are live. Tap-to-pin is gone: a tap opens the Arena.
+- My teams: the odds labels no longer overlap on phones. BUILD 2026-12-27-bd1.
+
 # Home: One field with momentum graphs (Dec 27, 2026)
 
 - The owner switched to mockup 2. With two or more football games live, Home opens on `ofHero`: a lane per game (drive, ball, clock, down and distance, score, win %, pick) on one set of yard lines, ESPN's win-chance wave under each, then the biggest recent swings. A tap opens the Arena. Up to 8 lanes (followed teams, then the best games), in a fixed order; the rest are cards under Today.

@@ -877,5 +877,15 @@ function swings(x,sm,v,from){
     if(!t){ t=String(m.txt||'').replace(/^\([^)]*\)\s*/,''); if(t.length>44) t=t.slice(0,42).replace(/\s\S*$/,'')+'…'; }
     const per=m.q?(sm.k==='bs'?m.clk:`${arPerShort(x.lg,m.q)} ${m.clk||''}`).trim():''; return {i:o.i,txt:t+(per?`, ${per}`:''),ab:T.abbr||'',d:Math.round(Math.abs(o.dd))}; });
 }
-window.__GC_AR={renderArena,loadArena,arParse,homeSurf,lastText,swings};
+/* the latest shots for Home's lanes, in % of the court, rink or pitch; the away team goes right in every sport. k: g = scored, o = on target, m = missed */
+function shots(x,sm){
+  if(!sm) return []; const g=x.g, aid=String(g.away.id); let L=[];
+  if(sm.k==='bb') L=sm.plays.filter(p=>p.shot&&p.x!=null&&!arFT(p)&&p.team).slice(-10).map(p=>{ const aw=p.team===aid; return {x:aw?100-p.y/.94:p.y/.94,y:aw?100-p.x*2:p.x*2,h:!aw,k:p.made?'g':'m'}; });
+  else if(sm.k==='hk'||sm.k==='sc'){ const isH=tn=>teamIs(tn,g.home)||(!!tn&&nrm(g.home.full)===nrm(tn));
+    const A=sm.k==='hk'?sm.plays.filter(p=>p.x!=null&&/^(shot|goal|missed)/i.test(p.ty)).map(p=>{ const {away,X,Y}=arHKNorm(p,aid); return {x:(X+100)/2,y:(42.5-Y)/.85,h:!away,k:/^goal/i.test(p.ty)?'g':/^shot/i.test(p.ty)?'o':'m'}; })
+      :sm.ev.slice().sort((a,b)=>a.seq-b.seq).filter(e=>e.x!=null&&e.y!=null&&/goal|shot/i.test(e.ty)&&!/disallow|cancel/i.test(e.ty)).map(e=>{ const h=isH(e.tn); return {x:h?100-e.x:+e.x,y:h?100-e.y:+e.y,h,k:/goal/i.test(e.ty)?'g':/on target/i.test(e.ty)?'o':'m'}; });
+    L=A.filter((s,i)=>s.k==='g'||i>=A.length-6); }   // every goal, plus the last six tries
+  if(L.length) L[L.length-1].l=true; return L.map(s=>Object.assign(s,{x:Math.max(1.5,Math.min(98.5,s.x)),y:Math.max(8,Math.min(92,s.y))}));
+}
+window.__GC_AR={renderArena,loadArena,arParse,homeSurf,lastText,swings,shots};
 })();

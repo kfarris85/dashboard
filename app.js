@@ -4631,12 +4631,11 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{ const h=e.target.closest('[data-mvhopen]'); if(!h||e.target.closest('.mvx')) return; const k=h.dataset.mvhopen; if(S.mvOpen.has(k)) S.mvOpen.delete(k); else S.mvOpen.add(k); if(S.league==='home') renderHome(); });
 document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.closest('[data-mvhopen]'); if(h&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); h.click(); } });
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
-/* Dec 27 2026 (the owner picked mockup 1, "Center stage + momentum"): one game leads Home on its Arena field with ESPN's
-   win-chance wave under it; the other live games show the ball and their own wave, and a tap puts one on top.
-   Which game leads (hhPick): 1 a game you tapped, until it ends; 2 one of your teams live, unless it's a blowout;
-   3 the best live game: closest score, counting more the later it is; 4 nothing live: your team's next game today, or the
-   next to start; 5 all done: today's closest finish. A new leader has to be clearly better, so it doesn't jump around. */
-S.hh=S.hh||{pin:store.get('hhpin')||'',cur:'',at:0,why:'',try:{},busy:false};
+/* Dec 27 2026: the top game ("Center stage + momentum", mockup 1). It leads Home when fewer than two games are live anywhere; with two or
+   more, the board's lanes take over. Which game (hhPick): 1 the live game, one of your teams first unless it's a blowout, then the
+   closest score, counting more the later it is; 2 nothing live: your team's next game today, or the next to start; 3 all done:
+   today's closest finish. */
+S.hh=S.hh||{cur:'',at:0,try:{},busy:false};
 const hhKey=x=>x.lg+'|'+x.g.id;
 const HH_U={fb:7,bb:6,hk:1,sc:1,bs:1.5}, HH_W={nfl:1.4,cfb:1.2,nba:1.1,mlb:1.1,cbb:1,nhl:1,epl:.8,mls:.7,cbase:.7};
 function gameElapsed(g,lg){   // share of the game played, 0 to 1 (the Arena uses it too)
@@ -4652,8 +4651,7 @@ const hhGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score
 const hhRk=x=>[x.g.away,x.g.home].some(t=>t.rank&&t.rank<=25)?1.15:1;
 const hhScore=x=>Math.exp(-hhGap(x)*(.35+.5*gameElapsed(x.g,x.lg)))*(.55+.45*gameElapsed(x.g,x.lg))*HH_W[x.lg]*hhRk(x);
 function hhPick(xs){
-  const H=S.hh, today=ymd(new Date()), now=Date.now(), by=k=>xs.find(x=>hhKey(x)===k);
-  if(H.pin){ const x=by(H.pin); if(x&&x.g.state!=='post') return {x,why:'You put this on top',pin:true}; if(x||S.home.t){ H.pin=''; store.set('hhpin',''); } }
+  const H=S.hh, today=ymd(new Date()), now=Date.now();
   const live=xs.filter(x=>x.g.state==='in');
   if(live.length){
     const tier=x=>nxFav(x.lg,x.g)&&hhGap(x)<2.5?1:0, L=live.slice().sort((a,b)=>tier(b)-tier(a)||hhScore(b)-hhScore(a)), best=L[0], cur=live.find(x=>hhKey(x)===H.cur);
@@ -4690,7 +4688,7 @@ function hhWave(x,v,marks){   // home team above the middle line, away below
 }
 const hhTop=(v,g)=>{ const h=v[v.length-1], T=h>=50?g.home:g.away; return {T,p:Math.max(1,Math.min(99,Math.round(h>=50?h:100-h)))}; };
 function hhHero(P){
-  const {x,why,pin}=P, {lg,g,p}=x, k=hhKey(x), A=g.away, H=g.home, si=g.state==='in'?(g.situation||{}):{}, pre=g.state==='pre', AR=window.__GC_AR, sm=S.ar.sum[k], c=hhCol(g), w=hxWin(g), ml=NOODDS?null:nxML(g,p);
+  const {x,why}=P, {lg,g,p}=x, k=hhKey(x), A=g.away, H=g.home, si=g.state==='in'?(g.situation||{}):{}, pre=g.state==='pre', AR=window.__GC_AR, sm=S.ar.sum[k], c=hhCol(g), w=hxWin(g), ml=NOODDS?null:nxML(g,p);
   if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
   const sub=(t,sd)=>{ if(g.state==='in'&&AR_KIND[lg]==='fb'&&si.possession&&String(si.possession)===String(t.id)) return 'Has the ball';
     if(ml&&ml.sd===sd) return pre?`Your pick, ${Math.round(ml.m)}%`:g.state==='in'?`Your pick, ${!w?'tied':w===sd?'ahead':'behind'}`:`Your pick ${w===sd?'✓':'✗'}`; return esc(t.record||''); };
@@ -4701,64 +4699,80 @@ function hhHero(P){
   const lp=(si.lastPlay&&si.lastPlay.text)||(AR&&g.state==='in'?AR.lastText(x,sm):''), head=si.downDistanceText||(g.state==='in'&&AR_KIND[lg]==='bs'&&si.outs!=null?`${si.balls}-${si.strikes}, ${si.outs} out${si.outs===1?'':'s'}`:'')||(pre?(p&&p.line&&!NOODDS?`${p.line}${p.total?`, total ${p.total}`:''}`:`${A.short||A.abbr} at ${H.short||H.abbr}`):g.state==='post'?(w?`${g[w].short||g[w].abbr} won by ${Math.abs((+A.score||0)-(+H.score||0))}`:'Ended in a tie'):/half/i.test(g.detail||'')?'Halftime':liveClock(g));
   const v=hhWp(x), marks=AR&&v.length>1?AR.swings(x,sm,v):[], T=v.length>1?hhTop(v,g):null;
   const pc=v.length?{a:Math.round(100-v[v.length-1]),h:Math.round(v[v.length-1])}:null;
-  return `<section class="hh s-${g.state}" style="--tca:${c.a};--tch:${c.h}" aria-label="Top game"><div class="hh-k"><b>${why}</b>${pin?'<button type="button" data-hhauto="1">Back to auto</button>':''}${st}</div>
+  return `<section class="hh s-${g.state}" style="--tca:${c.a};--tch:${c.h}" aria-label="Top game"><div class="hh-k"><b>${why}</b>${st}</div>
     <div class="hh-h">${team(A,'away')}${mid}${team(H,'home')}</div>
     <div class="hh-f ar-fc ${AR_KIND[lg]}">${surf}</div>
     <div class="hh-b"><div class="hh-d"><div><b>${esc(head)}</b>${lp?`<p>${esc(lp.replace(/^\([^)]*\)\s*/,''))}</p>`:''}</div><button class="hh-go" type="button" ${pre?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`}>${pre?'See the matchup':'Open in Arena'}</button></div>
     ${T?`${hhWave(x,v,marks)}<div class="hh-p"><span>${esc(A.short||A.abbr||'')} ${pc.a}%</span><em>ESPN chance to win</em><span>${esc(H.short||H.abbr||'')} ${pc.h}%</span></div>${marks.length?`<ol class="hh-x">${marks.map(m=>`<li><span>${esc(m.txt)}</span> <b>${esc(m.ab)} +${m.d}%</b></li>`).join('')}</ol>`:''}`:''}</div></section>`;
 }
-function hhCard(x,go){   // a live game under the leader: a tap puts it on top, or opens the Arena when One field leads (go)
-  const {lg,g}=x, w=hxWin(g), c=hhCol(g), si=g.situation||{}, b=hhBall(x), v=hhWp(x), T=v.length>1?hhTop(v,g):null, ml=NOODDS?null:nxML(g,x.p);
-  const note=si.shortDownDistanceText?si.shortDownDistanceText+(si.possessionText?' at '+si.possessionText:''):AR_KIND[lg]==='bs'&&si.outs!=null?`${si.balls}-${si.strikes}, ${si.outs} out${si.outs===1?'':'s'}`:'';
-  const tm=(t,sd)=>`<span class="hc-t${w&&w!==sd?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<i></i>'}<b>${t.rank&&t.rank<=25?`<em>${t.rank}</em> `:''}${esc(t.short||t.abbr||'')}</b><span class="mono">${esc(t.score||'')}</span></span>`;
-  const pk=ml?`<span>Pick <b>${esc(ml.ab)}</b> ${!w?'tied':w===ml.sd?'<span class="good">ahead</span>':'<span class="bad">behind</span>'}</span>`:'';
-  return `<button class="hc${nxFav(lg,g)?' fav':''}" type="button" ${go?'data-arena':'data-hhpin'}="${lg}|${g.id}" style="--tca:${c.a};--tch:${c.h}" aria-label="${go?'Open':'Put'} ${esc((g.away.short||g.away.abbr||'')+' at '+(g.home.short||g.home.abbr||''))} ${go?'in the Arena':'on top'}"><span class="hc-h"><span><b class="hx-lg">${esc(HLG[lg]||'')}</b>${esc(note)}</span><span class="nx-live">${esc(hxClock(lg,g))}</span></span>${tm(g.away,'away')}${tm(g.home,'home')}${b!=null?`<span class="hc-b"><i style="left:${((b+10)/1.2).toFixed(1)}%"></i></span>`:''}${T?hhWave(x,v):''}<span class="hc-f">${T?`<span><b>${esc(T.T.short||T.T.abbr||'')} ${T.p}%</b> to win</span>`:''}${pk}</span></button>`;
-}
-/* Dec 27 2026 (the owner changed his mind: "do number 2 with momentum graphs"): with two or more football games live, Home opens on
-   One field: a lane per game with the drive and the ball, both on one set of yard lines, and ESPN's win-chance wave under
-   it. A tap opens the Arena. With fewer football games live, the single top game (hhHero) leads instead. */
-function ofGames(xs){
-  let L=xs.filter(x=>x.g.state==='in'&&AR_KIND[x.lg]==='fb'); if(L.length<2) return [];
-  if(L.length>8) L=L.slice().sort((a,b)=>nxFav(b.lg,b.g)-nxFav(a.lg,a.g)||hhScore(b)-hhScore(a)).slice(0,8);   // a packed Saturday: the 8 best, the rest are cards under Today
-  return L.sort((a,b)=>nxFav(b.lg,b.g)-nxFav(a.lg,a.g)||(a.lg==='nfl'?0:1)-(b.lg==='nfl'?0:1)||a.g.date-b.g.date||(+a.g.id)-(+b.g.id));   // a fixed order, so lanes don't trade places
+/* Dec 27 2026 (the owner: "do number 2 with momentum graphs", then "integrate other sports I can choose live, today or a sport by
+   its tab"): the game board on Home. Tabs: Live, Today, then each sport with games. A lane per game: score blocks in team colors, that
+   sport's field, court, rink or pitch in the middle, ESPN's win-chance wave under it. Football shows the drive and the ball, hoops,
+   hockey and soccer the last shots. The team on the left always goes right. A tap opens the Arena; games not live are cards below. */
+S.bd=S.bd||{tab:'live'};
+const bdFav=(a,b)=>nxFav(b.lg,b.g)-nxFav(a.lg,a.g), bdLg=x=>HOME_LG.indexOf(x.lg);
+function bdData(xs){
+  const today=ymd(new Date()), isT=x=>x.g.state==='in'||ymd(x.g.date)===today, live=xs.filter(x=>x.g.state==='in'), td=xs.filter(isT), lgs=HOME_LG.filter(l=>xs.some(x=>x.lg===l));
+  let t=S.bd.tab; if(t!=='live'&&t!=='today'&&!lgs.includes(t)) t='live'; if(t==='live'&&!live.length) t=td.length?'today':lgs[0]||'today'; if(t==='today'&&!td.length&&lgs.length) t=lgs[0];
+  const sport=t!=='live'&&t!=='today', hero=live.length<2&&!sport?hhPick(xs):null, L=(t==='live'?live:t==='today'?td:xs.filter(x=>x.lg===t)).filter(x=>!hero||hhKey(x)!==hhKey(hero.x));
+  const by=s=>L.filter(x=>x.g.state===s), fix=(a,b)=>bdFav(a,b)||bdLg(a)-bdLg(b)||a.g.date-b.g.date||(+a.g.id)-(+b.g.id);   // a fixed order, so lanes don't trade places
+  let lanes=by('in'); if(lanes.length>12) lanes=lanes.slice().sort((a,b)=>bdFav(a,b)||hhScore(b)-hhScore(a)).slice(0,12); lanes.sort((a,b)=>bdLg(a)-bdLg(b)||fix(a,b));
+  if(!lanes.length&&sport){ const p=by('pre').sort((a,b)=>a.g.date-b.g.date||bdFav(a,b)); lanes=(p.length?p:by('post').sort((a,b)=>b.g.date-a.g.date)).slice(0,6); }
+  const has=new Set(lanes.map(hhKey)), rest=s=>by(s).filter(x=>!has.has(hhKey(x)));
+  return {t,sport,hero,lanes,live:rest('in').sort((a,b)=>bdFav(a,b)||hhScore(b)-hhScore(a)),pre:rest('pre').sort((a,b)=>bdFav(a,b)||a.g.date-b.g.date||hxInt(b)-hxInt(a)),post:rest('post').sort((a,b)=>bdFav(a,b)||b.g.date-a.g.date),
+    tabs:[['live','Live',live.length],['today','Today',td.length],...lgs.map(l=>[l,HLG[l]||l.toUpperCase(),xs.filter(x=>x.lg===l).length])]};
 }
 const ofInk=c=>{ const n=parseInt(c.slice(1),16); return (.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255>.5?'#0A0F1C':'#fff'; };
 const ofX=a=>(Math.max(0,Math.min(100,a))).toFixed(1)+'%';
+function ofSurf(x,c){   // what the lane's field, court, rink or pitch shows
+  const {lg,g}=x, k=AR_KIND[lg], si=g.state==='in'?(g.situation||{}):{}, sm=S.ar.sum[hhKey(x)], aid=String(g.away.id), po=String(si.possession||'');
+  if(k==='fb'){ const b=hhBall(x), d=sm&&sm.k==='fb'&&sm.cur, f=d&&d.tid===po&&(d.plays.find(q=>q.s&&!/kickoff/i.test(q.ty))||{}).s; let h='';
+    if(b==null) return ''; if(po===aid?b>=80:b<=20) h+=`<i class="of-r" style="${po===aid?'right':'left'}:0"></i>`;
+    if(f){ const s=f.team===aid?100-f.ytez:f.ytez; if(Math.abs(b-s)>=1) h+=`<i class="of-d" style="left:${ofX(Math.min(s,b))};width:${ofX(Math.abs(b-s))};background:${po===aid?c.a:c.h}"></i><i class="of-o" style="left:${ofX(s)}"></i>`; }
+    return h+`<i class="of-b" style="left:${ofX(b)}"></i>`; }
+  const base=k==='bs'?'':'<i class="q1"></i><i class="q2"></i><i class="q3"></i>';
+  if(k==='bs') return g.state==='in'?`<span class="of-bs"><i class="${si.onThird?'on':''}"></i><i class="${si.onSecond?'on':''}"></i><i class="${si.onFirst?'on':''}"></i></span>`:'';
+  const AR=window.__GC_AR; return base+(AR&&g.state!=='pre'?AR.shots(x,sm).map(s=>`<i class="of-x ${s.k}${s.l?' l':''}" style="left:${ofX(s.x)};top:${ofX(s.y)};--c:${s.h?c.h:c.a}"></i>`).join(''):'');
+}
 function ofLane(x){
-  const {lg,g,p}=x, c=hhCol(g), v=hhWp(x), b=hhBall(x), si=g.situation||{}, sm=S.ar.sum[hhKey(x)], w=hxWin(g), ml=NOODDS?null:nxML(g,p), aid=String(g.away.id), po=String(si.possession||''), n=v.length, hp=n>1?Math.max(1,Math.min(99,Math.round(v[n-1]))):null;
-  let bar=''; const d=sm&&sm.k==='fb'&&sm.cur, f=d&&d.tid===po&&(d.plays.find(q=>q.s&&!/kickoff/i.test(q.ty))||{}).s;
-  if(b!=null&&f){ const s=f.team===aid?100-f.ytez:f.ytez; if(Math.abs(b-s)>=1) bar=`<i class="of-d" style="left:${ofX(Math.min(s,b))};width:${ofX(Math.abs(b-s))};background:${po===aid?c.a:c.h}"></i><i class="of-o" style="left:${ofX(s)}"></i>`; }
-  const rz=b!=null&&(po===aid?b>=80:b<=20), sit=si.shortDownDistanceText?si.shortDownDistanceText+(si.possessionText?' at '+si.possessionText:''):'';
-  const ez=(t,sd,col)=>`<span class="of-z ${sd}${w&&w!==sd?' lo':''}" style="background:${col};color:${ofInk(col)}"><span class="of-n">${t.logo?`<i style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:''}<b>${esc(t.abbr||'')}</b></span><b class="of-s mono">${esc(t.score||'0')}</b>${hp!=null?`<span class="of-p">${sd==='home'?hp:100-hp}%</span>`:''}${ml&&ml.sd===sd?'<span class="of-k">Your pick</span>':''}</span>`;
-  return `<button class="of-l${rz?' rz':''}" type="button" data-arena="${lg}|${g.id}" style="--tca:${c.a};--tch:${c.h}" aria-label="${esc(`${g.away.short||g.away.abbr} ${g.away.score}, ${g.home.short||g.home.abbr} ${g.home.score}. Open in the Arena`)}">${ez(g.away,'away',c.a)}<span class="of-m"><span class="of-f">${rz?`<i class="of-r" style="${po===aid?'right':'left'}:0"></i>`:''}${bar}${b!=null?`<i class="of-b" style="left:${ofX(b)}"></i>`:''}<span class="of-t"><b>${esc(hxClock(lg,g))}</b>${sit?' · '+esc(sit):''}</span></span>${n>1?hhWave(x,v):'<span class="hh-w of-w0"></span>'}</span>${ez(g.home,'home',c.h)}</button>`;
+  const {lg,g,p}=x, k=AR_KIND[lg], c=hhCol(g), pre=g.state==='pre', v=pre?[]:hhWp(x), si=g.state==='in'?(g.situation||{}):{}, w=hxWin(g), ml=NOODDS?null:nxML(g,p), n=v.length, hp=g.state==='in'&&n>1?Math.max(1,Math.min(99,Math.round(v[n-1]))):null;
+  const sit=si.shortDownDistanceText?si.shortDownDistanceText+(si.possessionText?' at '+si.possessionText:''):k==='bs'&&si.outs!=null?`${si.balls}-${si.strikes}, ${si.outs} out${si.outs===1?'':'s'}`:pre&&!NOODDS&&p&&p.line?`${p.line}${p.total?`, total ${p.total}`:''}`:'';
+  const pk=sd=>!ml||ml.sd!==sd?'':pre?`Your pick ${Math.round(ml.m)}%`:g.state==='post'?`Your pick ${w===sd?'✓':w?'✗':''}`:'Your pick';
+  const ez=(t,sd,col)=>`<span class="of-z ${sd}${!pre&&w&&w!==sd?' lo':''}" style="background:${col};color:${ofInk(col)}"><span class="of-n">${t.logo?`<i style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:''}<b>${t.rank&&t.rank<=25?`${t.rank} `:''}${esc(t.abbr||'')}</b></span>${pre?`<span class="of-p">${esc(t.record||'')}</span>`:`<b class="of-s mono">${esc(t.score||'0')}</b>`}${hp!=null?`<span class="of-p">${sd==='home'?hp:100-hp}%</span>`:''}${pk(sd)?`<span class="of-k">${pk(sd)}</span>`:''}</span>`;
+  const st=pre?nxDay(g.date)+nxTime(g.date):g.state==='post'?(g.detail||'Final'):hxClock(lg,g), open=pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`;
+  return `<button class="of-l s-${g.state}${n>1?'':' nw'}" type="button" ${open} style="--tca:${c.a};--tch:${c.h}" aria-label="${esc(`${g.away.short||g.away.abbr}${pre?'':' '+g.away.score} at ${g.home.short||g.home.abbr}${pre?'':' '+g.home.score}, ${st}`)}">${ez(g.away,'away',c.a)}<span class="of-m"><span class="of-f ${k}">${ofSurf(x,c)}<span class="of-t"><b>${esc(st)}</b>${sit?' · '+esc(sit):''}</span></span>${n>1?hhWave(x,v):''}</span>${ez(g.home,'home',c.h)}</button>`;
 }
-function ofHero(L){
-  const AR=window.__GC_AR; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
-  const nfl=L.every(x=>x.lg==='nfl'), sw=AR?L.flatMap(x=>{ const sm=S.ar.sum[hhKey(x)], v=sm&&sm.wp?sm.wp.map(q=>q.h):[]; return v.length>1?AR.swings(x,sm,v,v.length-30).map(m=>({x,m})):[]; }).sort((a,b)=>b.m.d-a.m.d).slice(0,3):[];
+function bdHTML(B){
+  const AR=window.__GC_AR, L=B.lanes; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
+  S.hh.shown=L.filter(x=>x.g.state!=='pre').map(hhKey);
+  const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span></button>`).join('')}</div>`;
   const ax=`<div class="of-ax" aria-hidden="true"><span></span><span>${[10,20,30,40,50,60,70,80,90].map(a=>`<i style="left:${a}%">${a<=50?a:100-a}</i>`).join('')}</span><span></span></div>`;
-  return `<section class="nx-card of" aria-label="Live football on one field"><div class="nx-sh"><h2>One field</h2><span class="s"><span class="nx-live">${L.length} ${nfl?'NFL ':'football '}games live</span></span></div><div class="of-g">${L.map(ofLane).join('')}${ax}</div><p class="of-c">Colored bar: this drive. Wave: ESPN’s chance to win. Up is the home team (right side), down is the away team (left side).</p></section>
-  ${sw.length?`<section class="nx-card of-sw" aria-label="Biggest recent swings"><div class="nx-sh"><h2>Biggest recent swings</h2></div>${sw.map(({x,m})=>{ const T=m.ab===x.g.home.abbr?x.g.home:x.g.away; return `<button type="button" data-arena="${x.lg}|${x.g.id}">${T.logo?`<img src="${esc(T.logo)}" alt="">`:'<i></i>'}<span><b>${esc(m.txt.replace(/, [^,]*$/,''))}</b><span>${esc((m.txt.match(/, ([^,]*)$/)||['',''])[1])} · ${esc(x.g.away.abbr)} at ${esc(x.g.home.abbr)}</span></span><b class="mono">${esc(m.ab)} +${m.d}%</b></button>`; }).join('')}</section>`:''}`;
+  const lgs=[...new Set(L.map(x=>x.lg))], kinds=new Set(L.filter(x=>x.g.state==='in').map(x=>AR_KIND[x.lg]));
+  const groups=lgs.map(lg=>`${B.sport?'':`<h3 class="of-h">${esc(HLG[lg]||'')}</h3>`}<div class="of-g">${L.filter(x=>x.lg===lg).map(ofLane).join('')}${AR_KIND[lg]==='fb'?ax:''}</div>`).join('');
+  const cap=[kinds.has('fb')?'Football: the colored bar is this drive.':'',kinds.has('bb')||kinds.has('hk')||kinds.has('sc')?'Dots: the latest shots, hollow = missed, biggest = newest.':'',L.some(x=>hhWp(x).length>1&&x.g.state!=='pre')?'Wave: ESPN’s chance to win, up for the home team (right), down for the away team (left).':''].filter(Boolean).join(' ');
+  const none=!L.length?`<p class="nx-mu hh-only">${B.hero&&B.hero.x.g.state==='in'?'The only live game is up top.':B.pre.length||B.post.length||B.live.length?'':B.hero?'That’s the only game.':'No games here.'}</p>`:'';
+  const sw=AR?L.filter(x=>x.g.state==='in').flatMap(x=>{ const sm=S.ar.sum[hhKey(x)], v=sm&&sm.wp?sm.wp.map(q=>q.h):[]; return v.length>1?AR.swings(x,sm,v,v.length-(AR_KIND[x.lg]==='bb'?60:30)).map(m=>({x,m})):[]; }).sort((a,b)=>b.m.d-a.m.d).slice(0,3):[];
+  const cards=(t,a)=>a.length?`<h3 class="of-h">${t} <span>${a.length}</span></h3><div class="hx-rail">${a.map(hxCard).join('')}</div>`:'', more=cards('More live games',B.live)+cards('Up next',B.pre)+cards('Final',B.post)+(B.sport?`<div class="hx-rail bd-e"><button class="hx-end" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button></div>`:'');
+  const title=B.t==='live'?'Live now':B.t==='today'?'Today':HLG[B.t]||'';
+  return `<section class="nx-card of" aria-label="${esc(title)}"><div class="nx-sh"><h2>${esc(title)}</h2></div>${chips}${groups}${none}${cap?`<p class="of-c">${cap}</p>`:''}</section>
+  ${sw.length?`<section class="nx-card of-sw" aria-label="Biggest recent swings"><div class="nx-sh"><h2>Biggest recent swings</h2></div>${sw.map(({x,m})=>{ const T=m.ab===x.g.home.abbr?x.g.home:x.g.away; return `<button type="button" data-arena="${x.lg}|${x.g.id}">${T.logo?`<img src="${esc(T.logo)}" alt="">`:'<i></i>'}<span><b>${esc(m.txt.replace(/, [^,]*$/,''))}</b><span>${esc((m.txt.match(/, ([^,]*)$/)||['',''])[1])} · ${esc(x.g.away.abbr)} at ${esc(x.g.home.abbr)}</span></span><b class="mono">${esc(m.ab)} +${m.d}%</b></button>`; }).join('')}</section>`:''}${more?`<section class="nx-card of-more" aria-label="More games">${more}</section>`:''}`;
 }
-/* ESPN's game summary carries the wave: a single leader every 15 s while live, One field's lanes each about every 90 s, the other live
-   cards about every 3 minutes, always one request at a time. The scoreboard refreshes the ball, score and newest win % in between. */
+/* ESPN's game summary carries the wave and the shots: a single leader every 15 s while live, each live lane about every 90 s (2 minutes when
+   ESPN has no win chance for that sport), a final once. One request at a time; the scoreboard moves scores, the ball and the newest win %. */
 async function hhTick(){
   const H=S.hh; if(H.busy||document.hidden||S.league!=='home'||!S.home.t||!window.__GC_AR) return;
-  const now=Date.now(), xs=nxScope(), F=ofGames(xs), P=F.length?null:hhPick(xs), due=(x,ms)=>{ const k=hhKey(x), sm=S.ar.sum[k]; return now-Math.max(sm?sm.t:0,H.try[k]||0)>=ms; };
-  let x=null; if(P&&P.x.g.state!=='pre'&&due(P.x,P.x.g.state==='in'?15000:6e5)) x=P.x;
-  if(!x&&F.length){ const age=y=>{ const k=hhKey(y), sm=S.ar.sum[k]; return Math.max(sm?sm.t:0,H.try[k]||0); }; x=F.slice().sort((p,q)=>age(p)-age(q)).find(y=>due(y,9e4)); }
-  if(!x) x=(H.shown||[]).map(k=>xs.find(y=>hhKey(y)===k)).find(y=>y&&y.g.state==='in'&&due(y,(S.ar.sum[hhKey(y)]||{wp:[1,1]}).wp.length>1?18e4:9e5));
-  if(!x) return; const k=hhKey(x); H.busy=true; H.try[k]=now;
-  try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+x.g.id,15000); S.ar.sum[k]=window.__GC_AR.arParse(d,x.lg); homeDraw(); }catch(e){} H.busy=false;
+  const now=Date.now(), xs=nxScope(), P=(k=>k&&xs.find(x=>hhKey(x)===k))(H.lead), age=y=>{ const k=hhKey(y), sm=S.ar.sum[k]; return Math.max(sm?sm.t:0,H.try[k]||0); };
+  let x=null; if(P&&P.g.state!=='pre'&&now-age(P)>=(P.g.state==='in'?15000:6e5)) x=P;
+  if(!x) x=(H.shown||[]).map(k=>xs.find(y=>hhKey(y)===k)).filter(Boolean).sort((p,q)=>age(p)-age(q)).find(y=>{ const sm=S.ar.sum[hhKey(y)]; return y.g.state==='post'?!(sm&&sm.fin)&&now-age(y)>=6e4:now-age(y)>=(sm&&(sm.wp||[]).length<2?12e4:9e4); });
+  if(!x) return; const k=hhKey(x), fin=x.g.state==='post'; H.busy=true; H.try[k]=now;
+  try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+x.g.id,15000); S.ar.sum[k]=window.__GC_AR.arParse(d,x.lg); S.ar.sum[k].fin=fin; homeDraw(); }catch(e){} H.busy=false;
 }
 setInterval(hhTick,1000);
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-hhpin],[data-hhauto]'); if(!t) return;
-  S.hh.pin=t.dataset.hhpin||''; store.set('hhpin',S.hh.pin); renderHome(); hhTick();
-  if(S.hh.pin) window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-bdt]'); if(!t) return; S.bd.tab=t.dataset.bdt; S.hxReset=true; renderHome(); hhTick(); });
 /* Dec 22 2026 (the owner: "Make me a more interactive home screen, I want to keep the multiview"): Home =
    Today (a grid of game cards from every sport with sport chips and Live / Up next / Final; tap = open the game,
    + = add to Multiview), then My teams, Who to root for, the playoff bracket and Last night (they replaced Your call and Edges the same day).
    Dec 27 2026 (the owner): My Multiview came off Home; it still has its own tab. */
-S.hx=S.hx||{lg:store.get('hxlg')||'all',f:''};
 const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
 const hxInt=x=>(x.p&&x.p.best?4:0)+(x.p&&x.p.pick?2:0)+((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?1:0);
 const hxGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score); return isNaN(a)||isNaN(h)?99:Math.abs(a-h)/(x.lg==='nba'||x.lg==='cbb'?3:1); };
@@ -4790,28 +4804,6 @@ function hxCard(x){
 function hxWx(xs){   // Dec 24 2026: bad-weather flags on Home, today's outdoor games only
   const z=xs.filter(x=>(LEAGUES[x.lg]||{}).wx&&!x.g.indoor&&x.g.state!=='post').slice(0,24); if(!z.length||S.hxWxAt&&Date.now()-S.hxWxAt<10*6e4) return; S.hxWxAt=Date.now();
   Promise.all(z.map(x=>loadWx(x.g,x.lg))).then(r=>{ if(r.some(Boolean)&&S.league==='home') renderHome(); });
-}
-function hhLive(list,go){   // the first 8 get the full card; a packed Saturday's rest stay small
-  const big=list.slice(0,8), rest=list.slice(8); S.hh.shown=big.map(hhKey);
-  if(!list.length) return '<p class="nx-mu hh-only">The live games are up top.</p>';
-  return `<div class="hc-g">${big.map(x=>hhCard(x,go)).join('')}</div>${rest.length?`<div class="hx-rail hh-rest">${rest.map(hxCard).join('')}</div>`:''}`;
-}
-function hxToday(xs,top,go){   // top = the games already shown above
-  const up=new Set((top||[]).map(hhKey));
-  hxWx(xs);
-  const lgs=HOME_LG.filter(l=>xs.some(x=>x.lg===l)); if(S.hx.lg!=='all'&&!lgs.includes(S.hx.lg)) S.hx.lg='all';
-  const inL=S.hx.lg==='all'?xs:xs.filter(x=>x.lg===S.hx.lg);
-  const by={in:inL.filter(x=>x.g.state==='in'),pre:inL.filter(x=>x.g.state==='pre'),post:inL.filter(x=>x.g.state==='post')};
-  let f=S.hx.f; if(!f||!by[f].length) f=by.in.some(x=>!up.has(hhKey(x)))?'in':by.pre.length?'pre':'post';
-  const mine=x=>nxFav(x.lg,x.g)||mvHas(x.lg,x.g.id);
-  const list=by[f].filter(x=>!(f==='in'&&up.has(hhKey(x)))).sort((a,b)=>mine(b)-mine(a)||(f==='in'?hxGap(a)-hxGap(b):f==='post'?b.g.date-a.g.date:a.g.date-b.g.date)||hxInt(b)-hxInt(a));
-  const chip=(k,lab,c)=>`<button type="button" class="hx-chip" data-hxlg="${k}" aria-pressed="${S.hx.lg===k}">${lab} <span>${c}</span></button>`;
-  const chips=chip('all','All',xs.length)+lgs.map(l=>chip(l,esc(HLG[l]||l.toUpperCase()),xs.filter(x=>x.lg===l).length)).join('');
-  const seg=(k,lab)=>`<button type="button" data-hxf="${k}" aria-pressed="${f===k}"${by[k].length?'':' disabled'}>${lab}<span>${by[k].length}</span></button>`;
-  const end=S.hx.lg!=='all'?`<button class="hx-end" type="button" data-l="${S.hx.lg}">All ${esc(HLG[S.hx.lg]||'')} games →</button>`:'';
-  const live=xs.filter(x=>x.g.state==='in').length, nx=xs.filter(x=>x.g.state==='pre').length;
-  const sub=[live?`<span class="nx-live">${live} live</span>`:'',nx?`${nx} up next`:''].filter(Boolean).join(' · ');
-  return `<section class="nx-card hx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2>${sub?`<span class="s">${sub}</span>`:''}</div><div class="hx-chips" id="hxchips" role="group" aria-label="Sport">${chips}</div><div class="nx-seg hx-seg" role="group" aria-label="Show">${seg('in','Live')}${seg('pre','Up next')}${seg('post','Final')}</div><div class="hx-rail" id="hxrail">${f==='in'?'':list.map(hxCard).join('')+end}</div>${f==='in'?hhLive(list,go)+(end?`<div class="hx-rail">${end}</div>`:''):''}</section>`;
 }
 const ycModel=(g,p)=>{ const ml=nxML(g,p); if(!ml) return null; const o=ml.sd==='home'?'away':'home'; return ml.m>=50?{sd:ml.sd,pct:Math.round(ml.m)}:{sd:o,pct:Math.round(100-ml.m)}; };
 /* Dec 22 2026 (the owner: something different below Today; "I don't like your call or edge", then picked these three):
@@ -4967,15 +4959,11 @@ function hmRoot(){
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-mtedit],[data-rtall]'); if(!t) return; if(t.dataset.mtedit) S.hm3.edit=!S.hm3.edit; else S.hm3.all=!S.hm3.all; renderHome(); });
 document.addEventListener('change',e=>{ if(e.target.id==='mtlg'){ S.hm3.addLg=e.target.value; renderHome(); }
   else if(e.target.id==='mtteam'&&e.target.value){ const [lg,id,ab,...nm]=e.target.value.split('|'); if(!S.fav[lg+'|'+id]) favToggle(lg,id,ab,nm.join('|')); renderHome(); } });
-document.addEventListener('click',e=>{ const c=e.target.closest('[data-hxlg],[data-hxf]'); if(!c) return;
-  if(c.dataset.hxlg){ S.hx.lg=c.dataset.hxlg; S.hx.f=''; store.set('hxlg',S.hx.lg); S.hxReset=true; }
-  else { S.hx.f=c.dataset.hxf; S.hxReset=true; }
-  renderHome(); });
 function nxHomeTop(){
   hmLoad();
   const xs=nxScope();
-  const F=ofGames(xs), P=xs.length&&!F.length?hhPick(xs):null; S.hh.shown=[];
-  let h=F.length?ofHero(F):P?hhHero(P):''; h+=xs.length?hxToday(xs,F.length?F:P?[P.x]:[],F.length>0):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
+  hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.hero?hhKey(B.hero.x):'';
+  let h=B?(B.hero?hhHero(B.hero):'')+bdHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
   let cols=hmTeams()+hmRoot()+hmBracket()+hmNight();
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
