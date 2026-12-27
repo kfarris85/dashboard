@@ -1,5 +1,5 @@
 {
-"sheet": "2026-27 NHL Picks (Dec 26)",
+"sheet": "2026-27 NHL Picks (Dec 27)",
 "url": "",
 "games": [
 {
@@ -254,7 +254,168 @@
 "total": 6.5,
 "lean": "Under",
 "why": "power #28 vs #4; model goals 3.7–2.7; road team"
+},
+{
+"id": "401893005",
+"date": "2026-12-27",
+"away": "PHI",
+"home": "CHI",
+"pick": "PHI",
+"win": 62,
+"conf": "Solid",
+"best": false,
+"vegas": 57,
+"line": "PHI -1.5",
+"spreadPick": "CHI +1.5",
+"cover": 61,
+"agrees": true,
+"proj": [
+3.23,
+2.57
+],
+"fTotal": 5.8,
+"total": 5.5,
+"lean": "Over",
+"why": "power #30 vs #18; model goals 3.2–2.6; road team"
+},
+{
+"id": "401893007",
+"date": "2026-12-27",
+"away": "NYR",
+"home": "STL",
+"pick": "STL",
+"win": 57,
+"conf": "Lean",
+"best": false,
+"vegas": 55,
+"line": "STL -1.5",
+"spreadPick": "NYR +1.5",
+"cover": 65,
+"agrees": true,
+"proj": [
+2.95,
+3.33
+],
+"fTotal": 6.27,
+"total": 6.5,
+"lean": "Under",
+"why": "power #19 vs #25; model goals 2.9–3.3; home ice"
+},
+{
+"id": "401893006",
+"date": "2026-12-27",
+"away": "EDM",
+"home": "CBJ",
+"pick": "EDM",
+"win": 59,
+"conf": "Lean",
+"best": false,
+"vegas": 62,
+"line": "EDM -1.5",
+"spreadPick": "CBJ +1.5",
+"cover": 63,
+"agrees": true,
+"proj": [
+3.37,
+2.85
+],
+"fTotal": 6.22,
+"total": 5.5,
+"lean": "Over",
+"why": "power #22 vs #13; model goals 3.4–2.9; road team; CBJ on a back-to-back"
+},
+{
+"id": "401893008",
+"date": "2026-12-27",
+"away": "DAL",
+"home": "MTL",
+"pick": "DAL",
+"win": 61,
+"conf": "Solid",
+"best": false,
+"vegas": 52,
+"line": "DAL -1.5",
+"spreadPick": "MTL +1.5",
+"cover": 61,
+"agrees": true,
+"proj": [
+3.37,
+2.75
+],
+"fTotal": 6.11,
+"total": 5.5,
+"lean": "Over",
+"why": "power #14 vs #7; model goals 3.4–2.7; road team; MTL on a back-to-back"
+},
+{
+"id": "401893009",
+"date": "2026-12-27",
+"away": "BOS",
+"home": "NJ",
+"pick": "NJ",
+"win": 66,
+"conf": "Strong",
+"best": true,
+"vegas": 64,
+"line": "NJ -1.5",
+"spreadPick": "BOS +1.5",
+"cover": 56,
+"agrees": true,
+"proj": [
+2.76,
+3.68
+],
+"fTotal": 6.44,
+"total": 6.5,
+"lean": "Under",
+"why": "power #3 vs #24; model goals 2.8–3.7; home ice"
+},
+{
+"id": "401893010",
+"date": "2026-12-27",
+"away": "OTT",
+"home": "NYI",
+"pick": "OTT",
+"win": 66,
+"conf": "Strong",
+"best": true,
+"vegas": 64,
+"line": "OTT -1.5",
+"spreadPick": "NYI +1.5",
+"cover": 56,
+"agrees": true,
+"proj": [
+3.52,
+2.58
+],
+"fTotal": 6.1,
+"total": 5.5,
+"lean": "Over",
+"why": "power #26 vs #5; model goals 3.5–2.6; road team; NYI on a back-to-back"
+},
+{
+"id": "401893011",
+"date": "2026-12-27",
+"away": "COL",
+"home": "ANA",
+"pick": "COL",
+"win": 65,
+"conf": "Strong",
+"best": true,
+"vegas": 61,
+"line": "COL -1.5",
+"spreadPick": "ANA +1.5",
+"cover": 57,
+"agrees": true,
+"proj": [
+3.78,
+2.88
+],
+"fTotal": 6.66,
+"total": 6.5,
+"lean": "Under",
+"why": "power #21 vs #2; model goals 3.8–2.9; road team"
 }
 ],
-"updated": "2026-12-26T16:17:34-06:00"
+"updated": "2026-12-27T09:17:34-06:00"
 }

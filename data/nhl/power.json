@@ -1,18 +1,18 @@
 {
-"asof": "2026-12-26",
-"through": "2026-12-22",
+"asof": "2026-12-27",
+"through": "2026-12-26",
 "teams": {
 "ANA": {
 "rank": 21,
-"net": -0.1
+"net": -0.12
 },
 "BOS": {
-"rank": 26,
-"net": -0.24
+"rank": 24,
+"net": -0.21
 },
 "BUF": {
 "rank": 15,
-"net": 0.04
+"net": 0.02
 },
 "CAR": {
 "rank": 1,
@@ -20,43 +20,43 @@
 },
 "CBJ": {
 "rank": 22,
-"net": -0.11
+"net": -0.14
 },
 "CGY": {
 "rank": 31,
-"net": -0.77
+"net": -0.81
 },
 "CHI": {
 "rank": 30,
-"net": -0.74
+"net": -0.75
 },
 "COL": {
 "rank": 2,
-"net": 0.75
+"net": 0.81
 },
 "DAL": {
-"rank": 8,
-"net": 0.35
+"rank": 7,
+"net": 0.37
 },
 "DET": {
-"rank": 20,
-"net": -0.09
+"rank": 23,
+"net": -0.18
 },
 "EDM": {
-"rank": 12,
-"net": 0.12
-},
-"FLA": {
-"rank": 11,
-"net": 0.13
-},
-"LAK": {
 "rank": 13,
 "net": 0.1
 },
+"FLA": {
+"rank": 11,
+"net": 0.18
+},
+"LAK": {
+"rank": 12,
+"net": 0.1
+},
 "MIN": {
-"rank": 6,
-"net": 0.37
+"rank": 9,
+"net": 0.29
 },
 "MTL": {
 "rank": 14,
@@ -64,71 +64,71 @@
 },
 "NJD": {
 "rank": 3,
-"net": 0.51
+"net": 0.52
 },
 "NSH": {
-"rank": 18,
-"net": -0.03
-},
-"NYI": {
-"rank": 25,
-"net": -0.23
-},
-"NYR": {
-"rank": 24,
-"net": -0.22
-},
-"OTT": {
-"rank": 7,
-"net": 0.36
-},
-"PHI": {
 "rank": 17,
 "net": 0.02
 },
+"NYI": {
+"rank": 26,
+"net": -0.27
+},
+"NYR": {
+"rank": 25,
+"net": -0.26
+},
+"OTT": {
+"rank": 5,
+"net": 0.37
+},
+"PHI": {
+"rank": 18,
+"net": 0.01
+},
 "PIT": {
 "rank": 16,
-"net": 0.03
+"net": 0.02
 },
 "SEA": {
 "rank": 29,
-"net": -0.69
+"net": -0.68
 },
 "SJS": {
 "rank": 28,
-"net": -0.61
+"net": -0.56
 },
 "STL": {
 "rank": 19,
-"net": -0.09
+"net": -0.03
 },
 "TBL": {
-"rank": 5,
-"net": 0.38
+"rank": 10,
+"net": 0.26
 },
 "TOR": {
 "rank": 27,
-"net": -0.45
+"net": -0.48
 },
 "UTA": {
-"rank": 10,
-"net": 0.32
+"rank": 8,
+"net": 0.37
 },
 "VAN": {
 "rank": 32,
-"net": -0.98
+"net": -0.99
 },
 "VGK": {
 "rank": 4,
-"net": 0.43
+"net": 0.48
 },
 "WPG": {
-"rank": 23,
-"net": -0.19
+"rank": 20,
+"net": -0.1
 },
 "WSH": {
-"rank": 9,
-"net": 0.34
+"rank": 6,
+"net": 0.37
 }
 }
 }
