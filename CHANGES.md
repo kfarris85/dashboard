@@ -1,3 +1,7 @@
+# Arena on an open Fold (Dec 27, 2026)
+
+- Between 600 and 1099 px wide the Arena uses the desktop's two columns: a shorter field, court or rink on the left, picks, tracker, momentum and drive on the right. Phones and desktops are unchanged. BUILD 2026-12-27-af1.
+
 # Clock on Home's game cards (Dec 27, 2026)
 
 - Live cards in Today cut the clock off ("5:50 - 2n"). It reads Q2 5:50 now (P2 in hockey, H2 in college hoops), "Half" and "End Q2" (`hxClock`). Anything longer wraps. BUILD 2026-12-27-hc1.
