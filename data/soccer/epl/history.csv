@@ -1306,3 +1306,5 @@ id,date,season,hid,aid,home,away,hname,aname,hg,ag,neutral
 401878737,2026-12-26,2026,362,357,AVL,LEE,Aston Villa,Leeds United,2,0,0
 401879196,2026-12-26,2026,373,337,IPS,BRE,Ipswich Town,Brentford,0,0,0
 401879197,2026-12-26,2026,368,366,EVE,SUN,Everton,Sunderland,0,2,0
+401878736,2026-12-27,2026,388,363,COV,CHE,Coventry City,Chelsea,1,3,0
+401879195,2026-12-27,2026,360,393,MAN,NFO,Manchester United,Nottingham Forest,2,0,0
