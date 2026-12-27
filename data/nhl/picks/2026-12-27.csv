@@ -1,7 +1,7 @@
 Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
-401893005,2026-12-27,2:00 PM,PHI,CHI,3.23,2.57,PHI,62,Solid,-148,124,57,,PHI -1.5,CHI +1.5,61,5.8,5.5,Over,52,power #30 vs #18; model goals 3.2–2.6; road team
+401893005,2026-12-27,2:00 PM,PHI,CHI,3.23,2.57,PHI,62,Solid,-142,120,56,,PHI -1.5,CHI +1.5,61,5.8,5.5,Over,52,power #30 vs #18; model goals 3.2–2.6; road team
 401893007,2026-12-27,4:00 PM,NYR,STL,2.95,3.33,STL,57,Lean,114,-135,55,,STL -1.5,NYR +1.5,65,6.27,6.5,Under,44,power #19 vs #25; model goals 2.9–3.3; home ice
-401893006,2026-12-27,5:00 PM,EDM,CBJ,3.37,2.85,EDM,59,Lean,-180,150,62,,EDM -1.5,CBJ +1.5,63,6.22,5.5,Over,59,power #22 vs #13; model goals 3.4–2.9; road team; CBJ on a back-to-back
+401893006,2026-12-27,5:00 PM,EDM,CBJ,3.37,2.85,EDM,59,Lean,-180,150,62,,EDM -1.5,CBJ +1.5,63,6.22,6.5,Under,43,power #22 vs #13; model goals 3.4–2.9; road team; CBJ on a back-to-back
 401893008,2026-12-27,6:00 PM,DAL,MTL,3.37,2.75,DAL,61,Solid,-118,-102,52,,DAL -1.5,MTL +1.5,61,6.11,5.5,Over,57,power #14 vs #7; model goals 3.4–2.7; road team; MTL on a back-to-back
 401893009,2026-12-27,6:00 PM,BOS,NJ,2.76,3.68,NJ,66,Strong,164,-198,64,★,NJ -1.5,BOS +1.5,56,6.44,6.5,Under,46,power #3 vs #24; model goals 2.8–3.7; home ice
 401893010,2026-12-27,6:00 PM,OTT,NYI,3.52,2.58,OTT,66,Strong,-198,164,64,★,OTT -1.5,NYI +1.5,56,6.1,5.5,Over,57,power #26 vs #5; model goals 3.5–2.6; road team; NYI on a back-to-back

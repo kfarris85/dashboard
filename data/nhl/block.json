@@ -264,7 +264,7 @@
 "win": 62,
 "conf": "Solid",
 "best": false,
-"vegas": 57,
+"vegas": 56,
 "line": "PHI -1.5",
 "spreadPick": "CHI +1.5",
 "cover": 61,
@@ -320,8 +320,8 @@
 2.85
 ],
 "fTotal": 6.22,
-"total": 5.5,
-"lean": "Over",
+"total": 6.5,
+"lean": "Under",
 "why": "power #22 vs #13; model goals 3.4–2.9; road team; CBJ on a back-to-back"
 },
 {
@@ -417,5 +417,5 @@
 "why": "power #21 vs #2; model goals 3.8–2.9; road team"
 }
 ],
-"updated": "2026-12-27T09:17:34-06:00"
+"updated": "2026-12-27T13:47:33-06:00"
 }
