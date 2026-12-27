@@ -90,7 +90,6 @@
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out",
   "SA|Jordan McLaughlin": "Out",
-  "SA|Stephon Castle": "Day-To-Day",
   "SA|Victor Wembanyama": "Out",
   "SA|Maliq Brown": "Day-To-Day",
   "SA|Jayden Quaintance": "Out",
@@ -221,7 +220,7 @@
   "WSH|Jamir Watkins": "27",
   "LAC|Baba Miller": "12"
  },
- "last_trigger": 1798410859,
+ "last_trigger": 1798414469,
  "triggers": [
   {
    "at": "15:49",
@@ -234,6 +233,12 @@
    "at": "16:34",
    "why": [
     "WSH Will Riley (25 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "17:34",
+   "why": [
+    "SA Stephon Castle (34 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
