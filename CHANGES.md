@@ -1,7 +1,7 @@
 # Arena: one Game details card; Multiview off Home (Dec 27, 2026)
 
 - Arena: the drive chart, play-by-play and game leaders are one card right under the field, with Game stats / Drives / Plays buttons (Game stats first, last choice remembered). `arGameCard`. Team stats for every sport moved there from the side column; football has a new comparison from ESPN's box score (`arFBStats`).
-- Home: My Multiview is gone. Its own tab is unchanged. BUILD 2026-12-27-gc1.
+- Home: My Multiview is gone. Its own tab is unchanged. BUILD 2026-12-27-gc2.
 
 # Arena on an open Fold (Dec 27, 2026)
 

@@ -551,9 +551,9 @@ function arLeaders(x,sm){
    Game stats first. Every sport's team stats moved here from the side column; football got its own table from ESPN's box score. */
 function arFBStats(g,sm){
   const B=(sm&&sm.box)||[], a=B.find(t=>t.tid===String(g.away.id)), h=B.find(t=>t.tid===String(g.home.id)); if(!a||!h) return '';
-  const num=v=>{ v=String(v==null?'':v); const m=/^(\d+):(\d+)$/.exec(v); if(m) return +m[1]*60+ +m[2]; const f=/^(\d+)-(\d+)$/.exec(v); return f?(+f[2]?+f[1]/+f[2]:0):parseFloat(v)||0; };
+  const num=(v,k)=>{ v=String(v==null?'':v).trim(); const m=/^(\d+):(\d+)$/.exec(v); if(m) return +m[1]*60+ +m[2]; const f=/^(\d+)-(\d+)$/.exec(v); if(f&&k==='totalPenaltiesYards') return +f[2]; return f?(+f[2]?+f[1]/+f[2]:0):parseFloat(v)||0; };
   const rows=[['totalYards','Total yards'],['netPassingYards','Passing'],['rushingYards','Rushing'],['yardsPerPlay','Yards per play'],['firstDowns','First downs'],['thirdDownEff','3rd down'],['redZoneAttempts','Red zone'],['turnovers','Turnovers',1],['totalPenaltiesYards','Penalties',1],['possessionTime','Possession']].filter(([k])=>a.s[k]!=null&&h.s[k]!=null).map(([k,l,low])=>{
-    const va=num(a.s[k]), vh=num(h.s[k]), t=va+vh, w=t?va/t*100:50, best=va===vh||k==='totalPenaltiesYards'?'':(low?va<vh:va>vh)?'a':'h';
+    const va=num(a.s[k],k), vh=num(h.s[k],k), t=va+vh, w=t?va/t*100:50, best=va===vh||k==='totalPenaltiesYards'?'':(low?va<vh:va>vh)?'a':'h';
     return `<div class="ar-cb"><b class="mono${best==='a'?' on':''}">${esc(a.s[k])}</b><span>${l}</span><b class="mono${best==='h'?' on':''}">${esc(h.s[k])}</b><i><u style="width:${w.toFixed(1)}%"></u><s></s></i></div>`; }).join('');
   const tc=arTC(g,'fb'); return rows?`<div class="ar-cbs" style="--tca:${tc.a};--tch:${tc.h}">${rows}</div>`:'';
 }

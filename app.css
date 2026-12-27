@@ -1377,6 +1377,7 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 @media (min-width:600px) and (max-width:1099px){
   .ar2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;gap:10px;align-items:start}
   .ar2 .ar-side .ar-h b{white-space:nowrap}
+  .ar-hn b{white-space:normal}
   .ar2 .ar-cells{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
   .ar2 .ar-plane .ar-ez span{font-size:13px}.ar2 .ar-post{width:15px}
 }
