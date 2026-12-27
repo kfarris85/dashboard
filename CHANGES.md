@@ -1,3 +1,12 @@
+# Home: the front page (Dec 27, 2026)
+
+- The owner picked mockup 6 ("Front page"). Home is a sports page on pink paper (`html.fp`, only while Home is open; every other page stays dark). It replaces the lanes, the top-game card and Biggest recent swings.
+- The lead (`fpLead`): a big headline, then the play that moved ESPN's win chance most drawn on the field (`fpArt`: passes arc, runs stay on the grass; under 10 yards the drive is drawn instead), the score, the win-chance line and, in football, this drive. Other sports show their court, rink or pitch with the latest shots.
+- Which game leads: `hhPick` as before (a followed team unless it is a blowout, else the best close game), now with a lift for a fresh big play (`fpScore`).
+- Headlines are rules, not AI (`fpHead`): score, clock, lead changes and the biggest hole each side was in (`fpRun`), and the model's pick for upsets.
+- Three more stories keep their places for 3 minutes (`S.hh.sec`), then Also playing / Up next / Finals rows with picks, value stars, weather and the + for Multiview, and a black Next up box with what an NFL game means for followed teams.
+- Tabs (Live, Today, each sport) are unchanged. My teams, Who to root for, the bracket and Last night moved onto the paper with ESPN's light-background logos. BUILD 2026-12-27-fp1.
+
 # Home: the board covers every sport (Dec 27, 2026)
 
 - One field became the game board (`bdData`, `bdHTML`, `ofLane`): tabs for Live, Today and each sport with games. Each lane has its own field, court, rink or pitch. Football shows the drive and ball; basketball, hockey and soccer the latest shots (`shots` in arena.js); baseball the bases. ESPN's win-chance wave where it has one.

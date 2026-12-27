@@ -858,13 +858,6 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.ardr) S.ar.open[d.dataset.ardr]=d.open; },true);
 
-/* Dec 27 2026: Home's top game borrows the Arena's field, court, rink or pitch (no filters, no legend) */
-function homeSurf(x,sm){
-  const k=AR_KIND[x.lg], A=S.ar, keep=[A.sf,A.sp,A.hv,A.bv,A.ballAt[arKey(x)]]; A.sf='both'; A.sp=0; A.hv=A.bv='s'; let h='';
-  try{ if(k==='fb'){ const f=arFieldCard(x,sm); h=f.slice(f.indexOf('<div class="ar-3d"'),f.indexOf('<div class="ar-leg"')); }
-    else { h=(k==='bb'?arBBHTML:k==='hk'?arHKHTML:k==='sc'?arSCHTML:arBSHTML)(x,sm); if(k!=='bs'){ const i=h.indexOf('<div class="ar-leg"'); if(i>0) h=h.slice(0,i); } } }catch(e){ h=''; }
-  [A.sf,A.sp,A.hv,A.bv]=keep; if(keep[4]===undefined) delete A.ballAt[arKey(x)]; else A.ballAt[arKey(x)]=keep[4]; return h;
-}
 function lastText(x,sm){ if(!sm) return ''; if(sm.k==='fb'){ const d=sm.cur||sm.drives[sm.drives.length-1], p=d&&d.plays[d.plays.length-1]; return p?p.txt:''; }
   const L=sm.k==='sc'?sm.ev.slice().sort((a,b)=>a.seq-b.seq):(sm.plays||[]).filter(p=>p.txt); return L&&L.length?L[L.length-1].txt||'':''; }
 /* the three plays that moved the win chance most, in game order, in a few words */
@@ -875,7 +868,7 @@ function swings(x,sm,v,from){
   return pick.sort((a,b)=>a.i-b.i).map(o=>{ const id=sm.wp[o.i].id, m=M[id], p=F[id], T=o.dd>0?g.home:g.away; let t='';
     if(p){ const y=Math.abs(p.sy), ty=p.ty||''; t=/touchdown/i.test(ty)||/touchdown/i.test(p.txt)&&p.sc?(y?`${y}-yard touchdown`:'Touchdown'):/intercept/i.test(ty)?'Interception':/fumble/i.test(ty)&&p.to?'Lost fumble':/field goal/i.test(ty)?(/good/i.test(ty)?`${y||''}-yard field goal`.replace(/^-/,''):'Missed field goal'):/sack/i.test(ty)?'Sack':/incomplet/i.test(ty)?'Incomplete pass':/penalty/i.test(ty)?'Penalty':/pass/i.test(ty)?`${y}-yard pass`:/rush/i.test(ty)?`${y}-yard run`:/punt/i.test(ty)?'Punt':/kickoff/i.test(ty)?'Kickoff return':ty; }
     if(!t){ t=String(m.txt||'').replace(/^\([^)]*\)\s*/,''); if(t.length>44) t=t.slice(0,42).replace(/\s\S*$/,'')+'…'; }
-    const per=m.q?(sm.k==='bs'?m.clk:`${arPerShort(x.lg,m.q)} ${m.clk||''}`).trim():''; return {i:o.i,txt:t+(per?`, ${per}`:''),ab:T.abbr||'',d:Math.round(Math.abs(o.dd))}; });
+    const per=m.q?(sm.k==='bs'?m.clk:`${arPerShort(x.lg,m.q)} ${m.clk||''}`).trim():''; return {i:o.i,id,txt:t+(per?`, ${per}`:''),ab:T.abbr||'',d:Math.round(Math.abs(o.dd))}; });
 }
 /* the latest shots for Home's lanes, in % of the court, rink or pitch; the away team goes right in every sport. k: g = scored, o = on target, m = missed */
 function shots(x,sm){
@@ -887,5 +880,5 @@ function shots(x,sm){
     L=A.filter((s,i)=>s.k==='g'||i>=A.length-6); }   // every goal, plus the last six tries
   if(L.length) L[L.length-1].l=true; return L.map(s=>Object.assign(s,{x:Math.max(1.5,Math.min(98.5,s.x)),y:Math.max(8,Math.min(92,s.y))}));
 }
-window.__GC_AR={renderArena,loadArena,arParse,homeSurf,lastText,swings,shots};
+window.__GC_AR={renderArena,loadArena,arParse,lastText,swings,shots};
 })();

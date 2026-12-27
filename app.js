@@ -529,6 +529,7 @@ function render(){
   nxChrome();
   setCurLbl();
   const isH=S.league==='home'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='lines'||S.league==='odds'||S.league==='ranks'||S.league==='bracket'||S.league==='team'||S.league==='status'||S.league==='arena'||S.league==='props'||S.league==='war';
+  document.documentElement.classList.toggle('fp',S.league==='home');   // Dec 27 2026: Home is printed on pink paper, every other page stays dark
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
   wkBar();
   if(isH){ if(S.league==='home') renderHome(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='lines') renderLines(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='ranks') renderRanks(); else if(S.league==='bracket') renderBracket(); else if(S.league==='arena') renderArena(); else if(S.league==='props') renderProps(); else if(S.league==='war') renderWar(); else renderHistory(); return; }
@@ -4654,8 +4655,8 @@ function hhPick(xs){
   const H=S.hh, today=ymd(new Date()), now=Date.now();
   const live=xs.filter(x=>x.g.state==='in');
   if(live.length){
-    const tier=x=>nxFav(x.lg,x.g)&&hhGap(x)<2.5?1:0, L=live.slice().sort((a,b)=>tier(b)-tier(a)||hhScore(b)-hhScore(a)), best=L[0], cur=live.find(x=>hhKey(x)===H.cur);
-    let x=best; if(cur&&cur!==best&&tier(cur)===tier(best)&&(now-H.at<3*6e4||hhScore(best)<hhScore(cur)*1.25)) x=cur;
+    const tier=x=>nxFav(x.lg,x.g)&&hhGap(x)<2.5?1:0, L=live.slice().sort((a,b)=>tier(b)-tier(a)||fpScore(b)-fpScore(a)), best=L[0], cur=live.find(x=>hhKey(x)===H.cur);
+    let x=best; if(cur&&cur!==best&&tier(cur)===tier(best)&&(now-H.at<3*6e4||fpScore(best)<fpScore(cur)*1.25)) x=cur;
     if(hhKey(x)!==H.cur){ H.cur=hhKey(x); H.at=now; }
     const min=Math.min(...live.map(hhGap));
     return {x,why:tier(x)?'Your team is on':hhGap(x)<=min?(live.length>1?'Closest game right now':'Live now'):'Best game right now'};
@@ -4681,48 +4682,35 @@ function hhWp(x){
 const hhCol=g=>{ const lum=c=>{ const n=parseInt(c,16); return (.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255; }, pick=t=>{ for(const c of [t.color,t.alt]) if(c&&/^[0-9a-f]{6}$/i.test(c)&&lum(c)>.1&&lum(c)<.85) return '#'+c; return null; };
   let a=pick(g.away)||'#2F6FE0', h=pick(g.home)||'#EA7317'; const q=c=>parseInt(c.slice(1),16), d=(x,y)=>{ x=q(x); y=q(y); return Math.abs((x>>16)-(y>>16))+Math.abs((x>>8&255)-(y>>8&255))+Math.abs((x&255)-(y&255)); };
   if(d(a,h)<120) h=g.home.alt&&/^[0-9a-f]{6}$/i.test(g.home.alt)&&lum(g.home.alt)>.1&&d(a,'#'+g.home.alt)>=120?'#'+g.home.alt:d(a,'#EA7317')<120?'#2F6FE0':'#EA7317'; return {a,h}; };
-function hhWave(x,v,marks){   // home team above the middle line, away below
-  const N=v.length; if(N<2) return ''; const X=i=>i/(N-1)*100, Y=h=>50-(h-50)*.92, st=Math.max(1,Math.floor(N/240)), idx=[]; for(let i=0;i<N;i+=st) idx.push(i); if(idx[idx.length-1]!==N-1) idx.push(N-1);
-  const pts=idx.map(i=>X(i).toFixed(2)+','+Y(v[i]).toFixed(1)).join(' '), id='hw'+x.g.id;
-  return `<div class="hh-w" role="img" aria-label="Chance to win through the game: ${esc((v[N-1]>=50?x.g.home:x.g.away).abbr||'')} ${Math.round(Math.max(v[N-1],100-v[N-1]))}% now"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}t"><rect x="0" y="0" width="100" height="50"/></clipPath><clipPath id="${id}b"><rect x="0" y="50" width="100" height="50"/></clipPath></defs><polygon points="0,50 ${pts} 100,50" class="h" clip-path="url(#${id}t)"/><polygon points="0,50 ${pts} 100,50" class="a" clip-path="url(#${id}b)"/><line x1="0" y1="50" x2="100" y2="50" class="m"/><polyline points="${pts}"/></svg>${(marks||[]).map((m,i)=>`<i class="hh-n" style="left:${Math.max(3,Math.min(97,X(m.i))).toFixed(1)}%;top:${Math.max(12,Math.min(88,Y(v[m.i]))).toFixed(1)}%">${i+1}</i>`).join('')}<i class="hh-e" style="top:${Y(v[N-1]).toFixed(1)}%"></i></div>`;
-}
-const hhTop=(v,g)=>{ const h=v[v.length-1], T=h>=50?g.home:g.away; return {T,p:Math.max(1,Math.min(99,Math.round(h>=50?h:100-h)))}; };
-function hhHero(P){
-  const {x,why}=P, {lg,g,p}=x, k=hhKey(x), A=g.away, H=g.home, si=g.state==='in'?(g.situation||{}):{}, pre=g.state==='pre', AR=window.__GC_AR, sm=S.ar.sum[k], c=hhCol(g), w=hxWin(g), ml=NOODDS?null:nxML(g,p);
-  if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
-  const sub=(t,sd)=>{ if(g.state==='in'&&AR_KIND[lg]==='fb'&&si.possession&&String(si.possession)===String(t.id)) return 'Has the ball';
-    if(ml&&ml.sd===sd) return pre?`Your pick, ${Math.round(ml.m)}%`:g.state==='in'?`Your pick, ${!w?'tied':w===sd?'ahead':'behind'}`:`Your pick ${w===sd?'✓':'✗'}`; return esc(t.record||''); };
-  const team=(t,sd)=>`<div class="hh-t ${sd}">${t.logo?`<img src="${esc(t.logo)}" alt="">`:`<b class="hh-nl">${esc(t.abbr||'')}</b>`}<div><b><span class="l">${esc(t.short||t.name||t.abbr||'')}</span><span class="s">${esc(t.abbr||t.short||'')}</span></b><span>${sub(t,sd)}</span></div></div>`;
-  const mid=pre?`<div class="hh-s pre"><b>${esc(nxTime(g.date))}</b><span>${esc(nxDay(g.date).trim()||'Today')}</span></div>`:`<div class="hh-s mono"><b class="${w==='home'?'lo':''}">${esc(A.score)}</b><i>–</i><b class="${w==='away'?'lo':''}">${esc(H.score)}</b></div>`;
-  const st=g.state==='in'?`<span class="nx-live">${esc(hxClock(lg,g))}</span>`:g.state==='post'?`<span>${esc(g.detail||'Final')}</span>`:`<span>${esc(HLG[lg]||'')}${g.tv?' · '+esc(g.tv):''}</span>`;
-  const surf=AR?AR.homeSurf(x,sm):'<div class="hh-ld"></div>';
-  const lp=(si.lastPlay&&si.lastPlay.text)||(AR&&g.state==='in'?AR.lastText(x,sm):''), head=si.downDistanceText||(g.state==='in'&&AR_KIND[lg]==='bs'&&si.outs!=null?`${si.balls}-${si.strikes}, ${si.outs} out${si.outs===1?'':'s'}`:'')||(pre?(p&&p.line&&!NOODDS?`${p.line}${p.total?`, total ${p.total}`:''}`:`${A.short||A.abbr} at ${H.short||H.abbr}`):g.state==='post'?(w?`${g[w].short||g[w].abbr} won by ${Math.abs((+A.score||0)-(+H.score||0))}`:'Ended in a tie'):/half/i.test(g.detail||'')?'Halftime':liveClock(g));
-  const v=hhWp(x), marks=AR&&v.length>1?AR.swings(x,sm,v):[], T=v.length>1?hhTop(v,g):null;
-  const pc=v.length?{a:Math.round(100-v[v.length-1]),h:Math.round(v[v.length-1])}:null;
-  return `<section class="hh s-${g.state}" style="--tca:${c.a};--tch:${c.h}" aria-label="Top game"><div class="hh-k"><b>${why}</b>${st}</div>
-    <div class="hh-h">${team(A,'away')}${mid}${team(H,'home')}</div>
-    <div class="hh-f ar-fc ${AR_KIND[lg]}">${surf}</div>
-    <div class="hh-b"><div class="hh-d"><div><b>${esc(head)}</b>${lp?`<p>${esc(lp.replace(/^\([^)]*\)\s*/,''))}</p>`:''}</div><button class="hh-go" type="button" ${pre?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`}>${pre?'See the matchup':'Open in Arena'}</button></div>
-    ${T?`${hhWave(x,v,marks)}<div class="hh-p"><span>${esc(A.short||A.abbr||'')} ${pc.a}%</span><em>ESPN chance to win</em><span>${esc(H.short||H.abbr||'')} ${pc.h}%</span></div>${marks.length?`<ol class="hh-x">${marks.map(m=>`<li><span>${esc(m.txt)}</span> <b>${esc(m.ab)} +${m.d}%</b></li>`).join('')}</ol>`:''}`:''}</div></section>`;
-}
-/* Dec 27 2026 (the owner: "do number 2 with momentum graphs", then "integrate other sports I can choose live, today or a sport by
-   its tab"): the game board on Home. Tabs: Live, Today, then each sport with games. A lane per game: score blocks in team colors, that
-   sport's field, court, rink or pitch in the middle, ESPN's win-chance wave under it. Football shows the drive and the ball, hoops,
-   hockey and soccer the last shots. The team on the left always goes right. A tap opens the Arena; games not live are cards below. */
+/* Dec 27 2026 (the owner: "I like 6"): Home is a sports page on pink paper. The lead game's headline and its biggest play drawn on the
+   field, three more stories, the rest of the games as rows, a Next up box. Tabs: Live, Today, then each sport with games.
+   Headlines are picked by rules from the score, the clock, the scoring order and ESPN's win chance, never made up. */
 S.bd=S.bd||{tab:'live'};
-const bdFav=(a,b)=>nxFav(b.lg,b.g)-nxFav(a.lg,a.g), bdLg=x=>HOME_LG.indexOf(x.lg);
+const bdFav=(a,b)=>nxFav(b.lg,b.g)-nxFav(a.lg,a.g);
+/* the play that moved ESPN's win chance most lately (whole game for a final) */
+function fpSwing(x){
+  const AR=window.__GC_AR, sm=S.ar.sum[hhKey(x)]; if(!AR||!sm||x.g.state==='pre'||!sm.wp||sm.wp.length<2) return null;
+  if(sm.fpS&&sm.fpS.st===x.g.state) return sm.fpS.v; const n=sm.wp.length, v=sm.wp.map(w=>w.h), top=a=>a.sort((p,q)=>q.d-p.d);
+  let L=x.g.state==='post'?top(AR.swings(x,sm,v)):top(AR.swings(x,sm,v,n-(AR_KIND[x.lg]==='bb'?80:40))); if(!L.length||L[0].d<6) L=top(AR.swings(x,sm,v));
+  const F={}; if(sm.k==='fb') for(const d of (sm.drives||[]).concat(sm.cur?[sm.cur]:[])) for(const p of d.plays) F[p.id]=p;
+  const dr=q=>{ const p=F[q.id]; return p&&p.s&&p.s.ytez>=0&&(Math.abs(p.sy)>=10||p.sc)&&!p.to&&/pass|rush/i.test(p.ty)&&!/incomplet|intercept|penalty/i.test(p.ty); };
+  const b=L[0]&&L[0].d>=5?L.find(q=>dr(q)&&q.d>=Math.max(5,L[0].d*.5))||L[0]:null, r=b?{m:b,p:dr(b)?F[b.id]:null,new:n-b.i<=(AR_KIND[x.lg]==='bb'?40:20)}:null;   // the play named in the story is the one drawn on the field
+  sm.fpS={st:x.g.state,v:r}; return r;
+}
+const fpScore=x=>{ const s=fpSwing(x); return hhScore(x)*(s&&s.new?1+Math.min(.6,s.m.d/40):1); };
 function bdData(xs){
-  const today=ymd(new Date()), isT=x=>x.g.state==='in'||ymd(x.g.date)===today, live=xs.filter(x=>x.g.state==='in'), td=xs.filter(isT), lgs=HOME_LG.filter(l=>xs.some(x=>x.lg===l));
+  const today=ymd(new Date()), live=xs.filter(x=>x.g.state==='in'), td=xs.filter(x=>x.g.state==='in'||ymd(x.g.date)===today), lgs=HOME_LG.filter(l=>xs.some(x=>x.lg===l));
   let t=S.bd.tab; if(t!=='live'&&t!=='today'&&!lgs.includes(t)) t='live'; if(t==='live'&&!live.length) t=td.length?'today':lgs[0]||'today'; if(t==='today'&&!td.length&&lgs.length) t=lgs[0];
-  const sport=t!=='live'&&t!=='today', hero=live.length<2&&!sport?hhPick(xs):null, L=(t==='live'?live:t==='today'?td:xs.filter(x=>x.lg===t)).filter(x=>!hero||hhKey(x)!==hhKey(hero.x));
-  const by=s=>L.filter(x=>x.g.state===s), fix=(a,b)=>bdFav(a,b)||bdLg(a)-bdLg(b)||a.g.date-b.g.date||(+a.g.id)-(+b.g.id);   // a fixed order, so lanes don't trade places
-  let lanes=by('in'); if(lanes.length>12) lanes=lanes.slice().sort((a,b)=>bdFav(a,b)||hhScore(b)-hhScore(a)).slice(0,12); lanes.sort((a,b)=>bdLg(a)-bdLg(b)||fix(a,b));
-  if(!lanes.length&&sport){ const p=by('pre').sort((a,b)=>a.g.date-b.g.date||bdFav(a,b)); lanes=(p.length?p:by('post').sort((a,b)=>b.g.date-a.g.date)).slice(0,6); }
-  const has=new Set(lanes.map(hhKey)), rest=s=>by(s).filter(x=>!has.has(hhKey(x)));
-  return {t,sport,hero,lanes,live:rest('in').sort((a,b)=>bdFav(a,b)||hhScore(b)-hhScore(a)),pre:rest('pre').sort((a,b)=>bdFav(a,b)||a.g.date-b.g.date||hxInt(b)-hxInt(a)),post:rest('post').sort((a,b)=>bdFav(a,b)||b.g.date-a.g.date),
+  const sport=t!=='live'&&t!=='today', L=t==='live'?live:t==='today'?td:xs.filter(x=>x.lg===t), lead=hhPick(L), lk=lead?hhKey(lead.x):'', rest=L.filter(x=>hhKey(x)!==lk), H=S.hh, now=Date.now();
+  const rank=s=>rest.filter(x=>x.g.state===s).sort((a,b)=>bdFav(a,b)||(s==='in'?fpScore(b)-fpScore(a):hhGap(a)-hhGap(b)));
+  const want=[...rank('in'),...rank('post')].slice(0,3).map(hhKey), old=H.sec, ok=old&&old.t===t&&old.k.length===want.length&&now-old.at<18e4&&old.k.every(k=>rest.some(x=>hhKey(x)===k&&x.g.state===old.st[k]));   // stories hold their place for 3 minutes
+  if(!ok) H.sec={t,k:want,at:now,st:Object.fromEntries(rest.map(x=>[hhKey(x),x.g.state]))};
+  const sec=H.sec.k.map(k=>rest.find(x=>hhKey(x)===k)), has=new Set(H.sec.k), of=s=>rest.filter(x=>x.g.state===s&&!has.has(hhKey(x)));
+  const pre=(sport?of('pre'):xs.filter(x=>x.g.state==='pre'&&ymd(x.g.date)===today&&hhKey(x)!==lk)).sort((a,b)=>a.g.date-b.g.date||hxInt(b)-hxInt(a));
+  const next=pre.find(x=>nxFav(x.lg,x.g))||pre.slice().sort((a,b)=>a.g.date-b.g.date||HH_W[b.lg]*hhRk(b)-HH_W[a.lg]*hhRk(a))[0]||null;
+  return {t,sport,lead,sec,next,live:of('in').sort((a,b)=>bdFav(a,b)||fpScore(b)-fpScore(a)),pre:t==='live'?[]:pre.filter(x=>x!==next),post:of('post').sort((a,b)=>bdFav(a,b)||b.g.date-a.g.date),
     tabs:[['live','Live',live.length],['today','Today',td.length],...lgs.map(l=>[l,HLG[l]||l.toUpperCase(),xs.filter(x=>x.lg===l).length])]};
 }
-const ofInk=c=>{ const n=parseInt(c.slice(1),16); return (.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255>.5?'#0A0F1C':'#fff'; };
 const ofX=a=>(Math.max(0,Math.min(100,a))).toFixed(1)+'%';
 function ofSurf(x,c){   // what the lane's field, court, rink or pitch shows
   const {lg,g}=x, k=AR_KIND[lg], si=g.state==='in'?(g.situation||{}):{}, sm=S.ar.sum[hhKey(x)], aid=String(g.away.id), po=String(si.possession||'');
@@ -4734,30 +4722,99 @@ function ofSurf(x,c){   // what the lane's field, court, rink or pitch shows
   if(k==='bs') return g.state==='in'?`<span class="of-bs"><i class="${si.onThird?'on':''}"></i><i class="${si.onSecond?'on':''}"></i><i class="${si.onFirst?'on':''}"></i></span>`:'';
   const AR=window.__GC_AR; return base+(AR&&g.state!=='pre'?AR.shots(x,sm).map(s=>`<i class="of-x ${s.k}${s.l?' l':''}" style="left:${ofX(s.x)};top:${ofX(s.y)};--c:${s.h?c.h:c.a}"></i>`).join(''):'');
 }
-function ofLane(x){
-  const {lg,g,p}=x, k=AR_KIND[lg], c=hhCol(g), pre=g.state==='pre', v=pre?[]:hhWp(x), si=g.state==='in'?(g.situation||{}):{}, w=hxWin(g), ml=NOODDS?null:nxML(g,p), n=v.length, hp=g.state==='in'&&n>1?Math.max(1,Math.min(99,Math.round(v[n-1]))):null;
-  const sit=si.shortDownDistanceText?si.shortDownDistanceText+(si.possessionText?' at '+si.possessionText:''):k==='bs'&&si.outs!=null?`${si.balls}-${si.strikes}, ${si.outs} out${si.outs===1?'':'s'}`:pre&&!NOODDS&&p&&p.line?`${p.line}${p.total?`, total ${p.total}`:''}`:'';
-  const pk=sd=>!ml||ml.sd!==sd?'':pre?`Your pick ${Math.round(ml.m)}%`:g.state==='post'?`Your pick ${w===sd?'✓':w?'✗':''}`:'Your pick';
-  const ez=(t,sd,col)=>`<span class="of-z ${sd}${!pre&&w&&w!==sd?' lo':''}" style="background:${col};color:${ofInk(col)}"><span class="of-n">${t.logo?`<i style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:''}<b>${t.rank&&t.rank<=25?`${t.rank} `:''}${esc(t.abbr||'')}</b></span>${pre?`<span class="of-p">${esc(t.record||'')}</span>`:`<b class="of-s mono">${esc(t.score||'0')}</b>`}${hp!=null?`<span class="of-p">${sd==='home'?hp:100-hp}%</span>`:''}${pk(sd)?`<span class="of-k">${pk(sd)}</span>`:''}</span>`;
-  const st=pre?nxDay(g.date)+nxTime(g.date):g.state==='post'?(g.detail||'Final'):hxClock(lg,g), open=pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`;
-  return `<button class="of-l s-${g.state}${n>1?'':' nw'}" type="button" ${open} style="--tca:${c.a};--tch:${c.h}" aria-label="${esc(`${g.away.short||g.away.abbr}${pre?'':' '+g.away.score} at ${g.home.short||g.home.abbr}${pre?'':' '+g.home.score}, ${st}`)}">${ez(g.away,'away',c.a)}<span class="of-m"><span class="of-f ${k}">${ofSurf(x,c)}<span class="of-t"><b>${esc(st)}</b>${sit?' · '+esc(sit):''}</span></span>${n>1?hhWave(x,v):''}</span>${ez(g.home,'home',c.h)}</button>`;
+/* who led when: lead changes, the biggest hole each side was in, and when the current lead began (share of the game) */
+function fpRun(x){
+  const {lg,g}=x, sm=S.ar.sum[hhKey(x)], k=AR_KIND[lg], el=gameElapsed(g,lg), cur=(+g.home.score||0)-(+g.away.score||0), R={ch:0,hole:{home:0,away:0},at:0,held:{home:false,away:false}};
+  const P=!sm?[]:k==='fb'?(sm.drives||[]).concat(sm.cur?[sm.cur]:[]).flatMap(d=>d.plays):sm.plays||[]; let s=0;
+  const add=(d,e)=>{ if(-d>R.hole.home) R.hole.home=-d; if(d>R.hole.away) R.hole.away=d; const n=Math.sign(d); if(n!==s){ if(n){ const sd=n>0?'home':'away'; if(s||R.held.home||R.held.away) R.ch++; R.back=R.held[sd]; R.held[sd]=true; } R.at=e; s=n; } };
+  for(const p of P){ const a=+p.as, h=+p.hs; if(p.as==null||p.hs==null||isNaN(a)||isNaN(h)) continue; add(h-a,k==='bs'?Math.min(1,((p.inn-1)*2+(/top/i.test(p.half)?.5:1.5))/18):gameElapsed({state:'in',period:p.q||1,clock:p.clk},lg)); }
+  add(cur,el); R.known=P.length>0; return R;
 }
-function bdHTML(B){
-  const AR=window.__GC_AR, L=B.lanes; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
-  S.hh.shown=L.filter(x=>x.g.state!=='pre').map(hhKey);
+const fpNm=t=>t.short||t.name||t.abbr||'', FP_ONE={cfb:1,cbb:1,cbase:1};   // "Texas leads", "Dolphins lead"
+function fpHead(x){
+  const {lg,g,p}=x, u=HH_U[AR_KIND[lg]], A=fpNm(g.away), H=fpNm(g.home), v=(a,b)=>FP_ONE[lg]?b:a, w=hxWin(g), a=+g.away.score||0, h=+g.home.score||0, el=gameElapsed(g,lg), pickOf=L=>L[(+g.id||0)%L.length];
+  if(g.state==='pre') return g.neutral?`${A}, ${H} meet`:`${A} ${v('visit','visits')} ${H}`;
+  if(!w){ if(g.state==='post') return `${A}, ${H} finish level`; if(!a&&!h) return el<.12?`${A}, ${H} underway`:`${A}, ${H} still scoreless`;
+    const R=fpRun(x), sd=R.hole.home>=2*u&&R.hole.home>R.hole.away?'home':R.hole.away>=2*u?'away':null; return sd?`${fpNm(g[sd])} ${v('climb','climbs')} all the way back`:el>=.75?`${A}, ${H} all square late`:`${A}, ${H} all tied up`; }
+  const W=fpNm(g[w]), o=w==='home'?'away':'home', T=fpNm(g[o]), gap=Math.abs(a-h)/u, zero=!(w==='home'?a:h), R=fpRun(x), hole=R.hole[w]/u;
+  if(g.state==='post'){ const m=NOODDS?null:ycModel(g,p), c=m?(m.sd===w?m.pct:100-m.pct):null;
+    if(c!=null&&c<40) return `${W} ${v('stun','stuns')} ${T}`; if(R.known&&hole>=2) return `${W} ${v('storm','storms')} back to beat ${T}`; if(zero) return `${W} ${v('blank','blanks')} ${T}`;
+    if(/OT|SO/.test(g.detail||'')) return `${W} ${v('outlast','outlasts')} ${T}`; if(gap<=1) return `${W} ${v('hold','holds')} off ${T}`; if(gap>=3) return `${W} ${v('roll','rolls')} past ${T}`; return `${W} ${v('beat','beats')} ${T}`; }
+  if(R.known&&el-R.at<.12&&el>.2){ if(hole>=2) return `${W} ${v('storm','storms')} back in front`; if(R.back) return `${W} ${v('steal','steals')} it back`; return `${W} ${v('grab','grabs')} the lead`; }
+  if(zero&&el>=.45&&gap>=1) return `${W} ${v('blank','blanks')} ${T} so far`;
+  if(gap>=3) return el<.5?`${W} ${v('jump','jumps')} all over ${T}`:pickOf([`${W} ${v('blow','blows')} it open`,`${W} ${v('run','runs')} away with it`,`${W} ${v('roll','rolls')} on`]);
+  if(R.known&&R.hole[o]/u>=2.5&&gap<=1.2) return `${T} ${v('close','closes')} in on ${W}`;
+  if(gap<=1.15) return el>=.75?`${W} ${v('cling','clings')} to the lead`:`${W} ${v('edge','edges')} in front`;
+  return el>=.75?`${W} in control late`:pickOf([`${W} ${v('take','takes')} charge`,`${W} ${v('pull','pulls')} ahead`]);
+}
+const fpLine=g=>{ const w=hxWin(g), F=w==='home'?g.home:g.away, B=w==='home'?g.away:g.home; return `${fpNm(F)} ${F.score}, ${fpNm(B)} ${B.score}`; };
+function fpMine(x){   // your pick, in words
+  const ml=NOODDS?null:nxML(x.g,x.p), w=hxWin(x.g); if(!ml) return ''; const n=esc(fpNm(x.g[ml.sd]));
+  return x.g.state==='pre'?`Your pick: <b>${n}, ${Math.round(ml.m)}%</b>`:x.g.state==='post'?`Your pick: <b>${n}</b> ${!w?'':w===ml.sd?'<b class="good">✓</b>':'<b class="bad">✗</b>'}`:`Your pick: <b>${n}, ${!w?'tied':w===ml.sd?'ahead':'behind'}</b>`;
+}
+function fpNow(x){   // what is happening this minute
+  const {lg,g}=x, si=g.state==='in'?(g.situation||{}):{}, k=AR_KIND[lg];
+  if(k==='fb'&&si.possession&&(si.downDistanceText||si.shortDownDistanceText)){ const T=String(si.possession)===String(g.away.id)?g.away:g.home; return `${fpNm(T)} ball, ${si.downDistanceText||si.shortDownDistanceText}`; }
+  if(k==='bs'&&si.outs!=null) return `${si.balls}-${si.strikes}, ${si.outs} out${si.outs===1?'':'s'}`; return '';
+}
+const fpLast=x=>{ const AR=window.__GC_AR, t=String(((x.g.situation||{}).lastPlay||{}).text||(AR&&AR.lastText(x,S.ar.sum[hhKey(x)]))||'').replace(/^\([^)]*\)\s*/,''); return t.length>110?t.slice(0,108).replace(/\s\S*$/,'')+'…':t; };
+function fpWave(x,v){   // ink line, home team above the middle
+  const N=v.length; if(N<2) return ''; const X=i=>i/(N-1)*99, Y=h=>50-(h-50)*.9, st=Math.max(1,Math.floor(N/200)), P=[]; for(let i=0;i<N;i+=st) P.push(i); if(P[P.length-1]!==N-1) P.push(N-1);
+  return `<span class="fp-w" role="img" aria-label="Chance to win through the game: ${esc((v[N-1]>=50?x.g.home:x.g.away).abbr||'')} ${Math.round(Math.max(v[N-1],100-v[N-1]))}% now"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="50" x2="100" y2="50"/><polyline points="${P.map(i=>X(i).toFixed(2)+','+Y(v[i]).toFixed(1)).join(' ')}"/></svg><i style="top:${Y(v[N-1]).toFixed(1)}%"></i></span>`;
+}
+/* The lead's picture. Football: the big play itself (a pass arcs, a run stays on the grass), with this drive under it while live.
+   Every other sport: the court, rink or pitch with the latest shots. */
+function fpArt(x,c){
+  const {lg,g}=x, k=AR_KIND[lg], sm=S.ar.sum[hhKey(x)], css=`--tca:${c.a};--tch:${c.h}`;
+  if(g.state==='pre'){ const t=(T,col)=>`<span style="background:${col}">${T.logo?`<img src="${esc(T.logo)}" alt="">`:`<b>${esc(T.abbr||'')}</b>`}</span>`; return `<span class="fp-vs">${t(g.away,c.a)}<i>${esc(nxTime(g.date))}</i>${t(g.home,c.h)}</span>`; }
+  if(k!=='fb') return `<span class="of-f ${k} fp-c" style="${css}">${ofSurf(x,c)}</span>`;
+  const aid=String(g.away.id), sw=fpSwing(x);
+  const nums=[10,20,30,40,50,60,70,80,90].map(a=>`<i class="n" style="left:${((a+10)/1.2).toFixed(2)}%">${a<=50?a:100-a}</i>`).join('');
+  let art='', head=0; if(sw&&sw.p){ const p=sw.p, aw=p.s.team===aid, s=aw?100-p.s.ytez:p.s.ytez, e=Math.max(-4,Math.min(104,s+(aw?1:-1)*p.sy)), dir=e>=s?1:-1, pass=/pass/i.test(p.ty), dist=Math.abs(e-s), top=pass?Math.min(28,5+dist*.38):0, mx=(s+e)/2+10, col=aw?c.a:c.h; head=Math.max(8,top-10); const y=head+13;
+    const n=Math.abs(p.sy), lab=/touchdown/i.test(p.ty)||p.sc?`${n}-yard touchdown`:`${n}-yard ${pass?'pass':'run'}`;
+    art=`<svg viewBox="0 0 120 ${head+28}" aria-hidden="true">${pass?`<path class="sh" d="M${s+10} ${y}Q${mx} ${y-1} ${e+10} ${y}"/><path class="pa" d="M${s+10} ${y}Q${mx} ${y-2*top} ${e+10} ${y}"/><ellipse cx="${mx}" cy="${y-top}" rx="3" ry="1.9" transform="rotate(${dir*-12} ${mx} ${y-top})"/>`:`<path class="ru" d="M${s+10} ${y}L${e+10-dir*3} ${y}"/><path class="hd" d="M${e+10} ${y}l${-dir*3.6} -2.4v4.800z"/>`}<circle cx="${s+10}" cy="${y}" r="1.7" fill="${col}"/>${pass?`<circle class="en" cx="${e+10}" cy="${y}" r="1.7"/>`:''}</svg><b class="fp-y ${(s+e)/2>50?'l':'r'}">${lab}</b>`; }
+  const st=ofSurf(x,c), field=in_=>`<span class="fp-f" style="${css}">${nums}${in_}</span>`;
+  if(art) return `<span class="fp-a" style="aspect-ratio:120/${(head+28).toFixed(1)};--fh:${(2800/(head+28)).toFixed(1)}%">${field('')}${art}</span>`;
+  return `<span class="fp-a flat">${field(`<span class="fp-in">${st}</span>`)}</span>`;
+}
+function fpLead(P,sport){
+  const {x,why}=P, {lg,g,p}=x, c=hhCol(g), pre=g.state==='pre', live=g.state==='in', v=pre?[]:hhWp(x), n=v.length, sw=fpSwing(x), hl=fpHead(x), len=hl.length, word=Math.max(...hl.split(' ').map(s=>s.length));
+  const go=pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`, hp=n>1?Math.max(1,Math.min(99,Math.round(v[n-1]))):null, now=fpNow(x), last=fpLast(x), w=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
+  const st=live?hxClock(lg,g):pre?nxDay(g.date)+nxTime(g.date):g.detail||'Final', line=!NOODDS&&p&&p.line?`${p.line}${p.total?`, total ${p.total}`:''}`:'';
+  const wh=sw?fpNm(sw.m.ab===g.home.abbr?g.home:g.away):'', big=sw?`${g.state==='post'?'The play of the game':sw.new?'The big play just now':'The biggest play lately'}: <b>${esc(sw.m.txt)}</b>. It lifted ${FP_ONE[lg]||AR_KIND[lg]==='sc'?'':'the '}${esc(wh)}${/s$/.test(wh)?'’':'’s'} chances by ${sw.m.d} points.`:'';
+  const txt=pre?[line?`Line: <b>${esc(line)}</b>.`:'',g.tv?`On ${esc(g.tv)}.`:'',w?`${esc(w.lab)}.`:''].filter(Boolean).join(' '):[big,now?`<b>${esc(now)}.</b>`:!sw&&last?esc(last):''].filter(Boolean).join(' ');
+  const drv=live&&AR_KIND[lg]==='fb'&&hhBall(x)!=null&&sw&&sw.p?`<span class="fp-d" style="--tca:${c.a};--tch:${c.h}"><span class="of-f fb">${ofSurf(x,c)}</span></span>`:'';
+  return `<article class="fp-l"><button class="fp-hb" type="button" ${go}><span class="fp-k"><b>${why}</b><span>${sport?'':esc(HLG[lg]||'')+' · '}${live?`<em>${esc(st)}</em>`:esc(st)}</span></span><span class="fp-h1" role="heading" aria-level="2" style="font-size:min(112px,${Math.min(17.2,178/(len*.45),186/(word*.5)).toFixed(1)}cqw)">${esc(hl)}</span>${fpArt(x,c)}</button>
+    <div class="fp-t${n>1||drv?'':' one'}"><div><h3>${esc(pre?`${fpNm(g.away)} at ${fpNm(g.home)}`:fpLine(g))}</h3>${txt?`<p>${txt}</p>`:''}<p>${fpMine(x)}</p></div>${n>1||drv?`<div>${n>1?`${fpWave(x,v)}<span class="fp-p"><span>${esc(fpNm(g.away))} ${100-hp}%</span><span>${esc(fpNm(g.home))} ${hp}%</span></span>`:''}${drv}</div>`:''}</div></article>`;
+}
+const fpSq=(t,col)=>`<i style="background:${col}"></i>${t.rank&&t.rank<=25?`<small>${t.rank}</small>`:''}${esc(t.abbr||'')} ${esc(t.score||'0')}`;
+function fpStory(x,sport){
+  const {lg,g}=x, c=hhCol(g), v=hhWp(x), sw=fpSwing(x), now=fpNow(x), last=fpLast(x), go=!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`;
+  const s=sw&&(sw.new||!now)?`${esc(sw.m.txt)}: ${esc(sw.m.ab)} +${sw.m.d}% to win.`:now?esc(now)+'.':esc(last);
+  return `<button class="fp-s" type="button" ${go}><span class="fp-h2" role="heading" aria-level="3">${esc(fpHead(x))}</span>${s?`<span>${s}</span>`:''}<span>${fpMine(x)}</span>${v.length>1?fpWave(x,v):''}<span class="fp-sc">${fpSq(g.away,c.a)}${fpSq(g.home,c.h)}<em>${sport?'':esc(HLG[lg]||'')+' '}${esc(g.state==='in'?hxClock(lg,g):g.detail||'Final')}</em></span></button>`;
+}
+function fpRow(x,sport){
+  const {lg,g,p}=x, pre=g.state==='pre', w=hxWin(g), on=mvHas(lg,g.id), rk=t=>t.rank&&t.rank<=25?`<small>${t.rank}</small> `:'', F=w==='home'?g.home:g.away, B=w==='home'?g.away:g.home, wx=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
+  const nm=pre?`${rk(g.away)}${esc(fpNm(g.away))} at ${rk(g.home)}${esc(fpNm(g.home))}`:`<b>${rk(F)}${esc(fpNm(F))} ${esc(F.score||'0')}</b>, ${rk(B)}${esc(fpNm(B))} ${esc(B.score||'0')}`, st=pre?nxDay(g.date)+nxTime(g.date):g.state==='post'?g.detail||'Final':hxClock(lg,g);
+  const sub=[sport?'':esc(HLG[lg]||''),fpMine(x),p&&p.best&&p.value&&!NOODDS?'<b class="bad">★ Value</b>':'',wx?esc(wx.lab):''].filter(Boolean).join(' · ');
+  return `<div class="fp-r"><button type="button" ${pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`}><span><span>${nm}</span>${sub?`<small>${sub}</small>`:''}</span><em class="${g.state}">${esc(st)}</em></button><button class="fp-m" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
+}
+function fpNext(x){   // the black box: your team's next game today, or the next one to start
+  const {lg,g,p}=x, R=lg==='nfl'&&S.sim&&S.sim.root, q=R&&(R.games||[]).find(y=>y.id===g.id), lab={playoff:'playoff',divWin:'division',seed1:'#1 seed'}, two=isFav(lg,g.away)&&isFav(lg,g.home);
+  const st=q?[['home',q.home,0],['away',q.away,1]].filter(z=>isFav(lg,g[z[0]])&&q.fx[z[1]]).map(([,t,i])=>{ const [k,v]=Object.entries(q.fx[t]).sort((a,b)=>Math.abs(b[1][0]-b[1][1])-Math.abs(a[1][0]-a[1][1]))[0]; return `${NFLN[t]||t} ${lab[k]} odds: ${hmPct(v[i])} with a win, ${hmPct(v[1-i])} with a loss.`; }):[];
+  const line=!NOODDS&&p&&p.line?`Line: ${p.line}${p.total?`, total ${p.total}`:''}.`:'', mine=fpMine(x);
+  return `<button class="fp-n" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span>${two?'Your teams meet':nxFav(lg,g)?'Your team, next up':'Next up'}, ${esc(nxDay(g.date)+nxTime(g.date))}${g.tv?`, ${esc(g.tv)}`:''}</span><span class="fp-h2" role="heading" aria-level="3">${esc(fpHead(x))}</span><span>${st.map(esc).join(' ')||esc(line)}${mine?` ${mine}`:''}</span></button>`;
+}
+function fpHTML(B){
+  const AR=window.__GC_AR; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
+  S.hh.shown=[...B.sec,...B.live.slice(0,9)].map(hhKey); const d=new Date();
   const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span></button>`).join('')}</div>`;
-  const ax=`<div class="of-ax" aria-hidden="true"><span></span><span>${[10,20,30,40,50,60,70,80,90].map(a=>`<i style="left:${a}%">${a<=50?a:100-a}</i>`).join('')}</span><span></span></div>`;
-  const lgs=[...new Set(L.map(x=>x.lg))], kinds=new Set(L.filter(x=>x.g.state==='in').map(x=>AR_KIND[x.lg]));
-  const groups=lgs.map(lg=>`${B.sport?'':`<h3 class="of-h">${esc(HLG[lg]||'')}</h3>`}<div class="of-g">${L.filter(x=>x.lg===lg).map(ofLane).join('')}${AR_KIND[lg]==='fb'?ax:''}</div>`).join('');
-  const cap=[kinds.has('fb')?'Football: the colored bar is this drive.':'',kinds.has('bb')||kinds.has('hk')||kinds.has('sc')?'Dots: the latest shots, hollow = missed, biggest = newest.':'',L.some(x=>hhWp(x).length>1&&x.g.state!=='pre')?'Wave: ESPN’s chance to win, up for the home team (right), down for the away team (left).':''].filter(Boolean).join(' ');
-  const none=!L.length?`<p class="nx-mu hh-only">${B.hero&&B.hero.x.g.state==='in'?'The only live game is up top.':B.pre.length||B.post.length||B.live.length?'':B.hero?'That’s the only game.':'No games here.'}</p>`:'';
-  const sw=AR?L.filter(x=>x.g.state==='in').flatMap(x=>{ const sm=S.ar.sum[hhKey(x)], v=sm&&sm.wp?sm.wp.map(q=>q.h):[]; return v.length>1?AR.swings(x,sm,v,v.length-(AR_KIND[x.lg]==='bb'?60:30)).map(m=>({x,m})):[]; }).sort((a,b)=>b.m.d-a.m.d).slice(0,3):[];
-  const cards=(t,a)=>a.length?`<h3 class="of-h">${t} <span>${a.length}</span></h3><div class="hx-rail">${a.map(hxCard).join('')}</div>`:'', more=cards('More live games',B.live)+cards('Up next',B.pre)+cards('Final',B.post)+(B.sport?`<div class="hx-rail bd-e"><button class="hx-end" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button></div>`:'');
-  const title=B.t==='live'?'Live now':B.t==='today'?'Today':HLG[B.t]||'';
-  return `<section class="nx-card of" aria-label="${esc(title)}"><div class="nx-sh"><h2>${esc(title)}</h2></div>${chips}${groups}${none}${cap?`<p class="of-c">${cap}</p>`:''}</section>
-  ${sw.length?`<section class="nx-card of-sw" aria-label="Biggest recent swings"><div class="nx-sh"><h2>Biggest recent swings</h2></div>${sw.map(({x,m})=>{ const T=m.ab===x.g.home.abbr?x.g.home:x.g.away; return `<button type="button" data-arena="${x.lg}|${x.g.id}">${T.logo?`<img src="${esc(T.logo)}" alt="">`:'<i></i>'}<span><b>${esc(m.txt.replace(/, [^,]*$/,''))}</b><span>${esc((m.txt.match(/, ([^,]*)$/)||['',''])[1])} · ${esc(x.g.away.abbr)} at ${esc(x.g.home.abbr)}</span></span><b class="mono">${esc(m.ab)} +${m.d}%</b></button>`; }).join('')}</section>`:''}${more?`<section class="nx-card of-more" aria-label="More games">${more}</section>`:''}`;
+  const rows=(t,a)=>a.length?`<section class="fp-b" aria-label="${t}"><h2>${t}</h2><div class="fp-g">${a.map(x=>fpRow(x,B.sport)).join('')}</div></section>`:'';
+  return `<section class="fp-top" aria-label="Front page"><div class="fp-mh"><b>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</b><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${chips}</section>
+  <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
+  ${rows('Also playing',B.live)}${rows('Up next',B.pre)}${rows('Finals',B.post)}${B.sport?`<button class="nx-btn fp-full" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button>`:''}`;
 }
-/* ESPN's game summary carries the wave and the shots: a single leader every 15 s while live, each live lane about every 90 s (2 minutes when
+/* ESPN's game summary carries the wave, the plays and the shots: the lead story every 15 s while live, each other live game about every 90 s (2 minutes when
    ESPN has no win chance for that sport), a final once. One request at a time; the scoreboard moves scores, the ball and the newest win %. */
 async function hhTick(){
   const H=S.hh; if(H.busy||document.hidden||S.league!=='home'||!S.home.t||!window.__GC_AR) return;
@@ -4776,9 +4833,6 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bdt]'); i
 const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
 const hxInt=x=>(x.p&&x.p.best?4:0)+(x.p&&x.p.pick?2:0)+((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?1:0);
 const hxGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score); return isNaN(a)||isNaN(h)?99:Math.abs(a-h)/(x.lg==='nba'||x.lg==='cbb'?3:1); };
-/* Dec 24 2026: the card names the model's actual pick, like the score strip, the sport pages and the record. It used to name whichever side the
-   market-blended % favored, so a Rams pick (21.3-20.4) read "Model SEA 63%" and was marked right or wrong for the other team. */
-const hxPick=(g,p)=>{ const ml=nxML(g,p); return ml&&{sd:ml.sd,pct:Math.round(ml.m)}; };
 /* Dec 27 2026: the cards on Home are narrow, so ESPN's "5:50 - 2nd" (cut off at "2n") is written Q2 5:50 */
 function hxClock(lg,g){
   const d=String(g.detail||''), P=lg==='nhl'?'P':lg==='cbb'?'H':'Q', per=t=>/ot/i.test(t)?t.toUpperCase():P+parseInt(t,10); let m;
@@ -4786,20 +4840,6 @@ function hxClock(lg,g){
   if((m=/^([\d:.]+)\s*-\s*(\d(?:st|nd|rd|th)|\d*OT)\b/i.exec(d))) return per(m[2])+' '+m[1];
   if((m=/^end (?:of )?(?:the )?(\d(?:st|nd|rd|th)|\d*OT)\b/i.exec(d))) return 'End '+per(m[1]);
   return liveClock(g);
-}
-function hxCard(x){
-  const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:hxPick(g,p), on=mvHas(lg,g.id), w=hxWin(g), mab=ml?esc(g[ml.sd].abbr||g[ml.sd].short||''):'';
-  const tm=(t,side)=>{ const v=!pre?esc(t.score||''):(p&&p.proj&&!NOODDS?`<i>${esc(side==='away'?p.proj[0]:p.proj[1])}</i>`:'');
-    return `<span class="hx-t${!pre&&w&&w!==side?' lo':''}">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<b class="hx-nl"></b>'}<b>${esc(t.abbr||t.short||'')}</b>${t.rank&&t.rank<=25?`<em>${t.rank}</em>`:'<em></em>'}<span class="mono">${v}</span></span>`; };
-  let foot=''; const ww=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
-  if(ml){
-    foot=pre?`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${ml.pct}%</span>`
-      :g.state==='in'?`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${!w?'tied':w===ml.sd?'<span class="good">ahead</span>':'<span class="bad">behind</span>'}</span>`
-      :`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${!w?'':w===ml.sd?'<span class="good">✓</span>':'<span class="bad">✗</span>'}</span>`;
-    if(p.best&&p.value) foot+='<span class="hx-star" title="Value pick">★</span>'; }
-  else if(!NOODDS) foot='<span class="hx-pk"><i>No pick</i></span>';
-  const st=g.state==='in'?`<span class="nx-live">${esc(hxClock(lg,g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
-  return `<div class="hx-c s-${g.state}${nxFav(lg,g)?' fav':''}"><button class="hx-o" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}" aria-label="${esc((g.away.short||g.away.abbr||'')+' at '+(g.home.short||g.home.abbr||''))}"><span class="hx-h"><span class="hx-lg">${esc(HLG[lg]||lg.toUpperCase())}</span><span class="hx-st">${st}</span></span>${tm(g.away,'away')}${tm(g.home,'home')}${ww?`<span class="hx-w">${esc(ww.lab)}</span>`:''}${foot?`<span class="hx-f">${foot}</span>`:''}</button><button class="hx-mv" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
 }
 function hxWx(xs){   // Dec 24 2026: bad-weather flags on Home, today's outdoor games only
   const z=xs.filter(x=>(LEAGUES[x.lg]||{}).wx&&!x.g.indoor&&x.g.state!=='post').slice(0,24); if(!z.length||S.hxWxAt&&Date.now()-S.hxWxAt<10*6e4) return; S.hxWxAt=Date.now();
@@ -4962,11 +5002,11 @@ document.addEventListener('change',e=>{ if(e.target.id==='mtlg'){ S.hm3.addLg=e.
 function nxHomeTop(){
   hmLoad();
   const xs=nxScope();
-  hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.hero?hhKey(B.hero.x):'';
-  let h=B?(B.hero?hhHero(B.hero):'')+bdHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
+  hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.lead?hhKey(B.lead.x):'';
+  let h=B?fpHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
   let cols=hmTeams()+hmRoot()+hmBracket()+hmNight();
   h+=`<div class="nx-cols">${cols}</div>`;
-  return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
+  return h.replace(/\/500-dark\//g,'/500/')+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }
 function renderHome(){
   const el=$('hist'); if(!el) return;
