@@ -135,7 +135,7 @@ with sync_playwright() as p:
                 extra.close()
             click_all(pg, "[data-pclose]", 1, 500)
 
-    for view in ("stars", "mv", "lines", "odds", "bracket", "hist", "status", "ufc", "pga", "arena", "props"):
+    for view in ("stars", "mv", "lines", "odds", "ranks", "bracket", "hist", "status", "ufc", "pga", "arena", "props"):
         home(); where[0] = "page " + view; open_view(view); pg.wait_for_timeout(7000); wide(pg)
         if view == "hist":
             click_all(pg, "details[data-hs] > summary", 14, 700); wide(pg)

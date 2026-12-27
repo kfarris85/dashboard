@@ -39,89 +39,63 @@ NFL_DIV = {"AFC East": "BUF MIA NE NYJ", "AFC North": "BAL CIN CLE PIT", "AFC So
            "NFC East": "DAL NYG PHI WAS", "NFC North": "CHI DET GB MIN", "NFC South": "ATL CAR NO TB", "NFC West": "ARI LA SEA SF"}
 NFL_HFA, NFL_SD = 2.1, 13.0
 
-def sim_nfl():
+NFL_RUNS, _NFL = 100000, {}
+STAKES = ((30, "Very high"), (15, "High"), (5, "Medium"), (0, "Low"))     # biggest swing, in points, of any team's odds
+
+def nfl_runs():
+    """100,000 seasons from the NFL ratings, seeded with the league's real tiebreakers (nfl_tiebreak.py, Dec 27 2026).
+    The season odds and Who to root for read the same runs, so they always agree."""
+    if _NFL: return _NFL
+    sys.path.insert(0, os.path.join(os.path.abspath(ROOT), "scripts")); import nfl_tiebreak as tb
+    n = NFL_RUNS if tb.FAST else 2000
+    if not tb.FAST: log("numba is missing: only", n, "NFL runs")
+    rng = np.random.default_rng(20261222)
     R = jload(os.path.join(D, "nfl_ranks.json"))["teams"]
     g = pd.read_csv(io.BytesIO(fetch("https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv", "games.csv")))
     season = int(g[g.game_type == "REG"].season.max())
-    g = g[(g.season == season) & (g.game_type == "REG")]
-    teams = sorted(R.keys()); ix = {t: i for i, t in enumerate(teams)}
-    div = {t: d for d, s in NFL_DIV.items() for t in s.split()}
-    assert set(div) == set(teams), "NFL team list changed"
-    done, left = g[g.home_score.notna()], g[g.home_score.isna()]
-    w0 = np.zeros(len(teams))
-    for r in done.itertuples():
-        h, a = ix[r.home_team], ix[r.away_team]
-        if r.home_score > r.away_score: w0[h] += 1
-        elif r.home_score < r.away_score: w0[a] += 1
-        else: w0[h] += .5; w0[a] += .5
+    g = g[(g.season == season) & (g.game_type == "REG")].reset_index(drop=True)
+    teams = sorted(R.keys()); ix = {t: i for i, t in enumerate(teams)}; dn = list(NFL_DIV)
+    dv = {t: i for i, d in enumerate(dn) for t in NFL_DIV[d].split()}
+    assert set(dv) == set(teams), "NFL team list changed"
+    div = np.array([dv[t] for t in teams])
     rat = np.array([R[t]["rating"] for t in teams], float)
-    H = np.array([ix[t] for t in left.home_team]); A = np.array([ix[t] for t in left.away_team])
-    neu = (left.location.values == "Neutral")
-    mu = rat[H] - rat[A] + np.where(neu, 0, NFL_HFA)
-    p_home = 0.5 * (1 + np.vectorize(math.erf)(mu / NFL_SD / math.sqrt(2)))
-    W = np.tile(w0, (N_SIM, 1))
-    if len(left):
-        hw = RNG.random((N_SIM, len(left))) < p_home
-        for j in range(len(left)):
-            W[:, H[j]] += hw[:, j]; W[:, A[j]] += ~hw[:, j]
-    W = W + RNG.random(W.shape) * 1e-3          # random tiebreak (real NFL tiebreakers not modelled)
-    out = {t: dict(divWin=0, playoff=0, seed1=0, wins=0.0) for t in teams}
-    for conf in ("AFC", "NFC"):
-        divs = [d for d in NFL_DIV if d.startswith(conf)]
-        cidx = [ix[t] for d in divs for t in NFL_DIV[d].split()]
-        winners = np.stack([np.array([ix[t] for t in NFL_DIV[d].split()])[np.argmax(W[:, [ix[t] for t in NFL_DIV[d].split()]], axis=1)] for d in divs], axis=1)
-        for k in range(N_SIM):
-            dw = winners[k]; rest = [c for c in cidx if c not in dw]
-            seeds = sorted(dw, key=lambda c: -W[k, c]) + sorted(rest, key=lambda c: -W[k, c])[:3]
-            for s_i, c in enumerate(seeds):
-                o = out[teams[c]]; o["playoff"] += 1
-                if s_i < 4: o["divWin"] += 1
-                if s_i == 0: o["seed1"] += 1
-    meanW = W.mean(axis=0)
-    res = []
-    for t in teams:
-        o = out[t]; i = ix[t]
-        res.append(dict(team=t, div=div[t], rating=R[t]["rating"], w=float(w0[i]), wins=round(float(meanW[i]), 1),
-                        playoff=round(100 * o["playoff"] / N_SIM, 1), divWin=round(100 * o["divWin"] / N_SIM, 1), seed1=round(100 * o["seed1"] / N_SIM, 1)))
-    return dict(season=season, gamesLeft=int(len(left)), teams=sorted(res, key=lambda x: (-x["playoff"], -x["wins"])),
-                note="Ratings = your NFL model power rating; home field 2.1; game SD 13. Ties broken at random (NFL tiebreakers not modelled).")
+    H = np.array([ix[t] for t in g.home_team]); A = np.array([ix[t] for t in g.away_team])
+    todo = g.home_score.isna().values; L = np.flatnonzero(todo)
+    mu = rat[H] - rat[A] + np.where(g.location.values == "Neutral", 0, NFL_HFA)
+    p = 0.5 * (1 + np.vectorize(math.erf)(mu / NFL_SD / math.sqrt(2)))
+    diff = (g.home_score - g.away_score).values; fixed = np.where(diff > 0, 1., np.where(diff < 0, 0., .5))
+    hw = rng.random((n, len(L)), dtype=np.float32) < p[L]
+    M = {k: np.zeros((n, len(teams)), bool) for k in ("playoff", "divWin", "seed1")}; wins = np.zeros(len(teams))
+    for c0 in range(0, n, 10000):
+        h = hw[c0:c0 + 10000]; res = np.tile(fixed, (len(h), 1)); res[:, L] = h
+        sd = tb.seeds(H, A, res, div, div // 4, 3, 20261222 + c0); rows = c0 + np.arange(len(h))
+        for c in range(2):
+            M["seed1"][rows, sd[:, c, 0]] = True
+            for k in range(7):
+                M["playoff"][rows, sd[:, c, k]] = True
+                if k < 4: M["divWin"][rows, sd[:, c, k]] = True
+        t = res.sum(axis=0); np.add.at(wins, H, t); np.add.at(wins, A, len(h) - t)
+    assert (M["playoff"].sum(axis=1) == 14).all() and (M["divWin"].sum(axis=1) == 8).all()
+    w0 = np.zeros(len(teams)); dn_ = ~todo
+    np.add.at(w0, H[dn_], fixed[dn_]); np.add.at(w0, A[dn_], 1 - fixed[dn_])
+    _NFL.update(n=n, season=season, teams=teams, div={t: dn[dv[t]] for t in teams}, R=R, left=g.iloc[L].reset_index(drop=True), p=p[L], hw=hw, M=M, wins=wins / n, w0=w0)
+    return _NFL
+
+NFL_NOTE = "Ratings = your NFL model power rating; home field 2.1; game SD 13. Ties use the NFL's tiebreakers through strength of schedule."
+
+def sim_nfl():
+    X = nfl_runs(); M = X["M"]
+    res = [dict(team=t, div=X["div"][t], rating=X["R"][t]["rating"], w=float(X["w0"][i]), wins=round(float(X["wins"][i]), 1),
+                **{k: round(100 * float(M[k][:, i].mean()), 1) for k in M}) for i, t in enumerate(X["teams"])]
+    return dict(season=X["season"], gamesLeft=int(len(X["left"])), runs=X["n"], teams=sorted(res, key=lambda x: (-x["playoff"], -x["wins"])), note=NFL_NOTE)
 
 def nfl_root():
     """Who to root for (Dec 22 2026): how much each game left in the next unplayed week moves every team's playoff, division
-    and #1-seed odds. Same ratings and rules as sim_nfl, 100,000 runs; each game's effect = odds in the runs where the home
-    team wins vs the runs where the away team wins. Own random stream, so the season odds above don't change."""
-    n = 100000; rng = np.random.default_rng(20261222)
-    R = jload(os.path.join(D, "nfl_ranks.json"))["teams"]
-    g = pd.read_csv(io.BytesIO(fetch("https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv", "games.csv")))
-    g = g[(g.season == g[g.game_type == "REG"].season.max()) & (g.game_type == "REG")]
-    teams = sorted(R.keys()); ix = {t: i for i, t in enumerate(teams)}
-    done, left = g[g.home_score.notna()], g[g.home_score.isna()].reset_index(drop=True)
+    and #1-seed odds: the odds in the runs where the home team wins vs the runs where the away team wins.
+    stakes (Dec 27 2026) = the tag on the game cards, from the biggest single swing for any team (STAKES above)."""
+    X = nfl_runs(); n, M, teams, left, hw = X["n"], X["M"], X["teams"], X["left"], X["hw"]
     if not len(left): return dict(week=None, games=[], base={})
-    w0 = np.zeros(len(teams), np.float32)
-    for r in done.itertuples():
-        h, a = ix[r.home_team], ix[r.away_team]
-        w0[h] += 1 if r.home_score > r.away_score else .5 if r.home_score == r.away_score else 0
-        w0[a] += 1 if r.away_score > r.home_score else .5 if r.home_score == r.away_score else 0
-    rat = np.array([R[t]["rating"] for t in teams], float)
-    H = np.array([ix[t] for t in left.home_team]); A = np.array([ix[t] for t in left.away_team])
-    mu = rat[H] - rat[A] + np.where(left.location.values == "Neutral", 0, NFL_HFA)
-    p_home = 0.5 * (1 + np.vectorize(math.erf)(mu / NFL_SD / math.sqrt(2)))
-    hw = rng.random((n, len(left))) < p_home
-    W = np.tile(w0, (n, 1))
-    for j in range(len(left)):
-        W[:, H[j]] += hw[:, j]; W[:, A[j]] += ~hw[:, j]
-    W += rng.random(W.shape, dtype=np.float32) * 1e-2      # random tiebreak, like sim_nfl
-    rows = np.arange(n)
-    M = {k: np.zeros((n, len(teams)), bool) for k in ("playoff", "divWin", "seed1")}
-    for conf in ("AFC", "NFC"):
-        cidx = np.array([ix[t] for d, x in NFL_DIV.items() if d.startswith(conf) for t in x.split()])
-        dw = np.stack([np.array([ix[t] for t in x.split()])[np.argmax(W[:, [ix[t] for t in x.split()]], axis=1)] for d, x in NFL_DIV.items() if d.startswith(conf)], axis=1)
-        for k in range(4): M["divWin"][rows, dw[:, k]] = True
-        M["seed1"][rows, dw[rows, np.argmax(np.take_along_axis(W, dw, axis=1), axis=1)]] = True
-        rest = np.where(M["divWin"][:, cidx], -1.0, W[:, cidx]); wc = cidx[np.argsort(-rest, axis=1)[:, :3]]
-        for k in range(3): M["playoff"][rows, wc[:, k]] = True
-    M["playoff"] |= M["divWin"]
-    base = {t: {k: round(100 * float(M[k][:, ix[t]].mean()), 1) for k in M} for t in teams}
+    base = {t: {k: round(100 * float(M[k][:, i].mean()), 1) for k in M} for i, t in enumerate(teams)}
     wk = int(left.week.min()); out = []
     for j in np.flatnonzero(left.week.values == wk):
         x = left.iloc[j]; y = hw[:, j]; nh, na = int(y.sum()), int((~y).sum())
@@ -132,8 +106,10 @@ def nfl_root():
             se = np.sqrt(a * (1 - a) / nh + b * (1 - b) / na)
             for i, t in enumerate(teams):
                 if abs(a[i] - b[i]) >= max(0.01, 4 * se[i]): fx.setdefault(t, {})[k] = [round(100 * float(a[i]), 1), round(100 * float(b[i]), 1)]
-        out.append(dict(id=str(int(x.espn)) if pd.notna(x.espn) else None, date=str(x.gameday), time=str(x.gametime), home=x.home_team, away=x.away_team, pHome=round(100 * float(p_home[j]), 1), fx=fx))
-    return dict(week=wk, games=out, base=base, runs=n, note="Odds if the home team wins, then if the away team wins. Ties in the standings are broken at random.")
+        big = max((abs(v[0] - v[1]) for m in fx.values() for v in m.values()), default=0)
+        out.append(dict(id=str(int(x.espn)) if pd.notna(x.espn) else None, date=str(x.gameday), time=str(x.gametime), home=x.home_team, away=x.away_team, pHome=round(100 * float(X["p"][j]), 1),
+                        stakes=next(l for c, l in STAKES if big >= c), swing=round(big, 1), fx=fx))
+    return dict(week=wk, games=out, base=base, runs=n, note="Odds if the home team wins, then if the away team wins. Ties in the standings use the NFL's tiebreakers.")
 
 # ----------------------------------------------------------------- NBA
 NBA_EAST = set("ATL BOS BKN CHA CHI CLE DET IND MIA MIL NY ORL PHI TOR WSH".split())

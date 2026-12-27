@@ -1,3 +1,11 @@
+# NFL tiebreakers, playoff stakes, Power ratings (Dec 27, 2026)
+
+- The owner said yes to three ideas from a look at ScapeGOAT's site.
+- **NFL season sim uses the league's real tiebreakers** (scripts/nfl_tiebreak.py), where ties used to be a coin flip: division, wild card and seeding rules through strength of schedule; the points-based steps after that are still random. `python3 scripts/nfl_tiebreak.py games.csv` rebuilds every real playoff field since 2002: 48 of 48 conference brackets match, seeds and byes included. Season odds and Who to root for now read the same 100,000 runs (was 10,000 and a separate 100,000). The season.yml job installs numba for speed.
+- **Playoff stakes** on NFL Matchup cards, and in War Room (card line plus a table on Who's stronger): `stakes` and `swing` on each game in season_sim.json `root`. The tag is the biggest swing in any team's playoff, division or #1-seed odds: 30+ points Very high, 15+ High, 5+ Medium, under 5 Low. Nightly numbers; it goes away once the game is final. Not a pick.
+- **Power ratings** (menu > Tools, route `#/ranks`): NFL, college football, NBA, college hoops. Rating, change over 7 days, places moved, risers and fallers; offense and defense rank (NFL, hoops); rating with injuries (NBA). NBA and both college leagues count changes from Dec 24 only (PR_FROM), when their upgraded models changed the scale. If another league's model is switched, add its date there.
+- No model or pick changed. BUILD 2026-12-27-pr1.
+
 # Player props page replaces Fantasy (Dec 27, 2026)
 
 - The owner: "Get rid of fantasy on my dashboard and replace it with the player prop."

@@ -224,7 +224,7 @@ with sync_playwright() as p:
     # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
     VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("arena", "Arena"), ("props", "Player props"),
              ("stars", "Best bets"), ("mv", "Multiview"), ("lines", "Line moves"),
-             ("odds", "Season odds"), ("bracket", "Brackets"),
+             ("odds", "Season odds"), ("ranks", "Power ratings"), ("bracket", "Brackets"),
              ("status", "Status page"), ("pga", "PGA Tour"))
     for view, name in VIEWS:
         errs.clear()
@@ -245,6 +245,8 @@ with sync_playwright() as p:
                 pg.evaluate("w=>{ const b=document.querySelector('[data-bkw=\"'+w+'\"]'); if(b) b.click(); }", w)
                 pg.wait_for_timeout(2500)
                 check(not errs, f"Brackets {w.upper()} view opens without errors" + (f": {errs[0]}" if errs else ""))
+        if view == "ranks":   # Dec 27 2026
+            check(pg.locator(".pr .btable tbody tr").count() == 32, "Power ratings lists all 32 NFL teams")
         if view == "props":   # Dec 27 2026: replaces Fantasy; loads props.js and the Streak Board export
             check(pg.locator(".pp-wrap #ppq").count() > 0, "Player props shows its page")
         if view == "arena":   # Dec 15 2026: the Arena draws its own page; check it rendered, and open each game it lists
