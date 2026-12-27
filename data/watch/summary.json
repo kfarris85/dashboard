@@ -1,4 +1,146 @@
 {
+ "totals": [
+  {
+   "lg": "nfl",
+   "gap": 4,
+   "all": {
+    "n": 2,
+    "toward": 0,
+    "away": 2,
+    "flat": 0,
+    "clv": -1.0,
+    "z": -1.41,
+    "w": 0,
+    "l": 2,
+    "pct": 0.0,
+    "zbe": -1.48
+   },
+   "big": {
+    "n": 0,
+    "toward": 0,
+    "away": 0,
+    "flat": 0,
+    "clv": null,
+    "z": null,
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "zbe": null
+   }
+  },
+  {
+   "lg": "cfb",
+   "gap": 6,
+   "all": {
+    "n": 13,
+    "toward": 6,
+    "away": 5,
+    "flat": 2,
+    "clv": 0.31,
+    "z": 0.3,
+    "w": 54,
+    "l": 69,
+    "pct": 43.9,
+    "zbe": -1.88
+   },
+   "big": {
+    "n": 3,
+    "toward": 2,
+    "away": 0,
+    "flat": 1,
+    "clv": 1.33,
+    "z": 1.41,
+    "w": 11,
+    "l": 13,
+    "pct": 45.8,
+    "zbe": -0.64
+   }
+  },
+  {
+   "lg": "nba",
+   "gap": 6,
+   "all": {
+    "n": 142,
+    "toward": 47,
+    "away": 33,
+    "flat": 62,
+    "clv": 0.1,
+    "z": 1.57,
+    "w": 195,
+    "l": 201,
+    "pct": 49.2,
+    "zbe": -1.25
+   },
+   "big": {
+    "n": 20,
+    "toward": 9,
+    "away": 5,
+    "flat": 6,
+    "clv": 0.25,
+    "z": 1.07,
+    "w": 29,
+    "l": 39,
+    "pct": 42.6,
+    "zbe": -1.61
+   }
+  },
+  {
+   "lg": "cbb",
+   "gap": 6,
+   "all": {
+    "n": 899,
+    "toward": 279,
+    "away": 301,
+    "flat": 319,
+    "clv": -0.03,
+    "z": -0.91,
+    "w": 939,
+    "l": 934,
+    "pct": 50.1,
+    "zbe": -1.95
+   },
+   "big": {
+    "n": 82,
+    "toward": 14,
+    "away": 29,
+    "flat": 39,
+    "clv": -0.38,
+    "z": -2.29,
+    "w": 152,
+    "l": 144,
+    "pct": 51.4,
+    "zbe": -0.35
+   }
+  },
+  {
+   "lg": "nhl",
+   "gap": 0.5,
+   "all": {
+    "n": 0,
+    "toward": 0,
+    "away": 0,
+    "flat": 0,
+    "clv": null,
+    "z": null,
+    "w": 81,
+    "l": 62,
+    "pct": 56.6,
+    "zbe": 1.02
+   },
+   "big": {
+    "n": 0,
+    "toward": 0,
+    "away": 0,
+    "flat": 0,
+    "clv": null,
+    "z": null,
+    "w": 17,
+    "l": 8,
+    "pct": 68.0,
+    "zbe": 1.56
+   }
+  }
+ ],
  "models": [
   {
    "id": "cbb",
@@ -31,11 +173,11 @@
    ],
    "past_n": 4923,
    "span": "2022–23 to 2025–26",
-   "n": 20,
+   "n": 28,
    "now": [
-    16.55,
-    16.26,
-    16.75
+    13.9,
+    13.62,
+    14.04
    ]
   },
   {
@@ -50,11 +192,11 @@
    ],
    "past_n": 3231,
    "span": "2024–25 to now",
-   "n": 0,
+   "n": 11,
    "now": [
-    null,
-    null,
-    null
+    0.6923,
+    0.6681,
+    0.6667
    ]
   },
   {
@@ -115,7 +257,7 @@
    ]
   }
  ],
- "updated": "2026-12-27T09:10-06:00",
+ "updated": "2026-12-27T11:44-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -213,6 +355,29 @@
     "roi": 2.8
    },
    "check_note": "2025–26 on, not used to find it",
+   "passed": false
+  },
+  {
+   "id": "wind_under",
+   "name": "NFL unders in 10+ mph wind",
+   "start": "2026-12-28",
+   "past": {
+    "w": 354,
+    "l": 261,
+    "pct": 57.6,
+    "z": 2.57,
+    "roi": 9.9
+   },
+   "past_note": "2016–26 at closing totals, on recorded wind; 2010–15 was 223–199",
+   "now": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "next": [],
+   "note": "Uses the forecast before kickoff, which can read higher or lower than the wind recorded at the stadium.",
    "passed": false
   }
  ]
