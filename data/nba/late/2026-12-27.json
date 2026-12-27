@@ -1,25 +1,25 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27 15:49",
+ "updated": "2026-12-27 16:34",
  "by": "news",
  "notes": [
-  "official report 04:45PM ET"
+  "official report 05:30PM ET"
  ],
  "games": {
   "401910196": {
    "winner": "CLE",
-   "win": 81.0,
+   "win": 82.0,
    "proj": [
     109,
     120
    ],
    "spread_pick": "CLE -10.5",
-   "why": "CLE lineup +4.7 pts; WSH team form +0.6; CLE rated higher by past lines +2.7; home court +2.0; WSH on back-to-back; Kyshawn George (WSH) out; Jamir Watkins (WSH) out; Will Riley (WSH) 50% to play",
+   "why": "CLE lineup +4.8 pts; WSH team form +0.6; CLE rated higher by past lines +3.0; home court +2.0; WSH on back-to-back; Kyshawn George (WSH) out; Jamir Watkins (WSH) out",
    "was": {
     "winner": "CLE",
     "win": 81.0
    },
-   "moved": 0.0
+   "moved": 1.0
   },
   "401910197": {
    "winner": "MIA",
@@ -59,7 +59,7 @@
     115
    ],
    "spread_pick": "MIL +8.5",
-   "why": "ORL lineup +1.8 pts; ORL team form +1.9; ORL rated higher by past lines +4.1; home court +2.0; ORL on back-to-back; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out",
+   "why": "ORL lineup +1.7 pts; ORL team form +1.9; ORL rated higher by past lines +4.2; home court +2.0; ORL on back-to-back; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out",
    "was": {
     "winner": "ORL",
     "win": 74.0
@@ -89,7 +89,7 @@
     111
    ],
    "spread_pick": "DET -1.5",
-   "why": "DET lineup +2.2 pts; POR rated higher by past lines +1.2; home court +2.0; Damian Lillard (POR) out; Cade Cunningham (DET) out; Jalen Duren (DET) out",
+   "why": "DET lineup +2.3 pts; POR rated higher by past lines +1.3; home court +2.0; Damian Lillard (POR) out; Cade Cunningham (DET) out; Jalen Duren (DET) out",
    "was": {
     "winner": "DET",
     "win": 60.0
