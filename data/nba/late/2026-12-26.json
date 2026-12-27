@@ -1,26 +1,11 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 17:50",
+ "updated": "2026-12-26 18:19",
  "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:15PM ET"
  ],
  "games": {
-  "401910191": {
-   "winner": "ORL",
-   "win": 61.0,
-   "proj": [
-    106,
-    109
-   ],
-   "spread_pick": "TOR +4.5",
-   "why": "ORL lineup +1.1 pts; ORL team form +0.5; TOR rated higher by past lines +0.4; home court +2.0; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out",
-   "was": {
-    "winner": "ORL",
-    "win": 60.0
-   },
-   "moved": 1.0
-  },
   "401910192": {
    "winner": "DET",
    "win": 63.0,
@@ -38,25 +23,25 @@
   },
   "401910193": {
    "winner": "DAL",
-   "win": 61.0,
+   "win": 60.0,
    "proj": [
-    108,
+    109,
     112
    ],
    "spread_pick": "DAL -2.5",
-   "why": "PHX lineup +0.5 pts; DAL team form +1.0; DAL rated higher by past lines +1.1; home court +2.0; Dillon Brooks (PHX) out; Mark Williams (PHX) out; Collin Gillespie (PHX) 50% to play; Kyrie Irving (DAL) out; P.J. Washington (DAL) out",
+   "why": "PHX lineup +0.8 pts; DAL team form +1.0; DAL rated higher by past lines +1.0; home court +2.0; Dillon Brooks (PHX) out; Mark Williams (PHX) out; Kyrie Irving (DAL) out; P.J. Washington (DAL) out",
    "was": {
     "winner": "DAL",
     "win": 61.0
    },
-   "moved": 0.0
+   "moved": -1.0
   },
   "401910194": {
    "winner": "MEM",
    "win": 76.0,
    "proj": [
-    116,
-    107
+    115,
+    106
    ],
    "spread_pick": "LAC +9.5",
    "why": "MEM lineup +2.4 pts; MEM team form +2.5; MEM rated higher by past lines +5.7; home court +2.0; Ty Jerome (MEM) out; Darius Garland (LAC) out; Jordan Miller (LAC) out",
