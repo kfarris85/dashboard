@@ -3665,23 +3665,36 @@ function sbRecordHTML(){
 
 /* ---------- Home (Dec 4 2026): today, this week and the big updates across every sport ---------- */
 const HOME_LG=['nfl','cfb','nba','cbb','mlb','cbase','nhl','epl','mls'];
-const HOME_NEWS={nfl:'football/nfl',cfb:'football/college-football',nba:'basketball/nba',cbb:'basketball/mens-college-basketball',mlb:'baseball/mlb',cbase:'baseball/college-baseball',nhl:'hockey/nhl',epl:'soccer/eng.1',mls:'soccer/usa.1'};
 function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2,cbase:mo<2||mo>6})[lg]; }
-S.home=S.home||{ev:{},news:{},t:0};
+S.home=S.home||{ev:{},news:{},t:0,at:{},tr:{},fl:{}};
+/* Dec 27 2026 (the owner: "some games are behind" in the ticker). Home used to reload every sport together: every 45 s with a game live, 5 min
+   without, nothing on screen until the slowest sport answered, and a reload that came due while the phone was in a pocket was skipped and
+   never set again. Now each sport keeps its own clock and shows as soon as it lands: 12 s with a game live or about to start (the sport
+   pages' pace; ESPN's own copy is up to 10 s old), 2 min with games still to come, 5 min otherwise. One heartbeat drives it, so it can't die. */
+const homeSoon=g=>g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5;
+function homeEvery(lg){ const ev=S.home.ev[lg]; if(!ev) return 15000; if(ev.some(g=>(g.state==='in'||homeSoon(g))&&cbKeep(lg,g))) return 12000; return ev.some(g=>g.state==='in')?60000:ev.some(g=>g.state==='pre')?120000:300000; }
+function homeAge(){ const L=HOME_LG.filter(l=>S.home.at[l]), hot=L.filter(l=>S.home.ev[l].some(g=>g.state==='in')), a=(hot.length?hot:L).map(l=>S.home.at[l]); if(a.length) S.home.t=Math.min(...a); }   // "Updated" = the oldest live sport on screen
+let homeDrawT=null, homePress=0;   // a redraw between finger down and finger up would swallow the tap
+addEventListener('pointerdown',()=>{ homePress=Date.now(); },true); ['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{ setTimeout(()=>{ homePress=0; },60); },true));
+function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); },120); }
+async function homeLg(lg){
+  if(S.home.fl[lg]) return; S.home.fl[lg]=true; S.home.tr[lg]=Date.now();
+  try{ const L=LEAGUES[lg], q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
+    const d=await getJSON(API+L.path+'/scoreboard?'+q,15000); if(lg==='cbb'&&!D1) await d1Load;
+    const at=d.savedAt||Date.now(); if(at>=(S.home.at[lg]||0)){ const ev=d1Only(lg,(d.events||[]).map(norm)); ev.forEach(liveFix); S.home.ev[lg]=ev; S.home.at[lg]=at; if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }
+    homeDraw(); }catch(e){}
+  S.home.fl[lg]=false;
+}
+function homeTick(){ if(document.hidden||S.league!=='home'||!S.home.t) return; const now=Date.now(); for(const lg of HOME_LG) if(inSeason(lg)&&now-(S.home.tr[lg]||0)>=homeEvery(lg)) homeLg(lg); }
+setInterval(homeTick,2000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) homeTick(); }); window.addEventListener('pageshow',homeTick); window.addEventListener('online',homeTick);
 async function loadHome(force){
-  if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<60000){ if(S.league==='home') renderHome(); return; }
+  if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<12000){ if(S.league==='home') renderHome(); return; }
   S.homeFlight=true; const tok=S.token; if(!S.home.t&&S.league==='home') renderHome();
   if(!S.dataAt) loadData().then(()=>{ if(S.league==='home') renderHome(); });
-  const jobs=[], news=[];   // Dec 12 2026: headlines no longer hold up the scores (they fill in when they land)
-  for(const lg of HOME_LG){ if(!inSeason(lg)) continue; const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
-    jobs.push(getJSON(API+L.path+'/scoreboard?'+q,15000).then(async d=>{ if(lg==='cbb'&&!D1) await d1Load; S.home.ev[lg]=d1Only(lg,(d.events||[]).map(norm)); if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }).catch(()=>{}));
-    if(HOME_NEWS[lg]) news.push(getJSON(API+HOME_NEWS[lg]+'/news?limit=6',12000).then(d=>{ S.home.news[lg]=(d.articles||[]).filter(a=>a.headline&&a.links&&a.links.web&&!/^(preview|recap)$/i.test(a.type||'')).slice(0,6); /* skip auto-written game previews/recaps */ }).catch(()=>{})); }
-  if(news.length) Promise.all(news).then(()=>{ if(tok===S.token&&S.league==='home'&&S.home.t) renderHome(); });
-  await Promise.all(jobs); S.homeFlight=false; S.home.t=Date.now(); S.last=new Date();
+  await Promise.all(HOME_LG.filter(inSeason).map(homeLg)); S.homeFlight=false; homeAge(); if(!S.home.t) S.home.t=Date.now(); S.last=new Date(S.home.t);
   if(tok===S.token&&S.league==='home') renderHome();
   else if(S.league==='stars'&&S.stMode==='opp') renderOpp();   // Dec 23 2026: opened straight to Best bets, it stayed on "Loading"
-  clearTimeout(S.homeTimer); const live=Object.values(S.home.ev).some(a=>a.some(g=>g.state==='in'));
-  S.homeTimer=setTimeout(()=>{ if(S.league==='home'&&!document.hidden) loadHome(true); },live?45000:300000);
 }
 function homeGames(all){ const out=[]; for(const lg of HOME_LG) for(const g of (S.home.ev[lg]||[])) if(all||cbKeep(lg,g)) out.push({lg,g,p:findPick(g,lg)}); return out; }
 function homeRow(x){

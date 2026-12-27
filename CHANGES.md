@@ -1,3 +1,11 @@
+# Ticker and Home scores keep up (Dec 27, 2026)
+
+- The owner: "Check ticker update interval. Some games are behind." ESPN's feed was current (six live NFL games matched their game pages; its own copy is up to 10 s old). Home was the slow part: every sport reloaded together every 45 s (5 min with nothing live), nothing showed until the slowest sport answered, and a reload that came due while the page was hidden was skipped and never set again, so scores froze until a page change.
+- Home now keeps a clock per sport (`homeEvery`, `homeLg`, one `homeTick` heartbeat): 12 s with a game live or about to start, 2 min with games to come, 5 min otherwise, and right away when the phone wakes or its signal returns. Each sport shows as soon as it lands. An older copy never replaces a newer one, and Home uses the same `liveFix` as the sport pages.
+- "Updated" on Home is the age of the oldest live sport on screen.
+- Arena: every sport with a live game refreshes every 12 s (was up to 60 s for the ones not on screen).
+- Home no longer downloads headlines it never showed. BUILD 2026-12-27-tk1.
+
 # Keep screen on (Dec 27, 2026)
 
 - The owner asked for the phone's screen to stay on while the dashboard is open. **Menu > Keep screen on**, off by default, uses the browser's Screen Wake Lock. It lets go when the page is hidden or closed.
