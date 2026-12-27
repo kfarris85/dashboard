@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:37:48-06:00",
+ "updated": "2026-12-27T10:37:50-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -324,21 +324,21 @@
    "gap_buckets": [
     {
      "gap": "0-2",
-     "n": 96,
+     "n": 104,
      "ats": {
-      "w": 48,
-      "l": 48,
-      "pct": 50.0,
-      "z": -0.47
+      "w": 51,
+      "l": 53,
+      "pct": 49.0,
+      "z": -0.68
      },
      "clv": {
-      "n": 96,
-      "beat": 23,
-      "lost": 23,
-      "flat": 50,
-      "beat_pct": 50.0,
-      "z": 0.0,
-      "avg_pts": -0.04
+      "n": 104,
+      "beat": 24,
+      "lost": 25,
+      "flat": 55,
+      "beat_pct": 49.0,
+      "z": -0.14,
+      "avg_pts": -0.05
      }
     },
     {
@@ -396,21 +396,21 @@
    ],
    "early_line": {
     "line": "morning (~10 AM)",
-    "n": 92,
+    "n": 100,
     "ats": {
-     "w": 47,
-     "l": 45,
-     "pct": 51.1,
-     "z": -0.25
+     "w": 49,
+     "l": 51,
+     "pct": 49.0,
+     "z": -0.68
     },
     "clv": {
-     "n": 92,
+     "n": 100,
      "beat": 37,
-     "lost": 24,
-     "flat": 31,
-     "beat_pct": 60.7,
-     "z": 1.66,
-     "avg_pts": 0.35
+     "lost": 26,
+     "flat": 37,
+     "beat_pct": 58.7,
+     "z": 1.39,
+     "avg_pts": 0.3
     },
     "by_gap": {
      "2": {
