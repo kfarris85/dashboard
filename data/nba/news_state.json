@@ -39,7 +39,6 @@
   "MEM|Ty Jerome": "Out",
   "MEM|GG Jackson": "Out",
   "MEM|Richie Saunders": "Out",
-  "PHX|Collin Gillespie": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out"
@@ -160,7 +159,7 @@
   "OKC|Alex Caruso": "25",
   "OKC|Shai Gilgeous-Alexander": "25"
  },
- "last_trigger": 1798328958,
+ "last_trigger": 1798330758,
  "triggers": [
   {
    "at": "17:19",
@@ -174,6 +173,12 @@
     "CHI Caleb Wilson (31 mpg): Out -> off the list",
     "DAL Naji Marshall (20 mpg): Day-To-Day -> off the list",
     "TOR Jakob Poeltl (28 mpg): Out -> off the list"
+   ]
+  },
+  {
+   "at": "18:19",
+   "why": [
+    "PHX Collin Gillespie (28 mpg): Out -> off the list"
    ]
   }
  ]
