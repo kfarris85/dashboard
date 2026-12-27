@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T10:33:15-06:00",
+ "updated": "2026-12-27T16:33:16-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874423": {
@@ -45,7 +45,15 @@
     "abbr": "ARIZ",
     "name": "Arizona Wildcats"
    },
-   "items": []
+   "items": [
+    {
+     "team": "DUKE",
+     "kind": "injury",
+     "h": "Sources: Duke QB Walker Eget (finger surgery) out for Holiday Bowl",
+     "d": "2026-12-27",
+     "link": "https://www.espn.com/college-football/story/_/id/50892953/sources-duke-qb-walker-eget-finger-holiday-bowl"
+    }
+   ]
   },
   "401874424": {
    "name": "JLab Birmingham Bowl",
@@ -190,6 +198,13 @@
     },
     {
      "team": "MIA",
+     "kind": "coach",
+     "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
+    },
+    {
+     "team": "MIA",
      "kind": "portal",
      "h": "Sources: Miami OL Jackson Cantwell plans to enter transfer portal",
      "d": "2026-12-12",
@@ -298,6 +313,13 @@
      "h": "Sources: Missouri quarterback Austin Simmons, 21, declares for NFL draft",
      "d": "2026-12-07",
      "link": "https://www.espn.com/college-football/story/_/id/50717033/missouri-qb-austin-simmons-declares-nfl-draft"
+    },
+    {
+     "team": "MIZ",
+     "kind": "coach",
+     "h": "Sources: Mark Stoops to take over as Missouri DC as Batoon leaves for Stanford",
+     "d": "2026-12-27",
+     "link": "https://www.espn.com/college-football/story/_/id/50893297/mark-stoops-missouri-dc-corey-batoon-stanford"
     },
     {
      "team": "MIZ",
