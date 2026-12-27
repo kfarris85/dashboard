@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-27",
+ "updated": "2026-12-27 15:49",
+ "by": "news",
+ "notes": [
+  "official report 04:45PM ET"
+ ],
+ "games": {
+  "401910196": {
+   "winner": "CLE",
+   "win": 81.0,
+   "proj": [
+    109,
+    120
+   ],
+   "spread_pick": "CLE -10.5",
+   "why": "CLE lineup +4.7 pts; WSH team form +0.6; CLE rated higher by past lines +2.7; home court +2.0; WSH on back-to-back; Kyshawn George (WSH) out; Jamir Watkins (WSH) out; Will Riley (WSH) 50% to play",
+   "was": {
+    "winner": "CLE",
+    "win": 81.0
+   },
+   "moved": 0.0
+  },
+  "401910197": {
+   "winner": "MIA",
+   "win": 77.0,
+   "proj": [
+    104,
+    113
+   ],
+   "spread_pick": "CHA +10.5",
+   "why": "MIA lineup +2.5 pts; CHA team form +0.4; MIA rated higher by past lines +2.2; home court +2.0; CHA on back-to-back; Moussa Diabate (CHA) out; Kon Knueppel (CHA) out; Naz Reid (CHA) out; Coby White (CHA) out",
+   "was": {
+    "winner": "MIA",
+    "win": 77.0
+   },
+   "moved": 0.0
+  },
+  "401910198": {
+   "winner": "NY",
+   "win": 83.0,
+   "proj": [
+    101,
+    112
+   ],
+   "spread_pick": "NY -10.5",
+   "why": "NY lineup +4.5 pts; BKN team form +0.5; NY rated higher by past lines +3.6; home court +2.0; BKN on back-to-back; Nolan Traore (BKN) out; Miles McBride (NY) out",
+   "was": {
+    "winner": "NY",
+    "win": 82.0
+   },
+   "moved": 1.0
+  },
+  "401910199": {
+   "winner": "ORL",
+   "win": 74.0,
+   "proj": [
+    107,
+    115
+   ],
+   "spread_pick": "MIL +8.5",
+   "why": "ORL lineup +1.8 pts; ORL team form +1.9; ORL rated higher by past lines +4.1; home court +2.0; ORL on back-to-back; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out",
+   "was": {
+    "winner": "ORL",
+    "win": 74.0
+   },
+   "moved": 0.0
+  },
+  "401910200": {
+   "winner": "UTAH",
+   "win": 61.0,
+   "proj": [
+    119,
+    116
+   ],
+   "spread_pick": "UTAH -3.5",
+   "why": "UTAH lineup +0.9 pts; UTAH team form +1.4; UTAH rated higher by past lines +5.0; home court +2.0; UTAH on back-to-back; Jusuf Nurkic (UTAH) out; Darryn Peterson (UTAH) out; Keegan Murray (SAC) out",
+   "was": {
+    "winner": "UTAH",
+    "win": 61.0
+   },
+   "moved": 0.0
+  },
+  "401910201": {
+   "winner": "DET",
+   "win": 60.0,
+   "proj": [
+    108,
+    111
+   ],
+   "spread_pick": "DET -1.5",
+   "why": "DET lineup +2.2 pts; POR rated higher by past lines +1.2; home court +2.0; Damian Lillard (POR) out; Cade Cunningham (DET) out; Jalen Duren (DET) out",
+   "was": {
+    "winner": "DET",
+    "win": 60.0
+   },
+   "moved": 0.0
+  },
+  "401910202": {
+   "winner": "SA",
+   "win": 68.0,
+   "proj": [
+    106,
+    112
+   ],
+   "spread_pick": "SA -3.5",
+   "why": "SA lineup +2.7 pts; SA team form +0.2; home court +2.0; ATL on back-to-back; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out; De'Aaron Fox (SA) out; Victor Wembanyama (SA) out; Stephon Castle (SA) 50% to play",
+   "was": {
+    "winner": "SA",
+    "win": 68.0
+   },
+   "moved": 0.0
+  },
+  "401910203": {
+   "winner": "DEN",
+   "win": 81.0,
+   "proj": [
+    110,
+    121
+   ],
+   "spread_pick": "IND +12.5",
+   "why": "DEN lineup +3.6 pts; IND team form +0.8; DEN rated higher by past lines +3.1; home court +2.0; IND on back-to-back; Tyrese Haliburton (IND) out; Aaron Nesmith (IND) out; Ben Sheppard (IND) out; Pascal Siakam (IND) out; Trevon Brazile (DEN) out; Rui Hachimura (DEN) 15% to play",
+   "was": {
+    "winner": "DEN",
+    "win": 79.0
+   },
+   "moved": 2.0
+  },
+  "401910204": {
+   "winner": "MIN",
+   "win": 53.0,
+   "proj": [
+    116,
+    115
+   ],
+   "spread_pick": "GS +1.5",
+   "why": "MIN lineup +0.7 pts; MIN team form +0.9; MIN rated higher by past lines +1.2; home court +2.0; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Jonathan Kuminga (MIN) 50% to play; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out",
+   "was": {
+    "winner": "MIN",
+    "win": 53.0
+   },
+   "moved": 0.0
+  },
+  "401910205": {
+   "winner": "PHI",
+   "win": 78.0,
+   "proj": [
+    114,
+    105
+   ],
+   "spread_pick": "LAC +9.5",
+   "why": "PHI lineup +2.0 pts; PHI team form +1.0; PHI rated higher by past lines +6.4; home court +2.0; LAC on back-to-back; LeBron James (PHI) out; Joel Embiid (PHI) 15% to play; Darius Garland (LAC) out; Brandon Ingram (LAC) out; Jordan Miller (LAC) out; Baba Miller (LAC) 50% to play",
+   "was": {
+    "winner": "PHI",
+    "win": 75.0
+   },
+   "moved": 3.0
+  },
+  "401910206": {
+   "winner": "LAL",
+   "win": 60.0,
+   "proj": [
+    110,
+    113
+   ],
+   "spread_pick": "LAL -2.5",
+   "why": "MEM lineup +0.7 pts; MEM team form +1.0; LAL rated higher by past lines +0.7; home court +2.0; MEM on back-to-back; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play; Luka Doncic (LAL) 15% to play",
+   "was": {
+    "winner": "LAL",
+    "win": 60.0
+   },
+   "moved": 0.0
+  }
+ }
+}
