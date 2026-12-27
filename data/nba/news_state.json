@@ -38,9 +38,9 @@
   "ATL|Jalen Johnson": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
+  "DEN|Rui Hachimura": "Out",
   "DEN|Spencer Jones": "Out",
   "DEN|Trevon Brazile": "Out",
-  "DEN|Rui Hachimura": "Day-To-Day",
   "DEN|DeMar DeRozan": "Out",
   "DET|Tolu Smith": "Out",
   "DET|Taurean Prince": "Out",
@@ -241,5 +241,8 @@
     "SA Stephon Castle (34 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "DEN Rui Hachimura (28 mpg): Day-To-Day -> Out"
  ]
 }
