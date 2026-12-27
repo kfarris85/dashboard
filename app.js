@@ -1435,6 +1435,25 @@ function stripHTML(items){
 const recTxt=r=>r[0]+r[1]?`${r[0]}\u2013${r[1]}`:null;
 const recCls=r=>r[0]+r[1]?(r[0]>r[1]?'good':r[0]<r[1]?'bad':''):'';
 
+/* Dec 27 2026 (the owner): Keep screen on. Off until switched on, remembered on this device, and shared by the dashboard, War Room and
+   Streak Board (same address, so the same 'mgc_awake' setting). The browser drops the hold whenever the page is hidden; it comes back
+   when the page does. Android can refuse it (low battery, power saving): the switch says Blocked and each tap tries again. */
+const Awake=(()=>{
+  let lk=null, busy=false, bad=false; const K='mgc_awake', can='wakeLock' in navigator&&window.top===window;
+  const on=()=>{ try{ return localStorage.getItem(K)==='1'; }catch(e){ return false; } }, label=()=>!on()?'Off':bad?'Blocked':'On';
+  const paint=()=>document.querySelectorAll('[data-awake]').forEach(b=>{ b.setAttribute('aria-pressed',String(on())); const l=b.querySelector('.ms'); if(l&&l.textContent!==label()) l.textContent=label(); });
+  async function sync(){
+    if(!can) return; if(!on()||document.hidden){ bad=false; if(lk){ const x=lk; lk=null; x.release().catch(()=>{}); } paint(); return; }
+    if(lk||busy) return; busy=true;
+    try{ const x=await navigator.wakeLock.request('screen'); lk=x; bad=false; x.addEventListener('release',()=>{ if(lk===x){ lk=null; if(on()&&!document.hidden) bad=true; paint(); } }); }catch(e){ bad=!document.hidden; }
+    busy=false; if(lk&&(!on()||document.hidden)) sync(); else paint();
+  }
+  if(can){
+    document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awake]')){ try{ localStorage.setItem(K,on()?'0':'1'); }catch(_){} bad=false; paint(); sync(); } else if(on()&&!lk) sync(); });
+    document.addEventListener('visibilitychange',sync); window.addEventListener('pageshow',sync); window.addEventListener('storage',e=>{ if(e.key===K) sync(); }); sync();
+  }
+  return {can,on,label};
+})();
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return (MENU_ICON[S.league]||'')+' '+L.label;
@@ -4463,6 +4482,7 @@ function nxMenuHTML(){
     +`<details class="nx-rs"${S.nxRs||['hist','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
     +it('hist',blank,'Track record','')+it('status',blank,'System status','')+`</details>`)
     +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>Scoreboard ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
+    +`${Awake.can?`<button type="button" class="nx-tg" data-awake="1" aria-pressed="${Awake.on()}"><span>Keep screen on</span><span class="ms">${Awake.label()}</span></button>`:''}`
     +`<button type="button" class="nx-tg" data-noodds="1" aria-pressed="${!NOODDS}"><span>Betting odds &amp; picks</span><span class="ms">${NOODDS?'Off':'On'}</span></button>`;
 }
 document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);

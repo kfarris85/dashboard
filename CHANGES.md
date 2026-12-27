@@ -1,3 +1,9 @@
+# Keep screen on (Dec 27, 2026)
+
+- The owner asked for the phone's screen to stay on while the dashboard is open. **Menu > Keep screen on**, off by default, uses the browser's Screen Wake Lock. It lets go when the page is hidden or closed.
+- One setting for the dashboard, War Room and Streak Board on each device (`mgc_awake`; `Awake` in each site's code, keep the three copies the same). War Room inside the dashboard is covered by the dashboard's hold.
+- BUILD 2026-12-27-aw1.
+
 # Easier to read (Dec 27, 2026)
 
 - The owner sent a screenshot of the line movement chart (letters stretched sideways) and asked for a check of the whole dashboard.
