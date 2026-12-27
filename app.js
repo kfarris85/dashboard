@@ -4572,7 +4572,7 @@ document.addEventListener('click',e=>{ const h=e.target.closest('[data-mvhopen]'
 document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.closest('[data-mvhopen]'); if(h&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); h.click(); } });
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
 /* Dec 22 2026 (the owner: "Make me a more interactive home screen, I want to keep the multiview"): Home = My Multiview, then
-   Today (swipeable game cards from every sport with sport chips and Live / Up next / Final; tap = open the game,
+   Today (a grid of game cards from every sport with sport chips and Live / Up next / Final; tap = open the game,
    + = add to Multiview), then My teams, Who to root for, the playoff bracket and Last night (they replaced Your call and Edges the same day). */
 S.hx=S.hx||{lg:store.get('hxlg')||'all',f:''};
 const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
@@ -4607,14 +4607,13 @@ function hxToday(xs){
   let f=S.hx.f; if(!f||!by[f].length) f=by.in.length?'in':by.pre.length?'pre':'post';
   const mine=x=>nxFav(x.lg,x.g)||mvHas(x.lg,x.g.id);
   const list=by[f].slice().sort((a,b)=>mine(b)-mine(a)||(f==='in'?hxGap(a)-hxGap(b):f==='post'?b.g.date-a.g.date:a.g.date-b.g.date)||hxInt(b)-hxInt(a));
-  const CAP=30, n=list.length;
   const chip=(k,lab,c)=>`<button type="button" class="hx-chip" data-hxlg="${k}" aria-pressed="${S.hx.lg===k}">${lab} <span>${c}</span></button>`;
   const chips=chip('all','All',xs.length)+lgs.map(l=>chip(l,esc(HLG[l]||l.toUpperCase()),xs.filter(x=>x.lg===l).length)).join('');
   const seg=(k,lab)=>`<button type="button" data-hxf="${k}" aria-pressed="${f===k}"${by[k].length?'':' disabled'}>${lab}<span>${by[k].length}</span></button>`;
-  const end=S.hx.lg!=='all'?`<button class="hx-end" type="button" data-l="${S.hx.lg}">All ${esc(HLG[S.hx.lg]||'')} games →</button>`:n>CAP?`<div class="hx-end">+${n-CAP} more. Pick a sport above to see them all.</div>`:'';
+  const end=S.hx.lg!=='all'?`<button class="hx-end" type="button" data-l="${S.hx.lg}">All ${esc(HLG[S.hx.lg]||'')} games →</button>`:'';
   const live=xs.filter(x=>x.g.state==='in').length, up=xs.filter(x=>x.g.state==='pre').length;
   const sub=[live?`<span class="nx-live">${live} live</span>`:'',up?`${up} up next`:''].filter(Boolean).join(' · ');
-  return `<section class="nx-card hx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2>${sub?`<span class="s">${sub}</span>`:''}</div><div class="hx-chips" id="hxchips" role="group" aria-label="Sport">${chips}</div><div class="nx-seg hx-seg" role="group" aria-label="Show">${seg('in','Live')}${seg('pre','Up next')}${seg('post','Final')}</div><div class="hx-rail" id="hxrail">${list.slice(0,CAP).map(hxCard).join('')}${end}</div></section>`;
+  return `<section class="nx-card hx-today" aria-label="Today"><div class="nx-sh"><h2>Today</h2>${sub?`<span class="s">${sub}</span>`:''}</div><div class="hx-chips" id="hxchips" role="group" aria-label="Sport">${chips}</div><div class="nx-seg hx-seg" role="group" aria-label="Show">${seg('in','Live')}${seg('pre','Up next')}${seg('post','Final')}</div><div class="hx-rail" id="hxrail">${list.map(hxCard).join('')}${end}</div></section>`;
 }
 const ycModel=(g,p)=>{ const ml=nxML(g,p); if(!ml) return null; const o=ml.sd==='home'?'away':'home'; return ml.m>=50?{sd:ml.sd,pct:Math.round(ml.m)}:{sd:o,pct:Math.round(100-ml.m)}; };
 /* Dec 22 2026 (the owner: something different below Today; "I don't like your call or edge", then picked these three):
@@ -4785,9 +4784,9 @@ function renderHome(){
   const el=$('hist'); if(!el) return;
   renderTicker();
   let top=$('nxh'); if(!top||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div>'; top=$('nxh'); }
-  const h=nxHomeTop(); if(top.__h!==h){ const keep=!S.hxReset, sl=['hxrail','hxchips','hbrail'].map(id=>{ const e=$(id); return e?e.scrollLeft:0; });
+  const h=nxHomeTop(); if(top.__h!==h){ const keep=!S.hxReset, sl=['hxchips','hbrail'].map(id=>{ const e=$(id); return e?e.scrollLeft:0; });
     top.innerHTML=h; top.__h=h; S.hxReset=false;
-    ['hxrail','hxchips','hbrail'].forEach((id,i)=>{ const e=$(id); if(e&&(keep||id!=='hxrail')&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
+    ['hxchips','hbrail'].forEach((id,i)=>{ const e=$(id); if(e&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
 }
 /* Dec 13 2026: game cards, option A ("scoreboard rows"). Quick glance row -> tap for a quick panel (line, total,
    model, weather, reason, + Multiview) -> "Full details" opens the full card with its tabs (Model, Game, Players, Injuries...). */

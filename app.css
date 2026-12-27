@@ -1608,15 +1608,18 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 /* Dec 22 2026: interactive Home: Today rail, Your call, Edges */
 .hx-today{margin-bottom:16px;overflow:hidden}
 .hx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 10px;padding:0 16px}
-.hx-chips::-webkit-scrollbar,.hx-rail::-webkit-scrollbar{display:none}
+.hx-chips::-webkit-scrollbar{display:none}
 .hx-chip{flex:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13px/1 var(--f-body);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .hx-chip span{font:600 11px/1 var(--f-mono);opacity:.75}
 .hx-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--nx-on)}
 .hx-seg{margin-bottom:12px}
 .hx-seg button span{font:600 11px/1 var(--f-mono);opacity:.7;margin-left:5px}
 .hx-seg button:disabled{opacity:.4;cursor:default}
-.hx-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
-.hx-c{position:relative;flex:none;width:158px;scroll-snap-align:start}
+/* Dec 27 2026 (the owner): every game shows, no sideways scrolling */
+.hx-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+@media (max-width:600px){ .hx-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
+.hx-today .hx-chips{flex-wrap:wrap;overflow:visible;margin:4px 0 10px;padding:0}
+.hx-c{position:relative;min-width:0}
 .hx-o{width:100%;height:100%;text-align:left;display:flex;flex-direction:column;gap:7px;padding:10px 10px 9px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;font:inherit}
 .hx-c.s-in .hx-o{border-color:color-mix(in srgb,var(--live) 60%,var(--line))}
 .hx-c.fav .hx-o{box-shadow:inset 3px 0 0 var(--accent)}
@@ -1635,7 +1638,7 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .hx-star{color:var(--accent);font-weight:700}
 .hx-mv{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:700 16px/1 var(--f-body);cursor:pointer}
 .hx-mv[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
-.hx-end{flex:none;width:140px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font:600 12px/1.35 var(--f-body);padding:10px;background:transparent;scroll-snap-align:start}
+.hx-end{grid-column:1/-1;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font:600 12px/1.35 var(--f-body);padding:10px;background:transparent}
 button.hx-end{cursor:pointer;color:var(--accent)}
 .hx-note{font-size:12px;color:var(--muted);margin:0 0 6px}
 .hx-ft{margin-top:10px;text-align:right}

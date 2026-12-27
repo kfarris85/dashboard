@@ -1,3 +1,8 @@
+# Home: Today shows every game at once (Dec 27, 2026)
+
+- The owner: "make the today section bigger so I don't have to scroll sideways to see all the games." The cards are a grid now: 2 across on a phone, more on wider screens. The sport chips wrap instead of scrolling. The 30-game cap is gone.
+- BUILD 2026-12-27-td1.
+
 # NFL tiebreakers, playoff stakes, Power ratings (Dec 27, 2026)
 
 - The owner said yes to three ideas from a look at ScapeGOAT's site.
