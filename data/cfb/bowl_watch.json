@@ -1,45 +1,7 @@
 {
- "updated": "2026-12-26T16:33:15-06:00",
+ "updated": "2026-12-26T18:33:14-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874418": {
-   "name": "Wasabi Fenway Bowl",
-   "date": "2026-12-26T19:00Z",
-   "away": {
-    "id": "256",
-    "abbr": "JMU",
-    "name": "James Madison Dukes"
-   },
-   "home": {
-    "id": "221",
-    "abbr": "PITT",
-    "name": "Pittsburgh Panthers"
-   },
-   "items": []
-  },
-  "401874419": {
-   "name": "Duke's Mayo Bowl",
-   "date": "2026-12-26T20:30Z",
-   "away": {
-    "id": "356",
-    "abbr": "ILL",
-    "name": "Illinois Fighting Illini"
-   },
-   "home": {
-    "id": "153",
-    "abbr": "UNC",
-    "name": "North Carolina Tar Heels"
-   },
-   "items": [
-    {
-     "team": "UNC",
-     "kind": "coach",
-     "h": "UTEP names North Carolina OC Bobby Petrino next coach",
-     "d": "2026-12-07",
-     "link": "https://www.espn.com/college-football/story/_/id/50711312/sources-utep-targeting-bobby-petrino-next-coach"
-    }
-   ]
-  },
   "401874420": {
    "name": "68 Ventures Bowl",
    "date": "2026-12-26T22:30Z",
