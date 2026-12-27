@@ -1,3 +1,10 @@
+# Home: Center stage + momentum (Dec 27, 2026)
+
+- One game leads Home on its Arena field, court, rink or pitch (`hhHero`, `homeSurf` in arena.js), with ESPN's win-chance wave and the three biggest swings. Live games under it are larger cards with the ball and their own wave (first 8; the rest stay small). Tapping one puts it on top (`mgc_hhpin`), "Back to auto" undoes it.
+- Which game leads (`hhPick`): a game he tapped until it ends; a followed team live unless it is a blowout (2.5 scores: 17.5 points in football, 15 in basketball, 3 goals); the best live game (`hhScore`: closeness, counting more the later it is, with a small lift for the NFL and ranked teams); his next game today or the next to start; today's closest finish. A new leader needs 3 minutes and a 25% better score.
+- Data: the leader's ESPN summary every 15 s, other live cards one at a time about every 3 minutes, nothing while the page is hidden.
+- My teams: NFL odds (playoffs, Super Bowl, win it all) show as bars. BUILD 2026-12-27-hh1.
+
 # Arena: picks and momentum up on phones (Dec 27, 2026)
 
 - Phones (under 600 px): field, Model picks, Momentum, then the details card and the Model tracker. Wider screens keep their two columns.

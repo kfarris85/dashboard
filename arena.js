@@ -689,15 +689,7 @@ function arMomentum(x,sm){
 }
 
 /* ---------- model tracker ---------- */
-function arElapsed(g,lg){
-  const k=AR_KIND[lg]; if(g.state==='post') return 1; if(g.state!=='in') return 0;
-  const per=g.period||1, m=/(\d+):(\d+)/.exec(g.clock||''), left=m?(+m[1]+(+m[2])/60):0;
-  const P={nfl:[4,15],cfb:[4,15],nba:[4,12],cbb:[2,20],nhl:[3,20]}[lg];
-  if(P){ if(per>P[0]) return 1; return Math.max(0,Math.min(1,((per-1)*P[1]+(P[1]-left))/(P[0]*P[1]))); }
-  if(k==='sc'){ const mm=/(\d+)/.exec(String(g.clock||'')); return mm?Math.min(1,+mm[1]/90):(/half/i.test(g.detail||'')?0.5:0); }
-  if(k==='bs'){ const top=/top|mid/i.test(g.detail||''); return Math.min(1,((per-1)*2+(top?0.5:1.5))/18); }
-  return 0;
-}
+const arElapsed=window.__GC.gameElapsed;   // lives in app.js: Home ranks games with it
 function arTracker(x){
   const g=x.g, lg=x.lg, k=AR_KIND[lg], p=findPick(g,lg); if(!p||g.state==='pre') return '';
   const as=parseFloat(g.away.score)||0, hs=parseFloat(g.home.score)||0, f=arElapsed(g,lg), out=[];
@@ -865,5 +857,24 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.ardr) S.ar.open[d.dataset.ardr]=d.open; },true);
 
-window.__GC_AR={renderArena,loadArena};
+/* Dec 27 2026: Home's top game borrows the Arena's field, court, rink or pitch (no filters, no legend) */
+function homeSurf(x,sm){
+  const k=AR_KIND[x.lg], A=S.ar, keep=[A.sf,A.sp,A.hv,A.bv,A.ballAt[arKey(x)]]; A.sf='both'; A.sp=0; A.hv=A.bv='s'; let h='';
+  try{ if(k==='fb'){ const f=arFieldCard(x,sm); h=f.slice(f.indexOf('<div class="ar-3d"'),f.indexOf('<div class="ar-leg"')); }
+    else { h=(k==='bb'?arBBHTML:k==='hk'?arHKHTML:k==='sc'?arSCHTML:arBSHTML)(x,sm); if(k!=='bs'){ const i=h.indexOf('<div class="ar-leg"'); if(i>0) h=h.slice(0,i); } } }catch(e){ h=''; }
+  [A.sf,A.sp,A.hv,A.bv]=keep; if(keep[4]===undefined) delete A.ballAt[arKey(x)]; else A.ballAt[arKey(x)]=keep[4]; return h;
+}
+function lastText(x,sm){ if(!sm) return ''; if(sm.k==='fb'){ const d=sm.cur||sm.drives[sm.drives.length-1], p=d&&d.plays[d.plays.length-1]; return p?p.txt:''; }
+  const L=sm.k==='sc'?sm.ev.slice().sort((a,b)=>a.seq-b.seq):(sm.plays||[]).filter(p=>p.txt); return L&&L.length?L[L.length-1].txt||'':''; }
+/* the three plays that moved the win chance most, in game order, in a few words */
+function swings(x,sm,v){
+  if(!sm||!sm.wp) return []; const M=arPlayIndex(sm), F={}, g=x.g, out=[]; if(sm.k==='fb') for(const d of (sm.drives||[]).concat(sm.cur?[sm.cur]:[])) for(const p of d.plays) F[p.id]=p;
+  for(let i=1;i<sm.wp.length;i++){ const d=sm.wp[i].h-sm.wp[i-1].h; if(Math.abs(d)>=4&&M[sm.wp[i].id]) out.push({i,dd:d}); }
+  const pick=[]; for(const o of out.sort((a,b)=>Math.abs(b.dd)-Math.abs(a.dd))){ if(pick.length===3) break; if(pick.every(q=>Math.abs(q.i-o.i)/v.length>.045)) pick.push(o); }
+  return pick.sort((a,b)=>a.i-b.i).map(o=>{ const id=sm.wp[o.i].id, m=M[id], p=F[id], T=o.dd>0?g.home:g.away; let t='';
+    if(p){ const y=Math.abs(p.sy), ty=p.ty||''; t=/touchdown/i.test(ty)||/touchdown/i.test(p.txt)&&p.sc?(y?`${y}-yard touchdown`:'Touchdown'):/intercept/i.test(ty)?'Interception':/fumble/i.test(ty)&&p.to?'Lost fumble':/field goal/i.test(ty)?(/good/i.test(ty)?`${y||''}-yard field goal`.replace(/^-/,''):'Missed field goal'):/sack/i.test(ty)?'Sack':/incomplet/i.test(ty)?'Incomplete pass':/penalty/i.test(ty)?'Penalty':/pass/i.test(ty)?`${y}-yard pass`:/rush/i.test(ty)?`${y}-yard run`:/punt/i.test(ty)?'Punt':/kickoff/i.test(ty)?'Kickoff return':ty; }
+    if(!t){ t=String(m.txt||'').replace(/^\([^)]*\)\s*/,''); if(t.length>44) t=t.slice(0,42).replace(/\s\S*$/,'')+'…'; }
+    const per=m.q?(sm.k==='bs'?m.clk:`${arPerShort(x.lg,m.q)} ${m.clk||''}`).trim():''; return {i:o.i,txt:t+(per?`, ${per}`:''),ab:T.abbr||'',d:Math.round(Math.abs(o.dd))}; });
+}
+window.__GC_AR={renderArena,loadArena,arParse,homeSurf,lastText,swings};
 })();
