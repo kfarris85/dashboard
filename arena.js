@@ -840,13 +840,12 @@ function renderArena(){
   else { const dd=k==='bs'?arStatus(x,sm):'', tc=arTC(g,k);
     surf=`<section class="nx-card ar-fc ${k}${(k==='sc'||k==='bs')&&arNight(g)?' night':''}" style="--tca:${tc.a};--tch:${tc.h}"><div class="ar-ct2"><h3>${TT[k]}</h3><span>${esc(arStatusTxt(g))}</span></div>${arFiltBar(x,sm)}${dd?`<div class="ar-ab">${dd}</div>`:''}${k==='bb'?arBBHTML(x,sm):k==='hk'?arHKHTML(x,sm):k==='sc'?arSCHTML(x,sm):arBSHTML(x,sm)}${arLastCard(x,sm)}</section>${k==='sc'?arTimeline(x,sm):''}`; }
   let info='';
-  if(k==='fb'){ const dvs=sm&&sm.k==='fb'&&(sm.cur||sm.drives[sm.drives.length-1]); if(dvs) info=`<section class="nx-card ar-drive"><div class="ar-h"><span>${sm.cur?'This drive':'Last drive'} · ${esc(dvs.ab)}</span><em>${esc(dvs.res&&!sm.cur?dvs.res:'')}</em></div><p class="mono">${esc(dvs.desc||`${dvs.plays.filter(p=>p.s&&!arNoBar(p.ty)).length} plays`)}</p></section>`; }
-  else if(k==='bb') info=arBBStats(g,sm,x.lg==='cbb'); else if(k==='hk') info=arHKStats(g,sm); else if(k==='sc') info=arSCStats(g,sm);
+  if(k==='bb') info=arBBStats(g,sm,x.lg==='cbb'); else if(k==='hk') info=arHKStats(g,sm); else if(k==='sc') info=arSCStats(g,sm);
   const pk0=el.querySelector('.ar-pick'), pkL=pk0?pk0.scrollLeft:0;
   el.innerHTML=`<div class="ar-wrap">${tabs}${arCtl()}${arRZBar()}${picker}${arHeader(x,sm)}
     <div class="ar ar2">
       <div class="ar-main">${surf}${arGameCard(x,sm,k==='fb'?arFBStats(g,sm):info)}</div>
-      <div class="ar-side">${arModel(g,x.lg)}${arTracker(x)}${arMomentum(x,sm)}${k==='fb'?info:''}${k==='bb'?arBBZones(g,sm):''}</div>
+      <div class="ar-side">${arModel(g,x.lg)}${arTracker(x)}${arMomentum(x,sm)}${k==='bb'?arBBZones(g,sm):''}</div>
     </div></div>`;
   const pk=el.querySelector('.ar-pick'), on=pk&&pk.querySelector('.ar-chip.on');
   if(pk){ pk.scrollLeft=pkL; if(on&&(S.ar.center||on.offsetLeft<pk.scrollLeft||on.offsetLeft+on.offsetWidth>pk.scrollLeft+pk.clientWidth)){ const L=on.offsetLeft-pk.offsetLeft-(pk.clientWidth-on.offsetWidth)/2; if(S.ar.center&&!AR_RM()) pk.scrollTo({left:L,behavior:'smooth'}); else pk.scrollLeft=L; } }

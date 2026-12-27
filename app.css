@@ -1377,7 +1377,6 @@ html.nx .gs-hist rect.h{fill:var(--nx-sky)}
 @media (min-width:600px) and (max-width:1099px){
   .ar2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;gap:10px;align-items:start}
   .ar2 .ar-side .ar-h b{white-space:nowrap}
-  .ar-hn b{white-space:normal}
   .ar2 .ar-cells{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
   .ar2 .ar-plane .ar-ez span{font-size:13px}.ar2 .ar-post{width:15px}
 }
@@ -1432,6 +1431,10 @@ html.nx .ar-turf .t0{fill:#1B2538}html.nx .ar-turf .t1{fill:#232F47}html.nx .ar-
 .ar-cbs{display:grid;gap:11px}.ar-cb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px;align-items:baseline;font-size:12.5px}
 .ar-cb>span{text-align:center;color:var(--muted)}.ar-cb>b{font-size:14px;color:var(--muted);min-width:44px}.ar-cb>b:nth-of-type(2){text-align:right}.ar-cb>b.on{color:var(--ink)}
 .ar-cb>i{grid-column:1/-1;display:flex;gap:3px;height:6px}.ar-cb u,.ar-cb s{display:block;border-radius:3px;background:var(--tca);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.ar-cb s{flex:1;background:var(--tch)}
+
+@media (min-width:600px) and (max-width:1099px){.ar-hd .ar-hn b{white-space:normal;font-size:16px}}
+/* Dec 27 2026: on phones Model picks and Momentum come right after the field, then the details card, then the tracker */
+@media (max-width:599px){.ar2>.ar-main,.ar2>.ar-side{display:contents}.ar2>*>*{order:1}.ar2 .ar-model{order:2}.ar2 .ar-side .ar-mo{order:3}.ar2 .ar-gc,.ar2 .ar-pbp,.ar2 .ar-feed{order:4}.ar2 .ar-trk{order:5}.ar2>.ar-side>:not(.ar-model):not(.ar-mo):not(.ar-trk){order:6}}
 
 /* List / Cards switch */
 html.nx #row2{display:flex;align-items:center;gap:8px}

@@ -1,3 +1,8 @@
+# Arena: picks and momentum up on phones (Dec 27, 2026)
+
+- Phones (under 600 px): field, Model picks, Momentum, then the details card and the Model tracker. Wider screens keep their two columns.
+- The "This drive" card is gone everywhere (the field and Drives already show it). Long team names wrap in the score header on an open Fold. BUILD 2026-12-27-ar3.
+
 # Arena: one Game details card; Multiview off Home (Dec 27, 2026)
 
 - Arena: the drive chart, play-by-play and game leaders are one card right under the field, with Game stats / Drives / Plays buttons (Game stats first, last choice remembered). `arGameCard`. Team stats for every sport moved there from the side column; football has a new comparison from ESPN's box score (`arFBStats`).
