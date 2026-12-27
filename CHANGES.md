@@ -1,3 +1,14 @@
+# Easier to read (Dec 27, 2026)
+
+- The owner sent a screenshot of the line movement chart (letters stretched sideways) and asked for a check of the whole dashboard.
+- **Line movement:** the start, each change and the current number are written on the chart in normal letters, with a plain summary above (Total 42.5 → 40.5, down 2). A line that never moved is one sentence, no chart. Rating trend charts use the same code.
+- **Rule for charts:** never put text inside an svg with preserveAspectRatio="none". Labels are HTML over it (`chLab`), strokes use vector-effect: non-scaling-stroke. Fixed the same way: Trend and Model vs Vegas race on Track record, and the sim histogram.
+- **Text size:** nothing under 11px, except marks drawn on the Arena field. It was 9 to 10.5px in 78 style rules.
+- **Contrast:** CFP "PICK" tags, projected bracket teams, Home's sport counts, playoff path arrows, race line colors.
+- **Track record:** Model vs market shows labeled numbers per sport in place of run-on lines. Tile notes wrap instead of cutting off.
+- Opened game cards keep 12px from the card's edge (was 2px). Long college names wrap.
+- No model, pick or star changed. BUILD 2026-12-27-rd1.
+
 # NFL what-if simulator + totals tracking (Dec 27, 2026)
 
 - **Season odds > NFL > What if** (whatif.js, loaded when it first opens): tap winners for the games left and see how playoff, division, #1 seed and title odds move. 20,000 seasons run in a background worker on the device. Picks are kept on that device. Finals since the nightly run are read from ESPN and locked in. "Favorites win" fills the week that's open. Regular season only.

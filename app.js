@@ -546,7 +546,7 @@ function render(){
   const P=picksBlock();
   // Dec 4 2026: ESPN and the picks sheet can number weeks differently (CFB: ESPN Week 14 = sheet "Week 15").
   // When this week's games carry picks from a sheet with another number, show both so they line up.
-  if(L.nav==='week'&&S.weekNum!=null&&picked&&P){ const wm=/Week\s*(\d+)/i.exec(P.sheet||''); if(wm&&+wm[1]!==S.weekNum){ $('navlbl').innerHTML=`Week ${S.weekNum}<small style="display:block;font-size:10px;font-weight:500;letter-spacing:0;opacity:.7">sheet: Week ${wm[1]}</small>`; $('navlbl').title=`ESPN calls this Week ${S.weekNum}; the model sheet calls it Week ${wm[1]}`; } }
+  if(L.nav==='week'&&S.weekNum!=null&&picked&&P){ const wm=/Week\s*(\d+)/i.exec(P.sheet||''); if(wm&&+wm[1]!==S.weekNum){ $('navlbl').innerHTML=`Week ${S.weekNum}<small style="display:block;font-size:11px;font-weight:500;letter-spacing:0;opacity:.7">sheet: Week ${wm[1]}</small>`; $('navlbl').title=`ESPN calls this Week ${S.weekNum}; the model sheet calls it Week ${wm[1]}`; } }
   $('note').innerHTML=NOODDS?'<span>ESPN · Open-Meteo</span>':P&&P.games&&P.games.length?`<span><a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.sheet)}</a> · ESPN · Open-Meteo</span>`:`<span>No model picks loaded for ${esc(L.label)} · ESPN · Open-Meteo</span>`;
   // live first, then green top plays, purple best payouts, other ★ picks, the rest, finals last; kickoff order within each
   // Dec 2 2026: the owner wants tip-time order. Live first, then upcoming by start time, finals last; green/purple boxes still mark the standouts.
@@ -1993,7 +1993,7 @@ function trendHTML(rows){
   if(hi-lo<0.12){ const mid=(hi+lo)/2; lo=mid-0.06; hi=mid+0.06; }
   lo=Math.max(0,lo-0.04); hi=Math.min(1,hi+0.04);
   const x=i=>pts.length>1?i/(pts.length-1)*W:0;
-  const y=v=>H-18-(v-lo)/(hi-lo)*(H-30);
+  const y=v=>H-10-(v-lo)/(hi-lo)*(H-40);
   const lineFor=k=>pts.map((p,i)=>p[k]!=null?`${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`:null).filter(Boolean).join(' ');
   const first=pts[0], last=pts[pts.length-1];
   const seasonPct=sorted.length?sorted.filter(r=>r.res==='W').length/sorted.length:null;
@@ -2003,12 +2003,10 @@ function trendHTML(rows){
   const lastTxt=last.actual!=null?`${(last.actual*100).toFixed(0)}%`:'';
   const firstTxt=first.actual!=null?`${(first.actual*100).toFixed(0)}%`:'';
   return `<div class="panel"><h3>Trend</h3><p class="sub">Actual hit rate vs the model's own predicted win %, rolled over its last ${win} graded dates. Shows whether the model's running hot or cold lately, not just the season average.</p>
-  <svg class="trendsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+  <div class="ch-p tr"><svg class="trendsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Actual hit rate against the model's expected rate">
     <polyline class="exp" points="${lineFor('expected')}"/>
     <polyline class="act" points="${lineFor('actual')}"/>
-    <text class="tpt" x="2" y="${Math.max(12,y(first.actual)-8)}">${firstTxt}</text>
-    <text class="tpt" x="${W-2}" y="${Math.max(12,y(last.actual)-8)}" text-anchor="end">${lastTxt}</text>
-  </svg>
+  </svg>${first.actual!=null?chLab(0,y(first.actual)/H*100,firstTxt,'st'):''}${last.actual!=null?chLab(100,y(last.actual)/H*100,lastTxt,'en'):''}</div>
   <div class="trend-lbl"><span><i class="dot act"></i>Actual hit rate</span><span><i class="dot exp"></i>Model's expected %</span></div>
   <div class="trend-foot"><span>${fmtD(first.date)} – ${fmtD(last.date)}</span><span>${trendTxt}</span></div>
   </div>`;
@@ -2023,15 +2021,14 @@ function marketCardHTML(){
   const fmt=(v,d)=>v==null?'—':(+v).toFixed(d);
   const row=k=>{ const e=E.leagues[k], a=e.ats, c=e.clv, r=(E.rules||{})[k];
     const prob=e.logloss_model<=e.logloss_market?'<span class="good">better than the market</span>':'<span class="bad">worse than the market</span>';
-    const ats=a?`ATS ${a.w}–${a.l} (${a.pct}%)`:'';
-    const mv=c&&c.beat_pct!=null?`line moved toward pick <b class="${c.z>=1.96?'good':''}">${c.beat_pct}%</b> (${c.beat}–${c.lost})`:'';
-    const tl=e.totals?` · totals since ${esc(String(e.totals.since||'').slice(5))}: ${e.totals.w}–${e.totals.l} (${e.totals.pct}%)`:'';
     const lv=r&&r.live&&(r.live.w+r.live.l)?` <span class="muted">· since it turned on ${esc(String(r.since||'').slice(5))}: ${r.live.w}–${r.live.l} (${r.live.pct}%)</span>`:'';
     const verdict=r&&r.status==='off'?`<b class="bad">★ switched off</b> <span class="muted">· ${esc(r.off_reason||'')}</span>`:r?`<b class="good">★ ${r.gap_min}+ pts off the line: ${r.ats.w}–${r.ats.l} ATS (${r.status})</b>${lv}${r.past?` <span class="muted">· past seasons, ${r.past.gap_min}+ pt gap at the close: ${r.past.pct}% (${r.past.w+r.past.l} games)</span>`:''}`:(c&&c.z>=1.96?'Line moves its way, but no ATS edge yet':'<span class="muted">Market-level: no edge shown yet</span>');
     const el=e.early_line&&e.early_line.ats?(x=>`<div class="muted">Earlier line, ${esc(x.line)}: ATS ${x.ats.w}–${x.ats.l} (${x.ats.pct}%)${x.clv&&x.clv.beat_pct!=null?` · moved toward pick ${x.clv.beat_pct}%`:''}${x.by_gap&&x.by_gap['5']?` · 5+ pt gap ${x.by_gap['5'].w}–${x.by_gap['5'].l}`:''}</div>`)(e.early_line):'';
     const bt=e.backtest&&e.backtest.ats?`<div class="muted">Past seasons (walk-forward, ${esc(e.backtest.line||'close')}): ATS ${e.backtest.ats.pct}% over ${e.backtest.games.toLocaleString()} games${e.backtest.su_model!=null?` · right ${e.backtest.su_model}% vs Vegas fav ${e.backtest.su_vegas}%`:''}</div>`:'';
-    return `<div class="mk-row"><div><b>${esc(HLG[k]||k.toUpperCase())}</b> <span class="muted">· ${e.n} games · right ${fmt(e.acc_model,1)}% vs Vegas fav ${fmt(e.acc_market,1)}%</span></div>
-      <div class="muted">Win % ${prob}${ats?' · '+ats:''}${mv?' · '+mv:''}${tl}</div>${el}${bt}<div>${verdict}</div></div>`; };
+    const cell=(lab,big,small,c)=>`<div><span>${lab}</span><b class="${c||''}">${big}</b>${small?`<small>${small}</small>`:''}</div>`;
+    return `<div class="mk-row"><div class="mk-t"><b>${esc(HLG[k]||k.toUpperCase())}</b> <span class="muted">${e.n} games</span></div>
+      <div class="mk-g">${cell('Winners',fmt(e.acc_model,1)+'%','Vegas favorite '+fmt(e.acc_market,1)+'%')}${a?cell('Against the spread',a.pct+'%',`${a.w}–${a.l}`,a.pct>E.break_even?'good':''):''}${c&&c.beat_pct!=null?cell('Line moved toward pick',c.beat_pct+'%',`${c.beat}–${c.lost}`,c.z>=1.96?'good':''):''}${e.totals?cell('Over/unders',e.totals.pct+'%',`${e.totals.w}–${e.totals.l} since ${esc(String(e.totals.since||'').slice(5).replace('-','/'))}`):''}</div>
+      <div>Win % is ${prob}</div>${el}${bt}<div>${verdict}</div></div>`; };
   const op=S.histOpen&&S.histOpen.mkt===false?'':' open';
   return `<details class="panel hdeet" data-hs="mkt"${op}><summary><div><h3>Model vs market</h3><p class="sub">The real scorecard. Break-even against the spread is ${E.break_even}%.</p></div></summary><div class="dbody">
     <div class="mk-list">${order.map(row).join('')}</div>
@@ -2317,27 +2314,35 @@ function linesFor(lg,id,away,home){
     if(hit(r.an||[r.away],away)&&hit(r.hn||[r.home],home)) return r; }
   return null;
 }
+/* Dec 27 2026 (the owner: "make this more readable"): charts stretch to the width of the page, so their words are HTML laid over
+   the drawing. Text inside a stretched svg comes out squashed. Lines use non-scaling strokes for the same reason. */
+const chLab=(x,y,t,c)=>`<span class="ch-l${c?' '+c:''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${t}</span>`;
 function stepSVG(series,fmt){
-  // series: [{pts:[[t,v]],cls}] -> step chart with first/last labels
+  // series: [{pts:[[t,v]],cls}] -> step chart; the value is written at the start, at each change and at the end
   const all=series.flatMap(s=>s.pts); if(all.length<1) return '';
-  const W=320,H=96,pl=36,pr=8,pt=8,pb=18; let t0=Math.min(...all.map(p=>p[0])), t1=Math.max(...all.map(p=>p[0])); if(t1===t0) t1=t0+3600;
+  let t0=Math.min(...all.map(p=>p[0])), t1=Math.max(...all.map(p=>p[0])); if(t1===t0) t1=t0+3600;
   t1=Math.max(t1,Math.floor(Date.now()/1000)); let v0=Math.min(...all.map(p=>p[1])), v1=Math.max(...all.map(p=>p[1])); if(v1-v0<1){v0-=0.5;v1+=0.5;}
-  const x=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr), y=v=>pt+(v1-v)/(v1-v0)*(H-pt-pb);
-  const path=pts=>{ let d=''; pts.forEach((p,i)=>{ d+=i?` H${x(p[0]).toFixed(1)} V${y(p[1]).toFixed(1)}`:`M${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`; }); return d+` H${x(t1).toFixed(1)}`; };
-  const dt=t=>new Date(t*1000).toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric'});
-  return `<svg class="lp-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Line history"><line class="gr" x1="${pl}" x2="${W-pr}" y1="${y(v1)}" y2="${y(v1)}"/><line class="gr" x1="${pl}" x2="${W-pr}" y1="${y(v0)}" y2="${y(v0)}"/>
-    <text x="2" y="${y(v1)+4}">${fmt(v1)}</text><text x="2" y="${y(v0)+4}">${fmt(v0)}</text><text x="${pl}" y="${H-3}">${dt(t0)}</text><text x="${W-pr}" y="${H-3}" text-anchor="end">now</text>
-    ${series.map(s=>s.pts.length?`<path class="${s.cls}" d="${path(s.pts)}"/>`:'').join('')}</svg>`;
+  const x=t=>(t-t0)/(t1-t0)*100, two=series.filter(q=>q.pts.length).length>1, y=v=>30+(v1-v)/(v1-v0)*58;
+  const path=pts=>{ let d=''; pts.forEach((p,i)=>{ d+=i?` H${x(p[0]).toFixed(2)} V${y(p[1]).toFixed(2)}`:`M${x(p[0]).toFixed(2)} ${y(p[1]).toFixed(2)}`; }); return d+` H${x(t1).toFixed(2)}`; };
+  const dt=t=>new Date(t*1000).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric'});
+  let labs=''; const ends=[];
+  for(const s of series){ const c=s.pts.filter((p,i)=>!i||p[1]!==s.pts[i-1][1]); if(!c.length) continue; const end=c[c.length-1]; let last=-99;
+    ends.push({y:y(end[1]),v:end[1],cls:s.cls});
+    if(!two) c.forEach((p,i)=>{ const px=x(p[0]); if(p===end&&i||i&&(px-last<18||px>84||c.length>12)) return; last=px; labs+=chLab(px,y(p[1]),esc(fmt(p[1])),i?'':'st'); }); }
+  ends.sort((a,b)=>a.y-b.y); if(ends.length>1&&ends[1].y-ends[0].y<20){ const m=(ends[0].y+ends[1].y)/2; ends[0].ly=m-10; ends[1].ly=m+10; }
+  for(const e of ends) labs+=`<i class="ch-d ${e.cls}" style="left:100%;top:${e.y.toFixed(1)}%"></i>`+chLab(100,e.ly??e.y,esc(fmt(e.v)),'en '+e.cls);
+  return `<div class="ch"><div class="ch-p"><svg class="lp-svg" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Line history">${series.map(s=>s.pts.length?`<path class="${s.cls}" d="${path(s.pts)}"/>`:'').join('')}</svg>${labs}</div><div class="ch-x"><span>${dt(t0)}</span><span>Now</span></div></div>`;
 }
 function linePathHTML(lg,r){
   if(!r||!r.s||!r.s.length) return '';
   const sp=r.s.filter(p=>p[1]!=null).map(p=>[p[0],p[1]]), tt=r.s.filter(p=>p[2]!=null).map(p=>[p[0],p[2]]);
-  const f=v=>(v>0?'+':'')+(+v).toFixed(1);
-  const sum=(a,lab,fm)=>a.length?`${lab} ${fm(a[0][1])} → ${fm(a[a.length-1][1])}`:'';
-  return `<div><h4>Line movement · tracked every 15 min</h4>
-    ${sp.length?`<p class="sub" style="margin:0 0 2px">${esc(r.home)} spread: ${sum(sp,'',f)}${sp.length>1&&sp[sp.length-1][1]!==sp[0][1]?` (${Math.abs(sp[sp.length-1][1]-sp[0][1]).toFixed(1)} pts toward ${esc(sp[sp.length-1][1]<sp[0][1]?r.home:r.away)})`:' (no change)'}</p>${stepSVG([{pts:sp,cls:'ln'}],f)}`:''}
-    ${tt.length?`<p class="sub" style="margin:6px 0 2px">Total: ${sum(tt,'',v=>(+v).toFixed(1))}${tt.length>1&&tt[tt.length-1][1]!==tt[0][1]?` (${tt[tt.length-1][1]>tt[0][1]?'up':'down'} ${Math.abs(tt[tt.length-1][1]-tt[0][1]).toFixed(1)})`:' (no change)'}</p>${stepSVG([{pts:tt,cls:'ln2'}],v=>(+v).toFixed(1))}`:''}
-    <p class="lc-note">First point = when the tracker first saw this game, not necessarily the true opening line.</p></div>`;
+  const n1=v=>(+v).toFixed(1).replace(/\.0$/,''), f=v=>+v===0?'Even':(v>0?'+':'−')+n1(Math.abs(v)), since=t=>new Date(t*1000).toLocaleString([], {weekday:'short',month:'short',day:'numeric'});
+  const box=(a,name,fm,cls,say)=>{ if(!a.length) return ''; const o=a[0][1], c=a[a.length-1][1], moved=a.some(p=>p[1]!==o);
+    return `<div class="lm"><div class="lm-h"><span>${name}</span><b class="mono">${o!==c?`${fm(o)} <i>→</i> `:''}${fm(c)}</b><em>${o!==c?say(o,c):moved?'moved, now back where it started':'no change since '+since(a[0][0])}</em></div>${moved?stepSVG([{pts:a,cls}],fm):''}</div>`; };
+  return `<div class="lm-w"><h4>Line movement</h4>
+    ${box(sp,esc(r.home)+' spread',f,'ln',(o,c)=>`${n1(Math.abs(c-o))} ${Math.abs(c-o)===1?'point':'points'} toward ${esc(c<o?r.home:r.away)}`)}
+    ${box(tt,'Total',n1,'ln2',(o,c)=>`${c>o?'up':'down'} ${n1(Math.abs(c-o))}`)}
+    <p class="lc-note">Checked every 15 minutes. Starts when the tracker first saw this game, which may be after the line opened.</p></div>`;
 }
 async function loadRatingsHist(){
   if(S.rHist||S.rHistBusy) return; S.rHistBusy=true;
@@ -2545,11 +2550,11 @@ function gsHist(R,G){
   const p=G.p, lo=-40, hi=40, bw=G.lg==='mlb'?1:G.lg==='nfl'||G.lg==='cfb'?3:4, bins=[];
   for(let x=lo;x<hi;x+=bw) bins.push({x,n:0});
   for(const d of R.margins){ const c=Math.max(lo,Math.min(hi-1,d)); bins[Math.floor((c-lo)/bw)].n++; }
-  const mx=Math.max(...bins.map(b=>b.n)), W=320, H=150, pb=18, bwpx=W/bins.length;
+  const mx=Math.max(...bins.map(b=>b.n)), W=320, H=150, pb=1, bwpx=W/bins.length;
   const X=v=>(v-lo)/(hi-lo)*W;
   return `<svg class="gs-hist" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Simulated final margins">${bins.map((b,i)=>{const h=(H-pb-6)*b.n/mx; return `<rect class="${b.x+bw/2>0?'h':'a'}" x="${(i*bwpx+0.5).toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${(bwpx-1).toFixed(1)}" height="${h.toFixed(1)}"/>`;}).join('')}
     <line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H-pb}"/>${R.mk!=null&&R.mk>lo&&R.mk<hi?`<line x1="${X(R.mk)}" x2="${X(R.mk)}" y1="0" y2="${H-pb}" class="mk" stroke-dasharray="5 3"/>`:''}
-    <text x="2" y="${H-4}">${esc(p.away)} by ${-lo}+</text><text x="${W/2}" y="${H-4}" text-anchor="middle">tie</text><text x="${W-2}" y="${H-4}" text-anchor="end">${esc(p.home)} by ${hi}+</text></svg>`;
+</svg><div class="ch-x"><span>${esc(p.away)} by ${-lo}+</span><span>tie</span><span>${esc(p.home)} by ${hi}+</span></div>`;
 }
 
 /* ================= round 3 (Dec 2026): live projection, race, CFP, team pages, matchup, app install ================= */
@@ -2569,19 +2574,19 @@ function liveProjHTML(g,p){
 /* ---------- Model vs Vegas season race (History) ---------- */
 function raceHTML(all){
   const rows=all.filter(r=>r.vegas!=null&&!isNaN(r.vegas)&&r.vegas!==50&&(r.res==='W'||r.res==='L')).sort((a,b)=>a.date.localeCompare(b.date)); if(rows.length<10) return '';
-  const lgs=[...new Set(rows.map(r=>r.lg))]; const cols=['#b8730a','#2563eb','#16a34a','#9333ea','#dc2626','#0891b2'];
+  const lgs=[...new Set(rows.map(r=>r.lg))]; const cols=['#F5B544','#5CC8FF','#3DDC97','#C4B5FD','#FF8A8A','#F9A8D4','#E8EDF5'];
   const series={}, tab=[];
   for(const lg of lgs){ let d=0; const pts=[]; const rs=rows.filter(r=>r.lg===lg); let mw=0, vw=0;
     for(const r of rs){ const mOk=r.res==='W', vOk=r.vegas>50?mOk:!mOk; mw+=mOk; vw+=vOk; d+=(mOk?1:0)-(vOk?1:0); pts.push([r.date,d]); }
     series[lg]=pts; tab.push({lg,n:rs.length,m:mw,v:vw,d}); }
-  const dates=[...new Set(rows.map(r=>r.date))].sort(), W=320,H=150,pl=28,pb=16; const di=Object.fromEntries(dates.map((x,i)=>[x,i]));
+  const dates=[...new Set(rows.map(r=>r.date))].sort(), W=320,H=150,pl=0,pb=0; const di=Object.fromEntries(dates.map((x,i)=>[x,i]));
   const allv=Object.values(series).flatMap(p=>p.map(x=>x[1])).concat([0]); const lo=Math.min(...allv), hi=Math.max(...allv,lo+1);
   const X=i=>pl+i/Math.max(1,dates.length-1)*(W-pl-4), Y=v=>4+(hi-v)/(hi-lo)*(H-pb-8);
   const lines=lgs.map((lg,k)=>{ const last={}; series[lg].forEach(([d,v])=>last[d]=v); const pts=Object.entries(last).map(([d,v])=>`${X(di[d]).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
     return `<polyline fill="none" stroke="${cols[k%cols.length]}" stroke-width="2" points="${pts}"/>`; }).join('');
   const op=S.histOpen&&S.histOpen.race?' open':'';
   return `<details class="panel hdeet" data-hs="race"${op}><summary><div><h3>Model vs Vegas race</h3><p class="sub">Running score of games where they disagreed. Above zero = the model is ahead.</p></div></summary><div class="dbody">
-    <svg class="rc-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line class="z" x1="${pl}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/>${lines}<text x="2" y="${Y(hi)+4}">${hi>0?'+':''}${hi}</text><text x="2" y="${Y(lo)+4}">${lo}</text><text x="2" y="${Y(0)+4}">0</text></svg>
+    <div class="ch-ax"><div class="ch-y">${chLab(0,Y(hi)/H*100,(hi>0?'+':'')+hi)}${Y(0)-Y(hi)>16&&Y(lo)-Y(0)>16?chLab(0,Y(0)/H*100,'0'):''}${chLab(0,Y(lo)/H*100,lo)}</div><div class="ch-p rc"><svg class="rc-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Model lead over the Vegas favorite by sport"><line class="z" x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/>${lines}</svg></div></div>
     <div class="lp-leg">${lgs.map((lg,k)=>`<span><i style="background:${cols[k%cols.length]}"></i>${esc(HLG[lg]||lg.toUpperCase())}</span>`).join('')}</div>
     <table class="od-tbl" style="margin-top:8px"><thead><tr><th>Sport</th><th>Games</th><th>Model</th><th>Vegas fav</th><th>Lead</th></tr></thead><tbody>${tab.map(t=>`<tr><td>${esc(HLG[t.lg]||t.lg.toUpperCase())}</td><td>${t.n}</td><td>${(100*t.m/t.n).toFixed(1)}%</td><td>${(100*t.v/t.n).toFixed(1)}%</td><td><b class="${t.d>0?'good':t.d<0?'bad':''}">${t.d>0?'Model +':t.d<0?'Vegas +':'Even '}${Math.abs(t.d)||''}</b></td></tr>`).join('')}</tbody></table></div></details>`;
 }
