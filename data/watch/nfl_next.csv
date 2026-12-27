@@ -3,8 +3,8 @@ game_id,gameday,away,home,logged,model_home_margin,line,gap,side,side_spread,dog
 2026_16_BUF_DEN,2026-12-25,BUF,DEN,2026-12-23 06:13,-3.49,-3.0,0.5,BUF,-3.0,,-3.0,-4.0,✓,Josh Allen,Bo Nix
 2026_16_GB_CHI,2026-12-25,GB,CHI,2026-12-23 06:13,5.69,3.5,2.2,CHI,-3.5,,3.5,2.0,✗,Jordan Love,Caleb Williams
 2026_16_LA_SEA,2026-12-25,LA,SEA,2026-12-23 06:13,2.77,3.5,0.7,LA,3.5,,3.5,7.0,✗,Matthew Stafford,Sam Darnold
-2026_16_CIN_IND,2026-12-26,CIN,IND,2026-12-23 06:13,-4.83,-7.0,2.2,IND,7.0,,,,,Joe Burrow,Anthony Richardson
-2026_16_WAS_MIN,2026-12-26,WAS,MIN,2026-12-23 06:13,7.8,7.0,0.8,MIN,-7.0,,,,,Jayden Daniels,Kirk Cousins
+2026_16_CIN_IND,2026-12-26,CIN,IND,2026-12-23 06:13,-4.83,-7.0,2.2,IND,7.0,,-9.5,-18.0,✗,Joe Burrow,Anthony Richardson
+2026_16_WAS_MIN,2026-12-26,WAS,MIN,2026-12-23 06:13,7.8,7.0,0.8,MIN,-7.0,,7.0,-7.0,✗,Jayden Daniels,Kirk Cousins
 2026_16_ARI_NO,2026-12-27,ARI,NO,2026-12-23 06:13,2.34,6.0,3.7,ARI,6.0,1,,,,Kedon Slovis,Spencer Rattler
 2026_16_CAR_PIT,2026-12-27,CAR,PIT,2026-12-23 06:13,-0.7,-3.0,2.3,PIT,3.0,,,,,Bryce Young,Will Howard
 2026_16_CLE_BAL,2026-12-27,CLE,BAL,2026-12-23 06:13,5.12,3.0,2.1,BAL,-3.0,,,,,Shedeur Sanders,Jacoby Brissett

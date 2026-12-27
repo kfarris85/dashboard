@@ -5,11 +5,11 @@ game_id,date,away,home,logged,model_home_margin,live_home_margin,line,gap,side,s
 401915245,2026-12-23,Stanford,Oregon State,2026-12-23 06:41,4.7,6.6,1.5,3.2,Oregon State,-1.5,1,1.5,-15.0,✗,Davis Warren,Maalik Murphy
 401874415,2026-12-24,Wyoming,Tulane,2026-12-23 06:41,0.2,-0.2,-1.5,1.8,Tulane,1.5,,-1.5,-8.0,✗,Landon Sims,Trace Johnson
 401874416,2026-12-24,San Diego State,UNLV,2026-12-23 06:41,2.4,1.3,2.5,0.1,San Diego State,2.5,,7.0,22.0,✗,Stone Saunders,Jackson Arnold
-401874417,2026-12-26,Virginia,Northwestern,2026-12-23 06:41,2.6,6.0,2.5,0.1,Northwestern,-2.5,,,,,Beau Pribula,Nicco Marchiol
-401874418,2026-12-26,James Madison,Pittsburgh,2026-12-23 06:41,-4.6,-6.2,-4.5,0.1,James Madison,-4.5,,,,,JC Evans,Corey Dailey
-401874419,2026-12-26,Illinois,North Carolina,2026-12-23 06:41,1.9,0.7,6.5,4.6,Illinois,6.5,1,,,,Dane Eisenmenger,Travis Burgess
-401874420,2026-12-26,Marshall,Central Michigan,2026-12-23 06:41,-0.7,3.4,-3.5,2.8,Central Michigan,3.5,,,,,Carlos Del Rio-Wilson,Jadyn Glasser
-401874422,2026-12-26,Minnesota,UCF,2026-12-23 06:41,1.8,-0.4,3.0,1.2,Minnesota,3.0,,,,,Drake Lindsey,Alonza Barnett III
+401874417,2026-12-26,Virginia,Northwestern,2026-12-23 06:41,2.6,6.0,2.5,0.1,Northwestern,-2.5,,-1.0,6.0,✓,Beau Pribula,Nicco Marchiol
+401874418,2026-12-26,James Madison,Pittsburgh,2026-12-23 06:41,-4.6,-6.2,-4.5,0.1,James Madison,-4.5,,-11.0,-14.0,✓,JC Evans,Corey Dailey
+401874419,2026-12-26,Illinois,North Carolina,2026-12-23 06:41,1.9,0.7,6.5,4.6,Illinois,6.5,1,9.5,-21.0,✓,Dane Eisenmenger,Travis Burgess
+401874420,2026-12-26,Marshall,Central Michigan,2026-12-23 06:41,-0.7,3.4,-3.5,2.8,Central Michigan,3.5,,-7.0,-17.0,✗,Carlos Del Rio-Wilson,Jadyn Glasser
+401874422,2026-12-26,Minnesota,UCF,2026-12-23 06:41,1.8,-0.4,3.0,1.2,Minnesota,3.0,,3.5,21.0,✗,Drake Lindsey,Alonza Barnett III
 401874423,2026-12-28,Army,Virginia Tech,2026-12-23 06:41,3.8,2.8,2.0,1.8,Virginia Tech,-2.0,,,,,Cale Hellums,Ethan Grunkemeyer
 401915453,2026-12-28,Duke,Arizona,2026-12-23 06:41,5.7,3.2,5.5,0.2,Arizona,-5.5,,,,,Dan Mahan,Noah Fifita
 401874424,2026-12-29,East Carolina,South Carolina,2026-12-23 06:41,16.4,19.9,14.5,1.9,South Carolina,-14.5,,,,,Mitch Griffis,LaNorris Sellers
@@ -25,3 +25,7 @@ game_id,date,away,home,logged,model_home_margin,live_home_margin,line,gap,side,s
 401874320,2027-01-01,Iowa,Notre Dame,2026-12-26 09:10,11.2,8.8,10.0,1.2,Notre Dame,-10.0,,,,,Hank Brown,CJ Carr
 401874321,2027-01-01,Texas,Wake Forest,2026-12-26 09:10,-4.3,-3.5,-3.0,1.3,Texas,-3.0,,,,,Arch Manning,Gio Lopez
 401874342,2027-01-01,BYU,Georgia,2026-12-26 09:10,14.3,20.1,17.5,3.2,BYU,17.5,1,,,,Bear Bachmeier,Gunner Stockton
+401874395,2027-01-02,Iowa State,LSU,2026-12-27 09:10,15.3,16.7,7.0,8.3,LSU,-7.0,1,,,,Jaylen Raynor,Sam Leavitt
+401874432,2027-01-02,Oklahoma,Wisconsin,2026-12-27 09:10,-3.8,-5.1,-3.0,0.8,Oklahoma,-3.0,,,,,John Mateer,Colton Joseph
+401874433,2027-01-02,Memphis,Louisiana Tech,2026-12-27 09:10,-0.6,-0.3,-8.0,7.4,Louisiana Tech,8.0,1,,,,Marcus Stokes,Blake Baker
+401923399,2027-01-02,Ohio,North Dakota State,2026-12-27 09:10,8.9,7.6,10.5,1.6,Ohio,10.5,,,,,Levi Davis,Nathan Hayes
