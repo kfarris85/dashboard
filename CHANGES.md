@@ -1,3 +1,8 @@
+# Arena: one Game details card; Multiview off Home (Dec 27, 2026)
+
+- Arena: the drive chart, play-by-play and game leaders are one card right under the field, with Game stats / Drives / Plays buttons (Game stats first, last choice remembered). `arGameCard`. Team stats for every sport moved there from the side column; football has a new comparison from ESPN's box score (`arFBStats`).
+- Home: My Multiview is gone. Its own tab is unchanged. BUILD 2026-12-27-gc1.
+
 # Arena on an open Fold (Dec 27, 2026)
 
 - Between 600 and 1099 px wide the Arena uses the desktop's two columns: a shorter field, court or rink on the left, picks, tracker, momentum and drive on the right. Phones and desktops are unchanged. BUILD 2026-12-27-af1.

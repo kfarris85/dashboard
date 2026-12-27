@@ -4628,26 +4628,13 @@ document.addEventListener('click',e=>{
   const lg=v.split('|')[0]; if(S.ar.f!=='all'&&S.ar.f!==lg){ S.ar.f=lg; store.set('arf',lg); }
   setMenu(false); S.league='arena'; store.set('league','arena'); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.open.clear(); render(); openView(); window.scrollTo(0,0);
 });
-/* Dec 13 2026: "My Multiview" leads Home (replaces the closest/featured game). Each game: sport + status, teams with
-   score (or projection), the model's spread pick with its cover-% color and ✓/✗ (covering now while live). */
-function nxMyMV(){
-  const mv=S.mv||[];
-  const items=mv.map(x=>{ const g=(S.home.ev[x.lg]||[]).find(e=>e.id===x.id)||S.mvEv[x.lg+'|'+x.id]; return g?{lg:x.lg,g,p:findPick(g,x.lg)}:null; });
-  const key=mv.map(x=>x.lg+x.id).join(',');
-  if(items.some(i=>!i)&&S.nxMvTried!==key){ S.nxMvTried=key; loadMV(true).then(()=>{ if(S.league==='home') renderHome(); }); }
-  const hd=`<div class="nx-sh"><h2>My Multiview</h2><span class="s">${mv.length?`${mv.length} game${mv.length===1?'':'s'}`:''}</span><button class="go" type="button" data-l="mv">Open →</button></div>`;
-  if(!mv.length) return `<section class="nx-mymv">${hd}<div class="nx-empty">No games picked yet. Add the games you want to follow and they’ll sit here at the top.<div style="margin-top:10px"><button class="nx-btn pri" type="button" data-nxaddmv="1">+ Add games</button></div></div></section>`;
-  const ord=x=>x?(x.g.state==='in'?0:x.g.state==='pre'?1:2):3;
-  /* Dec 13 2026 (the owner): Home's Multiview uses the same live rows as the Multiview tab */
-  const rows=items.map((x,i)=>x?{x:{lg:x.lg,id:x.g.id},g:x.g}:{x:mv[i],g:null}).sort((a,b)=>ord(a.g?a:null)-ord(b.g?b:null)||((a.g&&b.g)?a.g.date-b.g.date:0)).map(r=>mvRow2(r.x,{g:r.g,home:true})).join('');
-  return `<section class="nx-mymv" aria-label="My Multiview">${hd}<div class="mvl mvl-home">${rows}</div></section>`;
-}
 document.addEventListener('click',e=>{ const h=e.target.closest('[data-mvhopen]'); if(!h||e.target.closest('.mvx')) return; const k=h.dataset.mvhopen; if(S.mvOpen.has(k)) S.mvOpen.delete(k); else S.mvOpen.add(k); if(S.league==='home') renderHome(); });
 document.addEventListener('keydown',e=>{ const h=e.target.closest&&e.target.closest('[data-mvhopen]'); if(h&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); h.click(); } });
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-nxaddmv]')) return; S.nxPick=true; S.league='mv'; store.set('league','mv'); render(); openView(); });
-/* Dec 22 2026 (the owner: "Make me a more interactive home screen, I want to keep the multiview"): Home = My Multiview, then
+/* Dec 22 2026 (the owner: "Make me a more interactive home screen, I want to keep the multiview"): Home =
    Today (a grid of game cards from every sport with sport chips and Live / Up next / Final; tap = open the game,
-   + = add to Multiview), then My teams, Who to root for, the playoff bracket and Last night (they replaced Your call and Edges the same day). */
+   + = add to Multiview), then My teams, Who to root for, the playoff bracket and Last night (they replaced Your call and Edges the same day).
+   Dec 27 2026 (the owner): My Multiview came off Home; it still has its own tab. */
 S.hx=S.hx||{lg:store.get('hxlg')||'all',f:''};
 const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
 const hxInt=x=>(x.p&&x.p.best?4:0)+(x.p&&x.p.pick?2:0)+((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?1:0);
@@ -4856,8 +4843,7 @@ document.addEventListener('click',e=>{ const c=e.target.closest('[data-hxlg],[da
 function nxHomeTop(){
   hmLoad();
   const xs=nxScope();
-  let h=nxMyMV();
-  h+=xs.length?hxToday(xs):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
+  let h=xs.length?hxToday(xs):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
   let cols=hmTeams()+hmRoot()+hmBracket()+hmNight();
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;

@@ -1423,6 +1423,15 @@ html.nx .ar-turf .t0{fill:#1B2538}html.nx .ar-turf .t1{fill:#232F47}html.nx .ar-
 
 @media (min-width:600px) and (max-width:1099px){.ar2 .ar-ld{grid-template-columns:minmax(0,1fr) auto 58px auto minmax(0,1fr);gap:5px}.ar2 .ar-jn{display:none}.ar2 .ar-lv{font-size:18px}.ar2 .ar-lc{font-size:11px}.ar2 .ar-ldp b,.ar2 .ar-ldp span:not(.ar-jn){white-space:normal}}
 
+/* Dec 27 2026: one Game details card under the field */
+.ar-gc .ar-dct{gap:5px}.ar-gc .ar-dct b{font-size:12px}.ar-gc .ar-dct .ar-xs{width:20px;height:20px}
+.ar-gc{padding:12px 14px}.ar-gt{margin-bottom:12px}.ar-gt button{min-height:40px}
+.ar-gc>.ar-in{padding:0;background:none;border:0}.ar-gc>.ar-in>.ar-ct2:has(h3:only-child){display:none}.ar-gc .ar-dc>.ar-ct2 h3{display:none}
+.ar-gc>.ar-feed{margin:0 -14px}.ar-gc .ar-in+.ar-in,.ar-gc .ar-in+.ar-cbs{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ar-cbs{display:grid;gap:11px}.ar-cb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px;align-items:baseline;font-size:12.5px}
+.ar-cb>span{text-align:center;color:var(--muted)}.ar-cb>b{font-size:14px;color:var(--muted);min-width:44px}.ar-cb>b:nth-of-type(2){text-align:right}.ar-cb>b.on{color:var(--ink)}
+.ar-cb>i{grid-column:1/-1;display:flex;gap:3px;height:6px}.ar-cb u,.ar-cb s{display:block;border-radius:3px;background:var(--tca);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.ar-cb s{flex:1;background:var(--tch)}
+
 /* List / Cards switch */
 html.nx #row2{display:flex;align-items:center;gap:8px}
 html.nx #row2 .filters{flex:1;min-width:0}
@@ -1447,8 +1456,6 @@ html.nx .nxlg{display:none!important}
 .nx-sp em{font-style:normal}
 @media(min-width:700px){.nx-sh-pan{left:50%;right:auto;width:520px;margin-left:-260px}}
 
-/* My Multiview on Home */
-.nx-mymv{display:flex;flex-direction:column;gap:8px}
 
 .mm-c{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
 .mm-c.s-in{box-shadow:inset 3px 0 0 var(--live)}

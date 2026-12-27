@@ -66,7 +66,7 @@ async function loadArena(force){
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.league==='arena'&&Date.now()-S.ar.t>12000) loadArena(true); });
 const arWPs=d=>(d.winprobability||[]).map(w=>{ let h=+w.homeWinPercentage; if(h<=1) h*=100; return {id:String(w.playId),h}; }).filter(w=>!isNaN(w.h));
 function arParse(d,lg){
-  const k=AR_KIND[lg], base={t:Date.now(),k,wp:arWPs(d),leaders:arLeadersOf(d),sp:arSPOf(d)};
+  const k=AR_KIND[lg], base={t:Date.now(),k,wp:arWPs(d),leaders:arLeadersOf(d),sp:arSPOf(d),box:((d.boxscore&&d.boxscore.teams)||[]).map(t=>({tid:String((t.team&&t.team.id)||''),s:Object.fromEntries((t.statistics||[]).map(z=>[z.name,z.displayValue]))}))};
   const tm=p=>p.team&&p.team.id!=null?String(p.team.id):null, q=p=>p.period&&p.period.number, clk=p=>(p.clock&&p.clock.displayValue)||'';
   if(k==='fb'){
     const dr=d.drives||{}, prev=dr.previous||[], cur=dr.current&&dr.current.plays&&dr.current.plays.length?dr.current:null;
@@ -547,6 +547,25 @@ function arLeaders(x,sm){
   if(!rows) return '';
   return `<section class="nx-card ar-ldc"><div class="ar-ct2"><h3>Game leaders</h3></div><div class="ar-ldh"><span>${arLogo(g.away,'ar-xs')}${esc(g.away.abbr||'')}</span><span>${esc(g.home.abbr||'')}${arLogo(g.home,'ar-xs')}</span></div>${rows}</section>`;
 }
+/* Dec 27 2026 (the owner): the drive chart, play-by-play and game leaders are one card right under the field, with
+   Game stats first. Every sport's team stats moved here from the side column; football got its own table from ESPN's box score. */
+function arFBStats(g,sm){
+  const B=(sm&&sm.box)||[], a=B.find(t=>t.tid===String(g.away.id)), h=B.find(t=>t.tid===String(g.home.id)); if(!a||!h) return '';
+  const num=v=>{ v=String(v==null?'':v); const m=/^(\d+):(\d+)$/.exec(v); if(m) return +m[1]*60+ +m[2]; const f=/^(\d+)-(\d+)$/.exec(v); return f?(+f[2]?+f[1]/+f[2]:0):parseFloat(v)||0; };
+  const rows=[['totalYards','Total yards'],['netPassingYards','Passing'],['rushingYards','Rushing'],['yardsPerPlay','Yards per play'],['firstDowns','First downs'],['thirdDownEff','3rd down'],['redZoneAttempts','Red zone'],['turnovers','Turnovers',1],['totalPenaltiesYards','Penalties',1],['possessionTime','Possession']].filter(([k])=>a.s[k]!=null&&h.s[k]!=null).map(([k,l,low])=>{
+    const va=num(a.s[k]), vh=num(h.s[k]), t=va+vh, w=t?va/t*100:50, best=va===vh||k==='totalPenaltiesYards'?'':(low?va<vh:va>vh)?'a':'h';
+    return `<div class="ar-cb"><b class="mono${best==='a'?' on':''}">${esc(a.s[k])}</b><span>${l}</span><b class="mono${best==='h'?' on':''}">${esc(h.s[k])}</b><i><u style="width:${w.toFixed(1)}%"></u><s></s></i></div>`; }).join('');
+  const tc=arTC(g,'fb'); return rows?`<div class="ar-cbs" style="--tca:${tc.a};--tch:${tc.h}">${rows}</div>`:'';
+}
+function arGameCard(x,sm,stats){
+  const bare=h=>h.replace(/^<section class="nx-card ?([^"]*)"/,'<div class="ar-in $1"').replace(/<\/section>\s*$/,'</div>');
+  const ld=arLeaders(x,sm), T=[['stats','Game stats',(ld?bare(ld):'')+(stats?bare(stats):'')],['drives','Drives',bare(arDriveChart(x,sm))],['plays','Plays',bare(arPBP(x,sm))]].filter(t=>t[2]);
+  if(!sm||T.length<2) return arPBP(x,sm);
+  if(S.ar.gt===undefined) S.ar.gt=store.get('argt')||'stats';
+  const on=T.some(t=>t[0]===S.ar.gt)?S.ar.gt:T[0][0];
+  return `<section class="nx-card ar-gc" aria-label="Game details"><div class="ar-tog ar-gt" role="group" aria-label="Game details">${T.map(t=>`<button type="button" data-argt="${t[0]}" aria-pressed="${t[0]===on}">${t[1]}</button>`).join('')}</div>${T.find(t=>t[0]===on)[2]}</section>`;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-argt]'); if(!t) return; S.ar.gt=t.dataset.argt; store.set('argt',S.ar.gt); renderArena(); });
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-arpbp]'); if(!t) return; S.ar.pbp=t.dataset.arpbp; renderArena(); });
 
 /* Dec 13 2026: every sport gets the Gamecast treatment: team colors on the chart (fixed sky / amber on the dark court
@@ -826,8 +845,8 @@ function renderArena(){
   const pk0=el.querySelector('.ar-pick'), pkL=pk0?pk0.scrollLeft:0;
   el.innerHTML=`<div class="ar-wrap">${tabs}${arCtl()}${arRZBar()}${picker}${arHeader(x,sm)}
     <div class="ar ar2">
-      <div class="ar-main">${surf}${k==='fb'?arDriveChart(x,sm):''}${arPBP(x,sm)}${arLeaders(x,sm)}</div>
-      <div class="ar-side">${arModel(g,x.lg)}${arTracker(x)}${arMomentum(x,sm)}${info}${k==='bb'?arBBZones(g,sm):''}</div>
+      <div class="ar-main">${surf}${arGameCard(x,sm,k==='fb'?arFBStats(g,sm):info)}</div>
+      <div class="ar-side">${arModel(g,x.lg)}${arTracker(x)}${arMomentum(x,sm)}${k==='fb'?info:''}${k==='bb'?arBBZones(g,sm):''}</div>
     </div></div>`;
   const pk=el.querySelector('.ar-pick'), on=pk&&pk.querySelector('.ar-chip.on');
   if(pk){ pk.scrollLeft=pkL; if(on&&(S.ar.center||on.offsetLeft<pk.scrollLeft||on.offsetLeft+on.offsetWidth>pk.scrollLeft+pk.clientWidth)){ const L=on.offsetLeft-pk.offsetLeft-(pk.clientWidth-on.offsetWidth)/2; if(S.ar.center&&!AR_RM()) pk.scrollTo({left:L,behavior:'smooth'}); else pk.scrollLeft=L; } }
