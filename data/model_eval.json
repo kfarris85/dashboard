@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:44:22-06:00",
+ "updated": "2026-12-27T13:08:15-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -225,36 +225,36 @@
    }
   },
   "nba": {
-   "n": 436,
-   "acc_model": 65.6,
-   "acc_market": 67.0,
-   "logloss_model": 0.6176,
-   "logloss_market": 0.6017,
-   "brier_model": 0.2148,
-   "brier_market": 0.208,
+   "n": 444,
+   "acc_model": 65.8,
+   "acc_market": 67.1,
+   "logloss_model": 0.6181,
+   "logloss_market": 0.6026,
+   "brier_model": 0.215,
+   "brier_market": 0.2084,
    "cal": {
-    "n": 436,
+    "n": 444,
     "min_n": 300,
     "b": 0.935,
     "applied": true,
     "bands": [
      {
       "band": "50-60",
-      "n": 130,
+      "n": 132,
       "said": 54.8,
-      "won": 56.2
+      "won": 56.8
      },
      {
       "band": "60-70",
-      "n": 134,
+      "n": 139,
       "said": 64.2,
-      "won": 62.7
+      "won": 62.6
      },
      {
       "band": "70-80",
-      "n": 109,
+      "n": 110,
       "said": 74.1,
-      "won": 68.8
+      "won": 69.1
      },
      {
       "band": "80-90",
@@ -269,32 +269,32 @@
       "won": 100.0
      }
     ],
-    "holdout_n": 131,
-    "holdout_b": 0.96,
-    "holdout_ll_raw": 0.6339,
-    "holdout_ll_cal": 0.6333,
+    "holdout_n": 134,
+    "holdout_b": 0.985,
+    "holdout_ll_raw": 0.6429,
+    "holdout_ll_cal": 0.6425,
     "why": "beats the raw % on the newest 30% of picks"
    },
-   "logloss_model_cal": 0.6173,
+   "logloss_model_cal": 0.6179,
    "blend_w": -0.45,
    "blend_ci90": [
     -0.5,
-    0.15
+    0.1
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 223,
-    "l": 213,
-    "pct": 51.1,
-    "z": -0.52
+    "w": 226,
+    "l": 218,
+    "pct": 50.9,
+    "z": -0.62
    },
    "clv": {
-    "n": 402,
-    "beat": 93,
-    "lost": 77,
-    "flat": 232,
-    "beat_pct": 54.7,
-    "z": 1.23,
+    "n": 410,
+    "beat": 94,
+    "lost": 79,
+    "flat": 237,
+    "beat_pct": 54.3,
+    "z": 1.14,
     "avg_pts": 0.07
    },
    "totals": {
@@ -510,7 +510,7 @@
    "blend_w": -0.15,
    "blend_ci90": [
     -0.4,
-    0.0
+    0.05
    ],
    "w_use": 0.0,
    "ats": {
@@ -801,7 +801,7 @@
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
-    0.8
+    0.75
    ],
    "w_use": 0.0,
    "totals": {
