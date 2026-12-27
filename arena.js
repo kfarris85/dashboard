@@ -867,9 +867,9 @@ function homeSurf(x,sm){
 function lastText(x,sm){ if(!sm) return ''; if(sm.k==='fb'){ const d=sm.cur||sm.drives[sm.drives.length-1], p=d&&d.plays[d.plays.length-1]; return p?p.txt:''; }
   const L=sm.k==='sc'?sm.ev.slice().sort((a,b)=>a.seq-b.seq):(sm.plays||[]).filter(p=>p.txt); return L&&L.length?L[L.length-1].txt||'':''; }
 /* the three plays that moved the win chance most, in game order, in a few words */
-function swings(x,sm,v){
+function swings(x,sm,v,from){
   if(!sm||!sm.wp) return []; const M=arPlayIndex(sm), F={}, g=x.g, out=[]; if(sm.k==='fb') for(const d of (sm.drives||[]).concat(sm.cur?[sm.cur]:[])) for(const p of d.plays) F[p.id]=p;
-  for(let i=1;i<sm.wp.length;i++){ const d=sm.wp[i].h-sm.wp[i-1].h; if(Math.abs(d)>=4&&M[sm.wp[i].id]) out.push({i,dd:d}); }
+  for(let i=Math.max(1,from||1);i<sm.wp.length;i++){ const d=sm.wp[i].h-sm.wp[i-1].h; if(Math.abs(d)>=4&&M[sm.wp[i].id]) out.push({i,dd:d}); }
   const pick=[]; for(const o of out.sort((a,b)=>Math.abs(b.dd)-Math.abs(a.dd))){ if(pick.length===3) break; if(pick.every(q=>Math.abs(q.i-o.i)/v.length>.045)) pick.push(o); }
   return pick.sort((a,b)=>a.i-b.i).map(o=>{ const id=sm.wp[o.i].id, m=M[id], p=F[id], T=o.dd>0?g.home:g.away; let t='';
     if(p){ const y=Math.abs(p.sy), ty=p.ty||''; t=/touchdown/i.test(ty)||/touchdown/i.test(p.txt)&&p.sc?(y?`${y}-yard touchdown`:'Touchdown'):/intercept/i.test(ty)?'Interception':/fumble/i.test(ty)&&p.to?'Lost fumble':/field goal/i.test(ty)?(/good/i.test(ty)?`${y||''}-yard field goal`.replace(/^-/,''):'Missed field goal'):/sack/i.test(ty)?'Sack':/incomplet/i.test(ty)?'Incomplete pass':/penalty/i.test(ty)?'Penalty':/pass/i.test(ty)?`${y}-yard pass`:/rush/i.test(ty)?`${y}-yard run`:/punt/i.test(ty)?'Punt':/kickoff/i.test(ty)?'Kickoff return':ty; }

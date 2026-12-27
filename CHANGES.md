@@ -1,3 +1,9 @@
+# Home: One field with momentum graphs (Dec 27, 2026)
+
+- The owner switched to mockup 2. With two or more football games live, Home opens on `ofHero`: a lane per game (drive, ball, clock, down and distance, score, win %, pick) on one set of yard lines, ESPN's win-chance wave under each, then the biggest recent swings. A tap opens the Arena. Up to 8 lanes (followed teams, then the best games), in a fixed order; the rest are cards under Today.
+- With fewer than two football games live, the single top game from the entry below leads, so nothing there was removed.
+- Data: each lane's ESPN summary about every 90 s, one request at a time; the scoreboard moves the ball, score and newest win % every 12 s. BUILD 2026-12-27-of1.
+
 # Home: Center stage + momentum (Dec 27, 2026)
 
 - One game leads Home on its Arena field, court, rink or pitch (`hhHero`, `homeSurf` in arena.js), with ESPN's win-chance wave and the three biggest swings. Live games under it are larger cards with the ball and their own wave (first 8; the rest stay small). Tapping one puts it on top (`mgc_hhpin`), "Back to auto" undoes it.
