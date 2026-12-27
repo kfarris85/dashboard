@@ -36,9 +36,10 @@
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
+  "LAC|Baba Miller": "Day-To-Day",
+  "LAC|Isaiah Jackson": "Out",
   "LAC|Brandon Ingram": "Out",
   "LAC|Darius Garland": "Out",
-  "LAC|Isaiah Jackson": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
   "LAL|Cameron Carr": "Day-To-Day",
@@ -63,7 +64,6 @@
   "MIN|Joan Beringer": "Out",
   "MIN|Anthony Edwards": "Out",
   "NY|Mohamed Diawara": "Out",
-  "NY|Landry Shamet": "Out",
   "NY|Miles McBride": "Out",
   "ORL|Jase Richardson": "Out",
   "ORL|Kevin Porter Jr.": "Day-To-Day",
@@ -220,8 +220,17 @@
   "WSH|Will Riley": "27",
   "WSH|Kyshawn George": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "LAC|Baba Miller": "12"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798408160,
+ "triggers": [
+  {
+   "at": "15:49",
+   "why": [
+    "LAC Baba Miller (20 mpg): not listed -> Day-To-Day",
+    "NY Landry Shamet (31 mpg): Out -> off the list"
+   ]
+  }
+ ]
 }
