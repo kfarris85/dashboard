@@ -1,3 +1,10 @@
+# NFL playoff path (Dec 27, 2026)
+
+- **Season odds > NFL** opens on Playoff path: each team's odds to make the playoffs, reach the divisional round, conference final and Super Bowl, and win it. All / AFC / NFC, plus the old tables under By division. The team page has the new odds too.
+- Same 100,000 seasons as the tiebreaker sim, then the bracket: better seed hosts, reseeding each round, neutral Super Bowl, home field 2.1, game SD 13 (`playoffs` in scripts/nfl_tiebreak.py). Once playoff games are final, their real results are locked in. Fed the real 2020-25 results, every round and champion match.
+- **Arrows** = change since the latest week with a final began: the sim is re-run without that week's results, on that day's ratings (`chg`, `chgWeek`). Nothing extra is stored.
+- NFL only. No model or pick changed. BUILD 2026-12-27-pp2.
+
 # Home: Today shows every game at once (Dec 27, 2026)
 
 - The owner: "make the today section bigger so I don't have to scroll sideways to see all the games." The cards are a grid now: 2 across on a phone, more on wider screens. The sport chips wrap instead of scrolling. The 30-game cap is gone.

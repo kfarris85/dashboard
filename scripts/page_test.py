@@ -245,6 +245,8 @@ with sync_playwright() as p:
                 pg.evaluate("w=>{ const b=document.querySelector('[data-bkw=\"'+w+'\"]'); if(b) b.click(); }", w)
                 pg.wait_for_timeout(2500)
                 check(not errs, f"Brackets {w.upper()} view opens without errors" + (f": {errs[0]}" if errs else ""))
+        if view == "odds":   # Dec 27 2026: NFL playoff path
+            check(pg.locator(".ppath tbody tr").count() >= 1, "Season odds shows the NFL playoff path")
         if view == "ranks":   # Dec 27 2026
             check(pg.locator(".pr .btable tbody tr").count() == 32, "Power ratings lists all 32 NFL teams")
         if view == "props":   # Dec 27 2026: replaces Fantasy; loads props.js and the Streak Board export

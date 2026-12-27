@@ -42,23 +42,25 @@ NFL_HFA, NFL_SD = 2.1, 13.0
 NFL_RUNS, _NFL = 100000, {}
 STAKES = ((30, "Very high"), (15, "High"), (5, "Medium"), (0, "Low"))     # biggest swing, in points, of any team's odds
 
-def nfl_runs():
+def nfl_runs(before=None, ratings=None):
     """100,000 seasons from the NFL ratings, seeded with the league's real tiebreakers (nfl_tiebreak.py, Dec 27 2026).
-    The season odds and Who to root for read the same runs, so they always agree."""
-    if _NFL: return _NFL
+    The season odds and Who to root for read the same runs, so they always agree.
+    before = N forgets every result from week N on (ratings = the ones to use), for the "change this week" column."""
+    if before is None and _NFL: return _NFL
     sys.path.insert(0, os.path.join(os.path.abspath(ROOT), "scripts")); import nfl_tiebreak as tb
     n = NFL_RUNS if tb.FAST else 2000
     if not tb.FAST: log("numba is missing: only", n, "NFL runs")
     rng = np.random.default_rng(20261222)
     R = jload(os.path.join(D, "nfl_ranks.json"))["teams"]
-    g = pd.read_csv(io.BytesIO(fetch("https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv", "games.csv")))
-    season = int(g[g.game_type == "REG"].season.max())
-    g = g[(g.season == season) & (g.game_type == "REG")].reset_index(drop=True)
+    G = _NFL["G"].copy() if _NFL else pd.read_csv(io.BytesIO(fetch("https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv", "games.csv")))
+    season = int(G[G.game_type == "REG"].season.max()); G = G[G.season == season].copy()
+    if before is not None: G.loc[G.week >= before, ["home_score", "away_score"]] = np.nan
+    g = G[G.game_type == "REG"].reset_index(drop=True); post = G[(G.game_type != "REG") & G.home_score.notna()]
     teams = sorted(R.keys()); ix = {t: i for i, t in enumerate(teams)}; dn = list(NFL_DIV)
     dv = {t: i for i, d in enumerate(dn) for t in NFL_DIV[d].split()}
     assert set(dv) == set(teams), "NFL team list changed"
     div = np.array([dv[t] for t in teams])
-    rat = np.array([R[t]["rating"] for t in teams], float)
+    rat = np.array([(ratings or {}).get(t, R[t]["rating"]) for t in teams], float)
     H = np.array([ix[t] for t in g.home_team]); A = np.array([ix[t] for t in g.away_team])
     todo = g.home_score.isna().values; L = np.flatnonzero(todo)
     mu = rat[H] - rat[A] + np.where(g.location.values == "Neutral", 0, NFL_HFA)
@@ -66,9 +68,12 @@ def nfl_runs():
     diff = (g.home_score - g.away_score).values; fixed = np.where(diff > 0, 1., np.where(diff < 0, 0., .5))
     hw = rng.random((n, len(L)), dtype=np.float32) < p[L]
     M = {k: np.zeros((n, len(teams)), bool) for k in ("playoff", "divWin", "seed1")}; wins = np.zeros(len(teams))
+    known = tb.known_results(post, ix); reach = np.zeros((n, len(teams)), np.int8)
+    wins = np.zeros(len(teams))
     for c0 in range(0, n, 10000):
         h = hw[c0:c0 + 10000]; res = np.tile(fixed, (len(h), 1)); res[:, L] = h
         sd = tb.seeds(H, A, res, div, div // 4, 3, 20261222 + c0); rows = c0 + np.arange(len(h))
+        reach[c0:c0 + 10000] = tb.playoffs(sd, rat, NFL_HFA, NFL_SD, known, 5 + c0)
         for c in range(2):
             M["seed1"][rows, sd[:, c, 0]] = True
             for k in range(7):
@@ -76,18 +81,36 @@ def nfl_runs():
                 if k < 4: M["divWin"][rows, sd[:, c, k]] = True
         t = res.sum(axis=0); np.add.at(wins, H, t); np.add.at(wins, A, len(h) - t)
     assert (M["playoff"].sum(axis=1) == 14).all() and (M["divWin"].sum(axis=1) == 8).all()
+    assert all((reach >= q).sum(axis=1).min() == (reach >= q).sum(axis=1).max() == m for q, m in ((1, 14), (2, 8), (3, 4), (4, 2), (5, 1)))
     w0 = np.zeros(len(teams)); dn_ = ~todo
     np.add.at(w0, H[dn_], fixed[dn_]); np.add.at(w0, A[dn_], 1 - fixed[dn_])
-    _NFL.update(n=n, season=season, teams=teams, div={t: dn[dv[t]] for t in teams}, R=R, left=g.iloc[L].reset_index(drop=True), p=p[L], hw=hw, M=M, wins=wins / n, w0=w0)
-    return _NFL
+    X = dict(G=G, reach=reach, n=n, season=season, teams=teams, div={t: dn[dv[t]] for t in teams}, R=R, left=g.iloc[L].reset_index(drop=True), p=p[L], hw=hw, M=M, wins=wins / n, w0=w0)
+    if before is None: _NFL.update(X)
+    return X
 
 NFL_NOTE = "Ratings = your NFL model power rating; home field 2.1; game SD 13. Ties use the NFL's tiebreakers through strength of schedule."
 
+PATH = (("divRd", 2), ("confGm", 3), ("sb", 4), ("title", 5))     # odds to reach each round, then to win the Super Bowl
+
+def nfl_path(X): return {t: dict(playoff=round(100 * float(X["M"]["playoff"][:, i].mean()), 1), **{k: round(100 * float((X["reach"][:, i] >= q).mean()), 1) for k, q in PATH}) for i, t in enumerate(X["teams"])}
+
+def nfl_week_start(X):
+    """odds as they stood before this week's games (last week's, until this week has a final), with that day's ratings"""
+    G = X["G"]; done = G[G.home_score.notna()]
+    if not len(done): return None
+    wk = int(done.week.max()); day = str(G[G.week == wk].gameday.min())
+    h = (jload(os.path.join(D, "ratings_hist.json"), {}) or {}).get("nfl") or {}
+    r = {t: [x for x in v if x[0] <= day][-1][1] for t, v in h.items() if any(x[0] <= day for x in v)}
+    if wk < 2 or len(r) != 32: return None
+    return dict(week=wk, teams=nfl_path(nfl_runs(before=wk, ratings=r)))
+
 def sim_nfl():
-    X = nfl_runs(); M = X["M"]
+    X = nfl_runs(); M = X["M"]; now = nfl_path(X); was = None
+    try: was = nfl_week_start(X)
+    except Exception as e: log("nfl change this week skipped:", repr(e))
     res = [dict(team=t, div=X["div"][t], rating=X["R"][t]["rating"], w=float(X["w0"][i]), wins=round(float(X["wins"][i]), 1),
-                **{k: round(100 * float(M[k][:, i].mean()), 1) for k in M}) for i, t in enumerate(X["teams"])]
-    return dict(season=X["season"], gamesLeft=int(len(X["left"])), runs=X["n"], teams=sorted(res, key=lambda x: (-x["playoff"], -x["wins"])), note=NFL_NOTE)
+                **{k: round(100 * float(M[k][:, i].mean()), 1) for k in M if k != "playoff"}, **now[t], **({"chg": {k: round(now[t][k] - was["teams"][t][k], 1) for k in now[t]}} if was else {})) for i, t in enumerate(X["teams"])]
+    return dict(season=X["season"], chgWeek=was and was["week"], gamesLeft=int(len(X["left"])), runs=X["n"], teams=sorted(res, key=lambda x: (-x["playoff"], -x["wins"])), note=NFL_NOTE)
 
 def nfl_root():
     """Who to root for (Dec 22 2026): how much each game left in the next unplayed week moves every team's playoff, division

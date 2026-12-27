@@ -142,6 +142,40 @@ def seeds(home, away, res, div, conf, nwc, seed):
                 t = _best(S, m, False, pct, P, W, div, conf, sov, sos, tmp, com); out[k, c, s] = t; used[t] = True
     return out
 
+@njit(cache=False)
+def playoffs(sd, rat, hfa, sigma, known, seed):
+    """plays the bracket for every season in sd (7 seeds a conference). known[a, b] = 1 when team a really beat team b in
+    this year's playoffs. Returns the last round each team reached: 1 wild card, 2 divisional (byes start here),
+    3 conference title game, 4 Super Bowl, 5 won it; 0 = missed the playoffs"""
+    np.random.seed(seed)
+    N = len(sd); T = len(rat); out = np.zeros((N, T), np.int8); r = np.zeros(7, np.int64); fin = np.zeros(2, np.int64)
+    def win(h, a, edge):                                    # True when the home team goes through
+        if known[h, a]: return True
+        if known[a, h]: return False
+        return rat[h] - rat[a] + edge + sigma * np.random.normal() > 0
+    for k in range(N):
+        for c in range(2):
+            q = sd[k, c]
+            for i in range(7): out[k, q[i]] = 1
+            alive = [0]                                     # seeds still in, best first
+            for i in (1, 2, 3): alive.append(i if win(q[i], q[7 - i], hfa) else 7 - i)
+            alive.sort()
+            for i in alive: out[k, q[i]] = 2
+            x = alive[0] if win(q[alive[0]], q[alive[3]], hfa) else alive[3]     # best seed left hosts the worst
+            y = alive[1] if win(q[alive[1]], q[alive[2]], hfa) else alive[2]
+            out[k, q[x]] = 3; out[k, q[y]] = 3
+            h, a = min(x, y), max(x, y)
+            fin[c] = q[h] if win(q[h], q[a], hfa) else q[a]; out[k, fin[c]] = 4
+        out[k, fin[0] if win(fin[0], fin[1], 0.0) else fin[1]] = 5
+    return out
+
+def known_results(post, ix):
+    """post = this season's playoff games that are final"""
+    K = np.zeros((len(ix), len(ix)), np.bool_)
+    for h, a, x, y in zip(post.home_team, post.away_team, post.home_score, post.away_score):
+        w, l = (h, a) if x > y else (a, h); K[ix[w], ix[l]] = True
+    return K
+
 def check(path):
     import pandas as pd
     from season_sim import NFL_DIV
@@ -163,6 +197,13 @@ def check(path):
             byes = {t for t in list(dv.home_team) + list(dv.away_team) if div[ix[t]] // 4 == c} - {t for p in real for t in p}
             n += 1
             if mine != real or set(L[:bye]) != byes: bad += 1; print(y, "AFC" if c == 0 else "NFC", "mine", L, "| real", real, "bye", byes)
+        if nwc == 3 and len(dv) == 4:                      # real playoff results fed in: every round has to come out as it did
+            post = g[(g.season == y) & g.game_type.isin(["WC", "DIV", "CON", "SB"]) & g.home_score.notna()]
+            r5 = playoffs(s[None], np.zeros(32), 0., 1., known_results(post, ix), 1)[0]; sb = post[post.game_type == "SB"]
+            if len(sb):
+                x = sb.iloc[0]; champ = x.home_team if x.home_score > x.away_score else x.away_team
+                ok = T[int(np.argmax(r5))] == champ and all({T[i] for i in np.flatnonzero(r5 >= q)} >= set(post[post.game_type == gt].home_team) | set(post[post.game_type == gt].away_team) for q, gt in ((2, "DIV"), (3, "CON"), (4, "SB")))
+                print(y, "champion", champ, "every round matches" if ok else "MISMATCH"); bad += not ok
     print(f"{n - bad} of {n} real conference brackets match"); return bad
 
 if __name__ == "__main__":

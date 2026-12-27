@@ -1771,3 +1771,6 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 .pr-t img{width:26px;height:26px;object-fit:contain;flex:none}.pr-t b{font-weight:600}.pr-t:hover b{text-decoration:underline}.pr-t small{display:block;font-size:12px;color:var(--muted)}
 .pr .btable td{padding:3px 6px}.pr .btable th:nth-child(2),.pr .btable td:nth-child(2){text-align:left}.pr .btable td small{display:block;font-size:11.5px;font-weight:500}.pr .good{color:var(--good)}.pr .bad{color:var(--bad)}
 @media(max-width:430px){.pr .btable th{letter-spacing:0;font-size:11px;white-space:normal}.pr .btable td,.pr .btable th{padding-left:4px;padding-right:4px}}
+/* NFL playoff path */
+.ppath th,.ppath td{padding:3px 4px}.ppath th{white-space:normal;letter-spacing:0}.ppath .pp-c{display:block;padding:5px 6px;border-radius:6px;background:color-mix(in srgb,var(--good) calc(var(--p)*.32),transparent);line-height:1.2}.ppath .pp-c b{font-weight:600}.ppath small{display:block;font-size:11.5px}.ppath small.good{color:var(--good)}.ppath small.bad{color:var(--bad)}.pp-s{display:none}
+@media(max-width:600px){.pp-l{display:none}.pp-s{display:inline}.ppath .pr-t{gap:6px}.ppath .pr-t img{width:22px;height:22px}.ppath th,.ppath td{padding-left:2px;padding-right:2px}.ppath thead th{font-size:11px}.ppath .pp-c{padding:5px 4px}}
