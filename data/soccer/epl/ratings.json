@@ -1,13 +1,13 @@
 {
-"updated": "2026-12-26T12:40:26-06:00",
-"home_adv_goals": 0.232,
+"updated": "2026-12-27T05:40:17-06:00",
+"home_adv_goals": 0.23,
 "teams": {
 "359": {
 "rank": 1,
 "abbr": "ARS",
 "team": "Arsenal",
-"att": 0.324,
-"def": 0.548,
+"att": 0.325,
+"def": 0.547,
 "rating": 0.872,
 "cur": true
 },
@@ -15,9 +15,9 @@
 "rank": 2,
 "abbr": "MNC",
 "team": "Manchester City",
-"att": 0.404,
-"def": 0.25,
-"rating": 0.654,
+"att": 0.408,
+"def": 0.256,
+"rating": 0.663,
 "cur": true
 },
 "331": {
@@ -25,7 +25,7 @@
 "abbr": "BHA",
 "team": "Brighton & Hove Albion",
 "att": 0.26,
-"def": 0.27,
+"def": 0.269,
 "rating": 0.53,
 "cur": true
 },
@@ -33,26 +33,26 @@
 "rank": 4,
 "abbr": "LIV",
 "team": "Liverpool",
-"att": 0.279,
-"def": 0.158,
-"rating": 0.437,
+"att": 0.278,
+"def": 0.163,
+"rating": 0.441,
 "cur": true
 },
 "306": {
 "rank": 5,
 "abbr": "HUL",
 "team": "Hull City",
-"att": 0.057,
-"def": 0.365,
-"rating": 0.422,
+"att": 0.044,
+"def": 0.371,
+"rating": 0.415,
 "cur": true
 },
 "337": {
 "rank": 6,
 "abbr": "BRE",
 "team": "Brentford",
-"att": 0.212,
-"def": 0.131,
+"att": 0.213,
+"def": 0.13,
 "rating": 0.343,
 "cur": true
 },
@@ -60,8 +60,8 @@
 "rank": 7,
 "abbr": "AVL",
 "team": "Aston Villa",
-"att": 0.229,
-"def": 0.073,
+"att": 0.23,
+"def": 0.072,
 "rating": 0.302,
 "cur": true
 },
@@ -74,30 +74,30 @@
 "rating": 0.228,
 "cur": true
 },
-"361": {
-"rank": 9,
-"abbr": "NEW",
-"team": "Newcastle United",
-"att": 0.179,
-"def": 0.047,
-"rating": 0.226,
-"cur": true
-},
 "363": {
-"rank": 10,
+"rank": 9,
 "abbr": "CHE",
 "team": "Chelsea",
 "att": 0.251,
-"def": -0.025,
-"rating": 0.225,
+"def": -0.026,
+"rating": 0.226,
+"cur": true
+},
+"361": {
+"rank": 10,
+"abbr": "NEW",
+"team": "Newcastle United",
+"att": 0.175,
+"def": 0.042,
+"rating": 0.217,
 "cur": true
 },
 "349": {
 "rank": 11,
 "abbr": "BOU",
 "team": "AFC Bournemouth",
-"att": 0.103,
-"def": 0.082,
+"att": 0.104,
+"def": 0.081,
 "rating": 0.185,
 "cur": true
 },
@@ -105,8 +105,8 @@
 "rank": 12,
 "abbr": "NFO",
 "team": "Nottingham Forest",
-"att": 0.002,
-"def": 0.113,
+"att": 0.003,
+"def": 0.112,
 "rating": 0.115,
 "cur": true
 },
@@ -114,8 +114,8 @@
 "rank": 13,
 "abbr": "MAN",
 "team": "Manchester United",
-"att": 0.158,
-"def": -0.11,
+"att": 0.159,
+"def": -0.111,
 "rating": 0.048,
 "cur": true
 },
@@ -123,9 +123,9 @@
 "rank": 14,
 "abbr": "TOT",
 "team": "Tottenham Hotspur",
-"att": -0.035,
-"def": 0.028,
-"rating": -0.007,
+"att": -0.034,
+"def": 0.027,
+"rating": -0.008,
 "cur": true
 },
 "368": {
@@ -133,7 +133,7 @@
 "abbr": "EVE",
 "team": "Everton",
 "att": -0.117,
-"def": 0.073,
+"def": 0.072,
 "rating": -0.045,
 "cur": true
 },
@@ -141,7 +141,7 @@
 "rank": 16,
 "abbr": "SUN",
 "team": "Sunderland",
-"att": -0.192,
+"att": -0.191,
 "def": 0.076,
 "rating": -0.115,
 "cur": true
@@ -150,8 +150,8 @@
 "rank": 17,
 "abbr": "FUL",
 "team": "Fulham",
-"att": -0.125,
-"def": 0.007,
+"att": -0.124,
+"def": 0.006,
 "rating": -0.118,
 "cur": true
 },
@@ -159,8 +159,8 @@
 "rank": 18,
 "abbr": "WHU",
 "team": "West Ham United",
-"att": -0.055,
-"def": -0.123,
+"att": -0.054,
+"def": -0.124,
 "rating": -0.178,
 "cur": false
 },
@@ -168,7 +168,7 @@
 "rank": 19,
 "abbr": "CRY",
 "team": "Crystal Palace",
-"att": -0.028,
+"att": -0.027,
 "def": -0.163,
 "rating": -0.19,
 "cur": true
@@ -177,7 +177,7 @@
 "rank": 20,
 "abbr": "WOL",
 "team": "Wolverhampton Wanderers",
-"att": -0.295,
+"att": -0.294,
 "def": -0.185,
 "rating": -0.48,
 "cur": false
@@ -196,7 +196,7 @@
 "abbr": "COV",
 "team": "Coventry City",
 "att": -0.137,
-"def": -0.389,
+"def": -0.39,
 "rating": -0.527,
 "cur": true
 },
@@ -204,8 +204,8 @@
 "rank": 23,
 "abbr": "IPS",
 "team": "Ipswich Town",
-"att": -0.246,
-"def": -0.37,
+"att": -0.245,
+"def": -0.371,
 "rating": -0.616,
 "cur": true
 },
@@ -213,7 +213,7 @@
 "rank": 24,
 "abbr": "LEI",
 "team": "Leicester City",
-"att": -0.422,
+"att": -0.421,
 "def": -0.357,
 "rating": -0.779,
 "cur": false
@@ -222,9 +222,9 @@
 "rank": 25,
 "abbr": "SOU",
 "team": "Southampton",
-"att": -0.583,
+"att": -0.582,
 "def": -0.434,
-"rating": -1.017,
+"rating": -1.016,
 "cur": false
 }
 }
