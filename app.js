@@ -4655,6 +4655,14 @@ const hxGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score
 /* Dec 24 2026: the card names the model's actual pick, like the score strip, the sport pages and the record. It used to name whichever side the
    market-blended % favored, so a Rams pick (21.3-20.4) read "Model SEA 63%" and was marked right or wrong for the other team. */
 const hxPick=(g,p)=>{ const ml=nxML(g,p); return ml&&{sd:ml.sd,pct:Math.round(ml.m)}; };
+/* Dec 27 2026: the cards on Home are narrow, so ESPN's "5:50 - 2nd" (cut off at "2n") is written Q2 5:50 */
+function hxClock(lg,g){
+  const d=String(g.detail||''), P=lg==='nhl'?'P':lg==='cbb'?'H':'Q', per=t=>/ot/i.test(t)?t.toUpperCase():P+parseInt(t,10); let m;
+  if(/half ?time|^half$/i.test(d)) return 'Half';
+  if((m=/^([\d:.]+)\s*-\s*(\d(?:st|nd|rd|th)|\d*OT)\b/i.exec(d))) return per(m[2])+' '+m[1];
+  if((m=/^end (?:of )?(?:the )?(\d(?:st|nd|rd|th)|\d*OT)\b/i.exec(d))) return 'End '+per(m[1]);
+  return liveClock(g);
+}
 function hxCard(x){
   const {lg,g,p}=x, pre=g.state==='pre', ml=NOODDS?null:hxPick(g,p), on=mvHas(lg,g.id), w=hxWin(g), mab=ml?esc(g[ml.sd].abbr||g[ml.sd].short||''):'';
   const tm=(t,side)=>{ const v=!pre?esc(t.score||''):(p&&p.proj&&!NOODDS?`<i>${esc(side==='away'?p.proj[0]:p.proj[1])}</i>`:'');
@@ -4666,7 +4674,7 @@ function hxCard(x){
       :`<span class="hx-pk"><i>Pick</i> <b>${mab}</b> ${!w?'':w===ml.sd?'<span class="good">✓</span>':'<span class="bad">✗</span>'}</span>`;
     if(p.best&&p.value) foot+='<span class="hx-star" title="Value pick">★</span>'; }
   else if(!NOODDS) foot='<span class="hx-pk"><i>No pick</i></span>';
-  const st=g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
+  const st=g.state==='in'?`<span class="nx-live">${esc(hxClock(lg,g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
   return `<div class="hx-c s-${g.state}${nxFav(lg,g)?' fav':''}"><button class="hx-o" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}" aria-label="${esc((g.away.short||g.away.abbr||'')+' at '+(g.home.short||g.home.abbr||''))}"><span class="hx-h"><span class="hx-lg">${esc(HLG[lg]||lg.toUpperCase())}</span><span class="hx-st">${st}</span></span>${tm(g.away,'away')}${tm(g.home,'home')}${ww?`<span class="hx-w">${esc(ww.lab)}</span>`:''}${foot?`<span class="hx-f">${foot}</span>`:''}</button><button class="hx-mv" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
 }
 function hxWx(xs){   // Dec 24 2026: bad-weather flags on Home, today's outdoor games only

@@ -1,3 +1,7 @@
+# Clock on Home's game cards (Dec 27, 2026)
+
+- Live cards in Today cut the clock off ("5:50 - 2n"). It reads Q2 5:50 now (P2 in hockey, H2 in college hoops), "Half" and "End Q2" (`hxClock`). Anything longer wraps. BUILD 2026-12-27-hc1.
+
 # Ticker and Home scores keep up (Dec 27, 2026)
 
 - The owner: "Check ticker update interval. Some games are behind." ESPN's feed was current (six live NFL games matched their game pages; its own copy is up to 10 s old). Home was the slow part: every sport reloaded together every 45 s (5 min with nothing live), nothing showed until the slowest sport answered, and a reload that came due while the page was hidden was skipped and never set again, so scores froze until a page change.
