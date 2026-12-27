@@ -9,7 +9,6 @@ on:
       - 'Dashboard Clock'
       - 'Drive Access Check'
       - 'Defensive Splits Publish'
-      - 'Fantasy Leagues'
       - 'Team Stats Sources'
       - 'Lines History (research)'
       - 'Live Lines & Alerts'

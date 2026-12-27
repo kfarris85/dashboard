@@ -1,3 +1,12 @@
+# Player props page replaces Fantasy (Dec 27, 2026)
+
+- The owner: "Get rid of fantasy on my dashboard and replace it with the player prop."
+- **Player props** (menu, route `#/props`, props.js): every upcoming prop from the Streak Board's export (streaks.json, every 2 hours) for each league it covers. One row per player with his best prop for the chosen sort: L10 hit rate, streak, chance, price. Tap for all his props, his projection and the test projection's chance (from the Streak Board's morning log), plus links to his player card and the Streak Board. Filters: league, stat, search, book lines only or estimated lines too. Games that have started drop off.
+- It makes no picks and changes no model. The test projection is labeled as still being graded.
+- **Removed:** fantasy.js, the Home Fantasy box and phone-bar button shown with betting odds off, the Fantasy Leagues and Yahoo connect workflows, scripts/fantasy_league.py, data/fantasy_league.json. Old `#/fan` links open Player props. With betting odds off, Player props is hidden.
+- **Kept:** scripts/fantasy_build.py and data/fantasy_nfl|nba|mlb.json. The Yahoo projection on the player card reads them.
+- BUILD 2026-12-27-pp1.
+
 # Early lines: every game priced as its line posts (Dec 26, 2026)
 
 - The owner asked for the models to run in time for the early line. The full models run at fixed times (NFL Wednesday 7:36 AM, NBA 10:07 AM and 3:07 PM, hoops 8:11 AM), while lines post earlier: hoops and NBA the day before, NFL more than a week out.

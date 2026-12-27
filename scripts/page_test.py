@@ -217,7 +217,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
     # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
-    VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("arena", "Arena"), ("fan", "Fantasy"),
+    VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("arena", "Arena"), ("props", "Player props"),
              ("stars", "Best bets"), ("mv", "Multiview"), ("lines", "Line moves"),
              ("odds", "Season odds"), ("bracket", "Brackets"),
              ("status", "Status page"), ("pga", "PGA Tour"))
@@ -240,8 +240,8 @@ with sync_playwright() as p:
                 pg.evaluate("w=>{ const b=document.querySelector('[data-bkw=\"'+w+'\"]'); if(b) b.click(); }", w)
                 pg.wait_for_timeout(2500)
                 check(not errs, f"Brackets {w.upper()} view opens without errors" + (f": {errs[0]}" if errs else ""))
-        if view == "fan":   # Dec 16 2026: the Fantasy tab loads fantasy.js and its player file
-            check(pg.locator(".fan-wrap .fan-tabs").count() > 0, "Fantasy shows its page")
+        if view == "props":   # Dec 27 2026: replaces Fantasy; loads props.js and the Streak Board export
+            check(pg.locator(".pp-wrap #ppq").count() > 0, "Player props shows its page")
         if view == "arena":   # Dec 15 2026: the Arena draws its own page; check it rendered, and open each game it lists
             check(pg.locator(".ar-wrap").count() > 0, "Arena shows its page")
             tabs = pg.locator(".ar-wrap [data-arsel]")

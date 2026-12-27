@@ -26,7 +26,7 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 | app.css (~185 KB) | All styles. Dark only since Dec 22 2026: one set of colors in `:root`, no light or auto theme. |
 | app.js (~640 KB) | Game Center: Home, sport pages, Multiview, cards, nav, update banner, Multiview widget sync. |
 | arena.js (~100 KB) | The Arena. Loads lazily as an IIFE. Gets helpers from `window.__GC` and returns `window.__GC_AR={renderArena,loadArena}`. A new shared helper must be added to the list in `arenaLoad()` in app.js. |
-| fantasy.js (~35 KB) | The Fantasy tab. Lazy IIFE like arena.js: helpers from `window.__GC` (set in `fanLoad()` in app.js), returns `window.__GC_FAN={renderFan,loadFan}`. |
+| props.js (~10 KB) | The Player props page (Dec 27 2026, replaced Fantasy). Lazy IIFE like arena.js: helpers from `window.__GC` (set in `propsLoad()` in app.js), returns `window.__GC_PROPS={renderProps,loadProps}`. |
 | sw.js | `const CACHE='gc-vNNNN'`. |
 | CHANGES.md | Newest entry at the top. Add one for every build. |
 | PLAYBOOK.md | Model rules: market baseline, CLV, calibration, Kalshi fees. |
@@ -118,12 +118,10 @@ The computer is often offline. When it is, build the file anyway and tell the ow
 - The stats table adds "Shots in the box".
 - There is no goal-mouth view: ESPN gives only side-to-side position, not height.
 
-## Fantasy (Dec 16)
+## Player props (Dec 27, replaced Fantasy)
 
-- Tab `#/fan`; odds-off switch `mgc_noodds` (`NOODDS` in app.js, `html.noodds` in CSS). See CHANGES.md.
-- Player files: `scripts/fantasy_build.py` in the Player Splits workflow → `data/fantasy_<lg>.json`.
-- Leagues: add ids to `data/fantasy_cfg.json` (`{"espn":[{"id":"…","sport":"nfl"}]}`); private ESPN leagues need ESPN_S2 / ESPN_SWID secrets. Workflow Fantasy Leagues writes `data/fantasy_league.json`. Yahoo not built yet (needs a Yahoo developer app + OAuth refresh token as secrets).
-- **Waiting on the owner:** ESPN league ids and public/private; Yahoo league ids.
+- `props.js` reads the Streak Board's `data/streaks.json` (every 2 h) and today's `data/mlog/<date>.json` (projection, test chance). No picks.
+- `scripts/fantasy_build.py` still writes `data/fantasy_<lg>.json` in the Player Splits workflow: the player card's Yahoo projection reads it.
 
 ## Open items / ideas the owner has seen
 

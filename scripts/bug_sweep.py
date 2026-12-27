@@ -135,7 +135,7 @@ with sync_playwright() as p:
                 extra.close()
             click_all(pg, "[data-pclose]", 1, 500)
 
-    for view in ("stars", "mv", "lines", "odds", "bracket", "hist", "status", "ufc", "pga", "arena", "fan"):
+    for view in ("stars", "mv", "lines", "odds", "bracket", "hist", "status", "ufc", "pga", "arena", "props"):
         home(); where[0] = "page " + view; open_view(view); pg.wait_for_timeout(7000); wide(pg)
         if view == "hist":
             click_all(pg, "details[data-hs] > summary", 14, 700); wide(pg)
@@ -145,8 +145,8 @@ with sync_playwright() as p:
             click_all(pg, "[data-bkw]", 3, 2500); wide(pg)
         if view == "stars":
             click_all(pg, "#hist .fchip", 6, 900); wide(pg)
-        if view == "fan":
-            click_all(pg, "[data-fantab]", 6, 1500); wide(pg)
+        if view == "props":
+            click_all(pg, "[data-pplg]", 6, 1200); click_all(pg, "[data-ppopen]", 3, 800); wide(pg)
         if view == "arena":
             click_all(pg, "[data-arsel]", 4, 2500); wide(pg)
     where[0] = "search"
