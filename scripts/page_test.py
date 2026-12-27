@@ -125,7 +125,12 @@ def espn_games(lg):
     today = (NOW - dt.timedelta(hours=6)).strftime("%Y%m%d")   # Central date
     url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard" + ("?" + (q or "") + "dates=" + today if q is not None else "")
     try:
-        return len(json.loads(get(url)).get("events", []))
+        evs = json.loads(get(url)).get("events", [])
+        if lg == "cbb":   # Dec 27 2026: the page leaves out games against non-D1 schools, so don't count them here either
+            d1 = {str(t) for t in jget(GCD + "cbb_d1.json").get("teams") or []}
+            if len(d1) > 300:
+                evs = [e for e in evs if all(str(c["team"]["id"]) in d1 for c in e["competitions"][0]["competitors"])]
+        return len(evs)
     except Exception:
         return None
 

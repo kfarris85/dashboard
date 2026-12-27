@@ -5,6 +5,7 @@
 - It makes no picks and changes no model. The test projection is labeled as still being graded.
 - **Removed:** fantasy.js, the Home Fantasy box and phone-bar button shown with betting odds off, the Fantasy Leagues and Yahoo connect workflows, scripts/fantasy_league.py, data/fantasy_league.json. Old `#/fan` links open Player props. With betting odds off, Player props is hidden.
 - **Kept:** scripts/fantasy_build.py and data/fantasy_nfl|nba|mlb.json. The Yahoo projection on the player card reads them.
+- Page Test: the college hoops count skips non-D1 games, like the page does (it failed on Dec 27, when all 4 games were against non-D1 schools).
 - BUILD 2026-12-27-pp1.
 
 # Early lines: every game priced as its line posts (Dec 26, 2026)
