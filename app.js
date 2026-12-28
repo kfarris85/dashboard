@@ -529,7 +529,7 @@ function render(){
   nxChrome();
   setCurLbl();
   const isH=S.league==='home'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='lines'||S.league==='odds'||S.league==='ranks'||S.league==='bracket'||S.league==='team'||S.league==='status'||S.league==='arena'||S.league==='props'||S.league==='war';
-  document.documentElement.classList.toggle('fp',S.league==='home');   // Dec 27 2026: Home is set like an old newspaper on the dashboard's navy
+  document.documentElement.classList.toggle('fp',S.league==='home'||S.league==='bracket');   // Dec 27 2026: Home and Brackets are set like an old newspaper on the dashboard's navy
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
   wkBar();
   if(isH){ if(S.league==='home') renderHome(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='lines') renderLines(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='ranks') renderRanks(); else if(S.league==='bracket') renderBracket(); else if(S.league==='arena') renderArena(); else if(S.league==='props') renderProps(); else if(S.league==='war') renderWar(); else renderHistory(); return; }
@@ -1458,7 +1458,7 @@ const Awake=(()=>{
 /* ---------- hamburger menu (sport + tool tabs) ---------- */
 function curLabel(){
   const L=LEAGUES[S.league]; if(L) return (MENU_ICON[S.league]||'')+' '+L.label;
-  return {home:'\u{1F3E0} Home',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',arena:'\u25B6 Arena',props:'\u{1F3AF} Player props',stars:'\u2605 Today',lines:'\u2696 Line check',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',ranks:'Power ratings',bracket:'\u{1F3C6} Bracket',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
+  return {home:'\u{1F3E0} Home',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',arena:'\u25B6 Arena',props:'\u{1F3AF} Player props',stars:'\u2605 Today',lines:'\u2696 Line check',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',ranks:'Power ratings',bracket:'\u{1F3C6} Brackets',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
 function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; const sc=$('scrim'); if(sc) sc.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
@@ -2501,38 +2501,30 @@ function renderOdds(){
   box.innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">Season odds</h3>${chips}${body}<p class="lc-note">Statistical simulation from your model ratings, not betting advice. College football: the regular season is over, so no sim this year.</p></div>`;
 }
 function myBk(){ try{ return JSON.parse(store.get('bkMine')||'{}')||{}; }catch(e){ return {}; } }
+/* Dec 27 2026 (the owner): the bracket that was on Home is this page now, one button per sport (hmBracket), in the same newspaper type.
+   College football adds the CFP picks and advance odds under it; college basketball your own picks and each region's odds. */
 function renderBracket(){
-  const box=$('hist'), B=S.bk; const which=S.bkWhich||(S.cfp?'cfp':'ncaa');
-  const tog=`<div class="hchips" style="margin:0 0 10px;display:flex;gap:8px"><button class="fchip" type="button" data-bkw="cfp" aria-pressed="${which==='cfp'}">\u{1F3C8} College Football Playoff</button><button class="fchip" type="button" data-bkw="ncaa" aria-pressed="${which==='ncaa'}">\u{1F3C0} March (NCAA)</button></div>`;
-  if(which==='cfp'){ renderCFP(tog); return; }
-  setTimeout(()=>{ const h=box.querySelector('.panel'); if(h&&!h.querySelector('[data-bkw]')) h.insertAdjacentHTML('afterbegin',tog); },0);
-  if(!B||!B.teams){ box.innerHTML='<div class="panel"><p class="muted" style="margin:0">The bracket appears after the nightly "Season Sim & Ratings" run.</p></div>'; return; }
-  const T={}; B.teams.forEach(t=>T[t.id]=t); const mine=myBk(); S.bkReg=S.bkReg||B.regions[0];
-  const chips=`<div class="hchips" style="margin-bottom:8px">${B.regions.map(r=>`<button class="fchip" type="button" data-bkreg="${esc(r)}" aria-pressed="${r===S.bkReg}">${esc(r)}</button>`).join('')}<button class="fchip" type="button" data-bkreg="odds" aria-pressed="${S.bkReg==='odds'}">Title odds</button></div>`;
-  let body='';
-  if(S.bkReg==='odds'){
-    const rows=[...B.teams].sort((a,b)=>b.champ-a.champ).slice(0,32);
-    body=`<p class="sub">Tap a team to make it your champion or your Final Four pick for its region.</p><table class="od-tbl"><thead><tr><th>Team</th><th>R32</th><th>S16</th><th>E8</th><th>F4</th><th>Title</th></tr></thead><tbody>${rows.map(t=>`<tr><td><button class="linkbtn" type="button" data-bkpick="${esc(t.id)}"><b>${t.seed}</b> ${esc(t.team)}</button> <span class="muted">${esc(t.region)}</span>${mine.champ===t.id?' \u{1F3C6}':''}${mine['f4_'+t.region]===t.id?' ✔':''}</td><td>${odP(t.r32)}</td><td>${odP(t.s16)}</td><td>${odP(t.e8)}</td><td>${odP(t.f4)}</td><td>${odP(t.champ)}</td></tr>`).join('')}</tbody></table>`;
-  } else {
-    const ri=B.regions.indexOf(S.bkReg), base=ri*16;
-    const col=(ids,lab)=>`<div class="bk-col"><div class="muted" style="font-size:11px">${lab}</div>${ids.map(id=>{const t=T[id]; return `<div class="bk-t${mine['f4_'+S.bkReg]===id||mine.champ===id?' bk-me':''}"><b>${t.seed}</b>${esc(t.team)}</div>`;}).join('')}</div>`;
-    const r0=B.slots.slice(base,base+16);
-    const pk=k=>B.modelPicks[k].slice(ri*(8>>k),ri*(8>>k)+(8>>k));
-    body=`<p class="sub">Model picks the higher-rated team every game. Highlighted = your picks.</p><div class="bk-reg">${col(r0,'Round of 64')}${col(pk(0),'Round of 32')}${col(pk(1),'Sweet 16')}${col(pk(2),'Elite 8')}${col(pk(3),'Final Four')}</div>
-      <table class="od-tbl" style="margin-top:10px"><thead><tr><th>${esc(S.bkReg)}</th><th>S16</th><th>F4</th><th>Title</th></tr></thead><tbody>${r0.map(id=>T[id]).sort((a,b)=>b.f4-a.f4).map(t=>`<tr><td><button class="linkbtn" type="button" data-bkpick="${esc(t.id)}"><b>${t.seed}</b> ${esc(t.team)}</button></td><td>${odP(t.s16)}</td><td>${odP(t.f4)}</td><td>${odP(t.champ)}</td></tr>`).join('')}</tbody></table>`;
-  }
-  const f4=B.regions.map(r=>mine['f4_'+r]).filter(Boolean).map(id=>T[id]).filter(Boolean);
-  const allF4=f4.length===4?f4.reduce((p,t)=>p*t.f4/100,1):null, ch=mine.champ&&T[mine.champ];
-  const you=`<div class="lc-card" style="margin-top:10px"><h4>Your bracket</h4>${f4.length?`<div>Final Four: ${f4.map(t=>`<b>${esc(t.team)}</b> (${t.f4}%)`).join(', ')}</div>`:'<div class="muted">No Final Four picks yet.</div>'}
-    ${allF4!=null?`<div>Chance all four make it: <b>${(100*allF4).toFixed(2)}%</b></div>`:''}${ch?`<div>Champion: <b>${esc(ch.team)}</b> · model gives ${ch.champ}%</div>`:''}
-    <p style="margin:6px 0 0"><button class="linkbtn" type="button" data-bkclear="1">Clear my picks</button></p></div>`;
-  box.innerHTML=`<div class="panel"><h3 style="margin:0 0 4px">NCAA tournament${B.projected?' · projected field':''}</h3>${chips}${body}${you}<p class="lc-note">${esc(B.note)}</p></div>`;
+  const box=$('hist'), r=$('hbrail'), x=r?r.scrollLeft:0, lg=S.hb.lg;
+  box.innerHTML=`<div class="nxh bkp">${hmBracket()}${lg==='cfb'?bkCFP():lg==='cbb'?bkCBB():''}</div>`;
+  const q=$('hbrail'); if(q&&x) q.scrollLeft=x;
+}
+const bkSec=(t,h)=>`<section class="nx-card" aria-label="${t}"><div class="nx-sh"><h2>${t}</h2></div>${h}</section>`;
+function bkCBB(){
+  const B=S.bk; if(!B||!B.teams) return ''; const T={}; B.teams.forEach(t=>T[t.id]=t); const mine=myBk(), reg=B.regions.includes(S.hb.reg)?S.hb.reg:S.hb.reg==='Final Four'?'':B.regions[0];
+  const L=reg?B.teams.filter(t=>t.region===reg).sort((a,b)=>b.f4-a.f4):[...B.teams].sort((a,b)=>b.champ-a.champ).slice(0,32);
+  const rows=L.map(t=>`<tr><td><button class="linkbtn" type="button" data-bkpick="${esc(t.id)}"><b>${t.seed}</b> ${esc(t.team)}</button>${reg?'':` <span class="muted">${esc(t.region)}</span>`}${mine.champ===t.id?' <b class="bk-y">Champion</b>':mine['f4_'+t.region]===t.id?' <b class="bk-y">Final Four</b>':''}</td><td>${odP(t.s16)}</td><td>${odP(t.e8)}</td><td>${odP(t.f4)}</td><td>${odP(t.champ)}</td></tr>`).join('');
+  const f4=B.regions.map(r=>mine['f4_'+r]).filter(Boolean).map(id=>T[id]).filter(Boolean), all=f4.length===4?f4.reduce((p,t)=>p*t.f4/100,1):null, ch=mine.champ&&T[mine.champ];
+  return bkSec(reg?`${esc(reg)} odds`:'Title odds',`<p class="hx-note">Tap a team for your Final Four, tap it again for your champion.</p><table class="od-tbl"><thead><tr><th>Team</th><th>Sweet 16</th><th>Elite 8</th><th>Final 4</th><th>Title</th></tr></thead><tbody>${rows}</tbody></table>`)
+    +bkSec('Your bracket',`${f4.length?`<p>Final Four: ${f4.map(t=>`<b>${esc(t.team)}</b> (${t.f4}%)`).join(', ')}</p>`:'<p class="nx-mu">No Final Four picks yet.</p>'}${all!=null?`<p>Chance all four make it: <b>${(100*all).toFixed(2)}%</b></p>`:''}${ch?`<p>Champion: <b>${esc(ch.team)}</b>, model gives ${ch.champ}%</p>`:''}${f4.length?'<button class="nx-btn" type="button" data-bkclear="1">Clear my picks</button>':''}<p class="hx-note">${B.projected?'Your model’s projected field. The real bracket replaces it in March. ':''}Statistical estimate, not betting advice.</p>`);
+}
+function bkCFP(){
+  const C=S.cfp; if(!C||!C.teams) return ''; const mine=cfpMine(), me=C.teams.find(t=>t.id===mine);
+  return `<section class="nx-card" aria-label="CFP picks">${cfpPicksHTML()}</section>`+bkSec('Advance odds',`<p class="hx-note">Seeds 1–4 have byes. Tap a team to make it your champion.</p><table class="od-tbl"><thead><tr><th>Team</th><th>QF</th><th>Semis</th><th>Final</th><th>Title</th></tr></thead><tbody>${C.teams.map(t=>`<tr><td><button class="linkbtn" type="button" data-cfp="${esc(t.id)}"><b>${t.seed}</b> ${esc(t.team)}</button> <span class="muted">${esc(t.rec||'')}</span>${mine===t.id?' <b class="bk-y">Champion</b>':''}</td><td>${t.bye?'bye':odP(t.qf)}</td><td>${odP(t.sf)}</td><td>${odP(t.final)}</td><td>${odP(t.champ)}</td></tr>`).join('')}</tbody></table>${me?`<p>Your champion: <b>${esc(me.team)}</b>, model gives ${me.champ}%.</p><button class="nx-btn" type="button" data-cfp="">Clear my pick</button>`:''}<p class="hx-note">${esc(C.note)}</p>`);
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-odlg],[data-bkreg],[data-bkpick],[data-bkclear],[data-rcimg]'); if(!t) return;
+  const t=e.target.closest('[data-odlg],[data-bkpick],[data-bkclear],[data-rcimg]'); if(!t) return;
   if(t.dataset.rcimg){ reportCardPNG(); return; }
   if(t.dataset.odlg){ S.odLg=t.dataset.odlg; renderOdds(); return; }
-  if(t.dataset.bkreg){ S.bkReg=t.dataset.bkreg; renderBracket(); return; }
   if(t.dataset.bkclear){ store.set('bkMine','{}'); renderBracket(); return; }
   if(t.dataset.bkpick&&S.bk){ const tm=S.bk.teams.find(x=>x.id===t.dataset.bkpick); if(!tm) return; const m=myBk();
     const k='f4_'+tm.region;
@@ -2627,8 +2619,7 @@ async function loadCfpEv(force){
     }).filter(Boolean);
   }catch(e){ S.cfpEvErr=e.message; }
   S.cfpEvAt=Date.now(); S.cfpEvBusy=false;
-  if(S.league==='home'){ if(S.hb.lg==='cfb') renderHome(); }
-  else if(S.league==='bracket'&&(S.bkWhich||'cfp')==='cfp') renderBracket(); else if(S.league==='cfb'){ const el=document.getElementById('cfpStrip'); if(el) el.outerHTML=cfpStrip(); }
+  if(S.league==='bracket'&&S.hb.lg==='cfb') renderBracket(); else if(S.league==='cfb'){ const el=document.getElementById('cfpStrip'); if(el) el.outerHTML=cfpStrip(); }
 }
 function cfpModel(){
   const C=S.cfp; if(!C||!C.teams||C.teams.length!==12) return null;
@@ -2694,24 +2685,7 @@ function cfpStrip(){
   return `<button id="cfpStrip" class="cfp-strip" type="button" data-cfpgo="1"><span class="cfp-st">\u{1F3C6} CFP picks${w+l?` · ${w}–${l}`:''}</span>${live.map(g=>{ const t=M.byId[g.pick], p=g.pick===g.a?g.pA:1-g.pA; return `<span class="cfp-chip">${g.sh&&g.sh.best?'★':''}${esc(t.abbr||t.team)} ${Math.round(p*100)}%</span>`; }).join('')}<span class="cfp-go">Bracket ›</span></button>`;
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-cfpgo]'); if(!t) return;
-  S.bkWhich='cfp'; S.league='bracket'; S.token++; clearTimeout(S.timer); render(); openView(); window.scrollTo(0,0); });
-function renderCFP(tog){
-  const box=$('hist'), C=S.cfp;
-  if(!C||!C.teams){ box.innerHTML=`<div class="panel">${tog}<p class="muted" style="margin:0">CFP odds appear after the nightly "Season Sim & Ratings" run.</p></div>`; return; }
-  const T={}; C.teams.forEach(t=>T[t.id]=t); const mine=cfpMine();
-  const nm=id=>T[id]?`<b>${T[id].seed}</b> ${esc(T[id].team)}`:esc(id);
-  const m=C.model||{};
-  box.innerHTML=`<div class="panel">${tog}<h3 style="margin:0 0 4px">College Football Playoff${C.projected?' · projected field':''}</h3>
-    ${cfpPicksHTML()}<h4 class="od-h" style="margin-top:14px">Advance odds</h4><p class="sub">Seeds 1–4 have byes. Tap a team to make it your champion.</p>
-    <table class="od-tbl"><thead><tr><th>Team</th><th>QF</th><th>Semis</th><th>Final</th><th>Title</th></tr></thead><tbody>${C.teams.map(t=>`<tr><td><button class="linkbtn" type="button" data-cfp="${esc(t.id)}"><b>${t.seed}</b> ${esc(t.team)}</button> <span class="muted">${esc(t.rec||'')}</span>${mine===t.id?' \u{1F3C6}':''}</td><td>${t.bye?'bye':odP(t.qf)}</td><td>${odP(t.sf)}</td><td>${odP(t.final)}</td><td>${odP(t.champ)}</td></tr>`).join('')}</tbody></table>
-    <div class="lc-card" style="margin-top:10px"><h4>Model bracket</h4>
-      <div class="muted" style="font-size:12px">First round</div><div>${(m.firstRound||[]).map(nm).join(' · ')}</div>
-      <div class="muted" style="font-size:12px;margin-top:6px">Semifinalists</div><div>${(m.quarterWin||[]).map(nm).join(' · ')}</div>
-      <div class="muted" style="font-size:12px;margin-top:6px">Title game</div><div>${(m.final||[]).map(nm).join(' vs ')}</div>
-      <div style="margin-top:6px">\u{1F3C6} Champion: ${m.champ?nm(m.champ):'—'}</div></div>
-    ${mine&&T[mine]?`<div class="lc-card"><h4>Your champion</h4><div><b>${esc(T[mine].team)}</b> · model gives ${T[mine].champ}% <button class="linkbtn" type="button" data-cfp="">clear</button></div></div>`:''}
-    <p class="lc-note">${esc(C.note)}</p></div>`;
-}
+  S.hb.lg='cfb'; S.league='bracket'; S.token++; clearTimeout(S.timer); render(); openView(); window.scrollTo(0,0); });
 /* ---------- College baseball ratings (Dec 24 2026, scripts/cbase_daily.py) ---------- */
 function cbaseRanks(){ if(!S.cbaseAt||Date.now()-S.cbaseAt>30*60e3){ S.cbaseAt=Date.now(); fetch('data/cbase/ranks.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.teams){ S.cbaseR=j; if(S.league==='cbase') render(); else if(S.league==='team') renderTeam(); } }).catch(()=>{}); } return S.cbaseR||null; }
 function cbaseTop(){
@@ -2803,12 +2777,11 @@ function renderTeam(){
 }
 /* ---------- Matchup: any two teams ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-team],[data-tback],[data-cfp],[data-bkw]'); if(!t) return;
+  const t=e.target.closest('[data-team],[data-tback],[data-cfp]'); if(!t) return;
   if(t.dataset.team){ e.stopPropagation(); const [lg,id,abbr,...nm]=t.dataset.team.split('|'); if(!id||!LEAGUES[lg]) return;
     S.teamBack=S.league; S.team={lg,id,abbr,name:nm.join('|')}; S.teamCtx=null; S.league='team'; render(); openView(); window.scrollTo(0,0); return; }
   if(t.dataset.tback){ S.league=S.teamBack&&S.teamBack!=='team'?S.teamBack:(store.get('league')||'nfl'); render(); openView(); return; }
   if(t.dataset.cfp!=null&&t.dataset.cfp!==undefined&&t.hasAttribute('data-cfp')){ const v=t.dataset.cfp; store.set('cfpMine',cfpMine()===v?'':v); renderBracket(); return; }
-  if(t.dataset.bkw){ S.bkWhich=t.dataset.bkw; renderBracket(); return; }
 },true);
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 
@@ -4488,11 +4461,12 @@ function nxMenuHTML(){
     +it('mv',ic('mv'),'Multiview','',mvN?`<span class="nx-n">${mvN}</span>`:'')
     +it('arena',ic('arena'),'Arena','',arN?`<span class="nx-n lv" title="${arN} live">${arN}</span>`:'')
     +(NOODDS?'':it('props',ic('props'),'Player props',''))   /* Dec 27 2026 (the owner): replaces Fantasy */
+    +it('bracket',ic('trophy'),'Brackets','')
     +`<div class="mgrp">Sports</div>`+lg+it('ufc',tag('UFC'),'UFC','')+it('pga',tag('PGA'),'PGA Tour','')
     +`<div class="mgrp">Tools</div>`
-    +(NOODDS?it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')+it('bracket',blank,'Brackets','')+it('status',blank,'System status','',`<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span>`)
+    +(NOODDS?it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')+it('status',blank,'System status','',`<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span>`)
     :it('stars',blank,'Today’s best','')+it('lines',blank,'Line check','')
-    +it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')+it('bracket',blank,'Brackets','')
+    +it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')
     +`<details class="nx-rs"${S.nxRs||['hist','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
     +it('hist',blank,'Track record','')+it('status',blank,'System status','')+`</details>`)
     +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>Scoreboard ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
@@ -4859,7 +4833,7 @@ const ycModel=(g,p)=>{ const ml=nxML(g,p); if(!ml) return null; const o=ml.sd===
 /* Dec 22 2026 (the owner: something different below Today; "I don't like your call or edge", then picked these three):
    My teams (followed teams: rating, trend since early Nov, season odds, next game), Last night (biggest upset, comeback,
    closest finish, blowout) and Who to root for (this week's NFL games that move your teams' playoff odds). */
-S.hm3=S.hm3||{info:{},at:{},edit:false,all:false,addLg:'nfl',lists:{}};
+S.hm3=S.hm3||{info:{},at:{},edit:false,addLg:'nfl',lists:{}};
 if(!store.get('favseed')){ store.set('favseed','1');   // his five, followed once; unfollowing one sticks
   [['nfl','2','BUF','Bills'],['nfl','25','SF','49ers'],['nfl','12','KC','Chiefs'],['nfl','8','DET','Lions'],['mlb','18','HOU','Astros']].forEach(([lg,id,abbr,name])=>{ if(!S.fav[lg+'|'+id]) S.fav[lg+'|'+id]={lg,id,abbr,name}; });
   store.set('fav',JSON.stringify(S.fav)); }
@@ -4919,13 +4893,13 @@ function hmList(lg){
   if(lg==='cfb'||lg==='cbb'||lg==='cbase'){ const go=()=>{ const R=teamRanks(lg); if(R&&R.teams) put(Object.entries(R.teams).map(([id,v])=>({id,abbr:v.abbr||'',name:v.team||v.abbr||id}))); else H['b_'+lg]=0; }; setTimeout(go,0); return; }
   getJSON(ESPNV2+LEAGUES[lg].path+'/standings',15000).then(j=>{ const out=[], walk=n=>{ if(!n) return; ((n.standings||{}).entries||[]).forEach(e=>{ const t=e.team||{}; if(t.id) out.push({id:String(t.id),abbr:t.abbreviation||'',name:t.displayName||t.name||''}); }); (n.children||[]).forEach(walk); }; walk(j); if(!out.length) throw new Error('no teams'); put(out); }).catch(()=>{ setTimeout(()=>{ H['b_'+lg]=0; },15000); });
 }
-/* Dec 22 2026 (the owner): playoff brackets on Home, one button per sport. NFL, NBA and MLB come from data/brackets.json (scripts/brackets.py,
+/* Dec 22 2026 (the owner): playoff brackets, one button per sport (on Home until Dec 27 2026, now the Brackets page). NFL, NBA and MLB come from data/brackets.json (scripts/brackets.py,
    nightly); college football from cfpModel() (live scores included); college basketball from cbb_bracket.json, one region at a time.
    All five are turned into the same shape: rounds of games, each {t:[id,id], proj:[bool,bool], p: % for the first team, pick, w, s:[..], st}. */
 const HB_LG=['nfl','cfb','cbb','nba','mlb'];
 S.hb=S.hb||{lg:HB_LG.includes(store.get('hbk'))?store.get('hbk'):'nfl',reg:''};
 function hbLoad(){ if(S.hb.at&&Date.now()-S.hb.at<30*60e3) return; S.hb.at=Date.now();
-  fetch('data/brackets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) S.hb.d=j; else S.hb.at=Date.now()-29*60e3; if(S.league==='home') renderHome(); }); }
+  fetch('data/brackets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) S.hb.d=j; else S.hb.at=Date.now()-29*60e3; if(S.league==='bracket') renderBracket(); }); }
 const dkLogo=u=>String(u||'').replace(/\/teamlogos\/(nfl|nba|mlb)\/500\//,'/teamlogos/$1/500-dark/');   // ESPN's versions for dark backgrounds
 function hbData(lg){
   const ncaa=id=>`https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`;
@@ -4947,7 +4921,7 @@ function hbData(lg){
 function hmBracket(){
   hbLoad(); const lg=S.hb.lg, B=hbData(lg), T=B&&B.teams;
   const seg=`<div class="nx-seg hx-seg" role="group" aria-label="Playoff bracket">${HB_LG.map(l=>`<button type="button" data-hbk="${l}" aria-pressed="${l===lg}">${HLG[l]}</button>`).join('')}</div>`;
-  if(!B) return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff bracket</h2></div>${seg}<p class="nx-mu">${S.xLoaded&&S.hb.d?'This bracket shows up after the next nightly update.':'Loading…'}</p></section>`;
+  if(!B) return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff brackets</h2></div>${seg}<p class="nx-mu">${S.xLoaded&&S.hb.d?'This bracket shows up after the next nightly update.':'Loading…'}</p></section>`;
   const side=(g,i)=>{ const id=g.t[i], t=T[id], win=g.w!=null, on=win?g.w===i:g.pick===i, sc=g.s&&(win||g.live||g.st==='Series')?g.s[i]:null, p=g.p==null||NOODDS?'':(i?100-g.p:g.p)+'%';
     return `<button type="button" class="hb-t${on?(win?' won':' pk'):''}${win&&!on?' lost':''}${g.proj&&g.proj[i]?' pj':''}${S.fav[lg+'|'+id]?' fv':''}" data-team="${lg}|${esc(id)}|${esc(t.abbr)}|${esc(t.name)}"><i>${t.seed}</i><img src="${esc(dkLogo(t.logo))}" alt="" loading="lazy"><b>${esc(t.name.length>(lg==='cfb'?13:10)&&lg!=='cbb'?t.abbr:t.name)}</b><span class="mono">${sc!=null?esc(sc):p}</span></button>`; };
   const cols=B.rounds.map((r,ri)=>{ const gs=r.games.map((g,i)=>{ const c=g.c&&g.c!==((r.games[i-1]||{}).c)?`<span class="hb-c">${esc(g.c)}</span>`:'';
@@ -4955,16 +4929,15 @@ function hmBracket(){
       return `<div class="hb-g">${box.replace(/^(<div class="[^"]*">)/,`$1${c}`)}${g.st&&g.st!=='Final'&&g.st!=='Series'?`<span class="hb-st">${esc(g.st)}</span>`:''}</div>`; }).join('');   // the label and the time sit outside the box so the lines still meet its middle
     const nx=B.rounds[ri+1], k=nx?r.games.length/nx.games.length:0;
     return `<div class="hb-r${B.lines&&k===2?' j2':B.lines&&k===1?' j1':''}${B.lines&&ri?' in':''}"><h4>${esc(r.name)}</h4><div class="hb-gs">${gs}</div></div>`; }).join('');
-  const c=T[B.champ], fin=B.mode==='final'&&!B.champLab, more=lg==='cfb'||lg==='cbb';
+  const c=T[B.champ], fin=B.mode==='final'&&!B.champLab;
   const champ=c?`<button type="button" class="hb-ch" data-team="${lg}|${esc(B.champ)}|${esc(c.abbr)}|${esc(c.name)}"><img src="${esc(dkLogo(c.logo))}" alt=""><span><small>${fin?'Champion':lg==='mlb'?'Best record':B.champLab?`Model’s ${esc(B.champLab)}`:'Model’s champion'}</small><b>${esc(c.name)}</b></span></button>`:'';
   const sub=B.tabs?`<div class="hx-chips">${B.tabs.map(r=>`<button type="button" class="hx-chip" data-hbr="${esc(r)}" aria-pressed="${r===B.reg}">${esc(r)}</button>`).join('')}</div>`:'';
   const note=[fin?'':lg==='mlb'?'Faded teams are projected: the better record advances.':'Faded teams are projected: your model’s favorite advances.',B.note||''].filter(Boolean).join(' ');
-  return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff bracket</h2>${more?`<button class="go" type="button" data-hbgo="${lg==='cfb'?'cfp':'ncaa'}">Full page →</button>`:''}<span class="s">${B.sub}</span></div>${seg}${sub}${champ}<div class="hb-w${B.rounds[0].games[0].c||lg==='cfb'?' tall':''}" id="hbrail">${cols}</div><p class="hx-note">${note}</p></section>`;
+  return `<section class="nx-card hbk" aria-label="Playoff bracket"><div class="nx-sh"><h2>Playoff brackets</h2><span class="s">${B.sub}</span></div>${seg}${sub}${champ}<div class="hb-w${B.rounds[0].games[0].c||lg==='cfb'?' tall':''}" id="hbrail">${cols}</div><p class="hx-note">${note}</p></section>`;
 }
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-hbk],[data-hbr],[data-hbgo]'); if(!t) return;
-  if(t.dataset.hbgo){ S.bkWhich=t.dataset.hbgo; S.league='bracket'; S.token++; clearTimeout(S.timer); render(); openView(); window.scrollTo(0,0); return; }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-hbk],[data-hbr]'); if(!t) return;
   if(t.dataset.hbk){ S.hb.lg=t.dataset.hbk; store.set('hbk',S.hb.lg); } else S.hb.reg=t.dataset.hbr;
-  const r=$('hbrail'); if(r) r.scrollLeft=0; renderHome(); });
+  const r=$('hbrail'); if(r) r.scrollLeft=0; renderBracket(); });
 /* Last night: the finals that stood out. Upset = the winner your model gave the smallest chance. */
 function hmNight(){
   const L=S.hm3.ln; if(!L||!L.ev) return ''; const fin=L.ev.filter(x=>x.g.state==='post'&&hxWin(x.g)); if(!fin.length) return '';
@@ -4986,27 +4959,7 @@ function hmNight(){
   const d=new Date(L.d.slice(0,4),L.d.slice(4,6)-1,L.d.slice(6)).toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});
   return `<section class="nx-card ln" aria-label="Last night"><div class="nx-sh"><h2>Last night</h2><span class="s">${d} · ${fin.length} finals</span></div><div class="ln-g">${out.join('')}</div></section>`;
 }
-/* Who to root for: season_sim.json "root" = each game left this week with every team's odds if the home side wins, then if the
-   away side wins. Each of your teams counts once per game, by the odds that move most. */
-function hmRoot(){
-  const R=S.sim&&S.sim.root, mine=Object.values(S.fav).filter(t=>t.lg==='nfl').map(t=>NFLV[t.abbr]||t.abbr); if(!R||!R.games||!R.games.length||!mine.length) return '';
-  const lab={playoff:'playoffs',divWin:'division',seed1:'#1 seed'}, ev=S.home.ev.nfl||[], L=[];
-  for(const x of R.games){ const fx=[]; let net=0;
-    for(const t of mine){ const own=t===x.home||t===x.away, M=x.fx[t]; if(!M){ if(own) fx.push({t,own,d:0}); continue; }
-      const [k,v]=Object.entries(M).sort((a,b)=>Math.abs(b[1][0]-b[1][1])-Math.abs(a[1][0]-a[1][1]))[0], d=v[0]-v[1]; if(!own&&Math.abs(d)<1) continue; fx.push({t,k,v,d,own}); net+=d; }
-    const own=mine.filter(t=>t===x.home||t===x.away); if(!fx.some(f=>f.k)) continue;
-    L.push({x,fx,own,side:own.length===1?(own[0]===x.home?0:1):net>=0?0:1,sw:fx.reduce((s,f)=>s+Math.abs(f.d),0)}); }
-  if(!L.length) return '';
-  L.sort((a,b)=>b.sw-a.sw); const n=S.hm3.all?L.length:5;
-  const rows=L.slice(0,n).map(({x,fx,own,side})=>{ const T=side?x.away:x.home, O=side?x.home:x.away, g=ev.find(e=>e.id===x.id), both=own.length===2;
-    const when=g&&g.state!=='pre'?nxWhen(g):(()=>{ const m=+x.date.slice(5,7), d=g?g.date:new Date(x.date+'T'+(x.time||'13:00')+':00'+(m>=11||m<=2?'-05:00':'-04:00')); return esc(isNaN(d)?'':d.toLocaleDateString([], {weekday:'short'})+' '+nxTime(d)); })();
-    const w=g&&g.state==='post'?hxWin(g):null, hit=w&&!both?((w==='home')===(side===0)?'<b class="good">✓ Went your way</b>':'<b class="bad">✗ Didn’t go your way</b>'):'';
-    const li=fx.filter(f=>f.k).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).map(f=>{ const s=both?(f.own?(f.t===x.home?0:1):(f.d>=0?0:1)):side, a=f.v[s], b=f.v[1-s], up=a>=b; return `<li><b>${NFLN[f.t]||f.t}</b> ${lab[f.k]} <b class="mono ${up?'good':'bad'}">${hmPct(a)}</b> <span>${both&&f.own?`with a win, ${hmPct(b)} with a loss`:both?`if the ${NFLN[s?x.away:x.home]} win, ${hmPct(b)} if not`:`if so, ${hmPct(b)} if not`}</span></li>`; }).join('');
-    const go=x.id?` data-hgo="nfl|${x.id}|${x.date.replace(/-/g,'')}"`:'';
-    return `<button class="rt-r" type="button"${go}><img src="${nflLogo(T)}" alt="" loading="lazy"><span class="rt-m"><span class="rt-t"><b>${both?`${NFLN[x.away]} at ${NFLN[x.home]}`:NFLN[T]||T}</b><span>${both?'Your teams meet':`${own.length?'beat':'over'} ${NFLN[O]||O}`} · ${when}</span></span><ul>${li}</ul>${hit}</span></button>`; }).join('');
-  return `<section class="nx-card rt" aria-label="Who to root for"><div class="nx-sh"><h2>Who to root for</h2><span class="s">NFL Week ${R.week}: games that move your teams’ odds most</span></div>${rows}${L.length>5?`<button class="nx-btn" type="button" data-rtall="1">${S.hm3.all?'Show fewer':`Show all ${L.length}`}</button>`:''}<p class="hx-note">Estimates from ${(R.runs||1e5).toLocaleString()} simulated seasons. Ties in the standings use the NFL’s tiebreakers.</p></section>`;
-}
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-mtedit],[data-rtall]'); if(!t) return; if(t.dataset.mtedit) S.hm3.edit=!S.hm3.edit; else S.hm3.all=!S.hm3.all; renderHome(); });
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-mtedit]'); if(!t) return; S.hm3.edit=!S.hm3.edit; renderHome(); });
 document.addEventListener('change',e=>{ if(e.target.id==='mtlg'){ S.hm3.addLg=e.target.value; renderHome(); }
   else if(e.target.id==='mtteam'&&e.target.value){ const [lg,id,ab,...nm]=e.target.value.split('|'); if(!S.fav[lg+'|'+id]) favToggle(lg,id,ab,nm.join('|')); renderHome(); } });
 function nxHomeTop(){
@@ -5014,7 +4967,7 @@ function nxHomeTop(){
   const xs=nxScope();
   hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.lead?hhKey(B.lead.x):'';
   let h=B?fpHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
-  let cols=hmTeams()+hmRoot()+hmBracket()+hmNight();
+  let cols=hmTeams()+hmNight();
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }
@@ -5022,9 +4975,9 @@ function renderHome(){
   const el=$('hist'); if(!el) return;
   renderTicker();
   let top=$('nxh'); if(!top||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div>'; top=$('nxh'); }
-  const h=nxHomeTop(); if(top.__h!==h){ const keep=!S.hxReset, sl=['hxchips','hbrail'].map(id=>{ const e=$(id); return e?e.scrollLeft:0; });
+  const h=nxHomeTop(); if(top.__h!==h){ const keep=!S.hxReset, sl=['hxchips'].map(id=>{ const e=$(id); return e?e.scrollLeft:0; });
     top.innerHTML=h; top.__h=h; S.hxReset=false;
-    ['hxchips','hbrail'].forEach((id,i)=>{ const e=$(id); if(e&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
+    ['hxchips'].forEach((id,i)=>{ const e=$(id); if(e&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
 }
 /* Dec 13 2026: game cards, option A ("scoreboard rows"). Quick glance row -> tap for a quick panel (line, total,
    model, weather, reason, + Multiview) -> "Full details" opens the full card with its tabs (Model, Game, Players, Injuries...). */

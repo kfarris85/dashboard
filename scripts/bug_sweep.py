@@ -142,7 +142,7 @@ with sync_playwright() as p:
         if view == "lines":
             click_all(pg, "[data-lclg]", 3, 1200); click_all(pg, "[data-lc]", 1, 2500); wide(pg)
         if view == "bracket":
-            click_all(pg, "[data-bkw]", 3, 2500); wide(pg)
+            click_all(pg, "[data-hbk]", 5, 2500); wide(pg)
         if view == "stars":
             click_all(pg, "#hist .fchip", 6, 900); wide(pg)
         if view == "props":

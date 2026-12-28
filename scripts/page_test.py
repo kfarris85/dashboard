@@ -238,13 +238,15 @@ with sync_playwright() as p:
             pg.wait_for_timeout(5000)
             t = pg.evaluate("()=>{ const e=document.getElementById('bets'); return e?e.innerText.replace(/\\s+/g,' '):''; }")
             check(not errs and "Track record" in t and "NaN" not in t and "undefined" not in t, "Best bets shows Worth a bet" + (f": {errs[0]}" if errs else f": {t[:150]}"))
-        if view == "bracket":   # Dec 18 2026: CFP picks + the March Madness side
-            check(pg.locator(".cfp-picks .cfp-m").count() >= 7 or pg.locator("[data-bkw]").count() > 0, "Brackets shows the CFP picks")
-            for w in ("cbb", "cfp"):
+        if view == "bracket":   # Dec 27 2026: one page, five sports, the bracket that used to be on Home
+            for w in ("nfl", "cfb", "cbb", "nba", "mlb"):
                 errs.clear()
-                pg.evaluate("w=>{ const b=document.querySelector('[data-bkw=\"'+w+'\"]'); if(b) b.click(); }", w)
+                pg.evaluate("w=>{ const b=document.querySelector('[data-hbk=\"'+w+'\"]'); if(b) b.click(); }", w)
                 pg.wait_for_timeout(2500)
-                check(not errs, f"Brackets {w.upper()} view opens without errors" + (f": {errs[0]}" if errs else ""))
+                n = pg.locator(".bkp .hb-m").count()
+                check(not errs and n >= 7, f"Brackets {w.upper()} draws {n} games" + (f": {errs[0]}" if errs else ""))
+                if w == "cfb":
+                    check(pg.locator(".cfp-picks .cfp-m").count() >= 7, "Brackets shows the CFP picks")
         if view == "odds":   # Dec 27 2026: NFL playoff path
             check(pg.locator(".ppath tbody tr").count() >= 1, "Season odds shows the NFL playoff path")
             if pg.locator("[data-odv=what]").count():     # Dec 27 2026: the what-if simulator runs in the browser

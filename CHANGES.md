@@ -1,3 +1,9 @@
+# Brackets page rebuilt; Home ends with My teams and Last night (Dec 27, 2026)
+
+- The owner took Who to root for and the playoff bracket off Home. The Home bracket is now the Brackets page: one button each for NFL, CFB, CBB, NBA and MLB, in Home's newspaper type (`html.fp` is on for both pages). College football keeps the CFP picks and advance odds under it, college basketball the region odds and his own Final Four and champion picks. The old two-button page, its text-only model bracket and the region columns are gone.
+- Menu: Brackets sits under Player props with a trophy icon.
+- Page Test opens all five brackets. The Next up box still uses `season_sim.json` "root" for what an NFL game means to followed teams. BUILD 2026-12-27-bk1.
+
 # Home: old newspaper type on team colors (Dec 27, 2026)
 
 - The owner asked for color options, then "mix B and D": the pink paper is gone. Home keeps the dashboard's navy, the lead story sits on the leading team's color (`fpFlood`: the leader's color, or a followed team, the pick, then the home side when nobody leads; real colors before gray or white; darkened until white type reads easily), and the type and columns are an old newspaper's: a blackletter nameplate, Playfair Display headlines, PT Serif text, double rules, column lines on an open Fold.
