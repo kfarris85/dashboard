@@ -509,7 +509,16 @@ function navSync(){
     else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); } }catch(e){}   // Dec 15 2026 (the owner): a new page opens at its top
   S.navInit=true; navBackBtn();
 }
+function teamPop(){   // Dec 28 2026: in and out of team pages, keeping the day, the open cards and the place on the page
+  const st=history.state||{}, was=S.league==='team'; if(!st.tm&&!(was&&S.teamBack&&S.teamBack!=='team')) return false;
+  if(st.tm){ if(S.league!=='team') S.teamBack=st.tb||S.league; S.team=st.tm; S.teamCtx=null; S.tsTab=''; S.league='team'; }
+  else if(navParse(location.hash)&&navParse(location.hash).lg!==S.teamBack) return false; else S.league=S.teamBack;
+  S.navLock=true; setMenu(false); render(); openView(); S.navLock=false; navBackBtn();
+  const y=st.ty||0; window.scrollTo(0,y); if(y) [60,300,900].forEach(t=>setTimeout(()=>{ if(Math.abs(window.scrollY-y)>40&&document.documentElement.scrollHeight>y) window.scrollTo(0,y); },t));
+  return true;
+}
 window.addEventListener('popstate',()=>{
+  if(teamPop()) return;
   const r=navParse(location.hash); if(!r||!NAV_OK(r.lg)) return;
   S.navLock=true; setMenu(false);
   if(r.lg==='arena'&&r.sub&&S.ar){ S.ar.sel=r.sub; store.set('arsel',r.sub); }
@@ -2726,25 +2735,67 @@ function teamRanks(lg){ return lg==='nfl'?S.nflRanks:lg==='nba'?S.nbaRanks:lg===
 function teamRankRow(lg,T){ const R=teamRanks(lg); if(!R||!R.teams) return null;
   if(lg==='nfl') return R.teams[NFLV[T.abbr]||T.abbr]||null; if(lg==='nba') return R.teams[T.abbr]||null;
   return R.teams[String(T.id)]||Object.values(R.teams).find(v=>v.abbr===T.abbr)||null; }
+/* Dec 28 2026 (the owner: "add each team's full w-l schedule when you click their name on game cards. For baseball do the last 20 games").
+   ESPN's plain schedule is one part of a season: only the bowl game in bowl season, next year's games for baseball in winter, and
+   only results for soccer. So the rest of the season is fetched too and the parts are put together. */
+const TS_BB=lg=>lg==='mlb'||lg==='cbase', TS_SOC=lg=>lg==='epl'||lg==='mls';
+async function teamSched(lg,id){
+  const base=API+LEAGUES[lg].path+'/teams/'+id+'/schedule', d=await getJSON(base,20000), parts=[d], part=(y,t)=>getJSON(base+`?season=${y}&seasontype=${t}`,20000).catch(()=>null), post=e=>((((e.competitions||[])[0]||{}).status||{}).type||{}).completed;
+  if(TS_SOC(lg)) parts.push(await getJSON(base+'?fixture=true',20000).catch(()=>null));
+  else{ const s=d.season||{}, q=d.requestedSeason||{}, y=+s.year;
+    if(y){ const want=[2]; if(+s.type>=3) want.push(3); parts.push(...await Promise.all(want.filter(t=>!(+q.year===y&&+q.type===t)).map(t=>part(y,t))));
+      if(!parts.some(p=>p&&(p.events||[]).some(post))) parts.push(...await Promise.all([part(y-1,2),part(y-1,3)])); } }   // nothing played yet: last season's results
+  const seen=new Set(), out=[];
+  for(const p of parts) for(const e of (p&&p.events)||[]){ if(seen.has(e.id)) continue; seen.add(e.id);
+    const c=(e.competitions||[])[0]||{}, cs=c.competitors||[], me=cs.find(x=>String((x.team||{}).id)===String(id)), op=cs.find(x=>x!==me); if(!me||!op) continue;
+    const st=((c.status||e.status||{}).type)||{}, sc=x=>x.score==null?null:typeof x.score==='object'?+x.score.value:+x.score, my=sc(me), th=sc(op), done=!!st.completed&&my!=null&&th!=null, t=op.team||{}, rk=+((op.curatedRank||{}).current)||0, dt=new Date(e.date), tbd=c.timeValid===false;
+    if(tbd) dt.setTime(+dt+12*36e5);
+    if(st.state==='post'&&!done) continue;   // postponed or called off
+    out.push({id:String(e.id),date:dt,tbd,done,live:st.state==='in',home:me.homeAway==='home',neutral:!!c.neutralSite,opp:{id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.displayName||''},rk:(lg==='cfb'||lg==='cbb')&&rk<=25?rk:0,
+      my,their:th,res:!done?'':my===th?(me.winner?'W':op.winner?'L':TS_SOC(lg)?'D':'T'):my>th?'W':'L',ot:(String(st.shortDetail||'').match(/\/(.+)$/)||[])[1]||'',po:+((e.seasonType||{}).type)===3,note:((c.notes||[])[0]||{}).headline||'',yr:+((e.season||{}).year)||0}); }
+  out.sort((x,y)=>x.date-y.date); return {list:out,logo:(((d.team||{}).logos||[])[0]||{}).href||(d.team||{}).logo||''};
+}
+/* W-L, W-L-OTL (hockey), W-D-L (soccer) or W-L-T */
+function tsRec(lg,L){ const n=f=>L.filter(f).length, w=n(x=>x.res==='W'), l=n(x=>x.res==='L'), t=n(x=>x.res==='T'||x.res==='D'), ol=lg==='nhl'?n(x=>x.res==='L'&&x.ot&&!x.po):0; return lg==='nhl'?`${w}–${l-ol}${L.some(x=>!x.po)?'–'+ol:''}`:TS_SOC(lg)?`${w}–${t}–${l}`:`${w}–${l}${t?'–'+t:''}`; }
+function teamSchedHTML(lg,all,myR){
+  const past=all.filter(x=>x.done), next=all.filter(x=>!x.done&&(x.live||x.date>Date.now()-864e5)), bb=TS_BB(lg), pro=lg==='nfl'||lg==='nba'||lg==='nhl', L=bb?past.slice(-20):past, reg=pro?L.filter(x=>!x.po):L, po=pro?L.filter(x=>x.po):[];
+  if(!all.length) return '<p class="muted">ESPN has no schedule for this team yet.</p>';
+  const when=x=>x.date.toLocaleDateString([], {weekday:'short'})+' '+x.date.toLocaleDateString([], {month:'numeric',day:'numeric'}), opp=x=>`<span class="ts-o"><i>${x.neutral?'vs':x.home?'vs':'@'}</i> ${x.rk?`<em>${x.rk}</em> `:''}<button type="button" class="ts-t" data-team="${esc(lg)}|${esc(x.opp.id)}|${esc(x.opp.abbr)}|${esc(x.opp.name)}">${esc(x.opp.name||x.opp.abbr||'TBD')}</button>`;
+  const old=past.length&&next.length&&past[past.length-1].yr&&next[0].yr>past[past.length-1].yr||past.length&&!next.length&&Date.now()-past[past.length-1].date>60*864e5, tab=S.tsTab||(past.length?'r':'n'), cnt=bb?Math.min(20,past.length):past.length;
+  const btn=(k,t,n)=>`<button type="button" data-tstab="${k}" aria-pressed="${tab===k}">${t} <span>${n}</span></button>`;
+  let h=`<div class="ts-tabs" role="group" aria-label="Schedule">${btn('r',bb?`Last ${cnt||20} games`:'Results',bb?'':cnt)}${btn('n','Coming up',next.length)}</div>`;
+  if(tab==='r'){
+    if(!L.length) return h+'<p class="muted">No games played yet.</p>';
+    let k=0; for(let i=L.length-1;i>=0&&L[i].res===L[L.length-1].res;i--) k++;
+    const f=(t,v)=>v?`<span>${t} <b>${v}</b></span>`:'', hm=reg.filter(x=>x.home&&!x.neutral), aw=reg.filter(x=>!x.home&&!x.neutral), nu=reg.filter(x=>x.neutral), run=[]; reg.forEach((x,i)=>{ run[x.id]=tsRec(lg,reg.slice(0,i+1)); }); po.forEach((x,i)=>{ run[x.id]=tsRec(lg,po.slice(0,i+1)); });
+    const yr=old?`<p class="ts-n">Last season.${next.length?` The new one starts ${next[0].date.toLocaleDateString([], {month:'long',day:'numeric'})}.`:''}</p>`:'';
+    h+=yr+`<div class="ts-s"><strong>${reg.length?tsRec(lg,reg):tsRec(lg,po)}</strong>${TS_SOC(lg)?'<span>win–draw–loss</span>':lg==='nhl'?'<span>win–loss–OT loss</span>':''}${reg.length?f('Home',hm.length&&tsRec(lg,hm))+f('Away',aw.length&&tsRec(lg,aw))+f('Neutral',nu.length&&tsRec(lg,nu)):''}${reg.length&&po.length?f('Playoffs',tsRec(lg,po)):''}${old?'':f('Streak',L[L.length-1].res+k)}</div>`;
+    h+=`<div class="ts-l">${L.slice().reverse().map(x=>`<div class="ts-g"><span class="ts-d">${when(x)}</span>${opp(x)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><b class="ts-r ${x.res==='W'?'good':x.res==='L'?'bad':'muted'}">${x.res} ${x.my}–${x.their}${x.ot?`<small>${esc(/^\d+$/.test(x.ot)&&!bb?x.ot+'OT':x.ot)}</small>`:''}</b>${bb?'':`<span class="ts-w">${run[x.id]}</span>`}</div>`).join('')}</div>`;
+  }else{
+    if(!next.length) return h+'<p class="muted">No games left on the schedule.</p>';
+    const sd=(LC_SD[lg]||LC_SD.nfl).m, N=bb&&S.tsAll!==true?next.slice(0,20):next; let any=false;
+    const rows=N.map(x=>{ const o=lcRating(lg,x.opp.abbr); let pc=''; if(myR!=null&&o!=null){ any=true; pc=Math.round(100*normCdf((myR-o+(x.neutral?0:(x.home?1:-1)*(LC_HFA[lg]||0)))/sd))+'%'; }
+      return `<div class="ts-g up"><span class="ts-d">${when(x)}</span>${opp(x)}<small>${x.live?'Live now':x.tbd?'Time not set':x.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${x.note?', '+esc(x.note):''}</small></span><b class="ts-r">${pc}</b></div>`; }).join('');
+    h+=(any?'<p class="ts-n">The percent is your model’s chance to win.</p>':'')+`<div class="ts-l">${rows}</div>${N.length<next.length?`<button type="button" class="nx-btn" data-tsall="1">Show all ${next.length}</button>`:''}`;
+  }
+  return h;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-tstab],[data-tsall]'); if(!t) return; if(t.dataset.tstab){ S.tsTab=t.dataset.tstab; S.tsAll=false; } else S.tsAll=true; const y=window.scrollY; renderTeam(); window.scrollTo(0,y); });
 async function loadTeam(){
   const T=S.team; if(!T){ renderTeam(); return; }
   if(S.teamCtx&&S.teamCtx.key===T.lg+'|'+T.id){ renderTeam(); return; }
-  S.teamCtx={key:T.lg+'|'+T.id,busy:true}; renderTeam(); if(!S.rHist) loadRatingsHist().then(()=>{ if(S.league==='team') renderTeam(); });
-  let sched=null, logo='';
-  try{ const d=await getJSON(API+LEAGUES[T.lg].path+'/teams/'+T.id+'/schedule',15000);
-    logo=(((d.team||{}).logos||[])[0]||{}).href||((d.team||{}).logo)||'';
-    sched=(d.events||[]).map(e=>{ const c=(e.competitions||[])[0]||{}; const cs=c.competitors||[]; const me=cs.find(x=>String((x.team||{}).id)===String(T.id)), op=cs.find(x=>x!==me);
-      const st=((c.status||e.status||{}).type||{}); const sc=x=>x&&x.score!=null?(typeof x.score==='object'?x.score.displayValue||x.score.value:x.score):'';
-      return {date:e.date, done:!!st.completed, home:me&&me.homeAway==='home', neutral:!!c.neutralSite, opp:op?{id:String((op.team||{}).id||''),abbr:(op.team||{}).abbreviation||'',name:(op.team||{}).shortDisplayName||(op.team||{}).displayName||''}:null, my:sc(me), their:sc(op), win:me&&me.winner};
-    }).filter(x=>x.opp); }catch(e){ S.teamCtx.err=e.message; }
-  if(S.team!==T) return; Object.assign(S.teamCtx,{busy:false,sched,logo}); renderTeam();
+  const X=S.teamCtx={key:T.lg+'|'+T.id,busy:true}; renderTeam(); if(!S.rHist) loadRatingsHist().then(()=>{ if(S.league==='team') renderTeam(); });
+  try{ const d=await teamSched(T.lg,T.id); X.sched=d.list; X.logo=d.logo; }catch(e){ X.err=e.message; }
+  X.busy=false; if(S.team===T&&S.teamCtx===X&&S.league==='team') renderTeam();
 }
 function renderTeam(){
   const box=$('hist'), T=S.team; if(!T){ box.innerHTML='<div class="panel"><p class="muted">Tap a team name on any game card to open its page.</p></div>'; return; }
+  if($('upd').textContent!==T.name) $('upd').textContent=T.name;
   const X=S.teamCtx||{}, lg=T.lg, row=teamRankRow(lg,T), myR=row?+(lg==='nba'?row.power:row.rating):null;
-  const back=`<p style="margin:0 0 8px"><button class="linkbtn" type="button" data-tback="1">← Back</button></p>`;
+  const back=(history.state||{}).d?'':`<p style="margin:0 0 8px"><button class="linkbtn" type="button" data-tback="1">← Back</button></p>`;
   const out=[];
   if(row) out.push(`<div class="lc-row"><span>Power rating</span><b>${myR>0?'+':''}${myR.toFixed(1)}${row.rank!=null?` · #${row.rank}`:(lg==='nfl'&&row.power?` · #${row.power}`:'')}${row.rec?` · ${esc(row.rec)}`:(row.w!=null?` · ${row.w}-${row.l}`:'')}</b></div>`);
+  const sch=X.busy?'<p class="muted">Loading schedule…</p>':X.sched?teamSchedHTML(lg,X.sched,myR):X.err?`<p class="muted">The schedule wouldn’t load (${esc(X.err)}). <button class="linkbtn" type="button" data-tsre="1">Try again</button></p>`:'';
   // rating trend
   const H=S.rHist&&S.rHist[lg]; const key=lg==='nfl'?(NFLV[T.abbr]||T.abbr):lg==='nba'?T.abbr:String(T.id);
   const hs=H&&H[key]?H[key].slice(-60).map(r=>[new Date(r[0]+'T12:00:00').getTime()/1000,r[1]]):[];
@@ -2755,16 +2806,6 @@ function renderTeam(){
   if(SIM&&lg==='nba'){ const t=SIM.teams.find(x=>x.team===T.abbr); if(t) out.push(`<div><h4>Season odds</h4><div class="lc-row"><span>Projected wins</span><b>${t.wins}</b></div><div class="lc-row"><span>Top 6 · Play-in · #1 seed</span><b>${t.top6}% · ${t.playin}% · ${t.seed1}%</b></div></div>`); }
   if(SIM&&lg==='cbb'){ for(const c of SIM.conferences){ const t=c.teams.find(x=>x.id===String(T.id)); if(t){ out.push(`<div><h4>${esc(c.conf)} title odds</h4><div class="lc-row"><span>Conference ${t.cw}-${t.cl} · proj ${t.projW} of ${t.confGames}</span><b>${t.title}%</b></div></div>`); break; } } }
   if(lg==='cfb'&&S.cfp){ const t=S.cfp.teams.find(x=>x.id===String(T.id)); if(t) out.push(`<div><h4>Playoff odds</h4><div class="lc-row"><span>#${t.seed} seed · semis · title</span><b>${t.sf}% · ${t.champ}%</b></div></div>`); }
-  // schedule
-  if(X.busy) out.push('<p class="muted">Loading schedule…</p>');
-  else if(X.sched){
-    const up=X.sched.filter(x=>!x.done).slice(0,6), past=X.sched.filter(x=>x.done).slice(-5).reverse(), sd=(LC_SD[lg]||LC_SD.nfl).m;
-    const when=d=>new Date(d).toLocaleDateString([], {weekday:'short',month:'numeric',day:'numeric'});
-    if(up.length) out.push(`<div><h4>Next games · model win %</h4>${up.map(x=>{ const o=lcRating(lg,x.opp.abbr); let pc='';
-      if(myR!=null&&o!=null){ const M=myR-o+(x.neutral?0:(x.home?1:-1)*(LC_HFA[lg]||0)); pc=Math.round(100*normCdf(M/sd))+'%'; }
-      return `<div class="tm-g"><span class="muted">${when(x.date)}</span><span>${x.home?'vs':'@'} <b>${esc(x.opp.name||x.opp.abbr)}</b></span><b>${pc||'—'}</b></div>`; }).join('')}</div>`);
-    if(past.length) out.push(`<div><h4>Recent results</h4>${past.map(x=>`<div class="tm-g"><span class="muted">${when(x.date)}</span><span>${x.home?'vs':'@'} ${esc(x.opp.name||x.opp.abbr)}</span><b class="${x.win?'good':'bad'}">${x.win?'W':'L'} ${esc(x.my)}-${esc(x.their)}</b></div>`).join('')}</div>`);
-  } else if(X.err) out.push(`<p class="muted">Schedule wouldn’t load (${esc(X.err)}).</p>`);
   // injuries
   const I=S.inj&&S.inj[lg]&&S.inj[lg].players; const inj=I?Object.values(I).filter(v=>v.team===T.abbr):[];
   if(inj.length) out.push(`<div><h4>Injury report</h4>${inj.slice(0,12).map(v=>`<div class="tm-g"><span class="muted">${esc(v.pos||'')}</span><span>${esc(v.name)}</span><b>${esc(v.status)}</b></div>`).join('')}</div>`);
@@ -2773,13 +2814,17 @@ function renderTeam(){
   const inG=hr.filter(r=>nmz.includes(nrm(r.away))||nmz.includes(nrm(r.home))), on=inG.filter(r=>nmz.includes(nrm(r.pick))), ag=inG.filter(r=>!nmz.includes(nrm(r.pick)));
   const wl=a=>{ const w=a.filter(r=>r.res==='W').length; return `${w}–${a.length-w}`; };
   if(inG.length) out.push(`<div><h4>Model record in ${esc(T.name)} games</h4><div class="lc-row"><span>Picking ${esc(T.name)}</span><b>${wl(on)}</b></div><div class="lc-row"><span>Picking against</span><b>${wl(ag)}</b></div></div>`);
-  box.innerHTML=`<div class="panel">${back}<div class="tm-head">${X.logo?`<img src="${esc(X.logo)}" alt="">`:''}<div><h3 style="margin:0">${esc(T.name)}</h3><p class="sub" style="margin:0">${esc(HLG[lg]||lg.toUpperCase())} <button class="linkbtn" type="button" data-fav="${esc(lg)}|${esc(T.id)}|${esc(T.abbr||'')}|${esc(T.name||'')}">${S.fav[lg+'|'+T.id]?'⭐ Following':'☆ Follow'}</button></p></div></div><div class="lc-res">${out.join('')}</div><p class="lc-note">Win % from your power ratings and home edge. Statistical estimate, not betting advice.</p></div>`;
+  box.innerHTML=`<div class="panel">${back}<div class="tm-head">${X.logo?`<img src="${esc(dkLogo(X.logo))}" alt="">`:''}<div><h3 style="margin:0">${esc(T.name)}</h3><p class="sub" style="margin:0">${esc(HLG[lg]||lg.toUpperCase())} <button class="linkbtn" type="button" data-fav="${esc(lg)}|${esc(T.id)}|${esc(T.abbr||'')}|${esc(T.name||'')}">${S.fav[lg+'|'+T.id]?'⭐ Following':'☆ Follow'}</button></p></div></div><div class="ts-c"><section aria-label="Schedule">${sch}</section><div class="lc-res">${out.join('')}</div></div><p class="lc-note">Win % from your power ratings and home edge. Statistical estimate, not betting advice.</p></div>`;
 }
 /* ---------- Matchup: any two teams ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-team],[data-tback],[data-cfp]'); if(!t) return;
+  const t=e.target.closest('[data-team],[data-tback],[data-cfp],[data-tsre]'); if(!t) return;
+  if(t.dataset.tsre){ S.teamCtx=null; loadTeam(); return; }
   if(t.dataset.team){ e.stopPropagation(); const [lg,id,abbr,...nm]=t.dataset.team.split('|'); if(!id||!LEAGUES[lg]) return;
-    S.teamBack=S.league; S.team={lg,id,abbr,name:nm.join('|')}; S.teamCtx=null; S.league='team'; render(); openView(); window.scrollTo(0,0); return; }
+    const st=history.state||{}, y=window.scrollY, T={lg,id,abbr,name:nm.join('|')}; if(S.league!=='team') S.teamBack=S.league;
+    try{ history.replaceState(Object.assign({},st,{ty:y}),'',location.hash); history.pushState({r:st.r,d:(st.d||0)+1,tm:T,tb:S.teamBack},'',location.hash); }catch(e){}   // the phone's Back button returns to the card, or to the last team
+    S.team=T; S.teamCtx=null; S.tsTab=''; S.tsAll=false; S.league='team'; render(); openView(); navBackBtn(); window.scrollTo(0,0); return; }
+  if(t.dataset.tback&&(history.state||{}).tm){ history.back(); return; }
   if(t.dataset.tback){ S.league=S.teamBack&&S.teamBack!=='team'?S.teamBack:(store.get('league')||'nfl'); render(); openView(); return; }
   if(t.dataset.cfp!=null&&t.dataset.cfp!==undefined&&t.hasAttribute('data-cfp')){ const v=t.dataset.cfp; store.set('cfpMine',cfpMine()===v?'':v); renderBracket(); return; }
 },true);

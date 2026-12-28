@@ -227,6 +227,12 @@ with sync_playwright() as p:
     pg.wait_for_timeout(6000)
     back = pg.evaluate("()=>{ const n=s=>document.querySelectorAll(s).length, d=document.querySelector('.bp-d'); return {box:n('.bp-b'),lines:n('.bp-b>span'),wire:n('.bp-w li'),desk:d?d.innerText.replace(/\\s+/g,' ').slice(0,420):'',bad:/NaN|undefined|\\[object/.test((document.querySelector('.bp')||{}).innerText||'')}; }")
     check(not errs and not back["bad"] and "This season" in back["desk"], f"Home back page: {back}" + (f": {errs[0]}" if errs else ""))
+    # Dec 28 2026: a team's page shows its whole schedule (baseball: last 20), and Back returns to where it was opened
+    for t, _ in (("nfl|12|KC|Chiefs", 10), ("nba|10|HOU|Rockets", 10), ("mlb|18|HOU|Astros", 20), ("cfb|167|UNM|New Mexico", 10), ("nhl|9|DAL|Stars", 10), ("epl|359|ARS|Arsenal", 10)):
+        tm = pg.evaluate("""async t=>{ const q=s=>document.querySelector(s), w=x=>new Promise(r=>setTimeout(r,x)), b=document.createElement('button'); b.dataset.team=t; document.body.append(b); b.click(); b.remove();
+          for(let i=0;i<100&&!q('.ts-tabs')&&!q('[data-tsre]');i++) await w(200); const h=q('#hist').innerText, o={rows:document.querySelectorAll('.ts-g').length,rec:(q('.ts-s strong')||{}).textContent,bad:/NaN|undefined|Invalid|wouldn.t load/.test(h)}; const n=q('[data-tstab="n"]'); if(n){ n.click(); o.next=document.querySelectorAll('.ts-g').length; } history.back(); await w(500); o.back=!q('.ts-tabs'); return o; }""", t)
+        lg = t.split("|")[0]; early = not tm["rows"] and tm.get("next", 0) > 0     # a new season may have no games played yet
+        check(not errs and not tm["bad"] and tm["back"] and (tm["rows"] > 0 or early) and (lg != "mlb" or tm["rows"] <= 20), f"team schedule {t.split('|')[3]}: {tm}" + (f": {errs[0]}" if errs else ""))
     # Dec 27 2026: the weekly issue opens, turns every page and closes with Back
     wk = json.loads(get(GCD + "weekly.json?t=" + str(int(time.time()))))
     late = (NOW.date() - dt.date.fromisoformat(wk["end"])).days

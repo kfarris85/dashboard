@@ -1,3 +1,9 @@
+# Full schedule on every team page (Dec 28, 2026)
+
+- The owner: tap a team's name on an open game card and its page now starts with the whole season's results, newest first, with home and away splits and the record after each game (`teamSched`, `teamSchedHTML`). Coming up is the other button. Baseball shows the last 20. It used to show five results.
+- ESPN's plain schedule is only part of a season (just the bowl in bowl season, next year for baseball in winter, results only for soccer), so the other parts are fetched and merged. Ties and draws used to show as losses.
+- Opponents are links to their own page. Back (phone or on screen) returns to the last team, then to the card, with the day, the open card and the place on the page kept (`teamPop`). It used to skip the sport page. BUILD 2026-12-28-ts1.
+
 # The weekly issue on Home, football field without tabs, Tools folds (Dec 27, 2026)
 
 - The owner picked the magazine mockup for Home. `scripts/weekly_issue.py` (a step in publish.yml) boils last week's graded picks, Sunday to Saturday, down to `data/weekly.json`; a new issue starts on Sunday once Saturday is graded and is rebuilt all week as late grades land. NFL weeks graded in data/nfl/results but missing from history.json are added. `znCard` is the cover on Home, `znRead` the full-screen pages: one at a time on a phone, two side by side from 640 px. Swipe, tap, arrows; Back or X closes it. Hidden with betting odds off, under 20 graded picks, or when the file is over 11 days old.
