@@ -5364,12 +5364,12 @@ setInterval(()=>{ if(spOpen()&&!document.hidden) spTick(); },3000);
 /* Dec 13 2026: the sport button in the phone tab bar opens a sport picker (the league tabs across the top are gone) */
 function nxSportSheet(open){
   let sh=$('nxsheet');
-  if(!open){ if(sh){ sh.classList.remove('on'); setTimeout(()=>{ if(sh&&!sh.classList.contains('on')) sh.hidden=true; },200); } return; }
+  S.spOn=!!open; if(!open){ if(sh){ sh.classList.remove('on'); setTimeout(()=>{ if(sh&&!sh.classList.contains('on')) sh.hidden=true; },200); } return; }
   if(!sh){ sh=document.createElement('div'); sh.id='nxsheet'; sh.className='nx-sheet'; document.body.appendChild(sh); }
   const row=(l,tag,name,sub)=>`<button type="button" class="nx-sp${S.league===l?' on':''}" data-l="${l}"><span class="nx-tag">${tag}</span><span class="m"><b>${esc(name)}</b><span${sub==null?` data-spn="${l}"`:''}>${sub==null?spCount(l):esc(sub)}</span></span></button>`;
   const lgs=NX_LG.map(l=>row(l,esc(HLG[l]||l.toUpperCase()),LEAGUES[l].label,inSeason(l)?null:'Off-season')).join('');
   sh.innerHTML=`<div class="nx-sh-bg" data-nxclose="1"></div><div class="nx-sh-pan" role="dialog" aria-modal="true" aria-label="Pick a sport"><div class="nx-sh-hd"><span class="grab" aria-hidden="true"></span><h2>Sports</h2><button type="button" class="nx-sh-x" data-nxclose="1" aria-label="Close">✕</button></div><div class="nx-sh-gr">${lgs}${row('ufc','UFC','UFC','Fight cards')}${row('pga','PGA','PGA Tour','Leaderboard')}</div></div>`;
-  sh.hidden=false; requestAnimationFrame(()=>sh.classList.add('on')); spTick();
+  sh.hidden=false; requestAnimationFrame(()=>{ if(S.spOn) sh.classList.add('on'); }); spTick();
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-nxsport]')){ nxSportSheet(true); return; }
