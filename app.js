@@ -4964,7 +4964,7 @@ document.addEventListener('change',e=>{ if(e.target.id==='mtlg'){ S.hm3.addLg=e.
   else if(e.target.id==='mtteam'&&e.target.value){ const [lg,id,ab,...nm]=e.target.value.split('|'); if(!S.fav[lg+'|'+id]) favToggle(lg,id,ab,nm.join('|')); renderHome(); } });
 /* ---------- the back page (Dec 27 2026, the owner picked these four): box scores, standings, the wire, the picks desk ---------- */
 S.bp=S.bp||{st:{},wire:{},all:false,div:false,lg:store.get('stlg')||''};
-const BP_ST={nfl:3,nba:2,nhl:3,mlb:3,epl:1,mls:2};   // ESPN's "level": 3 = divisions, 2 = conferences
+const BP_ST={nfl:3,nba:2,nhl:3,mlb:3,epl:3,mls:2};   // ESPN's "level": 3 = divisions, 2 = conferences
 /* one line per player ESPN lists as a leader: football by category for the game, other sports each team's best */
 function bpLines(x){
   const g=x.g, nm=a=>a?a.shortName||a.displayName||'':'', out=[], tm=id=>String(id)===String(g.home.id)?g.home.abbr:String(id)===String(g.away.id)?g.away.abbr:'';
@@ -4984,8 +4984,9 @@ function bpBox(){
 }
 function bpStLoad(lg){
   const c=S.bp.st[lg], now=Date.now(); if(c&&(c.busy||now-c.at<(c.g?30*6e4:6e4))) return; const o=S.bp.st[lg]={at:now,busy:true,g:c&&c.g};
-  getJSON(ESPNV2+LEAGUES[lg].path+'/standings?level='+BP_ST[lg],15000).then(j=>{ const G=[], walk=(n,p)=>{ if(!n) return; const E=((n.standings||{}).entries||[]); if(E.length) G.push({name:n.name||n.abbreviation||'',t:E.map(e=>{ const t=e.team||{}, s={}, v={}; (e.stats||[]).forEach(q=>{ const k=q.name||q.type; if(k){ s[k]=q.displayValue; v[k]=+q.value; } }); return {id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||t.displayName||'',s,v}; })}); (n.children||[]).forEach(q=>walk(q)); }; walk(j);
-    if(!G.length) throw new Error('empty'); o.g=G; }).catch(()=>{}).finally(()=>{ o.busy=false; if(S.league==='home') renderHome(); });
+  const get=q=>getJSON(ESPNV2+LEAGUES[lg].path+'/standings'+q,15000).then(j=>{ const G=[], walk=(n,p)=>{ if(!n) return; const E=((n.standings||{}).entries||[]); if(E.length) G.push({name:n.name||n.abbreviation||'',t:E.map(e=>{ const t=e.team||{}, s={}, v={}; (e.stats||[]).forEach(q=>{ const k=q.name||q.type; if(k){ s[k]=q.displayValue; v[k]=+q.value; } }); return {id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||t.displayName||'',s,v}; })}); (n.children||[]).forEach(q=>walk(q)); }; walk(j);
+    if(!G.length) throw new Error('empty'); o.g=G; });
+  get('?level='+BP_ST[lg]).catch(()=>get('')).catch(()=>{}).finally(()=>{ o.busy=false; if(S.league==='home') renderHome(); });
 }
 function bpStand(){
   const L=Object.keys(BP_ST), mine=Object.values(S.fav).filter(t=>BP_ST[t.lg]&&inSeason(t.lg)), lg=L.includes(S.bp.lg)?S.bp.lg:(mine[0]||{}).lg||'nfl'; bpStLoad(lg);
@@ -4994,7 +4995,7 @@ function bpStand(){
   const seg=`<div class="nx-seg hx-seg" role="group" aria-label="Standings">${L.map(l=>`<button type="button" data-bpst="${l}" aria-pressed="${l===lg}">${HLG[l]}</button>`).join('')}</div>`; let body='<p class="nx-mu">'+((S.bp.st[lg]||{}).busy?'Loading…':'Standings aren’t available right now.')+'</p>', more='';
   if(D){ const key=k==='sc'||lg==='nhl'?t=>num(t.v.points)*1e4+num(t.v.pointDifferential)+num(t.v.wins)/100:t=>num(t.v.winPercent)*1e4+num(t.v.wins), F=D.filter(g=>g.t.some(t=>S.fav[lg+'|'+t.id])), use=F.length&&!S.bp.div?F:D;
     const has=c=>!(c[1]==='ties'&&lg==='nfl')||use.some(g=>g.t.some(t=>t.v.ties>0)), C=cols.filter(has);
-    body=use.map(g=>`<table class="bp-t"><thead><tr><th>${esc(g.name.replace(/^(American|National) Football Conference/,m=>m[0]==='A'?'AFC':'NFC').replace(/ (Division|Conference)$/,'').replace(/^\d{4}-\d{2,4} (English )?/,''))}</th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${g.t.slice().sort((a,b)=>key(b)-key(a)).map(t=>`<tr class="${S.fav[lg+'|'+t.id]?'me':''}"><td><button type="button" data-team="${lg}|${esc(t.id)}|${esc(t.abbr)}|${esc(t.name)}">${esc(t.name)}</button></td>${C.map(c=>`<td>${esc(t.s[c[1]]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
+    body=use.map(g=>`<table class="bp-t"><thead><tr><th>${esc(g.name.replace(/^(American|National) Football Conference/,m=>m[0]==='A'?'AFC':'NFC').replace(/ (Division|Conference)$/,'').replace(/^(A|N)\w+ League /,'$1L ').replace(/^\d{4}-\d{2,4} (English )?/,''))}</th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${g.t.slice().sort((a,b)=>key(b)-key(a)).map(t=>`<tr class="${S.fav[lg+'|'+t.id]?'me':''}"><td><button type="button" data-team="${lg}|${esc(t.id)}|${esc(t.abbr)}|${esc(t.name)}">${esc(t.name)}</button></td>${C.map(c=>`<td>${esc(t.s[c[1]]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
     if(F.length&&F.length<D.length) more=`<button class="nx-btn" type="button" data-bpdiv="1">${S.bp.div?'Just my teams’':'Every'} ${lg==='nba'||lg==='mls'?'conference':'division'}${S.bp.div?'s':''}</button>`; }
   return `<section class="nx-card bp-st" aria-label="Standings"><div class="nx-sh"><h2>Standings</h2></div>${seg}${body}${more}</section>`;
 }
