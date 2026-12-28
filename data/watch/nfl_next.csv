@@ -8,10 +8,10 @@ game_id,gameday,away,home,logged,model_home_margin,line,gap,side,side_spread,dog
 2026_16_ARI_NO,2026-12-27,ARI,NO,2026-12-23 06:13,2.34,6.0,3.7,ARI,6.0,1,7.5,25.0,✗,Kedon Slovis,Spencer Rattler
 2026_16_CAR_PIT,2026-12-27,CAR,PIT,2026-12-23 06:13,-0.7,-3.0,2.3,PIT,3.0,,-3.0,-10.0,✗,Bryce Young,Will Howard
 2026_16_CLE_BAL,2026-12-27,CLE,BAL,2026-12-23 06:13,5.12,3.0,2.1,BAL,-3.0,,3.0,3.0,P,Shedeur Sanders,Jacoby Brissett
-2026_16_JAX_DAL,2026-12-27,JAX,DAL,2026-12-23 06:13,-2.77,-3.5,0.7,DAL,3.5,,,,,Trevor Lawrence,Dak Prescott
+2026_16_JAX_DAL,2026-12-27,JAX,DAL,2026-12-23 06:13,-2.77,-3.5,0.7,DAL,3.5,,-3.0,-6.0,✗,Trevor Lawrence,Dak Prescott
 2026_16_LAC_MIA,2026-12-27,LAC,MIA,2026-12-23 06:13,-6.13,-4.5,1.6,LAC,-4.5,,-4.5,-2.0,✗,Justin Herbert,Kyle McCord
 2026_16_NE_NYJ,2026-12-27,NE,NYJ,2026-12-23 06:13,1.72,1.5,0.2,NYJ,-1.5,,2.5,34.0,✓,Tommy DeVito,Geno Smith
-2026_16_SF_KC,2026-12-27,SF,KC,2026-12-23 06:13,-0.06,-3.0,2.9,KC,3.0,,,,,Brock Purdy,Patrick Mahomes
+2026_16_SF_KC,2026-12-27,SF,KC,2026-12-23 06:13,-0.06,-3.0,2.9,KC,3.0,,-1.5,11.0,✓,Brock Purdy,Patrick Mahomes
 2026_16_TB_ATL,2026-12-27,TB,ATL,2026-12-23 06:13,-2.07,-3.0,0.9,ATL,3.0,,-3.0,-17.0,✗,Baker Mayfield,Daniel Jones
-2026_16_TEN_LV,2026-12-27,TEN,LV,2026-12-23 06:13,1.31,2.5,1.2,TEN,2.5,,,,,Cam Ward,Fernando Mendoza
+2026_16_TEN_LV,2026-12-27,TEN,LV,2026-12-23 06:13,1.31,2.5,1.2,TEN,2.5,,2.5,6.0,✗,Cam Ward,Fernando Mendoza
 2026_16_NYG_DET,2026-12-28,NYG,DET,2026-12-23 06:13,10.49,5.5,5.0,DET,-5.5,,,,,J.J. McCarthy,Jared Goff
