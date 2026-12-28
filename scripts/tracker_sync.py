@@ -22,6 +22,10 @@ SEASON = NOW.year if NOW.month >= 3 else NOW.year - 1
 CUTOFF = (NOW - dt.timedelta(days=10)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 S = AuthorizedSession(service_account.Credentials.from_service_account_info(
     json.loads(os.environ['GOOGLE_SA_JSON']), scopes=['https://www.googleapis.com/auth/drive.readonly', 'https://www.googleapis.com/auth/spreadsheets']))
+# Dec 27 2026: retry short Google outages (a 503 on the season tracker failed a publish run)
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+S.mount('https://', HTTPAdapter(max_retries=Retry(total=5, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504], allowed_methods=['GET'], raise_on_status=False)))
 TRACKER = '1EZUyTMkSO98ZEse6VXqXLCoAlNa8GXXiZ48s-j_aGao'
 F = {'nfl_picks': '1tMDXXQCmn09oB-xTy6r4bbZYFbQoN4DK', 'nfl_reports': '1uJ6EGqy7Fb5aUid_00_AdTlSsdbrfxXZ',
      'cfb_picks': '1hXyrZWt0QIPmmdXjPdoHDe5MYlghgqt_', 'cfb_reports': '1chsc7-SQD3F6jALH4QczTZxp6g_SSS8u', 'clv': '1nNgr2Cusif40YnDW7oR8pHVtMjeJGwC0'}

@@ -1,3 +1,11 @@
+# Menu rail on desktop, new phone menu order, status page fixes (Dec 27, 2026)
+
+- Phone menu: Home, Sports, Arena, War Room, Brackets, Menu (Multiview is in the menu). Brackets has its own bracket icon.
+- Desktop with the menu hidden (`html.sbh`): a slim rail (`#nxrail`) stays on screen while the page scrolls: Menu, Home, Arena, War Room, Brackets, Multiview, Props and the in-season sports with live dots. Menu slides the full menu out beside it; `[` still pins it.
+- Defensive splits failed four times over Christmas because the newest college game was Dec 23. The stale check now fails only if ESPN shows Division 1 finals the data is missing.
+- System status: an old daily NBA, college basketball or baseball file is timed from the first game finished after it was made. No games since = green, and it says so.
+- Google Drive and Sheets downloads retry on 429 and 5xx errors (a single 503 failed a publish run). BUILD 2026-12-27-nv1.
+
 # Home's back page: box scores, standings, the wire, the picks desk (Dec 27, 2026)
 
 - The owner picked four of eight ideas for the bottom of Home. Two newspaper columns from 700 px up, one column on phones (`.bp`).

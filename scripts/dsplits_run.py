@@ -9,7 +9,7 @@ GitHub emails you.
 usage: python3 -I scripts/dsplits_run.py <repo dir>
 """
 import sys, os, json, subprocess, urllib.request, shutil, tempfile, time
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
 REPO = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
@@ -124,6 +124,16 @@ def nfl():
 
 
 # ---------------- men's college basketball ----------------
+def cbb_finals(a, b):
+    """Division 1 finals on ESPN from a to b. Dec 27 2026: nobody plays over Christmas, so old data isn't always stale."""
+    n, d = 0, a
+    while d <= b:
+        j = fetch(f'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates={d:%Y%m%d}&groups=50&limit=400')
+        n += sum(1 for e in j.get('events') or [] if ((e.get('status') or {}).get('type') or {}).get('completed'))
+        d += timedelta(days=1)
+    return n
+
+
 def cbb():
     if not (M >= 11 or M <= 3 or (M == 4 and TODAY.day <= 10)):
         return log('CBB: offseason, skip')
@@ -137,8 +147,9 @@ def cbb():
         if j['n'] < 300:
             raise RuntimeError(f'only {j["n"]} teams (need 300+)')
         th = date.fromisoformat(j['through'])
-        if (TODAY - th).days > 2:
-            raise RuntimeError(f'data only through {th} (hoopR feed may be stale)')
+        missed = cbb_finals(th + timedelta(days=1), TODAY - timedelta(days=2)) if (TODAY - th).days > 2 else 0
+        if missed:
+            raise RuntimeError(f'data only through {th}, but {missed} games finished since then (hoopR feed may be stale)')
     publish('cbb_dsplits.json', out, chk)
 
 

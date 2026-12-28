@@ -2812,6 +2812,12 @@ async function loadStatus(){
   const files=await Promise.all(ST_FILES.map(async([name,path,maxH,lg])=>{
     try{ const r=await fetch(path,{cache:'no-cache'}); if(!r.ok) return {name,path,maxH,lg,err:r.status===404?'missing':'HTTP '+r.status};
       const d=await r.json(); const t=Date.parse(d.updated||d.asof||''); return {name,path,maxH,lg,t:isNaN(t)?null:t}; }catch(e){ return {name,path,maxH,lg,err:'unreadable'}; } }));
+  // Dec 27 2026: daily files have nothing new to add when nobody plays (Christmas, the All-Star break). A file that looks old
+  // is timed from the first game that finished after it was made; no games since = fine.
+  await Promise.all(files.filter(f=>f.t&&['nba','cbb','mlb','cbase'].includes(f.lg)&&f.maxH<=30&&['warn','bad'].includes(stFileLevel(f))).map(async f=>{
+    try{ const L=LEAGUES[f.lg], q=new URLSearchParams({...(L.params||{}),limit:'500',dates:ymd(new Date(f.t-12*36e5))+'-'+ymd(new Date())});
+      const j=await getJSON(API+L.path+'/scoreboard?'+q,15000), T=(j.events||[]).filter(e=>((e.status||{}).type||{}).completed).map(e=>Date.parse(e.date)+3*36e5).filter(t=>t>f.t&&t<=Date.now()+3*36e5);
+      if(Array.isArray(j.events)){ f.since=T.length?Math.min(...T):null; f.quiet=!T.length; } }catch(e){} }));
   // Dec 12 2026: data/gh_status.json (written every 15 min by Live Lines & Alerts) has the latest run of EVERY
   // workflow in both repos. The old GitHub call only saw the newest 60 runs, mostly live lines and Pages builds.
   // Dec 12 2026 (stats review): the status file is written by a Clock-started job, so if the Clock dies the file just
@@ -2831,7 +2837,7 @@ async function loadStatus(){
   renderStatus();
 }
 function stAge(t){ if(!t) return 'no timestamp'; const h=(Date.now()-t)/36e5; return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?h.toFixed(h<10?1:0)+' h ago':Math.round(h/24)+' days ago'; }
-function stFileLevel(f){ if(f.lg&&!stInSeason(f.lg)) return 'off'; if(f.err) return f.err==='missing'?'warn':'bad'; if(!f.t) return 'warn'; const h=(Date.now()-f.t)/36e5; return h<=f.maxH?'ok':h<=f.maxH*2?'warn':'bad'; }
+function stFileLevel(f){ if(f.lg&&!stInSeason(f.lg)) return 'off'; if(f.err) return f.err==='missing'?'warn':'bad'; if(!f.t) return 'warn'; if(f.quiet) return 'ok'; const h=(Date.now()-(f.since||f.t))/36e5; return h<=f.maxH?'ok':h<=f.maxH*2?'warn':'bad'; }
 // longest normal gap between runs (hours, Central time) - past it the job is overdue. Off-season jobs and hand-run tools aren't timed.
 const ST_MAXH={'Live Lines & Alerts':1,'Dashboard Data Publish':13,'Dashboard Clock':7,'Streak Board Clock':7,'NBA Model':26,'NHL Model':26,'College Basketball Model':26,'College Baseball Model':26,
   'Player Splits':26,'Season Sim & Ratings':26,'Defensive Splits Publish':14,'Kalshi lines':10,'Board export':10,'Track record':26,'Second Opinion + Bowl Watch':26};
@@ -2850,7 +2856,7 @@ function renderStatus(){
   const byName=(a,b)=>(stRunLevel(b)==='bad')-(stRunLevel(a)==='bad')||(stRunLevel(b)==='warn')-(stRunLevel(a)==='warn')||!!a.manual-!!b.manual||a.name.localeCompare(b.name);
   const runRows=X.runs?[...X.runs].sort(byName).map(runRow).join(''):`<p class="muted">Couldn’t check GitHub Actions (${esc(X.runErr||'unknown')}).</p>`;
   const sbRows=X.sbRuns&&X.sbRuns.length?`<h4 style="margin:14px 0 2px">Streak Board jobs</h4>${[...X.sbRuns].sort(byName).map(runRow).join('')}`:'';
-  const fileRows=X.files.map(f=>{ const lv=stFileLevel(f); return `<div class="st-row"><span class="st-dot ${lv==='off'?'':lv}"></span><span>${esc(f.name)}</span><span>${lv==='off'?'<span class="muted">off-season</span>':esc(f.err||stAge(f.t))}</span></div>`; }).join('');
+  const fileRows=X.files.map(f=>{ const lv=stFileLevel(f); return `<div class="st-row"><span class="st-dot ${lv==='off'?'':lv}"></span><span>${esc(f.name)}</span><span>${lv==='off'?'<span class="muted">off-season</span>':esc(f.err||stAge(f.t))+(f.quiet?' · no games since':'')}</span></div>`; }).join('');
   box.innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">System status</h3>
     <div class="st-sum"><span class="st-dot ${S.stWorst}"></span>${esc(lab)}</div>
     <p class="sub" style="margin:0 0 6px">Green = fine. Yellow = older than usual (some files only change when there’s something new). Red = a run failed or data is well past due.</p>
@@ -4439,6 +4445,7 @@ const NXI={
   props:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M3 20c0-3.6 2.6-6 6-6 1.2 0 2.3.3 3.2.8M14 20l3-3.5 2 1.8L22 14"/></svg>',
   war:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
   streak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8"/></svg>',
+  bracket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h6v6H3M3 14h6v6H3M9 7h6v10H9M15 12h6"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   go:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
@@ -4461,7 +4468,7 @@ function nxMenuHTML(){
     +it('mv',ic('mv'),'Multiview','',mvN?`<span class="nx-n">${mvN}</span>`:'')
     +it('arena',ic('arena'),'Arena','',arN?`<span class="nx-n lv" title="${arN} live">${arN}</span>`:'')
     +(NOODDS?'':it('props',ic('props'),'Player props',''))   /* Dec 27 2026 (the owner): replaces Fantasy */
-    +it('bracket',ic('trophy'),'Brackets','')
+    +it('bracket',ic('bracket'),'Brackets','')
     +`<div class="mgrp">Sports</div>`+lg+it('ufc',tag('UFC'),'UFC','')+it('pga',tag('PGA'),'PGA Tour','')
     +`<div class="mgrp">Tools</div>`
     +(NOODDS?it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')+it('status',blank,'System status','',`<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span>`)
@@ -4491,11 +4498,17 @@ function nxChrome(){
   const last=nxLastLg(), mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in'&&cbKeep(l,g)).length,0);   // Dec 13: Arena in the phone bar
   const bh=`<button type="button" data-l="home" aria-current="${S.league==='home'}">${NXI.home}Home</button>`
     +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (the owner): always "Sports" with a trophy */
-    +`<button type="button" data-l="mv" aria-current="${S.league==='mv'}">${NXI.mv}Multiview${mvN?`<span class="nx-n">${mvN}</span>`:''}</button>`
     +`<button type="button" data-l="arena" aria-current="${S.league==='arena'}">${NXI.arena}Arena${arN?`<span class="nx-n lv">${arN}</span>`:''}</button>`
-    +(NOODDS?'':`<button type="button" data-l="war" aria-current="${S.league==='war'}">${NXI.war}War Room</button>`)   /* Dec 19 2026 (the owner): War Room replaces Streaks */
+    +(NOODDS?'':`<button type="button" data-l="war" aria-current="${S.league==='war'}">${NXI.war}War Room</button>`)   /* Dec 27 2026 (the owner): Home, Sports, Arena, War Room, Brackets, Menu */
+    +`<button type="button" data-l="bracket" aria-current="${S.league==='bracket'}">${NXI.bracket}Brackets</button>`
     +`<button type="button" data-nxmenu="1" aria-current="false">${NXI.menu}Menu</button>`;
   if(bb.__h!==bh){ bb.innerHTML=bh; bb.__h=bh; }
+  // Dec 27 2026: desktop with the menu hidden keeps this slim rail on screen, however far down the page is
+  let rl=$('nxrail'); if(!rl){ rl=document.createElement('nav'); rl.id='nxrail'; rl.className='nxrail'; rl.setAttribute('aria-label','Main'); document.body.appendChild(rl); }
+  const ri=(l,ic,t,n,c)=>`<button type="button" data-l="${l}" aria-current="${S.league===l}">${NXI[ic]}${t}${n?`<span class="nx-n${c||''}">${n}</span>`:''}</button>`, rt=(l,t)=>`<button type="button" class="t" data-l="${l}" aria-current="${S.league===l}" aria-label="${esc((LEAGUES[l]||{}).label||t)}" title="${esc((LEAGUES[l]||{}).label||t)}">${t}${LEAGUES[l]&&lv(l)?'<i title="Live now"></i>':''}</button>`;
+  const rh=`<button type="button" data-nxmenu="1" title="Open the full menu. Press [ to pin it.">${NXI.menu}Menu</button>`+ri('home','home','Home')+ri('arena','arena','Arena',arN,' lv')+(NOODDS?'':ri('war','war','War Room'))+ri('bracket','bracket','Brackets')+ri('mv','mv','Multiview',mvN)+(NOODDS?'':ri('props','props','Props'))
+    +`<div class="rt">${NX_LG.filter(inSeason).map(k=>rt(k,HLG[k])).join('')}${rt('ufc','UFC')}${rt('pga','PGA')}</div>`;
+  if(rl.__h!==rh){ const y=rl.scrollTop; rl.innerHTML=rh; rl.__h=rh; rl.scrollTop=y; }
 }
 /* line-move badge: how far the spread has moved since it opened, and whether it moved toward the model's side */
 function nxMove(lg,g,p){
@@ -5034,7 +5047,7 @@ function nxHomeTop(){
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }
-function renderHome(){
+function renderHome(){ if(S.league==='home') nxChrome();
   const el=$('hist'); if(!el) return;
   renderTicker();
   let top=$('nxh'); if(!top||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div>'; top=$('nxh'); }

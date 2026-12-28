@@ -237,6 +237,8 @@ with sync_playwright() as p:
         pg.wait_for_timeout(500)
         t = pg.evaluate("()=>({n:document.querySelectorAll('.bp-st tbody tr').length,g:[...document.querySelectorAll('.bp-st th:first-child')].map(x=>x.innerText).slice(0,8),r:[...document.querySelectorAll('.bp-st tbody tr')].slice(0,2).map(x=>x.innerText.replace(/\\s+/g,' ')),blank:[...document.querySelectorAll('.bp-st tbody td')].filter(x=>!x.innerText.trim()).length})")
         check(t["n"] >= 20 and not t["blank"], f"Home standings {w.upper()}: {t}")
+    bar = pg.evaluate("()=>[...document.querySelectorAll('#nxbb>button')].map(b=>b.textContent.replace(/[0-9]+$/,''))")
+    check(bar == ["Home", "Sports", "Arena", "War Room", "Brackets", "Menu"], f"Phone menu order: {bar}")
     # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
     VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("arena", "Arena"), ("props", "Player props"),
              ("stars", "Best bets"), ("mv", "Multiview"), ("lines", "Line moves"),

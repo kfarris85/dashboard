@@ -181,6 +181,10 @@ def tracker(rows):
     from google.auth.transport.requests import AuthorizedSession
     S = AuthorizedSession(service_account.Credentials.from_service_account_info(
         json.loads(os.environ['GOOGLE_SA_JSON']), scopes=['https://www.googleapis.com/auth/spreadsheets']))
+    # Dec 27 2026: retry short Google outages (a 503 on the season tracker failed a publish run)
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    S.mount('https://', HTTPAdapter(max_retries=Retry(total=5, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504], allowed_methods=['GET'], raise_on_status=False)))
     base = f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}'
     r = S.get(f'{base}/values/Log!A1:A'); r.raise_for_status()
     col = r.json().get('values', [])

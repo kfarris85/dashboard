@@ -41,6 +41,10 @@ MON = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Ju
 info = json.loads(os.environ['GOOGLE_SA_JSON'])
 S = AuthorizedSession(service_account.Credentials.from_service_account_info(
     info, scopes=['https://www.googleapis.com/auth/drive.readonly', 'https://www.googleapis.com/auth/spreadsheets.readonly']))
+# Dec 27 2026: retry short Google outages (a 503 on the season tracker failed a publish run)
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+S.mount('https://', HTTPAdapter(max_retries=Retry(total=5, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504], allowed_methods=['GET'], raise_on_status=False)))
 DRIVE = 'https://www.googleapis.com/drive/v3/files'
 problems, written, notes = [], [], []
 
