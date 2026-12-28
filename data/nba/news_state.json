@@ -38,22 +38,32 @@
   "ATL|Jalen Johnson": "Out",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
-  "DEN|Rui Hachimura": "Out",
-  "DEN|Spencer Jones": "Out",
-  "DEN|Trevon Brazile": "Out",
-  "DEN|DeMar DeRozan": "Out",
   "DET|Tolu Smith": "Out",
   "DET|Taurean Prince": "Out",
   "DET|John Collins": "Out",
   "DET|Jalen Duren": "Out",
   "DET|Cade Cunningham": "Out",
+  "POR|Robert Williams III": "Out",
+  "POR|Damian Lillard": "Out",
+  "POR|Vit Krejci": "Out",
+  "POR|Shaedon Sharpe": "Out",
+  "SA|Jordan McLaughlin": "Out",
+  "SA|Victor Wembanyama": "Out",
+  "SA|Maliq Brown": "Day-To-Day",
+  "SA|Jayden Quaintance": "Out",
+  "SA|De'Aaron Fox": "Out",
+  "SA|Keldon Johnson": "Out",
+  "DEN|Rui Hachimura": "Out",
+  "DEN|Spencer Jones": "Out",
+  "DEN|Trevon Brazile": "Out",
+  "DEN|DeMar DeRozan": "Out",
   "GS|De'Anthony Melton": "Out",
   "GS|Stephen Curry": "Day-To-Day",
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
+  "IND|Johnny Furphy": "Out",
   "IND|T.J. McConnell": "Day-To-Day",
-  "IND|Johnny Furphy": "Day-To-Day",
   "IND|Aaron Nesmith": "Out",
   "IND|Pascal Siakam": "Out",
   "IND|Tyrese Haliburton": "Out",
@@ -84,17 +94,7 @@
   "MIN|Anthony Edwards": "Out",
   "PHI|LeBron James": "Out",
   "PHI|Joel Embiid": "Out",
-  "PHI|Ariel Hukporti": "Out",
-  "POR|Robert Williams III": "Out",
-  "POR|Damian Lillard": "Out",
-  "POR|Vit Krejci": "Out",
-  "POR|Shaedon Sharpe": "Out",
-  "SA|Jordan McLaughlin": "Out",
-  "SA|Victor Wembanyama": "Out",
-  "SA|Maliq Brown": "Day-To-Day",
-  "SA|Jayden Quaintance": "Out",
-  "SA|De'Aaron Fox": "Out",
-  "SA|Keldon Johnson": "Out"
+  "PHI|Ariel Hukporti": "Out"
  },
  "tid": {
   "ATL|Corey Kispert": "1",
@@ -220,7 +220,7 @@
   "WSH|Jamir Watkins": "27",
   "LAC|Baba Miller": "12"
  },
- "last_trigger": 1798414469,
+ "last_trigger": 1798416257,
  "triggers": [
   {
    "at": "15:49",
@@ -240,9 +240,12 @@
    "why": [
     "SA Stephon Castle (34 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "18:04",
+   "why": [
+    "DEN Rui Hachimura (28 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "DEN Rui Hachimura (28 mpg): Day-To-Day -> Out"
  ]
 }
