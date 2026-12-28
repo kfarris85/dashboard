@@ -293,6 +293,23 @@ with sync_playwright() as p:
                     continue
                 pg.wait_for_timeout(2500)
                 check(not errs, f"Arena game {i + 1} opens without errors" + (f": {errs[0]}" if errs else ""))
+            # Dec 27 2026: the story layout; tap every filter this game offers, then the page's own switches
+            check(pg.locator(".ax-hl").count() == 1 and len(pg.locator(".ax-sub").first.inner_text()) > 5, "Arena writes a headline and a line under it")
+            check(pg.locator(".ax-gm [data-argm]").count() >= 6, "Arena has its game filters")
+            errs.clear()
+            for sel in (".ax-gm [data-argm]", ".ax-f button", ".ax-bt button"):
+                for i in range(pg.locator(sel).count()):
+                    b = pg.locator(sel).nth(i)
+                    try:
+                        if b.is_visible():
+                            b.click(timeout=2000)
+                            pg.wait_for_timeout(150)
+                    except Exception:
+                        pass
+            check(not errs and pg.locator(".ax-hl").count() == 1, "Arena filters all work without errors" + (f": {errs[0]}" if errs else ""))
+            pg.locator('.ax-gm [data-argm=""]').click()
+            bad = pg.evaluate("(document.querySelector('.ax')||{innerText:''}).innerText.match(/undefined|NaN|\\[object/)")
+            check(not bad, "Arena shows no broken text")
     for lg in ("nfl", "nba"):   # Dec 19 2026: Yahoo projection on the player card (search a player)
         errs.clear()
         got = pg.evaluate("""async lg=>{ const d=await (await fetch('data/fantasy_'+lg+'.json')).json();

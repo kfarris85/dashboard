@@ -1,3 +1,10 @@
+# Arena: the game as a story, with more filters (Dec 27, 2026)
+
+- The owner picked a mix of two mockups: the scoreboard's navy, steel and amber with the newspaper's type and layout. Order: sport tabs and the Red zone / Score alerts switches, game filters, the games as columns, a headline and one line under it, the board and field in one steel frame with the filters attached, the last play, then The picks, How it's swinging, The leaders, The box, and buttons for every drive / play / shot zones. Two columns on an open Fold, a side column on a computer.
+- New filters: games (Live, Close, My teams, Upsets, Finals, Later today); football drives (This, Last, Scoring, All) and plays (Runs, Passes, 20+ yards); basketball made / missed / 3s, one player, last five minutes of a close game; hockey on goal / goals, one player. Every older filter stayed. Filters reset when the game changes; the game filter is remembered.
+- `arPair` / `arHues` / `arMarks`: one pair of team colors for the board, bars, chart and shots, lifted for contrast on navy. Two teams with the same color: one switches.
+- The headline reuses Home's `fpHead`; the line under it is `arSub`. The Hot zones view and the Shot zones table now use the same three areas. `?oldboard` is gone. BUILD 2026-12-27-gs1.
+
 # Arena: the scoreboard is on the field (Dec 27, 2026)
 
 - The owner picked "stadium boards" and kept the logos. `arBoard()` replaces the header above the page and stands on the surface: on legs behind the football field, on the court's and pitch's apron, in the rink's boards, on the outfield wall. Logos, faded crests, records, timeouts and the line score are all on it, plus one strip: down and distance, scoring runs, goal scorers, the count, or the TV channel. The filter buttons sit under the surface.

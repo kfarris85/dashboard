@@ -529,7 +529,7 @@ function render(){
   nxChrome();
   setCurLbl();
   const isH=S.league==='home'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='lines'||S.league==='odds'||S.league==='ranks'||S.league==='bracket'||S.league==='team'||S.league==='status'||S.league==='arena'||S.league==='props'||S.league==='war';
-  document.documentElement.classList.toggle('fp',S.league==='home'||S.league==='bracket');   // Dec 27 2026: Home and Brackets are set like an old newspaper on the dashboard's navy
+  document.documentElement.classList.toggle('fp',S.league==='home'||S.league==='bracket'||S.league==='arena');   // Dec 27 2026: Home, Brackets and the Arena are set like an old newspaper on the dashboard's navy
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
   wkBar();
   if(isH){ if(S.league==='home') renderHome(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='lines') renderLines(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='ranks') renderRanks(); else if(S.league==='bracket') renderBracket(); else if(S.league==='arena') renderArena(); else if(S.league==='props') renderProps(); else if(S.league==='war') renderWar(); else renderHistory(); return; }
@@ -4598,7 +4598,7 @@ function loadProps(force){ return propsLoad().then(()=>window.__GC_PROPS.loadPro
 function arenaLoad(){
   if(window.__GC_AR) return Promise.resolve();
   if(!AR_JS) AR_JS=new Promise((res,rej)=>{
-    window.__GC={cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,gameElapsed,BUILD};
+    window.__GC={cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,gameElapsed,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock};
     const s=document.createElement('script'); s.src='arena.js?v='+encodeURIComponent(BUILD);
     s.onload=()=>window.__GC_AR?res():rej(new Error('arena.js loaded without the Arena'));
     s.onerror=()=>rej(new Error('arena.js could not load')); document.head.appendChild(s);
