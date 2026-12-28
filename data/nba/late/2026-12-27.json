@@ -1,100 +1,70 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27 18:04",
+ "updated": "2026-12-27 18:35",
  "by": "news",
  "notes": [
-  "official report 07:00PM ET"
+  "official report 07:30PM ET"
  ],
  "games": {
-  "401910201": {
-   "winner": "DET",
-   "win": 60.0,
-   "proj": [
-    108,
-    111
-   ],
-   "spread_pick": "DET -1.5",
-   "why": "DET lineup +2.3 pts; POR rated higher by past lines +1.3; home court +2.0; Damian Lillard (POR) out; Cade Cunningham (DET) out; Jalen Duren (DET) out",
-   "was": {
-    "winner": "DET",
-    "win": 60.0
-   },
-   "moved": 0.0
-  },
-  "401910202": {
-   "winner": "SA",
-   "win": 73.0,
-   "proj": [
-    106,
-    113
-   ],
-   "spread_pick": "SA -5.5",
-   "why": "SA lineup +2.7 pts; SA team form +0.2; SA rated higher by past lines +0.6; home court +2.0; ATL on back-to-back; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out; De'Aaron Fox (SA) out; Victor Wembanyama (SA) out",
-   "was": {
-    "winner": "SA",
-    "win": 68.0
-   },
-   "moved": 5.0
-  },
   "401910203": {
    "winner": "DEN",
-   "win": 79.0,
+   "win": 81.0,
    "proj": [
-    111,
+    110,
     121
    ],
-   "spread_pick": "IND +11.5",
+   "spread_pick": "IND +12.5",
    "why": "DEN lineup +3.3 pts; IND team form +0.8; DEN rated higher by past lines +3.4; home court +2.0; IND on back-to-back; Tyrese Haliburton (IND) out; Aaron Nesmith (IND) out; Ben Sheppard (IND) out; Pascal Siakam (IND) out; Trevon Brazile (DEN) out; Rui Hachimura (DEN) out",
    "was": {
     "winner": "DEN",
     "win": 79.0
    },
-   "moved": 0.0
+   "moved": 2.0
   },
   "401910204": {
-   "winner": "MIN",
-   "win": 51.0,
+   "winner": "GS",
+   "win": 50.0,
    "proj": [
     115,
     115
    ],
    "spread_pick": "MIN +1.5",
-   "why": "MIN lineup +0.7 pts; MIN team form +0.9; MIN rated higher by past lines +1.2; home court +2.0; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Jonathan Kuminga (MIN) 50% to play; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Vegas favors GS \u2014 lower confidence",
+   "why": "MIN lineup +0.7 pts; MIN team form +0.9; MIN rated higher by past lines +1.0; home court +2.0; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Jonathan Kuminga (MIN) 50% to play; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out",
    "was": {
     "winner": "MIN",
     "win": 53.0
    },
-   "moved": -2.0
+   "moved": 3.0
   },
   "401910205": {
    "winner": "PHI",
-   "win": 78.0,
+   "win": 79.0,
    "proj": [
-    114,
+    115,
     105
    ],
-   "spread_pick": "LAC +9.5",
-   "why": "PHI lineup +2.0 pts; PHI team form +1.0; PHI rated higher by past lines +6.4; home court +2.0; LAC on back-to-back; LeBron James (PHI) out; Joel Embiid (PHI) 15% to play; Darius Garland (LAC) out; Brandon Ingram (LAC) out; Jordan Miller (LAC) out; Baba Miller (LAC) 50% to play",
+   "spread_pick": "PHI -9.5",
+   "why": "PHI lineup +1.9 pts; PHI team form +1.0; PHI rated higher by past lines +6.7; home court +2.0; LAC on back-to-back; LeBron James (PHI) out; Joel Embiid (PHI) 50% to play; Darius Garland (LAC) out; Brandon Ingram (LAC) out; Baba Miller (LAC) out; Jordan Miller (LAC) out",
    "was": {
     "winner": "PHI",
     "win": 75.0
    },
-   "moved": 3.0
+   "moved": 4.0
   },
   "401910206": {
    "winner": "LAL",
-   "win": 57.0,
+   "win": 52.0,
    "proj": [
-    110,
-    112
+    109,
+    110
    ],
-   "spread_pick": "MEM +2.5",
-   "why": "MEM lineup +1.0 pts; MEM team form +1.0; home court +2.0; MEM on back-to-back; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play; Luka Doncic (LAL) 15% to play; Austin Reaves (LAL) 50% to play",
+   "spread_pick": "LAL +1.5",
+   "why": "MEM lineup +1.2 pts; MEM team form +1.0; home court +2.0; MEM on back-to-back; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play; Luka Doncic (LAL) out; Austin Reaves (LAL) 50% to play; Vegas favors MEM \u2014 lower confidence",
    "was": {
     "winner": "LAL",
     "win": 60.0
    },
-   "moved": -3.0
+   "moved": -8.0
   }
  }
 }
