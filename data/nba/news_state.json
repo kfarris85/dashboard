@@ -88,7 +88,6 @@
   "MEM|Ty Jerome": "Out",
   "MEM|GG Jackson": "Out",
   "MEM|Richie Saunders": "Out",
-  "PHI|Joel Embiid": "Out",
   "PHI|LeBron James": "Out",
   "PHI|Ariel Hukporti": "Out"
  },
@@ -268,5 +267,8 @@
     "MIN Jonathan Kuminga (34 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "PHI Joel Embiid (32 mpg): Out -> off the list"
  ]
 }
