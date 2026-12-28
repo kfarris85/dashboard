@@ -4779,10 +4779,12 @@ function fpArt(x,c){
   if(art) return `<span class="fp-a" style="aspect-ratio:120/${(head+28).toFixed(1)};--fh:${(2800/(head+28)).toFixed(1)}%">${field('')}${art}</span>`;
   return `<span class="fp-a flat">${field(`<span class="fp-in">${st}</span>`)}</span>`;
 }
-/* the lead's background: the leader's color (your team or the home side when nobody leads), darkened until white type reads easily on it */
+/* the lead's background: the leader's color (nobody ahead: your team, else your pick, else the home side). A team's real color before its gray or white, darkened until white type reads easily on it */
 function fpFlood(x,c){
-  const g=x.g, w=hxWin(g), sd=g.state!=='pre'&&w||(isFav(x.lg,g.away)&&!isFav(x.lg,g.home)?'away':'home'), n=parseInt((sd==='home'?c.h:c.a).slice(1),16); let q=[n>>16&255,n>>8&255,n&255]; const t=q.map(v=>Math.round(v*.3+255*.7));
-  const lum=a=>a.map(v=>{ v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0); for(let i=0;i<40&&lum(q)>.075;i++) q=q.map(v=>v*.94);
+  const g=x.g, w=hxWin(g), fa=isFav(x.lg,g.away), fh=isFav(x.lg,g.home), ml=NOODDS?null:nxML(g,x.p), sd=g.state!=='pre'&&w||(fa!==fh?(fa?'away':'home'):ml?ml.sd:'home'), T=g[sd];
+  const rgb=h=>{ const n=parseInt(h,16); return [n>>16&255,n>>8&255,n&255]; }, real=[T.color,T.alt].find(h=>/^[0-9a-f]{6}$/i.test(h||'')&&Math.max(...rgb(h))-Math.min(...rgb(h))>=45);
+  let q=rgb(real||(sd==='home'?c.h:c.a).slice(1)); const t=q.map(v=>Math.round(v*.3+255*.7));
+  const lum=a=>a.map(v=>{ v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0); for(let i=0;i<40&&lum(q)>.075;i++) q=q.map(v=>v*.94); for(let i=0;i<20&&lum(q)<.03;i++) q=q.map(v=>v+(255-v)*.03);   // a navy or black still stands off the page
   return `--fl:rgb(${q.map(Math.round).join(',')});--tint:rgb(${t.join(',')})`;
 }
 function fpLead(P,sport){

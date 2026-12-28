@@ -1,7 +1,7 @@
 # Home: old newspaper type on team colors (Dec 27, 2026)
 
-- The owner asked for color options, then "mix B and D": the pink paper is gone. Home keeps the dashboard's navy, the lead story sits on the leading team's color (`fpFlood`: the leader's color, or a followed team / the home side when nobody leads, darkened until white type reads easily), and the type and columns are an old newspaper's: a blackletter nameplate, Playfair Display headlines, PT Serif text, double rules, column lines on an open Fold.
-- Team logos on Home are ESPN's dark-background versions again. BUILD 2026-12-27-fp3.
+- The owner asked for color options, then "mix B and D": the pink paper is gone. Home keeps the dashboard's navy, the lead story sits on the leading team's color (`fpFlood`: the leader's color, or a followed team, the pick, then the home side when nobody leads; real colors before gray or white; darkened until white type reads easily), and the type and columns are an old newspaper's: a blackletter nameplate, Playfair Display headlines, PT Serif text, double rules, column lines on an open Fold.
+- Team logos on Home are ESPN's dark-background versions again. BUILD 2026-12-27-fp4.
 
 # Home: the front page (Dec 27, 2026)
 
