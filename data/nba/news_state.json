@@ -76,7 +76,6 @@
   "LAL|Cameron Carr": "Out",
   "LAL|Luka Doncic": "Out",
   "LAL|Austin Reaves": "Day-To-Day",
-  "MEM|Scotty Pippen Jr.": "Day-To-Day",
   "MEM|Quinten Post": "Out",
   "MEM|Kris Murray": "Day-To-Day",
   "MEM|Karim Lopez": "Out",
@@ -87,7 +86,6 @@
   "MIN|Terrence Shannon Jr.": "Out",
   "MIN|Bones Hyland": "Out",
   "MIN|Donte DiVincenzo": "Out",
-  "MIN|Jonathan Kuminga": "Day-To-Day",
   "MIN|Jaylen Clark": "Out",
   "MIN|Joan Beringer": "Out",
   "MIN|Anthony Edwards": "Out",
@@ -263,5 +261,8 @@
     "GS Stephen Curry (27 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "MIN Jonathan Kuminga (34 mpg): Day-To-Day -> off the list"
  ]
 }
