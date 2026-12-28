@@ -92,8 +92,8 @@
   "MIN|Jaylen Clark": "Out",
   "MIN|Joan Beringer": "Out",
   "MIN|Anthony Edwards": "Out",
-  "PHI|LeBron James": "Out",
   "PHI|Joel Embiid": "Out",
+  "PHI|LeBron James": "Out",
   "PHI|Ariel Hukporti": "Out"
  },
  "tid": {
@@ -220,7 +220,8 @@
   "WSH|Jamir Watkins": "27",
   "LAC|Baba Miller": "12",
   "LAL|Austin Reaves": "13",
-  "NY|Jalen Brunson": "18"
+  "NY|Jalen Brunson": "18",
+  "UTAH|Josh Okogie": "26"
  },
  "last_trigger": 1798418065,
  "triggers": [
