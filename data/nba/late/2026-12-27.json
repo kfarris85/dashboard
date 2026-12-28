@@ -1,9 +1,9 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27 18:35",
+ "updated": "2026-12-27 19:05",
  "by": "news",
  "notes": [
-  "official report 07:30PM ET"
+  "official report 08:00PM ET"
  ],
  "games": {
   "401910203": {
@@ -22,19 +22,19 @@
    "moved": 2.0
   },
   "401910204": {
-   "winner": "GS",
-   "win": 50.0,
+   "winner": "MIN",
+   "win": 51.0,
    "proj": [
     115,
     115
    ],
    "spread_pick": "MIN +1.5",
-   "why": "MIN lineup +0.7 pts; MIN team form +0.9; MIN rated higher by past lines +1.0; home court +2.0; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Jonathan Kuminga (MIN) 50% to play; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out",
+   "why": "MIN lineup +0.4 pts; MIN team form +0.9; MIN rated higher by past lines +1.5; home court +2.0; Anthony Edwards (MIN) out; Terrence Shannon Jr. (MIN) out; Jimmy Butler III (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Vegas favors GS \u2014 lower confidence",
    "was": {
     "winner": "MIN",
     "win": 53.0
    },
-   "moved": 3.0
+   "moved": -2.0
   },
   "401910205": {
    "winner": "PHI",
@@ -43,7 +43,7 @@
     115,
     105
    ],
-   "spread_pick": "PHI -9.5",
+   "spread_pick": "LAC +10.5",
    "why": "PHI lineup +1.9 pts; PHI team form +1.0; PHI rated higher by past lines +6.7; home court +2.0; LAC on back-to-back; LeBron James (PHI) out; Joel Embiid (PHI) 50% to play; Darius Garland (LAC) out; Brandon Ingram (LAC) out; Baba Miller (LAC) out; Jordan Miller (LAC) out",
    "was": {
     "winner": "PHI",
@@ -55,8 +55,8 @@
    "winner": "LAL",
    "win": 52.0,
    "proj": [
-    109,
-    110
+    110,
+    111
    ],
    "spread_pick": "LAL +1.5",
    "why": "MEM lineup +1.2 pts; MEM team form +1.0; home court +2.0; MEM on back-to-back; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play; Luka Doncic (LAL) out; Austin Reaves (LAL) 50% to play; Vegas favors MEM \u2014 lower confidence",
