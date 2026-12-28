@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:45:12+00:00",
+ "updated": "2026-12-28T23:47:20+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1413,7 +1413,7 @@
     "UK"
    ],
    "standing": [
-    "8TH BIG SOUTH",
+    "9TH BIG SOUTH",
     "9TH SEC"
    ],
    "stats": [
@@ -1455,7 +1455,7 @@
     "MISS"
    ],
    "standing": [
-    "6TH SWAC",
+    "7TH SWAC",
     "4TH SEC"
    ],
    "stats": [
@@ -1500,43 +1500,43 @@
    "stats": [
     [
      "TOTAL YARDS",
-     "222",
-     "161"
+     "389",
+     "277"
     ],
     [
      "TOTAL PLAYS",
-     "30",
-     "21"
+     "67",
+     "45"
     ],
     [
      "YARDS PER PLAY",
-     "7.4",
-     "7.7"
+     "5.8",
+     "6.2"
     ],
     [
      "PASS YARDS",
-     "3",
-     "40"
+     "48",
+     "61"
     ],
     [
      "YARDS PER PASS",
-     "3.0",
-     "5.7"
+     "9.6",
+     "5.1"
     ],
     [
      "RUSHING YARDS",
-     "219",
-     "121"
+     "341",
+     "216"
     ],
     [
      "RUSH AVG",
-     "7.6",
-     "8.6"
+     "5.5",
+     "6.5"
     ],
     [
      "TURNOVERS",
-     "0",
-     "1"
+     "1",
+     "2"
     ]
    ]
   },
@@ -1553,34 +1553,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "28.3",
-     "35.3"
+     "TOTAL YARDS",
+     "140",
+     "67"
+    ],
+    [
+     "TOTAL PLAYS",
+     "30",
+     "14"
+    ],
+    [
+     "YARDS PER PLAY",
+     "4.7",
+     "4.8"
     ],
     [
      "PASS YARDS",
-     "219.2",
-     "318.1"
+     "97",
+     "39"
     ],
     [
-     "RUSH YARDS",
-     "167.8",
-     "113.6"
+     "YARDS PER PASS",
+     "8.8",
+     "6.5"
     ],
     [
-     "OPP PTS/G",
-     "17.0",
-     "22.3"
+     "RUSHING YARDS",
+     "43",
+     "28"
     ],
     [
-     "OPP PASS YARDS",
-     "203.4",
-     "209.4"
+     "RUSH AVG",
+     "2.3",
+     "3.5"
     ],
     [
-     "OPP RUSH YARDS",
-     "114.8",
-     "147.9"
+     "TURNOVERS",
+     "0",
+     "2"
     ]
    ]
   },
@@ -2395,7 +2405,7 @@
     "CIN"
    ],
    "standing": [
-    "5TH SWAC",
+    "6TH SWAC",
     "1ST BIG 12"
    ],
    "stats": [
@@ -3672,12 +3682,12 @@
     ],
     [
      "SPG",
-     "29.0",
+     "28.8",
      "23.0"
     ],
     [
      "SV",
-     "904",
+     "923",
      "964"
     ],
     [

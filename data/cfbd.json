@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:45:02+00:00",
+ "updated": "2026-12-28T23:47:31+00:00",
  "season": 2026,
  "source": "CollegeFootballData.com",
  "teams": {
@@ -287,26 +287,26 @@
    "school": "Army",
    "conf": "American Athletic",
    "off": {
-    "ppa": 0.25,
-    "sr": 47.1,
-    "expl": 1.158,
-    "ppo": 4.21,
-    "start": 70.7,
-    "havoc": 7.6,
-    "rush": 0.297,
-    "pass": 0.101,
+    "ppa": 0.248,
+    "sr": 47.0,
+    "expl": 1.149,
+    "ppo": 4.28,
+    "start": 70.5,
+    "havoc": 7.3,
+    "rush": 0.288,
+    "pass": 0.116,
     "ppaRk": 15
    },
    "def": {
-    "ppa": 0.211,
-    "sr": 47.2,
-    "expl": 1.234,
-    "ppo": 3.76,
-    "start": 73.3,
-    "havoc": 11.0,
-    "rush": 0.153,
-    "pass": 0.385,
-    "ppaRk": 124
+    "ppa": 0.194,
+    "sr": 46.8,
+    "expl": 1.225,
+    "ppo": 3.74,
+    "start": 73,
+    "havoc": 11.4,
+    "rush": 0.171,
+    "pass": 0.319,
+    "ppaRk": 121
    },
    "sp": {
     "rating": -0.3,
@@ -796,7 +796,7 @@
     "havoc": 13.6,
     "rush": 0.042,
     "pass": 0.274,
-    "ppaRk": 84
+    "ppaRk": 83
    },
    "sp": {
     "rating": -10.5,
@@ -1076,7 +1076,7 @@
     "havoc": 14.7,
     "rush": 0.203,
     "pass": 0.278,
-    "ppaRk": 121
+    "ppaRk": 122
    },
    "sp": {
     "rating": 0.9,
@@ -1286,7 +1286,7 @@
     "havoc": 17.7,
     "rush": 0.118,
     "pass": 0.192,
-    "ppaRk": 85
+    "ppaRk": 84
    },
    "sp": {
     "rating": -8.5,
@@ -1426,7 +1426,7 @@
     "havoc": 13.9,
     "rush": 0.13,
     "pass": 0.294,
-    "ppaRk": 123
+    "ppaRk": 124
    },
    "sp": {
     "rating": 3.8,
@@ -3246,7 +3246,7 @@
     "havoc": 15.4,
     "rush": 0.192,
     "pass": 0.202,
-    "ppaRk": 122
+    "ppaRk": 123
    },
    "sp": {
     "rating": -16.9,
@@ -3386,7 +3386,7 @@
     "havoc": 11.4,
     "rush": 0.092,
     "pass": 0.206,
-    "ppaRk": 86
+    "ppaRk": 85
    },
    "sp": {
     "rating": -5.4,
@@ -4016,7 +4016,7 @@
     "havoc": 14.0,
     "rush": 0.102,
     "pass": 0.213,
-    "ppaRk": 87
+    "ppaRk": 86
    },
    "sp": {
     "rating": -9.2,
@@ -4522,26 +4522,26 @@
    "school": "Virginia Tech",
    "conf": "ACC",
    "off": {
-    "ppa": 0.12,
+    "ppa": 0.11,
     "sr": 41.4,
-    "expl": 1.336,
-    "ppo": 4.27,
-    "start": 70.6,
-    "havoc": 15.6,
-    "rush": 0.031,
-    "pass": 0.245,
+    "expl": 1.322,
+    "ppo": 4.22,
+    "start": 70.5,
+    "havoc": 15.7,
+    "rush": 0.061,
+    "pass": 0.203,
     "ppaRk": 75
    },
    "def": {
-    "ppa": 0.119,
-    "sr": 41.7,
-    "expl": 1.24,
-    "ppo": 3.46,
+    "ppa": 0.129,
+    "sr": 42.1,
+    "expl": 1.221,
+    "ppo": 3.59,
     "start": 69.3,
-    "havoc": 19.8,
-    "rush": 0.085,
-    "pass": 0.198,
-    "ppaRk": 83
+    "havoc": 18.5,
+    "rush": 0.104,
+    "pass": 0.202,
+    "ppaRk": 87
    },
    "sp": {
     "rating": -0.4,
