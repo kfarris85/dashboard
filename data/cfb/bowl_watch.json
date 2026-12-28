@@ -1,37 +1,7 @@
 {
- "updated": "2026-12-28T10:33:19-06:00",
+ "updated": "2026-12-28T16:33:15-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874423": {
-   "name": "Freedom Mortgage Military Bowl",
-   "date": "2026-12-28T19:00Z",
-   "away": {
-    "id": "349",
-    "abbr": "ARMY",
-    "name": "Army Black Knights"
-   },
-   "home": {
-    "id": "259",
-    "abbr": "VT",
-    "name": "Virginia Tech Hokies"
-   },
-   "items": [
-    {
-     "team": "VT",
-     "kind": "coach",
-     "h": "Virginia Tech hires Cowboys' Scott Symons as defensive coordinator",
-     "d": "2026-12-11",
-     "link": "https://www.espn.com/college-football/story/_/id/50746060/sources-virginia-tech-hiring-cowboys-scott-symons-dc"
-    },
-    {
-     "team": "VT",
-     "kind": "coach",
-     "h": "Sources: Virginia Tech expected to fire DC Brent Pry again",
-     "d": "2026-12-10",
-     "link": "https://www.espn.com/college-football/story/_/id/50724887/virginia-tech-expected-fire-dc-brent-pry-sources-say"
-    }
-   ]
-  },
   "401915453": {
    "name": "The Onion Holiday Bowl",
    "date": "2026-12-28T22:00Z",
@@ -198,13 +168,6 @@
     },
     {
      "team": "MIA",
-     "kind": "coach",
-     "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
-     "d": "2026-12-10",
-     "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
-    },
-    {
-     "team": "MIA",
      "kind": "portal",
      "h": "Sources: Miami OL Jackson Cantwell plans to enter transfer portal",
      "d": "2026-12-12",
@@ -266,6 +229,13 @@
     {
      "team": "MISS",
      "kind": "coach",
+     "h": "Ole Miss hires Texas Tech OC Mack Leftwich for same role",
+     "d": "2026-12-28",
+     "link": "https://www.espn.com/college-football/story/_/id/50900883/sources-ole-miss-set-hire-texas-tech-mack-leftwich-oc"
+    },
+    {
+     "team": "MISS",
+     "kind": "coach",
      "h": "Sources: Ex-Giants coach Joe Judge leaves Ole Miss, rejoins Kiffin as LSU's OC",
      "d": "2026-12-17",
      "link": "https://www.espn.com/college-football/story/_/id/50798513/sources-ex-giants-hc-joe-judge-rejoins-lane-kiffin-lsu"
@@ -283,6 +253,13 @@
      "h": "USC OC Luke Huard headed to Purdue as co-OC, QB coach",
      "d": "2026-12-14",
      "link": "https://www.espn.com/college-football/story/_/id/50782304/sources-usc-oc-huard-headed-purdue-co-oc-qb-coach"
+    },
+    {
+     "team": "USC",
+     "kind": "portal",
+     "h": "Sources: USC freshman DE Wafle not with team at Las Vegas Bowl",
+     "d": "2026-12-28",
+     "link": "https://www.espn.com/college-football/story/_/id/50902046/sources-usc-freshman-de-wafle-not-team-las-vegas-bowl"
     }
    ]
   },
@@ -382,6 +359,13 @@
     "name": "Wake Forest Demon Deacons"
    },
    "items": [
+    {
+     "team": "WAKE",
+     "kind": "coach",
+     "h": "Wake Forest hires Florida QB coach Joe Craddock as offensive coordinator",
+     "d": "2026-12-28",
+     "link": "https://www.espn.com/college-football/story/_/id/50901688/wake-forest-hires-florida-qb-coach-joe-craddock-oc"
+    },
     {
      "team": "WAKE",
      "kind": "coach",
