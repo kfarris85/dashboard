@@ -473,7 +473,6 @@ const AR_TURF2=(()=>{ const X=a=>(10+a)*10; let s='<svg class="ar-turf" viewBox=
   for(let a=10;a<100;a+=10) s+=`<line x1="${X(a)}" y1="0" x2="${X(a)}" y2="460" class="ln${a===50?' mid':''}"/>`;
   s+=`<line x1="${X(0)}" y1="10" x2="${X(100)}" y2="10" class="sd"/><line x1="${X(0)}" y1="450" x2="${X(100)}" y2="450" class="sd"/></svg>`;
   return s; })();
-const AR_POST='<svg viewBox="0 0 30 90" aria-hidden="true"><path d="M15 90 V48 M3 48 H27 M3 48 V2 M27 48 V2" fill="none" stroke="#E7C11B" stroke-width="4" stroke-linecap="round"/><rect x="12" y="62" width="6" height="28" fill="#9CA3AF"/></svg>';
 function arFieldCard(x,sm){
   const g=x.g, A=g.away, H=g.home, aid=String(A.id), si=g.state==='in'?(g.situation||{}):{};
   const abs=(ytez,tid)=>String(tid)===aid?100-ytez:ytez, dirOf=tid=>String(tid)===aid?1:-1;
@@ -520,7 +519,7 @@ function arFieldCard(x,sm){
   return `<section class="nx-card ar-fc${arNight(g)?' night':''}">
     <div class="ar-ct2">${pT?arLogo(pT,'ar-xs'):''}<h3>${esc(title)}</h3>${pT?`<span>${esc(pT.short||pT.abbr||'')}</span>`:''}</div>
     ${AR_BD?`<div class="ar-bw fb">${arBoard(x,sm,msg?msg+(rz?' · Red zone':''):'')}<u></u><u></u>`:`<div class="ar-clk"><span>${esc(clkTop)}</span><b class="mono">${esc(clkBig)}</b></div>`}
-    <div class="ar-3d" role="img" aria-label="${esc(aria)}"><i class="ar-post l">${AR_POST}</i><i class="ar-post r">${AR_POST}</i>
+    <div class="ar-3d" role="img" aria-label="${esc(aria)}">
       <div class="ar-plane">${AR_TURF2}${ez(A,'l')}${ez(H,'r')}${rz?`<i class="ar-rz" style="left:${dirOf(poss)>0?arX(80):arX(0)};width:${(20/1.2).toFixed(3)}%"></i>`:''}${bars}${ball!=null?`<i class="ar-los" style="left:${arX(ball)}"></i>`:''}${fd!=null?`<i class="ar-fd" style="left:${arX(fd)}"></i>`:''}${arc}${ball!=null?`<i class="ar-ball" style="left:${arX(ball)};--from:${S.ar.ballAt[arKey(x)]!=null?arX(S.ar.ballAt[arKey(x)]):arX(ball)}"></i>`:''}</div>
       ${msg&&!AR_BD?`<span class="ar-msg">${esc(msg)}${rz?' · Red zone':''}</span>`:''}</div>
     ${yr}${AR_BD?'</div>':''}

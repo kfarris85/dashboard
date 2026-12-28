@@ -1,7 +1,7 @@
 # Arena: the scoreboard is on the field (Dec 27, 2026)
 
 - The owner picked "stadium boards" and kept the logos. `arBoard()` replaces the header above the page and stands on the surface: on legs behind the football field, on the court's and pitch's apron, in the rink's boards, on the outfield wall. Logos, faded crests, records, timeouts and the line score are all on it, plus one strip: down and distance, scoring runs, goal scorers, the count, or the TV channel. The filter buttons sit under the surface.
-- Side colors use a team's real color before black, white or silver (`arBdCol`). Goal posts stand at the far edge, clear of the end-zone names. `?oldboard` brings the old header back. BUILD 2026-12-27-sb2.
+- Side colors use a team's real color before black, white or silver (`arBdCol`). No goal posts (the owner took them off). `?oldboard` brings the old header back. BUILD 2026-12-27-sb3.
 
 # Menu rail on desktop, new phone menu order, status page fixes (Dec 27, 2026)
 
