@@ -75,8 +75,9 @@
   "LAC|Darius Garland": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
-  "LAL|Cameron Carr": "Day-To-Day",
-  "LAL|Luka Doncic": "Day-To-Day",
+  "LAL|Cameron Carr": "Out",
+  "LAL|Luka Doncic": "Out",
+  "LAL|Austin Reaves": "Day-To-Day",
   "MEM|Scotty Pippen Jr.": "Day-To-Day",
   "MEM|Quinten Post": "Out",
   "MEM|Kris Murray": "Day-To-Day",
@@ -218,7 +219,8 @@
   "WSH|Kyshawn George": "27",
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
-  "LAC|Baba Miller": "12"
+  "LAC|Baba Miller": "12",
+  "LAL|Austin Reaves": "13"
  },
  "last_trigger": 1798416257,
  "triggers": [
@@ -247,5 +249,9 @@
     "DEN Rui Hachimura (28 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "LAL Austin Reaves (36 mpg): not listed -> Day-To-Day",
+  "LAL Luka Doncic (35 mpg): Day-To-Day -> Out"
  ]
 }
