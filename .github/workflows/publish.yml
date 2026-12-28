@@ -8,7 +8,7 @@ env:
 
 on:
   schedule:
-    # Every 30 min, 9:07 AM - 9:37 PM Central (UTC cron; an hour earlier during daylight saving).
+    # Every 30 min, 8:07 AM - 9:37 PM Central (9:07 AM - 10:37 PM during daylight saving).
     # Dec 4 2026 health check: GitHub was skipping or delaying the old 6 slots by up to 4 hours,
     # so new picks sat unpublished. Runs with nothing new end at "no change" and commit nothing.
     - cron: '7,37 14-23 * * *'
