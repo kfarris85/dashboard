@@ -3702,7 +3702,7 @@ function homeEvery(lg){ const ev=S.home.ev[lg]; if(!ev) return 15000; if(ev.some
 function homeAge(){ const L=HOME_LG.filter(l=>S.home.at[l]), hot=L.filter(l=>S.home.ev[l].some(g=>g.state==='in')), a=(hot.length?hot:L).map(l=>S.home.at[l]); if(a.length) S.home.t=Math.min(...a); }   // "Updated" = the oldest live sport on screen
 let homeDrawT=null, homePress=0;   // a redraw between finger down and finger up would swallow the tap
 addEventListener('pointerdown',()=>{ homePress=Date.now(); },true); ['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{ setTimeout(()=>{ homePress=0; },60); },true));
-function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); else if(S.league==='arena') renderTicker(); },120); }
+function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); spFill(); if(S.league==='home'||S.league==='arena') S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); else if(S.league==='arena') renderTicker(); },120); }
 async function homeLg(lg){
   if(S.home.fl[lg]) return; S.home.fl[lg]=true; S.home.tr[lg]=Date.now();
   try{ const L=LEAGUES[lg], q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
@@ -5352,17 +5352,24 @@ function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge, ab=t=>esc(t.a
   return `<article class="game nx-row wc s-${g.state}${x.q?' nr-open':''}" data-id="${g.id}" style="${wrColors(lg,g,E)}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${x.st}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m">${row(g.away,E.A,x.va,x.la)}${row(g.home,E.H,x.vh,x.lh)}</span><span class="wc-b" aria-hidden="true">${bars}</span><span class="wc-f">${say}${stakesHTML(g)}${wxRow(g)}</span></button><div class="wc-p">${x.pick}<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${ab(g.away)} at ${ab(g.home)}"><span>Full&nbsp;</span>Matchup ›</a></div>${x.quick}</article>`; }
 card=function(g){ return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: one tap on a row opens the card
 
+/* Dec 28 2026 (the owner: "it used to show how many games for the day and how many live"): the counts came from Home's scores, so the sheet had
+   none until Home had been opened, and old ones after that. The sheet now loads the scores itself and keeps them current while it's open. */
+function spCount(l){ const ev=S.home.ev[l]; if(!ev) return S.home.tr[l]&&!S.home.fl[l]?'Scores not loading':'Checking…';
+  const t=ymd(new Date()), z=ev.filter(g=>g.state==='in'||ymd(g.date)===t), lv=z.filter(g=>g.state==='in').length; if(!z.length) return 'No games today';
+  return `${lv?`<em class="nx-live">${lv} live</em> `:''}${z.length} today${z.every(g=>g.state==='post')?', all final':''}`; }
+const spOpen=()=>{ const s=$('nxsheet'); return s&&!s.hidden&&s.classList.contains('on'); };
+function spFill(){ if(!$('nxsheet')||$('nxsheet').hidden) return; document.querySelectorAll('#nxsheet [data-spn]').forEach(e=>{ const h=spCount(e.dataset.spn); if(e.__h!==h){ e.innerHTML=h; e.__h=h; } }); }
+function spTick(){ const now=Date.now(); for(const l of NX_LG) if(HOME_LG.includes(l)&&inSeason(l)&&now-(S.home.tr[l]||0)>=Math.min(60000,homeEvery(l))) homeLg(l).then(spFill); }
+setInterval(()=>{ if(spOpen()&&!document.hidden) spTick(); },3000);
 /* Dec 13 2026: the sport button in the phone tab bar opens a sport picker (the league tabs across the top are gone) */
 function nxSportSheet(open){
   let sh=$('nxsheet');
   if(!open){ if(sh){ sh.classList.remove('on'); setTimeout(()=>{ if(sh&&!sh.classList.contains('on')) sh.hidden=true; },200); } return; }
   if(!sh){ sh=document.createElement('div'); sh.id='nxsheet'; sh.className='nx-sheet'; document.body.appendChild(sh); }
-  const td=S.home&&S.home.t?nxTodayGames():null;
-  const row=(l,tag,name,sub,lv)=>`<button type="button" class="nx-sp${S.league===l?' on':''}" data-l="${l}"><span class="nx-tag">${tag}</span><span class="m"><b>${esc(name)}</b><span>${lv?`<em class="nx-live">${lv} live</em> · `:''}${esc(sub)}</span></span></button>`;
-  const lgs=NX_LG.map(l=>{ const on=inSeason(l), z=td?td.filter(x=>x.lg===l):[], lv=z.filter(x=>x.g.state==='in').length, left=z.filter(x=>x.g.state!=='post').length;
-    return row(l,esc(HLG[l]||l.toUpperCase()),LEAGUES[l].label,!on?'Off-season':!td?'':z.length?`${left} of ${z.length} today`:'No games today',lv); }).join('');
+  const row=(l,tag,name,sub)=>`<button type="button" class="nx-sp${S.league===l?' on':''}" data-l="${l}"><span class="nx-tag">${tag}</span><span class="m"><b>${esc(name)}</b><span${sub==null?` data-spn="${l}"`:''}>${sub==null?spCount(l):esc(sub)}</span></span></button>`;
+  const lgs=NX_LG.map(l=>row(l,esc(HLG[l]||l.toUpperCase()),LEAGUES[l].label,inSeason(l)?null:'Off-season')).join('');
   sh.innerHTML=`<div class="nx-sh-bg" data-nxclose="1"></div><div class="nx-sh-pan" role="dialog" aria-modal="true" aria-label="Pick a sport"><div class="nx-sh-hd"><span class="grab" aria-hidden="true"></span><h2>Sports</h2><button type="button" class="nx-sh-x" data-nxclose="1" aria-label="Close">✕</button></div><div class="nx-sh-gr">${lgs}${row('ufc','UFC','UFC','Fight cards')}${row('pga','PGA','PGA Tour','Leaderboard')}</div></div>`;
-  sh.hidden=false; requestAnimationFrame(()=>sh.classList.add('on'));
+  sh.hidden=false; requestAnimationFrame(()=>sh.classList.add('on')); spTick();
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-nxsport]')){ nxSportSheet(true); return; }

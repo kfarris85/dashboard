@@ -227,6 +227,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(6000)
     back = pg.evaluate("()=>{ const n=s=>document.querySelectorAll(s).length, d=document.querySelector('.bp-d'); return {box:n('.bp-b'),lines:n('.bp-b>span'),wire:n('.bp-w li'),desk:d?d.innerText.replace(/\\s+/g,' ').slice(0,420):'',bad:/NaN|undefined|\\[object/.test((document.querySelector('.bp')||{}).innerText||'')}; }")
     check(not errs and not back["bad"] and "This season" in back["desk"], f"Home back page: {back}" + (f": {errs[0]}" if errs else ""))
+    # Dec 28 2026: the Sports sheet fills in its own counts
+    sp = pg.evaluate("""async()=>{ document.querySelector('#nxbb [data-nxsport]').click(); const g=()=>[...document.querySelectorAll('#nxsheet [data-spn]')].map(e=>e.dataset.spn+': '+e.textContent); for(let i=0;i<60&&(!g().length||g().some(t=>/Checking/.test(t)));i++) await new Promise(r=>setTimeout(r,250)); const o=g(); document.querySelector('#nxsheet .nx-sh-x').click(); return o; }""")
+    check(not errs and len(sp) >= 3 and all("today" in t for t in sp), f"Sports sheet counts: {sp}" + (f": {errs[0]}" if errs else ""))
     # Dec 28 2026: a team's page shows its whole schedule (baseball: last 20), and Back returns to where it was opened
     for t, _ in (("nfl|12|KC|Chiefs", 10), ("nba|10|HOU|Rockets", 10), ("mlb|18|HOU|Astros", 20), ("cfb|167|UNM|New Mexico", 10), ("nhl|9|DAL|Stars", 10), ("epl|359|ARS|Arsenal", 10)):
         tm = pg.evaluate("""async t=>{ const q=s=>document.querySelector(s), w=x=>new Promise(r=>setTimeout(r,x)), b=document.createElement('button'); b.dataset.team=t; document.body.append(b); b.click(); b.remove();

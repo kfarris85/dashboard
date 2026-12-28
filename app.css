@@ -1363,8 +1363,8 @@ html.nx .nxlg{display:none!important}
 .nx-sp{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
 .nx-sp.on{border-color:var(--accent);background:var(--accent-soft)}
 .nx-sp .m{display:flex;flex-direction:column;gap:3px;min-width:0}
-.nx-sp b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nx-sp .m>span{font-size:11.5px;color:var(--muted)}
+.nx-sp b{font-size:14px;line-height:1.2}
+.nx-sp .m>span{font-size:12.5px;color:var(--muted)}.nx-sp .nx-live{font-size:12.5px;margin-right:5px}
 .nx-sp em{font-style:normal}
 @media(min-width:700px){.nx-sh-pan{left:50%;right:auto;width:520px;margin-left:-260px}}
 
