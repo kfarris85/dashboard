@@ -529,7 +529,7 @@ function render(){
   nxChrome();
   setCurLbl();
   const isH=S.league==='home'||S.league==='ufc'||S.league==='pga'||S.league==='hist'||S.league==='stars'||S.league==='mv'||S.league==='lines'||S.league==='odds'||S.league==='ranks'||S.league==='bracket'||S.league==='team'||S.league==='status'||S.league==='arena'||S.league==='props'||S.league==='war';
-  document.documentElement.classList.toggle('fp',S.league==='home');   // Dec 27 2026: Home is printed on pink paper, every other page stays dark
+  document.documentElement.classList.toggle('fp',S.league==='home');   // Dec 27 2026: Home is set like an old newspaper on the dashboard's navy
   ['row2','navbox','summary','note','err','games','alerts'].forEach(id=>{$(id).hidden=isH}); $('hist').hidden=!isH; renderTicker(); syncBarH(); // header height changes between Home and a sport
   wkBar();
   if(isH){ if(S.league==='home') renderHome(); else if(S.league==='ufc') renderUFC(); else if(S.league==='pga') renderPGA(); else if(S.league==='stars') renderStars(); else if(S.league==='mv') renderMV(); else if(S.league==='lines') renderLines(); else if(S.league==='team') renderTeam(); else if(S.league==='status') renderStatus(); else if(S.league==='odds') renderOdds(); else if(S.league==='ranks') renderRanks(); else if(S.league==='bracket') renderBracket(); else if(S.league==='arena') renderArena(); else if(S.league==='props') renderProps(); else if(S.league==='war') renderWar(); else renderHistory(); return; }
@@ -4682,7 +4682,8 @@ function hhWp(x){
 const hhCol=g=>{ const lum=c=>{ const n=parseInt(c,16); return (.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255; }, pick=t=>{ for(const c of [t.color,t.alt]) if(c&&/^[0-9a-f]{6}$/i.test(c)&&lum(c)>.1&&lum(c)<.85) return '#'+c; return null; };
   let a=pick(g.away)||'#2F6FE0', h=pick(g.home)||'#EA7317'; const q=c=>parseInt(c.slice(1),16), d=(x,y)=>{ x=q(x); y=q(y); return Math.abs((x>>16)-(y>>16))+Math.abs((x>>8&255)-(y>>8&255))+Math.abs((x&255)-(y&255)); };
   if(d(a,h)<120) h=g.home.alt&&/^[0-9a-f]{6}$/i.test(g.home.alt)&&lum(g.home.alt)>.1&&d(a,'#'+g.home.alt)>=120?'#'+g.home.alt:d(a,'#EA7317')<120?'#2F6FE0':'#EA7317'; return {a,h}; };
-/* Dec 27 2026 (the owner: "I like 6"): Home is a sports page on pink paper. The lead game's headline and its biggest play drawn on the
+/* Dec 27 2026 (the owner: "I like 6"): Home is a sports page: old newspaper type and columns on the
+   dashboard's navy, the lead story on the leading team's color (mockups B and D mixed). The lead game's headline and its biggest play drawn on the
    field, three more stories, the rest of the games as rows, a Next up box. Tabs: Live, Today, then each sport with games.
    Headlines are picked by rules from the score, the clock, the scoring order and ESPN's win chance, never made up. */
 S.bd=S.bd||{tab:'live'};
@@ -4778,6 +4779,12 @@ function fpArt(x,c){
   if(art) return `<span class="fp-a" style="aspect-ratio:120/${(head+28).toFixed(1)};--fh:${(2800/(head+28)).toFixed(1)}%">${field('')}${art}</span>`;
   return `<span class="fp-a flat">${field(`<span class="fp-in">${st}</span>`)}</span>`;
 }
+/* the lead's background: the leader's color (your team or the home side when nobody leads), darkened until white type reads easily on it */
+function fpFlood(x,c){
+  const g=x.g, w=hxWin(g), sd=g.state!=='pre'&&w||(isFav(x.lg,g.away)&&!isFav(x.lg,g.home)?'away':'home'), n=parseInt((sd==='home'?c.h:c.a).slice(1),16); let q=[n>>16&255,n>>8&255,n&255]; const t=q.map(v=>Math.round(v*.3+255*.7));
+  const lum=a=>a.map(v=>{ v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0); for(let i=0;i<40&&lum(q)>.075;i++) q=q.map(v=>v*.94);
+  return `--fl:rgb(${q.map(Math.round).join(',')});--tint:rgb(${t.join(',')})`;
+}
 function fpLead(P,sport){
   const {x,why}=P, {lg,g,p}=x, c=hhCol(g), pre=g.state==='pre', live=g.state==='in', v=pre?[]:hhWp(x), n=v.length, sw=fpSwing(x), hl=fpHead(x), len=hl.length, word=Math.max(...hl.split(' ').map(s=>s.length));
   const go=pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`, hp=n>1?Math.max(1,Math.min(99,Math.round(v[n-1]))):null, now=fpNow(x), last=fpLast(x), w=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
@@ -4785,7 +4792,7 @@ function fpLead(P,sport){
   const wh=sw?fpNm(sw.m.ab===g.home.abbr?g.home:g.away):'', big=sw?`${live&&sw.new?'The big play just now':'Key play'}: <b>${esc(sw.m.txt)}</b>. It lifted ${FP_ONE[lg]||AR_KIND[lg]==='sc'?'':'the '}${esc(wh)}${/s$/.test(wh)?'’':'’s'} chances by ${sw.m.d} points.`:'';
   const txt=pre?[line?`Line: <b>${esc(line)}</b>.`:'',g.tv?`On ${esc(g.tv)}.`:'',w?`${esc(w.lab)}.`:''].filter(Boolean).join(' '):[big,now?`<b>${esc(now)}.</b>`:!sw&&last?esc(last):''].filter(Boolean).join(' ');
   const drv=live&&AR_KIND[lg]==='fb'&&hhBall(x)!=null&&sw&&sw.p?`<span class="fp-d" style="--tca:${c.a};--tch:${c.h}"><span class="of-f fb">${ofSurf(x,c)}</span></span>`:'';
-  return `<article class="fp-l"><button class="fp-hb" type="button" ${go}><span class="fp-k"><b>${why}</b><span>${sport?'':esc(HLG[lg]||'')+' · '}${live?`<em>${esc(st)}</em>`:esc(st)}</span></span><span class="fp-h1" role="heading" aria-level="2" style="font-size:min(112px,${Math.min(17.2,178/(len*.45),186/(word*.5)).toFixed(1)}cqw)">${esc(hl)}</span>${fpArt(x,c)}</button>
+  return `<article class="fp-l" style="${fpFlood(x,c)}"><button class="fp-hb" type="button" ${go}><span class="fp-k"><b>${why}</b><span>${sport?'':esc(HLG[lg]||'')+' · '}${live?`<em>${esc(st)}</em>`:esc(st)}</span></span><span class="fp-h1" role="heading" aria-level="2" style="font-size:min(100px,${Math.min(13.4,165/(len*.5),94/(word*.56)).toFixed(1)}cqw)">${esc(hl)}</span>${fpArt(x,c)}</button>
     <div class="fp-t${n>1||drv?'':' one'}"><div><h3>${esc(pre?`${fpNm(g.away)} at ${fpNm(g.home)}`:fpLine(g))}</h3>${txt?`<p>${txt}</p>`:''}<p>${fpMine(x)}</p></div>${n>1||drv?`<div>${n>1?`${fpWave(x,v)}<span class="fp-p"><span>${esc(fpNm(g.away))} ${100-hp}%</span><span>${esc(fpNm(g.home))} ${hp}%</span></span>`:''}${drv}</div>`:''}</div></article>`;
 }
 const fpSq=(t,col)=>`<i style="background:${col}"></i>${t.rank&&t.rank<=25?`<small>${t.rank}</small>`:''}${esc(t.abbr||'')} ${esc(t.score||'0')}`;
@@ -4811,8 +4818,8 @@ function fpHTML(B){
   S.hh.shown=[...B.sec,...B.live.slice(0,9)].map(hhKey); const d=new Date();
   const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span></button>`).join('')}</div>`;
   const rows=(t,a)=>a.length?`<section class="fp-b" aria-label="${t}"><h2>${t}</h2><div class="fp-g">${a.map(x=>fpRow(x,B.sport)).join('')}</div></section>`:'';
-  return `<section class="fp-top" aria-label="Front page"><div class="fp-mh"><b>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</b><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${chips}</section>
-  <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
+  return `<section class="fp-top" aria-label="Front page"><div class="fp-np">The Game Center</div><div class="fp-mh"><span>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</span><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${chips}</section>
+  <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3" style="--n:${Math.min(3,B.sec.length+(B.next?1:0))}">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
   ${rows('Also playing',B.live)}${rows('Up next',B.pre)}${rows('Finals',B.post)}${B.sport?`<button class="nx-btn fp-full" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button>`:''}`;
 }
 /* ESPN's game summary carries the wave, the plays and the shots: the lead story every 15 s while live, each other live game about every 90 s (2 minutes when
@@ -5007,7 +5014,7 @@ function nxHomeTop(){
   let h=B?fpHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
   let cols=hmTeams()+hmRoot()+hmBracket()+hmNight();
   h+=`<div class="nx-cols">${cols}</div>`;
-  return h.replace(/\/500-dark\//g,'/500/')+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
+  return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }
 function renderHome(){
   const el=$('hist'); if(!el) return;
