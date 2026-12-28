@@ -1,9 +1,9 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27 17:47",
- "by": "clock",
+ "updated": "2026-12-27 18:04",
+ "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:00PM ET"
  ],
  "games": {
   "401910201": {
@@ -25,8 +25,8 @@
    "winner": "SA",
    "win": 73.0,
    "proj": [
-    105,
-    112
+    106,
+    113
    ],
    "spread_pick": "SA -5.5",
    "why": "SA lineup +2.7 pts; SA team form +0.2; SA rated higher by past lines +0.6; home court +2.0; ATL on back-to-back; Jalen Johnson (ATL) out; CJ McCollum (ATL) out; Aaron Wiggins (ATL) out; De'Aaron Fox (SA) out; Victor Wembanyama (SA) out",
@@ -38,18 +38,18 @@
   },
   "401910203": {
    "winner": "DEN",
-   "win": 81.0,
+   "win": 79.0,
    "proj": [
-    110,
+    111,
     121
    ],
-   "spread_pick": "IND +12.5",
-   "why": "DEN lineup +3.6 pts; IND team form +0.8; DEN rated higher by past lines +3.1; home court +2.0; IND on back-to-back; Tyrese Haliburton (IND) out; Aaron Nesmith (IND) out; Ben Sheppard (IND) out; Pascal Siakam (IND) out; Trevon Brazile (DEN) out; Rui Hachimura (DEN) 15% to play",
+   "spread_pick": "IND +11.5",
+   "why": "DEN lineup +3.3 pts; IND team form +0.8; DEN rated higher by past lines +3.4; home court +2.0; IND on back-to-back; Tyrese Haliburton (IND) out; Aaron Nesmith (IND) out; Ben Sheppard (IND) out; Pascal Siakam (IND) out; Trevon Brazile (DEN) out; Rui Hachimura (DEN) out",
    "was": {
     "winner": "DEN",
     "win": 79.0
    },
-   "moved": 2.0
+   "moved": 0.0
   },
   "401910204": {
    "winner": "MIN",
@@ -83,18 +83,18 @@
   },
   "401910206": {
    "winner": "LAL",
-   "win": 60.0,
+   "win": 57.0,
    "proj": [
     110,
-    113
+    112
    ],
-   "spread_pick": "LAL -2.5",
-   "why": "MEM lineup +0.7 pts; MEM team form +1.0; LAL rated higher by past lines +0.7; home court +2.0; MEM on back-to-back; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play; Luka Doncic (LAL) 15% to play",
+   "spread_pick": "MEM +2.5",
+   "why": "MEM lineup +1.0 pts; MEM team form +1.0; home court +2.0; MEM on back-to-back; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play; Luka Doncic (LAL) 15% to play; Austin Reaves (LAL) 50% to play",
    "was": {
     "winner": "LAL",
     "win": 60.0
    },
-   "moved": 0.0
+   "moved": -3.0
   }
  }
 }
