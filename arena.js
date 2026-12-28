@@ -447,6 +447,24 @@ function arHeader(x,sm){
   const tc={a:ledCol(A),h:ledCol(H)}, wm=t=>t.logo?`<i class="ar-wm" style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:'';
   return `<section class="ar-hd tc" data-gk="${esc(arKey(x))}" style="--tca:${tc.a};--tch:${tc.h}"><span class="ar-wmw a">${wm(A)}</span><span class="ar-wmw h">${wm(H)}</span>${side(A,'a',to(T&&T.a))}<div class="ar-hc"><b class="${g.state==='in'?'lv':''}">${esc(arStatusTxt(g))}</b>${arLS(g,x.lg)}${g.tv?`<span class="ar-tv">${esc(g.tv)}</span>`:''}</div>${side(H,'h',to(T&&T.h))}${gl}</section>`;
 }
+/* Dec 27 2026: PREVIEW, only with ?board in the address (the owner is choosing): the scoreboard stands on the field, court, rink, pitch or wall */
+const AR_BD=/[?&]board\b/.test(location.search);
+function arBdStrip(x,sm,msg){
+  const g=x.g, k=AR_KIND[x.lg];
+  if(k==='fb') return esc(msg||g.tv||'');
+  if(k==='bs') return arStatus(x,sm)||esc(g.tv||'');
+  if(k==='bb'&&sm&&sm.k==='bb'&&g.state==='in'){ const sc=sm.plays.filter(p=>p.made&&p.val>0); if(sc.length){ const lt=sc[sc.length-1].team; let n=0; for(let i=sc.length-1;i>=0&&sc[i].team===lt;i--) n+=sc[i].val; if(n>=6) return esc(`${lt===String(g.away.id)?g.away.abbr:g.home.abbr} on a ${n}-0 run`); } }
+  if(k==='sc'&&sm&&sm.k==='sc'){ const L=sm.ev.slice().sort((a,b)=>a.seq-b.seq).filter(e=>/goal/i.test(e.ty)&&!/cancel|disallow/i.test(e.ty)).map(e=>{ const m=/own goal/i.test(e.ty)?/own goal by ([^,]+)/i.exec(e.txt):/\.\s+([^.(]+?)\s+\(/.exec(e.txt); return m?m[1].trim().split(' ').slice(-1)[0]+' '+String(e.min||'').replace(/'$/,'')+'’':''; }).filter(Boolean); if(L.length) return esc(L.join(', ')); }
+  return esc(g.tv||'');
+}
+function arBoard(x,sm,msg){
+  const g=x.g, A=g.away, H=g.home, k=AR_KIND[x.lg], si=g.state==='in'?(g.situation||{}):{}, fin=g.state==='post', T=arTos(x,sm), tc={a:ledCol(A),h:ledCol(H)};
+  const lose=t=>fin&&g.away.score!==g.home.score&&(+t.score<+(t===A?H:A).score);
+  const to=n=>T&&n!=null?`<span class="ar-tos" aria-label="${n} timeout${n===1?'':'s'} left">${[0,1,2].slice(0,T.of).map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`:'';
+  const side=(t,c,n)=>`<div class="bd-s ${c}">${t.logo?`<i class="bd-wm" style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:''}<div class="bd-t">${arLogo(t,'bd-lg')}<span><b><span class="l">${esc(t.short||t.name||t.abbr||'')}</span><span class="m">${esc(t.abbr||t.short||'')}</span></b><em>${esc(t.record||'')}${t.rank&&t.rank<=25?` · #${t.rank}`:''}</em></span></div><div class="bd-n${lose(t)?' lo':''}"><b>${g.state==='pre'?'':esc(t.score)}</b><span>${k==='fb'&&g.state==='in'&&si.possession&&String(si.possession)===String(t.id)?'<i class="ar-pos" title="Has the ball"></i>':''}${to(n)}</span></div></div>`;
+  const ls=arLS(g,x.lg), wide=k==='bs'||Math.max((A.ls||[]).length,(H.ls||[]).length)>4, st=arBdStrip(x,sm,msg);
+  return `<div class="ar-bd" style="--tca:${tc.a};--tch:${tc.h}">${side(A,'a',T&&T.a)}<div class="bd-c"><b class="${g.state==='in'?'lv':''}">${esc(arStatusTxt(g))}</b>${wide?'':ls}</div>${side(H,'h',T&&T.h)}${wide&&ls?`<div class="bd-w">${ls}</div>`:''}${st?`<div class="bd-p">${st}</div>`:''}</div>`;
+}
 /* ---------- football field card ---------- */
 const AR_TURF2=(()=>{ const X=a=>(10+a)*10; let s='<svg class="ar-turf" viewBox="0 0 1200 460" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="460" class="t0"/>';
   for(let i=0;i<10;i++) if(i%2===0) s+=`<rect x="${X(i*10)}" y="0" width="100" height="460" class="t1"/>`;
@@ -499,11 +517,11 @@ function arFieldCard(x,sm){
   if(ball!=null) S.ar.ballAt[arKey(x)]=ball;
   return `<section class="nx-card ar-fc${arNight(g)?' night':''}">
     <div class="ar-ct2">${pT?arLogo(pT,'ar-xs'):''}<h3>${esc(title)}</h3>${pT?`<span>${esc(pT.short||pT.abbr||'')}</span>`:''}</div>
-    <div class="ar-clk"><span>${esc(clkTop)}</span><b class="mono">${esc(clkBig)}</b></div>
+    ${AR_BD?`<div class="ar-bw fb">${arBoard(x,sm,msg?msg+(rz?' · Red zone':''):'')}<u></u><u></u>`:`<div class="ar-clk"><span>${esc(clkTop)}</span><b class="mono">${esc(clkBig)}</b></div>`}
     <div class="ar-3d" role="img" aria-label="${esc(aria)}"><i class="ar-post l">${AR_POST}</i><i class="ar-post r">${AR_POST}</i>
       <div class="ar-plane">${AR_TURF2}${ez(A,'l')}${ez(H,'r')}${rz?`<i class="ar-rz" style="left:${dirOf(poss)>0?arX(80):arX(0)};width:${(20/1.2).toFixed(3)}%"></i>`:''}${bars}${ball!=null?`<i class="ar-los" style="left:${arX(ball)}"></i>`:''}${fd!=null?`<i class="ar-fd" style="left:${arX(fd)}"></i>`:''}${arc}${ball!=null?`<i class="ar-ball" style="left:${arX(ball)};--from:${S.ar.ballAt[arKey(x)]!=null?arX(S.ar.ballAt[arKey(x)]):arX(ball)}"></i>`:''}</div>
-      ${msg?`<span class="ar-msg">${esc(msg)}${rz?' · Red zone':''}</span>`:''}</div>
-    ${yr}
+      ${msg&&!AR_BD?`<span class="ar-msg">${esc(msg)}${rz?' · Red zone':''}</span>`:''}</div>
+    ${yr}${AR_BD?'</div>':''}
     <div class="ar-leg"><span><i style="background:#2563EB"></i>Scrimmage</span><span><i style="background:#FACC15"></i>Line to gain</span><span><i style="background:#0EA5E9"></i>Pass</span><span><i style="background:#F59E0B"></i>Run</span><span><i style="background:#EF4444"></i>Sack</span><span><i style="background:#A855F7"></i>Turnover</span></div>
     ${last}
   </section>`;
@@ -831,11 +849,13 @@ function renderArena(){
   let surf;
   if(k==='fb') surf=arFieldCard(x,sm);
   else { const dd=k==='bs'?arStatus(x,sm):'', tc=arTC(g,k);
-    surf=`<section class="nx-card ar-fc ${k}${(k==='sc'||k==='bs')&&arNight(g)?' night':''}" style="--tca:${tc.a};--tch:${tc.h}"><div class="ar-ct2"><h3>${TT[k]}</h3><span>${esc(arStatusTxt(g))}</span></div>${arFiltBar(x,sm)}${dd?`<div class="ar-ab">${dd}</div>`:''}${k==='bb'?arBBHTML(x,sm):k==='hk'?arHKHTML(x,sm):k==='sc'?arSCHTML(x,sm):arBSHTML(x,sm)}${arLastCard(x,sm)}</section>${k==='sc'?arTimeline(x,sm):''}`; }
+    if(AR_BD){ const body=k==='bb'?arBBHTML(x,sm):k==='hk'?arHKHTML(x,sm):k==='sc'?arSCHTML(x,sm):arBSHTML(x,sm), i=body.indexOf('<div class="ar-leg">');
+      surf=`<section class="nx-card ar-fc ${k}" style="--tca:${tc.a};--tch:${tc.h}"><div class="ar-bw ${k}">${arBoard(x,sm)}${body.slice(0,i)}</div>${body.slice(i)}${arFiltBar(x,sm)}${arLastCard(x,sm)}</section>${k==='sc'?arTimeline(x,sm):''}`; }
+    else surf=`<section class="nx-card ar-fc ${k}${(k==='sc'||k==='bs')&&arNight(g)?' night':''}" style="--tca:${tc.a};--tch:${tc.h}"><div class="ar-ct2"><h3>${TT[k]}</h3><span>${esc(arStatusTxt(g))}</span></div>${arFiltBar(x,sm)}${dd?`<div class="ar-ab">${dd}</div>`:''}${k==='bb'?arBBHTML(x,sm):k==='hk'?arHKHTML(x,sm):k==='sc'?arSCHTML(x,sm):arBSHTML(x,sm)}${arLastCard(x,sm)}</section>${k==='sc'?arTimeline(x,sm):''}`; }
   let info='';
   if(k==='bb') info=arBBStats(g,sm,x.lg==='cbb'); else if(k==='hk') info=arHKStats(g,sm); else if(k==='sc') info=arSCStats(g,sm);
   const pk0=el.querySelector('.ar-pick'), pkL=pk0?pk0.scrollLeft:0;
-  el.innerHTML=`<div class="ar-wrap">${tabs}${arCtl()}${arRZBar()}${picker}${arHeader(x,sm)}
+  el.innerHTML=`<div class="ar-wrap">${tabs}${arCtl()}${arRZBar()}${picker}${AR_BD?'':arHeader(x,sm)}
     <div class="ar ar2">
       <div class="ar-main">${surf}${arGameCard(x,sm,k==='fb'?arFBStats(g,sm):info)}</div>
       <div class="ar-side">${arModel(g,x.lg)}${arTracker(x)}${arMomentum(x,sm)}${k==='bb'?arBBZones(g,sm):''}</div>

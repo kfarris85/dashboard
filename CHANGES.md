@@ -1,3 +1,7 @@
+# Preview: scoreboard on the field (Dec 27, 2026)
+
+- Only with `?board` in the address (`AR_BD` in arena.js); the normal Arena is unchanged. The owner picked "stadium boards" from two mockups and wants the team logos kept as they are in the header. `arBoard()` replaces the header and sits on the surface: on legs behind the football field, on the court's and pitch's apron, in the rink's boards, on the outfield wall. BUILD 2026-12-27-sb1.
+
 # Menu rail on desktop, new phone menu order, status page fixes (Dec 27, 2026)
 
 - Phone menu: Home, Sports, Arena, War Room, Brackets, Menu (Multiview is in the menu). Brackets has its own bracket icon.
