@@ -47,7 +47,7 @@ function arBright(c){   // same hue, lifted until it reads 5 to 1 on the page's 
   const out=()=>{ const C=(1-Math.abs(2*l-1))*s, X=C*(1-Math.abs(h%2-1)), m=l-C/2, i=Math.floor(h)%6; return [[C,X,0],[X,C,0],[0,C,X],[0,X,C],[X,0,C],[C,0,X]][i].map(n=>(n+m)*255); };
   while(l<.95&&(arRL(out())+.05)/(.0051+.05)<5) l+=.02; return arHex(out());
 }
-function arHues(g){ const p=arPair(g), a=arBright(p.a); let h=arBright(p.h); if(arFar(a,h)<150) h=arFar(a,'#E8EDF5')<140?'#F5B544':'#E8EDF5'; return {a,h}; }
+function arHues(g){ const p=arPair(g), a=arBright(p.a); let h=arBright(p.h); if(arFar(a,h)<105) h=arFar(a,'#E8EDF5')<140?'#F5B544':'#E8EDF5'; return {a,h}; }
 function arMarks(g,k){ const p=arPair(g), H=arHues(g);
   if(k==='sc'||k==='bs') return Object.fromEntries(['a','h'].map(s=>[s,arFar(H[s],'#2E7D32')<170?'#F8FAFC':H[s]]));
   const dk=c=>{ let v=arRGB(c); while(arRL(v)>.42) v=v.map(n=>n*.92); return arHex(v); }; return {a:dk(p.a),h:dk(p.h)}; }
@@ -506,7 +506,7 @@ function arFX(x,ev){
 /* ---------- Red Zone mode ---------- */
 function arRZCands(){
   const c=[];
-  for(const lg of ['nfl','cfb']) for(const g of ((S.home.ev||{})[lg]||[])) if(g.state==='in'&&g.situation&&g.situation.isRedZone) c.push({lg,g,w:Math.abs((+g.away.score||0)-(+g.home.score||0))});
+  for(const lg of ['nfl','cfb']) for(const g of ((S.home.ev||{})[lg]||[])) if(g.state==='in'&&g.situation&&g.situation.isRedZone&&!/half/i.test(g.detail||'')) c.push({lg,g,w:Math.abs((+g.away.score||0)-(+g.home.score||0))});
   for(const g of ((S.home.ev||{}).mlb||[])) { const si=g.situation||{}; if(g.state==='in'&&g.period>=7&&(si.onSecond||si.onThird)&&Math.abs((+g.away.score||0)-(+g.home.score||0))<=2) c.push({lg:'mlb',g,w:10+Math.abs((+g.away.score||0)-(+g.home.score||0))}); }
   return c.sort((a,b)=>a.w-b.w);
 }
@@ -553,7 +553,7 @@ function arTop(x){
     <div class="ax-gm" role="group" aria-label="Which games" data-keep="gm"><span>Games</span>${gm.map(([v,l])=>`<button type="button" data-argm="${v}" aria-pressed="${S.ar.gm===v}">${l}</button>`).join('')}</div></div>${arRZBar()}`;
 }
 function arCol1(y,on){
-  const g=y.g, sc=t=>g.state==='pre'?'':` ${esc(t.score)}`, w=g.state==='post'?hxWin(g):null, st=g.state==='in'?(/^(fb|bb|hk)$/.test(AR_KIND[y.lg])?hxClock(y.lg,g):liveClock(g)):g.state==='post'?'Final':nxDay(g.date)+nxTime(g.date), rz=g.state==='in'&&g.situation&&g.situation.isRedZone;
+  const g=y.g, sc=t=>g.state==='pre'?'':` ${esc(t.score)}`, w=g.state==='post'?hxWin(g):null, st=g.state==='in'?(/^(fb|bb|hk)$/.test(AR_KIND[y.lg])?hxClock(y.lg,g):liveClock(g)):g.state==='post'?'Final':nxDay(g.date)+nxTime(g.date), rz=g.state==='in'&&g.situation&&g.situation.isRedZone&&!/half/i.test(g.detail||'');
   return `<button type="button" class="ax-c${on?' on':''}${g.state==='in'?' lv':''}" data-arsel="${y.lg}|${g.id}" aria-pressed="${on}"><b class="${w==='home'?'lo':''}">${esc(g.away.abbr||g.away.short||'')}${sc(g.away)}</b><b class="${w==='away'?'lo':''}">${esc(g.home.abbr||g.home.short||'')}${sc(g.home)}</b><span>${S.ar.f==='all'?esc(HLG[y.lg]||'')+' ':''}${esc(st)}${rz?' <i title="In the red zone">RZ</i>':''}</span></button>`;
 }
 function arPicker(x){
@@ -653,8 +653,9 @@ function arFieldCard(x,sm){
   if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ if(/timeout|end of|official/i.test(plays[i].ty||'')) continue; const e=plays[i].e; if(!e||!(e.down>0)||e.dist==null) continue;   // timeouts carry no real down: skip them
     if(String(e.team)===poss) fd=/goal/i.test(e.sdd||e.dd||'')?(dirOf(poss)>0?100:0):abs(e.ytez,e.team)+dirOf(poss)*(+e.dist);
     break; }
+  const half=/half/i.test(g.detail||''); if(half) ball=fd=poss=null;   // ESPN leaves a made-up spot on the goal line at halftime
   if(fd!=null) fd=Math.max(0,Math.min(100,fd));
-  const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20), half=/half/i.test(g.detail||''), now=fv==='this', P=arPair(g);
+  const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20), now=fv==='this', P=arPair(g);
   const ez=(t,side,c)=>`<div class="ar-ez ${side}" style="background:${c}"><span>${esc(String(t.name||t.abbr||'').toUpperCase())}</span></div>`;
   const msg=g.state==='pre'?`Kickoff ${nxDay(g.date)+nxTime(g.date)}`:g.state==='post'?'':half?'Halftime':si.downDistanceText||(dv&&!sm.cur?`${dv.ab} ${dv.res||''}`.trim():'');
   const pT=poss?(poss===aid?A:H):null, aria=g.state==='pre'?'Field before kickoff':`${pT?pT.short+' ball':''}${ball!=null?' at the '+(ball<50?A.abbr:H.abbr)+' '+Math.round(ball<50?ball:100-ball):''}. ${n} ${lines?'drives':'plays'} drawn.`;
@@ -674,7 +675,7 @@ function arDriveChart(x,sm){
 /* ---------- the last play ---------- */
 function arLast(x,sm){
   const g=x.g, k=AR_KIND[x.lg]; if(g.state==='pre') return ''; let ty='', txt='';
-  if(k==='fb'){ const si=g.state==='in'?(g.situation||{}):{}, d=sm&&(sm.cur||sm.drives[sm.drives.length-1]), p=d&&(d.plays.filter(q=>!/^(end|timeout|two-minute|official)/i.test(q.ty)).slice(-1)[0]||d.plays[d.plays.length-1]), l=si.lastPlay&&si.lastPlay.text?si.lastPlay:null; txt=l?l.text:p?p.txt:''; ty=l?(l.type&&l.type.text)||'':p?p.ty:''; ty=/rush/i.test(ty)&&!/touchdown/i.test(ty)?'Run':/pass (reception|completion)/i.test(ty)?'Pass':/incomplet/i.test(ty)?'Incomplete':ty; }
+  if(k==='fb'){ const si=g.state==='in'?(g.situation||{}):{}, d=sm&&(sm.cur||sm.drives[sm.drives.length-1]), p=d&&(d.plays.filter(q=>!/^(end|timeout|two-minute|official)/i.test(q.ty)).slice(-1)[0]||d.plays[d.plays.length-1]), l=si.lastPlay&&si.lastPlay.text&&!/^(end|timeout|two-minute|official)/i.test((si.lastPlay.type&&si.lastPlay.type.text)||'')?si.lastPlay:null; txt=l?l.text:p?p.txt:''; ty=l?(l.type&&l.type.text)||'':p?p.ty:''; ty=/rush/i.test(ty)&&!/touchdown/i.test(ty)?'Run':/pass (reception|completion)/i.test(ty)?'Pass':/incomplet/i.test(ty)?'Incomplete':ty; }
   else if(!sm) return '';
   else if(k==='bb'||k==='hk'){ const p=sm.plays.filter(z=>z.txt&&!/^(end of|game end|start of)/i.test(z.txt)).slice(-1)[0]; if(p){ ty=k==='hk'?p.ty:p.made?'Score':p.shot?'Miss':''; txt=`${p.txt}${p.clk?` (${p.qd?p.qd+', ':''}${p.clk})`:''}`; } }
   else if(k==='sc'){ const e=sm.ev.slice().sort((a,b)=>a.seq-b.seq).slice(-1)[0]; if(e){ ty=e.ty; txt=`${e.txt}${e.min?` (${e.min})`:''}`; } }

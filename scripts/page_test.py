@@ -299,10 +299,10 @@ with sync_playwright() as p:
             errs.clear()
             for sel in (".ax-gm [data-argm]", ".ax-f button", ".ax-bt button"):
                 for i in range(pg.locator(sel).count()):
-                    b = pg.locator(sel).nth(i)
+                    bt = pg.locator(sel).nth(i)
                     try:
-                        if b.is_visible():
-                            b.click(timeout=2000)
+                        if bt.is_visible():
+                            bt.click(timeout=2000)
                             pg.wait_for_timeout(150)
                     except Exception:
                         pass
