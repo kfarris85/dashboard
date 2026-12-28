@@ -67,6 +67,12 @@
   "GS|Moses Moody": "Out",
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
+  "MIN|Terrence Shannon Jr.": "Out",
+  "MIN|Bones Hyland": "Out",
+  "MIN|Donte DiVincenzo": "Out",
+  "MIN|Jaylen Clark": "Out",
+  "MIN|Joan Beringer": "Out",
+  "MIN|Anthony Edwards": "Out",
   "LAC|Baba Miller": "Out",
   "LAC|Isaiah Jackson": "Out",
   "LAC|Brandon Ingram": "Out",
@@ -75,20 +81,13 @@
   "LAC|Jordan Miller": "Out",
   "LAL|Cameron Carr": "Out",
   "LAL|Luka Doncic": "Out",
-  "LAL|Austin Reaves": "Day-To-Day",
+  "MEM|Kris Murray": "Out",
   "MEM|Quinten Post": "Out",
-  "MEM|Kris Murray": "Day-To-Day",
   "MEM|Karim Lopez": "Out",
   "MEM|Lawson Lovering": "Day-To-Day",
   "MEM|Ty Jerome": "Out",
   "MEM|GG Jackson": "Out",
   "MEM|Richie Saunders": "Out",
-  "MIN|Terrence Shannon Jr.": "Out",
-  "MIN|Bones Hyland": "Out",
-  "MIN|Donte DiVincenzo": "Out",
-  "MIN|Jaylen Clark": "Out",
-  "MIN|Joan Beringer": "Out",
-  "MIN|Anthony Edwards": "Out",
   "PHI|Joel Embiid": "Out",
   "PHI|LeBron James": "Out",
   "PHI|Ariel Hukporti": "Out"
@@ -220,7 +219,7 @@
   "NY|Jalen Brunson": "18",
   "UTAH|Josh Okogie": "26"
  },
- "last_trigger": 1798419877,
+ "last_trigger": 1798421680,
  "triggers": [
   {
    "at": "15:49",
@@ -260,9 +259,14 @@
    "why": [
     "GS Stephen Curry (27 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "19:34",
+   "why": [
+    "LAL Austin Reaves (36 mpg): Day-To-Day -> off the list",
+    "MEM Kris Murray (26 mpg): Day-To-Day -> Out",
+    "MIN Jonathan Kuminga (34 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "MIN Jonathan Kuminga (34 mpg): Day-To-Day -> off the list"
  ]
 }
