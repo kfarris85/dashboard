@@ -447,8 +447,9 @@ function arHeader(x,sm){
   const tc={a:ledCol(A),h:ledCol(H)}, wm=t=>t.logo?`<i class="ar-wm" style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:'';
   return `<section class="ar-hd tc" data-gk="${esc(arKey(x))}" style="--tca:${tc.a};--tch:${tc.h}"><span class="ar-wmw a">${wm(A)}</span><span class="ar-wmw h">${wm(H)}</span>${side(A,'a',to(T&&T.a))}<div class="ar-hc"><b class="${g.state==='in'?'lv':''}">${esc(arStatusTxt(g))}</b>${arLS(g,x.lg)}${g.tv?`<span class="ar-tv">${esc(g.tv)}</span>`:''}</div>${side(H,'h',to(T&&T.h))}${gl}</section>`;
 }
-/* Dec 27 2026: PREVIEW, only with ?board in the address (the owner is choosing): the scoreboard stands on the field, court, rink, pitch or wall */
-const AR_BD=/[?&]board\b/.test(location.search);
+/* Dec 27 2026 (the owner): the scoreboard stands on the field, court, rink, pitch or outfield wall. ?oldboard in the address brings the old header back. */
+const AR_BD=!/[?&]oldboard\b/.test(location.search);
+const arBdCol=t=>{ for(const c of [t.color,t.alt]) if(/^[0-9a-f]{6}$/i.test(c||'')){ const p=[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)); if(Math.max(...p)-Math.min(...p)>=40) return '#'+c; } return ledCol(t); };   // a real color before black, white or silver
 function arBdStrip(x,sm,msg){
   const g=x.g, k=AR_KIND[x.lg];
   if(k==='fb') return esc(msg||g.tv||'');
@@ -458,7 +459,8 @@ function arBdStrip(x,sm,msg){
   return esc(g.tv||'');
 }
 function arBoard(x,sm,msg){
-  const g=x.g, A=g.away, H=g.home, k=AR_KIND[x.lg], si=g.state==='in'?(g.situation||{}):{}, fin=g.state==='post', T=arTos(x,sm), tc={a:ledCol(A),h:ledCol(H)};
+  const g=x.g, A=g.away, H=g.home, k=AR_KIND[x.lg], si=g.state==='in'?(g.situation||{}):{}, fin=g.state==='post', T=arTos(x,sm), tc={a:arBdCol(A),h:arBdCol(H)}, hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)||0), far=(p,q)=>hx(p).reduce((n,v,i)=>n+Math.abs(v-hx(q)[i]),0);
+  if(far(tc.a,tc.h)<110) for(const [k2,t,o] of [['h',H,tc.a],['a',A,tc.h]]){ const c=arBdCol({color:t.alt,alt:t.color}); if(far(c,o)>=110){ tc[k2]=c; break; } }   // two navies: one team takes its second color
   const lose=t=>fin&&g.away.score!==g.home.score&&(+t.score<+(t===A?H:A).score);
   const to=n=>T&&n!=null?`<span class="ar-tos" aria-label="${n} timeout${n===1?'':'s'} left">${[0,1,2].slice(0,T.of).map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`:'';
   const side=(t,c,n)=>`<div class="bd-s ${c}">${t.logo?`<i class="bd-wm" style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:''}<div class="bd-t">${arLogo(t,'bd-lg')}<span><b><span class="l">${esc(t.short||t.name||t.abbr||'')}</span><span class="m">${esc(t.abbr||t.short||'')}</span></b><em>${esc(t.record||'')}${t.rank&&t.rank<=25?` · #${t.rank}`:''}</em></span></div><div class="bd-n${lose(t)?' lo':''}"><b>${g.state==='pre'?'':esc(t.score)}</b><span>${k==='fb'&&g.state==='in'&&si.possession&&String(si.possession)===String(t.id)?'<i class="ar-pos" title="Has the ball"></i>':''}${to(n)}</span></div></div>`;
