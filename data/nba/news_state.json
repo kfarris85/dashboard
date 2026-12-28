@@ -57,17 +57,16 @@
   "DEN|Spencer Jones": "Out",
   "DEN|Trevon Brazile": "Out",
   "DEN|DeMar DeRozan": "Out",
-  "GS|De'Anthony Melton": "Out",
-  "GS|Stephen Curry": "Day-To-Day",
-  "GS|Moses Moody": "Out",
-  "GS|Jimmy Butler III": "Out",
-  "GS|Kristaps Porzingis": "Out",
   "IND|Johnny Furphy": "Out",
   "IND|Aaron Nesmith": "Out",
   "IND|Pascal Siakam": "Out",
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
+  "GS|De'Anthony Melton": "Out",
+  "GS|Moses Moody": "Out",
+  "GS|Jimmy Butler III": "Out",
+  "GS|Kristaps Porzingis": "Out",
   "LAC|Baba Miller": "Out",
   "LAC|Isaiah Jackson": "Out",
   "LAC|Brandon Ingram": "Out",
@@ -223,7 +222,7 @@
   "NY|Jalen Brunson": "18",
   "UTAH|Josh Okogie": "26"
  },
- "last_trigger": 1798418065,
+ "last_trigger": 1798419877,
  "triggers": [
   {
    "at": "15:49",
@@ -256,6 +255,12 @@
     "LAC Baba Miller (20 mpg): Day-To-Day -> Out",
     "LAL Austin Reaves (36 mpg): not listed -> Day-To-Day",
     "LAL Luka Doncic (35 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "19:04",
+   "why": [
+    "GS Stephen Curry (27 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
