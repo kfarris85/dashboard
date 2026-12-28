@@ -63,13 +63,12 @@
   "GS|Jimmy Butler III": "Out",
   "GS|Kristaps Porzingis": "Out",
   "IND|Johnny Furphy": "Out",
-  "IND|T.J. McConnell": "Day-To-Day",
   "IND|Aaron Nesmith": "Out",
   "IND|Pascal Siakam": "Out",
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
-  "LAC|Baba Miller": "Day-To-Day",
+  "LAC|Baba Miller": "Out",
   "LAC|Isaiah Jackson": "Out",
   "LAC|Brandon Ingram": "Out",
   "LAC|Darius Garland": "Out",
@@ -220,9 +219,10 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
   "LAC|Baba Miller": "12",
-  "LAL|Austin Reaves": "13"
+  "LAL|Austin Reaves": "13",
+  "NY|Jalen Brunson": "18"
  },
- "last_trigger": 1798416257,
+ "last_trigger": 1798418065,
  "triggers": [
   {
    "at": "15:49",
@@ -248,10 +248,14 @@
    "why": [
     "DEN Rui Hachimura (28 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "18:34",
+   "why": [
+    "LAC Baba Miller (20 mpg): Day-To-Day -> Out",
+    "LAL Austin Reaves (36 mpg): not listed -> Day-To-Day",
+    "LAL Luka Doncic (35 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "LAL Austin Reaves (36 mpg): not listed -> Day-To-Day",
-  "LAL Luka Doncic (35 mpg): Day-To-Day -> Out"
  ]
 }
