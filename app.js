@@ -4690,12 +4690,13 @@ const bdFav=(a,b)=>nxFav(b.lg,b.g)-nxFav(a.lg,a.g);
 /* the play that moved ESPN's win chance most lately (whole game for a final) */
 function fpSwing(x){
   const AR=window.__GC_AR, sm=S.ar.sum[hhKey(x)]; if(!AR||!sm||x.g.state==='pre'||!sm.wp||sm.wp.length<2) return null;
-  if(sm.fpS&&sm.fpS.st===x.g.state) return sm.fpS.v; const n=sm.wp.length, v=sm.wp.map(w=>w.h), top=a=>a.sort((p,q)=>q.d-p.d);
+  const w=hxWin(x.g), st=x.g.state+(w||''), ab=w?x.g[w].abbr:''; if(sm.fpS&&sm.fpS.st===st) return sm.fpS.v; const n=sm.wp.length, v=sm.wp.map(w=>w.h), top=a=>a.sort((p,q)=>q.d-p.d);
   let L=x.g.state==='post'?top(AR.swings(x,sm,v)):top(AR.swings(x,sm,v,n-(AR_KIND[x.lg]==='bb'?80:40))); if(!L.length||L[0].d<6) L=top(AR.swings(x,sm,v));
+  if(ab){ const own=a=>a.filter(q=>q.ab===ab&&q.d>=5), z=own(L); L=z.length?z:own(top(AR.swings(x,sm,v))).concat(L); if(L[0]&&L[0].ab===ab) L=own(L); }   // the picture backs up the headline: a play that helped the team ahead
   const F={}; if(sm.k==='fb') for(const d of (sm.drives||[]).concat(sm.cur?[sm.cur]:[])) for(const p of d.plays) F[p.id]=p;
   const dr=q=>{ const p=F[q.id]; return p&&p.s&&p.s.ytez>=0&&(Math.abs(p.sy)>=10||p.sc)&&!p.to&&/pass|rush/i.test(p.ty)&&!/incomplet|intercept|penalty/i.test(p.ty); };
   const b=L[0]&&L[0].d>=5?L.find(q=>dr(q)&&q.d>=Math.max(5,L[0].d*.5))||L[0]:null, r=b?{m:b,p:dr(b)?F[b.id]:null,new:n-b.i<=(AR_KIND[x.lg]==='bb'?40:20)}:null;   // the play named in the story is the one drawn on the field
-  sm.fpS={st:x.g.state,v:r}; return r;
+  sm.fpS={st,v:r}; return r;
 }
 const fpScore=x=>{ const s=fpSwing(x); return hhScore(x)*(s&&s.new?1+Math.min(.6,s.m.d/40):1); };
 function bdData(xs){
@@ -4781,7 +4782,7 @@ function fpLead(P,sport){
   const {x,why}=P, {lg,g,p}=x, c=hhCol(g), pre=g.state==='pre', live=g.state==='in', v=pre?[]:hhWp(x), n=v.length, sw=fpSwing(x), hl=fpHead(x), len=hl.length, word=Math.max(...hl.split(' ').map(s=>s.length));
   const go=pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`, hp=n>1?Math.max(1,Math.min(99,Math.round(v[n-1]))):null, now=fpNow(x), last=fpLast(x), w=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
   const st=live?hxClock(lg,g):pre?nxDay(g.date)+nxTime(g.date):g.detail||'Final', line=!NOODDS&&p&&p.line?`${p.line}${p.total?`, total ${p.total}`:''}`:'';
-  const wh=sw?fpNm(sw.m.ab===g.home.abbr?g.home:g.away):'', big=sw?`${g.state==='post'?'The play of the game':sw.new?'The big play just now':'The biggest play lately'}: <b>${esc(sw.m.txt)}</b>. It lifted ${FP_ONE[lg]||AR_KIND[lg]==='sc'?'':'the '}${esc(wh)}${/s$/.test(wh)?'’':'’s'} chances by ${sw.m.d} points.`:'';
+  const wh=sw?fpNm(sw.m.ab===g.home.abbr?g.home:g.away):'', big=sw?`${live&&sw.new?'The big play just now':'Key play'}: <b>${esc(sw.m.txt)}</b>. It lifted ${FP_ONE[lg]||AR_KIND[lg]==='sc'?'':'the '}${esc(wh)}${/s$/.test(wh)?'’':'’s'} chances by ${sw.m.d} points.`:'';
   const txt=pre?[line?`Line: <b>${esc(line)}</b>.`:'',g.tv?`On ${esc(g.tv)}.`:'',w?`${esc(w.lab)}.`:''].filter(Boolean).join(' '):[big,now?`<b>${esc(now)}.</b>`:!sw&&last?esc(last):''].filter(Boolean).join(' ');
   const drv=live&&AR_KIND[lg]==='fb'&&hhBall(x)!=null&&sw&&sw.p?`<span class="fp-d" style="--tca:${c.a};--tch:${c.h}"><span class="of-f fb">${ofSurf(x,c)}</span></span>`:'';
   return `<article class="fp-l"><button class="fp-hb" type="button" ${go}><span class="fp-k"><b>${why}</b><span>${sport?'':esc(HLG[lg]||'')+' · '}${live?`<em>${esc(st)}</em>`:esc(st)}</span></span><span class="fp-h1" role="heading" aria-level="2" style="font-size:min(112px,${Math.min(17.2,178/(len*.45),186/(word*.5)).toFixed(1)}cqw)">${esc(hl)}</span>${fpArt(x,c)}</button>

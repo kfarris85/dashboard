@@ -5,7 +5,7 @@
 - Which game leads: `hhPick` as before (a followed team unless it is a blowout, else the best close game), now with a lift for a fresh big play (`fpScore`).
 - Headlines are rules, not AI (`fpHead`): score, clock, lead changes and the biggest hole each side was in (`fpRun`), and the model's pick for upsets.
 - Three more stories keep their places for 3 minutes (`S.hh.sec`), then Also playing / Up next / Finals rows with picks, value stars, weather and the + for Multiview, and a black Next up box with what an NFL game means for followed teams.
-- Tabs (Live, Today, each sport) are unchanged. My teams, Who to root for, the bracket and Last night moved onto the paper with ESPN's light-background logos. BUILD 2026-12-27-fp1.
+- Tabs (Live, Today, each sport) are unchanged. My teams, Who to root for, the bracket and Last night moved onto the paper with ESPN's light-background logos. The play shown is one that helped the team ahead. BUILD 2026-12-27-fp2.
 
 # Home: the board covers every sport (Dec 27, 2026)
 
