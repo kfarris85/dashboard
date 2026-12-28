@@ -3657,7 +3657,7 @@ function homeEvery(lg){ const ev=S.home.ev[lg]; if(!ev) return 15000; if(ev.some
 function homeAge(){ const L=HOME_LG.filter(l=>S.home.at[l]), hot=L.filter(l=>S.home.ev[l].some(g=>g.state==='in')), a=(hot.length?hot:L).map(l=>S.home.at[l]); if(a.length) S.home.t=Math.min(...a); }   // "Updated" = the oldest live sport on screen
 let homeDrawT=null, homePress=0;   // a redraw between finger down and finger up would swallow the tap
 addEventListener('pointerdown',()=>{ homePress=Date.now(); },true); ['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{ setTimeout(()=>{ homePress=0; },60); },true));
-function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); },120); }
+function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); else if(S.league==='arena') renderTicker(); },120); }
 async function homeLg(lg){
   if(S.home.fl[lg]) return; S.home.fl[lg]=true; S.home.tr[lg]=Date.now();
   try{ const L=LEAGUES[lg], q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
@@ -3730,7 +3730,7 @@ function pbGames(){ const out=[]; for(const lg of HOME_LG) for(const g of (S.hom
    upcoming, then today's finals. College shows only live, ranked or model-pick games. It drifts slowly,
    stops while you touch or hover it, swipes by hand, and sits still when Reduce Motion is on.
    Hidden when no game is live or on today. */
-S.tkLast=S.tkLast||{};
+S.tkSeen=S.tkSeen||{};
 function tickerItems(){
   const today=ymd(new Date()); let src=[];
   if(S.league==='home'||S.league==='arena') src=HOME_LG.flatMap(lg=>(S.home.ev[lg]||[]).map(g=>({lg,g})));
@@ -3747,7 +3747,6 @@ function tickerItems(){
 function tickerItemHTML({lg,g,p}){
   if(S.ledTk) return ledItemHTML({lg,g,p});
   const multi=S.league==='home', sc=`${g.away.score}-${g.home.score}`, key=lg+'|'+g.id;
-  const chg=g.state!=='pre'&&S.tkLast[key]!=null&&S.tkLast[key]!==sc; S.tkLast[key]=sc;
   const r=p&&g.state!=='pre'?grade(g,p).su:null, pk=p?sideOf(p.pick,g):null;
   const tm=(t,side)=>`<span class="tk-t${pk===side?' pk':''}">${esc(t.abbr||t.short||'')}${g.state!=='pre'?` <b>${esc(t.score??'')}</b>`:''}</span>`;
   const st=g.state==='in'?`<span class="tk-s live">${esc(g.state==='in'?liveClock(g):'')}</span>`:g.state==='post'?`<span class="tk-s">F${/OT/.test(g.detail||'')?'/OT':''}</span>`
@@ -3755,7 +3754,7 @@ function tickerItemHTML({lg,g,p}){
   const mark=g.state==='in'&&r?`<i class="tk-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`
     :g.state==='post'&&r?`<b class="tk-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:p&&p.best&&g.state==='pre'?'<b class="tk-star">★</b>':'';
   const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (the owner): ticker taps open the Arena
-  return `<button class="tk-i${g.state==='in'?' in':''}${chg?' chg':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
+  return `<button class="tk-i${g.state==='in'?' in':''}" type="button" data-tk="${key}" data-sc="${g.state==='pre'?'':sc}" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}">${multi?`<span class="tk-lg">${esc(HLG[lg])}</span>`:''}${tm(g.away,'away')}${tm(g.home,'home')}${st}${mark}</button>`;
 }
 const tkReduced=()=>false; // Dec 4 2026: drift even with Reduce Motion / Remove animations on (Android battery saver turns it on); it is slow and stops on touch
 /* Dec 13 2026: scoreboard ticker (started as an LED look after the owner's Glance Scroll reference; nx23 made it HD). Black panel,
@@ -3773,7 +3772,6 @@ function ledCol(t){
 }
 function ledItemHTML({lg,g,p}){
   const multi=S.league==='home'||S.league==='arena', key=lg+'|'+g.id, sc=`${g.away.score}-${g.home.score}`;
-  const chg=g.state!=='pre'&&S.tkLast[key]!=null&&S.tkLast[key]!==sc; S.tkLast[key]=sc;
   const r=p&&g.state!=='pre'?grade(g,p).su:null, pk=p?sideOf(p.pick,g):null, si=g.state==='in'?(g.situation||{}):{};
   const row=(t,side)=>`<span class="lt-r">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:'<i class="lt-nl"></i>'}<b class="lt-ab" style="color:${ledCol(t)}">${esc(t.abbr||t.short||'')}</b>${pk===side&&g.state==='pre'?'<i class="lt-pk" title="Model pick"></i>':''}<b class="lt-sc">${g.state==='pre'?'':esc(t.score??'')}</b></span>`;
   const clk=g.state==='in'?(/half/i.test(g.detail||'')?'HALF':liveClock(g)):g.state==='post'?('FINAL'+(/OT/.test(g.detail||'')?'/OT':'')):
@@ -3782,23 +3780,43 @@ function ledItemHTML({lg,g,p}){
   const rz=g.state==='in'&&si.isRedZone;
   const mark=g.state==='in'&&r?`<i class="lt-dot ${r==='win'?'good':r==='loss'?'bad':''}" title="Model pick ${r==='win'?'ahead':r==='loss'?'behind':'tied'}"></i>`:g.state==='post'&&r?`<b class="lt-res ${r==='win'?'good':'bad'}">${r==='win'?'✓':'✗'}</b>`:'';
   const attr=AR_LG.includes(lg)?`data-arena="${lg}|${g.id}"`:multi?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-tkjump="${g.id}"`;   // Dec 13 2026 (the owner): ticker taps open the Arena
-  return `<button class="tk-i lt${g.state==='in'?' in':''}${chg?' chg':''}${rz?' rz':''}" type="button" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}"><span class="lt-gm">${row(g.away,'away')}${row(g.home,'home')}</span><span class="lt-st">${multi?`<span class="lt-lg">${esc(HLG[lg])}</span>`:''}<b class="${g.state==='in'?'lv':''}">${esc(String(clk).toUpperCase())}</b>${rz?'<span class="lt-rz">RED ZONE</span>':sub?`<span>${esc(String(sub).toUpperCase())}</span>`:''}</span>${mark}</button>`;
+  return `<button class="tk-i lt${g.state==='in'?' in':''}${rz?' rz':''}" type="button" data-tk="${key}" data-sc="${g.state==='pre'?'':sc}" ${attr} title="${esc((g.away.full||'')+' at '+(g.home.full||''))}"><span class="lt-gm">${row(g.away,'away')}${row(g.home,'home')}</span><span class="lt-st">${multi?`<span class="lt-lg">${esc(HLG[lg])}</span>`:''}<b class="${g.state==='in'?'lv':''}">${esc(String(clk).toUpperCase())}</b>${rz?'<span class="lt-rz">RED ZONE</span>':sub?`<span>${esc(String(sub).toUpperCase())}</span>`:''}</span>${mark}</button>`;
 }
 function ledApply(){ const b=$('ticker'); if(b) b.classList.toggle('led',!!S.ledTk); }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-ledtk]'); if(!t) return; S.ledTk=!S.ledTk; store.set('ledtk',S.ledTk?'on':'off'); S.tkHtml=''; ledApply(); renderTicker(); t.setAttribute('aria-pressed',String(S.ledTk)); const l=t.querySelector('.ms'); if(l) l.textContent=S.ledTk?'On':'Off'; });
+/* Dec 27 2026 (the owner: "each time a team goes by on screen it's updated"). Games are now patched one at a time in the moving strip, so
+   it never jumps, and tkWatch() looks at what is coming: a live game about to scroll in gets its sport's scores fetched again first (if the
+   last ones are over 7 s old). A score that changed since that game was last on screen flashes when it comes into view. The Arena never
+   redrew the strip at all, so its scores stood still there until the page changed. */
 function renderTicker(){
   ledApply();
   const box=$('ticker'), tr=$('tktrack'); if(!box||!tr) return;
   const items=tickerItems(); if(!items.length){ if(!box.hidden){ box.hidden=true; syncBarH(); } tr.innerHTML=''; S.tkHtml=''; return; }
-  const one=items.map(tickerItemHTML).join('<span class="tk-sep" aria-hidden="true"></span>');
-  const html=tkReduced()?one:one+`<span class="tk-sep" aria-hidden="true"></span><span class="tk-dup" aria-hidden="true">${one}</span>`; // second copy makes the loop seamless
   if(box.hidden){ box.hidden=false; syncBarH(); }
-  if(html!==S.tkHtml){ const x=box.scrollLeft; tr.innerHTML=html; S.tkHtml=html;
-    const dup=tr.querySelector('.tk-dup');  // everything fits on screen: no loop copy, no drift
-    if(dup&&dup.offsetLeft-tr.offsetLeft<=box.clientWidth){ dup.previousElementSibling&&dup.previousElementSibling.remove(); dup.remove(); }
-    box.scrollLeft=x; }
-  tickerRun();
+  const H=items.map(tickerItemHTML), keys=(S.ledTk?'L':'P')+S.league+items.map(x=>x.lg+'|'+x.g.id).join(), B=()=>[...tr.querySelectorAll('[data-tk]')];
+  const at=box.scrollLeft, a=B().find(b=>b.offsetLeft+b.offsetWidth>at), an=a&&{k:a.dataset.tk,d:!!a.closest('.tk-dup'),off:a.offsetLeft-at};   // the game at the left edge stays where it is
+  if(keys!==S.tkHtml||!tr.firstChild){ const sep='<span class="tk-sep" aria-hidden="true"></span>', one=H.join(sep); tr.innerHTML=tkReduced()?one:one+sep+`<span class="tk-dup" aria-hidden="true">${one}</span>`; S.tkHtml=keys; S.tkOld=H; }   // second copy makes the loop seamless
+  else { const E=B(), n=H.length; H.forEach((h,i)=>{ if(h===S.tkOld[i]) return; for(const e of [E[i],E[i+n]]) if(e){ const t=document.createElement('div'); t.innerHTML=h; const b=t.firstChild; if(e.classList.contains('chg')) b.classList.add('chg'); e.replaceWith(b); } }); S.tkOld=H; }
+  const dup=tr.querySelector('.tk-dup');
+  if(dup&&dup.offsetLeft-tr.offsetLeft<=box.clientWidth){ dup.previousElementSibling&&dup.previousElementSibling.remove(); dup.remove(); }   // everything fits on screen: no loop copy, no drift
+  else if(!dup&&!tkReduced()&&tr.scrollWidth>box.clientWidth) S.tkHtml='';   // grew past the screen: the next draw adds the loop copy
+  if(an){ const b=B().find(b=>b.dataset.tk===an.k&&!!b.closest('.tk-dup')===an.d); box.scrollLeft=b?b.offsetLeft-an.off:at; S.tkPos=box.scrollLeft; }
+  tickerRun(); tkWatch();
 }
+function tkFresh(lg){   // this sport's scores again, unless they just came in
+  const now=Date.now(), pg=LEAGUES[S.league]&&S.league===lg, at=pg?+S.last||0:S.home.at[lg]||0; if(now-at<7000||now-(S.tkTry||(S.tkTry={}))[lg]<6000) return; S.tkTry[lg]=now;
+  if(pg){ if(!S.busy){ clearTimeout(S.timer); loadBoard(); } }
+  else if(S.league==='arena'&&new Date().getHours()<6){ S.ar.bAt[lg]=0; loadArena(true); }   // the small hours: the Arena also asks for last night's games
+  else { if(S.league==='arena') S.ar.bAt[lg]=now; homeLg(lg); }
+}
+function tkWatch(){
+  const box=$('ticker'), tr=$('tktrack'); if(!box||box.hidden||document.hidden||!tr) return; const W=box.getBoundingClientRect(); if(!W.width) return;
+  for(const b of tr.querySelectorAll('[data-tk]')){ const r=b.getBoundingClientRect(), sc=b.dataset.sc, k=b.dataset.tk;
+    if(sc&&S.tkWas&&r.left<W.right+170&&r.right>W.left) tkFresh(k.split('|')[0]);
+    if(r.right>W.left+24&&r.left<W.right-24&&sc){ if(S.tkSeen[k]!=null&&S.tkSeen[k]!==sc){ b.classList.remove('chg'); void b.offsetWidth; b.classList.add('chg'); setTimeout(()=>b.classList.remove('chg'),2600); } S.tkSeen[k]=sc; } }
+  S.tkWas=true;
+}
+setInterval(()=>{ if(S.league==='arena'&&!document.hidden) renderTicker(); else tkWatch(); },500);
 /* gentle drift via scrollLeft, so a finger can still swipe it; pauses on touch/hover and for 5s after */
 function tickerRun(){
   if(S.tkRaf||tkReduced()) return; let last=performance.now();

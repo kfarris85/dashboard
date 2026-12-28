@@ -1,3 +1,9 @@
+# Ticker: every game is fresh as it scrolls in (Dec 27, 2026)
+
+- The owner: "each time a team goes by on screen it's updated." `tkWatch()` looks half a second at a time at what is about to scroll in; a live game whose sport's scores are over 7 s old gets them fetched again first (`tkFresh`). ESPN's own copy can still be up to 10 s old.
+- The Arena never redrew the ticker, so scores there stood still until the page changed. Fixed.
+- Games are patched one at a time in the moving strip, so it no longer jumps on an update. A score that changed since you last saw that game flashes as it comes into view. BUILD 2026-12-27-tk2.
+
 # Arena: the game as a story, with more filters (Dec 27, 2026)
 
 - The owner picked a mix of two mockups: the scoreboard's navy, steel and amber with the newspaper's type and layout. Order: sport tabs and the Red zone / Score alerts switches, game filters, the games as columns, a headline and one line under it, the board and field in one steel frame with the filters attached, the last play, then The picks, How it's swinging, The leaders, The box, and buttons for every drive / play / shot zones. Two columns on an open Fold, a side column on a computer.
