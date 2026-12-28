@@ -23,8 +23,6 @@
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out",
   "TOR|Scottie Barnes": "Out",
-  "TOR|Nate Bittle": "Day-To-Day",
-  "TOR|Jamison Battle": "Day-To-Day",
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Kawhi Leonard": "Out"
  },
@@ -149,6 +147,13 @@
   "WSH|Jamir Watkins": "27",
   "IND|Jarace Walker": "11"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798500868,
+ "triggers": [
+  {
+   "at": "17:34",
+   "why": [
+    "TOR Jamison Battle (24 mpg): Day-To-Day -> off the list"
+   ]
+  }
+ ]
 }
