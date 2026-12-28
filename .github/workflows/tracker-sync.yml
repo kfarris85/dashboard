@@ -2,7 +2,7 @@ name: Season Tracker Sync (football)
 # Dec 12 2026: copies newly graded NFL and NCAA football games from the Drive model files into the
 # "Sports Models - Season Tracker" Log (scripts/tracker_sync.py). Same rules as the Claude scheduled task
 # "Season Tracker Sync": new key -> new row, existing key -> fill blank cells only. NBA and college hoops
-# rows are already written by their own model runs. Starts in shadow mode (compares, writes nothing).
+# rows are already written by their own model runs. Live since Dec 27 2026.
 env:
   MODE: live
 on:
@@ -14,7 +14,7 @@ on:
         description: 'shadow (compare, write nothing) or live'
         type: choice
         options: [shadow, live]
-        default: shadow
+        default: live   # the clock starts this without inputs, so the default decides (it was shadow until Dec 27 2026, so nothing was ever written)
 permissions:
   contents: read
 concurrency: { group: tracker-sync, cancel-in-progress: false }

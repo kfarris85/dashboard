@@ -3,7 +3,7 @@
 - The owner picked the magazine mockup for Home. `scripts/weekly_issue.py` (a step in publish.yml) boils last week's graded picks, Sunday to Saturday, down to `data/weekly.json`; a new issue starts on Sunday once Saturday is graded and is rebuilt all week as late grades land. NFL weeks graded in data/nfl/results but missing from history.json are added. `znCard` is the cover on Home, `znRead` the full-screen pages: one at a time on a phone, two side by side from 640 px. Swipe, tap, arrows; Back or X closes it. Hidden with betting odds off, under 20 graded picks, or when the file is over 11 days old.
 - Arena football: the Show and Plays buttons are gone. The field is always the current drive (the last one after a final). Every drive and Every play are still at the bottom of the page.
 - Menu: everything under Tools folds, switches included (`nxTools`). It remembers open or closed. On a phone the menu's last item no longer sits behind the bottom bar.
-- Known: the Season Tracker football sync has only ever run in shadow mode. The clock starts it without inputs, so the input's default (shadow) beats MODE: live. NFL week 15 is not in the tracker or Track record. Waiting on the owner. BUILD 2026-12-27-zn1.
+- Season Tracker football sync: it had only ever run in shadow mode, because the clock starts it without inputs and the input's default (shadow) beat MODE: live. The default is live now, with the owner's OK. BUILD 2026-12-27-zn1.
 
 # Ticker: every game is fresh as it scrolls in (Dec 27, 2026)
 
