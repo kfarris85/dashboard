@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:33:14-06:00",
+ "updated": "2026-12-28T10:33:19-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874423": {
@@ -327,13 +327,6 @@
      "h": "Missouri promotes QB coach Garrett Riley to offensive coordinator",
      "d": "2026-12-23",
      "link": "https://www.espn.com/college-football/story/_/id/50859146/missouri-promotes-garrett-riley-offensive-coordinator"
-    },
-    {
-     "team": "BAY",
-     "kind": "coach",
-     "h": "Baylor expected to hire UTSA's Jeff Traylor as Bears' next coach, sources say",
-     "d": "2026-11-28",
-     "link": "https://www.espn.com/college-football/story/_/id/50617811/baylor-expected-hire-utsa-coach-jeff-traylor"
     }
    ]
   },
