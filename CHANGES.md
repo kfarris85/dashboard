@@ -1,3 +1,11 @@
+# Home's back page: box scores, standings, the wire, the picks desk (Dec 27, 2026)
+
+- The owner picked four of eight ideas for the bottom of Home. Two newspaper columns from 700 px up, one column on phones (`.bp`).
+- Box scores (`bpBox`): today's finals, or yesterday's until one ends. Line score by period, football's passing, rushing and receiving leaders, each team's best in other sports. Followed teams first, five shown, a button for the rest. `team()` now keeps ESPN's per-team leaders (`lead`).
+- Standings (`bpStand`): NFL, NBA, NHL, MLB, EPL, MLS, from ESPN every 30 minutes. Followed teams' divisions first, a button for all. The sport is remembered (`stlg`).
+- The wire (`bpWire`): ESPN stories tagged with a followed team (at most three teams tagged, no video clips, five days), refreshed every 15 minutes. League stories fill in when there are few.
+- The picks desk (`bpDesk`): winners only, from `history.json` plus finals not graded there yet: today, yesterday, seven days, season, by sport, and one pick for today. Hidden with NOODDS. BUILD 2026-12-27-bp1.
+
 # Brackets page rebuilt; Home ends with My teams and Last night (Dec 27, 2026)
 
 - The owner took Who to root for and the playoff bracket off Home. The Home bracket is now the Brackets page: one button each for NFL, CFB, CBB, NBA and MLB, in Home's newspaper type (`html.fp` is on for both pages). College football keeps the CFP picks and advance odds under it, college basketball the region odds and his own Final Four and champion picks. The old two-button page, its text-only model bracket and the region columns are gone.

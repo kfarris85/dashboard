@@ -152,7 +152,7 @@ function cbScopeHTML(evs){
 function shortName(t){ const s=t.shortDisplayName||'', l=t.location||'';
   return s&&l&&l.length<=18&&s.split(/\s+/).some(w=>w.length>=4&&!/[aeiouy]/i.test(w))?l:s; }
 function team(x){ if(!x) return {}; const t=x.team||{};
-  return {ls:(x.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue),color:t.color,alt:t.alternateColor,hits:x.hits,errors:x.errors,id:t.id,abbr:t.abbreviation,name:t.name,loc:t.location,short:shortName(t),full:t.displayName,logo:t.logo||(t.logos&&t.logos[0]&&t.logos[0].href),score:x.score,record:x.records&&x.records[0]&&x.records[0].summary,rank:x.curatedRank&&x.curatedRank.current,winner:x.winner}; }
+  return {ls:(x.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue),color:t.color,alt:t.alternateColor,lead:x.leaders,hits:x.hits,errors:x.errors,id:t.id,abbr:t.abbreviation,name:t.name,loc:t.location,short:shortName(t),full:t.displayName,logo:t.logo||(t.logos&&t.logos[0]&&t.logos[0].href),score:x.score,record:x.records&&x.records[0]&&x.records[0].summary,rank:x.curatedRank&&x.curatedRank.current,winner:x.winner}; }
 function norm(ev){
   const c=(ev.competitions&&ev.competitions[0])||{}; const cs=c.competitors||[];
   const home=cs.find(x=>x.homeAway==='home')||cs[0], away=cs.find(x=>x.homeAway==='away')||cs[1];
@@ -4962,12 +4962,74 @@ function hmNight(){
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-mtedit]'); if(!t) return; S.hm3.edit=!S.hm3.edit; renderHome(); });
 document.addEventListener('change',e=>{ if(e.target.id==='mtlg'){ S.hm3.addLg=e.target.value; renderHome(); }
   else if(e.target.id==='mtteam'&&e.target.value){ const [lg,id,ab,...nm]=e.target.value.split('|'); if(!S.fav[lg+'|'+id]) favToggle(lg,id,ab,nm.join('|')); renderHome(); } });
+/* ---------- the back page (Dec 27 2026, the owner picked these four): box scores, standings, the wire, the picks desk ---------- */
+S.bp=S.bp||{st:{},wire:{},all:false,div:false,lg:store.get('stlg')||''};
+const BP_ST={nfl:3,nba:2,nhl:3,mlb:3,epl:1,mls:2};   // ESPN's "level": 3 = divisions, 2 = conferences
+/* one line per player ESPN lists as a leader: football by category for the game, other sports each team's best */
+function bpLines(x){
+  const g=x.g, nm=a=>a?a.shortName||a.displayName||'':'', out=[], tm=id=>String(id)===String(g.home.id)?g.home.abbr:String(id)===String(g.away.id)?g.away.abbr:'';
+  const val=c=>{ const l=(c.leaders||[])[0]||{}, v=String(l.displayValue||''); return /^\d+(\.\d+)?$/.test(v)?`${v} ${String(c.shortDisplayName||c.displayName||'').toLowerCase()}`:v.toLowerCase(); };
+  if(AR_KIND[x.lg]==='fb') for(const c of (g.leaders||[]).slice(0,3)){ const l=(c.leaders||[])[0]; if(l&&l.athlete) out.push([tm((l.athlete.team||l.team||{}).id)||'',nm(l.athlete),val(c)]); }
+  else for(const t of [g.away,g.home]){ const L=(t.lead||[]).filter(c=>((c.leaders||[])[0]||{}).athlete), c=L.find(c=>c.name==='rating'&&/[a-z]/i.test(((c.leaders||[])[0]||{}).displayValue||''))||L.find(c=>c.name==='points')||L.find(c=>c.name!=='rating'); if(c&&!/^0\b/.test(c.leaders[0].displayValue||'')) out.push([t.abbr,nm(c.leaders[0].athlete),val(c)]); }
+  return out;
+}
+function bpBox(){
+  const today=ymd(new Date()), td=homeGames().filter(x=>x.g.state==='post'&&ymd(x.g.date)===today), yd=((S.hm3.ln||{}).ev||[]).filter(x=>x.g.state==='post'), L=(td.length?td:yd).filter(x=>x.lg!=='cbb'||nxFav(x.lg,x.g)||x.g.home.rank<=25||x.g.away.rank<=25); if(!L.length) return '';
+  const pr=x=>({nfl:0,nba:1,cfb:2,nhl:3,mlb:1})[x.lg]??4; L.sort((a,b)=>nxFav(b.lg,b.g)-nxFav(a.lg,a.g)||pr(a)-pr(b)||hhGap(a)-hhGap(b)); const n=S.bp.all?L.length:5;
+  const box=x=>{ const g=x.g, w=hxWin(g), k=Math.min(Math.max((g.away.ls||[]).length,(g.home.ls||[]).length),x.lg==='mlb'||x.lg==='cbase'?0:6), reg=(LEAGUES[x.lg]||{}).reg||(x.lg==='nhl'?3:4);
+    const row=(t,sd)=>`<tr class="${w===sd?'w':''}"><td>${esc(fpNm(t))}</td>${Array.from({length:k},(_,i)=>`<td>${esc((t.ls||[])[i]??'')}</td>`).join('')}<td><b>${esc(t.score||'0')}</b></td></tr>`;
+    return `<button class="bp-b" type="button" data-hgo="${x.lg}|${g.id}|${ymd(g.date)}" aria-label="${esc(fpLine(g))}"><table><thead><tr><th>${esc(HLG[x.lg]||'')}${/OT|SO/.test(g.detail||'')?' '+esc((g.detail.match(/\d*OT|SO/)||[''])[0]):''}</th>${Array.from({length:k},(_,i)=>`<th>${(LEAGUES[x.lg]||{}).soccer?i<2?i+1:'ET':i<reg?i+1:'OT'}</th>`).join('')}<th>T</th></tr></thead><tbody>${row(g.away,'away')}${row(g.home,'home')}</tbody></table>${bpLines(x).map(([t,p,v])=>`<span><b>${esc(p)}</b>${t?`, ${esc(t)}`:''}, ${esc(v)}</span>`).join('')}</button>`; };
+  const d=new Date(); if(!td.length) d.setDate(d.getDate()-1);
+  return `<section class="nx-card bp-box" aria-label="Box scores"><div class="nx-sh"><h2>Box scores</h2><span class="s">${d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'})}</span></div>${L.slice(0,n).map(box).join('')}${L.length>5?`<button class="nx-btn" type="button" data-bpall="1">${S.bp.all?'Show fewer':`All ${L.length} box scores`}</button>`:''}</section>`;
+}
+function bpStLoad(lg){
+  const c=S.bp.st[lg], now=Date.now(); if(c&&(c.busy||now-c.at<(c.g?30*6e4:6e4))) return; const o=S.bp.st[lg]={at:now,busy:true,g:c&&c.g};
+  getJSON(ESPNV2+LEAGUES[lg].path+'/standings?level='+BP_ST[lg],15000).then(j=>{ const G=[], walk=(n,p)=>{ if(!n) return; const E=((n.standings||{}).entries||[]); if(E.length) G.push({name:n.name||n.abbreviation||'',t:E.map(e=>{ const t=e.team||{}, s={}, v={}; (e.stats||[]).forEach(q=>{ const k=q.name||q.type; if(k){ s[k]=q.displayValue; v[k]=+q.value; } }); return {id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||t.displayName||'',s,v}; })}); (n.children||[]).forEach(q=>walk(q)); }; walk(j);
+    if(!G.length) throw new Error('empty'); o.g=G; }).catch(()=>{}).finally(()=>{ o.busy=false; if(S.league==='home') renderHome(); });
+}
+function bpStand(){
+  const L=Object.keys(BP_ST), mine=Object.values(S.fav).filter(t=>BP_ST[t.lg]&&inSeason(t.lg)), lg=L.includes(S.bp.lg)?S.bp.lg:(mine[0]||{}).lg||'nfl'; bpStLoad(lg);
+  const D=(S.bp.st[lg]||{}).g, k=AR_KIND[lg], num=x=>isFinite(x)?x:0;
+  const cols=lg==='nfl'?[['W','wins'],['L','losses'],['T','ties'],['Pct','winPercent'],['Strk','streak']]:lg==='nhl'?[['W','wins'],['L','losses'],['OT','otLosses'],['Pts','points']]:k==='sc'?[['W','wins'],['D','ties'],['L','losses'],['GD','pointDifferential'],['Pts','points']]:[['W','wins'],['L','losses'],['Pct','winPercent'],['GB','gamesBehind']];
+  const seg=`<div class="nx-seg hx-seg" role="group" aria-label="Standings">${L.map(l=>`<button type="button" data-bpst="${l}" aria-pressed="${l===lg}">${HLG[l]}</button>`).join('')}</div>`; let body='<p class="nx-mu">'+((S.bp.st[lg]||{}).busy?'Loading…':'Standings aren’t available right now.')+'</p>', more='';
+  if(D){ const key=k==='sc'||lg==='nhl'?t=>num(t.v.points)*1e4+num(t.v.pointDifferential)+num(t.v.wins)/100:t=>num(t.v.winPercent)*1e4+num(t.v.wins), F=D.filter(g=>g.t.some(t=>S.fav[lg+'|'+t.id])), use=F.length&&!S.bp.div?F:D;
+    const has=c=>!(c[1]==='ties'&&lg==='nfl')||use.some(g=>g.t.some(t=>t.v.ties>0)), C=cols.filter(has);
+    body=use.map(g=>`<table class="bp-t"><thead><tr><th>${esc(g.name.replace(/^(American|National) Football Conference/,m=>m[0]==='A'?'AFC':'NFC').replace(/ (Division|Conference)$/,'').replace(/^\d{4}-\d{2,4} (English )?/,''))}</th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${g.t.slice().sort((a,b)=>key(b)-key(a)).map(t=>`<tr class="${S.fav[lg+'|'+t.id]?'me':''}"><td><button type="button" data-team="${lg}|${esc(t.id)}|${esc(t.abbr)}|${esc(t.name)}">${esc(t.name)}</button></td>${C.map(c=>`<td>${esc(t.s[c[1]]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
+    if(F.length&&F.length<D.length) more=`<button class="nx-btn" type="button" data-bpdiv="1">${S.bp.div?'Just my teams’':'Every'} ${lg==='nba'||lg==='mls'?'conference':'division'}${S.bp.div?'s':''}</button>`; }
+  return `<section class="nx-card bp-st" aria-label="Standings"><div class="nx-sh"><h2>Standings</h2></div>${seg}${body}${more}</section>`;
+}
+/* The wire: ESPN's stories about followed teams. Roundups that tag half the league are left out; league news fills a thin day. */
+function bpWire(){
+  const W=S.bp.wire, now=Date.now(), F=Object.values(S.fav).filter(t=>LEAGUES[t.lg]&&LEAGUES[t.lg].path).slice(0,10), src=F.map(t=>({k:t.lg+'|'+t.id,lg:t.lg,id:t.id,ab:t.abbr})).concat([...new Set(F.map(t=>t.lg).filter(inSeason))].map(lg=>({k:lg,lg})));
+  for(const s of src){ if(W[s.k]&&now-W[s.k].at<(W[s.k].a?15*6e4:3*6e4)) continue; const o=W[s.k]={at:now,a:W[s.k]&&W[s.k].a};
+    getJSON(API+LEAGUES[s.lg].path+'/news?limit='+(s.id?12:15)+(s.id?'&team='+s.id:''),15000).then(j=>{ o.a=(j.articles||[]).map(a=>({id:String(a.id||a.headline),h:a.headline||'',d:new Date(a.published||a.lastModified),u:((a.links||{}).web||{}).href||'',ty:a.type||'',pr:!!a.premium,tm:[...new Set((a.categories||[]).filter(c=>c.type==='team'&&c.teamId).map(c=>String(c.teamId)))]})).filter(a=>a.h&&/^https:\/\/([a-z]+\.)*espn\.com\//.test(a.u)&&a.ty!=='Media'); if(S.league==='home') renderHome(); }).catch(()=>{}); }
+  const seen=new Set(), A=[], put=(a,ab)=>{ if(seen.has(a.id)||now-a.d>5*864e5) return; seen.add(a.id); A.push({...a,ab}); };
+  for(const s of src.filter(s=>s.id)) for(const a of (W[s.k]||{}).a||[]) if(a.tm.length<=3&&a.tm.includes(String(s.id))) put(a,s.ab);
+  A.sort((a,b)=>b.d-a.d); const top=A.splice(0,A.length).slice(0,7); if(top.length<5) for(const s of src.filter(s=>!s.id)) for(const a of (W[s.k]||{}).a||[]) put(a,HLG[s.lg]);
+  const all=top.concat(A.sort((a,b)=>b.d-a.d).slice(0,Math.max(0,6-top.length))); if(!all.length) return '';
+  const ago=d=>{ const m=Math.max(1,Math.round((now-d)/6e4)); return m<60?m+' min':m<1440?Math.round(m/60)+' hr':d.toLocaleDateString([], {weekday:'short'}); };
+  return `<section class="nx-card bp-w" aria-label="The wire"><div class="nx-sh"><h2>The wire</h2><span class="s">Your teams, from ESPN</span></div><ul>${all.map(a=>`<li><a href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.ab||'')}</b><span>${esc(a.h)}${a.pr?' <em>ESPN+</em>':''}</span><i>${ago(a.d)}</i></a></li>`).join('')}</ul></section>`;
+}
+/* The picks desk: how the model's winners did yesterday and all season (history.json), and the pick that stands out today */
+function bpDesk(){
+  if(NOODDS) return ''; const H=((S.histJson||{}).rows||[]).filter(r=>/[✓✗]/.test(r.result||'')), lgOf=r=>({ncaa:'cfb',ncaab:'cbb'})[String(r.lg).toLowerCase()]||String(r.lg).toLowerCase(), iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`, y=new Date(); y.setDate(y.getDate()-1);
+  const wk=new Date(); wk.setDate(wk.getDate()-7); const rec=a=>{ const w=a.filter(x=>x.ok).length; return {w,l:a.length-w,n:a.length}; }, pc=r=>r.n?Math.round(100*r.w/r.n)+'%':'';
+  const live=L=>L.filter(x=>x.g.state==='post'&&hxWin(x.g)).map(x=>{ const m=nxML(x.g,x.p||findPick(x.g,x.lg)); return m&&{id:x.g.id,lg:x.lg,ok:hxWin(x.g)===m.sd,win:m.m}; }).filter(Boolean);
+  const Y=H.filter(r=>r.date===iso(y)).map(r=>({id:String(r.key||'').split('|')[1],lg:lgOf(r),ok:r.result==='✓',win:+r.win})), ids=new Set(Y.map(x=>x.id)); for(const x of live((S.hm3.ln||{}).ev||[])) if(!ids.has(x.id)) Y.push(x);
+  const T=live(homeGames().filter(x=>ymd(x.g.date)===ymd(new Date()))), all=H.map(r=>({lg:lgOf(r),ok:r.result==='✓',date:r.date})), s=rec(all), w7=rec(all.filter(x=>x.date>=iso(wk)));
+  if(!s.n) return ''; const line=(l,r)=>r.n?`<tr><td>${l}</td><td>${r.w}–${r.l}</td><td>${pc(r)}</td></tr>`:'';
+  const by=HOME_LG.map(l=>[l,rec(all.filter(x=>x.lg===l))]).filter(q=>q[1].n>=20);
+  const pre=homeGames().filter(x=>x.g.state==='pre'&&ymd(x.g.date)===ymd(new Date())).map(x=>({x,m:nxML(x.g,x.p)})).filter(q=>q.m), val=pre.filter(q=>q.x.p.best&&q.x.p.value)[0], gap=pre.filter(q=>q.m.d>=3).sort((a,b)=>b.m.d-a.m.d)[0], top=val||gap||pre.sort((a,b)=>b.m.m-a.m.m)[0];
+  const pick=top?`<button class="bp-p" type="button" data-hgo="${top.x.lg}|${top.x.g.id}|${ymd(top.x.g.date)}"><span>${val?'Value pick':gap?'Where your model disagrees most':'Surest pick left today'}, ${esc(nxTime(top.x.g.date))}</span><b>${esc(fpNm(top.x.g[top.m.sd]))}</b><span>${Math.round(top.m.m)}% to win${top.m.v!=null?`; the market says ${Math.round(top.m.v)}%`:''}. ${esc(fpNm(top.x.g.away))} at ${esc(fpNm(top.x.g.home))}.</span></button>`:'';
+  return `<section class="nx-card bp-d" aria-label="The picks desk"><div class="nx-sh"><h2>The picks desk</h2><button class="go" type="button" data-l="hist">Track record</button></div>${pick}<table class="bp-t"><thead><tr><th>Picks to win</th><th>W–L</th><th>Right</th></tr></thead><tbody>${line('Today so far',rec(T))}${line('Yesterday',rec(Y))}${line('Last 7 days',w7)}${line('<b>This season</b>',s)}${by.map(([l,r])=>line(HLG[l],r)).join('')}</tbody></table><p class="hx-note">Winners only, no point spread. Most picks are favorites, so a high rate here isn’t the same as beating the odds.</p></section>`;
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-bpall],[data-bpst],[data-bpdiv]'); if(!t) return; if(t.dataset.bpall) S.bp.all=!S.bp.all; else if(t.dataset.bpdiv) S.bp.div=!S.bp.div; else { S.bp.lg=t.dataset.bpst; S.bp.div=false; store.set('stlg',S.bp.lg); } renderHome(); });
 function nxHomeTop(){
   hmLoad();
   const xs=nxScope();
   hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.lead?hhKey(B.lead.x):'';
   let h=B?fpHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
-  let cols=hmTeams()+hmNight();
+  let cols=hmTeams()+hmNight()+`<div class="bp"><div>${bpBox()}${bpDesk()}</div><div>${bpStand()}${bpWire()}</div></div>`;
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }

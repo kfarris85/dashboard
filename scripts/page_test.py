@@ -221,6 +221,22 @@ with sync_playwright() as p:
             first.locator("[data-more]").first.click()
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
+    # Dec 27 2026: Home's back page, with ESPN's real standings and news
+    errs.clear()
+    pg.evaluate("()=>{ const b=document.querySelector('.brand h1'); if(b) b.click(); }")
+    pg.wait_for_timeout(6000)
+    back = pg.evaluate("()=>{ const n=s=>document.querySelectorAll(s).length, d=document.querySelector('.bp-d'); return {box:n('.bp-b'),lines:n('.bp-b>span'),wire:n('.bp-w li'),desk:d?d.innerText.replace(/\\s+/g,' ').slice(0,420):'',bad:/NaN|undefined|\\[object/.test((document.querySelector('.bp')||{}).innerText||'')}; }")
+    check(not errs and not back["bad"] and "This season" in back["desk"], f"Home back page: {back}" + (f": {errs[0]}" if errs else ""))
+    for w in ("nfl", "nba", "nhl", "mlb", "epl", "mls"):
+        pg.evaluate("w=>{ const b=document.querySelector('[data-bpst=\"'+w+'\"]'); if(b) b.click(); }", w)
+        try:
+            pg.wait_for_selector(".bp-st .bp-t", timeout=15000)
+        except Exception:
+            pass
+        pg.evaluate("()=>{ const b=document.querySelector('[data-bpdiv]'); if(b) b.click(); }")
+        pg.wait_for_timeout(500)
+        t = pg.evaluate("()=>({n:document.querySelectorAll('.bp-st tbody tr').length,g:[...document.querySelectorAll('.bp-st th:first-child')].map(x=>x.innerText).slice(0,8),r:[...document.querySelectorAll('.bp-st tbody tr')].slice(0,2).map(x=>x.innerText.replace(/\\s+/g,' ')),blank:[...document.querySelectorAll('.bp-st tbody td')].filter(x=>!x.innerText.trim()).length})")
+        check(t["n"] >= 20 and not t["blank"], f"Home standings {w.upper()}: {t}")
     # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
     VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("arena", "Arena"), ("props", "Player props"),
              ("stars", "Best bets"), ("mv", "Multiview"), ("lines", "Line moves"),
