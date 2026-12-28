@@ -2815,9 +2815,10 @@ async function loadStatus(){
   // Dec 27 2026: daily files have nothing new to add when nobody plays (Christmas, the All-Star break). A file that looks old
   // is timed from the first game that finished after it was made; no games since = fine.
   await Promise.all(files.filter(f=>f.t&&['nba','cbb','mlb','cbase'].includes(f.lg)&&f.maxH<=30&&['warn','bad'].includes(stFileLevel(f))).map(async f=>{
-    try{ const L=LEAGUES[f.lg], q=new URLSearchParams({...(L.params||{}),limit:'500',dates:ymd(new Date(f.t-12*36e5))+'-'+ymd(new Date())});
-      const j=await getJSON(API+L.path+'/scoreboard?'+q,15000), T=(j.events||[]).filter(e=>((e.status||{}).type||{}).completed).map(e=>Date.parse(e.date)+3*36e5).filter(t=>t>f.t&&t<=Date.now()+3*36e5);
-      if(Array.isArray(j.events)){ f.since=T.length?Math.min(...T):null; f.quiet=!T.length; } }catch(e){} }));
+    try{ const L=LEAGUES[f.lg], days=[]; for(let t=f.t-12*36e5;t<Date.now()+12*36e5&&days.length<=12;t+=864e5){ const d=ymd(new Date(t)); if(d<=ymd(new Date())) days.push(d); }
+      if(days.length>12) return;   // ESPN refuses date ranges for college, so one call a day
+      const R=await Promise.all(days.map(d=>getJSON(API+L.path+'/scoreboard?'+new URLSearchParams({...(L.params||{}),dates:d}),15000))); if(R.some(j=>!Array.isArray(j.events))) return;
+      const T=R.flatMap(j=>j.events).filter(e=>((e.status||{}).type||{}).completed).map(e=>Date.parse(e.date)+3*36e5).filter(t=>t>f.t); f.since=T.length?Math.min(...T):null; f.quiet=!T.length; }catch(e){} }));
   // Dec 12 2026: data/gh_status.json (written every 15 min by Live Lines & Alerts) has the latest run of EVERY
   // workflow in both repos. The old GitHub call only saw the newest 60 runs, mostly live lines and Pages builds.
   // Dec 12 2026 (stats review): the status file is written by a Clock-started job, so if the Clock dies the file just
