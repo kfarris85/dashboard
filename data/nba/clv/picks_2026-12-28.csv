@@ -1,0 +1,5 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge
+NBA,2026-27,401910207,2026-12-28,6:30 PM,NO,TOR,pm,2026-12-28 15:07,ESPN scoreboard,TOR,65,,TOR,-4.5,-179,61.6,0.5
+NBA,2026-27,401910208,2026-12-28,7:00 PM,CLE,BOS,pm,2026-12-28 15:07,ESPN scoreboard,BOS,81,★,CLE,10.5,+319,22.9,0.5
+NBA,2026-27,401910209,2026-12-28,8:00 PM,GS,PHX,pm,2026-12-28 15:07,ESPN scoreboard,PHX,73,★,GS,9.5,+296,24.3,2.5
+NBA,2026-27,401910210,2026-12-28,9:30 PM,MIN,DEN,pm,2026-12-28 15:07,ESPN scoreboard,DEN,61,,MIN,5.5,+189,33.2,2.5
