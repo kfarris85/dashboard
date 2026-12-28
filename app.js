@@ -4489,17 +4489,20 @@ function nxMenuHTML(){
     +(NOODDS?'':it('props',ic('props'),'Player props',''))   /* Dec 27 2026 (the owner): replaces Fantasy */
     +it('bracket',ic('bracket'),'Brackets','')
     +`<div class="mgrp">Sports</div>`+lg+it('ufc',tag('UFC'),'UFC','')+it('pga',tag('PGA'),'PGA Tour','')
-    +`<div class="mgrp">Tools</div>`
-    +(NOODDS?it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')+it('status',blank,'System status','',`<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span>`)
-    :it('stars',blank,'Today’s best','')+it('lines',blank,'Line check','')
-    +it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')
-    +`<details class="nx-rs"${S.nxRs||['hist','status'].includes(S.league)?' open':''}><summary>Record &amp; system<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span><span class="nx-chev">${NXI.chev}</span></summary>`
-    +it('hist',blank,'Track record','')+it('status',blank,'System status','')+`</details>`)
-    +`<button type="button" class="nx-tg" data-ledtk="1" aria-pressed="${!!S.ledTk}"><span>Scoreboard ticker</span><span class="ms">${S.ledTk?'On':'Off'}</span></button>`
-    +`${Awake.can?`<button type="button" class="nx-tg" data-awake="1" aria-pressed="${Awake.on()}"><span>Keep screen on</span><span class="ms">${Awake.label()}</span></button>`:''}`
-    +`<button type="button" class="nx-tg" data-noodds="1" aria-pressed="${!NOODDS}"><span>Betting odds &amp; picks</span><span class="ms">${NOODDS?'Off':'On'}</span></button>`;
+    +nxTools(it,blank);
 }
-document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('nx-rs')) S.nxRs=e.target.open; },true);
+/* Dec 27 2026 (the owner: "make the tools a collapsible submenu"): everything under Tools folds, switches included. It remembers whether
+   you left it open, and opens by itself while you're on one of its pages. The dot is System status, so a problem shows when it's folded. */
+const NX_TL=['stars','lines','odds','ranks','hist','status'];
+function nxTools(it,blank){
+  const dot=`<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span>`, sw=(d,on,l,v)=>`<button type="button" class="nx-tg" data-${d}="1" aria-pressed="${on}"><span>${l}</span><span class="ms">${v}</span></button>`;
+  const open=store.get('nxtl')==='1'||(NX_TL.includes(S.league)&&S.nxTlShut!==S.league);
+  return `<details class="nx-rs nx-tl"${open?' open':''}><summary>Tools${dot}<span class="nx-chev">${NXI.chev}</span></summary>`
+    +(NOODDS?'':it('stars',blank,'Today’s best','')+it('lines',blank,'Line check',''))+it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')+(NOODDS?'':it('hist',blank,'Track record',''))+it('status',blank,'System status','',dot)
+    +sw('ledtk',!!S.ledTk,'Scoreboard ticker',S.ledTk?'On':'Off')+(Awake.can?sw('awake',Awake.on(),'Keep screen on',Awake.label()):'')+sw('noodds',!NOODDS,'Betting odds &amp; picks',NOODDS?'Off':'On')+`</details>`;
+}
+document.addEventListener('click',e=>{ const s=e.target.closest('.nx-tl>summary'); if(!s) return; const open=!s.parentNode.open; store.set('nxtl',open?'1':'0'); S.nxTlShut=open?null:S.league;
+  if(open) setTimeout(()=>s.scrollIntoView({block:'start',behavior:'smooth'}),30); });   // its list starts at the bottom of a phone screen
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-nxpick],[data-nxmenu]'); if(!t) return;
   if(t.dataset.nxpick){ S.nxPick=!S.nxPick; renderMV(); return; }
@@ -5057,12 +5060,68 @@ function bpDesk(){
   return `<section class="nx-card bp-d" aria-label="The picks desk"><div class="nx-sh"><h2>The picks desk</h2><button class="go" type="button" data-l="hist">Track record</button></div>${pick}<table class="bp-t"><thead><tr><th>Picks to win</th><th>W–L</th><th>Right</th></tr></thead><tbody>${line('Today so far',rec(T))}${line('Yesterday',rec(Y))}${line('Last 7 days',w7)}${line('<b>This season</b>',s)}${by.map(([l,r])=>line(HLG[l],r)).join('')}</tbody></table><p class="hx-note">Winners only, no point spread. Most picks are favorites, so a high rate here isn’t the same as beating the odds.</p></section>`;
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-bpall],[data-bpst],[data-bpdiv]'); if(!t) return; if(t.dataset.bpall) S.bp.all=!S.bp.all; else if(t.dataset.bpdiv) S.bp.div=!S.bp.div; else { S.bp.lg=t.dataset.bpst; S.bp.div=false; store.set('stlg',S.bp.lg); } renderHome(); });
+/* ---------- the weekly issue (Dec 27 2026, the owner: "I like the team zine. Add it to the home screen"): last week's picks as a
+   small magazine. scripts/weekly_issue.py boils the week down to data/weekly.json after every publish; a new issue starts
+   on Sunday once Saturday is graded. znCard() is the cover on Home, znRead() the full-screen pages: one at a time on a
+   phone, two side by side on an open Fold or a computer. Swipe, tap, arrow keys; Back closes it. ---------- */
+const ZN={i:0,open:false,wide:false,at:0,d:null};
+function znLoad(){ const now=Date.now(); if(now-ZN.at<2*36e5) return; ZN.at=now;
+  fetch('data/weekly.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(!j||!j.all){ ZN.at=now-2*36e5+6e4; return; } ZN.d=j; ZN.P=null; if(S.league==='home') renderHome(); }); }
+const znOK=()=>{ const d=ZN.d; return !NOODDS&&d&&d.all.n>=20&&d.cover&&Date.now()-new Date(d.end+'T12:00:00')<11*864e5; };   // off with the odds switch, in a week with few picks, and when the file is stale
+const znDay=s=>new Date(s+'T12:00:00').toLocaleDateString([], {month:'short',day:'numeric'});
+function znBall(lg){   // the cover art follows the sport of the story
+  const k='#16130F', id='zn'+(ZN.uid=(ZN.uid||0)+1), oval=lg==='NFL'||lg==='CFB', puck=lg==='NHL', base=lg==='MLB'||lg==='Baseball';
+  const shape=a=>oval?`<path d="M8 200C60 66 340 66 392 200C340 334 60 334 8 200Z" ${a}/>`:`<circle cx="200" cy="200" r="190" ${a}/>`;
+  const art=oval?`<path d="M64 128C84 172 84 228 64 272M336 128C316 172 316 228 336 272"/><path d="M130 200H270M150 180V220M175 180V220M200 180V220M225 180V220M250 180V220" stroke="#fff"/>`
+    :puck?`<circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="58"/>`:base?`<path d="M74 58C136 140 136 260 74 342M326 58C264 140 264 260 326 342M112 128l-30 14M122 172l-34 6M122 228l-34-6M112 272l-30-14M288 128l30 14M278 172l34 6M278 228l34-6M288 272l30-14"/>`
+    :`<path d="M12 172C110 210 290 210 388 172M200 10C182 120 182 280 200 390M66 66c74 70 74 198 0 268M334 66c-74 70-74 198 0 268"/>`;
+  return `<svg viewBox="0 0 400 400" class="zb" aria-hidden="true"><defs><pattern id="${id}d" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6.5" cy="6.5" r="4.4" fill="${k}"/></pattern><radialGradient id="${id}g" cx="34%" cy="30%" r="78%"><stop offset=".45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="${id}m">${shape(`fill="url(#${id}g)"`)}</mask></defs>${shape('fill="#FF5A36"')}${shape(`fill="url(#${id}d)" mask="url(#${id}m)" opacity=".8"`)}<g fill="none" stroke="${k}" stroke-width="9">${art}${shape('')}</g></svg>`;
+}
+function znPages(){
+  const d=ZN.d, c=d.cover, h=d.hero, mx=Math.max(1,...d.days.map(x=>x.n)), the=g=>g.one?esc(g.l):'the '+esc(g.l), pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+  const rows=(L,f)=>L.map(r=>`<li${(r.w+r.l).length>30||r.pick.length>17?' class="s"':''}><b>${esc(r.w)} ${r.ws}, ${esc(r.l)} ${r.ls}</b><span>${f(r)}</span></li>`).join(''), T=(L,f)=>L.map(o=>`<span><b>${esc(o.t)}</b>${esc(o.lg)}, ${f(o.n)}</span>`).join('');
+  const A=[
+    `<div class="z z1">${znBall(c.lg)}<div class="zm">Game Center <b>Weekly</b></div><p class="zi">${znDay(d.a)} to ${znDay(d.end)}</p><div class="zs${c.ws>99&&c.ls>99?' lg':''}"><span>${c.ws}</span><i>${c.ls}</i></div><h2>${esc(c.w)} blow up the pick</h2><p class="zt">The model had ${the(c)} at ${c.win}%. ${c.one?'It':'They'} lost by ${c.ws-c.ls}.</p></div>`,
+    `<div class="z z2"><p>Winners picked right</p><strong>${d.all.w}</strong><p class="of">out of ${d.all.n}</p><div class="zp"><i style="width:${d.all.p}%"></i></div><p class="zt">That’s ${d.all.p}%.${d.prev.n?` The week before was ${d.prev.p}%.`:''}</p></div>`,
+    `<div class="z z3"><h2>Day by day</h2><div class="zd">${d.days.map(x=>`<div><b>${x.n?x.w+'–'+x.l:''}</b><i style="height:${x.n?Math.max(4,x.n/mx*100):0}%"><u style="height:${x.p}%"></u></i><span>${new Date(x.d+'T12:00:00').toLocaleDateString([], {weekday:'short'})}</span></div>`).join('')}</div><table>${d.lg.map(r=>`<tr><th>${esc(r.lg)}</th><td>${r.w}–${r.l}</td><td>${r.p}%</td></tr>`).join('')}</table></div>`,
+    h?`<div class="z z4"><p class="k">Call of the week</p><h2>${esc(h.pick)}, over the odds</h2><div class="zv"><div><b>${h.win}%</b><span>the model</span></div><div class="mk"><b>${h.veg}%</b><span>the market</span></div></div><p class="zf">${h.ws}–${h.ls}</p><p class="zt">Beat ${the(h)} on ${znDay(h.date)}.</p></div>`:'',
+    d.hit.length>1?`<div class="z z5"><h2>It also liked these more than Vegas did</h2><ul>${rows(d.hit,r=>`${esc(r.pick)}: model ${r.win}%, market ${r.veg}%`)}</ul></div>`:'',
+    d.miss.length>1?`<div class="z z6"><h2>We’d like these back</h2><ul>${rows(d.miss,r=>`Picked ${esc(r.pick)} at ${r.win}%`)}</ul></div>`:'',
+    d.trust.length&&d.fool.length?`<div class="z z7"><section><h2>Easy to read</h2><div>${T(d.trust,n=>n+'–0')}</div></section><section><h2>Fooled us</h2><div>${T(d.fool,n=>'0–'+n)}</div></section><p class="zt">How the model did in each team’s games.</p></div>`:'',
+    `<div class="z z8"><p class="k">Against the spread</p><strong>${d.ats.w}–${d.ats.l}</strong><p class="zt">${d.ats.w+d.ats.l?`${d.ats.p}% right. At normal odds you need 52.4% to break even, so betting them all would have ${d.ats.p>=52.4?'made money':d.ats.p>=50?'lost a little':'lost money'}.`:'No spread picks this week.'}</p><p class="zn">Next issue Sunday</p></div>`].map((p,i)=>[p,i]).filter(q=>q[0]);
+  if(A.length%2){ const i=A.findIndex(q=>q[1]===4); A.splice(i>0?i:A.length-2,1); }   // spreads need an even number of pages
+  return A.map(q=>q[0]);
+}
+function znCard(){
+  znLoad(); if(!znOK()) return ''; if(ZN.card&&ZN.card.d===ZN.d) return ZN.card.h; const d=ZN.d;
+  const h=`<section class="nx-card zn-c" aria-label="The weekly issue"><button type="button" class="zn-cv" data-zn="0" aria-label="Open this week’s issue"><i></i><i></i><span class="zp0">${znPages()[0]}</span></button><div><div class="nx-sh"><h2>The weekly issue</h2></div><p>${znDay(d.a)} to ${znDay(d.end)}. ${d.all.w} winners, ${d.all.l} misses, and one pick that blew up.</p><button type="button" class="zn-go" data-zn="0">Read it</button></div></section>`;
+  ZN.card={d,h}; return h;
+}
+function znRead(){
+  let el=$('znr'); if(!el){ el=document.createElement('div'); el.id='znr'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','The weekly issue'); document.body.append(el); }
+  const P=ZN.open?ZN.P:(ZN.P=znPages()), wide=innerWidth>=640&&innerWidth/innerHeight>.62; ZN.wide=wide; ZN.n=P.length; const L=wide?Array.from({length:Math.ceil(P.length/2)},(_,i)=>[P[i*2],P[i*2+1]]):P.map(p=>[p,'']);
+  el.innerHTML=`<button type="button" class="zn-x" data-znx="1" aria-label="Close">✕</button><div class="zn-b ${wide?'w':''}">${L.map(([f,b],i)=>`<div class="lf" data-lf="${i}"><div class="pg f">${f}</div><div class="pg b">${b||''}</div></div>`).join('')}</div><div class="zn-nv"><button type="button" data-znd="-1">Back</button><div>${P.map((_,i)=>`<i data-d="${i}"></i>`).join('')}</div><button type="button" data-znd="1">Next page</button></div>`;
+  document.documentElement.classList.add('zn-on'); if(!ZN.open){ try{ history.pushState(Object.assign({},history.state,{zn:1}),'',location.hash); }catch(e){} } ZN.open=true; znSync(); el.querySelector('[data-znd="1"]').focus({preventScroll:true});
+}
+function znSync(){
+  const el=$('znr'), w=ZN.wide, N=w?ZN.n/2:ZN.n-1, k=w?Math.ceil(ZN.i/2):ZN.i, L=[...el.querySelectorAll('.lf')]; L.forEach((l,i)=>{ l.classList.toggle('t',i<k); l.style.zIndex=i<k?i+1:L.length*2-i; });
+  const b=el.querySelector('.zn-b'); b.style.setProperty('--sh',w?(k===0?'-25%':k===L.length?'25%':'0%'):'0%'); const on=w?[k*2-1,k*2]:[ZN.i]; el.querySelectorAll('[data-d]').forEach((d,i)=>d.classList.toggle('on',on.includes(i))); el.querySelector('[data-znd="-1"]').disabled=k===0; const nx=el.querySelector('[data-znd="1"]'); nx.textContent=k===N?'Close':k===0?'Open':'Next page';
+}
+function znGo(d){ const w=ZN.wide; let k=(w?Math.ceil(ZN.i/2):ZN.i)+d; const mx=w?ZN.n/2:ZN.n-1; if(k>mx) return znClose(); k=Math.max(0,k); ZN.i=w?Math.min(ZN.n-1,k*2):k; znSync(); }
+function znShut(){ ZN.open=false; document.documentElement.classList.remove('zn-on'); const e=$('znr'); if(e) e.remove(); const c=document.querySelector('.zn-go'); if(c) c.focus({preventScroll:true}); }
+function znClose(){ if((history.state||{}).zn) history.back(); else znShut(); }   // the phone's Back button and Close do the same thing
+window.addEventListener('popstate',e=>{ if(ZN.open){ e.stopImmediatePropagation(); znShut(); } },true);
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-zn],[data-znx],[data-znd]'); if(t){ if(t.dataset.zn!=null){ ZN.i=0; znRead(); } else if(t.dataset.znx) znClose(); else znGo(+t.dataset.znd); return; } const p=ZN.open&&!ZN.sw&&e.target.closest('.zn-b'); if(p){ const r=p.getBoundingClientRect(); znGo(e.clientX<r.left+r.width*.35?-1:1); } });
+document.addEventListener('keydown',e=>{ if(!ZN.open) return; if(e.key==='Escape') znClose(); if(e.key==='ArrowRight'){ e.preventDefault(); znGo(1); } if(e.key==='ArrowLeft'){ e.preventDefault(); znGo(-1); } });
+document.addEventListener('touchstart',e=>{ if(ZN.open){ ZN.x=e.touches[0].clientX; ZN.sw=false; } },{passive:true}); document.addEventListener('touchend',e=>{ if(!ZN.open||ZN.x==null) return; const d=e.changedTouches[0].clientX-ZN.x; ZN.x=null; if(Math.abs(d)>40){ ZN.sw=true; setTimeout(()=>ZN.sw=false,350); znGo(d<0?1:-1); } },{passive:true});
+addEventListener('resize',()=>{ if(ZN.open&&(innerWidth>=640&&innerWidth/innerHeight>.62)!==ZN.wide) znRead(); });
 function nxHomeTop(){
   hmLoad();
   const xs=nxScope();
   hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.lead?hhKey(B.lead.x):'';
   let h=B?fpHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
   let cols=hmTeams()+hmNight()+`<div class="bp"><div>${bpBox()}${bpDesk()}</div><div>${bpStand()}${bpWire()}</div></div>`;
+  h+=znCard();
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }

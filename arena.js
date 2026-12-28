@@ -62,7 +62,7 @@ const arShotOk=(x,p,zn)=>{ const aid=String(x.g.away.id); if(!arF(p.team===aid?'
   if(S.ar.clu&&!arClutch(x.lg,p)) return false; if(zn||S.ar.bv==='z') return true;
   return f==='all'||(f==='made'?p.made:f==='miss'?!p.made:p.pa===3||/three point/i.test(p.txt)); };
 const arNone=(all,n,w)=>all&&!n?`<div class="ax-none"><b>No ${w} match these filters</b><button type="button" data-arclr="1">Clear filters</button></div>`:'';
-function arReset(){ Object.assign(S.ar,{sf:'both',sp:0,fv:'this',fp:'all',sh:'all',pl:'',clu:false}); }
+function arReset(){ Object.assign(S.ar,{sf:'both',sp:0,sh:'all',pl:'',clu:false}); }
 arReset(); if(S.ar.gm===undefined) S.ar.gm=store.get('argm')||'';
 /* game filters: a league tab says which sport, these say which games */
 const AR_TIGHT={fb:8,bb:6,hk:1,sc:1,bs:2};
@@ -595,10 +595,8 @@ function arSub(x,sm){
 }
 /* ---------- the filters under the field ---------- */
 function arFiltBar(x,sm){
-  const g=x.g, k=AR_KIND[x.lg]; if(g.state==='pre'||!sm) return '';
+  const g=x.g, k=AR_KIND[x.lg]; if(g.state==='pre'||!sm||k==='fb') return '';   // football: the field is always the current drive (the owner took the Show and Plays filters off, Dec 27 2026)
   const o=(a,v,on,l)=>`<button type="button" data-${a}="${v}" aria-pressed="${!!on}">${esc(l)}</button>`, G=(lab,h,c)=>`<div class="ax-fg${c?' '+c:''}" role="group" aria-label="${lab}"><span>${lab}</span><div>${h}</div></div>`;
-  if(k==='fb'){ const fin=g.state==='post', V=[['this',fin?'Final':'This drive'],['last',fin?'Previous':'Last'],['sc','Scoring'],['all','All']], P=[['all','All'],['run','Runs'],['pass','Passes'],['big','20+ yards']];
-    return `<div class="ax-f">${G('Show',V.map(([v,l])=>o('arfv',v,S.ar.fv===v,l)).join(''))}${G('Plays',P.map(([v,l])=>o('arfp',v,S.ar.fp===v,l)).join(''))}</div>`; }
   const tb=G('Team',[['both','Both'],['a',g.away.abbr||'Away'],['h',g.home.abbr||'Home']].map(([v,l])=>o('arsf',v,S.ar.sf===v,l)).join(''));
   if(k==='bs') return `<div class="ax-f">${tb}${G('Pitches',o('arzm','ab',S.ar.zm!=='p','This at-bat')+o('arzm','p',S.ar.zm==='p','Pitcher’s game'))}</div>`;
   const reg=k==='sc'?2:k==='hk'?3:x.lg==='cbb'?2:4, n=Math.min(Math.max(arMaxQ(sm),1),reg+3), lab=q=>k==='sc'?(q===1?'1st':q===2?'2nd':'Extra'):q<=reg?(x.lg==='cbb'?AR_ORD(q):String(q)):k==='hk'?(q===4?'OT':'SO'):q===reg+1?'OT':(q-reg)+'OT';
@@ -615,7 +613,7 @@ function arFiltBar(x,sm){
   return `<div class="ax-f${S.ar.mf?' open':''}">${tb}${vw}${pb}${sh}${pl}${cl}<button type="button" class="ax-mf" data-armf="1" aria-expanded="${!!S.ar.mf}">${S.ar.mf?'Fewer filters':`More filters: ${k==='bb'?'made or missed, 3s, player, clutch':'on goal, goals, player'}`}${on?` <b>${on} on</b>`:''}</button></div>`;
 }
 /* ---------- football: drives and the field ---------- */
-const AR_PC={run:'#F59E0B',pass:'#38BDF8',inc:'#94A3B8',sack:'#EF4444',td:'#22C55E',to:'#C084FC',pen:'#F472B6',oth:'#94A3B8'}, AR_DC={td:'#22C55E',fg:'#EAB308',pt:'#94A3B8',to:'#C084FC',dn:'#EF4444',lv:'#38BDF8',ot:'#94A3B8'}, AR_DL={td:'TD',fg:'FG',pt:'Punt',to:'TO',dn:'Downs',lv:'Now',ot:''};
+const AR_PC={run:'#F59E0B',pass:'#38BDF8',inc:'#94A3B8',sack:'#EF4444',td:'#22C55E',to:'#C084FC',pen:'#F472B6',oth:'#94A3B8'};
 const arAllDr=sm=>sm&&sm.k==='fb'?(sm.drives||[]).concat(sm.cur?[sm.cur]:[]):[];
 const arDrCls=d=>{ const r=(d.res||'')+' '+(d.desc||''); if(d.live) return 'lv'; if(/(interception|fumble|blocked|punt|kickoff|safety).*touchdown|return touchdown/i.test(d.res||'')) return 'to'; if(/touchdown/i.test(r)) return 'td';   /* Dec 15 2026 (the owner): a pick-six or fumble-return TD is the OTHER team's score: show it as a turnover, not a TD drive */ if(/field goal/i.test(d.res||'')&&!/miss|block/i.test(d.res||'')) return 'fg'; if(/punt/i.test(r)) return 'pt'; if(/interception|fumble|turnover|blocked/i.test(r)) return 'to'; if(/downs|missed|safety/i.test(r)) return 'dn'; return 'ot'; };
 function arDrSpan(g,d){   // where a drive started and ended, 0 = the away team's goal line
@@ -624,20 +622,16 @@ function arDrSpan(g,d){   // where a drive started and ended, 0 = the away team'
   if(c==='to'&&lp.s) e=Math.max(0,Math.min(100,abs(lp.s.ytez,lp.s.team)+dir*(lp.sy||0))); if(c==='to'&&/touchdown/i.test(d.res||'')) e=s+dir*2;   // a pick-six: the drive ends where the ball was lost
   return {d,dir,s,e,c,T:d.tid===aid?g.away:g.home};
 }
-const arPlOk=p=>{ const f=S.ar.fp||'all', t=p.ty||''; return f==='all'||(f==='run'?/rush/i.test(t):f==='pass'?/pass|sack|intercept/i.test(t):Math.abs(p.sy)>=20&&!/penalty/i.test(t)); };
 function arFieldCard(x,sm){
   const g=x.g, A=g.away, H=g.home, aid=String(A.id), si=g.state==='in'?(g.situation||{}):{};
-  const abs=(ytez,tid)=>String(tid)===aid?100-ytez:ytez, dirOf=tid=>String(tid)===aid?1:-1, all=arAllDr(sm), fv=S.ar.fv||'this', fp=S.ar.fp||'all';
-  const dv=sm&&sm.k==='fb'?(sm.cur||sm.drives[sm.drives.length-1]||null):null, plays=dv?dv.plays:[], many=fv==='sc'||fv==='all';
-  const sd=fv==='last'?all.slice(-2,-1):many?all.filter(d=>fv==='all'||d.score||/^(td|fg)$/.test(arDrCls(d))):dv?[dv]:[], src=sd.flatMap(d=>d.plays).filter(p=>p.s&&!arNoBar(p.ty)), pl=src.filter(arPlOk);
-  const lines=many&&fp==='all'?sd.map(d=>arDrSpan(g,d)).filter(Boolean):null, n=lines?lines.length:pl.length, gap=n>1?Math.min(11,68/(n-1)):0, thin=n>13;
+  const abs=(ytez,tid)=>String(tid)===aid?100-ytez:ytez, dirOf=tid=>String(tid)===aid?1:-1;
+  const dv=sm&&sm.k==='fb'?(sm.cur||sm.drives[sm.drives.length-1]||null):null, plays=dv?dv.plays:[];
+  const pl=plays.filter(p=>p.s&&!arNoBar(p.ty)), n=pl.length, gap=n>1?Math.min(11,68/(n-1)):0, thin=n>13;
   let arc='';
-  const bars=lines?lines.map((q,j)=>{ const top=(16+j*gap).toFixed(1)+'%', lo=Math.min(q.s,q.e), w=Math.max(.6,Math.abs(q.e-q.s))/1.2, cl=AR_DC[q.c];
-      return `<i class="ar-bar last${thin?' th':''}" style="top:${top};left:${arX(lo)};width:${w.toFixed(3)}%;background:${cl}"></i><i class="ax-hd ${q.dir>0?'r':'l'}" style="top:${top};left:${arX(q.e)};--c:${cl}"></i>${!thin&&AR_DL[q.c]?`<span class="ar-yl last" style="top:${top};left:${arX(q.s)};transform:translate(${q.dir>0?'calc(-100% - 6px)':'6px'},-50%)">${AR_DL[q.c]}</span>`:''}`; }).join('')
-    :pl.map((p,j)=>{ const k=arKind(p), d=dirOf(p.s.team), f=abs(p.s.ytez,p.s.team);
+  const bars=pl.map((p,j)=>{ const k=arKind(p), d=dirOf(p.s.team), f=abs(p.s.ytez,p.s.team);
     let t=k==='td'?(d>0?100:0):k==='inc'?f:f+d*p.sy; t=Math.max(0,Math.min(100,t));
-    const lo=Math.min(f,t), w=Math.abs(t-f)/1.2, top=(16+j*gap).toFixed(1)+'%', last=many||(j===n-1), C=AR_PC[k];
-    if(j===n-1&&fv==='this'&&p===src[src.length-1]&&/pass/i.test(p.ty)&&k!=='sack'){ const yy=16+j*gap, tt=Math.max(0,Math.min(100,k==='inc'?f+d*12:t)); arc=`<svg class="ar-arc${k==='inc'?' inc':''}" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${(10+f).toFixed(2)} ${yy.toFixed(2)} Q${(10+(f+tt)/2).toFixed(2)} ${(yy-16).toFixed(2)} ${(10+tt).toFixed(2)} ${yy.toFixed(2)}" pathLength="100"/></svg>`; }
+    const lo=Math.min(f,t), w=Math.abs(t-f)/1.2, top=(16+j*gap).toFixed(1)+'%', last=j===n-1, C=AR_PC[k];
+    if(last&&/pass/i.test(p.ty)&&k!=='sack'){ const yy=16+j*gap, tt=Math.max(0,Math.min(100,k==='inc'?f+d*12:t)); arc=`<svg class="ar-arc${k==='inc'?' inc':''}" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${(10+f).toFixed(2)} ${yy.toFixed(2)} Q${(10+(f+tt)/2).toFixed(2)} ${(yy-16).toFixed(2)} ${(10+tt).toFixed(2)} ${yy.toFixed(2)}" pathLength="100"/></svg>`; }
     return `<i class="ar-bar${k==='inc'?' inc':''}${last?' last':''}${thin?' th':''}" style="top:${top};left:${arX(lo)};width:${w.toFixed(3)}%;background:${C}${last?`;transform-origin:${t>=f?'left':'right'} center`:''}"></i><i class="ar-dot${last?' last':''}${thin?' th':''}" style="top:${top};left:${arX(t)};border-color:${C};background:${k==='inc'?'transparent':C}"></i>`; }).join('');
   let ball=null, fd=null, poss=null;
   const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim());
@@ -655,18 +649,16 @@ function arFieldCard(x,sm){
     break; }
   const half=/half/i.test(g.detail||''); if(half) ball=fd=poss=null;   // ESPN leaves a made-up spot on the goal line at halftime
   if(fd!=null) fd=Math.max(0,Math.min(100,fd));
-  const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20), now=fv==='this', P=arPair(g);
+  const rz=ball!=null&&poss&&g.state==='in'&&(dirOf(poss)>0?ball>=80:ball<=20), P=arPair(g);
   const ez=(t,side,c)=>`<div class="ar-ez ${side}" style="background:${c}"><span>${esc(String(t.name||t.abbr||'').toUpperCase())}</span></div>`;
   const msg=g.state==='pre'?`Kickoff ${nxDay(g.date)+nxTime(g.date)}`:g.state==='post'?'':half?'Halftime':si.downDistanceText||(dv&&!sm.cur?`${dv.ab} ${dv.res||''}`.trim():'');
-  const pT=poss?(poss===aid?A:H):null, aria=g.state==='pre'?'Field before kickoff':`${pT?pT.short+' ball':''}${ball!=null?' at the '+(ball<50?A.abbr:H.abbr)+' '+Math.round(ball<50?ball:100-ball):''}. ${n} ${lines?'drives':'plays'} drawn.`;
+  const pT=poss?(poss===aid?A:H):null, aria=g.state==='pre'?'Field before kickoff':`${pT?pT.short+' ball':''}${ball!=null?' at the '+(ball<50?A.abbr:H.abbr)+' '+Math.round(ball<50?ball:100-ball):''}. ${n} plays drawn.`;
   const from=S.ar.ballAt[arKey(x)]; if(ball!=null) S.ar.ballAt[arKey(x)]=ball;
   const ytx=[10,20,30,40,50,60,70,80,90].map(a=>`<span class="ax-yn" style="left:${arX(a)}">${a<=50?a:100-a}</span>`).join('');
-  const lg=lines?[['td','Touchdown'],['fg','Field goal'],['pt','Punt'],['to','Turnover'],['dn','Downs or missed'],['lv','In progress']].filter(([c])=>lines.some(q=>q.c===c)).map(([c,l])=>`<span><i style="background:${AR_DC[c]}"></i>${l}</span>`).join('')
-    :[['run','Run'],['pass','Pass'],['inc','Incomplete'],['sack','Sack'],['td','Touchdown'],['to','Turnover'],['pen','Penalty']].filter(([c])=>pl.some(p=>arKind(p)===c)).map(([c,l])=>`<span><i style="background:${AR_PC[c]}"></i>${l}</span>`).join('');
+  const lg=[['run','Run'],['pass','Pass'],['inc','Incomplete'],['sack','Sack'],['td','Touchdown'],['to','Turnover'],['pen','Penalty']].filter(([c])=>pl.some(p=>arKind(p)===c)).map(([c,l])=>`<span><i style="background:${AR_PC[c]}"></i>${l}</span>`).join('');
   return {fr:`<div class="ar-bw fb">${arBoard(x,sm,msg?msg+(rz&&!/red zone/i.test(msg)?' · Red zone':''):'')}<u></u><u></u>
-    <div class="ar-3d" role="img" aria-label="${esc(aria)}"><div class="ar-plane">${AR_TURF2}${ytx}${ez(A,'l',P.a)}${ez(H,'r',P.h)}${rz&&now?`<i class="ar-rz" style="left:${dirOf(poss)>0?arX(80):arX(0)};width:${(20/1.2).toFixed(3)}%"></i>`:''}${bars}${ball!=null&&now?`<i class="ar-los" style="left:${arX(ball)}"></i>`:''}${fd!=null&&now?`<i class="ar-fd" style="left:${arX(fd)}"></i>`:''}${arc}${ball!=null&&now?`<i class="ar-ball" style="left:${arX(ball)};--from:${from!=null?arX(from):arX(ball)}"></i>`:''}</div>
-    ${g.state!=='pre'&&sm&&!n?(fv==='this'&&fp==='all'?'':arNone(1,0,lines?'drives':'plays')):''}</div></div>`,
-    leg:g.state==='pre'?'':`<div class="ar-leg">${ball!=null&&now?`<span><i style="background:#3B82F6"></i>Ball</span>${fd!=null?'<span><i style="background:#FACC15"></i>First down</span>':''}`:''}${lg}<span class="mu">${esc(A.abbr||'')} drives → · ← ${esc(H.abbr||'')}</span></div>`};
+    <div class="ar-3d" role="img" aria-label="${esc(aria)}"><div class="ar-plane">${AR_TURF2}${ytx}${ez(A,'l',P.a)}${ez(H,'r',P.h)}${rz?`<i class="ar-rz" style="left:${dirOf(poss)>0?arX(80):arX(0)};width:${(20/1.2).toFixed(3)}%"></i>`:''}${bars}${ball!=null?`<i class="ar-los" style="left:${arX(ball)}"></i>`:''}${fd!=null?`<i class="ar-fd" style="left:${arX(fd)}"></i>`:''}${arc}${ball!=null?`<i class="ar-ball" style="left:${arX(ball)};--from:${from!=null?arX(from):arX(ball)}"></i>`:''}</div></div></div>`,
+    leg:g.state==='pre'?'':`<div class="ar-leg">${ball!=null?`<span><i style="background:#3B82F6"></i>Ball</span>${fd!=null?'<span><i style="background:#FACC15"></i>First down</span>':''}`:''}${lg}<span class="mu">${esc(A.abbr||'')} drives → · ← ${esc(H.abbr||'')}</span></div>`};
 }
 function arDriveChart(x,sm){
   const g=x.g, P=a=>6+a*0.88, L=arAllDr(sm).map(d=>arDrSpan(g,d)).filter(Boolean).reverse(); if(!L.length) return '';   // Dec 14 2026 (the owner): newest drive on top
@@ -759,8 +751,8 @@ function arTail(x,sm){   // the long lists stay folded until asked for (a comput
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-argt]'); if(!t) return; const v=t.dataset.argt; S.ar.gt=S.ar.gt===v?'':v; store.set('argt2',S.ar.gt); renderArena(); });
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-arpbp]'); if(!t) return; S.ar.pbp=t.dataset.arpbp; renderArena(); });
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-arfv],[data-arfp],[data-arsh],[data-arclu],[data-armf],[data-arclr]'); if(!t) return; const d=t.dataset;
-  if(d.arfv) S.ar.fv=d.arfv; if(d.arfp) S.ar.fp=d.arfp; if(d.arsh) S.ar.sh=d.arsh; if(d.arclu) S.ar.clu=d.arclu==='1'; if(d.armf) S.ar.mf=!S.ar.mf; if(d.arclr) arReset(); renderArena(); });
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-arsh],[data-arclu],[data-armf],[data-arclr]'); if(!t) return; const d=t.dataset;
+  if(d.arsh) S.ar.sh=d.arsh; if(d.arclu) S.ar.clu=d.arclu==='1'; if(d.armf) S.ar.mf=!S.ar.mf; if(d.arclr) arReset(); renderArena(); });
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-argm]'); if(!t) return; S.ar.gm=t.dataset.argm; store.set('argm',S.ar.gm); S.ar.all=false;
   const xs=arShown(), x=arSel(); if(xs.length&&!(x&&xs.some(y=>arKey(y)===arKey(x)))){ S.ar.sel=arKey(xs[0]); store.set('arsel',S.ar.sel); S.ar.rzOn=null; S.ar.more=false; arReset(); } S.ar.center=true; renderArena(); loadArena(true); });
 /* a phone's player list closes if the page redraws under it: hold redraws while it is open */

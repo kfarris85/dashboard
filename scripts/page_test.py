@@ -227,6 +227,14 @@ with sync_playwright() as p:
     pg.wait_for_timeout(6000)
     back = pg.evaluate("()=>{ const n=s=>document.querySelectorAll(s).length, d=document.querySelector('.bp-d'); return {box:n('.bp-b'),lines:n('.bp-b>span'),wire:n('.bp-w li'),desk:d?d.innerText.replace(/\\s+/g,' ').slice(0,420):'',bad:/NaN|undefined|\\[object/.test((document.querySelector('.bp')||{}).innerText||'')}; }")
     check(not errs and not back["bad"] and "This season" in back["desk"], f"Home back page: {back}" + (f": {errs[0]}" if errs else ""))
+    # Dec 27 2026: the weekly issue opens, turns every page and closes with Back
+    wk = json.loads(get(GCD + "weekly.json?t=" + str(int(time.time()))))
+    late = (NOW.date() - dt.date.fromisoformat(wk["end"])).days
+    check(late <= 9, f"weekly issue covers {wk['a']} to {wk['end']}")
+    if wk["all"]["n"] >= 20:
+        zn = pg.evaluate("""async()=>{ const q=s=>document.querySelector(s), w=t=>new Promise(r=>setTimeout(r,t)), go=q('.zn-go'); if(!go) return {card:0}; go.click(); await w(300);
+          const o={card:1,pages:document.querySelectorAll('#znr .z').length,bad:/NaN|undefined|\\[object|null/.test(q('#znr').textContent)}; let k=0; while(q('#znr [data-znd="1"]').textContent!=='Close'&&k++<12) q('#znr [data-znd="1"]').click(); o.turns=k; history.back(); await w(600); o.closed=!q('#znr')&&location.hash.includes('home'); return o; }""")
+        check(not errs and zn.get("pages", 0) >= 4 and not zn["bad"] and zn["closed"], f"weekly issue on Home: {zn}" + (f": {errs[0]}" if errs else ""))
     for w in ("nfl", "nba", "nhl", "mlb", "epl", "mls"):
         pg.evaluate("w=>{ const b=document.querySelector('[data-bpst=\"'+w+'\"]'); if(b) b.click(); }", w)
         try:
