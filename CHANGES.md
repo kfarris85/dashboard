@@ -1,3 +1,7 @@
+# First publish of the day at 8:07 AM (Dec 28, 2026)
+
+- College hoops picks are made at 8:11 AM CT but the first publish was 9:07, so they showed an hour late. Publishing now starts at 14:07 UTC (8:07 AM CST, 9:07 AM CDT), then every 30 minutes as before.
+
 # Full schedule on every team page (Dec 28, 2026)
 
 - The owner: tap a team's name on an open game card and its page now starts with the whole season's results, newest first, with home and away splits and the record after each game (`teamSched`, `teamSchedHTML`). Coming up is the other button. Baseball shows the last 20. It used to show five results.

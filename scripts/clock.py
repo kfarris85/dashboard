@@ -7,7 +7,7 @@ due 96 times a day, started 17 times; "Dashboard Data Publish", due 26 times, st
 on demand (workflow_dispatch) is not dropped, so this one long job wakes every minute and starts:
 
   live.yml     at :04 :19 :34 :49 every hour           (same as its own schedule)
-  publish.yml  at :07 :37, 15:00-03:59 UTC, mode=live   (same as its own schedule)
+  publish.yml  at :07 :37, 14:00-03:59 UTC, mode=live   (same as its own schedule)
 
   every model workflow at the times in its own "# clock: '<cron>'" lines (UTC cron syntax).
   GitHub's schedule ran those 7-9 hours late on Dec 7-8 2026 (NBA picks made after tip-off),
@@ -27,7 +27,7 @@ MINUTES = int(sys.argv[sys.argv.index("--minutes") + 1]) if "--minutes" in sys.a
 DRY = sys.argv[sys.argv.index("--dry-run") + 1] if "--dry-run" in sys.argv else None
 JOBS = [
     ("live.yml", lambda t: t.minute in (4, 19, 34, 49), []),
-    ("publish.yml", lambda t: t.minute in (7, 37) and (t.hour >= 15 or t.hour <= 3), ["-f", "mode=live"]),
+    ("publish.yml", lambda t: t.minute in (7, 37) and (t.hour >= 14 or t.hour <= 3), ["-f", "mode=live"]),
 ]
 
 CATCHUP = 20

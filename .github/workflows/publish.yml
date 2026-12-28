@@ -11,7 +11,7 @@ on:
     # Every 30 min, 9:07 AM - 9:37 PM Central (UTC cron; an hour earlier during daylight saving).
     # Dec 4 2026 health check: GitHub was skipping or delaying the old 6 slots by up to 4 hours,
     # so new picks sat unpublished. Runs with nothing new end at "no change" and commit nothing.
-    - cron: '7,37 15-23 * * *'
+    - cron: '7,37 14-23 * * *'
     - cron: '7,37 0-3 * * *'
   # Also publish right after the college hoops model finishes (GitHub often starts it late,
   # so its picks would otherwise wait for the next scheduled publish).
