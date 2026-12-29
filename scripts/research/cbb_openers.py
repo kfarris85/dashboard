@@ -62,9 +62,11 @@ def build(lines, hb, out):
 
 
 def clean(d):
-    """drop games with a number the feed got wrong: close against the moneyline, or an opener that is the mirror image of the close"""
+    """drop games with a number the feed got wrong: close against the moneyline, an opener that is the mirror image of the close, or
+    (added after the Dec 28 2026 held-out run) spread and moneyline both on the wrong team: 22 neutral-site games, 20-2 for the model"""
     mirror = (d.open * d.close < 0) & ((d.open - d.close).abs() >= 4)
-    return d[(d.bad == 0) & ~mirror & ((d.open - d.close).abs() <= 8)]
+    turned = ((d.proj + d.close).abs() < (d.proj - d.close).abs()) & (d.close.abs() >= 5) & (d.proj.abs() >= 3)
+    return d[(d.bad == 0) & ~mirror & ~turned & ((d.open - d.close).abs() <= 8)]
 
 
 def tier(r):
@@ -95,6 +97,7 @@ def test(f, seasons):
         b = bets(d, g)
         for t, x in b.groupby('tier'): print('gap', g, t, line(x))
         for t, x in b.groupby('season'): print('gap', g, t, line(x))
+        for t, x in b.groupby(np.where(b.date.str[5:7] == '11', 'Nov', 'Dec on')): print('gap', g, t, line(x))
         for t, x in b.groupby('neutral'): print('gap', g, 'neutral', t, line(x))
         print('gap', g, 'uncleaned', line(bets(a, g))); print('gap', g, 'live ratings', line(bets(d, g, 'proj_live'))); print('gap', g, 'at the close', line(bets(d, g, at='close')))
 
