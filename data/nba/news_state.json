@@ -1,11 +1,9 @@
 {
  "date": "2026-12-29",
  "seen": {
-  "ATL|CJ McCollum": "Out",
   "ATL|Mouhamed Gueye": "Out",
   "ATL|Aaron Wiggins": "Out",
   "ATL|Jalen Johnson": "Out",
-  "ATL|Corey Kispert": "Day-To-Day",
   "ATL|Asa Newell": "Out",
   "ATL|Henri Veesaar": "Out",
   "BKN|Nolan Traore": "Out",
@@ -196,6 +194,14 @@
   "BOS|Devin Carter": "2",
   "TOR|Nate Bittle": "28"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798582759,
+ "triggers": [
+  {
+   "at": "16:19",
+   "why": [
+    "ATL CJ McCollum (26 mpg): Out -> off the list",
+    "ATL Corey Kispert (22 mpg): Day-To-Day -> off the list"
+   ]
+  }
+ ]
 }
