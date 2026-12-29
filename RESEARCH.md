@@ -38,6 +38,15 @@ Tests run: 7 | Leads: 0
 - Checked Dec 27, no use: ImpliedData on Hugging Face (its free set has Kalshi titles only, no prices).
 - [Prices, Probabilities, and Parlays, Jul 2026](https://arxiv.org/abs/2607.14430), abstract only: 23 million Kalshi sports trades. Prices are close to right mid-contract and drift in the last ten minutes; cross-game parlays are overpriced, worse with more legs. Backs the no-combos rule. No betting test in it.
 
+## Test plan written before the held-out run
+
+**Dec 28, 2026: college hoops openers (queue 1).** The live model (70% closing line, 30% score) rebuilt walk-forward, bet at the opening spread.
+- Price: the opening spread in the line feed, at -110. Ratings use only games played two or more days before, since openers post the evening before.
+- Bad lines out: close contradicts the moneyline (the live bad_line check), opener on the other side of zero from the close by 4+ points (mirror-image error), or opener and close more than 8 apart. This uses the close, so the uncleaned result is shown too.
+- Tuned on: Feb 2 to Apr 7, 2025, the first games with openers (1,810). 3+ points off went 75-52 there. Gap set at **3+ points**.
+- Held out, looked at once: 2025-26 (about 5,700 games) and 2026-27 to date (about 2,200; Dec 2-25 was partly seen in the early-lines replay, 178-168).
+- **Pass = lead:** profit at -110, z 3+, 300+ bets, both seasons profitable. Short of that, no lead. Also shown, not judged: 2, 4, 5, 6+ gaps, conference size, line movement, same games at the close. Hours since posting: only if the saved lines allow it.
+
 ## Results (newest first)
 
 | Date | Idea | Tuned on / held out | Result after costs | Tests so far | Verdict |
