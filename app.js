@@ -426,13 +426,13 @@ function wxRow(g){
   const w=S.wx[g.id]; if(!LEAGUES[S.league].wx||g.indoor||!w||g.state==='post') return '';
   return `<span class="wx-r${wxWarn(g)?' warn':''}">${[wxWet(w),[`${w.temp}°F`,wxSky(w)].filter(Boolean).join(' '),`wind ${w.wind} mph${w.gust>w.wind+5?`, gusts ${w.gust}`:''}`].filter(Boolean).map(esc).join(' · ')}</span>`;
 }
-async function enrich(tok){
+async function enrich(tok){   // Dec 29 2026: the bowl page holds 47 games, so its cards never got a forecast; games in the next three days do now
   const evs=S.events; const small=evs.length<=16;
   const jobs=[];
   for(const g of evs){
     const big=evs.length>40, key=!big||S.open.has(g.id)||(g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25)||!!findPick(g)||(S.filter!=='all'&&visible(g));
     if((g.state==='in'&&key)||S.open.has(g.id)||small||missCand(g)) jobs.push(()=>loadSummary(g).then(ch=>ch&&tok===S.token&&repaint(g.id)));
-    if(evs.length<=40||S.open.has(g.id)) jobs.push(()=>loadWx(g).then(ch=>{ if(ch&&tok===S.token){ repaint(g.id); renderAlerts(); } }));
+    if(evs.length<=40||S.open.has(g.id)||(g.state!=='post'&&g.date-Date.now()<3*864e5&&(visible(g)||!!findPick(g)))) jobs.push(()=>loadWx(g).then(ch=>{ if(ch&&tok===S.token){ repaint(g.id); renderAlerts(); } }));
   }
   let i=0; const run=async()=>{while(i<jobs.length&&tok===S.token){const j=jobs[i++]; try{await j()}catch(e){}}};
   await Promise.all([run(),run(),run(),run()]);
