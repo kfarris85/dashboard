@@ -9,7 +9,6 @@
   "BKN|Nolan Traore": "Out",
   "CHA|Kon Knueppel": "Out",
   "CHA|Coby White": "Out",
-  "CHA|Moussa Diabate": "Out",
   "CHA|Naz Reid": "Day-To-Day",
   "CHI|Jalen Smith": "Out",
   "DAL|Tobi Lawal": "Out",
@@ -18,8 +17,6 @@
   "DAL|Dereck Lively II": "Out",
   "DAL|Jett Howard": "Out",
   "HOU|Tari Eason": "Day-To-Day",
-  "IND|Jarace Walker": "Day-To-Day",
-  "IND|Pascal Siakam": "Day-To-Day",
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
@@ -190,9 +187,10 @@
   "NO|Saddiq Bey": "3",
   "TOR|Immanuel Quickley": "28",
   "BOS|Devin Carter": "2",
-  "TOR|Nate Bittle": "28"
+  "TOR|Nate Bittle": "28",
+  "NY|Landry Shamet": "18"
  },
- "last_trigger": 1798582759,
+ "last_trigger": 1798584564,
  "triggers": [
   {
    "at": "16:19",
@@ -200,9 +198,14 @@
     "ATL CJ McCollum (26 mpg): Out -> off the list",
     "ATL Corey Kispert (22 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "16:49",
+   "why": [
+    "CHA Moussa Diabate (28 mpg): Out -> off the list",
+    "CHI Nic Claxton (24 mpg): Day-To-Day -> off the list",
+    "IND Pascal Siakam (31 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "CHI Nic Claxton (24 mpg): Day-To-Day -> off the list"
  ]
 }
