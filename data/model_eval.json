@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:08:17-06:00",
+ "updated": "2026-12-29T08:37:48-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -555,59 +555,59 @@
    "gap_buckets": [
     {
      "gap": "0-2",
-     "n": 436,
+     "n": 445,
      "ats": {
-      "w": 208,
-      "l": 228,
-      "pct": 47.7,
-      "z": -1.95
+      "w": 213,
+      "l": 232,
+      "pct": 47.9,
+      "z": -1.91
      },
      "clv": {
-      "n": 436,
-      "beat": 96,
-      "lost": 110,
-      "flat": 230,
-      "beat_pct": 46.6,
-      "z": -0.98,
-      "avg_pts": -0.03
+      "n": 445,
+      "beat": 100,
+      "lost": 112,
+      "flat": 233,
+      "beat_pct": 47.2,
+      "z": -0.82,
+      "avg_pts": -0.02
      }
     },
     {
      "gap": "2-4",
-     "n": 340,
+     "n": 341,
      "ats": {
       "w": 153,
-      "l": 187,
-      "pct": 45.0,
-      "z": -2.73
+      "l": 188,
+      "pct": 44.9,
+      "z": -2.78
      },
      "clv": {
-      "n": 340,
+      "n": 341,
       "beat": 91,
-      "lost": 80,
+      "lost": 81,
       "flat": 169,
-      "beat_pct": 53.2,
-      "z": 0.84,
+      "beat_pct": 52.9,
+      "z": 0.76,
       "avg_pts": 0.14
      }
     },
     {
      "gap": "4-7",
-     "n": 168,
+     "n": 169,
      "ats": {
       "w": 91,
-      "l": 77,
-      "pct": 54.2,
-      "z": 0.46
+      "l": 78,
+      "pct": 53.8,
+      "z": 0.38
      },
      "clv": {
-      "n": 168,
+      "n": 169,
       "beat": 49,
-      "lost": 41,
+      "lost": 42,
       "flat": 78,
-      "beat_pct": 54.4,
-      "z": 0.84,
-      "avg_pts": 0.52
+      "beat_pct": 53.8,
+      "z": 0.73,
+      "avg_pts": 0.51
      }
     },
     {
@@ -632,46 +632,46 @@
    ],
    "early_line": {
     "line": "night before (~8:40 PM)",
-    "n": 368,
+    "n": 379,
     "ats": {
-     "w": 170,
-     "l": 198,
-     "pct": 46.2,
-     "z": -2.38
+     "w": 176,
+     "l": 203,
+     "pct": 46.4,
+     "z": -2.32
     },
     "clv": {
-     "n": 368,
-     "beat": 132,
-     "lost": 100,
-     "flat": 136,
-     "beat_pct": 56.9,
-     "z": 2.1,
-     "avg_pts": 0.33
+     "n": 379,
+     "beat": 138,
+     "lost": 104,
+     "flat": 137,
+     "beat_pct": 57.0,
+     "z": 2.19,
+     "avg_pts": 0.32
     },
     "by_gap": {
      "2": {
-      "w": 103,
-      "l": 103,
-      "pct": 50.0,
-      "z": -0.68
+      "w": 106,
+      "l": 107,
+      "pct": 49.8,
+      "z": -0.76
      },
      "3": {
-      "w": 80,
-      "l": 78,
-      "pct": 50.6,
-      "z": -0.44
+      "w": 82,
+      "l": 81,
+      "pct": 50.3,
+      "z": -0.53
      },
      "4": {
-      "w": 52,
-      "l": 46,
-      "pct": 53.1,
-      "z": 0.13
+      "w": 54,
+      "l": 48,
+      "pct": 52.9,
+      "z": 0.11
      },
      "5": {
-      "w": 36,
-      "l": 35,
-      "pct": 50.7,
-      "z": -0.28
+      "w": 37,
+      "l": 37,
+      "pct": 50.0,
+      "z": -0.41
      },
      "7": {
       "w": 15,
