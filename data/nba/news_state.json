@@ -9,7 +9,6 @@
   "BKN|Nolan Traore": "Out",
   "CHA|Kon Knueppel": "Out",
   "CHA|Coby White": "Out",
-  "CHA|Naz Reid": "Day-To-Day",
   "CHI|Jalen Smith": "Out",
   "DAL|Tobi Lawal": "Out",
   "DAL|P.J. Washington": "Out",
@@ -20,9 +19,7 @@
   "IND|Tyrese Haliburton": "Out",
   "IND|Quenton Jackson": "Out",
   "IND|Ben Sheppard": "Out",
-  "LAC|Baba Miller": "Day-To-Day",
-  "LAC|Isaiah Jackson": "Out",
-  "LAC|Darius Garland": "Day-To-Day",
+  "LAC|Darius Garland": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
   "LAL|Luka Doncic": "Day-To-Day",
@@ -207,5 +204,10 @@
     "IND Pascal Siakam (31 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "CHA Naz Reid (36 mpg): Day-To-Day -> off the list",
+  "LAC Baba Miller (20 mpg): Day-To-Day -> off the list",
+  "LAC Darius Garland (29 mpg): Day-To-Day -> Out"
  ]
 }
