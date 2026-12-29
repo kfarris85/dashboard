@@ -1,56 +1,11 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28 17:47",
- "by": "clock",
+ "updated": "2026-12-28 20:20",
+ "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 09:15PM ET"
  ],
  "games": {
-  "401910207": {
-   "winner": "TOR",
-   "win": 66.0,
-   "proj": [
-    109,
-    114
-   ],
-   "spread_pick": "TOR -4.5",
-   "why": "TOR lineup +1.3 pts; TOR team form +0.6; TOR rated higher by past lines +1.1; home court +2.0; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out",
-   "was": {
-    "winner": "TOR",
-    "win": 65.0
-   },
-   "moved": 1.0
-  },
-  "401910208": {
-   "winner": "BOS",
-   "win": 81.0,
-   "proj": [
-    106,
-    116
-   ],
-   "spread_pick": "BOS -9.5",
-   "why": "BOS lineup +2.3 pts; BOS team form +2.1; BOS rated higher by past lines +2.2; home court +2.0; CLE on back-to-back",
-   "was": {
-    "winner": "BOS",
-    "win": 81.0
-   },
-   "moved": 0.0
-  },
-  "401910209": {
-   "winner": "PHX",
-   "win": 73.0,
-   "proj": [
-    107,
-    114
-   ],
-   "spread_pick": "GS +9.5",
-   "why": "PHX lineup +1.1 pts; PHX rated higher by past lines +1.4; home court +2.0; GS on back-to-back; Jimmy Butler III (GS) out; Stephen Curry (GS) out; Draymond Green (GS) out; Moses Moody (GS) out; Kristaps Porzingis (GS) out; Dillon Brooks (PHX) out; Mark Williams (PHX) out",
-   "was": {
-    "winner": "PHX",
-    "win": 73.0
-   },
-   "moved": 0.0
-  },
   "401910210": {
    "winner": "DEN",
    "win": 64.0,
@@ -59,7 +14,7 @@
     117
    ],
    "spread_pick": "MIN +6.5",
-   "why": "DEN lineup +2.3 pts; MIN team form +0.6; home court +2.0; Anthony Edwards (MIN) out; Jonathan Kuminga (MIN) out; Terrence Shannon Jr. (MIN) out; Trevon Brazile (DEN) out; Rui Hachimura (DEN) 15% to play",
+   "why": "DEN lineup +2.3 pts; MIN team form +0.6; home court +2.0; Anthony Edwards (MIN) out; Jonathan Kuminga (MIN) out; Terrence Shannon Jr. (MIN) out; Trevon Brazile (DEN) out; Rui Hachimura (DEN) out",
    "was": {
     "winner": "DEN",
     "win": 61.0
