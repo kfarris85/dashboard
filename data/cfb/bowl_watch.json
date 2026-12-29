@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:33:15-06:00",
+ "updated": "2026-12-28T18:33:16-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401915453": {
@@ -165,6 +165,13 @@
      "h": "Utah's Morgan Scalley named AP college football coach of the year",
      "d": "2026-12-15",
      "link": "https://www.espn.com/college-football/story/_/id/50790473/utah-coach-morgan-scalley-wins-ap-college-football-honor"
+    },
+    {
+     "team": "MIA",
+     "kind": "coach",
+     "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
+     "d": "2026-12-10",
+     "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
     },
     {
      "team": "MIA",
@@ -359,13 +366,6 @@
     "name": "Wake Forest Demon Deacons"
    },
    "items": [
-    {
-     "team": "WAKE",
-     "kind": "coach",
-     "h": "Wake Forest hires Florida QB coach Joe Craddock as offensive coordinator",
-     "d": "2026-12-28",
-     "link": "https://www.espn.com/college-football/story/_/id/50901688/wake-forest-hires-florida-qb-coach-joe-craddock-oc"
-    },
     {
      "team": "WAKE",
      "kind": "coach",
