@@ -2204,6 +2204,8 @@ async function loadData(){
   { if(ln&&ln.games) S.lines=ln.games; if(ij) S.inj=ij; if(ps&&ps.seen) S.pickSeen=ps.seen; if(ev&&ev.leagues) S.evalJson=ev; }
   if(nr&&nr.teams) S.nflRanks=nr; if(br&&br.teams) S.nbaRanks=br; if(cr&&cr.teams) S.cfbRanks=cr; if(kr&&kr.teams) S.cbbRanks=kr;
   S.dsp=S.dsp||{}; if(nd&&nd.teams) S.dsp.nfl=nd; if(kd&&kd.teams) S.dsp.cbb=kd; if(bd&&bd.teams) S.dsp.nba=bd; if(fd&&fd.teams) S.dsp.cfb=fd; if(md&&md.teams) S.dsp.mlb=md;
+  // Dec 29 2026: college football's published score splits the Vegas total, so it disagreed with the model's own total on the same card. Same margin, the model's total.
+  if(p&&p.leagues&&p.leagues.cfb) for(const g of p.leagues.cfb.games||[]) if(Array.isArray(g.proj)&&+g.fTotal>0){ const d=g.proj[1]-g.proj[0], T=+g.fTotal; if(Math.abs(d)<T) g.proj=[Math.round((T-d)*5)/10,Math.round((T+d)*5)/10]; }
   if(p&&p.leagues){ window.MODEL_PICKS=Object.assign({},window.MODEL_PICKS||{},p.leagues); }
   // Dec 4 2026: history.json (~0.5 MB) no longer blocks the first paint. The board shows right away;
   // purple "best payout" boxes and the History tab fill in a moment later when it lands.
@@ -5178,35 +5180,7 @@ function renderHome(){ if(S.league==='home') nxChrome();
     top.innerHTML=h; top.__h=h; S.hxReset=false;
     ['hxchips'].forEach((id,i)=>{ const e=$(id); if(e&&sl[i]) e.scrollLeft=sl[i]; }); }   // Dec 22 2026: live refreshes keep the rails where you swiped them
 }
-/* Dec 13 2026: game cards, option A ("scoreboard rows"). Quick glance row -> tap for a quick panel (line, total,
-   model, weather, reason, + Multiview) -> "Full details" opens the full card with its tabs (Model, Game, Players, Injuries...). */
 S.nxQ=new Set();
-function nxRowCard(g){
-  const p=findPick(g), lg=S.league, q=false;
-  const pre=g.state==='pre', as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs);
-  const r=p&&!pre?grade(g,p):{};
-  const st=g.state==='in'?`<span class="nr-st lv">${esc(liveClock(g))}</span><span class="nr-sub">live</span>`:g.state==='post'?`<span class="nr-st">${esc(g.detail||'Final')}</span><span class="nr-sub">${esc(nxTime(g.date))}</span>`:`<span class="nr-st">${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</span><span class="nr-sub">${p&&p.proj?'proj':''}</span>`;
-  const val=(t,side)=>{ if(sc) return esc(t.score); if(pre&&p&&p.proj) return `<span class="pj">${esc(side==='away'?p.proj[0]:p.proj[1])}</span>`; return ''; };
-  const tr=(t,side,me,op)=>`<span class="nr-t${sc&&me<op?' lo':''}"><span class="ab">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="nm">${t.rank&&t.rank<=25?`<span class="rk">${t.rank}</span>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?' <span class="fv">★</span>':''}</span><span class="sc mono">${val(t,side)}</span></span>`;
-  let pk='', ps='', two='';
-  const kbL=()=>kb?`<span class="nr-ln kb-c" title="Coinbase price, and your edge after the 2¢ fee"><span class="mono">${kbC(kb.c)}</span><span>edge ${kbE(kb.e)}</span></span>`:'';
-  const ml=nxML(g,p), kb=kalBuy(g,p), mlSt=()=>!ml?'':pre?nxHeatW(ml.m):g.state==='in'?`<span>${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}</span>`:(r.su==='win'?'<span class="good">✓</span>':r.su==='loss'?'<span class="bad">✗</span>':'');
-  const alert=!NOODDS&&p&&p.best&&p.value&&p.value.kind==='alert';   // Dec 20 2026: the spread side shows only on a line alert (spreads hit 50.6%, below break-even)
-  if(p&&p.spreadPick&&alert){ pk='★ '+esc(nxAbbrPick(p.value.side||p.spreadPick,g)); const mv=nxMoveVal(lg,g,p);
-    if(g.state==='post') { pk+=r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''; ps=r.ats==='win'?'covered':r.ats==='loss'?'missed':r.ats==='push'?'push':''; }
-    else if(g.state==='in') ps=r.ats==='win'?'covering':r.ats==='loss'?'short':'even'   // Dec 19 2026: 'not covering' cut the pick off in List rows;
-    else ps=(p.cover?nxHeat(p.cover):'')+(mv&&mv.to&&mv.d>=1?(ml?`<em>↗${mv.d.toFixed(1).replace(/\.0$/,'')}</em>`:` · ↗ ${mv.d.toFixed(1).replace(/\.0$/,'')}`):'');
-    if(ml) two=`<span class="nr-ln"><i>ML</i><b class="mono">${esc(ml.ab)}</b>${mlSt()}</span>`; }
-  else if(p&&p.pick){ pk=esc(ml?ml.ab:p.pick); ps=ml?mlSt():(p.win?`${Math.round(p.win)}% to win`:''); if(ml) two='ml1'; }
-  else { pk='—'; ps='no pick'; }
-  const pc=g.state==='post'?(r.ats==='win'?'win':r.ats==='loss'?'loss':''):'';
-  const quick='';
-  const wE=S.nxView==='match'?wrEdges(lg,g):null;   // Dec 19 2026: Matchup view
-  if(wE){ const ln=s=>`<span class="nr-ln">${s}</span>`, hp=/</.test(ps)?ps:ps?`<span>${esc(ps)}</span>`:'';
-    const pick=NOODDS?'':!p?`<span class="wc-pk"><span class="wc-no">${pre?'No model pick yet':'No model pick'}</span></span>`:`<span class="wc-pk">${two==='ml1'?ln(`<i>ML</i><b class="mono">${pk}</b>${hp}`)+kbL():ln(`<b class="mono wc-sp ${pc}">${pk}</b>${hp}`)+(two||'')}</span>`;
-    return wrCard(g,{E:wE,q,st,va:val(g.away,'away'),vh:val(g.home,'home'),la:sc&&as<hs,lh:sc&&hs<as,pick,quick}); }
-  return `<article class="game nx-row s-${g.state}${q?' nr-open':''}${two?' ml2':''}" data-id="${g.id}"><button class="nr-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="nr-l">${st}</span><span class="nr-m">${tr(g.away,'away',as,hs)}${tr(g.home,'home',hs,as)}${wxRow(g)}</span>${two&&two!=='ml1'?`<span class="nr-r two"><span class="nr-ln"><b class="mono ${pc}">${pk}</b>${/[<]/.test(ps)?ps:`<span>${esc(ps)}</span>`}</span>${two}</span>`:two==='ml1'?`<span class="nr-r two"><span class="nr-ln"><i>ML</i><b class="mono">${pk}</b>${ps}</span>${kbL()}</span>`:`<span class="nr-r"><b class="mono ${pc}">${pk}</b><span>${ps.includes('nx-heat')?ps:esc(ps)}</span></span>`}</button>${quick}</article>`;
-}
 /* Dec 13 2026: Line check and Game sim inside each game's quick panel, set up for that game
    (same math as the Line check and Game sim pages: normal margin/total, LC_SD spreads, 10,000 sims). */
 S.nxTool=S.nxTool||{}; S.nxLC=S.nxLC||{}; S.nxSimAdj=S.nxSimAdj||{};
@@ -5343,13 +5317,81 @@ function stakesHTML(g){ if(S.league!=='nfl'||g.state==='post') return ''; const 
   const L=Object.entries(x.fx).flatMap(([t,m])=>Object.entries(m).map(([k,v])=>({t,k,v,d:Math.abs(v[0]-v[1]),own:t===x.home||t===x.away}))).sort((a,b)=>b.d-a.d), f=L.find(q=>q.own&&q.d>=5)||L.find(q=>q.d>=5); let say='';
   if(f){ const i=f.t===x.away?1:0; say=f.own?`: <b>${ab(f.t)}</b> ${lab[f.k]} ${P(f.v[i])} with a win, ${P(f.v[1-i])} with a loss`:`: <b>${ab(f.t)}</b> ${lab[f.k]} ${P(f.v[0])} if ${ab(x.home)} wins, ${P(f.v[1])} if ${ab(x.away)} does`; }
   return `<span class="wc-stk s${x.stakes[0]}">Playoff stakes <b>${esc(x.stakes)}</b>${say}</span>`; }
-/* the card face: teams on the left, one bar per area on the right (up = away team better, down = home), the gap in words, the model's pick */
-function wrCard(g,x){ const lg=S.league, E=x.E, D=E.D, pts=D.edge, ab=t=>esc(t.abbr||t.short||'');
-  const row=(t,m,val,lo)=>`<span class="wc-t${lo?' lo':''}"><span class="wc-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc(t.abbr||'')}</span><span class="wc-n"><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?'<em>★</em>':''}</b><small>${[esc(t.record||''),m[0]?'power '+wrOrd(m[0]):''].filter(Boolean).join(', ')}</small></span><span class="wc-s mono">${val}</span></span>`;
-  const big=[...E.u].sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0], bt=big.d>0?g.home:g.away, low=s=>/^\d/.test(s)?s:s.toLowerCase();
-  const say=`Biggest gap: ${esc(low(big.label))}, <b>${ab(bt)} by ${wrAmt(big.d,D)} ${pts}</b>`;   // Dec 22 2026: no season-stats total here; it left out home advantage and could name a different team than the pick
-  const bars=E.u.map(u=>{ const p=Math.max(6,100*Math.abs(u.d)/E.max); return `<span><u>${u.d<0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${p.toFixed(0)}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('');
-  return `<article class="game nx-row wc s-${g.state}${x.q?' nr-open':''}" data-id="${g.id}" style="${wrColors(lg,g,E)}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${x.st}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m">${row(g.away,E.A,x.va,x.la)}${row(g.home,E.H,x.vh,x.lh)}</span><span class="wc-b" aria-hidden="true">${bars}</span><span class="wc-f">${say}${stakesHTML(g)}${wxRow(g)}</span></button><div class="wc-p">${x.pick}<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${ab(g.away)} at ${ab(g.home)}"><span>Full&nbsp;</span>Matchup ›</a></div>${x.quick}</article>`; }
+/* Dec 29 2026 (the owner picked "B1" from the card mockups; "the model info seems to be getting lost"): the closed card. Two team-color bands with
+   the projected (then real) score, War Room's area bars beside them, the winner and the over/under side by side, then line, weather and price.
+   The over/under side is the model's total against the total the pick was made at, the same numbers history.json grades; most sports' sides
+   don't beat the vig, so the record sits right under it. */
+const wcWhite=h=>{ const l=[0,2,4].map(i=>wrLin(parseInt(h.substr(i,2),16)/255)); return 1.05/(.2126*l[0]+.7152*l[1]+.0722*l[2]+.05); };
+const wcBd={};
+function wcBand(lg,g){ const key=lg+'|'+g.id; if(wcBd[key]) return wcBd[key];
+  const ok=c=>/^[0-9a-f]{6}$/i.test(c||''), dist=(p,q)=>{ const x=wrLab(p), y=wrLab(q); return 100*Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]); };
+  const fit=c=>{ const x=wrLab(c); x[0]=Math.max(.33,Math.min(x[0],.6)); let h=wrHex(x); while(wcWhite(h)<4.7){ x[0]-=.015; h=wrHex(x); } return h; };
+  const cs=t=>{ const l=[t.color,t.alt].filter(ok).filter(x=>wrLab(x)[0]<.93); return l.length?l:['4b5563']; };
+  let best=null; cs(g.home).forEach((h,i)=>cs(g.away).forEach((a,j)=>{ const p=fit(a), q=fit(h), d=dist(p,q), v=Math.min(d,18)-(i+j?6:0)-(d>=18?0:18-d); if(!best||v>best.v) best={v,d,a:p,h:q}; }));
+  if(best.d<10) best.a=dist('3d4452',best.h)<10?'5a6373':'3d4452';
+  return wcBd[key]=`--ba:#${best.a};--bh:#${best.h}`; }
+const wcDec=lg=>!['nfl','cfb','nba','cbb'].includes(lg);
+function wcPair(lg,a,h){ a=+a; h=+h; const f=d=>[a.toFixed(d),h.toFixed(d)]; if(wcDec(lg)) return f(1); const r=f(0); return r[0]===r[1]&&Math.abs(a-h)>=.1?f(1):r; }
+function wcRec(lg){ const H=S.histJson; if(!H) return ''; if(S.wcRc&&S.wcRc.H===H&&S.wcRc[lg]!=null) return S.wcRc[lg]; if(!S.wcRc||S.wcRc.H!==H) S.wcRc={H};
+  const k={cfb:'NCAA',cbb:'NCAAB'}[lg]||lg.toUpperCase(), R=H.rows.filter(r=>r.lg===k), last=R.reduce((m,r)=>r.date>m.date?r:m,{date:''}).season; let w=0,l=0;
+  for(const r of R){ if(r.season!==last||[r.fTotal,r.mTotal,r.aTotal].some(v=>v==null||v===''||isNaN(+v))) continue; const f=+r.fTotal,m=+r.mTotal,a=+r.aTotal; if(f===m||a===m) continue; (f>m)===(a>m)?w++:l++; }
+  return S.wcRc[lg]=w+l<20?'':`${{cfb:'College',cbb:'College'}[lg]||k} totals: ${w}–${l}`; }
+function wcOU(p){ const n=v=>v==null||v===''||isNaN(+v)?null:+v, f=n(p&&p._ft0)!=null?n(p._ft0):n(p&&p.fTotal), t=n(p&&p.total); return f==null||t==null?null:{f,t,side:f>t?'Over':f<t?'Under':''}; }
+/* Quarterback changes and who is out, from the model's own notes on the pick */
+function wcNote(g,p){ if(!p||g.state==='post') return ''; const w=String(p.why||''), L=[]; let m;
+  if(m=/QB FLAG:\s*(.*?(?<![A-Z])\.)(?=\s|$)/.exec(w)) L.push(m[1].replace(/\s*\([^)]*\)/g,'').replace(/;.*$/,'.'));
+  else if(m=/(?:^|\.\s+)([^.;]*\bstarts? .*? instead of [^.(;]*)/.exec(w)) L.push(m[1].trim()+'.');
+  const o={}; for(const x of w.matchAll(/(?:^|;)\s*([^;()]+?) \((\w+)\) out\b/g)) (o[x[2]]=o[x[2]]||[]).push(x[1].replace(/^\S+\s+/,''));
+  const T=Object.entries(o).map(([t,n])=>`${t} ${n.slice(0,4).join(', ')}${n.length>4?` +${n.length-4} more`:''}`); if(T.length) L.push('Out: '+T.join('; ')+'.');
+  return L.map(esc).join(' '); }
+const wcAb=t=>esc(t.abbr||t.short||'');
+function wcLine(lg,g,p){ const r=linesFor(lg,g.id,g.away,g.home), last=r&&r.s?r.s.map(x=>x[1]).filter(v=>v!=null).pop():null, pl=p?parseLine(p.line,g):null, q=pl==null?null:-pl, e=g.state==='pre'?homeSpreadFrom((g.odds||{}).details,g):null;
+  const h=[g.state==='pre'?e:q,g.state==='pre'?last:null,q,last].find(v=>v!=null); return {h:h==null?null:h,o:r&&r.o?r.o[0]:null}; }
+const wcSp=(g,h)=>!h?'Even':h<0?`${wcAb(g.home)} ${h}`:`${wcAb(g.away)} ${-h}`;
+function nxRowCard(g){
+  const lg=S.league, p=findPick(g), pre=g.state==='pre', live=g.state==='in', post=g.state==='post', E=wrEdges(lg,g);
+  const as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), r=p&&!pre?grade(g,p):{}, W=LEAGUES[lg].wx;
+  const pj=p&&Array.isArray(p.proj)&&p.proj[0]!=null&&p.proj[1]!=null?wcPair(lg,p.proj[0],p.proj[1]):null, M=p?modelMargin(g,p):null, dg=wcDec(lg)?1:0;
+  const by=m=>{ const v=Math.abs(m).toFixed(dg); return +v?`${m>0?wcAb(g.home):wcAb(g.away)} by ${v}`:'even'; }, mg=sc?hs-as:0, sby=mg===0?'Tied':`${mg>0?wcAb(g.home):wcAb(g.away)} by ${Math.abs(mg)}`;
+  const st=live?`<span class="nr-st lv">${esc(liveClock(g))}</span><span class="nr-sub">live</span>`:post?`<span class="nr-st">${esc(g.detail||'Final')}</span><span class="nr-sub">${esc(nxTime(g.date))}</span>`:`<span class="nr-st">${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</span>`;
+  const row=(t,k,i,v,m)=>`<span class="wc-t ${k}"><span class="wc-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc((t.abbr||'').slice(0,4))}</span><span class="wc-n"><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?'<em>★</em>':''}</b><small>${[esc(t.record||''),m&&m[0]?'power '+wrOrd(m[0]):''].filter(Boolean).join(', ')}</small></span><span class="wc-s">${v}</span></span>`;
+  const sv=(t,i)=>sc?esc(t.score):pj?pj[i]:'';
+  const bars=!E?'':`<span class="wc-b" aria-hidden="true">${E.u.map(u=>{ const z=Math.max(6,100*Math.abs(u.d)/E.max).toFixed(0); return `<span><u>${u.d<0?`<s style="height:${z}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${z}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('')}</span>`;
+  const cap=pre?(pj?`Projected score, ${by(M)}`:NOODDS?'':'No model pick yet'):`${post?'Final score':'Live score'}${pj?`. Projected ${pj[0]}–${pj[1]}`:''}`;
+  const go=wrHas(lg,g)?`<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${wcAb(g.away)} at ${wcAb(g.home)}">Full matchup</a>`:'';
+  /* the two picks */
+  const box=(lab,main,s1,s2,c)=>`<span class="wc-k"><small>${lab}</small><b class="${c||''}">${main}</b><span>${s1||''}</span><span class="d">${s2||''}</span></span>`, mark=x=>x==='win'?' ✓':x==='loss'?' ✗':'', col=x=>x==='win'?'good':x==='loss'?'bad':'';
+  let picks='';
+  if(p&&p.pick){ const ml=nxML(g,p), ab=ml?esc(ml.ab):esc(p.pick), pc=ml?Math.round(ml.m):p.win!=null?Math.round(p.win):null, v=p.vegas!=null&&p.vegas!==''?Math.round(+p.vegas):null; let main=ab+(pc!=null?` ${pc}%`:''), s1='', s2='', c='';
+    if(pre){ if(p.followed&&p.modelPick){ const sd=sideOf(p.modelPick,g); s1='Follows Vegas'; s2=`Model alone: ${sd?wcAb(g[sd]):esc(p.modelPick)}${p.modelWin?` ${Math.round(p.modelWin)}%`:''}`; } else if(v!=null) s1=v===pc?`Vegas also says ${v}%`:`Vegas ${v}%`; if(p.draw!=null) s2=`Draw ${Math.round(p.draw)}%`; }
+    else if(live){ const sm=S.sum[g.id], lp=((g.situation||{}).lastPlay||{}).probability; let h=lp&&lp.homeWinPercentage!=null?+lp.homeWinPercentage:sm&&sm.wp&&sm.wp.length?sm.wp[sm.wp.length-1]:null; if(h!=null&&h<=1) h*=100;
+      if(h!=null&&ml&&lg!=='epl'&&lg!=='mls'){ main=`${ab} ${Math.round(ml.sd==='home'?h:100-h)}%`; s1=pc!=null?`Was ${pc}% before it started`:''; } else { s1=r.su==='win'?'Ahead':r.su==='loss'?'Behind':'Tied'; s2='Picked before it started'; } }
+    else { main=ab+mark(r.su); c=col(r.su); s1=pc!=null?`Picked at ${pc}%`:''; s2=!sc?'':mg===0?'Tied':r.su==='win'?`Won by ${Math.abs(mg)}`:r.su==='loss'?(lg==='epl'||lg==='mls'?'':`Lost by ${Math.abs(mg)}`):''; }
+    picks=box('To win',main,s1,s2,c);
+    const o=wcOU(p);
+    if(o){ const n=v=>+v.toFixed(dg?2:1), tot=sc?as+hs:null, rec=wcRec(lg), res=post&&o.side&&tot!=null?(tot===o.t?'push':(tot>o.t)===(o.side==='Over')?'win':'loss'):''; const wf=p._wx?+p.fTotal:null, flip=o.side&&wf!=null&&(o.side==='Over'?wf<=o.t:wf>=o.t), f=wf!=null&&!flip?wf:o.f; let a1=`Model ${n(f)}`, a2=rec, w='';
+      if(pre){ const nw=(g.odds||{}).overUnder!=null&&g.odds.overUnder!==''?+g.odds.overUnder:null;
+        if(o.side&&nw!=null&&nw!==o.t){ const past=o.side==='Over'?nw>=f:nw<=f; a1+=`, now ${nw}`; if(past){ a1=`Now ${nw}, past the model’s ${n(f)}`; w='mut'; } }
+        else if(flip){ a1=`Model ${n(o.f)}, ${n(wf)} with the wind`; w='mut'; } }
+      else if(live&&tot!=null){ a1=`${tot} so far`; a2=tot>o.t?'Already over':`${Math.floor(o.t-tot)+1} more goes over`; }
+      else if(post&&tot!=null) a1=`Model ${n(o.f)}, ${tot} scored`;
+      picks+=box('Over/under',o.side?`${o.side} ${o.t}${mark(res)}`:`${o.t}`,o.side?a1:'Model has the same total',a2,col(res)||w); }
+    picks=`<span class="wc-ks">${picks}</span>`; }
+  /* line, weather, price */
+  const T=[], tile=(lab,main,s1,s2,c)=>T.push(`<span class="wc-i"><small>${lab}</small><b class="${c||''}">${main}</b><span>${s1||''}</span><span class="d">${s2||''}</span></span>`);
+  if(!NOODDS){ const L=wcLine(lg,g,p), sp=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):'', star=p&&p.best&&p.value&&p.value.kind==='alert';
+    if(star&&sp&&!post) tile('Line pick','★ '+esc(nxAbbrPick(p.value.side||p.spreadPick,g)),L.h!=null&&pre?`Line ${wcSp(g,L.h)}`:sc?sby+' now':'',live?(r.ats==='win'?'Covering':r.ats==='loss'?'Not covering':''):p.cover?`${Math.round(p.cover)}% to cover`:'','acc');
+    else if(post&&sp&&r.ats) tile('Line',sp+mark(r.ats),sby==='Tied'?'Tied':`Final ${sby}`,M!=null?`Model ${by(M)}`:'',col(r.ats));
+    else if(L.h!=null) tile('Line',wcSp(g,L.h),sc?`${sby}${live?' now':''}`:M!=null?`Model ${by(M)}`:'',pre&&L.o!=null&&L.o!==L.h?`Was ${wcSp(g,L.o)}`:sc&&M!=null?`Model ${by(M)}`:''); }
+  if(live&&(lg==='nfl'||lg==='cfb')){ const s=g.situation||{}, d=String(s.shortDownDistanceText||s.downDistanceText||'').replace(/\s+at .*$/,''), who=s.possession&&(String(s.possession)===String(g.home.id)?g.home:String(s.possession)===String(g.away.id)?g.away:null); if(d) tile('Situation',esc(d),[who?wcAb(who)+' ball':'',s.possessionText?esc(s.possessionText):''].filter(Boolean).join(', '),s.isRedZone?'Red zone':''); }
+  const w=S.wx[g.id];
+  if(W&&!post){ if(g.indoor) tile('Weather','Indoors','',''); else if(w){ const wet=/Storm|Ice|Snow|Rain/.exec(wxWet(w)), sky=wet?wet[0].toLowerCase():String(w.sky||'').toLowerCase(), sh=sky&&sky.length<=6, gu=w.gust>w.wind+5?`gusts ${w.gust}`:'';
+    tile('Weather',`${w.temp}°${sh?' '+esc(sky):''}`,sh?`Wind ${w.wind} mph`:esc(sky.charAt(0).toUpperCase()+sky.slice(1)),sh?(wet?`${w.rain}% chance`:gu&&gu.charAt(0).toUpperCase()+gu.slice(1)):`Wind ${w.wind}${gu?', '+gu:' mph'}`,wxWarn(g)?'acc':''); } }
+  const kb=kalBuy(g,p); if(kb){ const ml=nxML(g,p); tile('Coinbase',kbC(kb.c),ml?`${esc(ml.ab)} to win`:'',kb.e>0?`Edge ${kbE(kb.e)}`:'No edge'); }
+  if(post&&p){ const o=wcOU(p), tt=o&&o.side&&sc&&as+hs!==o.t?((as+hs>o.t)===(o.side==='Over')?'win':'loss'):'', R=[r.su,r.ats,tt].filter(x=>x==='win'||x==='loss'); if(R.length) tile('Our picks',`${R.filter(x=>x==='win').length} of ${R.length}`,'This game',''); }
+  if(E&&T.length<3){ const big=[...E.u].sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0]; tile('Top edge',`${wcAb(big.d>0?g.home:g.away)} ${wrAmt(big.d,E.D)}`,esc(big.label),E.D.edge==='goals'?'Goals a game':'Points a game'); }
+  const nt=[wcNote(g,p),!post&&W&&!g.indoor&&w&&w.wetAt&&wxWarn(g)&&wxWet(w)?esc(wxWet(w))+'.':''].filter(Boolean).join(' '), stk=stakesHTML(g);
+  return `<article class="game nx-row wc s-${g.state}" data-id="${g.id}" style="${wcBand(lg,g)}${E?';'+wrColors(lg,g,E):''}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${st}${g.note?`<span class="wc-ev">${esc(g.note)}</span>`:''}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m n${E?E.u.length:0}"><span class="wc-ts">${row(g.away,'a',0,sv(g.away,0),E&&E.A)}${row(g.home,'h',1,sv(g.home,1),E&&E.H)}</span>${bars}</span></button>${cap||go?`<div class="wc-p"><span>${cap}</span>${go}</div>`:''}${picks||T.length||nt||stk?`<div class="wc-d" data-more="${g.id}">${picks}${T.length?`<span class="wc-is">${T.slice(0,3).join('')}</span>`:''}${nt||stk?`<span class="wc-f">${nt?`<span class="wc-hu">${nt}</span>`:''}${stk}</span>`:''}</div>`:''}</article>`; }
 card=function(g){ return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: one tap on a row opens the card
 
 /* Dec 28 2026 (the owner: "it used to show how many games for the day and how many live"): the counts came from Home's scores, so the sheet had

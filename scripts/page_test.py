@@ -227,6 +227,13 @@ with sync_playwright() as p:
     pg.wait_for_timeout(6000)
     back = pg.evaluate("()=>{ const n=s=>document.querySelectorAll(s).length, d=document.querySelector('.bp-d'); return {box:n('.bp-b'),lines:n('.bp-b>span'),wire:n('.bp-w li'),desk:d?d.innerText.replace(/\\s+/g,' ').slice(0,420):'',bad:/NaN|undefined|\\[object/.test((document.querySelector('.bp')||{}).innerText||'')}; }")
     check(not errs and not back["bad"] and "This season" in back["desk"], f"Home back page: {back}" + (f": {errs[0]}" if errs else ""))
+    # Dec 29 2026: the closed cards show the pick and an over/under side, with nothing cut off
+    for lg in ("nfl", "cfb", "nba", "nhl", "cbb"):
+        errs.clear()
+        r = pg.evaluate("""async l=>{ const w=t=>new Promise(r=>setTimeout(r,t)); const e=document.createElement('button'); e.dataset.l=l; e.hidden=true; document.body.append(e); e.click(); e.remove();
+          for(let i=0;i<60&&!document.querySelector('.wc');i++) await w(250); await w(2500); const c=[...document.querySelectorAll('.wc')];
+          return {n:c.length,picks:document.querySelectorAll('.wc-ks').length,ou:c.filter(x=>/(Over|Under) \\d/.test(x.innerText)).length,bad:c.filter(x=>/NaN|undefined|\\[object/.test(x.innerText)).length,cut:[...document.querySelectorAll('.wc-k b,.wc-i b')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent).slice(0,3)}; }""", lg)
+        check(not errs and not r["bad"] and not r["cut"], f"{lg.upper()} cards: {r}" + (f": {errs[0]}" if errs else ""))
     # Dec 28 2026: the Sports sheet fills in its own counts
     sp = pg.evaluate("""async()=>{ document.querySelector('#nxbb [data-nxsport]').click(); const g=()=>[...document.querySelectorAll('#nxsheet [data-spn]')].map(e=>e.dataset.spn+': '+e.textContent); for(let i=0;i<60&&(!g().length||g().some(t=>/Checking/.test(t)));i++) await new Promise(r=>setTimeout(r,250)); const o=g(); document.querySelector('#nxsheet .nx-sh-x').click(); await new Promise(r=>setTimeout(r,500)); if(!document.querySelector('#nxsheet').hidden) o.push('stayed open'); return o; }""")
     check(not errs and len(sp) >= 3 and all("today" in t for t in sp), f"Sports sheet counts: {sp}" + (f": {errs[0]}" if errs else ""))

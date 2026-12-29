@@ -1451,46 +1451,51 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .lv-strip b{color:var(--ink)}
 
 /* Dec 19 2026: Matchup view (the War Room card): bars up = away team better, down = home */
-.wc-main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;width:100%;padding:12px 14px 10px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.wc-h{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;min-width:0;padding-bottom:8px}
-.wc-h .nr-st{font-size:13px;flex:none}
-.wc-tv{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
-.wc-m{display:flex;flex-direction:column;gap:6px;min-width:0}
-.wc-t{display:flex;align-items:center;gap:10px;min-width:0;min-height:38px}
-.wc-l{width:30px;flex:none;display:inline-flex;justify-content:center;font:600 11px/1 var(--f-mono);color:var(--muted)}
-.wc-l img{width:30px;height:30px;object-fit:contain}
+.wc-main{display:block;width:100%;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.wc-h{display:flex;align-items:baseline;gap:8px;min-width:0;padding:11px 14px 10px}
+.wc-h .nr-st{font-size:13.5px;flex:none}.wc-h .nr-sub{flex:none;white-space:nowrap;font-size:12px}
+.wc-tv{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--muted)}
+/* the event name gives way first, then the channels */
+.wc-ev{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--muted)}.wc-ev+.wc-tv{flex:none;max-width:35%}
+.wc-m{display:flex;align-items:stretch;container-type:inline-size}
+.wc-ts{flex:1;min-width:0;display:flex;flex-direction:column;color:#fff}
+.wc-t{flex:1;display:flex;align-items:center;gap:9px;min-width:0;min-height:60px;box-sizing:border-box;padding:7px 12px;background:var(--ba)}
+.wc-t.h{background:var(--bh);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.wc-l{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f4f6fa;color:#1a2333;font:700 10.5px/1 var(--f-body)}
+.wc-l img{width:24px;height:24px;object-fit:contain}
 .wc-n{flex:1;min-width:0}
-.wc-n b{display:block;font:700 16.5px/1.12 var(--f-display);overflow-wrap:anywhere}
-.wc-n b i{font:600 11px/1 var(--f-mono);color:var(--muted);margin-right:5px}
-.wc-n b em{font-style:normal;font-size:12px;color:var(--accent);margin-left:5px}
-.wc-n small{display:block;font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wc-s{font-size:20px;font-weight:700}
-.wc-s .pj{font-size:13.5px;font-weight:500;color:var(--muted)}
-.wc-t.lo b,.wc-t.lo .wc-s{color:var(--muted)}
-.wc-b{display:flex;gap:4px;align-self:stretch;padding-left:12px;border-left:1px solid var(--line)}
-.wc-b>span{display:grid;grid-template-rows:1fr 1fr auto;width:23px;font-size:11px;line-height:1.5;text-align:center;color:var(--muted)}
+.wc-n b{display:block;font:700 16.5px/1.12 var(--f-display);overflow-wrap:break-word}
+.wc-n b i{font:700 12px/1 var(--f-mono);margin-right:5px}
+.wc-n b em{font-style:normal;font-size:12px;margin-left:5px}
+.wc-n small{display:block;font-size:12px;line-height:1.25;margin-top:3px}
+.wc-s{flex:none;font:800 38px/1 var(--f-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.wc-b{flex:none;display:flex;gap:1px;padding:9px 6px 7px;background:var(--bg)}
+.wc-b>span{display:grid;grid-template-rows:1fr 1fr auto;width:26px;font-size:11.5px;line-height:1.5;text-align:center;letter-spacing:-.02em;color:var(--muted)}
 .wc-b u{display:flex;align-items:flex-end;justify-content:center;text-decoration:none;border-bottom:1px solid var(--muted)}
 .wc-b u+u{align-items:flex-start;border:0}
 .wc-b s{width:14px;border-radius:3px 3px 0 0;background:var(--wa);text-decoration:none}
 .wc-b u+u s{border-radius:0 0 3px 3px;background:var(--wh)}
-.wc-f{grid-column:1/-1;font-size:12.5px;line-height:1.4;color:var(--muted);padding-top:9px}
-.wc-f b{color:var(--ink);font-weight:600}
-.wc-p{display:flex;align-items:center;gap:10px;margin:0 14px;border-top:1px solid var(--line);min-height:44px}
-.wc-pk{display:flex;align-items:center;gap:12px;min-width:0;flex:1;font-size:11.5px;color:var(--muted)}
-.wc-pk .wc-sp{color:var(--nx-sky)}.wc-pk b.win{color:var(--good)}.wc-pk b.loss{color:var(--bad)}
-.wc-go{margin-left:auto;flex:none;display:flex;align-items:center;min-height:44px;font:600 12.5px/1 var(--f-body);color:var(--nx-sky);text-decoration:none}
+@container (max-width:370px){.wc-t{gap:7px;padding:7px 9px}.wc-l{width:28px;height:28px}.wc-l img{width:21px;height:21px}.wc-n b{font-size:15px;letter-spacing:-.015em}.wc-s{font-size:32px}.wc-b{gap:0;padding:9px 3px 7px}.wc-b>span{width:24px}.wc-b s{width:12px}}
+.wc-p{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:44px;background:var(--bg);border-top:1px solid var(--line);font-size:13px;color:var(--ink)}
+.wc-go{margin-left:auto;flex:none;display:flex;align-items:center;min-height:44px;font:600 13px/1 var(--f-body);color:var(--nx-sky);text-decoration:none}
 .wc-go:hover{text-decoration:underline}
-
-
-.wc-go span{display:inline}
-@media(max-width:440px){
-  .wc-main{column-gap:10px}.wc-t{gap:8px}.wc-l,.wc-l img{width:26px}.wc-l img{height:26px}
-  .wc-b{gap:2px;padding-left:9px}.wc-b>span{width:20px;font-size:11px}.wc-b s{width:13px}
-  .wc-n small{font-size:11.5px;letter-spacing:-.01em}
-  .wc-p{gap:8px}.wc-pk{gap:9px}.wc-go span{display:none}
-}
+.wc-d{cursor:pointer}
+.wc-ks,.wc-is{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.wc-ks{background:var(--panel2)}
+.wc-k,.wc-i{min-width:0;padding:11px 6px 12px 14px;font-size:12.5px;line-height:1.4}
+.wc-i{padding:10px 2px 11px 13px;font-size:12px;letter-spacing:-.01em}
+.wc-k+.wc-k,.wc-i+.wc-i{border-left:1px solid var(--line)}
+.wc-k small,.wc-i small{display:block;font-size:12.5px;color:var(--muted)}
+.wc-k b,.wc-i b{display:block;margin:4px 0 5px;font:800 22px/1.05 var(--f-body);letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--accent)}
+.wc-i b{margin:3px 0 4px;font-size:16.5px;letter-spacing:-.035em;white-space:nowrap;color:var(--ink)}
+.wc-d b.good{color:var(--good)}.wc-d b.bad{color:var(--bad)}.wc-d b.mut{color:var(--muted)}.wc-i b.acc{color:var(--accent)}
+.wc-k>span,.wc-i>span{display:block;overflow-wrap:break-word}.wc-d .d{color:var(--muted)}
+.wc-k>span:empty,.wc-i>span:empty{display:none}
+.wc-f{display:block;padding:10px 14px 11px;border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--muted)}
+.wc-f b{color:var(--ink);font-weight:600}
+.wc-hu{display:block;color:var(--accent)}
+@media(max-width:380px){.wc-k{padding-left:12px;padding-right:2px}.wc-k b{font-size:20px}.wc-i{padding-left:10px}.wc-i b{font-size:15px}}
 /* three views: the filters scroll up to the switch instead of under it */
-@media(max-width:380px){.wc-n b{font-size:15px;letter-spacing:-.015em}.wc-s{font-size:18px}.wc-t{gap:7px}}
 
 /* Dec 19 2026: day buttons beside the week arrows (NFL, college football) */
 #wkdays{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 12px 2px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
@@ -1694,9 +1699,7 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 .lm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.lm-h span{font-size:14px;color:var(--muted)}.lm-h b{font-size:18px;font-weight:700;color:var(--ink)}.lm-h b i{font-style:normal;color:var(--muted);font-weight:500}.lm-h em{font-style:normal;font-size:14px;color:var(--ink)}
 .stk .s,.tile .s{white-space:normal;overflow:visible}
 @media (max-width:560px){ .tile .k,html.nx .tile .k{white-space:normal;letter-spacing:.02em;line-height:1.25} .rrow .m{white-space:normal} }
-.wc-b>span{width:25px}@media (max-width:600px){.wc-b{gap:1px}.wc-b>span{width:23px;letter-spacing:-.02em}}
 .ppath small.bad{color:#FFB3B3}
-@media (min-width:601px) and (max-width:900px){.wc-n small{white-space:normal}}
 .mk-t{font-size:16px;margin-bottom:6px}.mk-t span{font-size:13px}
 .mk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-bottom:8px}
 .mk-g>div{display:grid;gap:3px;align-content:start;padding:9px 10px;border-radius:9px;background:var(--panel2)}

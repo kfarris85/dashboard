@@ -1,3 +1,10 @@
+# New game cards on every sport page (Dec 29, 2026)
+
+- The owner: the War Room look was good but "the model info seems to be getting lost". He picked "B1" from the mockups. The closed card (`nxRowCard`) now has two team-color bands with the projected score big, War Room's area bars beside them, then the winner and the over/under side by side, then line, weather and Coinbase price. Quarterback changes, players out and playoff stakes sit at the bottom. Live: score, live win chance, points left to the total. Final: each pick marked right or wrong.
+- The over/under side shows for every sport because he asked for it, including the ones where leans are off. It is the model's total against the total at pick time, the numbers history.json grades, with this season's record under it (`wcRec`). The published leans, alerts and star rules are unchanged.
+- College football's projected score now adds up to the model's own total. It used to split the Vegas total, so it disagreed with the over/under on the same card.
+- Sports without War Room ratings (baseball) get the same card without the bars. Page Test reads the cards in five sports. BUILD 2026-12-29-gc1.
+
 # Sports sheet loads its own game counts (Dec 28, 2026)
 
 - The owner: the phone's Sports sheet used to show games today and how many are live. The counts came from Home's scores, so they were blank whenever the site opened straight to a sport. The sheet now loads them itself (`spTick`, `spCount`) and keeps them current while open. College hoops counts every Division I game, not just the top 25. Long names wrap. BUILD 2026-12-28-sp2.
