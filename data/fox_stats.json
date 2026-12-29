@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:44:32+00:00",
+ "updated": "2026-12-29T16:44:43+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -3649,6 +3649,48 @@
      "GAA",
      "3.3",
      "3.2"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "267143",
+   "date": "2026-12-31",
+   "slug": "campbell-fighting-camels-vs-unc-wilmington-seahawks-dec-31-2026",
+   "url": "https://www.foxsports.com/college-basketball/campbell-fighting-camels-vs-unc-wilmington-seahawks-dec-31-2026-game-boxscore-267143",
+   "teams": [
+    "CAMP",
+    "UNCW"
+   ],
+   "standing": [
+    "9TH CAA",
+    "1ST CAA"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "74.2",
+     "89.6"
+    ],
+    [
+     "RPG",
+     "29.5",
+     "42.5"
+    ],
+    [
+     "APG",
+     "15.9",
+     "14.8"
+    ],
+    [
+     "TPG",
+     "9.6",
+     "11.1"
+    ],
+    [
+     "PPG Allowed",
+     "77.8",
+     "72.1"
     ]
    ]
   },
