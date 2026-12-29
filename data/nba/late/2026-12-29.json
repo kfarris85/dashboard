@@ -1,9 +1,9 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 17:20",
- "by": "news",
+ "updated": "2026-12-29 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:15PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910211": {
@@ -128,18 +128,18 @@
   },
   "401910219": {
    "winner": "HOU",
-   "win": 61.0,
+   "win": 64.0,
    "proj": [
     114,
-    111
+    110
    ],
-   "spread_pick": "HOU -1.5",
+   "spread_pick": "HOU -2.5",
    "why": "HOU lineup +2.5 pts; HOU team form +0.7; HOU rated higher by past lines +3.0; home court +2.0; Tari Eason (HOU) 50% to play; Luka Doncic (LAL) 50% to play",
    "was": {
     "winner": "HOU",
     "win": 61.0
    },
-   "moved": 0.0
+   "moved": 3.0
   }
  }
 }
