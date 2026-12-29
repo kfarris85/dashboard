@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:33:17-06:00",
+ "updated": "2026-12-29T16:33:16-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
   "401874424": {
@@ -142,13 +142,6 @@
      "h": "Utah's Morgan Scalley named AP college football coach of the year",
      "d": "2026-12-15",
      "link": "https://www.espn.com/college-football/story/_/id/50790473/utah-coach-morgan-scalley-wins-ap-college-football-honor"
-    },
-    {
-     "team": "MIA",
-     "kind": "portal",
-     "h": "Sources: Miami OL Jackson Cantwell plans to enter transfer portal",
-     "d": "2026-12-12",
-     "link": "https://www.espn.com/college-football/story/_/id/50755922/miami-ol-jackson-cantwell-plans-enter-college-football-transfer-portal"
     }
    ]
   },
@@ -230,6 +223,13 @@
      "h": "USC OC Luke Huard headed to Purdue as co-OC, QB coach",
      "d": "2026-12-14",
      "link": "https://www.espn.com/college-football/story/_/id/50782304/sources-usc-oc-huard-headed-purdue-co-oc-qb-coach"
+    },
+    {
+     "team": "USC",
+     "kind": "portal",
+     "h": "Source: USC to attempt to uphold contract with DE Wafle",
+     "d": "2026-12-29",
+     "link": "https://www.espn.com/college-football/story/_/id/50912914/source-usc-attempt-uphold-contract-de-wafle"
     },
     {
      "team": "USC",
