@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-29",
+ "updated": "2026-12-29 16:19",
+ "by": "news",
+ "notes": [
+  "official report 05:15PM ET"
+ ],
+ "games": {
+  "401910211": {
+   "winner": "ATL",
+   "win": 69.0,
+   "proj": [
+    114,
+    120
+   ],
+   "spread_pick": "ATL -5.5",
+   "why": "ATL lineup +1.1 pts; ATL rated higher by past lines +2.9; home court +2.0; Jalen Smith (CHI) out; Jalen Johnson (ATL) out; Aaron Wiggins (ATL) out",
+   "was": {
+    "winner": "ATL",
+    "win": 69.0
+   },
+   "moved": 0.0
+  },
+  "401910212": {
+   "winner": "CHA",
+   "win": 50.0,
+   "proj": [
+    102,
+    102
+   ],
+   "spread_pick": "ORL +1.5",
+   "why": "ORL lineup +0.6 pts; ORL team form +0.4; ORL rated higher by past lines +1.0; home court +2.0; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out; Coby White (CHA) out",
+   "was": {
+    "winner": "CHA",
+    "win": 50.0
+   },
+   "moved": 0.0
+  },
+  "401910213": {
+   "winner": "IND",
+   "win": 80.0,
+   "proj": [
+    106,
+    116
+   ],
+   "spread_pick": "IND -8.5",
+   "why": "IND lineup +1.6 pts; IND team form +1.8; IND rated higher by past lines +4.8; home court +2.0; Jordan Miller (LAC) out; Darius Garland (LAC) 15% to play; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out; Pascal Siakam (IND) 50% to play",
+   "was": {
+    "winner": "IND",
+    "win": 80.0
+   },
+   "moved": 0.0
+  },
+  "401910214": {
+   "winner": "DAL",
+   "win": 51.0,
+   "proj": [
+    115,
+    115
+   ],
+   "spread_pick": "DAL +1.5",
+   "why": "MIA lineup +2.2 pts; DAL team form +1.5; MIA rated higher by past lines +0.9; home court +2.0; Kyrie Irving (DAL) out; P.J. Washington (DAL) out; Vegas favors MIA \u2014 lower confidence",
+   "was": {
+    "winner": "DAL",
+    "win": 51.0
+   },
+   "moved": 0.0
+  },
+  "401910215": {
+   "winner": "SA",
+   "win": 56.0,
+   "proj": [
+    110,
+    108
+   ],
+   "spread_pick": "MEM +3.5",
+   "why": "SA lineup +2.8 pts; SA rated higher by past lines +0.9; home court +2.0; De'Aaron Fox (SA) out; Victor Wembanyama (SA) 50% to play; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play",
+   "was": {
+    "winner": "SA",
+    "win": 56.0
+   },
+   "moved": 0.0
+  },
+  "401910216": {
+   "winner": "OKC",
+   "win": 87.0,
+   "proj": [
+    106,
+    120
+   ],
+   "spread_pick": "OKC -12.5",
+   "why": "OKC lineup +3.6 pts; OKC team form +1.9; OKC rated higher by past lines +6.3; home court +2.0; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Ryan Rollins (MIL) out; Myles Turner (MIL) out; Chet Holmgren (OKC) out; Jalen Williams (OKC) out",
+   "was": {
+    "winner": "OKC",
+    "win": 87.0
+   },
+   "moved": 0.0
+  },
+  "401910217": {
+   "winner": "POR",
+   "win": 77.0,
+   "proj": [
+    107,
+    116
+   ],
+   "spread_pick": "BKN +9.5",
+   "why": "POR lineup +1.7 pts; POR team form +0.3; POR rated higher by past lines +4.9; home court +2.0; Ben Saraf (BKN) out; Nolan Traore (BKN) out; Donovan Clingan (POR) 50% to play",
+   "was": {
+    "winner": "POR",
+    "win": 77.0
+   },
+   "moved": 0.0
+  },
+  "401910218": {
+   "winner": "PHI",
+   "win": 76.0,
+   "proj": [
+    118,
+    110
+   ],
+   "spread_pick": "SAC +8.5",
+   "why": "PHI lineup +3.2 pts; PHI team form +1.0; PHI rated higher by past lines +6.1; home court +2.0; Jaylen Brown (PHI) out; Joel Embiid (PHI) 50% to play; LeBron James (PHI) 50% to play; Keegan Murray (SAC) out",
+   "was": {
+    "winner": "PHI",
+    "win": 76.0
+   },
+   "moved": 0.0
+  },
+  "401910219": {
+   "winner": "HOU",
+   "win": 61.0,
+   "proj": [
+    114,
+    111
+   ],
+   "spread_pick": "HOU -1.5",
+   "why": "HOU lineup +2.5 pts; HOU team form +0.7; HOU rated higher by past lines +3.0; home court +2.0; Tari Eason (HOU) 50% to play; Luka Doncic (LAL) 50% to play",
+   "was": {
+    "winner": "HOU",
+    "win": 61.0
+   },
+   "moved": 0.0
+  }
+ }
+}
