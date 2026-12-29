@@ -1,9 +1,9 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 16:19",
+ "updated": "2026-12-29 16:50",
  "by": "news",
  "notes": [
-  "official report 05:15PM ET"
+  "official report 05:45PM ET"
  ],
  "games": {
   "401910211": {
@@ -29,7 +29,7 @@
     102
    ],
    "spread_pick": "ORL +1.5",
-   "why": "ORL lineup +0.6 pts; ORL team form +0.4; ORL rated higher by past lines +1.0; home court +2.0; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out; Coby White (CHA) out",
+   "why": "ORL lineup +0.5 pts; ORL team form +0.4; ORL rated higher by past lines +0.9; home court +2.0; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out; Coby White (CHA) out",
    "was": {
     "winner": "CHA",
     "win": 50.0
@@ -38,18 +38,18 @@
   },
   "401910213": {
    "winner": "IND",
-   "win": 80.0,
+   "win": 82.0,
    "proj": [
-    106,
+    105,
     116
    ],
-   "spread_pick": "IND -8.5",
-   "why": "IND lineup +1.6 pts; IND team form +1.8; IND rated higher by past lines +4.8; home court +2.0; Jordan Miller (LAC) out; Darius Garland (LAC) 15% to play; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out; Pascal Siakam (IND) 50% to play",
+   "spread_pick": "IND -9.5",
+   "why": "IND lineup +1.8 pts; IND team form +1.8; IND rated higher by past lines +5.4; home court +2.0; Darius Garland (LAC) out; Jordan Miller (LAC) out; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out",
    "was": {
     "winner": "IND",
     "win": 80.0
    },
-   "moved": 0.0
+   "moved": 2.0
   },
   "401910214": {
    "winner": "DAL",
