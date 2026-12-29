@@ -1,6 +1,9 @@
 {
  "date": "2026-12-28",
  "seen": {
+  "TOR|Scottie Barnes": "Out",
+  "TOR|Trayce Jackson-Davis": "Out",
+  "TOR|Kawhi Leonard": "Out",
   "CLE|Jaylon Tyson": "Out",
   "CLE|Nae'Qwan Tomlin": "Out",
   "DEN|Trevon Brazile": "Out",
@@ -21,10 +24,7 @@
   "MIN|Anthony Edwards": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Koa Peat": "Out",
-  "PHX|Mark Williams": "Out",
-  "TOR|Scottie Barnes": "Out",
-  "TOR|Trayce Jackson-Davis": "Out",
-  "TOR|Kawhi Leonard": "Out"
+  "PHX|Mark Williams": "Out"
  },
  "tid": {
   "ATL|CJ McCollum": "1",
