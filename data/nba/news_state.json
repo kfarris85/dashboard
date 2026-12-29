@@ -16,9 +16,9 @@
   "PHX|Dillon Brooks": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out",
+  "DEN|Rui Hachimura": "Out",
   "DEN|Trevon Brazile": "Out",
   "DEN|Spencer Jones": "Out",
-  "DEN|Rui Hachimura": "Day-To-Day",
   "MIN|Jonathan Kuminga": "Out",
   "MIN|Joan Beringer": "Out",
   "MIN|Jaylen Clark": "Out",
@@ -148,12 +148,18 @@
   "IND|Jarace Walker": "11",
   "PHI|Joel Embiid": "20"
  },
- "last_trigger": 1798500868,
+ "last_trigger": 1798510765,
  "triggers": [
   {
    "at": "17:34",
    "why": [
     "TOR Jamison Battle (24 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "20:19",
+   "why": [
+    "DEN Rui Hachimura (28 mpg): Day-To-Day -> Out"
    ]
   }
  ]
