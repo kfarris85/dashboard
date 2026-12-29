@@ -1,30 +1,7 @@
 {
- "updated": "2026-12-28T18:33:16-06:00",
+ "updated": "2026-12-29T10:33:17-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401915453": {
-   "name": "The Onion Holiday Bowl",
-   "date": "2026-12-28T22:00Z",
-   "away": {
-    "id": "150",
-    "abbr": "DUKE",
-    "name": "Duke Blue Devils"
-   },
-   "home": {
-    "id": "12",
-    "abbr": "ARIZ",
-    "name": "Arizona Wildcats"
-   },
-   "items": [
-    {
-     "team": "DUKE",
-     "kind": "injury",
-     "h": "Sources: Duke QB Walker Eget (finger surgery) out for Holiday Bowl",
-     "d": "2026-12-27",
-     "link": "https://www.espn.com/college-football/story/_/id/50892953/sources-duke-qb-walker-eget-finger-holiday-bowl"
-    }
-   ]
-  },
   "401874424": {
    "name": "JLab Birmingham Bowl",
    "date": "2026-12-29T19:00Z",
@@ -168,13 +145,6 @@
     },
     {
      "team": "MIA",
-     "kind": "coach",
-     "h": "Sources: Miami OC Shannon Dawson verbally accepts FAU head coaching job",
-     "d": "2026-12-10",
-     "link": "https://www.espn.com/college-football/story/_/id/50736866/miami-offensive-coordinator-shannon-dawson-verbally-accepts-florida-atlantic-head-coach-job"
-    },
-    {
-     "team": "MIA",
      "kind": "portal",
      "h": "Sources: Miami OL Jackson Cantwell plans to enter transfer portal",
      "d": "2026-12-12",
@@ -265,7 +235,7 @@
      "team": "USC",
      "kind": "portal",
      "h": "Sources: USC freshman DE Wafle not with team at Las Vegas Bowl",
-     "d": "2026-12-28",
+     "d": "2026-12-29",
      "link": "https://www.espn.com/college-football/story/_/id/50902046/sources-usc-freshman-de-wafle-not-team-las-vegas-bowl"
     }
    ]
@@ -366,6 +336,13 @@
     "name": "Wake Forest Demon Deacons"
    },
    "items": [
+    {
+     "team": "WAKE",
+     "kind": "coach",
+     "h": "Wake Forest hires Florida QB coach Joe Craddock as offensive coordinator",
+     "d": "2026-12-28",
+     "link": "https://www.espn.com/college-football/story/_/id/50901688/wake-forest-hires-florida-qb-coach-joe-craddock-oc"
+    },
     {
      "team": "WAKE",
      "kind": "coach",
