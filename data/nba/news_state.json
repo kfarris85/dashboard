@@ -11,8 +11,6 @@
   "CHA|Coby White": "Out",
   "CHA|Moussa Diabate": "Out",
   "CHA|Naz Reid": "Day-To-Day",
-  "CHI|Zach Collins": "Day-To-Day",
-  "CHI|Nic Claxton": "Day-To-Day",
   "CHI|Jalen Smith": "Out",
   "DAL|Tobi Lawal": "Out",
   "DAL|P.J. Washington": "Out",
@@ -203,5 +201,8 @@
     "ATL Corey Kispert (22 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "CHI Nic Claxton (24 mpg): Day-To-Day -> off the list"
  ]
 }
