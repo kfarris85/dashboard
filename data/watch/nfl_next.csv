@@ -14,4 +14,4 @@ game_id,gameday,away,home,logged,model_home_margin,line,gap,side,side_spread,dog
 2026_16_SF_KC,2026-12-27,SF,KC,2026-12-23 06:13,-0.06,-3.0,2.9,KC,3.0,,-1.5,11.0,✓,Brock Purdy,Patrick Mahomes
 2026_16_TB_ATL,2026-12-27,TB,ATL,2026-12-23 06:13,-2.07,-3.0,0.9,ATL,3.0,,-3.0,-17.0,✗,Baker Mayfield,Daniel Jones
 2026_16_TEN_LV,2026-12-27,TEN,LV,2026-12-23 06:13,1.31,2.5,1.2,TEN,2.5,,2.5,6.0,✗,Cam Ward,Fernando Mendoza
-2026_16_NYG_DET,2026-12-28,NYG,DET,2026-12-23 06:13,10.49,5.5,5.0,DET,-5.5,,,,,J.J. McCarthy,Jared Goff
+2026_16_NYG_DET,2026-12-28,NYG,DET,2026-12-23 06:13,10.49,5.5,5.0,DET,-5.5,,7.0,7.0,✓,J.J. McCarthy,Jared Goff

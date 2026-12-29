@@ -10,8 +10,8 @@ game_id,date,away,home,logged,model_home_margin,live_home_margin,line,gap,side,s
 401874419,2026-12-26,Illinois,North Carolina,2026-12-23 06:41,1.9,0.7,6.5,4.6,Illinois,6.5,1,9.5,-21.0,✓,Dane Eisenmenger,Travis Burgess
 401874420,2026-12-26,Marshall,Central Michigan,2026-12-23 06:41,-0.7,3.4,-3.5,2.8,Central Michigan,3.5,,-7.0,-17.0,✗,Carlos Del Rio-Wilson,Jadyn Glasser
 401874422,2026-12-26,Minnesota,UCF,2026-12-23 06:41,1.8,-0.4,3.0,1.2,Minnesota,3.0,,3.5,21.0,✗,Drake Lindsey,Alonza Barnett III
-401874423,2026-12-28,Army,Virginia Tech,2026-12-23 06:41,3.8,2.8,2.0,1.8,Virginia Tech,-2.0,,,,,Cale Hellums,Ethan Grunkemeyer
-401915453,2026-12-28,Duke,Arizona,2026-12-23 06:41,5.7,3.2,5.5,0.2,Arizona,-5.5,,,,,Dan Mahan,Noah Fifita
+401874423,2026-12-28,Army,Virginia Tech,2026-12-23 06:41,3.8,2.8,2.0,1.8,Virginia Tech,-2.0,,-3.5,-16.0,✗,Cale Hellums,Ethan Grunkemeyer
+401915453,2026-12-28,Duke,Arizona,2026-12-23 06:41,5.7,3.2,5.5,0.2,Arizona,-5.5,,12.5,10.0,✓,Dan Mahan,Noah Fifita
 401874424,2026-12-29,East Carolina,South Carolina,2026-12-23 06:41,16.4,19.9,14.5,1.9,South Carolina,-14.5,,,,,Mitch Griffis,LaNorris Sellers
 401874425,2026-12-29,Oklahoma State,Clemson,2026-12-23 06:41,-4.6,-0.7,2.5,7.1,Oklahoma State,2.5,1,,,,Drew Mestemaker,Trent Pearman
 401874426,2026-12-29,Houston,Oregon,2026-12-23 06:41,9.1,13.5,3.5,5.6,Oregon,-3.5,1,,,,Keisean Henderson,Dylan Raiola

@@ -4,11 +4,11 @@
    "use": "new",
    "since": "2026-12-23",
    "auto": true,
-   "n": 9,
-   "t": -0.69,
-   "gain": -0.7111,
+   "n": 20,
+   "t": 0.09,
+   "gain": 0.08,
    "need": 150,
-   "tune_note": "9 of 300 games"
+   "tune_note": "20 of 300 games"
   },
   "nba": {
    "use": "new",
@@ -32,9 +32,9 @@
    "use": "new",
    "since": "2026-12-23",
    "auto": false,
-   "n": 11,
-   "t": -0.3,
-   "gain": -0.1909,
+   "n": 13,
+   "t": -0.48,
+   "gain": -0.2769,
    "need": 150
   },
   "epl": {
@@ -59,14 +59,14 @@
    "use": "old",
    "since": "2026-12-23",
    "auto": true,
-   "n": 15,
-   "t": -0.24,
-   "gain": -0.148,
+   "n": 16,
+   "t": -0.56,
+   "gain": -0.3394,
    "need": 150
   }
  },
  "log": [],
- "updated": "2026-12-28T16:10-06:00",
+ "updated": "2026-12-29T09:10-06:00",
  "bar": "150+ games and a clear lead",
  "follow": {
   "n": 0,
