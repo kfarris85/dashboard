@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:44:58+00:00",
+ "updated": "2026-12-29T23:45:07+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1680,43 +1680,43 @@
    "stats": [
     [
      "TOTAL YARDS",
-     "227",
-     "312"
+     "424",
+     "498"
     ],
     [
      "TOTAL PLAYS",
-     "29",
-     "38"
+     "74",
+     "80"
     ],
     [
      "YARDS PER PLAY",
-     "7.8",
-     "8.2"
+     "5.7",
+     "6.2"
     ],
     [
      "PASS YARDS",
-     "151",
-     "217"
+     "301",
+     "265"
     ],
     [
      "YARDS PER PASS",
-     "10.8",
-     "12.1"
+     "8.6",
+     "8.0"
     ],
     [
      "RUSHING YARDS",
-     "76",
-     "95"
+     "123",
+     "233"
     ],
     [
      "RUSH AVG",
-     "5.1",
-     "4.8"
+     "3.2",
+     "5.0"
     ],
     [
      "TURNOVERS",
      "0",
-     "1"
+     "3"
     ]
    ]
   },
@@ -1777,34 +1777,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "41.8",
-     "20.9"
+     "TOTAL YARDS",
+     "51",
+     "36"
+    ],
+    [
+     "TOTAL PLAYS",
+     "15",
+     "18"
+    ],
+    [
+     "YARDS PER PLAY",
+     "3.4",
+     "2.0"
     ],
     [
      "PASS YARDS",
-     "336.3",
-     "180.6"
+     "15",
+     "23"
     ],
     [
-     "RUSH YARDS",
-     "183.0",
-     "155.9"
+     "YARDS PER PASS",
+     "2.5",
+     "2.9"
     ],
     [
-     "OPP PTS/G",
-     "30.9",
-     "19.4"
+     "RUSHING YARDS",
+     "36",
+     "13"
     ],
     [
-     "OPP PASS YARDS",
-     "232.5",
-     "193.5"
+     "RUSH AVG",
+     "4.0",
+     "1.3"
     ],
     [
-     "OPP RUSH YARDS",
-     "168.0",
-     "136.3"
+     "TURNOVERS",
+     "0",
+     "1"
     ]
    ]
   },
@@ -2785,7 +2795,7 @@
     "NEB"
    ],
    "standing": [
-    "4TH NEC",
+    "5TH NEC",
     "6TH BIG TEN"
    ],
    "stats": [
@@ -3160,8 +3170,8 @@
    "lg": "cfb",
    "fox": "44506",
    "date": "2026-12-30",
-   "slug": "cfp-semifinal-fiesta-bowl-miami-fl-hurricanes-vs-utah-utes-dec-30-2026",
-   "url": "https://www.foxsports.com/college-football/cfp-semifinal-fiesta-bowl-miami-fl-hurricanes-vs-utah-utes-dec-30-2026-game-boxscore-44506",
+   "slug": "cfp-quarterfinal-fiesta-bowl-miami-fl-hurricanes-vs-utah-utes-dec-30-2026",
+   "url": "https://www.foxsports.com/college-football/cfp-quarterfinal-fiesta-bowl-miami-fl-hurricanes-vs-utah-utes-dec-30-2026-game-boxscore-44506",
    "teams": [
     "MIA",
     "UTAH"
@@ -4770,8 +4780,8 @@
    "lg": "cfb",
    "fox": "44521",
    "date": "2027-01-01",
-   "slug": "cfp-semifinal-peach-bowl-byu-cougars-vs-georgia-bulldogs-jan-01-2027",
-   "url": "https://www.foxsports.com/college-football/cfp-semifinal-peach-bowl-byu-cougars-vs-georgia-bulldogs-jan-01-2027-game-boxscore-44521",
+   "slug": "cfp-quarterfinal-peach-bowl-byu-cougars-vs-georgia-bulldogs-jan-01-2027",
+   "url": "https://www.foxsports.com/college-football/cfp-quarterfinal-peach-bowl-byu-cougars-vs-georgia-bulldogs-jan-01-2027-game-boxscore-44521",
    "teams": [
     "BYU",
     "UGA"
