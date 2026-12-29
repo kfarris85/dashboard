@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:38:04-06:00",
+ "updated": "2026-12-29T17:07:46-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -225,17 +225,17 @@
    }
   },
   "nba": {
-   "n": 456,
-   "acc_model": 66.0,
-   "acc_market": 67.3,
-   "logloss_model": 0.6187,
-   "logloss_market": 0.6044,
-   "brier_model": 0.2148,
-   "brier_market": 0.2088,
+   "n": 460,
+   "acc_model": 66.1,
+   "acc_market": 67.4,
+   "logloss_model": 0.6174,
+   "logloss_market": 0.6036,
+   "brier_model": 0.2143,
+   "brier_market": 0.2085,
    "cal": {
-    "n": 456,
+    "n": 460,
     "min_n": 300,
-    "b": 0.925,
+    "b": 0.935,
     "applied": true,
     "bands": [
      {
@@ -246,21 +246,21 @@
      },
      {
       "band": "60-70",
-      "n": 143,
+      "n": 145,
       "said": 64.1,
-      "won": 63.6
+      "won": 63.4
      },
      {
       "band": "70-80",
-      "n": 114,
+      "n": 115,
       "said": 74.2,
-      "won": 69.3
+      "won": 69.6
      },
      {
       "band": "80-90",
-      "n": 60,
-      "said": 83.9,
-      "won": 85.0
+      "n": 61,
+      "said": 83.8,
+      "won": 85.2
      },
      {
       "band": "90-100",
@@ -269,39 +269,39 @@
       "won": 83.3
      }
     ],
-    "holdout_n": 137,
-    "holdout_b": 0.97,
-    "holdout_ll_raw": 0.6405,
-    "holdout_ll_cal": 0.6398,
+    "holdout_n": 138,
+    "holdout_b": 0.965,
+    "holdout_ll_raw": 0.6349,
+    "holdout_ll_cal": 0.6343,
     "why": "beats the raw % on the newest 30% of picks"
    },
-   "logloss_model_cal": 0.6183,
+   "logloss_model_cal": 0.6171,
    "blend_w": -0.35,
    "blend_ci90": [
     -0.5,
-    0.25
+    0.2
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 235,
-    "l": 221,
-    "pct": 51.5,
-    "z": -0.36
+    "w": 238,
+    "l": 222,
+    "pct": 51.7,
+    "z": -0.28
    },
    "clv": {
-    "n": 422,
-    "beat": 98,
-    "lost": 83,
-    "flat": 241,
+    "n": 426,
+    "beat": 99,
+    "lost": 84,
+    "flat": 243,
     "beat_pct": 54.1,
     "z": 1.11,
     "avg_pts": 0.07
    },
    "totals": {
-    "w": 8,
-    "l": 6,
-    "pct": 57.1,
-    "z": 0.36,
+    "w": 66,
+    "l": 55,
+    "pct": 54.5,
+    "z": 0.48,
     "since": "2026-12-12"
    },
    "zones": {
@@ -457,15 +457,15 @@
    }
   },
   "cbb": {
-   "n": 1889,
-   "acc_model": 74.3,
-   "acc_market": 74.8,
-   "logloss_model": 0.4853,
-   "logloss_market": 0.4594,
-   "brier_model": 0.1645,
-   "brier_market": 0.1562,
+   "n": 1900,
+   "acc_model": 74.5,
+   "acc_market": 74.9,
+   "logloss_model": 0.4829,
+   "logloss_market": 0.4571,
+   "brier_model": 0.1635,
+   "brier_market": 0.1553,
    "cal": {
-    "n": 1889,
+    "n": 1900,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
@@ -490,21 +490,21 @@
      },
      {
       "band": "80-90",
-      "n": 288,
-      "said": 84.9,
-      "won": 84.7
+      "n": 290,
+      "said": 84.8,
+      "won": 84.8
      },
      {
       "band": "90-100",
-      "n": 455,
+      "n": 464,
       "said": 96.1,
-      "won": 96.9
+      "won": 97.0
      }
     ],
-    "holdout_n": 567,
+    "holdout_n": 570,
     "holdout_b": 0.985,
-    "holdout_ll_raw": 0.4365,
-    "holdout_ll_cal": 0.4367,
+    "holdout_ll_raw": 0.4271,
+    "holdout_ll_cal": 0.4274,
     "why": "the raw % already did as well on the newest 30% of picks"
    },
    "blend_w": -0.15,
@@ -514,18 +514,18 @@
    ],
    "w_use": 0.0,
    "ats": {
-    "w": 948,
-    "l": 941,
+    "w": 953,
+    "l": 947,
     "pct": 50.2,
-    "z": -1.91
+    "z": -1.94
    },
    "clv": {
-    "n": 1724,
-    "beat": 513,
-    "lost": 391,
-    "flat": 820,
+    "n": 1735,
+    "beat": 517,
+    "lost": 395,
+    "flat": 823,
     "beat_pct": 56.7,
-    "z": 4.06,
+    "z": 4.04,
     "avg_pts": 0.2
    },
    "totals": {
@@ -537,9 +537,9 @@
    },
    "zones": {
     "favorite_80": {
-     "w": 675,
+     "w": 686,
      "l": 51,
-     "roi": -1.7
+     "roi": -1.6
     },
     "dog_40_50": {
      "w": 69,
@@ -801,7 +801,7 @@
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
-    0.05
+    -0.25
    ],
    "w_use": 0.0,
    "totals": {
