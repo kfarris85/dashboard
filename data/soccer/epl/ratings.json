@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28T12:40:24-06:00",
+"updated": "2026-12-29T05:40:24-06:00",
 "home_adv_goals": 0.234,
 "teams": {
 "359": {
@@ -125,7 +125,7 @@
 "team": "Tottenham Hotspur",
 "att": -0.033,
 "def": 0.027,
-"rating": -0.006,
+"rating": -0.007,
 "cur": true
 },
 "368": {
@@ -177,7 +177,7 @@
 "rank": 20,
 "abbr": "WOL",
 "team": "Wolverhampton Wanderers",
-"att": -0.292,
+"att": -0.293,
 "def": -0.185,
 "rating": -0.478,
 "cur": false
@@ -224,7 +224,7 @@
 "team": "Southampton",
 "att": -0.581,
 "def": -0.434,
-"rating": -1.015,
+"rating": -1.014,
 "cur": false
 }
 }
