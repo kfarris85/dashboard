@@ -1,22 +1,7 @@
 {
-"updated": "2026-12-28T16:20-06:00",
-"through": "2026-12-27",
+"updated": "2026-12-29T06:20-06:00",
+"through": "2026-12-28",
 "games": {
-"401873155": {
-"game": "2026_16_NYG_DET",
-"week": 16,
-"margin": 10.5,
-"qb": [
-"J.J. McCarthy",
-"Jared Goff"
-],
-"guess": [
-0,
-0
-],
-"qb_out": [],
-"total": 53.9
-},
 "401873156": {
 "game": "2026_17_BAL_CIN",
 "week": 17,
@@ -30,7 +15,7 @@
 0
 ],
 "qb_out": [],
-"total": 49.2
+"total": 49.9
 },
 "401873160": {
 "game": "2026_17_WAS_JAX",
@@ -45,7 +30,7 @@
 0
 ],
 "qb_out": [],
-"total": 46.3
+"total": 47.3
 },
 "401873158": {
 "game": "2026_17_KC_LAC",
@@ -60,7 +45,7 @@
 0
 ],
 "qb_out": [],
-"total": 44.3
+"total": 43.7
 },
 "401873164": {
 "game": "2026_17_NO_ATL",
@@ -75,7 +60,7 @@
 0
 ],
 "qb_out": [],
-"total": 45.9
+"total": 45.3
 },
 "401873167": {
 "game": "2026_17_SEA_CAR",
@@ -90,7 +75,7 @@
 0
 ],
 "qb_out": [],
-"total": 46.4
+"total": 46.9
 },
 "401873162": {
 "game": "2026_17_IND_CLE",
@@ -105,12 +90,12 @@
 0
 ],
 "qb_out": [],
-"total": 42.9
+"total": 42.4
 },
 "401873165": {
 "game": "2026_17_NYG_DAL",
 "week": 17,
-"margin": 6.3,
+"margin": 6.4,
 "qb": [
 "J.J. McCarthy",
 "Dak Prescott"
@@ -120,7 +105,7 @@
 0
 ],
 "qb_out": [],
-"total": 54.5
+"total": 52.3
 },
 "401873161": {
 "game": "2026_17_BUF_MIA",
@@ -135,7 +120,7 @@
 0
 ],
 "qb_out": [],
-"total": 46.0
+"total": 45.1
 },
 "401873163": {
 "game": "2026_17_MIN_NYJ",
@@ -150,7 +135,7 @@
 0
 ],
 "qb_out": [],
-"total": 40.6
+"total": 39.3
 },
 "401873159": {
 "game": "2026_17_LA_TB",
@@ -165,7 +150,7 @@
 0
 ],
 "qb_out": [],
-"total": 42.5
+"total": 43.7
 },
 "401873166": {
 "game": "2026_17_PIT_TEN",
@@ -180,7 +165,7 @@
 0
 ],
 "qb_out": [],
-"total": 40.1
+"total": 41.7
 },
 "401873168": {
 "game": "2026_17_LV_ARI",
@@ -194,15 +179,13 @@
 0,
 0
 ],
-"qb_out": [
-"Kedon Slovis"
-],
-"total": 45.9
+"qb_out": [],
+"total": 44.1
 },
 "401873169": {
 "game": "2026_17_DET_CHI",
 "week": 17,
-"margin": 2.4,
+"margin": 2.7,
 "qb": [
 "Jared Goff",
 "Caleb Williams"
@@ -212,7 +195,7 @@
 0
 ],
 "qb_out": [],
-"total": 52.6
+"total": 50.9
 },
 "401873170": {
 "game": "2026_17_PHI_SF",
@@ -227,7 +210,7 @@
 0
 ],
 "qb_out": [],
-"total": 46.9
+"total": 45.1
 },
 "401873157": {
 "game": "2026_17_DEN_NE",
@@ -242,7 +225,7 @@
 0
 ],
 "qb_out": [],
-"total": 41.6
+"total": 41.5
 },
 "401873171": {
 "game": "2026_17_HOU_GB",
@@ -257,7 +240,247 @@
 0
 ],
 "qb_out": [],
-"total": 48.2
+"total": 44.3
+},
+"401873184": {
+"game": "2026_18_SF_ARI",
+"week": 18,
+"margin": -12.2,
+"qb": [
+"Brock Purdy",
+"Kedon Slovis"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 48.5
+},
+"401873183": {
+"game": "2026_18_PIT_BAL",
+"week": 18,
+"margin": 4.5,
+"qb": [
+"Will Howard",
+"Jacoby Brissett"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 39.0
+},
+"401873181": {
+"game": "2026_18_NYJ_BUF",
+"week": 18,
+"margin": 12.1,
+"qb": [
+"Geno Smith",
+"Josh Allen"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 47.5
+},
+"401873172": {
+"game": "2026_18_ATL_CAR",
+"week": 18,
+"margin": 7.6,
+"qb": [
+"Daniel Jones",
+"Bryce Young"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 45.1
+},
+"401873174": {
+"game": "2026_18_CLE_CIN",
+"week": 18,
+"margin": 10.8,
+"qb": [
+"Shedeur Sanders",
+"Joe Burrow"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 46.0
+},
+"401873179": {
+"game": "2026_18_LAC_DEN",
+"week": 18,
+"margin": 8.4,
+"qb": [
+"Justin Herbert",
+"Bo Nix"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 42.4
+},
+"401873176": {
+"game": "2026_18_DET_GB",
+"week": 18,
+"margin": -0.6,
+"qb": [
+"Jared Goff",
+"Jordan Love"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 51.2
+},
+"401873187": {
+"game": "2026_18_TEN_HOU",
+"week": 18,
+"margin": 9.9,
+"qb": [
+"Cam Ward",
+"C.J. Stroud"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 46.0
+},
+"401873177": {
+"game": "2026_18_JAX_IND",
+"week": 18,
+"margin": -7.7,
+"qb": [
+"Trevor Lawrence",
+"Anthony Richardson"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 44.3
+},
+"401873178": {
+"game": "2026_18_LV_KC",
+"week": 18,
+"margin": 13.1,
+"qb": [
+"Fernando Mendoza",
+"Patrick Mahomes"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 42.3
+},
+"401873185": {
+"game": "2026_18_SEA_LA",
+"week": 18,
+"margin": 1.4,
+"qb": [
+"Sam Darnold",
+"Matthew Stafford"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 42.7
+},
+"401873173": {
+"game": "2026_18_CHI_MIN",
+"week": 18,
+"margin": 0.5,
+"qb": [
+"Caleb Williams",
+"Kirk Cousins"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 45.1
+},
+"401873180": {
+"game": "2026_18_MIA_NE",
+"week": 18,
+"margin": 10.1,
+"qb": [
+"Kyle McCord",
+"Tommy DeVito"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 36.9
+},
+"401873186": {
+"game": "2026_18_TB_NO",
+"week": 18,
+"margin": -4.6,
+"qb": [
+"Baker Mayfield",
+"Spencer Rattler"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 45.8
+},
+"401873182": {
+"game": "2026_18_PHI_NYG",
+"week": 18,
+"margin": 4.3,
+"qb": [
+"Joe Milton III",
+"J.J. McCarthy"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 40.1
+},
+"401873175": {
+"game": "2026_18_DAL_WAS",
+"week": 18,
+"margin": 0.0,
+"qb": [
+"Dak Prescott",
+"Jayden Daniels"
+],
+"guess": [
+1,
+1
+],
+"qb_out": [],
+"total": 52.2
 }
 }
 }
