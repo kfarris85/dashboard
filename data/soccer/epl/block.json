@@ -1,7 +1,7 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2026-12-30T05:40:23-06:00",
+"updated": "2026-12-30T12:40:19-06:00",
 "games": [
 {
 "id": "401879186",
@@ -452,8 +452,8 @@
 2.08
 ],
 "fTotal": 3.1,
-"total": 3.5,
-"lean": "Under",
+"total": 2.5,
+"lean": "Over",
 "why": "power #19 CRY vs #5 BRE; expected goals 1.0–2.1; draw 23%; home field"
 },
 {
