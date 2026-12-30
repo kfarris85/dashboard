@@ -48,15 +48,15 @@
   "SA|De'Aaron Fox": "Out",
   "SA|Keldon Johnson": "Out",
   "BKN|Nolan Traore": "Out",
-  "HOU|Tari Eason": "Out",
-  "LAL|Cameron Carr": "Out",
   "PHI|Jaylen Brown": "Out",
   "PHI|Ariel Hukporti": "Out",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out",
   "SAC|Leaky Black": "Out",
   "SAC|Keegan Murray": "Out",
-  "SAC|Ben Simmons": "Out"
+  "SAC|Ben Simmons": "Out",
+  "HOU|Tari Eason": "Out",
+  "LAL|Cameron Carr": "Out"
  },
  "tid": {
   "ATL|CJ McCollum": "1",
@@ -179,7 +179,8 @@
   "TOR|Immanuel Quickley": "28",
   "BOS|Devin Carter": "2",
   "TOR|Nate Bittle": "28",
-  "NY|Landry Shamet": "18"
+  "NY|Landry Shamet": "18",
+  "OKC|Alex Caruso": "25"
  },
  "last_trigger": 1798598977,
  "triggers": [
