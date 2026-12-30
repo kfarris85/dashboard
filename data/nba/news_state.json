@@ -51,8 +51,6 @@
   "HOU|Tari Eason": "Out",
   "LAL|Cameron Carr": "Out",
   "PHI|Jaylen Brown": "Out",
-  "PHI|Joel Embiid": "Day-To-Day",
-  "PHI|LeBron James": "Day-To-Day",
   "PHI|Ariel Hukporti": "Out",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out",
@@ -183,7 +181,7 @@
   "TOR|Nate Bittle": "28",
   "NY|Landry Shamet": "18"
  },
- "last_trigger": 1798597158,
+ "last_trigger": 1798598977,
  "triggers": [
   {
    "at": "16:19",
@@ -231,9 +229,14 @@
    "why": [
     "HOU Tari Eason (26 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "20:49",
+   "why": [
+    "LAL Luka Doncic (35 mpg): Day-To-Day -> off the list",
+    "PHI Joel Embiid (32 mpg): Day-To-Day -> off the list",
+    "PHI LeBron James (33 mpg): Day-To-Day -> off the list"
+   ]
   }
- ],
- "pending": [
-  "LAL Luka Doncic (35 mpg): Day-To-Day -> off the list"
  ]
 }
