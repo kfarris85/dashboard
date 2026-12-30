@@ -2,7 +2,9 @@
 
     git fetch --shallow-since=2026-12-04 origin main      (the clone is shallow by default)
     python3 -I scripts/research/kalshi_vs_book.py build <repo> <out dir>     -> snaps.csv (no results), finals.csv, unmatched.txt
+    python3 -I scripts/research/kalshi_vs_book.py results <repo> <out dir> <nflverse games.csv> <cfbfastR cfb_schedule.parquet>   -> results.csv
     python3 -I scripts/research/kalshi_vs_book.py test  <out dir> <first day> <last day> [min gap]
+    python3 -I scripts/research/kalshi_vs_book.py follow <out dir> 2026-12-30 <last day>     (planned test, one look: see RESEARCH.md)
 
 One row per saved version per game, before the start only. All margins are HOME margins (book -3.5 is +3.5)."""
 import bisect, csv, datetime as dt, json, os, re, subprocess, sys, unicodedata
@@ -147,8 +149,38 @@ def miss(z):
             if len(q) > 2: d, t = cl(a - b, q.game); print(f'  miss 1h out, {m}, {lo}+ pts apart: {len(q)} games, book {a.mean():.3f}, Kalshi {b.mean():.3f} (book minus Kalshi {d:+.3f}, t {t:.1f})')
 
 
+def results(repo, out, nfl, cfb):
+    import pandas as pd
+    R = {}
+    for r in json.load(open(f'{repo}/data/history.json'))['rows']:
+        m = re.match(r'^(.+) (\d+)[–-](.+) (\d+)$', r.get('final') or '') if r['lg'] in ('NBA', 'NCAAB') else None
+        if m and m[1] == r['away'] and m[3] == r['home']: R[('cbb' if r['lg'] == 'NCAAB' else 'nba') + '|' + r['key'].split('|')[1]] = (int(m[4]), int(m[2]))
+    g = pd.read_csv(nfl); g = g[(g.season >= 2026) & g.home_score.notna() & g.espn.notna()]
+    R.update({f'nfl|{int(e)}': (int(h), int(a)) for e, h, a in zip(g.espn, g.home_score, g.away_score)})
+    c = pd.read_parquet(cfb); c = c[c.home_score.notna()]
+    R.update({f'cfb|{int(i)}': (int(float(h)), int(float(a))) for i, h, a in zip(c.game_id, c.home_score, c.away_score) if float(h) + float(a) > 0})
+    for r in csv.DictReader(open(f'{out}/finals.csv')): R.setdefault(r['game'], (int(float(r['hs'])), int(float(r['as']))))
+    csv.writer(open(f'{out}/results.csv', 'w', newline='')).writerows([('game', 'hs', 'as')] + [(k, *v) for k, v in R.items()]); print(len(R), 'results')
+
+
+def follow(z, G=4):
+    """Kalshi leads, the book follows: at the first gap of G cents, back Kalshi's side at the BOOK line in the next saved version, -110."""
+    import numpy as np, pandas as pd
+    B = []
+    for r in z[z.gap.abs() >= G].drop_duplicates(['game', 'mkt']).itertuples():
+        n = z[(z.game == r.game) & (z.mkt == r.mkt) & (z.t > r.t)]
+        if not len(n) or n.t.iloc[0] - r.t > 2400: continue
+        s = np.sign(r.imp - r.book); m = s * (r.y - n.book.iloc[0])
+        B.append(dict(game=r.game, mkt=r.mkt, league=r.league, day=r.day, pl=100 / 110 if m > 0 else -1. if m < 0 else 0., clv=s * (n.book.iloc[-1] - n.book.iloc[0])))
+    k = pd.DataFrame(B); say = lambda q, n: print(f'{n}: {(q.pl > 0).sum()}-{(q.pl < 0).sum()}-{(q.pl == 0).sum()}, return {100 * q.pl.mean():+.1f}%, z {cl(q.pl, q.game)[1]:.2f}, line moved {q.clv.mean():+.2f} pts its way')
+    say(k, 'all'); [say(q, f'  {i}') for c in ('mkt', 'league') for i, q in k.groupby(c)]
+    h = sorted(k.day)[len(k) // 2]; say(k[k.day < h], f'  before {h}'); say(k[k.day >= h], f'  {h} on')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'build': build(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == 'results': results(*sys.argv[2:6])
+    elif sys.argv[1] == 'follow': follow(load(*sys.argv[2:5]))
     else:
         z = load(*sys.argv[2:5]); print(z.game.nunique(), 'games')
         if len(sys.argv) > 5:
