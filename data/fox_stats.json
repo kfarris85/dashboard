@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:44:00+00:00",
+ "updated": "2026-12-30T16:44:01+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -2130,6 +2130,48 @@
   },
   {
    "lg": "cbb",
+   "fox": "267190",
+   "date": "2026-12-30",
+   "slug": "louisville-cardinals-vs-virginia-tech-hokies-dec-30-2026",
+   "url": "https://www.foxsports.com/college-basketball/louisville-cardinals-vs-virginia-tech-hokies-dec-30-2026-game-boxscore-267190",
+   "teams": [
+    "LOU",
+    "VT"
+   ],
+   "standing": [
+    "13TH ACC",
+    "10TH ACC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "79.6",
+     "80.1"
+    ],
+    [
+     "RPG",
+     "36.5",
+     "31.6"
+    ],
+    [
+     "APG",
+     "14.8",
+     "15.5"
+    ],
+    [
+     "TPG",
+     "12.1",
+     "10.6"
+    ],
+    [
+     "PPG Allowed",
+     "71.5",
+     "66.6"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
    "fox": "267337",
    "date": "2026-12-30",
    "slug": "duke-blue-devils-vs-georgia-tech-yellow-jackets-dec-30-2026",
@@ -2311,34 +2353,29 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "37.2",
-     "29.1"
+     "TOTAL YARDS",
+     "0",
+     "0"
+    ],
+    [
+     "TOTAL PLAYS",
+     "0",
+     "0"
     ],
     [
      "PASS YARDS",
-     "246.2",
-     "229.1"
+     "0",
+     "0"
     ],
     [
-     "RUSH YARDS",
-     "207.5",
-     "158.8"
+     "RUSHING YARDS",
+     "0",
+     "0"
     ],
     [
-     "OPP PTS/G",
-     "23.4",
-     "23.8"
-    ],
-    [
-     "OPP PASS YARDS",
-     "233.2",
-     "239.6"
-    ],
-    [
-     "OPP RUSH YARDS",
-     "131.1",
-     "144.8"
+     "TURNOVERS",
+     "0",
+     "0"
     ]
    ]
   },
@@ -2850,6 +2887,48 @@
   },
   {
    "lg": "cbb",
+   "fox": "266982",
+   "date": "2026-12-31",
+   "slug": "florida-gulf-coast-eagles-vs-central-arkansas-bears-dec-31-2026",
+   "url": "https://www.foxsports.com/college-basketball/florida-gulf-coast-eagles-vs-central-arkansas-bears-dec-31-2026-game-boxscore-266982",
+   "teams": [
+    "FGCU",
+    "CARK"
+   ],
+   "standing": [
+    "4TH A-SUN",
+    "1ST WAC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "80.5",
+     "86.9"
+    ],
+    [
+     "RPG",
+     "32.5",
+     "32.7"
+    ],
+    [
+     "APG",
+     "14.9",
+     "19.9"
+    ],
+    [
+     "TPG",
+     "10.1",
+     "11.8"
+    ],
+    [
+     "PPG Allowed",
+     "73.3",
+     "72.7"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
    "fox": "267143",
    "date": "2026-12-31",
    "slug": "campbell-fighting-camels-vs-unc-wilmington-seahawks-dec-31-2026",
@@ -2971,6 +3050,48 @@
      "PPG Allowed",
      "67.3",
      "77.1"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "270311",
+   "date": "2026-12-31",
+   "slug": "cornell-big-red-vs-gonzaga-bulldogs-dec-31-2026",
+   "url": "https://www.foxsports.com/college-basketball/cornell-big-red-vs-gonzaga-bulldogs-dec-31-2026-game-boxscore-270311",
+   "teams": [
+    "COR",
+    "GONZ"
+   ],
+   "standing": [
+    "3RD IVY",
+    "8TH PAC-12"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "81.2",
+     "85.7"
+    ],
+    [
+     "RPG",
+     "35.6",
+     "35.3"
+    ],
+    [
+     "APG",
+     "20.1",
+     "18.2"
+    ],
+    [
+     "TPG",
+     "13.3",
+     "9.8"
+    ],
+    [
+     "PPG Allowed",
+     "74.8",
+     "72.3"
     ]
    ]
   },
@@ -3852,7 +3973,7 @@
     [
      "SV",
      "987",
-     "821"
+     "823"
     ],
     [
      "A",
@@ -3905,6 +4026,48 @@
      "GAA",
      "2.8",
      "3.3"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "268025",
+   "date": "2027-01-01",
+   "slug": "drake-bulldogs-vs-murray-state-racers-jan-01-2027",
+   "url": "https://www.foxsports.com/college-basketball/drake-bulldogs-vs-murray-state-racers-jan-01-2027-game-boxscore-268025",
+   "teams": [
+    "DRKE",
+    "MURR"
+   ],
+   "standing": [
+    "4TH MVC",
+    "1ST MVC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "73.9",
+     "90.0"
+    ],
+    [
+     "RPG",
+     "33.5",
+     "35.7"
+    ],
+    [
+     "APG",
+     "14.7",
+     "16.9"
+    ],
+    [
+     "TPG",
+     "11.1",
+     "12.6"
+    ],
+    [
+     "PPG Allowed",
+     "69.7",
+     "68.1"
     ]
    ]
   },
