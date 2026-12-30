@@ -1,56 +1,11 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 17:47",
- "by": "clock",
+ "updated": "2026-12-29 18:20",
+ "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:15PM ET"
  ],
  "games": {
-  "401910211": {
-   "winner": "ATL",
-   "win": 69.0,
-   "proj": [
-    114,
-    120
-   ],
-   "spread_pick": "ATL -5.5",
-   "why": "ATL lineup +1.1 pts; ATL rated higher by past lines +2.9; home court +2.0; Jalen Smith (CHI) out; Jalen Johnson (ATL) out; Aaron Wiggins (ATL) out",
-   "was": {
-    "winner": "ATL",
-    "win": 69.0
-   },
-   "moved": 0.0
-  },
-  "401910212": {
-   "winner": "CHA",
-   "win": 50.0,
-   "proj": [
-    102,
-    102
-   ],
-   "spread_pick": "ORL +1.5",
-   "why": "ORL lineup +0.5 pts; ORL team form +0.4; ORL rated higher by past lines +0.9; home court +2.0; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out; Coby White (CHA) out",
-   "was": {
-    "winner": "CHA",
-    "win": 50.0
-   },
-   "moved": 0.0
-  },
-  "401910213": {
-   "winner": "IND",
-   "win": 82.0,
-   "proj": [
-    105,
-    116
-   ],
-   "spread_pick": "IND -9.5",
-   "why": "IND lineup +1.8 pts; IND team form +1.8; IND rated higher by past lines +5.4; home court +2.0; Darius Garland (LAC) out; Jordan Miller (LAC) out; Tyrese Haliburton (IND) out; Ben Sheppard (IND) out",
-   "was": {
-    "winner": "IND",
-    "win": 80.0
-   },
-   "moved": 2.0
-  },
   "401910214": {
    "winner": "MIA",
    "win": 52.0,
@@ -68,18 +23,18 @@
   },
   "401910215": {
    "winner": "SA",
-   "win": 58.0,
+   "win": 65.0,
    "proj": [
     111,
-    108
+    106
    ],
-   "spread_pick": "MEM +4.5",
-   "why": "SA lineup +2.8 pts; SA rated higher by past lines +0.9; home court +2.0; De'Aaron Fox (SA) out; Victor Wembanyama (SA) 50% to play; Ty Jerome (MEM) out; Kris Murray (MEM) 50% to play",
+   "spread_pick": "MEM +6.5",
+   "why": "SA lineup +3.6 pts; SA rated higher by past lines +2.1; home court +2.0; De'Aaron Fox (SA) out; Ty Jerome (MEM) out; Kris Murray (MEM) out",
    "was": {
     "winner": "SA",
     "win": 56.0
    },
-   "moved": 2.0
+   "moved": 9.0
   },
   "401910216": {
    "winner": "OKC",
@@ -133,7 +88,7 @@
     114,
     110
    ],
-   "spread_pick": "HOU -2.5",
+   "spread_pick": "HOU -3.5",
    "why": "HOU lineup +2.5 pts; HOU team form +0.7; HOU rated higher by past lines +3.0; home court +2.0; Tari Eason (HOU) 50% to play; Luka Doncic (LAL) 50% to play",
    "was": {
     "winner": "HOU",
