@@ -1309,3 +1309,6 @@ id,date,season,hid,aid,home,away,hname,aname,hg,ag,neutral
 401878735,2026-12-27,2026,384,359,CRY,ARS,Crystal Palace,Arsenal,1,1,0
 401878736,2026-12-27,2026,388,363,COV,CHE,Coventry City,Chelsea,1,3,0
 401879195,2026-12-27,2026,360,393,MAN,NFO,Manchester United,Nottingham Forest,2,0,0
+401879186,2026-12-29,2026,367,331,TOT,BHA,Tottenham Hotspur,Brighton & Hove Albion,1,1,0
+401879190,2026-12-29,2026,306,357,HUL,LEE,Hull City,Leeds United,0,5,0
+401879192,2026-12-29,2026,368,382,EVE,MNC,Everton,Manchester City,0,0,0
