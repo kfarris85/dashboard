@@ -57,7 +57,6 @@
   "SAC|Leaky Black": "Out",
   "SAC|Keegan Murray": "Out",
   "SAC|Ben Simmons": "Out",
-  "SA|Victor Wembanyama": "Day-To-Day",
   "SA|Maliq Brown": "Day-To-Day",
   "SA|Jayden Quaintance": "Out",
   "SA|De'Aaron Fox": "Out",
@@ -186,7 +185,7 @@
   "TOR|Nate Bittle": "28",
   "NY|Landry Shamet": "18"
  },
- "last_trigger": 1798586357,
+ "last_trigger": 1798589974,
  "triggers": [
   {
    "at": "16:19",
@@ -209,6 +208,12 @@
     "CHA Naz Reid (36 mpg): Day-To-Day -> off the list",
     "LAC Baba Miller (20 mpg): Day-To-Day -> off the list",
     "LAC Darius Garland (29 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "18:19",
+   "why": [
+    "SA Victor Wembanyama (34 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
