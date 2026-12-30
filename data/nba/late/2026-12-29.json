@@ -1,9 +1,9 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 19:19",
+ "updated": "2026-12-29 20:19",
  "by": "news",
  "notes": [
-  "official report 08:15PM ET"
+  "official report 09:15PM ET"
  ],
  "games": {
   "401910217": {
@@ -26,7 +26,7 @@
    "win": 76.0,
    "proj": [
     118,
-    109
+    110
    ],
    "spread_pick": "SAC +8.5",
    "why": "PHI lineup +3.2 pts; PHI team form +1.0; PHI rated higher by past lines +6.1; home court +2.0; Jaylen Brown (PHI) out; Joel Embiid (PHI) 50% to play; LeBron James (PHI) 50% to play; Keegan Murray (SAC) out",
@@ -43,7 +43,7 @@
     114,
     110
    ],
-   "spread_pick": "HOU -3.5",
+   "spread_pick": "HOU -2.5",
    "why": "HOU lineup +2.5 pts; HOU team form +0.7; HOU rated higher by past lines +3.0; home court +2.0; Tari Eason (HOU) 50% to play; Luka Doncic (LAL) 50% to play",
    "was": {
     "winner": "HOU",
