@@ -22,8 +22,8 @@
   "HOU|Alperen Sengun": "Day-To-Day",
   "HOU|Kevin Durant": "Out",
   "HOU|Julian Phillips": "Day-To-Day",
+  "NO|Michael Porter Jr.": "Out",
   "NO|Saddiq Bey": "Out",
-  "NO|Michael Porter Jr.": "Day-To-Day",
   "NY|Miles McBride": "Out",
   "NY|Tyler Nickel": "Day-To-Day",
   "NY|Mohamed Diawara": "Out",
@@ -169,8 +169,17 @@
   "WSH|Moses Moody": "27",
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "LAC|Baba Miller": "12",
+  "LAC|Keaton Wagler": "12"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798669157,
+ "triggers": [
+  {
+   "at": "16:19",
+   "why": [
+    "NO Michael Porter Jr. (31 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
