@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-30",
+ "updated": "2026-12-30 16:19",
+ "by": "news",
+ "notes": [
+  "official report 05:15PM ET"
+ ],
+ "games": {
+  "401910220": {
+   "winner": "DET",
+   "win": 79.0,
+   "proj": [
+    103,
+    113
+   ],
+   "spread_pick": "NO +10.5",
+   "why": "DET lineup +4.7 pts; DET team form +1.4; DET rated higher by past lines +1.6; home court +2.0; Saddiq Bey (NO) out; Jaron Pierre Jr. (NO) out; Michael Porter Jr. (NO) out; Cade Cunningham (DET) out; Jalen Duren (DET) 50% to play",
+   "was": {
+    "winner": "DET",
+    "win": 78.0
+   },
+   "moved": 1.0
+  },
+  "401910221": {
+   "winner": "TOR",
+   "win": 72.0,
+   "proj": [
+    106,
+    113
+   ],
+   "spread_pick": "WSH +8.5",
+   "why": "TOR lineup +2.1 pts; TOR team form +0.1; TOR rated higher by past lines +2.8; home court +2.0; Kyshawn George (WSH) out; Will Riley (WSH) out; Jamir Watkins (WSH) out; Draymond Green (WSH) out; Moses Moody (WSH) out; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Immanuel Quickley (TOR) 50% to play",
+   "was": {
+    "winner": "TOR",
+    "win": 72.0
+   },
+   "moved": 0.0
+  },
+  "401910222": {
+   "winner": "BOS",
+   "win": 86.0,
+   "proj": [
+    119,
+    106
+   ],
+   "spread_pick": "BOS -12.5",
+   "why": "BOS lineup +5.8 pts; BOS team form +1.2; BOS rated higher by past lines +6.0; home court +2.0; CHI on back-to-back; Jalen Smith (CHI) out",
+   "was": {
+    "winner": "BOS",
+    "win": 86.0
+   },
+   "moved": 0.0
+  },
+  "401910223": {
+   "winner": "PHX",
+   "win": 59.0,
+   "proj": [
+    109,
+    112
+   ],
+   "spread_pick": "PHI +4.5",
+   "why": "PHI rated higher by past lines +1.0; home court +2.0; PHI on back-to-back; Joel Embiid (PHI) out; LeBron James (PHI) out; Dillon Brooks (PHX) out",
+   "was": {
+    "winner": "PHX",
+    "win": 59.0
+   },
+   "moved": 0.0
+  },
+  "401910224": {
+   "winner": "NY",
+   "win": 66.0,
+   "proj": [
+    115,
+    110
+   ],
+   "spread_pick": "UTAH +5.5",
+   "why": "NY lineup +5.0 pts; UTAH team form +0.3; NY rated higher by past lines +2.3; home court +2.0; Miles McBride (NY) out; Jusuf Nurkic (UTAH) out; Darryn Peterson (UTAH) out; Jaxson Hayes (UTAH) 50% to play",
+   "was": {
+    "winner": "NY",
+    "win": 66.0
+   },
+   "moved": 0.0
+  },
+  "401910225": {
+   "winner": "HOU",
+   "win": 61.0,
+   "proj": [
+    112,
+    108
+   ],
+   "spread_pick": "GS +4.5",
+   "why": "HOU lineup +2.3 pts; HOU team form +1.1; HOU rated higher by past lines +4.0; home court +2.0; HOU on back-to-back; Kevin Durant (HOU) out; Fred VanVleet (HOU) out; Tari Eason (HOU) 50% to play; Alperen Sengun (HOU) 50% to play; Anthony Davis (GS) out; Jimmy Butler III (GS) out; Stephen Curry (GS) out; De'Anthony Melton (GS) out",
+   "was": {
+    "winner": "HOU",
+    "win": 73.0
+   },
+   "moved": -12.0
+  }
+ }
+}
