@@ -1,6 +1,6 @@
 Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
-401893030,2026-12-30,3:00 PM,WSH,NYI,3.59,3.03,WSH,60,Solid,-142,120,56,,WSH -1.5,NYI +1.5,62,6.62,5.5,Over,65,power #25 vs #6; model goals 3.6–3.0; road team
-401893031,2026-12-30,6:00 PM,BUF,FLA,3.18,3.53,FLA,56,Lean,142,-170,60,,FLA -1.5,BUF +1.5,65,6.72,6.5,Over,51,power #11 vs #16; model goals 3.2–3.5; home ice
+401893030,2026-12-30,3:00 PM,WSH,NYI,3.59,3.03,WSH,60,Solid,-148,124,57,,WSH -1.5,NYI +1.5,62,6.62,5.5,Over,65,power #25 vs #6; model goals 3.6–3.0; road team
+401893031,2026-12-30,6:00 PM,BUF,FLA,3.18,3.53,FLA,56,Lean,154,-185,62,,FLA -1.5,BUF +1.5,65,6.72,6.5,Over,51,power #11 vs #16; model goals 3.2–3.5; home ice
 401893032,2026-12-30,6:30 PM,EDM,BOS,3.27,3.08,EDM,53,Toss-up,-135,114,55,,EDM -1.5,BOS +1.5,67,6.35,6.5,Under,45,power #24 vs #12; model goals 3.3–3.1; road team
 401893033,2026-12-30,8:30 PM,SEA,VAN,2.93,3.12,VAN,53,Toss-up,-112,-108,50,,SEA -1.5,VAN +1.5,73,6.05,6.5,Under,40,power #32 vs #29; model goals 2.9–3.1; home ice; SEA on a back-to-back
-401893034,2026-12-30,9:00 PM,TOR,LA,2.54,3.58,LA,68,Strong,145,-175,61,★,LA -1.5,TOR +1.5,55,6.13,6.5,Under,41,power #13 vs #27; model goals 2.5–3.6; home ice; TOR on a back-to-back
+401893034,2026-12-30,9:00 PM,TOR,LA,2.54,3.58,LA,68,Strong,130,-155,58,,LA -1.5,TOR +1.5,55,6.13,6.5,Under,41,power #13 vs #27; model goals 2.5–3.6; home ice; TOR on a back-to-back

@@ -264,7 +264,7 @@
 "win": 60,
 "conf": "Solid",
 "best": false,
-"vegas": 56,
+"vegas": 57,
 "line": "WSH -1.5",
 "spreadPick": "NYI +1.5",
 "cover": 62,
@@ -287,7 +287,7 @@
 "win": 56,
 "conf": "Lean",
 "best": false,
-"vegas": 60,
+"vegas": 62,
 "line": "FLA -1.5",
 "spreadPick": "BUF +1.5",
 "cover": 65,
@@ -355,8 +355,8 @@
 "pick": "LA",
 "win": 68,
 "conf": "Strong",
-"best": true,
-"vegas": 61,
+"best": false,
+"vegas": 58,
 "line": "LA -1.5",
 "spreadPick": "TOR +1.5",
 "cover": 55,
@@ -371,5 +371,5 @@
 "why": "power #13 vs #27; model goals 2.5–3.6; home ice; TOR on a back-to-back"
 }
 ],
-"updated": "2026-12-30T09:17:34-06:00"
+"updated": "2026-12-30T13:47:35-06:00"
 }
