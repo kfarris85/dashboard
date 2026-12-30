@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:44:14+00:00",
+ "updated": "2026-12-30T23:44:16+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1930,7 +1930,7 @@
    ],
    "standing": [
     "6TH PAC-12",
-    "10TH BIG TEN"
+    "11TH BIG TEN"
    ],
    "stats": [
     [
@@ -2097,7 +2097,7 @@
     "GTWN"
    ],
    "standing": [
-    "5TH BIG EAST",
+    "4TH BIG EAST",
     "10TH BIG EAST"
    ],
    "stats": [
@@ -2139,7 +2139,7 @@
     "VT"
    ],
    "standing": [
-    "13TH ACC",
+    "12TH ACC",
     "10TH ACC"
    ],
    "stats": [
@@ -2181,8 +2181,8 @@
     "GT"
    ],
    "standing": [
-    "6TH ACC",
-    "15TH ACC"
+    "8TH ACC",
+    "13TH ACC"
    ],
    "stats": [
     [
@@ -2309,34 +2309,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "29.4",
-     "26.8"
+     "TOTAL YARDS",
+     "319",
+     "231"
+    ],
+    [
+     "TOTAL PLAYS",
+     "57",
+     "62"
+    ],
+    [
+     "YARDS PER PLAY",
+     "5.6",
+     "3.7"
     ],
     [
      "PASS YARDS",
-     "233.0",
-     "214.3"
+     "207",
+     "97"
     ],
     [
-     "RUSH YARDS",
-     "157.5",
-     "153.8"
+     "YARDS PER PASS",
+     "7.7",
+     "3.0"
     ],
     [
-     "OPP PTS/G",
-     "19.9",
-     "25.2"
+     "RUSHING YARDS",
+     "112",
+     "134"
     ],
     [
-     "OPP PASS YARDS",
-     "160.9",
-     "227.3"
+     "RUSH AVG",
+     "3.7",
+     "4.5"
     ],
     [
-     "OPP RUSH YARDS",
-     "134.4",
-     "136.4"
+     "TURNOVERS",
+     "3",
+     "2"
     ]
    ]
   },
@@ -2354,7 +2364,7 @@
    "stats": [
     [
      "TOTAL YARDS",
-     "358",
+     "353",
      "588"
     ],
     [
@@ -2364,17 +2374,17 @@
     ],
     [
      "YARDS PER PLAY",
-     "5.7",
+     "5.6",
      "7.3"
     ],
     [
      "PASS YARDS",
-     "238",
+     "233",
      "248"
     ],
     [
      "YARDS PER PASS",
-     "6.8",
+     "6.7",
      "7.5"
     ],
     [
@@ -3037,7 +3047,7 @@
     "FAU"
    ],
    "standing": [
-    "1ST AAC",
+    "2ND AAC",
     "8TH AAC"
    ],
    "stats": [
@@ -3735,7 +3745,7 @@
     ],
     [
      "SV",
-     "804",
+     "821",
      "987"
     ],
     [
