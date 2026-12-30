@@ -3,7 +3,6 @@
  "seen": {
   "BOS|Devin Carter": "Out",
   "CHI|Zach Collins": "Day-To-Day",
-  "CHI|Nic Claxton": "Day-To-Day",
   "CHI|Jalen Smith": "Out",
   "DET|Ugonna Onyenso": "Day-To-Day",
   "DET|Tolu Smith": "Day-To-Day",
@@ -32,8 +31,7 @@
   "PHX|Dillon Brooks": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Mark Williams": "Out",
-  "TOR|Nate Bittle": "Day-To-Day",
-  "TOR|Immanuel Quickley": "Day-To-Day",
+  "TOR|Immanuel Quickley": "Out",
   "TOR|Scottie Barnes": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Kawhi Leonard": "Out",
@@ -172,12 +170,19 @@
   "LAC|Baba Miller": "12",
   "LAC|Keaton Wagler": "12"
  },
- "last_trigger": 1798669157,
+ "last_trigger": 1798672765,
  "triggers": [
   {
    "at": "16:19",
    "why": [
     "NO Michael Porter Jr. (31 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "17:19",
+   "why": [
+    "CHI Nic Claxton (25 mpg): Day-To-Day -> off the list",
+    "TOR Immanuel Quickley (32 mpg): Day-To-Day -> Out"
    ]
   }
  ]
