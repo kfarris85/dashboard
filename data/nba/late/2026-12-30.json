@@ -1,9 +1,9 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-30 16:19",
+ "updated": "2026-12-30 17:19",
  "by": "news",
  "notes": [
-  "official report 05:15PM ET"
+  "official report 06:15PM ET"
  ],
  "games": {
   "401910220": {
@@ -23,18 +23,18 @@
   },
   "401910221": {
    "winner": "TOR",
-   "win": 72.0,
+   "win": 70.0,
    "proj": [
     106,
-    113
+    112
    ],
-   "spread_pick": "WSH +8.5",
-   "why": "TOR lineup +2.1 pts; TOR team form +0.1; TOR rated higher by past lines +2.8; home court +2.0; Kyshawn George (WSH) out; Will Riley (WSH) out; Jamir Watkins (WSH) out; Draymond Green (WSH) out; Moses Moody (WSH) out; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Immanuel Quickley (TOR) 50% to play",
+   "spread_pick": "WSH +7.5",
+   "why": "TOR lineup +1.7 pts; TOR team form +0.1; TOR rated higher by past lines +2.7; home court +2.0; Kyshawn George (WSH) out; Will Riley (WSH) out; Jamir Watkins (WSH) out; Draymond Green (WSH) out; Moses Moody (WSH) out; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Immanuel Quickley (TOR) out",
    "was": {
     "winner": "TOR",
     "win": 72.0
    },
-   "moved": 0.0
+   "moved": -2.0
   },
   "401910222": {
    "winner": "BOS",
