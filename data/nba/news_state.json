@@ -55,7 +55,6 @@
   "PHI|Joel Embiid": "Day-To-Day",
   "PHI|LeBron James": "Day-To-Day",
   "PHI|Ariel Hukporti": "Out",
-  "POR|Donovan Clingan": "Day-To-Day",
   "POR|Vit Krejci": "Out",
   "POR|Shaedon Sharpe": "Out",
   "SAC|Leaky Black": "Out",
@@ -185,7 +184,7 @@
   "TOR|Nate Bittle": "28",
   "NY|Landry Shamet": "18"
  },
- "last_trigger": 1798591761,
+ "last_trigger": 1798593560,
  "triggers": [
   {
    "at": "16:19",
@@ -220,6 +219,12 @@
    "at": "18:49",
    "why": [
     "MEM Kris Murray (26 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "19:19",
+   "why": [
+    "POR Donovan Clingan (27 mpg): Day-To-Day -> off the list"
    ]
   }
  ]
