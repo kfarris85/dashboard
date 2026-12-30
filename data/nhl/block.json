@@ -333,11 +333,11 @@
 "win": 53,
 "conf": "Toss-up",
 "best": false,
-"vegas": 50,
+"vegas": 48,
 "line": "SEA -1.5",
 "spreadPick": "VAN +1.5",
 "cover": 73,
-"agrees": true,
+"agrees": false,
 "proj": [
 2.93,
 3.12
@@ -345,7 +345,7 @@
 "fTotal": 6.05,
 "total": 6.5,
 "lean": "Under",
-"why": "power #32 vs #29; model goals 2.9–3.1; home ice; SEA on a back-to-back"
+"why": "power #32 vs #29; model goals 2.9–3.1; home ice; SEA on a back-to-back; Vegas favors SEA — lower confidence"
 },
 {
 "id": "401893034",
@@ -371,5 +371,5 @@
 "why": "power #13 vs #27; model goals 2.5–3.6; home ice; TOR on a back-to-back"
 }
 ],
-"updated": "2026-12-30T13:47:35-06:00"
+"updated": "2026-12-30T16:17:35-06:00"
 }
