@@ -1,55 +1,55 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 20:19",
+ "updated": "2026-12-29 20:50",
  "by": "news",
  "notes": [
-  "official report 09:15PM ET"
+  "official report 09:45PM ET"
  ],
  "games": {
   "401910217": {
    "winner": "POR",
-   "win": 77.0,
+   "win": 76.0,
    "proj": [
     107,
     116
    ],
    "spread_pick": "BKN +9.5",
-   "why": "POR lineup +1.8 pts; POR team form +0.3; POR rated higher by past lines +4.9; home court +2.0; Ben Saraf (BKN) out; Nolan Traore (BKN) out",
+   "why": "POR lineup +2.0 pts; POR team form +0.3; POR rated higher by past lines +4.5; home court +2.0; Ben Saraf (BKN) out; Nolan Traore (BKN) out",
    "was": {
     "winner": "POR",
     "win": 77.0
    },
-   "moved": 0.0
+   "moved": -1.0
   },
   "401910218": {
    "winner": "PHI",
-   "win": 76.0,
+   "win": 79.0,
    "proj": [
-    118,
-    110
+    119,
+    109
    ],
-   "spread_pick": "SAC +8.5",
-   "why": "PHI lineup +3.2 pts; PHI team form +1.0; PHI rated higher by past lines +6.1; home court +2.0; Jaylen Brown (PHI) out; Joel Embiid (PHI) 50% to play; LeBron James (PHI) 50% to play; Keegan Murray (SAC) out",
+   "spread_pick": "SAC +10.5",
+   "why": "PHI lineup +3.7 pts; PHI team form +1.0; PHI rated higher by past lines +7.1; home court +2.0; Jaylen Brown (PHI) out; Keegan Murray (SAC) out",
    "was": {
     "winner": "PHI",
     "win": 76.0
    },
-   "moved": 0.0
+   "moved": 3.0
   },
   "401910219": {
    "winner": "HOU",
-   "win": 64.0,
+   "win": 60.0,
    "proj": [
-    114,
-    110
+    115,
+    112
    ],
-   "spread_pick": "HOU -2.5",
-   "why": "HOU lineup +2.5 pts; HOU team form +0.7; HOU rated higher by past lines +3.0; home court +2.0; Tari Eason (HOU) 50% to play; Luka Doncic (LAL) 50% to play",
+   "spread_pick": "HOU +1.5",
+   "why": "HOU lineup +1.8 pts; HOU team form +0.7; HOU rated higher by past lines +2.5; home court +2.0; Tari Eason (HOU) out; Vegas favors LAL \u2014 lower confidence",
    "was": {
     "winner": "HOU",
     "win": 61.0
    },
-   "moved": 3.0
+   "moved": -1.0
   }
  }
 }
