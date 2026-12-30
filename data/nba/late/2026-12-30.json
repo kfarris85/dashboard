@@ -1,20 +1,20 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-30 17:19",
- "by": "news",
+ "updated": "2026-12-30 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:15PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910220": {
    "winner": "DET",
    "win": 79.0,
    "proj": [
-    103,
-    113
+    104,
+    114
    ],
    "spread_pick": "NO +10.5",
-   "why": "DET lineup +4.7 pts; DET team form +1.4; DET rated higher by past lines +1.6; home court +2.0; Saddiq Bey (NO) out; Jaron Pierre Jr. (NO) out; Michael Porter Jr. (NO) out; Cade Cunningham (DET) out; Jalen Duren (DET) 50% to play",
+   "why": "DET lineup +4.6 pts; DET team form +1.4; DET rated higher by past lines +1.8; home court +2.0; Saddiq Bey (NO) out; Jaron Pierre Jr. (NO) out; Michael Porter Jr. (NO) out; Cade Cunningham (DET) out",
    "was": {
     "winner": "DET",
     "win": 78.0
@@ -83,18 +83,18 @@
   },
   "401910225": {
    "winner": "HOU",
-   "win": 61.0,
+   "win": 62.0,
    "proj": [
     112,
     108
    ],
    "spread_pick": "GS +4.5",
-   "why": "HOU lineup +2.3 pts; HOU team form +1.1; HOU rated higher by past lines +4.0; home court +2.0; HOU on back-to-back; Kevin Durant (HOU) out; Fred VanVleet (HOU) out; Tari Eason (HOU) 50% to play; Alperen Sengun (HOU) 50% to play; Anthony Davis (GS) out; Jimmy Butler III (GS) out; Stephen Curry (GS) out; De'Anthony Melton (GS) out",
+   "why": "HOU lineup +2.3 pts; HOU team form +1.1; HOU rated higher by past lines +4.3; home court +2.0; HOU on back-to-back; Kevin Durant (HOU) out; Fred VanVleet (HOU) out; Tari Eason (HOU) 50% to play; Alperen Sengun (HOU) 50% to play; Anthony Davis (GS) out; Jimmy Butler III (GS) out; Stephen Curry (GS) out; De'Anthony Melton (GS) out",
    "was": {
     "winner": "HOU",
     "win": 73.0
    },
-   "moved": -12.0
+   "moved": -11.0
   }
  }
 }
