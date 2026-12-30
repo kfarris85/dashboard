@@ -49,7 +49,6 @@
   "SA|Keldon Johnson": "Out",
   "BKN|Nolan Traore": "Out",
   "HOU|Tari Eason": "Out",
-  "LAL|Luka Doncic": "Day-To-Day",
   "LAL|Cameron Carr": "Out",
   "PHI|Jaylen Brown": "Out",
   "PHI|Joel Embiid": "Day-To-Day",
@@ -233,5 +232,8 @@
     "HOU Tari Eason (26 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "LAL Luka Doncic (35 mpg): Day-To-Day -> off the list"
  ]
 }
