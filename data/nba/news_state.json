@@ -30,8 +30,8 @@
   "HOU|Tari Eason": "Day-To-Day",
   "LAL|Luka Doncic": "Day-To-Day",
   "LAL|Cameron Carr": "Out",
+  "MEM|Kris Murray": "Out",
   "MEM|Quinten Post": "Out",
-  "MEM|Kris Murray": "Day-To-Day",
   "MEM|Karim Lopez": "Out",
   "MEM|Lawson Lovering": "Day-To-Day",
   "MEM|Ty Jerome": "Out",
@@ -216,5 +216,8 @@
     "SA Victor Wembanyama (34 mpg): Day-To-Day -> off the list"
    ]
   }
+ ],
+ "pending": [
+  "MEM Kris Murray (26 mpg): Day-To-Day -> Out"
  ]
 }
