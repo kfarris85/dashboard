@@ -1,9 +1,9 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 18:20",
+ "updated": "2026-12-29 18:49",
  "by": "news",
  "notes": [
-  "official report 07:15PM ET"
+  "official report 07:45PM ET"
  ],
  "games": {
   "401910214": {
@@ -23,18 +23,18 @@
   },
   "401910215": {
    "winner": "SA",
-   "win": 65.0,
+   "win": 62.0,
    "proj": [
     111,
-    106
+    107
    ],
-   "spread_pick": "MEM +6.5",
+   "spread_pick": "MEM +5.5",
    "why": "SA lineup +3.6 pts; SA rated higher by past lines +2.1; home court +2.0; De'Aaron Fox (SA) out; Ty Jerome (MEM) out; Kris Murray (MEM) out",
    "was": {
     "winner": "SA",
     "win": 56.0
    },
-   "moved": 9.0
+   "moved": 6.0
   },
   "401910216": {
    "winner": "OKC",
@@ -71,7 +71,7 @@
    "win": 76.0,
    "proj": [
     118,
-    110
+    109
    ],
    "spread_pick": "SAC +8.5",
    "why": "PHI lineup +3.2 pts; PHI team form +1.0; PHI rated higher by past lines +6.1; home court +2.0; Jaylen Brown (PHI) out; Joel Embiid (PHI) 50% to play; LeBron James (PHI) 50% to play; Keegan Murray (SAC) out",
