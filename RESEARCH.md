@@ -42,6 +42,14 @@ Tests run: 23 | Leads: 0
 
 ## Test plans
 
+**Dec 29, 2026: Kalshi against the sportsbook line.** Written before any result was joined to the gaps.
+- Idea: when Kalshi's spread or total contract is priced away from the sportsbook line at the same moment, the book is right and Kalshi is wrong. Back the book's side on Kalshi.
+- Data: 170,000 saved price pairs, Dec 5-28, 2026 (NBA, college hoops, NFL, college football). Fair price = normal curve around the book line (spread: NBA 13.0, hoops 11.1, NFL 12.4, CFB 15.1 pts; total: 18.0, 16.3, 12.9, 16.0).
+- Price: Kalshi mid + 1 cent + the 7% taker fee, at the first saved version 15+ minutes before the start with a big enough gap. One bet per market per game. Reversed lines dropped.
+- Tuned on Dec 5-17: gap of 3, 4, 5 or 6 cents, whichever returned the most with 40+ bets. Held out, one look: Dec 18-28.
+- Pass: profit after costs, z 3+, 300+ bets, up in both halves. Under 300 bets the best verdict is "can't tell yet". "No edge" if Kalshi's own closing price doesn't beat the price paid plus costs.
+- Also read once: average miss an hour out, Kalshi against the book, and which of the two moves to close a gap.
+
 **Dec 28, 2026 (done, plan as written is in commit "test plan, college hoops openers"):** live hoops model at the opening spread, -110, 3+ points off, tuned Feb-Apr 2025, held out 2025-26 and 2026-27. Pass: z 3+, 300+ bets, both seasons up.
 
 **Written Dec 28, 2026, for new games only:** college hoops, games priced in data/early/log.csv from Dec 29, 2026 to the end of the 2027 tournament, 3+ points off the first price, at -110 on that first price. Same pass mark. Expect about 250-300 bets by April; if short of 300, carry on from Dec 1, 2027. Look at the record once, at the end; line movement can be checked monthly.
