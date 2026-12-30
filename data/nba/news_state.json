@@ -185,7 +185,7 @@
   "TOR|Nate Bittle": "28",
   "NY|Landry Shamet": "18"
  },
- "last_trigger": 1798589974,
+ "last_trigger": 1798591761,
  "triggers": [
   {
    "at": "16:19",
@@ -215,9 +215,12 @@
    "why": [
     "SA Victor Wembanyama (34 mpg): Day-To-Day -> off the list"
    ]
+  },
+  {
+   "at": "18:49",
+   "why": [
+    "MEM Kris Murray (26 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "MEM Kris Murray (26 mpg): Day-To-Day -> Out"
  ]
 }
