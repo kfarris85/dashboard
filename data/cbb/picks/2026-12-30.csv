@@ -1,0 +1,44 @@
+Game ID,Date,Tip (CT),Away,Home,Neutral,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Home Spread,Line,Vegas Win % (pick),Best Pick,Spread Pick,Cover %,Model Total,Market Total,Total Lean,Agrees w/ Vegas,Away Rank,Home Rank,Why
+401925736,2026-12-30,11:00 AM,TOL,MICH,,69.2,92.3,MICH,98.5,Strong,,,-24.5,MICH -24.5,98.9,★,TOL +24.5,55.2,160.6,167.5,Under,Yes,,,Model power #166 TOL vs #27 MICH; projected margin 23.1 to MICH
+401911837,2026-12-30,12:00 PM,UTC,WCU,,72.9,77.2,WCU,65.6,Lean,,,-2.5,WCU -2.5,59.2,,WCU -2.5,56.7,143.8,149.5,,Yes,,,Model power #196 UTC vs #188 WCU; projected margin 4.3 to WCU
+401926066,2026-12-30,1:00 PM,NHVN,NEB,,48.8,87.7,NEB,100.0,Strong,,,-38.5,NEB -38.5,100.0,★,NEB -38.5,51.6,139.1,140.5,,Yes,,20,Model power #353 NHVN vs #16 NEB; projected margin 38.9 to NEB
+401927750,2026-12-30,1:00 PM,TEM,RICE,,78.9,77.5,TEM,55.0,Toss-up,,,1.5,TEM -1.5,55.6,,RICE +1.5,50.6,154.3,152.5,,Yes,,,Model power #127 TEM vs #200 RICE; projected margin 1.3 to TEM
+401921291,2026-12-30,1:00 PM,ARMY,HC,,71.8,70.4,ARMY,55.2,Toss-up,,,2.5,ARMY -2.5,59.2,,HC +2.5,54.1,140.6,143.5,,Yes,,,Model power #328 ARMY vs #357 HC; projected margin 1.4 to ARMY
+401921271,2026-12-30,1:00 PM,BU,L-MD,,76.5,66.8,BU,81.9,Strong,,,10.5,BU -10.5,83.7,★,L-MD +10.5,52.8,138.9,140.5,,Yes,,,Model power #176 BU vs #354 L-MD; projected margin 9.8 to BU
+401918097,2026-12-30,1:00 PM,STAN,ND,,69.0,74.9,ND,71.0,Lean,,,-5.5,ND -5.5,69.6,,ND -5.5,51.6,139.9,140.5,,Yes,,,Model power #87 STAN vs #71 ND; projected margin 5.9 to ND
+401921891,2026-12-30,3:00 PM,ORE,OSU,,75.4,84.1,OSU,79.2,Strong,,,-8.5,OSU -8.5,78.7,★,OSU -8.5,50.7,156.0,159.5,,Yes,,,Model power #74 ORE vs #40 OSU; projected margin 8.7 to OSU
+401921248,2026-12-30,3:00 PM,LAF,NAVY,,68.2,68.4,NAVY,50.9,Toss-up,,,1.5,LAF -1.5,44.4,,NAVY +1.5,56.5,135.0,134.5,,No,,,Model power #285 LAF vs #331 NAVY; projected margin 0.2 to NAVY; disagrees with Vegas — lower confidence
+401920580,2026-12-30,3:00 PM,HALL,DEP,,60.5,65.3,DEP,67.2,Lean,,,-5.5,DEP -5.5,69.6,,HALL +5.5,52.7,128.5,129.5,,Yes,,,Model power #68 HALL vs #63 DEP; projected margin 4.8 to DEP
+401918096,2026-12-30,3:00 PM,CAL,UNC,,73.1,79.0,UNC,71.1,Lean,,,-5.5,UNC -5.5,69.6,,UNC -5.5,51.7,150.8,155.5,,Yes,,,Model power #88 CAL vs #70 UNC; projected margin 6.0 to UNC
+401924926,2026-12-30,3:30 PM,AMER,LEH,,73.9,71.5,AMER,58.8,Toss-up,,,2.5,AMER -2.5,59.2,,LEH +2.5,50.5,142.2,142.5,,Yes,,,Model power #192 AMER vs #281 LEH; projected margin 2.4 to AMER
+401911067,2026-12-30,5:00 PM,AKR,MASS,,75.3,71.8,AKR,62.8,Lean,,,3.5,AKR -3.5,62.8,,MASS +3.5,50.0,145.5,151.5,Under,Yes,,,Model power #102 AKR vs #180 MASS; projected margin 3.5 to AKR
+401911835,2026-12-30,5:00 PM,ETSU,MER,,74.6,77.4,MER,60.0,Toss-up,,,-1.5,MER -1.5,55.6,,MER -1.5,54.5,152.4,154.5,,Yes,,,Model power #189 ETSU vs #201 MER; projected margin 2.7 to MER
+401911836,2026-12-30,5:00 PM,FUR,VMI,,80.1,73.2,FUR,74.0,Lean,,,6.5,FUR -6.5,72.8,★,FUR -6.5,51.4,150.7,153.5,,Yes,,,Model power #146 FUR vs #310 VMI; projected margin 6.9 to FUR
+401920581,2026-12-30,5:00 PM,SJU,PROV,,78.2,73.5,SJU,67.2,Lean,,,3.5,SJU -3.5,62.8,,SJU -3.5,54.7,149.4,152.5,,Yes,14,,Model power #11 SJU vs #48 PROV; projected margin 4.8 to SJU
+401919216,2026-12-30,5:00 PM,NIU,YSU,,73.9,75.4,YSU,55.5,Toss-up,,,1.5,NIU -1.5,44.4,,YSU +1.5,61.0,146.1,146.5,,No,,,Model power #195 NIU vs #228 YSU; projected margin 1.5 to YSU; disagrees with Vegas — lower confidence
+401921892,2026-12-30,5:00 PM,USC,PUR,,73.7,74.7,PUR,53.7,Toss-up,,,-2.5,PUR -2.5,59.2,,USC +2.5,55.6,143.1,144.5,,Yes,15,,Model power #32 USC vs #41 PUR; projected margin 1.0 to PUR
+401911838,2026-12-30,5:00 PM,TNTC,WOF,,89.6,84.2,TNTC,69.2,Lean,,,11.5,TNTC -11.5,85.9,★,WOF +11.5,71.6,168.7,174.5,,Yes,,,Model power #106 TNTC vs #215 WOF; projected margin 5.4 to TNTC
+401919218,2026-12-30,6:00 PM,WRST,CLE,,82.6,71.2,WRST,85.7,Strong,,,11.5,WRST -11.5,85.9,★,CLE +11.5,50.4,147.1,149.5,,Yes,,,Model power #112 WRST vs #323 CLE; projected margin 11.4 to WRST
+401911834,2026-12-30,6:00 PM,CIT,UNCG,,70.0,76.2,UNCG,71.9,Lean,,,-6.5,UNCG -6.5,72.8,★,CIT +6.5,51.1,142.4,141.5,,Yes,,,Model power #320 CIT vs #278 UNCG; projected margin 6.2 to UNCG
+401919214,2026-12-30,6:00 PM,GB,OAK,,76.4,79.2,OAK,60.3,Lean,,,-2.5,OAK -2.5,59.2,,OAK -2.5,51.1,149.3,149.5,,Yes,,,Model power #216 GB vs #231 OAK; projected margin 2.8 to OAK
+401919215,2026-12-30,6:00 PM,MILW,DETM,,77.3,74.9,MILW,59.2,Toss-up,,,2.5,MILW -2.5,59.2,,DETM +2.5,50.0,149.3,153.5,,Yes,,,Model power #256 MILW vs #339 DETM; projected margin 2.5 to MILW
+401919217,2026-12-30,6:00 PM,IUIN,NKU,,78.4,83.1,NKU,66.8,Lean,,,-2.5,NKU -2.5,59.2,,NKU -2.5,58.0,156.5,159.5,,Yes,,,Model power #251 IUIN vs #229 NKU; projected margin 4.7 to NKU
+401919219,2026-12-30,6:00 PM,RMU,PFW,,66.6,71.2,PFW,66.5,Lean,,,-1.5,PFW -1.5,55.6,,PFW -1.5,61.2,133.4,137.5,,Yes,,,Model power #317 RMU vs #303 PFW; projected margin 4.6 to PFW
+401927337,2026-12-30,6:00 PM,URI,JOES,,67.9,74.1,JOES,71.9,Lean,,,-6.5,JOES -6.5,72.8,★,URI +6.5,51.0,142.9,141.5,,Yes,,,Model power #128 URI vs #108 JOES; projected margin 6.2 to JOES
+401927334,2026-12-30,6:00 PM,DAV,DUQ,,70.2,66.4,DAV,63.8,Lean,,,3.5,DAV -3.5,62.8,,DAV -3.5,51.0,133.6,137.5,,Yes,,,Model power #99 DAV vs #174 DUQ; projected margin 3.8 to DAV
+401927336,2026-12-30,6:00 PM,LAS,DAY,,67.7,80.3,DAY,88.0,Strong,,,-11.5,DAY -11.5,85.9,★,DAY -11.5,54.0,143.7,144.5,,Yes,,,Model power #211 LAS vs #104 DAY; projected margin 12.6 to DAY
+401927338,2026-12-30,6:00 PM,RICH,GMU,,68.9,78.1,GMU,80.5,Strong,,,-9.5,GMU -9.5,81.3,★,RICH +9.5,51.1,145.1,144.5,,Yes,,,Model power #124 RICH vs #91 GMU; projected margin 9.2 to GMU
+401927339,2026-12-30,6:00 PM,SLU,FOR,,80.1,74.9,SLU,68.6,Lean,,,5.5,SLU -5.5,69.6,,FOR +5.5,51.1,151.7,153.5,,Yes,,,Model power #72 SLU vs #131 FOR; projected margin 5.2 to SLU
+401920780,2026-12-30,6:00 PM,COLG,BUCK,,73.0,68.0,COLG,68.0,Lean,,,3.5,COLG -3.5,62.8,,COLG -3.5,55.5,137.5,138.5,,Yes,,,Model power #172 COLG vs #308 BUCK; projected margin 5.0 to COLG
+401918098,2026-12-30,6:30 PM,DUKE,GT,,87.0,65.6,DUKE,97.7,Strong,,,19.5,DUKE -19.5,96.6,★,DUKE -19.5,57.1,150.5,154.5,,Yes,6,,Model power #3 DUKE vs #141 GT; projected margin 21.4 to DUKE
+401927748,2026-12-30,6:30 PM,TULN,UAB,,73.7,80.7,UAB,74.3,Lean,,,-4.5,UAB -4.5,66.3,,UAB -4.5,59.2,149.9,149.5,,Yes,,,Model power #225 TULN vs #171 UAB; projected margin 7.0 to UAB
+401918099,2026-12-30,7:00 PM,LOU,VT,,77.5,74.3,LOU,61.9,Lean,,,1.5,LOU -1.5,55.6,,LOU -1.5,56.5,146.1,147.5,,Yes,,,Model power #24 LOU vs #58 VT; projected margin 3.2 to LOU
+401920579,2026-12-30,7:00 PM,XAV,GTWN,,81.4,78.6,XAV,60.4,Lean,,,1.5,XAV -1.5,55.6,,XAV -1.5,54.9,157.4,159.5,,Yes,,,Model power #43 XAV vs #84 GTWN; projected margin 2.8 to XAV
+401920899,2026-12-30,7:00 PM,CSU,WIS,,68.6,80.2,WIS,86.1,Strong,,,-10.5,WIS -10.5,83.7,★,WIS -10.5,54.0,146.4,148.5,,Yes,,,Model power #103 CSU vs #50 WIS; projected margin 11.6 to WIS
+401927340,2026-12-30,7:00 PM,VCU,SBU,,77.6,71.5,VCU,71.6,Lean,,,6.5,VCU -6.5,72.8,★,SBU +6.5,51.4,142.5,144.5,,Yes,,,Model power #57 VCU vs #118 SBU; projected margin 6.1 to VCU
+401927335,2026-12-30,7:00 PM,GW,LUC,,73.0,69.4,GW,62.9,Lean,,,4.5,GW -4.5,66.3,,LUC +4.5,53.6,140.6,141.5,,Yes,,,Model power #76 GW vs #120 LUC; projected margin 3.5 to GW
+401927751,2026-12-30,7:00 PM,USF,TLSA,,77.3,80.4,TLSA,61.4,Lean,,,-3.5,TLSA -3.5,62.8,,USF +3.5,51.5,151.8,156.5,,Yes,,,Model power #92 USF vs #94 TLSA; projected margin 3.1 to TLSA
+401922245,2026-12-30,7:00 PM,STET,LR,,74.9,83.1,LR,77.8,Strong,,,-7.5,LR -7.5,75.8,★,LR -7.5,52.6,154.3,156.5,,Yes,,,Model power #311 STET vs #244 LR; projected margin 8.2 to LR
+401911563,2026-12-30,8:00 PM,LIN,SIUE,,65.4,71.5,SIUE,71.3,Lean,,,-6.5,SIUE -6.5,72.8,★,LIN +6.5,51.8,137.6,137.5,,Yes,,,Model power #279 LIN vs #245 SIUE; projected margin 6.0 to SIUE
+401911577,2026-12-30,8:00 PM,MORE,UTM,,67.8,79.1,UTM,85.4,Strong,,,-10.5,UTM -10.5,83.7,★,UTM -10.5,52.9,145.1,141.5,,Yes,,,Model power #293 MORE vs #169 UTM; projected margin 11.3 to UTM
+401927749,2026-12-30,8:30 PM,ECU,MEM,,69.7,88.4,MEM,96.0,Strong,,,-18.5,MEM -18.5,95.8,★,MEM -18.5,50.7,159.4,158.5,,Yes,,,Model power #242 ECU vs #79 MEM; projected margin 18.7 to MEM
