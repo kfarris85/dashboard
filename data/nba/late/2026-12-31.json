@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-31",
+ "updated": "2026-12-31 17:19",
+ "by": "news",
+ "notes": [
+  "official report 06:15PM ET"
+ ],
+ "games": {
+  "401910232": {
+   "winner": "LAL",
+   "win": 82.0,
+   "proj": [
+    119,
+    108
+   ],
+   "spread_pick": "LAL -10.5",
+   "why": "LAL lineup +4.4 pts; LAL team form +1.7; LAL rated higher by past lines +4.9; home court +2.0; NO on back-to-back; Walker Kessler (LAL) out; Zion Williamson (NO) out; Saddiq Bey (NO) 50% to play; Herbert Jones (NO) 50% to play; Michael Porter Jr. (NO) 50% to play",
+   "was": {
+    "winner": "LAL",
+    "win": 83.0
+   },
+   "moved": -1.0
+  },
+  "401910233": {
+   "winner": "OKC",
+   "win": 61.0,
+   "proj": [
+    112,
+    115
+   ],
+   "spread_pick": "OKC -2.5",
+   "why": "OKC lineup +0.8 pts; OKC team form +0.9; home court +2.0; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out",
+   "was": {
+    "winner": "OKC",
+    "win": 61.0
+   },
+   "moved": 0.0
+  },
+  "401910234": {
+   "winner": "NY",
+   "win": 51.0,
+   "proj": [
+    106,
+    106
+   ],
+   "spread_pick": "NY +1.5",
+   "why": "NY lineup +2.1 pts; PHX team form +0.4; NY rated higher by past lines +0.4; home court +2.0; OG Anunoby (NY) out; Miles McBride (NY) out; Landry Shamet (NY) out; Jalen Brunson (NY) 50% to play; Dillon Brooks (PHX) out; Mark Williams (PHX) out; Vegas favors PHX \u2014 lower confidence",
+   "was": {
+    "winner": "NY",
+    "win": 51.0
+   },
+   "moved": 0.0
+  }
+ }
+}
