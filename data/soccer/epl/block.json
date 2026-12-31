@@ -1,7 +1,7 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2026-12-31T05:40:23-06:00",
+"updated": "2026-12-31T12:40:17-06:00",
 "games": [
 {
 "id": "401878730",
@@ -714,8 +714,8 @@
 1.65
 ],
 "fTotal": 3.2,
-"total": null,
-"lean": "",
+"total": 3.5,
+"lean": "Under",
 "why": "power #10 NEW vs #12 MAN; expected goals 1.6–1.6; draw 26%; home field"
 }
 ]
