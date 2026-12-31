@@ -44,6 +44,13 @@ Tests run: 40 | Leads: 0
 
 ## Test plans
 
+**Written Dec 30, 2026, before any result was looked at: player props on Kalshi by price (queue 2).** Idea: cheap contracts are overpriced, so buying the dear side loses less, or wins.
+- Data: every rung of Kalshi's prop ladders (25+, 30+ and so on), not just the main line, from the Streak Board repo's saved prices, with the player's final stat from its graded log. NBA, NFL, NHL, Dec 12-29. 36,239 contracts in 214 games with asks on both sides and a spread of 5 cents or less. Only players who played.
+- Price: the ask in the last save 15 min to 3 hours before the start, one contract each, less Kalshi's taker fee (0.07 x P x (1-P)). The owner's real cost through Coinbase (2 cents) is reported next to it.
+- Tuned on Dec 12-20 (98 games): side (over, under, either) x lowest price (50, 60, 70, 80, 90 cents), 15 tries; the best z with 300+ bets is picked. Held out once: Dec 21-29 (116 games).
+- Pass: held-out profit after the fee, z 3+ counted by game (rungs on one player win and lose together), 300+ bets, up in both halves of the held-out days and in most leagues.
+- Also reported, not a pass: win rate against price in each 10-cent band, and the return at the midpoint.
+
 **Written Dec 29, 2026, for new games only: Kalshi leads, the book follows.** Found after the fact in the Dec 29 test, so it only counts on games from Dec 30, 2026 on. Leagues: NBA, college hoops, NFL, college football.
 - Bet: the first time Kalshi's spread or total is 4+ cents off the book line, 15+ minutes before the start, back Kalshi's side at the book's number in the NEXT saved version, at -110. One bet per market per game. Run with "follow" in scripts/research/kalshi_vs_book.py.
 - One look at the record, on or after Apr 7, 2027 (about 25 bets a day in December). Same pass mark as the bar. Line movement can be read any time.
