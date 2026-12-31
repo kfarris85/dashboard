@@ -6,7 +6,7 @@
   "SAC|Leaky Black": "Out",
   "SAC|Gabe Vincent": "Out",
   "SAC|Ben Simmons": "Out",
-  "LAL|Walker Kessler": "Day-To-Day",
+  "LAL|Walker Kessler": "Out",
   "LAL|Chris Manon": "Day-To-Day",
   "MIA|Tim Hardaway Jr.": "Day-To-Day",
   "NO|Herbert Jones": "Day-To-Day",
@@ -156,6 +156,13 @@
   "DAL|Caleb Martin": "6",
   "DAL|Daniel Gafford": "6"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798759156,
+ "triggers": [
+  {
+   "at": "17:19",
+   "why": [
+    "LAL Walker Kessler (32 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
