@@ -1,0 +1,9 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge
+NCAAB,2026-27,401924865,2027-01-01,1:00 PM,SPU,QUIN,eve,2026-12-31 17:41,ESPN scoreboard,QUIN,62.3,,SPU,3.5,,,0.1
+NCAAB,2026-27,401924849,2027-01-01,1:00 PM,NIA,SHU,eve,2026-12-31 17:41,ESPN scoreboard,SHU,71.2,,SHU,-4.5,,,1.5
+NCAAB,2026-27,401924783,2027-01-01,1:00 PM,MRMK,MAN,eve,2026-12-31 17:41,ESPN scoreboard,MRMK,57.9,,MAN,3.5,,,1.4
+NCAAB,2026-27,401920284,2027-01-01,1:00 PM,CAN,MRST,eve,2026-12-31 17:41,ESPN scoreboard,MRST,89.9,★,MRST,-11.5,,,2.1
+NCAAB,2026-27,401921197,2027-01-01,2:00 PM,IONA,SIE,eve,2026-12-31 17:41,ESPN scoreboard,SIE,79.6,★,SIE,-8.5,,,0.4
+NCAAB,2026-27,401922526,2027-01-01,3:00 PM,DRKE,MUR,eve,2026-12-31 17:41,ESPN scoreboard,MUR,94.3,★,MUR,-16.5,,,0.4
+NCAAB,2026-27,401922527,2027-01-01,4:00 PM,UIC,BEL,eve,2026-12-31 17:41,ESPN scoreboard,BEL,61.6,,BEL,1.5,,,4.6
+NCAAB,2026-27,401924768,2027-01-01,6:00 PM,FAIR,RID,eve,2026-12-31 17:41,ESPN scoreboard,FAIR,71.7,★,RID,9.5,,,3.4
