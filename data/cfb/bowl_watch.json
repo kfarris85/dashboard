@@ -1,37 +1,7 @@
 {
- "updated": "2026-12-31T10:33:18-06:00",
+ "updated": "2026-12-31T16:33:19-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874429": {
-   "name": "ReliaQuest Bowl",
-   "date": "2026-12-31T17:00Z",
-   "away": {
-    "id": "57",
-    "abbr": "FLA",
-    "name": "Florida Gators"
-   },
-   "home": {
-    "id": "158",
-    "abbr": "NEB",
-    "name": "Nebraska Cornhuskers"
-   },
-   "items": []
-  },
-  "401874396": {
-   "name": "Old El Paso Sun Bowl",
-   "date": "2026-12-31T19:00Z",
-   "away": {
-    "id": "2567",
-    "abbr": "SMU",
-    "name": "SMU Mustangs"
-   },
-   "home": {
-    "id": "26",
-    "abbr": "UCLA",
-    "name": "UCLA Bruins"
-   },
-   "items": []
-  },
   "401874430": {
    "name": "Las Vegas Bowl Presented by AWM",
    "date": "2026-12-31T20:45Z",
