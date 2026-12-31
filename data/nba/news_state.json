@@ -22,13 +22,12 @@
   "WSH|Jamir Watkins": "Out",
   "BOS|Devin Carter": "Out",
   "CHI|Jalen Smith": "Out",
-  "GS|Gary Payton II": "Out",
-  "GS|Will Richard": "Day-To-Day",
-  "GS|De'Anthony Melton": "Out",
   "GS|Stephen Curry": "Out",
+  "GS|Gary Payton II": "Out",
+  "GS|De'Anthony Melton": "Out",
   "GS|Anthony Davis": "Out",
   "GS|Jimmy Butler III": "Out",
-  "HOU|Tari Eason": "Day-To-Day",
+  "HOU|Tari Eason": "Out",
   "HOU|Fred VanVleet": "Out",
   "HOU|Alperen Sengun": "Day-To-Day",
   "HOU|Kevin Durant": "Out",
@@ -169,7 +168,7 @@
   "LAC|Keaton Wagler": "12",
   "SAC|De'Andre Hunter": "23"
  },
- "last_trigger": 1798679959,
+ "last_trigger": 1798681757,
  "triggers": [
   {
    "at": "16:19",
@@ -188,6 +187,12 @@
    "at": "19:19",
    "why": [
     "UTAH Jaxson Hayes (23 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "19:49",
+   "why": [
+    "HOU Tari Eason (26 mpg): Day-To-Day -> Out"
    ]
   }
  ]
