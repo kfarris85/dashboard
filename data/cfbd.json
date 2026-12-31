@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:44:26+00:00",
+ "updated": "2026-12-31T12:45:54+00:00",
  "season": 2026,
  "source": "CollegeFootballData.com",
  "teams": {
@@ -26,7 +26,7 @@
     "havoc": 14.2,
     "rush": 0.012,
     "pass": 0.165,
-    "ppaRk": 46
+    "ppaRk": 47
    },
    "sp": {
     "rating": 3.5,
@@ -120,7 +120,7 @@
     "havoc": 16.8,
     "rush": -0.022,
     "pass": 0.262,
-    "ppaRk": 85
+    "ppaRk": 84
    },
    "def": {
     "ppa": 0.073,
@@ -201,7 +201,7 @@
     "havoc": 17.4,
     "rush": -0.026,
     "pass": 0.169,
-    "ppaRk": 43
+    "ppaRk": 44
    },
    "sp": {
     "rating": -0.1,
@@ -260,7 +260,7 @@
     "havoc": 16.8,
     "rush": 0.039,
     "pass": 0.188,
-    "ppaRk": 86
+    "ppaRk": 85
    },
    "def": {
     "ppa": 0.164,
@@ -400,7 +400,7 @@
     "havoc": 15.5,
     "rush": 0.078,
     "pass": 0.156,
-    "ppaRk": 77
+    "ppaRk": 76
    },
    "def": {
     "ppa": -0.0,
@@ -435,7 +435,7 @@
     "havoc": 9.6,
     "rush": 0.178,
     "pass": 0.506,
-    "ppaRk": 4
+    "ppaRk": 3
    },
    "def": {
     "ppa": 0.133,
@@ -586,7 +586,7 @@
     "havoc": 17.0,
     "rush": 0.046,
     "pass": 0.083,
-    "ppaRk": 38
+    "ppaRk": 39
    },
    "sp": {
     "rating": 20.6,
@@ -761,7 +761,7 @@
     "havoc": 19.9,
     "rush": 0.109,
     "pass": 0.039,
-    "ppaRk": 37
+    "ppaRk": 38
    },
    "sp": {
     "rating": 2.6,
@@ -796,7 +796,7 @@
     "havoc": 13.6,
     "rush": 0.042,
     "pass": 0.274,
-    "ppaRk": 84
+    "ppaRk": 83
    },
    "sp": {
     "rating": -10.5,
@@ -820,7 +820,7 @@
     "havoc": 16.4,
     "rush": -0.005,
     "pass": 0.306,
-    "ppaRk": 78
+    "ppaRk": 77
    },
    "def": {
     "ppa": 0.105,
@@ -1030,7 +1030,7 @@
     "havoc": 13.6,
     "rush": 0.079,
     "pass": 0.268,
-    "ppaRk": 53
+    "ppaRk": 52
    },
    "def": {
     "ppa": 0.061,
@@ -1041,7 +1041,7 @@
     "havoc": 18.5,
     "rush": -0.004,
     "pass": 0.189,
-    "ppaRk": 45
+    "ppaRk": 46
    },
    "sp": {
     "rating": 10,
@@ -1135,7 +1135,7 @@
     "havoc": 14.9,
     "rush": 0.122,
     "pass": 0.156,
-    "ppaRk": 79
+    "ppaRk": 78
    },
    "def": {
     "ppa": 0.159,
@@ -1310,7 +1310,7 @@
     "havoc": 17.0,
     "rush": 0.119,
     "pass": 0.109,
-    "ppaRk": 83
+    "ppaRk": 82
    },
    "def": {
     "ppa": 0.232,
@@ -1415,7 +1415,7 @@
     "havoc": 12.9,
     "rush": 0.084,
     "pass": 0.224,
-    "ppaRk": 56
+    "ppaRk": 55
    },
    "def": {
     "ppa": 0.208,
@@ -1566,7 +1566,7 @@
     "havoc": 15.1,
     "rush": 0.117,
     "pass": 0.033,
-    "ppaRk": 40
+    "ppaRk": 41
    },
    "sp": {
     "rating": 5.6,
@@ -1625,7 +1625,7 @@
     "havoc": 14.5,
     "rush": 0.171,
     "pass": 0.11,
-    "ppaRk": 74
+    "ppaRk": 73
    },
    "def": {
     "ppa": 0.084,
@@ -1660,7 +1660,7 @@
     "havoc": 13.7,
     "rush": 0.042,
     "pass": 0.165,
-    "ppaRk": 80
+    "ppaRk": 79
    },
    "def": {
     "ppa": 0.182,
@@ -1757,26 +1757,26 @@
    "school": "Kentucky",
    "conf": "SEC",
    "off": {
-    "ppa": 0.128,
-    "sr": 47.5,
-    "expl": 1.065,
-    "ppo": 3.84,
-    "start": 70.4,
-    "havoc": 14.7,
-    "rush": 0.116,
-    "pass": 0.171,
-    "ppaRk": 68
+    "ppa": 0.093,
+    "sr": 45.9,
+    "expl": 1.066,
+    "ppo": 3.76,
+    "start": 70,
+    "havoc": 15.7,
+    "rush": 0.115,
+    "pass": 0.108,
+    "ppaRk": 87
    },
    "def": {
-    "ppa": 0.116,
-    "sr": 45.4,
-    "expl": 1.204,
-    "ppo": 3.74,
-    "start": 71.4,
-    "havoc": 16.2,
-    "rush": 0.098,
-    "pass": 0.182,
-    "ppaRk": 82
+    "ppa": 0.107,
+    "sr": 44.1,
+    "expl": 1.234,
+    "ppo": 3.71,
+    "start": 70.7,
+    "havoc": 16.9,
+    "rush": 0.075,
+    "pass": 0.18,
+    "ppaRk": 75
    },
    "sp": {
     "rating": 6.7,
@@ -1835,7 +1835,7 @@
     "havoc": 12.3,
     "rush": 0.208,
     "pass": 0.116,
-    "ppaRk": 55
+    "ppaRk": 54
    },
    "def": {
     "ppa": -0.005,
@@ -1870,7 +1870,7 @@
     "havoc": 16.4,
     "rush": 0.006,
     "pass": 0.361,
-    "ppaRk": 54
+    "ppaRk": 53
    },
    "def": {
     "ppa": 0.006,
@@ -2010,7 +2010,7 @@
     "havoc": 14.6,
     "rush": 0.054,
     "pass": 0.167,
-    "ppaRk": 84
+    "ppaRk": 83
    },
    "def": {
     "ppa": 0.139,
@@ -2045,7 +2045,7 @@
     "havoc": 17.0,
     "rush": 0.109,
     "pass": 0.149,
-    "ppaRk": 82
+    "ppaRk": 81
    },
    "def": {
     "ppa": 0.035,
@@ -2056,7 +2056,7 @@
     "havoc": 14.7,
     "rush": 0.057,
     "pass": 0.052,
-    "ppaRk": 33
+    "ppaRk": 34
    },
    "sp": {
     "rating": -9.9,
@@ -2091,7 +2091,7 @@
     "havoc": 15.7,
     "rush": 0.221,
     "pass": 0.011,
-    "ppaRk": 83
+    "ppaRk": 82
    },
    "sp": {
     "rating": 8.7,
@@ -2107,26 +2107,26 @@
    "school": "Miami",
    "conf": "ACC",
    "off": {
-    "ppa": 0.338,
-    "sr": 50.5,
-    "expl": 1.275,
-    "ppo": 4.84,
-    "start": 71.3,
-    "havoc": 10.4,
-    "rush": 0.119,
-    "pass": 0.523,
-    "ppaRk": 3
+    "ppa": 0.315,
+    "sr": 49.8,
+    "expl": 1.269,
+    "ppo": 4.82,
+    "start": 71.6,
+    "havoc": 10.6,
+    "rush": 0.106,
+    "pass": 0.493,
+    "ppaRk": 4
    },
    "def": {
-    "ppa": 0.111,
-    "sr": 40.5,
-    "expl": 1.313,
-    "ppo": 3.83,
-    "start": 72.9,
-    "havoc": 15.3,
-    "rush": 0.001,
-    "pass": 0.181,
-    "ppaRk": 76
+    "ppa": 0.123,
+    "sr": 40.7,
+    "expl": 1.333,
+    "ppo": 3.9,
+    "start": 72.6,
+    "havoc": 15.5,
+    "rush": 0.023,
+    "pass": 0.187,
+    "ppaRk": 85
    },
    "sp": {
     "rating": 23.6,
@@ -2371,7 +2371,7 @@
     "havoc": 18.7,
     "rush": -0.015,
     "pass": 0.135,
-    "ppaRk": 35
+    "ppaRk": 36
    },
    "sp": {
     "rating": 10.3,
@@ -2570,7 +2570,7 @@
     "havoc": 15.0,
     "rush": 0.146,
     "pass": 0.14,
-    "ppaRk": 71
+    "ppaRk": 70
    },
    "def": {
     "ppa": -0.105,
@@ -2675,7 +2675,7 @@
     "havoc": 14.9,
     "rush": 0.06,
     "pass": 0.202,
-    "ppaRk": 76
+    "ppaRk": 75
    },
    "def": {
     "ppa": -0.115,
@@ -2896,7 +2896,7 @@
     "havoc": 18.7,
     "rush": -0.071,
     "pass": 0.138,
-    "ppaRk": 34
+    "ppaRk": 35
    },
    "sp": {
     "rating": 25.1,
@@ -3122,26 +3122,26 @@
    "school": "Penn State",
    "conf": "Big Ten",
    "off": {
-    "ppa": 0.164,
-    "sr": 40.5,
-    "expl": 1.317,
-    "ppo": 4.08,
-    "start": 69.3,
-    "havoc": 12.9,
-    "rush": 0.046,
-    "pass": 0.354,
-    "ppaRk": 51
+    "ppa": 0.151,
+    "sr": 39.6,
+    "expl": 1.346,
+    "ppo": 4.03,
+    "start": 68.8,
+    "havoc": 13.9,
+    "rush": 0.027,
+    "pass": 0.339,
+    "ppaRk": 56
    },
    "def": {
-    "ppa": 0.067,
-    "sr": 37.9,
-    "expl": 1.292,
-    "ppo": 3.72,
-    "start": 73.7,
-    "havoc": 18.6,
-    "rush": 0.129,
-    "pass": 0.046,
-    "ppaRk": 47
+    "ppa": 0.034,
+    "sr": 37.0,
+    "expl": 1.277,
+    "ppo": 3.63,
+    "start": 73,
+    "havoc": 19.3,
+    "rush": 0.127,
+    "pass": -0.009,
+    "ppaRk": 33
    },
    "sp": {
     "rating": 11.2,
@@ -3421,7 +3421,7 @@
     "havoc": 14.2,
     "rush": 0.072,
     "pass": 0.106,
-    "ppaRk": 42
+    "ppaRk": 43
    },
    "sp": {
     "rating": -13.2,
@@ -3515,7 +3515,7 @@
     "havoc": 14.9,
     "rush": 0.159,
     "pass": 0.126,
-    "ppaRk": 70
+    "ppaRk": 69
    },
    "def": {
     "ppa": 0.121,
@@ -3526,7 +3526,7 @@
     "havoc": 13.6,
     "rush": -0.057,
     "pass": 0.341,
-    "ppaRk": 85
+    "ppaRk": 84
    },
    "sp": {
     "rating": 8.5,
@@ -3585,7 +3585,7 @@
     "havoc": 15.1,
     "rush": 0.091,
     "pass": 0.13,
-    "ppaRk": 81
+    "ppaRk": 80
    },
    "def": {
     "ppa": 0.088,
@@ -3760,7 +3760,7 @@
     "havoc": 14.5,
     "rush": 0.143,
     "pass": 0.056,
-    "ppaRk": 87
+    "ppaRk": 86
    },
    "def": {
     "ppa": -0.132,
@@ -3841,7 +3841,7 @@
     "havoc": 15.0,
     "rush": -0.069,
     "pass": 0.287,
-    "ppaRk": 44
+    "ppaRk": 45
    },
    "sp": {
     "rating": 4.1,
@@ -3865,7 +3865,7 @@
     "havoc": 12.5,
     "rush": 0.243,
     "pass": 0.385,
-    "ppaRk": 7
+    "ppaRk": 6
    },
    "def": {
     "ppa": 0.137,
@@ -4051,7 +4051,7 @@
     "havoc": 13.0,
     "rush": -0.013,
     "pass": 0.176,
-    "ppaRk": 39
+    "ppaRk": 40
    },
    "sp": {
     "rating": 4.1,
@@ -4312,26 +4312,26 @@
    "school": "Utah",
    "conf": "Big 12",
    "off": {
-    "ppa": 0.29,
-    "sr": 48.8,
-    "expl": 1.359,
-    "ppo": 4.31,
-    "start": 70.1,
-    "havoc": 16.4,
-    "rush": 0.245,
-    "pass": 0.378,
-    "ppaRk": 6
+    "ppa": 0.288,
+    "sr": 48.4,
+    "expl": 1.372,
+    "ppo": 4.33,
+    "start": 70,
+    "havoc": 16.5,
+    "rush": 0.241,
+    "pass": 0.372,
+    "ppaRk": 7
    },
    "def": {
-    "ppa": 0.043,
-    "sr": 36.9,
-    "expl": 1.37,
-    "ppo": 3.39,
-    "start": 73.7,
-    "havoc": 16.7,
-    "rush": 0.053,
-    "pass": 0.038,
-    "ppaRk": 36
+    "ppa": 0.041,
+    "sr": 37.3,
+    "expl": 1.35,
+    "ppo": 3.44,
+    "start": 73.8,
+    "havoc": 16.4,
+    "rush": 0.041,
+    "pass": 0.052,
+    "ppaRk": 37
    },
    "sp": {
     "rating": 24.1,
@@ -4366,7 +4366,7 @@
     "havoc": 15.4,
     "rush": -0.056,
     "pass": 0.172,
-    "ppaRk": 41
+    "ppaRk": 42
    },
    "sp": {
     "rating": -6.9,
@@ -4436,7 +4436,7 @@
     "havoc": 15.3,
     "rush": 0.105,
     "pass": 0.183,
-    "ppaRk": 75
+    "ppaRk": 76
    },
    "sp": {
     "rating": 3.1,
@@ -4495,7 +4495,7 @@
     "havoc": 12.8,
     "rush": 0.168,
     "pass": 0.198,
-    "ppaRk": 52
+    "ppaRk": 51
    },
    "def": {
     "ppa": 0.073,
@@ -4530,7 +4530,7 @@
     "havoc": 15.7,
     "rush": 0.061,
     "pass": 0.203,
-    "ppaRk": 75
+    "ppaRk": 74
    },
    "def": {
     "ppa": 0.129,
@@ -4600,7 +4600,7 @@
     "havoc": 15.8,
     "rush": 0.033,
     "pass": 0.245,
-    "ppaRk": 72
+    "ppaRk": 71
    },
    "def": {
     "ppa": 0.021,
@@ -4705,7 +4705,7 @@
     "havoc": 13.7,
     "rush": 0.123,
     "pass": 0.171,
-    "ppaRk": 73
+    "ppaRk": 72
    },
    "def": {
     "ppa": 0.098,
@@ -4810,7 +4810,7 @@
     "havoc": 13.3,
     "rush": 0.118,
     "pass": 0.159,
-    "ppaRk": 69
+    "ppaRk": 68
    },
    "def": {
     "ppa": 0.114,
