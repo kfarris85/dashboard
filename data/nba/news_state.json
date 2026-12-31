@@ -2,6 +2,10 @@
  "date": "2026-12-31",
  "seen": {
   "BKN|Nolan Traore": "Out",
+  "SAC|De'Andre Hunter": "Out",
+  "SAC|Leaky Black": "Out",
+  "SAC|Gabe Vincent": "Out",
+  "SAC|Ben Simmons": "Out",
   "LAL|Walker Kessler": "Day-To-Day",
   "LAL|Chris Manon": "Day-To-Day",
   "MIA|Tim Hardaway Jr.": "Day-To-Day",
@@ -22,11 +26,7 @@
   "OKC|Cason Wallace": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Dillon Brooks": "Out",
-  "PHX|Mark Williams": "Out",
-  "SAC|De'Andre Hunter": "Out",
-  "SAC|Leaky Black": "Out",
-  "SAC|Gabe Vincent": "Out",
-  "SAC|Ben Simmons": "Out"
+  "PHX|Mark Williams": "Out"
  },
  "tid": {
   "ATL|Jock Landale": "1",
@@ -152,7 +152,9 @@
   "WSH|Tristan Vukcevic": "27",
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
-  "WSH|Alex Sarr": "27"
+  "WSH|Alex Sarr": "27",
+  "DAL|Caleb Martin": "6",
+  "DAL|Daniel Gafford": "6"
  },
  "last_trigger": 0,
  "triggers": []
