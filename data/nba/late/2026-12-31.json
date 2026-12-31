@@ -1,9 +1,9 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31 17:19",
- "by": "news",
+ "updated": "2026-12-31 17:47",
+ "by": "clock",
  "notes": [
-  "official report 06:15PM ET"
+  "official report 06:45PM ET"
  ],
  "games": {
   "401910232": {
@@ -29,7 +29,7 @@
     115
    ],
    "spread_pick": "OKC -2.5",
-   "why": "OKC lineup +0.8 pts; OKC team form +0.9; home court +2.0; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out",
+   "why": "OKC lineup +0.8 pts; OKC team form +0.9; MIA rated higher by past lines +0.5; home court +2.0; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out",
    "was": {
     "winner": "OKC",
     "win": 61.0
