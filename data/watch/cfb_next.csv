@@ -15,9 +15,9 @@ game_id,date,away,home,logged,model_home_margin,live_home_margin,line,gap,side,s
 401874424,2026-12-29,East Carolina,South Carolina,2026-12-23 06:41,16.4,19.9,14.5,1.9,South Carolina,-14.5,,15.5,8.0,✗,Mitch Griffis,LaNorris Sellers
 401874425,2026-12-29,Oklahoma State,Clemson,2026-12-23 06:41,-4.6,-0.7,2.5,7.1,Oklahoma State,2.5,1,6.0,-23.0,✓,Drew Mestemaker,Trent Pearman
 401874426,2026-12-29,Houston,Oregon,2026-12-23 06:41,9.1,13.5,3.5,5.6,Oregon,-3.5,1,6.5,22.0,✓,Keisean Henderson,Dylan Raiola
-401874299,2026-12-30,Miami,Utah,2026-12-24 09:10,-2.5,-2.9,-1.0,1.5,Miami,-1.0,,,,,Darian Mensah,Devon Dampier
-401874427,2026-12-30,Louisville,Auburn,2026-12-24 09:10,-2.2,0.3,7.5,9.7,Louisville,7.5,1,,,,Lincoln Kienholz,Byrum Brown
-401874428,2026-12-30,Penn State,Kentucky,2026-12-24 09:10,-1.8,-1.1,3.0,4.8,Penn State,3.0,1,,,,Rocco Becht,Kenny Minchey
+401874299,2026-12-30,Miami,Utah,2026-12-24 09:10,-2.5,-2.9,-1.0,1.5,Miami,-1.0,,1.0,17.0,✗,Darian Mensah,Devon Dampier
+401874427,2026-12-30,Louisville,Auburn,2026-12-24 09:10,-2.2,0.3,7.5,9.7,Louisville,7.5,1,14.5,44.0,✗,Lincoln Kienholz,Byrum Brown
+401874428,2026-12-30,Penn State,Kentucky,2026-12-24 09:10,-1.8,-1.1,3.0,4.8,Penn State,3.0,1,2.5,-7.0,✓,Rocco Becht,Kenny Minchey
 401874396,2026-12-31,SMU,UCLA,2026-12-25 09:10,1.4,3.4,4.5,3.1,SMU,4.5,1,,,,Kevin Jennings,Ty Dieffenbach
 401874429,2026-12-31,Florida,Nebraska,2026-12-25 09:10,-2.7,-2.2,-3.0,0.3,Nebraska,3.0,,,,,Aaron Philo,Anthony Colandrea
 401874430,2026-12-31,USC,Ole Miss,2026-12-25 09:10,1.7,1.5,-1.0,2.7,Ole Miss,1.0,,,,,Jayden Maiava,Trinidad Chambliss
