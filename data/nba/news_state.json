@@ -42,7 +42,7 @@
   "PHX|Koa Peat": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Mark Williams": "Out",
-  "UTAH|Jaxson Hayes": "Day-To-Day",
+  "UTAH|Jaxson Hayes": "Out",
   "UTAH|Jusuf Nurkic": "Out",
   "UTAH|Josh Green": "Out",
   "UTAH|Darryn Peterson": "Out"
@@ -166,9 +166,10 @@
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
   "LAC|Baba Miller": "12",
-  "LAC|Keaton Wagler": "12"
+  "LAC|Keaton Wagler": "12",
+  "SAC|De'Andre Hunter": "23"
  },
- "last_trigger": 1798672765,
+ "last_trigger": 1798679959,
  "triggers": [
   {
    "at": "16:19",
@@ -181,6 +182,12 @@
    "why": [
     "CHI Nic Claxton (25 mpg): Day-To-Day -> off the list",
     "TOR Immanuel Quickley (32 mpg): Day-To-Day -> Out"
+   ]
+  },
+  {
+   "at": "19:19",
+   "why": [
+    "UTAH Jaxson Hayes (23 mpg): Day-To-Day -> Out"
    ]
   }
  ]
