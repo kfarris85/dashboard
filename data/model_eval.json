@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T08:37:37-06:00",
+ "updated": "2026-12-31T09:37:36-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -764,30 +764,30 @@
    }
   },
   "nhl": {
-   "n": 168,
-   "acc_model": 55.4,
-   "acc_market": 57.7,
-   "logloss_model": 0.6792,
-   "logloss_market": 0.6622,
-   "brier_model": 0.2434,
-   "brier_market": 0.2351,
+   "n": 173,
+   "acc_model": 56.6,
+   "acc_market": 58.4,
+   "logloss_model": 0.6754,
+   "logloss_market": 0.6599,
+   "brier_model": 0.2416,
+   "brier_market": 0.234,
    "cal": {
-    "n": 168,
+    "n": 173,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 92,
+      "n": 95,
       "said": 54.4,
-      "won": 51.1
+      "won": 52.6
      },
      {
       "band": "60-70",
-      "n": 63,
+      "n": 65,
       "said": 63.6,
-      "won": 58.7
+      "won": 60.0
      },
      {
       "band": "70-80",
@@ -796,32 +796,32 @@
       "won": 69.2
      }
     ],
-    "why": "needs 300 graded picks, has 168"
+    "why": "needs 300 graded picks, has 173"
    },
    "blend_w": -0.5,
    "blend_ci90": [
     -0.5,
-    -0.35
+    -0.1
    ],
    "w_use": 0.0,
    "totals": {
-    "w": 94,
+    "w": 99,
     "l": 74,
-    "pct": 56.0,
-    "z": 0.93,
+    "pct": 57.2,
+    "z": 1.28,
     "since": "2026-12-05"
    },
    "zones": {
     "favorite_80": null,
     "dog_40_50": {
-     "w": 5,
+     "w": 6,
      "l": 9,
-     "roi": -26.1
+     "roi": -17.4
     },
     "disagrees": {
-     "w": 5,
+     "w": 6,
      "l": 9,
-     "roi": -26.1
+     "roi": -17.4
     }
    }
   },
