@@ -241,7 +241,7 @@
 "win": 56,
 "conf": "Lean",
 "best": false,
-"vegas": 54,
+"vegas": 55,
 "line": "COL -1.5",
 "spreadPick": "UTA +1.5",
 "cover": 65,
@@ -302,5 +302,5 @@
 "why": "power #7 vs #25; model goals 2.6–3.4; home ice"
 }
 ],
-"updated": "2026-12-31T13:47:29-06:00"
+"updated": "2026-12-31T16:17:24-06:00"
 }
