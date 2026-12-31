@@ -116,28 +116,28 @@
    "lg": "nhl",
    "gap": 0.5,
    "all": {
-    "n": 24,
+    "n": 29,
     "toward": 1,
     "away": 0,
-    "flat": 23,
-    "clv": 0.04,
+    "flat": 28,
+    "clv": 0.03,
     "z": 1.0,
-    "w": 94,
+    "w": 99,
     "l": 74,
-    "pct": 56.0,
-    "zbe": 0.93
+    "pct": 57.2,
+    "zbe": 1.28
    },
    "big": {
-    "n": 7,
+    "n": 8,
     "toward": 1,
     "away": 0,
-    "flat": 6,
-    "clv": 0.14,
+    "flat": 7,
+    "clv": 0.12,
     "z": 1.0,
-    "w": 22,
+    "w": 23,
     "l": 10,
-    "pct": 68.8,
-    "zbe": 1.85
+    "pct": 69.7,
+    "zbe": 1.99
    }
   }
  ],
@@ -173,11 +173,11 @@
    ],
    "past_n": 4923,
    "span": "2022–23 to 2025–26",
-   "n": 53,
+   "n": 59,
    "now": [
-    13.02,
-    12.67,
-    13.16
+    12.2,
+    11.82,
+    12.28
    ]
   },
   {
@@ -192,11 +192,11 @@
    ],
    "past_n": 3231,
    "span": "2024–25 to now",
-   "n": 36,
+   "n": 41,
    "now": [
-    0.7142,
-    0.7005,
-    0.6637
+    0.6939,
+    0.6879,
+    0.6534
    ]
   },
   {
@@ -257,7 +257,7 @@
    ]
   }
  ],
- "updated": "2026-12-31T09:10-06:00",
+ "updated": "2026-12-31T16:10-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -376,8 +376,9 @@
    "next": [
     "BUF @ MIA under 43.5 (10 mph)",
     "DET @ CHI under 49.5 (12 mph)",
-    "MIN @ NYJ under 38.5 (12 mph)",
-    "HOU @ GB under 41.5 (21 mph)"
+    "MIN @ NYJ under 38.5 (13 mph)",
+    "PHI @ SF under 41.5 (10 mph)",
+    "HOU @ GB under 40.5 (19 mph)"
    ],
    "note": "Uses the forecast before kickoff, which can read higher or lower than the wind recorded at the stadium.",
    "passed": false
