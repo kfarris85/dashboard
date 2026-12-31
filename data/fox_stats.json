@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:45:47+00:00",
+ "updated": "2026-12-31T16:46:11+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -4283,6 +4283,48 @@
      "PPG Allowed",
      "66.8",
      "65.0"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "269743",
+   "date": "2027-01-02",
+   "slug": "kansas-state-wildcats-vs-baylor-bears-jan-02-2027",
+   "url": "https://www.foxsports.com/college-basketball/kansas-state-wildcats-vs-baylor-bears-jan-02-2027-game-boxscore-269743",
+   "teams": [
+    "KSU",
+    "BAY"
+   ],
+   "standing": [
+    "14TH BIG 12",
+    "11TH BIG 12"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "78.1",
+     "85.5"
+    ],
+    [
+     "RPG",
+     "31.7",
+     "36.3"
+    ],
+    [
+     "APG",
+     "18.2",
+     "18.3"
+    ],
+    [
+     "TPG",
+     "12.1",
+     "11.4"
+    ],
+    [
+     "PPG Allowed",
+     "75.7",
+     "64.3"
     ]
    ]
   },
