@@ -448,6 +448,16 @@ def close_line(gid):
     return {'src': src, 'home': home, 'away': away, 'hs': hs, 'hml': hml, 'aml': aml}
 
 
+def bad_close(pick_n, close_n, novig_close):
+    """Dec 31 2026 (the owner's OK): why this close can't be right, or ''. Spreads are for the picked side. Either it flips
+    sides by 7+ points from the pick, or it contradicts its own moneyline (favored by 2+ but under 50% to win)."""
+    if pick_n * close_n < 0 and abs(pick_n - close_n) >= 7:
+        return 'flipped sides'
+    if novig_close is not None and abs(close_n) >= 2 and (close_n < 0) == (novig_close < .5) and novig_close != .5:
+        return 'contradicts the moneyline'
+    return ''
+
+
 def grade_clv(L, F, captured_files, ledger=True):
     """captured_files: {date: rows} of CLV picks logs from the last 4 days without results yet."""
     out = {}
@@ -477,6 +487,12 @@ def grade_clv(L, F, captured_files, ledger=True):
                 sc = cl['hs'] if home_side else -cl['hs']
                 ml_s, ml_o = (cl['hml'], cl['aml']) if home_side else (cl['aml'], cl['hml'])
                 nvc = novig(ml_s, ml_o) if ml_s and ml_o else None
+                why = bad_close(pick_n, sc, nvc) if ledger else ''   # the night-before test keeps its locked grading
+                if why:   # left out of the line-movement log and the ledger
+                    x['close_source'] = f'left out: close {sc:g} {why}'
+                    log(f"CLV: {x['final']} left out, close {sc:g} {why}")
+                    res.append(x)
+                    continue
                 x.update({'close_source': cl['src'], 'side_spread_close': f'{sc:g}', 'side_ml_close': ml_s or '',
                           'side_novig_close': '' if nvc is None else round(nvc * 100, 1)})
                 clv = round(pick_n - sc, 1)
