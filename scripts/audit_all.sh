@@ -1,1 +1,1 @@
-python3 scripts/audit_views.py
+python3 scripts/audit_soc.py
