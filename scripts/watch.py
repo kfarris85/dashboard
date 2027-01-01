@@ -13,7 +13,9 @@
 5. nfl_totals  upgraded NFL game totals (nfl_totals.py) beside the points formula, every game, data/watch/nfl_totals.csv. No lean, no pick (Dec 26 2026).
 6. wind_under  NFL open-air games with 10+ mph wind in the last forecast before kickoff: bet under that total (Dec 27 2026, the owner). From nfl_totals.csv.
                Written down Dec 27, so only games from Dec 28 on count. 2016-26 at closing totals: 354-261 (57.6%), but on recorded wind, not a forecast.
-7. totals      closing-line value and record for every league's game totals (totals_watch.py). Tracking only.
+7. nba_open    NBA, 2 to under 4 points off the first line, on ratings from each team's last lineup, no back-to-backs (Dec 31 2026, the owner). Written
+               by early_lines.py to data/early/nba_rule.csv. October-December is graded apart from the rest: that is where the edge was in 2018-26.
+8. totals      closing-line value and record for every league's game totals (totals_watch.py). Tracking only.
 data/watch/summary.json feeds the "Being tested" panel. A rule passes only with 150+ graded picks and 95% confidence
 (market_layer.clears_bar) on games logged since START; it still gets no star without the owner's OK.
 """
@@ -230,6 +232,25 @@ def wind_under():
     return out, [f"{r['away']} @ {r['home']} under {float(r['line']):g} ({float(r['wind']):.0f} mph)" for r in R if not r['result']]
 
 
+OPEN_START = '2027-01-01'
+
+
+def nba_open():
+    """-> the two halves of the season as tests. Dates are US Eastern, from the first line on."""
+    R = [r for r in read(os.path.join(REPO, 'data', 'early', 'nba_rule.csv')) if r['rule'] == '1']; out = []
+    for r in R:
+        r['day'] = dt.datetime.fromisoformat(r['start'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York')).date().isoformat()
+    for i, name, months, w, l, pn in (('nba_open_fall', 'NBA openers, October to December: model 2–4 off', (10, 11, 12), 215, 160, '2018–22 and 2024–26 at opening lines, best of about 50 splits tried, so expect less'),
+                                      ('nba_open_rest', 'NBA openers, January on: model 2–4 off', (1, 2, 3, 4, 5, 6), 409, 355, '2018–22 and 2024–26 at opening lines')):
+        x = [r for r in R if int(r['day'][5:7]) in months and r['day'] >= OPEN_START]; g = [r for r in x if r['result']]
+        c = [float(r['clv']) for r in g if r['clv'] not in ('', None)]; up, dn = sum(v > 0 for v in c), sum(v < 0 for v in c)
+        t = dict(id=i, name=name, start=OPEN_START, past=rec([('', 1, dec(-110))] * w + [('', -1, dec(-110))] * l), past_note=pn,
+                 now=rec([(r['day'], {'✓': 1, '✗': -1}.get(r['result'], 0), dec(-110)) for r in g]), next=[f"{r['side']} {float(r['side_num']):+g}" for r in x if not r['result'] and dt.datetime.fromisoformat(r['start'].replace('Z', '+00:00')) > NOW],
+                 note='Graded at the first line posted, not the one up now. Skips back-to-backs.' + (f' Line moved our way {up} times, away {dn}, {sum(c) / len(c):+.1f} points on average.' if c else ''))
+        t['passed'] = ML.clears_bar(t['now']['w'], t['now']['l']); out.append(t)
+    return out
+
+
 def nfl_live():
     out = []; seen = set()
     for f in sorted(glob.glob(os.path.join(REPO, 'data', 'nfl', 'clv', 'results_*.csv'))):
@@ -299,6 +320,10 @@ def main():
         tests[-1]['passed'] = ML.clears_bar(tests[-1]['now']['w'], tests[-1]['now']['l'])
     except Exception:
         traceback.print_exc(); problems.append('wind_under')
+    try:
+        tests += nba_open()
+    except Exception:
+        traceback.print_exc(); problems.append('nba_open')
     tot = None
     try:
         import totals_watch

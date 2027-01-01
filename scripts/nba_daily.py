@@ -739,6 +739,12 @@ def main():
     run(*args)
     upgraded = json.load(open(os.path.join(out, 'model_info.json'))).get('model') == 'upgraded'
     new_out = out; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import learn
+    if RUN != 'late':       # Dec 31 2026: strength from each team's last lineup, for the opening-line paper test (nba_open.py). Never stops the picks.
+        try:
+            run(sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nba_open.py'), sd, data, os.path.join(REPO, 'data', 'watch'),
+                os.path.join(data if SHADOW else OUT, 'open.json'), str(TODAY))
+        except Exception as e:
+            notes.append(f'opening-line test ratings not refreshed ({str(e)[:160]})')
     if upgraded and learn.use(REPO, 'nba') == 'old':      # Dec 24 2026: rolled back by scripts/learn.py. The upgraded run above still gets logged and graded.
         os.environ.pop('NBA_LINES'); out = out.rstrip('/') + '_old'; os.makedirs(out, exist_ok=True)
         args[args.index(new_out)] = out; run(*args); log('picks from the OLD model (self-learning rollback)')

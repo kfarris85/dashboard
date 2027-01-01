@@ -13,6 +13,8 @@ late lineup news), NHL within 2 points of win chance.
   data/early/log.csv     one row per game. The first price (line, projection, side) is written once and never changed; close and result are filled later.
   data/early/board.json  what the Best bets page shows: upcoming games with the line now, plus the graded record.
 CLV here = points the line moved toward the model's side after the first price (NHL: percentage points of win chance).
+  data/early/nba_rule.csv  the NBA opening-line paper test (Dec 31 2026, the owner): first line against ratings from each team's last game's lineup
+                         (data/nba/open.json, nba_open.py). Every newly posted NBA game is kept; rule=1 when the gap is 2 to under 4 points.
 Tracking only: no stars, no picks, no phone alerts, and it feeds no other record. Statistical output, not betting advice.
 """
 import csv, datetime as dt, glob, json, math, os, re, sys, urllib.request
@@ -213,11 +215,47 @@ def run(repo, now, get, nhl=True):
     rows = sorted(log.values(), key=lambda r: (r['start'], r['lg'], r['id']))
     with open(os.path.join(E, 'log.csv'), 'w', newline='', encoding='utf-8') as h:
         w = csv.DictWriter(h, COLS); w.writeheader(); w.writerows(rows)
+    try:
+        nba_rule(repo, now, L, log)
+    except Exception as ex:
+        print('nba opening-line test failed:', repr(ex)[:200])
     board.sort(key=lambda b: (b['start'], b['id']))
     J = dict(updated=now.isoformat(timespec='minutes'), games=board, record=record(rows), past=PAST,
              ratings={lg: (R['nfl_games'].get('through') if lg == 'nfl' and R['nfl_games'] else (R[lg] or {}).get('asof')) for lg in ('nfl', 'cfb', 'nba', 'cbb', 'nhl')})
     f = os.path.join(E, 'board.json'); json.dump(J, open(f + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); os.replace(f + '.tmp', f)
     print(f'early lines: {len(board)} upcoming, {new} newly priced, {graded} graded'); return J, rows
+
+
+RULE = ['id', 'start', 'away', 'home', 'posted', 'logged', 'line', 'proj', 'gap', 'side', 'side_num', 'rule', 'skip', 'asof', 'close', 'clv', 'final', 'result']
+
+
+def nba_rule(repo, now, L, log):
+    """The rule was fixed on Dec 31 2026, before any game it is graded on. A row is written once, within 3 hours of the line posting; only the grade is added later."""
+    f = os.path.join(repo, 'data', 'early', 'nba_rule.csv'); R = {r['id']: r for r in read(f)}; J = jload(os.path.join(repo, 'data', 'nba', 'open.json')) or {}; T = J.get('teams') or {}
+    when = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00')); day = lambda s: when(s).astimezone(ZoneInfo('America/New_York')).date().isoformat(); new = 0
+    fresh = bool(J) and (now.date() - dt.date.fromisoformat(J['asof'])).days <= 2; G = {k.split('|')[1]: g for k, g in L.items() if k.startswith('nba|')}
+    for i, g in G.items():
+        e = log.get('nba|' + i); s = g.get('s') or []
+        if i in R or not e or not fresh or not s or when(g['date']) <= now or g.get('state', 'pre') != 'pre' or now.timestamp() - s[0][0] > 3 * 3600 or not (g['home'] in T and g['away'] in T):
+            continue
+        line, (rh, lh), (ra, la) = num(e['first_line']), T[g['home']], T[g['away']]
+        m = rh - ra + (0 if g.get('nt') else J['home']); gap = m + line; home = gap > 0
+        last = {g['home']: lh, g['away']: la}      # a game the ratings haven't seen yet, played or to be played before this one
+        unseen = any(last[t] < day(x['date']) < day(g['date']) for j, x in G.items() if j != i for t in (x['home'], x['away']) if t in last)
+        skip = 'back-to-back' if i in (J.get('b2b') or []) else 'game in between' if unseen else ''
+        R[i] = dict(id=i, start=g['date'], away=g['away'], home=g['home'], posted=dt.datetime.fromtimestamp(s[0][0], CT).strftime('%Y-%m-%d %H:%M'), logged=now.strftime('%Y-%m-%d %H:%M'),
+                    line=line, proj=round(m, 1), gap=round(abs(gap), 1), side=g['home'] if home else g['away'], side_num=line if home else -line, rule='1' if 2 <= round(abs(gap), 1) < 4 and not skip else '',
+                    skip=skip, asof=J['asof'], close='', clv='', final='', result=''); new += 1
+    for i, r in R.items():
+        e = log.get('nba|' + i) or {}
+        if r['result'] or not e.get('result'):
+            continue
+        c, a, h = num(e['close']), *map(int, e['final'].split('-')); home = r['side'] == r['home']; d = (h - a if home else a - h) + num(r['side_num'])
+        r.update(close=c, clv=round((num(r['line']) - c) * (1 if home else -1), 1), final=e['final'], result='P' if d == 0 else '✓' if d > 0 else '✗', start=e['start'])
+    if R:
+        with open(f, 'w', newline='', encoding='utf-8') as h:
+            w = csv.DictWriter(h, RULE); w.writeheader(); w.writerows(sorted(R.values(), key=lambda r: (r['start'], r['id'])))
+    print(f'nba opening-line test: {len(R)} games kept, {sum(r["rule"] == "1" for r in R.values())} in the rule, {new} new'); return R
 
 
 def record(rows):
@@ -277,6 +315,18 @@ def selftest():
     j, rows = run(t, dt.datetime(2026, 12, 28, 6, tzinfo=CT), feed(ml(None, None))); x = {r['lg'] + r['id']: r for r in rows}['nfl1']
     assert (x['close'], x['clv'], x['result'], x['final']) == (-3.0, 2.0, '✓', '20-24'), x
     assert j['record']['nfl']['big'] == dict(n=1, clv=2.0, toward=1, away=0, w=1, l=0) and j['record']['nhl']['big']['l'] == 1, j['record']
+    # NBA opening-line test
+    open(os.path.join(D, 'nba/power/2026-12-29.csv'), 'w').write('team,power_now\n' + ''.join(f'{x},0\n' for x in ['BOS', 'NY', 'LAL', 'MIA', 'GS', 'CHI', 'SAC', 'POR'] + [f'X{i}' for i in range(25)]))
+    N0 = dt.datetime(2026, 12, 29, 18, 30, tzinfo=CT); n0 = int(N0.timestamp()) - 600; tm = lambda v, d='2026-12-28': [v, d]
+    J('nba/open.json', dict(asof='2026-12-29', home=2.0, b2b=['73'], teams=dict(BOS=tm(6), NY=tm(1), LAL=tm(0), MIA=tm(0), GS=tm(0), CHI=tm(0), SAC=tm(0), POR=tm(0))))
+    nb = lambda h, a, ln, start='2026-12-31T01:00Z', post=n0, **k: dict(home=h, away=a, date=start, state='pre', s=[[post, ln, 220]], ids=['1', '2'], nt=0, **k)
+    G7 = {'nba|71': nb('BOS', 'NY', -4.5), 'nba|72': nb('LAL', 'MIA', -1.5), 'nba|73': nb('GS', 'CHI', 1.0), 'nba|74': nb('SAC', 'POR', 5.5, post=n0 - 20000), 'nba|75': nb('MIA', 'SAC', 1.0, start='2027-01-01T01:00Z')}
+    J('lines.json', dict(games=G7)); run(t, N0, feed(ml(None, None))); q = {r['id']: r for r in read(os.path.join(D, 'early/nba_rule.csv'))}
+    assert set(q) == {'71', '72', '73', '75'} and (q['71']['proj'], q['71']['gap'], q['71']['side'], q['71']['side_num'], q['71']['rule']) == ('7.0', '2.5', 'BOS', '-4.5', '1'), q
+    assert q['72']['rule'] == '' and q['73']['skip'] == 'back-to-back' and q['73']['rule'] == '' and q['75']['skip'] == 'game in between', q      # 74: posted over 3 hours ago, never priced
+    G7['nba|71']['s'].append([n0 + 7200, -6.0, 220]); J('lines.json', dict(games=G7)); run(t, N0 + dt.timedelta(hours=3), feed(ml(None, None)))
+    G7['nba|71'].update(state='post', f=[110, 105]); J('lines.json', dict(games=G7)); run(t, dt.datetime(2026, 12, 31, 6, tzinfo=CT), feed(ml(None, None)))
+    q = {r['id']: r for r in read(os.path.join(D, 'early/nba_rule.csv'))}['71']; assert (q['line'], q['close'], q['clv'], q['final'], q['result']) == ('-4.5', '-6.0', '1.5', '105-110', '✓'), q
     shutil.rmtree(t); print('early_lines self-test ok')
 
 
