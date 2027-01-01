@@ -32,84 +32,84 @@
    "lg": "cfb",
    "gap": 6,
    "all": {
-    "n": 21,
-    "toward": 9,
-    "away": 9,
-    "flat": 3,
-    "clv": 0.12,
-    "z": 0.0,
-    "w": 60,
-    "l": 72,
-    "pct": 45.5,
-    "zbe": -1.59
+    "n": 36,
+    "toward": 13,
+    "away": 18,
+    "flat": 5,
+    "clv": -0.54,
+    "z": -0.9,
+    "w": 70,
+    "l": 77,
+    "pct": 47.6,
+    "zbe": -1.16
    },
    "big": {
-    "n": 5,
+    "n": 6,
     "toward": 4,
     "away": 0,
-    "flat": 1,
-    "clv": 1.6,
+    "flat": 2,
+    "clv": 1.33,
     "z": 2.0,
     "w": 12,
-    "l": 14,
-    "pct": 46.2,
-    "zbe": -0.64
+    "l": 15,
+    "pct": 44.4,
+    "zbe": -0.83
    }
   },
   {
    "lg": "nba",
    "gap": 6,
    "all": {
-    "n": 175,
-    "toward": 54,
-    "away": 38,
-    "flat": 83,
-    "clv": 0.09,
-    "z": 1.67,
-    "w": 214,
-    "l": 215,
-    "pct": 49.9,
-    "zbe": -1.04
+    "n": 181,
+    "toward": 55,
+    "away": 39,
+    "flat": 87,
+    "clv": 0.08,
+    "z": 1.65,
+    "w": 215,
+    "l": 220,
+    "pct": 49.4,
+    "zbe": -1.23
    },
    "big": {
-    "n": 23,
+    "n": 24,
     "toward": 9,
     "away": 5,
-    "flat": 9,
-    "clv": 0.22,
+    "flat": 10,
+    "clv": 0.21,
     "z": 1.07,
     "w": 30,
-    "l": 41,
-    "pct": 42.3,
-    "zbe": -1.71
+    "l": 42,
+    "pct": 41.7,
+    "zbe": -1.82
    }
   },
   {
    "lg": "cbb",
    "gap": 6,
    "all": {
-    "n": 964,
-    "toward": 305,
-    "away": 326,
-    "flat": 333,
+    "n": 1007,
+    "toward": 319,
+    "away": 343,
+    "flat": 345,
     "clv": -0.04,
-    "z": -0.84,
-    "w": 965,
-    "l": 973,
+    "z": -0.93,
+    "w": 986,
+    "l": 995,
     "pct": 49.8,
-    "zbe": -2.28
+    "zbe": -2.32
    },
    "big": {
-    "n": 89,
+    "n": 91,
     "toward": 16,
-    "away": 32,
-    "flat": 41,
-    "clv": -0.42,
-    "z": -2.31,
-    "w": 156,
+    "away": 33,
+    "flat": 42,
+    "clv": -0.48,
+    "z": -2.43,
+    "w": 158,
     "l": 147,
-    "pct": 51.5,
-    "zbe": -0.31
+    "pct": 51.8,
+    "zbe": -0.2
    }
   },
   {
@@ -257,7 +257,7 @@
    ]
   }
  ],
- "updated": "2026-12-31T16:10-06:00",
+ "updated": "2026-12-31T21:45-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -374,11 +374,9 @@
     "roi": null
    },
    "next": [
-    "BUF @ MIA under 43.5 (10 mph)",
-    "DET @ CHI under 49.5 (12 mph)",
-    "MIN @ NYJ under 38.5 (13 mph)",
-    "PHI @ SF under 41.5 (10 mph)",
-    "HOU @ GB under 40.5 (19 mph)"
+    "DET @ CHI under 49.5 (11 mph)",
+    "MIN @ NYJ under 38.5 (12 mph)",
+    "HOU @ GB under 40.5 (18 mph)"
    ],
    "note": "Uses the forecast before kickoff, which can read higher or lower than the wind recorded at the stadium.",
    "passed": false
