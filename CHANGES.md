@@ -1,3 +1,11 @@
+# NFL playoff picks, and a Monday update for the college title game (Jan 1, 2027)
+
+- The NFL job used to quit after Week 18: no playoff picks, and Week 18 was never graded. Now `playoff_round` in `scripts/nfl_weekly.py` treats each round as a week: 19 Wild Card, 20 Divisional, 21 Conference Championships, 22 Super Bowl (no home edge). Files keep the same names (`2026_wk19_wed.csv`), so the site, tracker and Tuesday report read them as they are.
+- **Clock:** Wednesday 7:36 AM, now through February, and Saturday 9:37 AM in the playoffs, because Wild Card and Divisional weekends have Saturday games. The Saturday evening run stays for the regular season. A round more than 7 days off waits, so Super Bowl picks come out that Wednesday. The week in between still grades the conference games.
+- **Same model, ratings from regular-season games only.** Tested on the 188 playoff games of 2010-25, each predicted from what was known that week: average miss 9.75 points, Vegas 9.46; winners 66.0%, favorites 63.8%; 93-92 against the spread. Adding playoff results to the ratings didn't help (9.76).
+- If the schedule feed has no next round yet, the run fails with a message instead of skipping quietly. `mode=test-playoffs` on the NFL Model action plays a pretend Wild Card week and saves nothing.
+- **College football:** `cfb.yml` re-prices on January Mondays at 9:47 AM, live, saving only the `_upd` picks file. It does nothing when every picked game has started. The Thursday picks are still the graded ones.
+
 # NHL lineups side by side, NBA picks lock at 5:47 PM (Jan 1, 2027)
 
 - The owner asked whether NBA and NHL could do better, and said yes to both of these.
