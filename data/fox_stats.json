@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:45:39+00:00",
+ "updated": "2027-01-01T15:14:01+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -4803,6 +4803,48 @@
      "PPG Allowed",
      "71.1",
      "68.3"
+    ]
+   ]
+  },
+  {
+   "lg": "cbb",
+   "fox": "270195",
+   "date": "2027-01-03",
+   "slug": "memphis-tigers-vs-south-florida-bulls-jan-03-2027",
+   "url": "https://www.foxsports.com/college-basketball/memphis-tigers-vs-south-florida-bulls-jan-03-2027-game-boxscore-270195",
+   "teams": [
+    "MEM",
+    "USF"
+   ],
+   "standing": [
+    "4TH AAC",
+    "3RD AAC"
+   ],
+   "stats": [
+    [
+     "PPG",
+     "83.9",
+     "85.7"
+    ],
+    [
+     "RPG",
+     "32.6",
+     "33.5"
+    ],
+    [
+     "APG",
+     "15.3",
+     "14.5"
+    ],
+    [
+     "TPG",
+     "12.4",
+     "10.1"
+    ],
+    [
+     "PPG Allowed",
+     "78.6",
+     "78.2"
     ]
    ]
   },
