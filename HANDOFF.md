@@ -1,6 +1,6 @@
 # Dashboard build: handoff
 
-Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **gc-v1178**.
+Updated Jan 1, 2027. The current build is `BUILD` in index.html and the cache name is in sw.js. CHANGES.md has everything since.
 
 ## Who and how
 
@@ -8,6 +8,7 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 - **Repos:**
   - kfarris85/dashboard (Game Center): https://kfarris85.github.io/dashboard
   - kfarris85/streak-board (Streak Board): https://kfarris85.github.io/streak-board
+  - kfarris85/war-room (War Room): https://kfarris85.github.io/war-room
 - **Original brief:** "Sleek and composed… visuals and accurate details… feel like a big company's asset."
 
 **Hard rules**
@@ -48,14 +49,22 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 
 ```bash
 cd dashboard
-sed -i 's/2026-12-16-hk1/2026-12-16-NEW/g' index.html   # BUILD and both ?v= at once
-sed -i 's/gc-v1178/gc-v1179/' sw.js
+OLD=$(grep -o "BUILD='[^']*" index.html | cut -d"'" -f2); sed -i "s/$OLD/YYYY-MM-DD-xxN/g" index.html   # BUILD and both ?v= at once
+grep -o "gc-v[0-9]*" sw.js   # then raise it by one
 node -e "new Function(require('fs').readFileSync('arena.js','utf8'))"   # syntax check; same for app.js
 git add -A && git commit -m "…" && git pull -q --rebase origin main && git -c push.negotiate=true push -q origin HEAD:main
 ```
 
 - Always `pull --rebase` before pushing. Other sessions and the bots push to main all day.
+- The other two: bump `sb-v…` in streak-board/sw.js; `mr-v…` in war-room/sw.js and both `?v=` in its index.html.
 - After a deploy, the live page shows "New version ready". Tapping it reloads and keeps the current page (hash).
+
+## Live scores
+
+- ESPN rebuilds every scoreboard and game summary every 10 seconds, and `cache-control: max-age` on each answer counts down to the next one. All three sites ask again about half a second after that (`nextDue()` here and in the Streak Board, `NX` in the War Room). Asking more often only returns the same copy.
+- Each address has its own copy, and a game's summary can be ahead of the scoreboard or behind it. `liveFix()` keeps whichever is further along.
+- Home, the ticker and the Arena share `homeLg()`; the plays have `arSum()`; Multiview has `mvBoard()` and `mvSum()`.
+- Rules that came from real bugs: a late answer never replaces a newer one, one sport never waits for another, and no flag may stay set after an error or a sleeping phone.
 
 ## PC copy
 
@@ -69,13 +78,13 @@ The computer is often offline. When it is, build the file anyway and tell the ow
 
 ## Testing (local)
 
-- Serve the site with `python3 -m http.server 8765` from the repo. Start it in the same command as the test, because background servers get stopped between turns.
-- Tests use Playwright with `/usr/bin/google-chrome`.
-- Test scripts were in `/home/claude/tests`, with ESPN mocked from saved JSON (nba_sum, nhl_sum, epl_sum, …). That folder is not in the repo, so a new session rebuilds what it needs.
+- Serve the folder that holds all three repos with `python3 -m http.server`, and stop it afterwards.
+- Tests use Playwright with its own Chromium. Open the pages as https://kfarris85.github.io/… and route that host to the local server: links between the sites and shared storage then behave as they do live. Block service workers in the test browser, or it serves old files.
+- Scores and summaries (site.api.espn.com) can be reached from the build container with curl; the test browser gets them through a route. Pass ESPN's `cache-control` along, or the timing is not tested. Logos and some player feeds (a.espncdn.com, site.web.api.espn.com) are blocked there, so those errors are not real.
+- Test scripts are not in the repo, so a new session rebuilds what it needs.
 - Check at 390 px (phone) and 1280 px. Confirm there are no page errors and look at screenshots of what changed.
-- ESPN can't be reached from the build container (proxy 403). Use the cloud browser for live checks on the real site.
 
-## What shipped this session (Dec 15–16)
+## What shipped Dec 15–16
 
 **Football field**
 - The drive chart lists the newest drive first.

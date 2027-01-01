@@ -153,7 +153,6 @@ function arKind(p){ const t=p.ty; if(/touchdown/i.test(t)) return 'td'; if(p.to|
 const arPreOv=x=>x.g.state==='pre'?`<div class="ar-pre"><b>${AR_START[AR_KIND[x.lg]]} ${esc(nxDay(x.g.date)+nxTime(x.g.date))}</b><span>This fills in once the game starts.</span></div>`:'';
 /* ---------- marker helpers (SVG) ---------- */
 const arDot=(cx,cy,r,col,filled,extra,title)=>`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" style="fill:${filled?col:'none'};stroke:${filled?'#fff':col}" stroke-width="${filled?r*0.28:r*0.35}" ${extra||''}>${title?`<title>${esc(title)}</title>`:''}</circle>`;
-const arTeamLeg=(g,ac,extra)=>`<div class="ar-leg"><span><i class="c" style="background:${ac.a}"></i>${esc(g.away.abbr||'')}</span><span><i class="c" style="background:${ac.h}"></i>${esc(g.home.abbr||'')}</span><span><i class="c f"></i>${extra&&extra[0]||'Made'}</span><span><i class="c o"></i>${extra&&extra[1]||'Missed'}</span>${extra&&extra[2]?`<span class="mu">${extra[2]}</span>`:''}</div>`;
 /* ---------- basketball ---------- */
 /* Dec 16 2026 (the owner): the court got a real look. Hardwood floor, painted keys and center circle in the home team's
    color, a team-colored apron with the shooting directions, made shots as filled discs and misses as an X in team
@@ -438,7 +437,6 @@ const AR_LCATS={fb:['passingYards','rushingYards','receivingYards'],bb:['points'
 /* Dec 13 2026: every sport gets the Gamecast treatment: team colors on the chart (fixed sky / amber on the dark court
    and pitch where navy or black team colors would vanish), the last play with ESPN's win % where ESPN has one, and for
    soccer a match timeline built from the commentary. */
-function arHexLum(h){ const n=parseInt(h,16); const r=(n>>16&255)/255, g=(n>>8&255)/255, b=(n&255)/255; return 0.2126*r+0.7152*g+0.0722*b; }
 /* Dec 13 2026 (nx24): Arena extras (the owner: "more fun, more eye appealing" → do them all).
    Play animation (pass arc / run slide / ball travel), celebration burst + BIG PLAY banner, shot-map filters (team,
    period) + basketball shot zones + MLB pitcher's whole-game map and pitch mix, momentum chart (ESPN win %, team-color
