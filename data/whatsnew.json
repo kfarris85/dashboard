@@ -1,4 +1,5 @@
 {"items":[
+{"id": 26, "d": "2027-01-01", "on": "Game Center, War Room", "t": "Every pick shows its record", "x": "Game cards lead with the pick in the team’s color and how often teams at that win chance have won this season. War Room has the same box, plus a Pick sheet button: every game on one list, biggest gap between the model and Vegas first."},
 {"id": 25, "d": "2027-01-01", "on": "Desktop", "t": "Live stadium wallpaper", "x": "A live wallpaper for your PC: the scoreboard wall over a football field or ballpark that follows the game. It opens in any browser at kfarris85.github.io/dashboard/wallpaper/ and runs as a wallpaper through a wallpaper app."},
 {"id": 24, "d": "2027-01-01", "on": "Streak Board", "t": "Streaks grouped by game", "x": "Each game sits under a banner in both teams’ colors, with every player’s last 10 as numbered boxes: bright green is an easy hit, dark green a close one. Tap a player for his 15-game chart. Tap One list for the longest streaks overall."},
 {"id": 23, "d": "2027-01-01", "on": "Game Center", "t": "Streak Board in the menu", "x": "Open the menu and tap Streak Board, next to War Room at the top."},

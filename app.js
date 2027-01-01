@@ -5420,6 +5420,16 @@ function wcNote(g,p){ if(!p||g.state==='post') return ''; const w=String(p.why||
   const T=Object.entries(o).map(([t,n])=>`${t} ${n.slice(0,4).join(', ')}${n.length>4?` +${n.length-4} more`:''}`); if(T.length) L.push('Out: '+T.join('; ')+'.');
   return L.map(esc).join(' '); }
 const wcAb=t=>esc(t.abbr||t.short||'');
+/* the model's own side: split = it likes the other team and the pick follows Vegas */
+function pkAlone(g,p){ const sd=sideOf(p.pick,g), n=v=>v==null||v===''||isNaN(+v)?null:+v; if(!sd) return null; const nm=k=>g[k].short||g[k].name||g[k].abbr;
+  if(p.followed&&p.modelPick){ const m=sideOf(p.modelPick,g); return m?{split:m!==sd,n:nm(m),w:n(p.modelWin)}:null; }
+  const v=n(p.vegas); return {split:false,vs:v!=null&&p.draw==null&&Math.round(v)<50?Math.round(100-v):null,n:nm(sd==='home'?'away':'home')}; }
+/* how teams shown at this win % have done (model_eval.json 'shown', the same rows War Room reads). Up to 80 games: a square each. More: one bar. */
+function pkRec(lg,w){ const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg], L=e&&e.shown; if(!L||w==null) return ''; const b=Math.min(90,Math.floor(Math.round(w)/10)*10); if(b<50) return '';
+  const z=L.find(x=>x.b===b)||{w:0,n:0}, nm={cfb:'College football',cbb:'College basketball'}[lg]||lg.toUpperCase(), at=b===90?'at 90% or more':`at ${b} to ${b+9}%`;
+  if(z.n<10) return `<span class="d">${z.n?`Only ${z.n}`:'No'} graded ${nm} game${z.n===1?'':'s'} ${at} so far</span>`;
+  const art=z.n<=80?`<span class="wc-sq${z.n>32?' s':''}" aria-hidden="true">${'<i class="w"></i>'.repeat(z.w)}${'<i></i>'.repeat(z.n-z.w)}</span>`:`<span class="wc-rb" aria-hidden="true"><i style="width:${(100*z.w/z.n).toFixed(1)}%"></i></span>`;
+  return `${art}<span class="d">${nm} teams ${at} have won <em>${z.w.toLocaleString()} of ${z.n.toLocaleString()}</em> this season</span>`; }
 function wcLine(lg,g,p){ const r=linesFor(lg,g.id,g.away,g.home), last=r&&r.s?r.s.map(x=>x[1]).filter(v=>v!=null).pop():null, pl=p?parseLine(p.line,g):null, q=pl==null?null:-pl, e=g.state==='pre'?homeSpreadFrom((g.odds||{}).details,g):null;
   const h=[g.state==='pre'?e:q,g.state==='pre'?last:null,q,last].find(v=>v!=null); return {h:h==null?null:h,o:r&&r.o?r.o[0]:null}; }
 const wcSp=(g,h)=>!h?'Even':h<0?`${wcAb(g.home)} ${h}`:`${wcAb(g.away)} ${-h}`;
@@ -5430,46 +5440,47 @@ function nxRowCard(g){
   const by=m=>{ const v=Math.abs(m).toFixed(dg); return +v?`${m>0?wcAb(g.home):wcAb(g.away)} by ${v}`:'even'; }, mg=sc?hs-as:0, sby=mg===0?'Tied':`${mg>0?wcAb(g.home):wcAb(g.away)} by ${Math.abs(mg)}`;
   const st=live?`<span class="nr-st lv">${esc(liveClock(g))}</span><span class="nr-sub">live</span>`:post?`<span class="nr-st">${esc(g.detail||'Final')}</span><span class="nr-sub">${esc(nxTime(g.date))}</span>`:`<span class="nr-st">${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</span>`;
   const row=(t,k,i,v,m)=>`<span class="wc-t ${k}"><span class="wc-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc((t.abbr||'').slice(0,4))}</span><span class="wc-n"><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?'<em>★</em>':''}</b><small>${[esc(t.record||''),m&&m[0]?'power '+wrOrd(m[0]):''].filter(Boolean).join(', ')}</small></span><span class="wc-s">${v}</span></span>`;
-  const sv=(t,i)=>sc?esc(t.score):pj?pj[i]:'';
+  const sv=(t,i)=>sc?esc(t.score):'';
   const bars=!E?'':`<span class="wc-b" aria-hidden="true">${E.u.map(u=>{ const z=Math.max(6,100*Math.abs(u.d)/E.max).toFixed(0); return `<span><u>${u.d<0?`<s style="height:${z}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${z}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('')}</span>`;
-  const cap=pre?(pj?`Projected score, ${by(M)}`:NOODDS?'':'No model pick yet'):`${post?'Final score':'Live score'}${pj?`. Projected ${pj[0]}–${pj[1]}`:''}`;
+  const cap=pre&&!pj&&!NOODDS&&!(p&&p.pick)?'No model pick yet':'';
   const go=wrHas(lg,g)?`<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${wcAb(g.away)} at ${wcAb(g.home)}">Full matchup</a>`:'';
-  /* the two picks */
-  const box=(lab,main,s1,s2,c)=>`<span class="wc-k"><small>${lab}</small><b class="${c||''}">${main}</b><span>${s1||''}</span><span class="d">${s2||''}</span></span>`, mark=x=>x==='win'?' ✓':x==='loss'?' ✗':'', col=x=>x==='win'?'good':x==='loss'?'bad':'';
+  /* Jan 1 2027 (the owner picked "C" from the pick mockups): the pick in the team's color with its record beside it, then spread, total and model score */
+  const mark=x=>x==='win'?' ✓':x==='loss'?' ✗':'', col=x=>x==='win'?'good':x==='loss'?'bad':'', T=[], P=[], put=Q=>(lab,main,s1,s2,c)=>Q.push(`<span class="wc-i"><small>${lab}</small><b class="${c||''}">${main}</b><span>${s1||''}</span><span class="d">${s2||''}</span></span>`), tile=put(T), pt=put(P);
   let picks='';
-  if(p&&p.pick){ const ml=nxML(g,p), ab=ml?esc(ml.ab):esc(p.pick), pc=ml?Math.round(ml.m):p.win!=null?Math.round(p.win):null, v=p.vegas!=null&&p.vegas!==''?Math.round(+p.vegas):null; let main=ab+(pc!=null?` ${pc}%`:''), s1='', s2='', c='';
-    if(pre){ if(p.followed&&p.modelPick){ const sd=sideOf(p.modelPick,g); s1='Follows Vegas'; s2=`Model alone: ${sd?wcAb(g[sd]):esc(p.modelPick)}${p.modelWin?` ${Math.round(p.modelWin)}%`:''}`; } else if(v!=null) s1=v===pc?`Vegas also says ${v}%`:`Vegas ${v}%`; if(p.draw!=null) s2=(p.followed&&s2?s2+' · ':'')+`Draw ${Math.round(p.draw)}%`; }
+  if(p&&p.pick&&!NOODDS){ const ml=nxML(g,p), sd=ml?ml.sd:null, pc=ml?ml.m:p.win!=null?+p.win:null, nm=sd?g[sd].short||g[sd].name||ml.ab:p.pick, al=pkAlone(g,p); let big=pc!=null?Math.round(pc)+'%':'', un='to win', say, c='';
+    if(pre) say=!al?'':al.vs!=null?`Model’s own pick. Vegas has ${esc(al.n)} at ${al.vs}%`:al.split?`Model alone: ${esc(al.n)}${al.w!=null?` ${Math.round(al.w)}%`:''}`:p.vegas!=null&&p.vegas!==''?'Vegas and the model agree':'From the model. No Vegas line yet';
     else if(live){ const sm=S.sum[g.id], lp=((g.situation||{}).lastPlay||{}).probability; let h=lp&&lp.homeWinPercentage!=null?+lp.homeWinPercentage:sm&&sm.wp&&sm.wp.length?sm.wp[sm.wp.length-1]:null; if(h!=null&&h<=1) h*=100;
-      if(h!=null&&ml&&lg!=='epl'&&lg!=='mls'){ main=`${ab} ${Math.round(ml.sd==='home'?h:100-h)}%`; s1=pc!=null?`Was ${pc}% before it started`:''; } else { s1=r.su==='win'?'Ahead':r.su==='loss'?'Behind':'Tied'; s2='Picked before it started'; } }
-    else { main=ab+mark(r.su); c=col(r.su); s1=pc!=null?`Picked at ${pc}%`:''; s2=!sc?'':mg===0?'Tied':r.su==='win'?`Won by ${Math.abs(mg)}`:r.su==='loss'?(lg==='epl'||lg==='mls'?'':`Lost by ${Math.abs(mg)}`):''; }
-    picks=box('To win',main,s1,s2,c);
-    const o=wcOU(p);
+      const st=r.su==='win'?`Ahead by ${Math.abs(mg)}`:r.su==='loss'?`Behind by ${Math.abs(mg)}`:'Tied'; c=col(r.su);
+      if(h!=null&&sd&&lg!=='epl'&&lg!=='mls'){ say=`${st}. Was ${big} before it started`; big=Math.round(sd==='home'?h:100-h)+'%'; un='to win now'; } else { un='before it started'; say=st; } }
+    else { c=col(r.su); un=r.su==='win'?'✓ Right':r.su==='loss'?'✗ Wrong':'to win'; say=!sc?'':mg===0?'Ended tied':`${esc(nm)} ${r.su==='win'?'won':'lost'} by ${Math.abs(mg)}`; }
+    if(p.draw!=null&&pre) say+=`. Draw ${Math.round(p.draw)}%`;
+    picks=`<span class="wc-ks wc-v"><span class="wc-vp${sd?' '+sd[0]:''}"><small>${esc(nm)}</small><b>${big}</b><small>${un}</small></span><span class="wc-vr"><b class="${c}">${say}</b>${pkRec(lg,pc)}</span></span>`; }
+  /* spread, total, model score */
+  if(!NOODDS){ const L=wcLine(lg,g,p), sp=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):'', star=p&&p.best&&p.value&&p.value.kind==='alert';
+    if(star&&sp&&!post) pt('Line pick','★ '+esc(nxAbbrPick(p.value.side||p.spreadPick,g)),L.h!=null&&pre?`Line ${wcSp(g,L.h)}`:sc?sby+' now':'',live?(r.ats==='win'?'Covering':r.ats==='loss'?'Not covering':''):p.cover?`${Math.round(p.cover)}% to cover`:'','acc');
+    else if(post&&sp&&r.ats) pt('Spread pick',sp+mark(r.ats),sby==='Tied'?'Tied':`Final ${sby}`,M!=null?`Model ${by(M)}`:'',col(r.ats));
+    /* Dec 31 2026 (the owner: the card said CIN -10.5, the Arena BAL +10.5): this spot is the saved spread pick, as in the Arena; the market's line sits under it */
+    else if(sp){ const q=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(p.spreadPick), sd=q?sideOf(q[1],g):null, cv=sd&&sc?(sd==='home'?mg:-mg)+ +q[2]:null, cs=p.cover?`${Math.round(p.cover)}% to cover`:'';
+      pt('Spread pick',sp,cv==null?cs:cv>0?`Covering by ${+cv.toFixed(1)}`:cv<0?`Short by ${+(-cv).toFixed(1)}`:'Right on the line',L.h==null?'':`Line ${wcSp(g,L.h)}`,cv>0?'good':cv<0?'bad':''); }
+    else if(L.h!=null) pt('Line',wcSp(g,L.h),sc?`${sby}${live?' now':''}`:M!=null?`Model ${by(M)}`:'',pre&&L.o!=null&&L.o!==L.h?`Was ${wcSp(g,L.o)}`:sc&&M!=null?`Model ${by(M)}`:'');
+    const o=p?wcOU(p):null;
     if(o){ const n=v=>+v.toFixed(dg?2:1), tot=sc?as+hs:null, rec=wcRec(lg), res=post&&o.side&&tot!=null?(tot===o.t?'push':(tot>o.t)===(o.side==='Over')?'win':'loss'):''; const wf=p._wx?+p.fTotal:null, flip=o.side&&wf!=null&&(o.side==='Over'?wf<=o.t:wf>=o.t), f=wf!=null&&!flip?wf:o.f; let a1=`Model ${n(f)}`, a2=rec, w='';
       if(pre){ const nw=(g.odds||{}).overUnder!=null&&g.odds.overUnder!==''?+g.odds.overUnder:null;
         if(o.side&&nw!=null&&nw!==o.t){ const past=o.side==='Over'?nw>=f:nw<=f; a1+=`, now ${nw}`; if(past){ a1=`Now ${nw}, past the model’s ${n(f)}`; w='mut'; } }
         else if(flip){ a1=`Model ${n(o.f)}, ${n(wf)} with the wind`; w='mut'; } }
       else if(live&&tot!=null){ a1=`${tot} so far`; a2=tot>o.t?'Already over':`${Math.floor(o.t-tot)+1} more goes over`; }
       else if(post&&tot!=null) a1=`Model ${n(o.f)}, ${tot} scored`;
-      picks+=box('Over/under',o.side?`${o.side} ${o.t}${mark(res)}`:`${o.t}`,o.side?a1:'Model has the same total',a2,col(res)||w); }
-    picks=`<span class="wc-ks">${picks}</span>`; }
-  /* line, weather, price */
-  const T=[], tile=(lab,main,s1,s2,c)=>T.push(`<span class="wc-i"><small>${lab}</small><b class="${c||''}">${main}</b><span>${s1||''}</span><span class="d">${s2||''}</span></span>`);
-  if(!NOODDS){ const L=wcLine(lg,g,p), sp=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):'', star=p&&p.best&&p.value&&p.value.kind==='alert';
-    if(star&&sp&&!post) tile('Line pick','★ '+esc(nxAbbrPick(p.value.side||p.spreadPick,g)),L.h!=null&&pre?`Line ${wcSp(g,L.h)}`:sc?sby+' now':'',live?(r.ats==='win'?'Covering':r.ats==='loss'?'Not covering':''):p.cover?`${Math.round(p.cover)}% to cover`:'','acc');
-    else if(post&&sp&&r.ats) tile('Spread pick',sp+mark(r.ats),sby==='Tied'?'Tied':`Final ${sby}`,M!=null?`Model ${by(M)}`:'',col(r.ats));
-    /* Dec 31 2026 (the owner: the card said CIN -10.5, the Arena BAL +10.5): this spot is the saved spread pick, as in the Arena; the market's line sits under it */
-    else if(sp){ const q=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(p.spreadPick), sd=q?sideOf(q[1],g):null, cv=sd&&sc?(sd==='home'?mg:-mg)+ +q[2]:null, cs=p.cover?`${Math.round(p.cover)}% to cover`:'';
-      tile('Spread pick',sp,cv==null?cs:cv>0?`Covering by ${+cv.toFixed(1)}`:cv<0?`Short by ${+(-cv).toFixed(1)}`:'Right on the line',L.h==null?'':`Line ${wcSp(g,L.h)}`,cv>0?'good':cv<0?'bad':''); }
-    else if(L.h!=null) tile('Line',wcSp(g,L.h),sc?`${sby}${live?' now':''}`:M!=null?`Model ${by(M)}`:'',pre&&L.o!=null&&L.o!==L.h?`Was ${wcSp(g,L.o)}`:sc&&M!=null?`Model ${by(M)}`:''); }
+      pt('Over/under',o.side?`${o.side} ${o.t}${mark(res)}`:`${o.t}`,o.side?a1:'Model has the same total',a2,col(res)||w); } }
+  if(pj) pt('Model score',`${pj[0]}–${pj[1]}`,`${wcAb(g.away)}–${wcAb(g.home)}`,M!=null&&pre?by(M):'');
+  /* weather, price, situation */
   if(live&&(lg==='nfl'||lg==='cfb')){ const s=g.situation||{}, d=String(s.shortDownDistanceText||s.downDistanceText||'').replace(/\s+at .*$/,''), who=s.possession&&(String(s.possession)===String(g.home.id)?g.home:String(s.possession)===String(g.away.id)?g.away:null); if(d) tile('Situation',esc(d),[who?wcAb(who)+' ball':'',s.possessionText?esc(s.possessionText):''].filter(Boolean).join(', '),s.isRedZone?'Red zone':''); }
   const w=S.wx[g.id];
   if(W&&!post){ if(g.indoor) tile('Weather','Indoors','',''); else if(w){ const wet=/Storm|Ice|Snow|Rain/.exec(wxWet(w)), sky=wet?wet[0].toLowerCase():String(w.sky||'').toLowerCase(), sh=sky&&sky.length<=6, gu=w.gust>w.wind+5?`gusts ${w.gust}`:'';
     tile('Weather',`${w.temp}°${sh?' '+esc(sky):''}`,sh?`Wind ${w.wind} mph`:esc(sky.charAt(0).toUpperCase()+sky.slice(1)),sh?(wet?`${w.rain}% chance`:gu&&gu.charAt(0).toUpperCase()+gu.slice(1)):`Wind ${w.wind}${gu?', '+gu:' mph'}`,wxWarn(g)?'acc':''); } }
   const kb=kalBuy(g,p); if(kb){ const ml=nxML(g,p); tile('Coinbase',kbC(kb.c),ml?`${esc(ml.ab)} to win`:'',kb.e>0?`Edge ${kbE(kb.e)}`:'No edge'); }
   if(post&&p){ const o=wcOU(p), tt=o&&o.side&&sc&&as+hs!==o.t?((as+hs>o.t)===(o.side==='Over')?'win':'loss'):'', R=[r.su,r.ats,tt].filter(x=>x==='win'||x==='loss'); if(R.length) tile('Our picks',`${R.filter(x=>x==='win').length} of ${R.length}`,'This game',''); }
-  if(E&&T.length<3){ const big=[...E.u].sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0]; tile('Top edge',`${wcAb(big.d>0?g.home:g.away)} ${wrAmt(big.d,E.D)}`,esc(big.label),E.D.edge==='goals'?'Goals a game':'Points a game'); }
   const nt=[wcNote(g,p),!post&&W&&!g.indoor&&w&&w.wetAt&&wxWarn(g)&&wxWet(w)?esc(wxWet(w))+'.':''].filter(Boolean).join(' '), stk=stakesHTML(g);
-  return `<article class="game nx-row wc s-${g.state}" data-id="${g.id}" style="${wcBand(lg,g)}${E?';'+wrColors(lg,g,E):''}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${st}${g.note?`<span class="wc-ev">${esc(g.note)}</span>`:''}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m n${E?E.u.length:0}"><span class="wc-ts">${row(g.away,'a',0,sv(g.away,0),E&&E.A)}${row(g.home,'h',1,sv(g.home,1),E&&E.H)}</span>${bars}</span></button>${cap||go?`<div class="wc-p"><span>${cap}</span>${go}</div>`:''}${picks||T.length||nt||stk?`<div class="wc-d" data-more="${g.id}">${picks}${T.length?`<span class="wc-is">${T.slice(0,3).join('')}</span>`:''}${nt||stk?`<span class="wc-f">${nt?`<span class="wc-hu">${nt}</span>`:''}${stk}</span>`:''}</div>`:''}</article>`; }
+  return `<article class="game nx-row wc s-${g.state}" data-id="${g.id}" style="${wcBand(lg,g)}${E?';'+wrColors(lg,g,E):''}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${st}${g.note?`<span class="wc-ev">${esc(g.note)}</span>`:''}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m n${E?E.u.length:0}"><span class="wc-ts">${row(g.away,'a',0,sv(g.away,0),E&&E.A)}${row(g.home,'h',1,sv(g.home,1),E&&E.H)}</span>${bars}</span></button>${picks||P.length||T.length||nt||stk?`<div class="wc-d" data-more="${g.id}">${picks}${P.length?`<span class="wc-is">${P.join('')}</span>`:''}${T.length?`<span class="wc-is${T.length===1?' one':''}">${T.slice(0,3).join('')}</span>`:''}${nt||stk?`<span class="wc-f">${nt?`<span class="wc-hu">${nt}</span>`:''}${stk}</span>`:''}</div>`:''}${cap||go?`<div class="wc-p">${cap?`<span>${cap}</span>`:''}${go}</div>`:''}</article>`; }
 card=function(g){ return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: one tap on a row opens the card
 
 /* Dec 28 2026 (the owner: "it used to show how many games for the day and how many live"): the counts came from Home's scores, so the sheet had

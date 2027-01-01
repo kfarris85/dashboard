@@ -10,9 +10,11 @@ anchor every game's win % to the market and to decide which picks get ★.
 
     python3 -I scripts/model_eval.py <repo dir>
 """
-import sys, os, json, csv, glob, math, random
+import sys, os, re, json, csv, glob, math, random
 from datetime import datetime
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from market_layer import anchor
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else '.'
 DATA = os.path.join(REPO, 'data')
@@ -82,6 +84,25 @@ def fit_temp(X):
         if best is None or v < best[1]:
             best = (b, v)
     return best[0]
+
+
+def shown(lg, w):
+    """Jan 1 2027: the record printed on the game cards: how often teams the site gives this win % have won this season (the % as shown:
+    market_layer.anchor, the model blended with Vegas, at today's weight). 'cal' bands grade the model's own %, a different number. Every graded game
+    counts under today's rule: where an early pick went against Vegas, the favorite is the team counted, since that's the side the site shows now.
+    Leaving those games out made the 50s look better than they are (NFL 22 of 26 instead of 27 of 39). Ties don't count. No soccer (three-way odds)."""
+    k, B = {'cfb': 'NCAA', 'cbb': 'NCAAB'}.get(lg, lg.upper()), {}
+    R = [r for r in H if r['lg'] == k and r.get('result') in ('✓', '✗') and r.get('win') not in (None, '') and r.get('vegas') not in (None, '')]
+    last = max((r.get('date') or '', r.get('season')) for r in R)[1] if R else None
+    for r in R:
+        sc = re.findall(r' (\d+)(?=–|$)', str(r.get('final') or ''))
+        if r.get('season') != last or (len(sc) == 2 and sc[0] == sc[1]):
+            continue
+        p, won = anchor(r['win'], r['vegas'], w), r['result'] == '✓'
+        if p < 50:
+            p, won = 100 - p, not won
+        b = B.setdefault(min(int(p + .5) // 10 * 10, 90), [0, 0]); b[0] += won; b[1] += 1
+    return [{'b': b, 'w': B[b][0], 'n': B[b][1]} for b in sorted(B)]
 
 
 def calibrate(X):
@@ -252,6 +273,9 @@ for lg in LGS:
     t = [x for x in X if x.get('ou') in ('✓', '✗')]   # total leans from the pace model (CBB, testing since Dec 12)
     if t:
         e['totals'] = dict(ats_stats(sum(x['ou'] == '✓' for x in t), sum(x['ou'] == '✗' for x in t)), since=TOT_START if lg != 'NHL' else min(x['date'] for x in t))
+    sh = shown(lg, e['w_use'])
+    if sh:
+        e['shown'] = sh
     e['zones'] = {'favorite_80': zone_roi([x for x in X if x['pm'] >= 0.8 and x['pv'] >= x['pm'] - 0.10]),
                   'dog_40_50': zone_roi([x for x in X if 0.40 <= x['pv'] < 0.50]),
                   'disagrees': zone_roi([x for x in X if x['pv'] < 0.50])}

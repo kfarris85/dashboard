@@ -507,7 +507,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(12000)
     check(not errs and pg.locator("#wr-head").count() > 0, "War Room loads without errors" + (f": {errs[0]}" if errs else ""))
     check(pg.evaluate("document.documentElement.dataset.theme") == "dark", "War Room is dark")
-    links = [x for x in pg.evaluate("[...document.querySelectorAll('[data-go]')].map(e=>e.dataset.go)") if re.match(r"#/[a-z]+/\w", x)]
+    links = [x for x in pg.evaluate("[...document.querySelectorAll('[data-go]')].map(e=>e.dataset.go)") if re.match(r"#/(?!sheet)[a-z]+/\w", x)]
     seen, pick = set(), []
     for x in links:   # one game per sport
         if x.split("/")[1] not in seen:
@@ -526,6 +526,10 @@ with sync_playwright() as p:
             if len(txt) < 80 or "NaN" in txt or "undefined" in txt:
                 bad.append(t)
         check(len(tabs) > 1 and not errs and not bad, f"War Room {x.split('/')[1].upper()} game opens with {len(tabs)} tabs" + (f": {errs[0]}" if errs else f": bad {bad}" if bad else ""))
+    errs.clear()   # Jan 1 2027: the Pick sheet lists the day's games that have a pick and a line
+    pg.evaluate("location.hash='#/sheet'"); pg.wait_for_timeout(4000)
+    sh = pg.evaluate("()=>({rows:document.querySelectorAll('.sr').length, games:Object.values(S.ev).flat().filter(g=>gapOf(g)).length, txt:document.querySelector('#app').innerText})")
+    check(not errs and "NaN" not in sh["txt"] and "undefined" not in sh["txt"] and (sh["rows"] > 0 or not sh["games"]), f"War Room Pick sheet lists {sh['rows']} games" + (f": {errs[0]}" if errs else ""))
     errs.clear()
     pg.evaluate("location.hash='#/how'"); pg.wait_for_timeout(1500)
     check(not errs and len(pg.inner_text("#app")) > 300, "War Room 'How it works' opens")

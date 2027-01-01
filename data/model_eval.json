@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:07:34-06:00",
+ "updated": "2027-01-01T13:39:49-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -72,6 +72,33 @@
     "z": -0.16,
     "since": "2026-12-12"
    },
+   "shown": [
+    {
+     "b": 50,
+     "w": 27,
+     "n": 39
+    },
+    {
+     "b": 60,
+     "w": 31,
+     "n": 50
+    },
+    {
+     "b": 70,
+     "w": 29,
+     "n": 35
+    },
+    {
+     "b": 80,
+     "w": 14,
+     "n": 18
+    },
+    {
+     "b": 90,
+     "w": 4,
+     "n": 4
+    }
+   ],
    "zones": {
     "favorite_80": {
      "w": 10,
@@ -179,6 +206,33 @@
     "z": 2.34,
     "since": "2026-12-12"
    },
+   "shown": [
+    {
+     "b": 50,
+     "w": 15,
+     "n": 30
+    },
+    {
+     "b": 60,
+     "w": 27,
+     "n": 39
+    },
+    {
+     "b": 70,
+     "w": 32,
+     "n": 43
+    },
+    {
+     "b": 80,
+     "w": 32,
+     "n": 38
+    },
+    {
+     "b": 90,
+     "w": 19,
+     "n": 19
+    }
+   ],
    "zones": {
     "favorite_80": {
      "w": 49,
@@ -303,6 +357,33 @@
     "z": 0.48,
     "since": "2026-12-12"
    },
+   "shown": [
+    {
+     "b": 50,
+     "w": 66,
+     "n": 124
+    },
+    {
+     "b": 60,
+     "w": 101,
+     "n": 150
+    },
+    {
+     "b": 70,
+     "w": 100,
+     "n": 139
+    },
+    {
+     "b": 80,
+     "w": 58,
+     "n": 65
+    },
+    {
+     "b": 90,
+     "w": 5,
+     "n": 6
+    }
+   ],
    "zones": {
     "favorite_80": {
      "w": 62,
@@ -534,6 +615,33 @@
     "z": 0.36,
     "since": "2026-12-12"
    },
+   "shown": [
+    {
+     "b": 50,
+     "w": 206,
+     "n": 420
+    },
+    {
+     "b": 60,
+     "w": 180,
+     "n": 300
+    },
+    {
+     "b": 70,
+     "w": 309,
+     "n": 426
+    },
+    {
+     "b": 80,
+     "w": 209,
+     "n": 252
+    },
+    {
+     "b": 90,
+     "w": 625,
+     "n": 642
+    }
+   ],
    "zones": {
     "favorite_80": {
      "w": 739,
@@ -748,6 +856,18 @@
     "z": 1.0,
     "avg_pts": 0.6
    },
+   "shown": [
+    {
+     "b": 50,
+     "w": 1,
+     "n": 3
+    },
+    {
+     "b": 60,
+     "w": 1,
+     "n": 1
+    }
+   ],
    "zones": {
     "favorite_80": null,
     "dog_40_50": {
@@ -810,6 +930,23 @@
     "z": 0.92,
     "since": "2026-12-05"
    },
+   "shown": [
+    {
+     "b": 50,
+     "w": 52,
+     "n": 104
+    },
+    {
+     "b": 60,
+     "w": 40,
+     "n": 63
+    },
+    {
+     "b": 70,
+     "w": 12,
+     "n": 14
+    }
+   ],
    "zones": {
     "favorite_80": null,
     "dog_40_50": {
