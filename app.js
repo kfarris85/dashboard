@@ -4896,7 +4896,15 @@ function fpStory(x,sport){
   const s=sw&&(sw.new||!now)?`${esc(sw.m.txt)}: ${esc(sw.m.ab)} +${sw.m.d}% to win.`:now?esc(now)+'.':esc(last);
   return `<button class="fp-s" type="button" ${go}><span class="fp-h2" role="heading" aria-level="3">${esc(fpHead(x))}</span>${s?`<span>${s}</span>`:''}<span>${fpMine(x)}</span>${v.length>1?fpWave(x,v):''}<span class="fp-sc">${fpSq(g.away,c.a)}${fpSq(g.home,c.h)}<em>${sport?'':esc(HLG[lg]||'')+' '}${esc(g.state==='in'?hxClock(lg,g):g.detail||'Final')}</em></span></button>`;
 }
+/* Dec 31 2026: Retro look only. Home's rows as album stickers: team colors and score once a game starts, an empty dashed slot until then. Same buttons as fpRow. */
+function fpStk(x,sport){
+  const {lg,g}=x, pre=g.state==='pre', w=hxWin(g), on=mvHas(lg,g.id), wx=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null, rk=t=>t.rank&&t.rank<=25?`<small>${t.rank}</small> `:'';
+  const st=pre?nxDay(g.date)+nxTime(g.date):g.state==='post'?g.detail||'Final':hxClock(lg,g), sub=[fpMine(x),x.p&&x.p.best&&x.p.value&&!NOODDS?'<b class="bad">★ Value</b>':'',wx?esc(wx.lab):''].filter(Boolean).join(' · ');
+  const tm=(t,s)=>`<span class="sg-t ${s}${w&&w!==(s==='a'?'away':'home')?' lo':''}"><span>${rk(t)}${esc(fpNm(t))}</span>${pre?'':`<b>${esc(t.score||'0')}</b>`}</span>`;
+  return `<div class="sg ${g.state}" style="${wcBand(lg,g)}"><button type="button" ${pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`}><span class="sg-b">${tm(g.away,'a')}${tm(g.home,'h')}</span><span class="sg-f"><em class="${g.state}">${sport?'':esc(HLG[lg]||'')+' '}${esc(st)}</em>${sub?`<small>${sub}</small>`:''}</span></button><button class="fp-m" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
+}
 function fpRow(x,sport){
+  if(document.documentElement.classList.contains('retro')) return fpStk(x,sport);
   const {lg,g,p}=x, pre=g.state==='pre', w=hxWin(g), on=mvHas(lg,g.id), rk=t=>t.rank&&t.rank<=25?`<small>${t.rank}</small> `:'', F=w==='home'?g.home:g.away, B=w==='home'?g.away:g.home, wx=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
   const nm=pre?`${rk(g.away)}${esc(fpNm(g.away))} at ${rk(g.home)}${esc(fpNm(g.home))}`:`<b>${rk(F)}${esc(fpNm(F))} ${esc(F.score||'0')}</b>, ${rk(B)}${esc(fpNm(B))} ${esc(B.score||'0')}`, st=pre?nxDay(g.date)+nxTime(g.date):g.state==='post'?g.detail||'Final':hxClock(lg,g);
   const sub=[sport?'':esc(HLG[lg]||''),fpMine(x),p&&p.best&&p.value&&!NOODDS?'<b class="bad">★ Value</b>':'',wx?esc(wx.lab):''].filter(Boolean).join(' · ');

@@ -1983,6 +1983,34 @@ html.retro :is(.zn-go){background:#A83708;color:#FFFFFF}
 html.retro .zn-c>div p{color:#5A3A28}
 html.retro .pp-c small{color:#3A1B0C}
 
+/* the album: games are stickers, tilted a little; a game that hasn't started is an empty slot on Home */
+html.retro .game.wc{border:5px solid #FFFFFF;border-radius:6px;box-shadow:0 2px 6px rgba(92,42,10,.3);transform:rotate(-.35deg)}
+html.retro .game.wc:nth-of-type(even){transform:rotate(.4deg)}
+html.retro .games{gap:16px}
+html.retro .fp-l{transform:rotate(-.4deg)}
+html.retro .fp-g:has(>.sg){grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 14px;padding-top:8px}
+.sg{position:relative;display:flex;min-width:0;background:#FFFFFF;padding:6px;box-shadow:0 2px 5px rgba(92,42,10,.32);transform:rotate(-1deg)}
+.sg:nth-child(even){transform:rotate(.9deg)}
+.sg:nth-child(3n){transform:rotate(.5deg)}
+.sg>button:first-child{flex:1;min-width:0;display:flex;flex-direction:column;padding:0;border:0;background:none;color:#3A1B0C;font:15px/1.3 var(--f-body);text-align:left;cursor:pointer}
+.sg-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sg-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:72px;padding:8px 4px;text-align:center;color:#FFFFFF;font-weight:600;font-size:14.5px;line-height:1.1}
+.sg-t>span{max-width:100%;overflow-wrap:anywhere}
+.sg-t.a{background:var(--ba)}.sg-t.h{background:var(--bh)}
+.sg-t b{font:400 27px/1 Caprasimo,Georgia,serif;font-variant-numeric:lining-nums}
+.sg-f{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:7px 44px 2px 2px}
+.sg-f em{font-style:normal;font-weight:700;font-size:14px}.sg-f em.in{color:#B01F2E}
+.sg-f small{font-size:13px;line-height:1.25;color:#74503A}
+.nxh .sg>.fp-m{position:absolute;right:6px;bottom:6px;border-color:#E3BC85;border-radius:8px;background:#FFFFFF;color:#3A1B0C}
+.sg.pre{background:none;box-shadow:none;transform:none;border:2px dashed #A9763F;padding:4px}
+.sg.pre .sg-b{grid-template-columns:minmax(0,1fr)}
+.sg.pre .sg-t{min-height:0;padding:5px 4px;background:none;color:#3A1B0C;font-size:16px}
+.sg.pre .sg-t.h::before{content:'at';font-weight:500;font-size:13px;color:#74503A}
+.sg.pre .sg-b{margin-block:auto}
+.sg.pre .sg-t{gap:1px;padding-block:3px}
+.sg.pre .fp-m{background:none}
+@media(prefers-reduced-motion:no-preference){.sg,html.retro .game.wc{transition:transform .15s}.sg:not(.pre):hover,html.retro .game.wc:hover{transform:none}}
+
 /* What's New */
 .nx-nb{font:700 11px/1 var(--f-body);background:var(--accent);color:var(--nx-on);border-radius:999px;padding:4px 8px;margin-left:auto;white-space:nowrap}
 .nxbb .nx-nb{position:absolute;top:5px;left:calc(50% + 5px);padding:3px 6px}

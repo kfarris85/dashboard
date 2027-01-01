@@ -1,3 +1,11 @@
+# Retro look: the sticker album layouts (Dec 31, 2026)
+
+- The owner said yes to the mockup's layouts. All of it is on only with the Retro look; the regular look is untouched.
+- **Home:** Also playing, Up next and Finals are stickers in team colors (`fpStk`, called from `fpRow`). A game that hasn't started is a dashed empty slot. The lead story is a tilted sticker.
+- **Sport pages and War Room's list:** closed cards have a white sticker edge and a small tilt; opened cards sit straight.
+- **War Room, Who's stronger:** the better rank gets the sticker and the other team an empty slot; an even area leaves both empty. Tapping an area still opens its stats. CSS only.
+- **Streak Board:** the last-10 marks are stars. CSS only. BUILD 2026-12-31-rt2.
+
 # MLB weekly report on GitHub (Dec 31, 2026)
 
 - New workflow "MLB Weekly Report" (`scripts/mlb_report.py`), Mondays 10:41 AM Central, March to November. It replaces a Claude task that had been off since the World Series.
@@ -12,7 +20,7 @@
 - It's colors, lettering and sticker edges only: `html.retro` at the end of app.css swaps the color variables. Same layouts and numbers. The header and menus get their own set of variables (white on orange). The Arena and the LED ticker stay dark (`Retro.apply` runs in `render`). ESPN's regular logos are used in place of the dark-background ones (`lgDir`).
 - New styles should use the color variables. A hard-coded color needs an `html.retro` line too.
 - **What's New** (menu, route `#/new`): what each new feature does, from `data/whatsnew.json`, with a badge on Menu until it's opened (`mgc_newseen`). Add an entry there, with the next id, for every feature the owner can see.
-- Still to come: the sticker-album layouts from the mockups. BUILD 2026-12-31-rt1.
+- BUILD 2026-12-31-rt1.
 
 # MLB model on GitHub (Dec 31, 2026)
 
