@@ -257,7 +257,7 @@
    ]
   }
  ],
- "updated": "2026-12-31T22:09-06:00",
+ "updated": "2026-12-31T22:10-06:00",
  "start": "2026-12-23",
  "bar": "150+ graded and 95% confidence",
  "tests": [
@@ -379,6 +379,52 @@
     "HOU @ GB under 40.5 (18 mph)"
    ],
    "note": "Uses the forecast before kickoff, which can read higher or lower than the wind recorded at the stadium.",
+   "passed": false
+  },
+  {
+   "id": "nba_open_fall",
+   "name": "NBA openers, October to December: model 2–4 off",
+   "start": "2027-01-01",
+   "past": {
+    "w": 215,
+    "l": 160,
+    "pct": 57.3,
+    "z": 1.92,
+    "roi": 9.5
+   },
+   "past_note": "2018–22 and 2024–26 at opening lines, best of about 50 splits tried, so expect less",
+   "now": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "next": [],
+   "note": "Graded at the first line posted, not the one up now. Skips back-to-backs.",
+   "passed": false
+  },
+  {
+   "id": "nba_open_rest",
+   "name": "NBA openers, January on: model 2–4 off",
+   "start": "2027-01-01",
+   "past": {
+    "w": 409,
+    "l": 355,
+    "pct": 53.5,
+    "z": 0.64,
+    "roi": 2.2
+   },
+   "past_note": "2018–22 and 2024–26 at opening lines",
+   "now": {
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "z": null,
+    "roi": null
+   },
+   "next": [],
+   "note": "Graded at the first line posted, not the one up now. Skips back-to-backs.",
    "passed": false
   }
  ]
