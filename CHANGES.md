@@ -1,3 +1,11 @@
+# MLB weekly report on GitHub (Dec 31, 2026)
+
+- New workflow "MLB Weekly Report" (`scripts/mlb_report.py`), Mondays 10:41 AM Central, March to November. It replaces a Claude task that had been off since the World Series.
+- Reads the week's saved picks and grades, adds closing run lines and totals (ESPN) and who really started (MLB box scores), and writes `data/mlb/reports/<monday>.md`, `_report.csv` and `_ideas.csv`. A short summary is emailed (one GitHub issue, a comment a week).
+- Ideas need 40+ games and a clear gap. Splits are judged against the win % the model gave them, not raw records, because favorites should win more often.
+- Not carried over: the PDF, and the web search on why the biggest misses missed. Starter changes and extra innings are noted instead.
+- To test it: run the workflow by hand with a past Monday. It replays that week and saves nothing.
+
 # Retro look switch and What's New (Dec 31, 2026)
 
 - The owner picked "orange soda" from the sticker-album mockups and asked for an on/off switch like the ticker's. **Menu > Tools > Retro look**, off by default. One setting for the dashboard, War Room and Streak Board on each device (`mgc_retro`; `Retro` in each site's code, keep the three alike).

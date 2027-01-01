@@ -1,7 +1,7 @@
 """MLB daily model on GitHub Actions (built Dec 31, 2026; replaces the Claude scheduled task "Daily MLB Model Briefing",
 which had been off since the 2026 World Series).
 
-    python3 -I scripts/mlb_daily.py <repo dir> <history dir> [--shadow] [--date YYYY-MM-DD] [--force]
+    python3 -I scripts/mlb_daily.py <repo dir> <history dir> [--shadow] [--date YYYY-MM-DD [--save-to DIR]]
 
   1. model scripts from Drive ("MLB Daily Model/scripts"), size and md5 checked against Drive. Never stored in this repo.
   2. history: the four seasons before this one from Retrosheet (setup_history.sh; kept in the workflow's cache). A season
@@ -11,7 +11,8 @@ which had been off since the 2026 World Series).
   5. build_data.py and predict.py, exactly as the Claude task ran them, plus its runs-per-game formula total
   6. live: data/mlb/picks/<date>.csv, power/<date>.csv, clv/picks_<date>.csv; grades the last 5 days into results/ and
      clv/results_<date>.csv, keeps record.json, fills blank cells / adds rows in the Season Tracker
-     shadow: writes nothing. --date replays a past day with only what was known that morning, then scores it.
+     shadow: writes nothing. --date replays a past day with only what was known that morning, then scores it;
+             --save-to puts a replay's files in another folder (used to test the weekly report, scripts/mlb_report.py).
 Statistical model only - not betting advice.
 """
 import sys, os, re, csv, json, time, glob, hashlib, subprocess, tempfile, unicodedata, urllib.request, py_compile
@@ -27,7 +28,8 @@ TODAY = date.fromisoformat(arg('--date')) if arg('--date') else NOW.date()
 REPLAY = TODAY != NOW.date()
 SHADOW = '--shadow' in sys.argv or REPLAY
 Y1, YEAR = TODAY - timedelta(days=1), TODAY.year
-OUT = os.path.join(REPO, 'data', 'mlb')
+SAVE_TO = arg('--save-to') if REPLAY else None
+OUT = os.path.join(SAVE_TO or REPO, 'data', 'mlb')
 TMP = tempfile.mkdtemp(prefix='mlb_')
 API = 'https://statsapi.mlb.com/api/v1'
 SB = 'https://site.api.espn.com/apis/site/v2/sports/baseball/mlb'
@@ -201,7 +203,7 @@ def close_line(eid):
     if not pc:
         return None
     return dict(book=(pc.get('provider') or {}).get('name') or 'DraftKings', home_ml=num((pc.get('homeTeamOdds') or {}).get('moneyLine')),
-                away_ml=num((pc.get('awayTeamOdds') or {}).get('moneyLine')), total=num(pc.get('overUnder')))
+                away_ml=num((pc.get('awayTeamOdds') or {}).get('moneyLine')), total=num(pc.get('overUnder')), spread=num(pc.get('spread')))
 
 
 def rotation(J):
@@ -507,7 +509,9 @@ def main():
     if REPLAY:
         F, done = final_scores(TODAY); g = grade([{k: str(v) for k, v in p.items()} for p in P], F); log(f"[replay] {sum(r['Result'] == '✓' for r in g)}-{sum(r['Result'] == '✗' for r in g)}, all final: {done}")
         c = grade_clv([{k: str(v) for k, v in r.items()} for r in C], g); log(f"[replay] CLV rows {len(c)}, example {c[0] if c else None}"); a, u = tracker_upsert(g, c); log(f'[replay] Season Tracker would get {a} new rows, {u} cells; nothing written')
-    elif not SHADOW:
+        if SAVE_TO:
+            write_csv(os.path.join(OUT, 'results', f'{TODAY}.csv'), g, RES_COLS); write_csv(os.path.join(OUT, 'clv', f'results_{TODAY}.csv'), c, CLV_RES)
+    if SAVE_TO or not SHADOW:
         write_csv(os.path.join(OUT, 'picks', f'{TODAY}.csv'), P, PCOL); write_csv(os.path.join(OUT, 'clv', f'picks_{TODAY}.csv'), C, CLV_COLS)
         write_csv(os.path.join(OUT, 'power', f'{TODAY}.csv'), [dict(r, team=es(r['team'])) for r in W], list(W[0]))
         log(f'saved data/mlb/picks/{TODAY}.csv')

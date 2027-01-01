@@ -1,0 +1,73 @@
+name: MLB Weekly Report
+
+# Built Dec 31, 2026 to replace the Claude scheduled task "Weekly MLB Results Report" (off since the 2026 World Series).
+# Mondays, about an hour after the MLB Model grades Sunday's games. Writes data/mlb/reports/ and emails a short summary.
+on:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+    # clock: '41 15 * 3-11 1'   # Monday 10:41 AM CDT
+  workflow_dispatch:
+    inputs:
+      test_week:
+        description: 'Test only: a past Monday (YYYY-MM-DD). Replays that week of picks and prints the report. Saves and emails nothing.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: mlb
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Weekly report
+        if: ${{ !inputs.test_week }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/mlb_report.py .
+      - if: ${{ inputs.test_week }}
+        run: pip install --quiet google-auth requests pandas numpy 'scikit-learn<1.14'
+      - if: ${{ inputs.test_week }}
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/mlb_hist/data
+            ~/mlb_hist/dl/reg/data
+            ~/mlb_hist/dl/odds
+          key: mlb-hist-2026-v1
+      - name: Test on a past week
+        if: ${{ inputs.test_week }}
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          WEEK: ${{ inputs.test_week }}
+        run: |
+          [[ "$WEEK" =~ ^2026-[0-9]{2}-[0-9]{2}$ ]] || { echo "needs a 2026 date"; exit 1; }
+          for i in 0 1 2 3 4 5 6; do
+            python3 -I scripts/mlb_daily.py . "$HOME/mlb_hist" --shadow --date "$(date -d "$WEEK +$i days" +%F)" --save-to "$RUNNER_TEMP/t" | grep -E "picks,|\[replay\] [0-9]|PROBLEM|^- "
+          done
+          python3 -I scripts/mlb_report.py "$RUNNER_TEMP/t" --week "$WEEK"
+          head -3 "$RUNNER_TEMP/t/data/mlb/reports/${WEEK}_report.csv"
+      - name: Commit and push
+        if: ${{ !inputs.test_week }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -d data/mlb/reports ] || { echo "nothing to save"; exit 0; }
+          git add data/mlb/reports
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "MLB weekly report ($(TZ=America/Chicago date '+%Y-%m-%d') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1

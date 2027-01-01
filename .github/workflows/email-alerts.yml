@@ -14,6 +14,7 @@ on:
       - 'Live Lines & Alerts'
       - 'NBA Model'
       - 'MLB Model'
+      - 'MLB Weekly Report'
       - 'NFL Model'
       - 'NHL Model'
       - 'College Baseball Model'
