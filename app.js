@@ -2430,7 +2430,7 @@ function ratingTrendHTML(g){
 function stalePicks(g,p){
   if(!p||g.state!=='pre'||!S.inj||!S.pickSeen) return [];
   const lg=S.league, I=S.inj[lg]; if(!I||!I.players) return [];
-  const seen=S.pickSeen[`${lg}|${p.id||''}|${p.away}|${p.home}|${p.date}`]; if(!seen) return [];
+  const lk=lg==='nba'&&S.nbaLate&&S.nbaLate.games&&S.nbaLate.games[p.id], lt=lk&&lk.locked?Date.parse(String(S.nbaLate.updated).replace(' ','T'))/1000:0, seen=Math.max(S.pickSeen[`${lg}|${p.id||''}|${p.away}|${p.home}|${p.date}`]||0,lt||0); if(!seen) return [];   // Jan 1 2027: the 5:47 PM lock already knows that news
   const out=[];
   for(const v of Object.values(I.players)){
     if(v.team!==g.home.abbr&&v.team!==g.away.abbr) continue;
