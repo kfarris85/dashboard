@@ -1,30 +1,7 @@
 {
- "updated": "2027-01-01T10:33:12-06:00",
+ "updated": "2027-01-01T16:33:15-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874320": {
-   "name": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
-   "date": "2027-01-01T17:00Z",
-   "away": {
-    "id": "2294",
-    "abbr": "IOWA",
-    "name": "Iowa Hawkeyes"
-   },
-   "home": {
-    "id": "87",
-    "abbr": "ND",
-    "name": "Notre Dame Fighting Irish"
-   },
-   "items": [
-    {
-     "team": "ND",
-     "kind": "portal",
-     "h": "Sources: Kentucky's Kenny Minchey expected to enter portal, miss Music City Bowl",
-     "d": "2026-12-30",
-     "link": "https://www.espn.com/college-football/story/_/id/50914241/sources-kentucky-kenny-minchey-likely-miss-bowl-transfer"
-    }
-   ]
-  },
   "401874342": {
    "name": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
    "date": "2027-01-01T21:00Z",
@@ -40,9 +17,24 @@
    },
    "items": []
   },
+  "401874432": {
+   "name": "Ethos Citrus Bowl",
+   "date": "2027-01-02T17:00Z",
+   "away": {
+    "id": "201",
+    "abbr": "OU",
+    "name": "Oklahoma Sooners"
+   },
+   "home": {
+    "id": "275",
+    "abbr": "WIS",
+    "name": "Wisconsin Badgers"
+   },
+   "items": []
+  },
   "401874321": {
    "name": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
-   "date": "2027-01-02T01:00Z",
+   "date": "2027-01-02T21:00Z",
    "away": {
     "id": "251",
     "abbr": "TEX",
@@ -84,24 +76,9 @@
     }
    ]
   },
-  "401874432": {
-   "name": "Ethos Citrus Bowl",
-   "date": "2027-01-02T17:00Z",
-   "away": {
-    "id": "201",
-    "abbr": "OU",
-    "name": "Oklahoma Sooners"
-   },
-   "home": {
-    "id": "275",
-    "abbr": "WIS",
-    "name": "Wisconsin Badgers"
-   },
-   "items": []
-  },
   "401874433": {
    "name": "SERVPRO First Responder Bowl",
-   "date": "2027-01-02T20:30Z",
+   "date": "2027-01-02T21:00Z",
    "away": {
     "id": "235",
     "abbr": "MEM",
@@ -193,9 +170,9 @@
    "name": "College Football Playoff Semifinal at the Allstate Sugar Bowl",
    "date": "2027-01-16T00:30Z",
    "away": {
-    "id": "-2",
-    "abbr": "TBD",
-    "name": "TBD"
+    "id": "87",
+    "abbr": "ND",
+    "name": "Notre Dame Fighting Irish"
    },
    "home": {
     "id": "254",
@@ -209,6 +186,13 @@
      "h": "Utah's Morgan Scalley named AP college football coach of the year",
      "d": "2026-12-15",
      "link": "https://www.espn.com/college-football/story/_/id/50790473/utah-coach-morgan-scalley-wins-ap-college-football-honor"
+    },
+    {
+     "team": "ND",
+     "kind": "portal",
+     "h": "Sources: Kentucky's Kenny Minchey expected to enter portal, miss Music City Bowl",
+     "d": "2026-12-30",
+     "link": "https://www.espn.com/college-football/story/_/id/50914241/sources-kentucky-kenny-minchey-likely-miss-bowl-transfer"
     }
    ]
   },
