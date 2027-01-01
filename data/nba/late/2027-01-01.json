@@ -1,9 +1,9 @@
 {
  "date": "2027-01-01",
- "updated": "2027-01-01 17:04",
+ "updated": "2027-01-01 17:35",
  "by": "news",
  "notes": [
-  "official report 06:00PM ET"
+  "official report 06:30PM ET"
  ],
  "games": {
   "401910236": {
@@ -46,7 +46,7 @@
     109
    ],
    "spread_pick": "MIL +11.5",
-   "why": "PHI lineup +3.1 pts; PHI team form +1.5; PHI rated higher by past lines +6.3; home court +2.0; MIL on back-to-back; VJ Edgecombe (PHI) 50% to play; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Ryan Rollins (MIL) out",
+   "why": "PHI lineup +3.0 pts; PHI team form +1.5; PHI rated higher by past lines +6.4; home court +2.0; MIL on back-to-back; VJ Edgecombe (PHI) out; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Ryan Rollins (MIL) out",
    "was": {
     "winner": "PHI",
     "win": 81.0
