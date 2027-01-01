@@ -45,7 +45,7 @@ IGNORE = ("favicon", "net::ERR_ABORTED", "Failed to load resource: net::ERR_FAIL
 # Files the site asks for before their job has written them: tomorrow's night-before college hoops file (5:41 PM CT)
 # and tonight's NBA late re-price (5:47 PM CT). A 404 for these is normal, not a bug.
 import re as _re
-OPTIONAL = _re.compile(r"data/(cbb/early|nba/late)/\d{4}-\d{2}-\d{2}\.json")
+OPTIONAL = _re.compile(r"data/(cbb/early|nba/late)/\d{4}-\d{2}-\d{2}\.json|data/mlog/\d{8}\.json")   # mlog: today's prop log starts with the morning run
 
 
 def wire(pg):
