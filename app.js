@@ -4918,12 +4918,31 @@ function fpNext(x){   // the black box: your team's next game today, or the next
   const line=!NOODDS&&p&&p.line?`Line: ${p.line}${p.total?`, total ${p.total}`:''}.`:'', mine=fpMine(x);
   return `<button class="fp-n" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span>${two?'Your teams meet':nxFav(lg,g)?'Your team, next up':'Next up'}, ${esc(nxDay(g.date)+nxTime(g.date))}${g.tv?`, ${esc(g.tv)}`:''}</span><span class="fp-h2" role="heading" aria-level="3">${esc(fpHead(x))}</span><span>${st.map(esc).join(' ')||esc(line)}${mine?` ${mine}`:''}</span></button>`;
 }
+/* Dec 31 2026 (the owner, mockup C with A): the three best records by winners picked, under the date on Home. Tap for every sport's standing. Only sports
+   with 100+ graded picks this season and one in the last 60 days count, so a 4-1 start can't lead. "vs Vegas" = points better than taking the favorite, same games. */
+const MR_MIN=100, MR_NM={nfl:'NFL',cfb:'College football',nba:'NBA',cbb:'College hoops',nhl:'NHL',mlb:'MLB',cbase:'College baseball',epl:'Premier League',mls:'MLS',ufc:'UFC'};
+function mrData(){
+  const H=S.histJson; if(!H) return []; if(S.mrFor===H) return S.mrRows; const by={}, now=Date.now();
+  for(const r of H.rows){ if(!/^[✓✗]$/.test(r.result||'')) continue; const k=String(r.lg).toLowerCase(), lg=({ncaa:'cfb',ncaab:'cbb'})[k]||k; (by[lg]=by[lg]||[]).push(r); }
+  S.mrFor=H; return S.mrRows=Object.entries(by).map(([lg,a])=>{
+    const sn=a.reduce((m,r)=>String(r.season)>m?String(r.season):m,''), x=a.filter(r=>String(r.season)===sn).sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:0), ok=r=>r.result==='✓', w=x.filter(ok).length, t=x.slice(-10), tw=t.filter(ok).length;
+    const v=x.filter(r=>r.vegas!=null&&r.vegas!==''&&+r.vegas!==50), d=v.length>=50?100*(v.filter(ok).length-v.filter(r=>ok(r)===(+r.vegas>50)).length)/v.length:null;
+    return {lg,w,l:x.length-w,n:x.length,p:100*w/x.length,t:`${tw}–${t.length-tw}`,d,last:x[x.length-1].date};
+  }).filter(r=>r.n>=MR_MIN&&now-new Date(r.last+'T12:00:00')<60*864e5).sort((p,q)=>q.p-p.p);
+}
+function mrHTML(){
+  if(NOODDS) return ''; const R=mrData(); if(!R.length) return ''; const T=R.slice(0,3), pc=r=>r.p.toFixed(1)+'%', rec=r=>`${r.w.toLocaleString('en-US')}–${r.l.toLocaleString('en-US')}`, nm=r=>esc(MR_NM[r.lg]||HLG[r.lg]||r.lg.toUpperCase()), vs=r=>{ const d=Math.round(r.d*10)/10; return d>0?'+'+d.toFixed(1):d<0?'−'+(-d).toFixed(1):'even'; };
+  return `<button type="button" class="mr-s" style="--n:${T.length}" data-mr="1" aria-expanded="${!!S.mrOpen}" aria-controls="mrp" aria-label="Best model records: ${T.map(r=>`${nm(r)} ${pc(r)}`).join(', ')}">${T.map((r,i)=>`<span><em>${i+1}. ${esc(HLG[r.lg]||r.lg.toUpperCase())}</em><b>${pc(r)}</b><i>${rec(r)}</i></span>`).join('')}</button>
+  <div class="mr-p" id="mrp"${S.mrOpen?'':' hidden'}><div class="mr-h"><h2>Best model records</h2><span>Winners picked</span></div><ol>${R.map((r,i)=>`<li><em>${i+1}</em><span><b>${nm(r)}</b><small>Last 10: ${r.t}${r.d==null?'':` · vs Vegas ${vs(r)}`}</small></span><span class="r"><b>${pc(r)}</b><small>${rec(r)}</small></span></li>`).join('')}</ol>
+  <p>This season, sports with ${MR_MIN}+ graded picks. “vs Vegas” is points better or worse than just taking the favorite in the same games.</p><button type="button" class="nx-btn" data-l="hist">Full track record →</button></div>`;
+}
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-mr]')) return; S.mrOpen=!S.mrOpen; renderHome(); const b=document.querySelector('.mr-s'); if(b) b.focus({preventScroll:true}); });
 function fpHTML(B){
   const AR=window.__GC_AR; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
   S.hh.shown=[...B.sec,...B.live.slice(0,9)].map(hhKey); const d=new Date();
   const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span></button>`).join('')}</div>`;
   const rows=(t,a)=>a.length?`<section class="fp-b" aria-label="${t}"><h2>${t}</h2>${t==='Up next'&&Retro.on()?'<p class="sg-nt">Scores shown are the model’s projections.</p>':''}<div class="fp-g">${a.map(x=>fpRow(x,B.sport)).join('')}</div></section>`:'';
-  return `<section class="fp-top" aria-label="Front page"><div class="fp-np">The Game Center</div><div class="fp-mh"><span>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</span><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${chips}</section>
+  return `<section class="fp-top" aria-label="Front page"><div class="fp-np">The Game Center</div><div class="fp-mh"><span>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</span><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${mrHTML()}${chips}</section>
   <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3" style="--n:${Math.min(3,B.sec.length+(B.next?1:0))}">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
   ${rows('Also playing',B.live)}${rows('Up next',B.pre)}${rows('Finals',B.post)}${B.sport?`<button class="nx-btn fp-full" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button>`:''}`;
 }
@@ -5214,7 +5233,7 @@ function nxHomeTop(){
   hmLoad();
   const xs=nxScope();
   hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.lead?hhKey(B.lead.x):'';
-  let h=B?fpHTML(B):`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
+  let h=B?fpHTML(B):mrHTML()+`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
   let cols=hmTeams()+hmNight()+`<div class="bp"><div>${bpBox()}${bpDesk()}</div><div>${bpStand()}${bpWire()}</div></div>`;
   h+=znCard();
   h+=`<div class="nx-cols">${cols}</div>`;

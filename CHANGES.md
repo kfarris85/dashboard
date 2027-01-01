@@ -1,3 +1,8 @@
+# Best model records on Home (Dec 31, 2026)
+
+- The owner picked mockup C with A behind the tap: a strip under the date with the three best records by winners picked, and the full standings when it's tapped (`mrData`, `mrHTML` in app.js, `.mr-*` in app.css).
+- Only sports with 100+ graded picks this season and one in the last 60 days. It reads `data/history.json`, so it updates as games are graded. "vs Vegas" compares with taking the favorite in the same games. UFC (14-12) and soccer aren't in that file and don't have enough picks yet. Hidden when odds and picks are off.
+
 # Retro look is now black-border trading cards (Dec 31, 2026)
 
 - The owner switched from the orange soda sticker album (A3-4) to mockup **A1, Black border**. Same switch (`mgc_retro`), same pages; the old colors are gone (they're in git before this commit).

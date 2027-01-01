@@ -229,6 +229,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(6000)
     back = pg.evaluate("()=>{ const n=s=>document.querySelectorAll(s).length, d=document.querySelector('.bp-d'); return {box:n('.bp-b'),lines:n('.bp-b>span'),wire:n('.bp-w li'),desk:d?d.innerText.replace(/\\s+/g,' ').slice(0,420):'',bad:/NaN|undefined|\\[object/.test((document.querySelector('.bp')||{}).innerText||'')}; }")
     check(not errs and not back["bad"] and "This season" in back["desk"], f"Home back page: {back}" + (f": {errs[0]}" if errs else ""))
+    # Dec 31 2026: the three best model records under the date, and the standings behind the tap
+    mr = pg.evaluate("()=>{ const q=s=>document.querySelector(s), b=q('.mr-s'); if(!b) return {n:0}; b.click(); const p=q('.mr-p'), o={n:document.querySelectorAll('.mr-s>span').length,rows:document.querySelectorAll('.mr-p li').length,open:!p.hidden,txt:q('.mr-s').innerText.replace(/\\s+/g,' '),bad:/NaN|undefined|\\[object/.test(p.innerText)}; q('.mr-s').click(); o.closed=q('.mr-p').hidden; return o; }")
+    check(not errs and mr["n"] and mr["rows"] >= mr["n"] and mr["open"] and mr["closed"] and not mr["bad"], f"Home best records: {mr}")
     # Dec 29 2026: the closed cards show the pick and an over/under side, with nothing cut off
     for lg in ("nfl", "cfb", "nba", "nhl", "cbb"):
         errs.clear()

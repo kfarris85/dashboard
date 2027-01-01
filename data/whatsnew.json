@@ -1,4 +1,5 @@
 {"items":[
+{"id": 20, "d": "2026-12-31", "on": "Game Center", "t": "Best model records on Home", "x": "The three sports the model picks best, right under the date. Tap the strip for every sport’s record, its last 10 and how it compares with taking the favorite.", "go": "#/home"},
 {"id": 19, "d": "2026-12-31", "on": "Game Center, War Room, Streak Board", "t": "New Retro colors", "x": "The Retro look changed from the orange sticker album to black-border trading cards."},
 {"id": 18, "d": "2026-12-31", "on": "Game Center", "t": "Retro Arena", "x": "The Retro look covers every page, the Arena and the scores ticker included. The scoreboard and field sit in a cream-edged card.", "go": "#/arena"},
 {"id": 17, "d": "2026-12-31", "on": "Game Center", "t": "Spread pick on game cards", "x": "Cards now show the model’s spread pick, the same one the Arena shows, with the Vegas line under it. During a game it says how much the pick is covering or short by.", "go": "#/nfl"},
