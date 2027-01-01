@@ -1,3 +1,13 @@
+# Traded players, NHL records and retries (Jan 1, 2027)
+
+Fourth audit: all three repos, the CSVs and the Season Tracker's Summary tab.
+
+- **Traded players** stayed on their old team until they played for the new one, because the team came from the last box score. Anthony Davis had 8 Washington props on the Streak Board for Jan 1 after his trade to Golden State. The Streak Board (`moved` in `buildBoard()`), War Room (`traded()` in `build.py`) and the fantasy file (`traded()` in `fantasy_build.py`) now use the injury list's team when it is that name's only entry and newer than his last game. Football needs the same position too. The rule is the same in all three: change one, change all. A traded player who isn't on the injury list still waits for his first game.
+- **War Room NHL:** results were read from Oct 1, but the season opened Sep 29. Eight games were missing, so 15 teams had short records. It now fills any day where the box scores have a game the results file doesn't.
+- **War Room** downloads retry up to 4 times (GitHub's 429/503 errors failed the Dec 27-29 builds). Picks attach by game id first. Ties sort the same way on every build.
+- **NBA power ranks** could come from the morning `_early` file instead of the day's full one (New York showed 3.3 instead of 0.1). `nba_ranks()` now prefers the full file. Dec 31 rebuilt.
+- **Results:** SOU-ORE, Dec 16, closing-line file corrected to 84-100. Its grade didn't change.
+
 # Failure emails and publish-after-model now work (Jan 1, 2027)
 
 Third audit. GitHub never starts a `workflow_run` job for a run started with the job token, and the Clock starts nearly every job. So "Email alerts" missed every automatic failure (about 15 since Dec 24 went out with no email), and new picks waited for the next :07/:37 publish. The 5:47 PM NBA lock reached the site after 6:00 tip-offs. Each Clock now checks finished runs once a minute (`notify.sweep`): it emails failures, closes the issue when the job works again, and on the dashboard starts a publish when one of the models `publish.yml` follows is done. Same change in Streak Board and War Room.

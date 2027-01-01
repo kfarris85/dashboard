@@ -716,8 +716,8 @@ def nba_ranks():
     if not (NOW.month >= 10 or NOW.month <= 6):
         return log('nba_ranks: offseason')
     pdir = os.path.join(DATA, 'nba', 'power')
-    local = sorted(x for x in os.listdir(pdir) if x.endswith('.csv')) if os.path.isdir(pdir) else []
-    if local:   # GitHub NBA Model (Dec 5, 2026 on); "<date>.csv" sorts after "<date>_early.csv"
+    local = sorted((x for x in os.listdir(pdir) if x.endswith('.csv')), key=lambda x: (x[:10], '_early' not in x)) if os.path.isdir(pdir) else []
+    if local:   # GitHub NBA Model (Dec 5, 2026 on). Jan 1 2027: the day's full file beats "<date>_early.csv" (a plain sort put the early one last)
         lf = local[-1]; asof = date.fromisoformat(lf[:10])
         f = {'name': f'data/nba/power/{lf}', '_local': os.path.join(pdir, lf)}
     else:
@@ -727,7 +727,7 @@ def nba_ranks():
             return log('nba_ranks: no power file yet')
         asof = title_date(f['name'], TODAY.year)
     old = read_json('nba_ranks.json')
-    if old and old.get('asof', '') >= asof.isoformat() and not FORCE:
+    if old and old.get('asof', '') > asof.isoformat() and not FORCE:     # same day: rebuild, the full file can follow the early one; emit() skips it when nothing changed
         return log('nba_ranks: power file not newer, skip')
     rows = list(csv.DictReader(open(f['_local']) if '_local' in f else io.StringIO(download(f).decode('utf-8-sig'))))
     fl = lambda v, d=1: None if v in ('', None, 'nan') else round(float(v), d)
