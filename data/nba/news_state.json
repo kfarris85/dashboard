@@ -197,7 +197,7 @@
   "MIA|Pelle Larsson": "14",
   "NO|Saddiq Bey": "3"
  },
- "last_trigger": 1798844654,
+ "last_trigger": 1798846467,
  "triggers": [
   {
    "at": "17:04",
@@ -205,9 +205,12 @@
     "TOR Immanuel Quickley (32 mpg): Day-To-Day -> off the list",
     "TOR Jakob Poeltl (28 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "17:34",
+   "why": [
+    "MIL Ryan Rollins (28 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "MIL Ryan Rollins (28 mpg): Day-To-Day -> Out"
  ]
 }
