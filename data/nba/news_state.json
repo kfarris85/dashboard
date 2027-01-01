@@ -1,6 +1,20 @@
 {
  "date": "2027-01-01",
  "seen": {
+  "SA|Julian Champagnie": "Out",
+  "SA|Keldon Johnson": "Out",
+  "SA|Stephon Castle": "Out",
+  "SA|Jayden Quaintance": "Out",
+  "SA|Maliq Brown": "Day-To-Day",
+  "SA|De'Aaron Fox": "Out",
+  "WSH|Will Riley": "Out",
+  "WSH|Draymond Green": "Out",
+  "WSH|Tristan Vukcevic": "Out",
+  "WSH|Kristaps Porzingis": "Out",
+  "WSH|Kyshawn George": "Out",
+  "WSH|Moses Moody": "Out",
+  "WSH|Justin Champagnie": "Out",
+  "WSH|Jamir Watkins": "Out",
   "BOS|Devin Carter": "Out",
   "BOS|Mitchell Robinson": "Out",
   "BOS|Jayson Tatum": "Out",
@@ -36,12 +50,6 @@
   "PHI|Kentavious Caldwell-Pope": "Day-To-Day",
   "PHI|VJ Edgecombe": "Day-To-Day",
   "PHI|Ariel Hukporti": "Out",
-  "SA|Julian Champagnie": "Out",
-  "SA|Keldon Johnson": "Out",
-  "SA|Stephon Castle": "Out",
-  "SA|Jayden Quaintance": "Out",
-  "SA|Maliq Brown": "Day-To-Day",
-  "SA|De'Aaron Fox": "Out",
   "TOR|Jakob Poeltl": "Day-To-Day",
   "TOR|Immanuel Quickley": "Day-To-Day",
   "TOR|Scottie Barnes": "Out",
@@ -53,15 +61,7 @@
   "UTAH|Jusuf Nurkic": "Out",
   "UTAH|Chucky Hepburn": "Day-To-Day",
   "UTAH|Harrison Ingram": "Day-To-Day",
-  "UTAH|Darryn Peterson": "Out",
-  "WSH|Will Riley": "Out",
-  "WSH|Draymond Green": "Out",
-  "WSH|Tristan Vukcevic": "Out",
-  "WSH|Kristaps Porzingis": "Out",
-  "WSH|Kyshawn George": "Out",
-  "WSH|Moses Moody": "Out",
-  "WSH|Justin Champagnie": "Out",
-  "WSH|Jamir Watkins": "Out"
+  "UTAH|Darryn Peterson": "Out"
  },
  "tid": {
   "ATL|Jock Landale": "1",
@@ -193,7 +193,8 @@
   "WSH|Kyshawn George": "27",
   "WSH|Moses Moody": "27",
   "WSH|Justin Champagnie": "27",
-  "WSH|Jamir Watkins": "27"
+  "WSH|Jamir Watkins": "27",
+  "CLE|Jarrett Allen": "5"
  },
  "last_trigger": 0,
  "triggers": []
