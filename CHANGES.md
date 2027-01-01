@@ -6,7 +6,7 @@
 - **War Room:** the matchup header is two cards with each logo on a sunburst; Who's stronger has big ranks in team colors around the bar. CSS only.
 - **Streak Board:** each player is a card with the streak as the big number, and a poster on top for the longest streak in the filtered list (games that haven't started only; `.rb`, hidden unless Retro is on).
 - The page is dark again, so the light-page special cases were removed: `arDeep`, the darker chart lines and the regular logos (`lgDir` is always 500-dark).
-- BUILD 2026-12-31-rt4.
+- BUILD 2026-12-31-rt5 (rt4, plus a fix: on a card with no pick yet, the + button sat on the start time).
 
 # NBA opening-line paper test (Dec 31, 2026)
 
