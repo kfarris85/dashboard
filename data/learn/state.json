@@ -14,18 +14,18 @@
    "use": "new",
    "since": "2026-12-23",
    "auto": true,
-   "n": 59,
-   "t": 1.97,
-   "gain": 0.3814,
+   "n": 68,
+   "t": 1.42,
+   "gain": 0.2559,
    "need": 150
   },
   "nhl": {
    "use": "new",
    "since": "2026-12-23",
    "auto": true,
-   "n": 41,
-   "t": 0.54,
-   "gain": 0.006,
+   "n": 49,
+   "t": 0.77,
+   "gain": 0.0074,
    "need": 150
   },
   "cfb": {
@@ -83,11 +83,11 @@
    "text": "NFL: the upgraded model makes the picks now. It was better in 13 of 14 past seasons, with a miss of 10.01 points a game against 10.12 since 2020."
   }
  ],
- "updated": "2027-01-01T09:11-06:00",
+ "updated": "2027-01-01T16:10-06:00",
  "bar": "150+ games and a clear lead (60+ when past seasons already back it)",
  "follow": {
-  "n": 13,
-  "favorite": 6,
+  "n": 17,
+  "favorite": 10,
   "model": 7
  }
 }
