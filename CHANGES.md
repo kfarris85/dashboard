@@ -1,3 +1,13 @@
+# Live scores timed to ESPN's own refresh; Arena and ticker share one set of scores (Jan 1, 2027)
+
+The owner asked for a better way to keep live games accurate.
+
+- **Timing:** every ESPN feed is rebuilt every 10 seconds, and each answer says how many are left (`max-age`). `nextDue()` asks again just after that, so an update shows about a second after ESPN has it. Used by the ticker, Home, the sport pages (`schedule()`) and the Arena. Multiview still polls every 20 seconds.
+- **One set of scores:** the Arena's own loop is gone. It uses Home's `homeLg()`, so each sport lands on its own, and a saved or late answer never replaces a newer one. The plays for the game on screen have their own clock (`arSum()`).
+- **Newest copy wins:** the Arena's score and clock now also come from the game summary when that is ahead (`S.hd`, `liveFix()`). If the plays are ahead, the ball spot, down and last play come from them (`arSit()`).
+- **Bugs fixed:** soccer's clock counts up, so an old copy used to beat a newer score; a score taken off after review could come back from an old copy; one bad answer froze the Arena's plays until the page was reopened; a saved copy was stamped "just now"; plays could miss the end of a game for 10 minutes.
+- **Arena header** shows the score's true age ("Updated 4 sec ago"), and says so if the plays fall behind.
+
 # Team changes come from ESPN's rosters; three new nightly checks; ESPN outages contained (Jan 1, 2027)
 
 The owner asked for these after the fourth audit.

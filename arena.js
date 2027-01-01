@@ -6,7 +6,7 @@
    ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
 function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
   if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
-const {cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock}=window.__GC;
+const {cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock,homeLg,homeDue,sumLoad}=window.__GC;
 /* Dec 13 2026: Arena (the owner approved the mockup). Pick a game and watch it on its own surface, refreshed every 12 s
    while live. Football: ball spot, line to gain, red zone, the drive drawn play by play. Basketball: shot chart on a
    full court (each team on the half it shoots at). Hockey: rink with shots and goals. Soccer: pitch with shots,
@@ -81,22 +81,37 @@ function arSel(){
   if(lg&&id){ const g=((S.home.ev||{})[lg]||[]).find(e=>e.id===id); if(g) return {lg,g}; }
   return arShown()[0]||arGames()[0]||arGames('all')[0]||null;
 }
+/* Jan 1 2027: the Arena no longer has its own loop. Scores are the ones the ticker and Home keep (homeLg: each sport lands on its own, and an
+   older copy never replaces a newer one). The game on screen gets its plays on a clock of its own, set by ESPN's countdown. The
+   heartbeat below starts both, so an error or a sleeping phone can't stop them. */
 async function loadArena(force){
-  if(S.ar.flight&&!force) return; S.ar.flight=true; clearTimeout(S.ar.timer);
-  const sel0=arSel(), selLg=sel0?sel0.lg:(S.ar.f!=='all'?S.ar.f:null), now=Date.now();
-  await Promise.all(AR_LG.filter(inSeason).filter(lg=>force&&!S.ar.bAt[lg]||lg===selLg||now-(S.ar.bAt[lg]||0)>(((S.home.ev||{})[lg]||[]).some(g=>g.state==='in'&&cbKeep(lg,g))?11000:60000)).map(lg=>{ const L=LEAGUES[lg], d0=new Date(), y=new Date(d0); y.setDate(y.getDate()-1);
-    const days=L.nav!=='day'?[null]:d0.getHours()<6?[ymd(y),ymd(d0)]:[ymd(d0)];   // Dec 22 2026: until 6 AM also ask for yesterday (ESPN refuses a date range), so a game still going past midnight stays in the Arena
-    return Promise.all(days.map(dt=>{ const q=new URLSearchParams(L.params||{}); if(dt) q.set('dates',dt); return getJSON(API+L.path+'/scoreboard?'+q,15000).then(d=>d.events||[],()=>null); })).then(rs=>{ if(!rs[rs.length-1]) return; const seen=new Set(), ev=[];
-      for(const e of rs.flatMap(r=>r||[])) if(!seen.has(e.id)){ seen.add(e.id); ev.push(e); }
-      S.home.ev[lg]=d1Only(lg,ev.map(norm)); S.ar.bAt[lg]=Date.now(); if(S.home.at) S.home.at[lg]=S.home.tr[lg]=Date.now(); }); }));
-  arRZ(); const x=arSel(); if(S.league==='arena') renderArena();
-  if(x&&x.g.state!=='pre'){ const k=arKey(x), c=S.ar.sum[k];
-    if(!c||x.g.state==='in'||Date.now()-c.t>10*60e3){ try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+x.g.id,15000); S.ar.sum[k]=arParse(d,x.lg); S.ar.err=false; }catch(e){ S.ar.err=true; } } }
-  S.ar.flight=false; S.ar.t=Date.now();
-  if(S.league==='arena'){ renderArena(); const y=arSel(), anyLive=AR_LG.some(l=>((S.home.ev||{})[l]||[]).some(g=>g.state==='in'));
-    S.ar.timer=setTimeout(()=>{ if(S.league==='arena'&&!document.hidden) loadArena(); }, y&&y.g.state==='in'||anyLive?12000:60000); }
+  const now=Date.now(), x=arSel(), on=x?x.lg:(S.ar.f!=='all'?S.ar.f:null), early=new Date().getHours()<6; S.ar.t0=S.ar.t0||now; arSum(force);
+  await Promise.all(AR_LG.filter(inSeason).filter(lg=>!S.home.ev[lg]||(force&&lg===on)||homeDue(lg,now)||(early&&LEAGUES[lg].nav==='day'&&!S.home.yd[lg])).map(homeLg));
+  S.ar.t=Date.now(); if(!S.home.t) S.home.t=S.ar.t; arLand();
 }
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.league==='arena'&&Date.now()-S.ar.t>12000) loadArena(true); });
+function arLand(){ if(S.league!=='arena') return; arRZ(); renderArena(); arSum(); }
+async function arSum(force){
+  const x=arSel(); if(!x||x.g.state==='pre') return; const k=arKey(x), c=S.ar.sum[k], now=Date.now(); if(S.ar.req&&S.ar.req.k===k) return;
+  if(S.ar.bad&&S.ar.bad.k===k&&now<S.ar.bad.t) return;
+  if(c&&!(force&&now-c.t>3000)&&now<(x.g.state==='in'?c.nx:c.fin?c.t+6e5:c.t+15000)) return;   // just ended: again until the plays say final too
+  const o={k,t:now}; S.ar.req=o;
+  try{ await sumLoad(x.lg,x.g.id,x.g.state); S.ar.err=false; S.ar.bad=null; }catch(e){ S.ar.err=true; S.ar.bad={k,t:Date.now()+4000}; }
+  if(S.ar.req===o) S.ar.req=null; if(S.league==='arena') renderArena();
+}
+setInterval(()=>{ if(S.league==='arena'&&!document.hidden) arSum(); },250);
+function arAge(){   // the header: how old the score on screen really is
+  const x=arSel(), now=Date.now(), at=x&&S.home.at[x.lg]; if(!at) return S.ar.t?'Arena':'Loading games…';
+  const t=a=>a<2?'just now':a<60?a+' sec ago':Math.floor(a/60)+' min ago', a=Math.max(0,Math.round((now-at)/1000)); if(x.g.state!=='in') return 'Updated '+(a<60?'just now':t(a));
+  const c=S.ar.sum[arKey(x)], p=c?Math.round((now-c.t)/1000):0; return 'Updated '+t(a)+(p>45&&p>a+20?' · plays '+t(p):'');
+}
+/* The scoreboard usually has a play 4 to 10 s before the plays feed, but not always. late = the plays already have a real one after the
+   scoreboard's last play (or the scoreboard is an old copy): then the spot, the down and the last play come from the plays. */
+function arSit(x,sm){
+  const g=x.g, si=g.state==='in'?(g.situation||{}):{}; if(!sm||AR_KIND[x.lg]!=='fb') return si;
+  if((S.home.at[x.lg]||0)<sm.t-20000) return {};
+  const id=String((si.lastPlay&&si.lastPlay.id)||''), P=arAllDr(sm).flatMap(d=>d.plays), i=id?P.findIndex(p=>p.id===id):-1;
+  return i>=0&&P.slice(i+1).some(p=>p.e&&!arNoBar(p.ty)&&!/timeout|end of|end period|two-minute|official|coin toss/i.test(p.ty||''))?{}:si;
+}
 const arWPs=d=>(d.winprobability||[]).map(w=>{ let h=+w.homeWinPercentage; if(h<=1) h*=100; return {id:String(w.playId),h}; }).filter(w=>!isNaN(w.h)).map((w,i,L)=>{ const a=L[i-1], b=L[i+1];   // Dec 27 2026: ESPN's one-play glitches (96, 68, 96) are not swings
   return a&&b&&Math.abs(w.h-a.h)>12&&Math.abs(w.h-b.h)>12&&Math.abs(a.h-b.h)<6?{id:w.id,h:(a.h+b.h)/2}:w; });
 function arParse(d,lg){
@@ -286,7 +301,7 @@ function arBSHTML(x,sm){
 /* ---------- shared pieces ---------- */
 function arStatus(x,sm){
   const g=x.g, k=AR_KIND[x.lg]; if(g.state==='pre') return '';
-  const si=g.state==='in'?(g.situation||{}):{};
+  const si=arSit(x,sm);
   if(k==='fb'){ if(si.downDistanceText) return `${esc(si.downDistanceText)}${si.isRedZone?' <span class="ar-rzb">Red zone</span>':''}`;
     if(g.state==='post') return 'Final'; const dv=sm&&sm.k==='fb'&&(sm.cur||sm.drives[sm.drives.length-1]); const lp=dv&&dv.plays[dv.plays.length-1];
     return lp&&lp.e&&lp.e.sdd?esc(lp.e.sdd+(lp.e.pt?' at '+lp.e.pt:'')):''; }
@@ -376,7 +391,7 @@ function arBdStrip(x,sm,msg){
   return esc(g.tv||'');
 }
 function arBoard(x,sm,msg){
-  const g=x.g, A=g.away, H=g.home, k=AR_KIND[x.lg], si=g.state==='in'?(g.situation||{}):{}, fin=g.state==='post', T=arTos(x,sm), tc=arPair(g);
+  const g=x.g, A=g.away, H=g.home, k=AR_KIND[x.lg], si=arSit(x,sm), fin=g.state==='post', T=arTos(x,sm), tc=arPair(g);
   const lose=t=>fin&&g.away.score!==g.home.score&&(+t.score<+(t===A?H:A).score);
   const to=n=>T&&n!=null?`<span class="ar-tos" aria-label="${n} timeout${n===1?'':'s'} left">${[0,1,2].slice(0,T.of).map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`:'';
   const side=(t,c,n)=>`<div class="bd-s ${c}">${t.logo?`<i class="bd-wm" style="background-image:url(&quot;${esc(t.logo)}&quot;)"></i>`:''}<div class="bd-t">${arLogo(t,'bd-lg')}<span><b><span class="l">${esc(t.short||t.name||t.abbr||'')}</span><span class="m">${esc(t.abbr||t.short||'')}</span></b><em>${esc(t.record||'')}${t.rank&&t.rank<=25?` · #${t.rank}`:''}</em></span></div><div class="bd-n${lose(t)?' lo':''}"><b>${g.state==='pre'?'':esc(t.score)}</b><span>${k==='fb'&&g.state==='in'&&si.possession&&String(si.possession)===String(t.id)?'<i class="ar-pos" title="Has the ball"></i>':''}${to(n)}</span></div></div>`;
@@ -623,7 +638,7 @@ function arDrSpan(g,d){   // where a drive started and ended, 0 = the away team'
   return {d,dir,s,e,c,T:d.tid===aid?g.away:g.home};
 }
 function arFieldCard(x,sm){
-  const g=x.g, A=g.away, H=g.home, aid=String(A.id), si=g.state==='in'?(g.situation||{}):{};
+  const g=x.g, A=g.away, H=g.home, aid=String(A.id), si=arSit(x,sm);
   const abs=(ytez,tid)=>String(tid)===aid?100-ytez:ytez, dirOf=tid=>String(tid)===aid?1:-1;
   const dv=sm&&sm.k==='fb'?(sm.cur||sm.drives[sm.drives.length-1]||null):null, plays=dv?dv.plays:[];
   const pl=plays.filter(p=>p.s&&!arNoBar(p.ty)), n=pl.length, gap=n>1?Math.min(11,68/(n-1)):0, thin=n>13;
@@ -667,8 +682,10 @@ function arDriveChart(x,sm){
 /* ---------- the last play ---------- */
 function arLast(x,sm){
   const g=x.g, k=AR_KIND[x.lg]; if(g.state==='pre') return ''; let ty='', txt='';
-  if(k==='fb'){ const si=g.state==='in'?(g.situation||{}):{}, d=sm&&(sm.cur||sm.drives[sm.drives.length-1]), p=d&&(d.plays.filter(q=>!/^(end|timeout|two-minute|official)/i.test(q.ty)).slice(-1)[0]||d.plays[d.plays.length-1]), l=si.lastPlay&&si.lastPlay.text&&!/^(end|timeout|two-minute|official)/i.test((si.lastPlay.type&&si.lastPlay.type.text)||'')?si.lastPlay:null; txt=l?l.text:p?p.txt:''; ty=l?(l.type&&l.type.text)||'':p?p.ty:''; ty=/rush/i.test(ty)&&!/touchdown/i.test(ty)?'Run':/pass (reception|completion)/i.test(ty)?'Pass':/incomplet/i.test(ty)?'Incomplete':ty; }
+  const lp=g.state==='in'&&g.situation&&g.situation.lastPlay;
+  if(k==='fb'){ const si=arSit(x,sm), d=sm&&(sm.cur||sm.drives[sm.drives.length-1]), p=d&&(d.plays.filter(q=>!/^(end|timeout|two-minute|official)/i.test(q.ty)).slice(-1)[0]||d.plays[d.plays.length-1]), l=si.lastPlay&&si.lastPlay.text&&!/^(end|timeout|two-minute|official)/i.test((si.lastPlay.type&&si.lastPlay.type.text)||'')?si.lastPlay:null; txt=l?l.text:p?p.txt:''; ty=l?(l.type&&l.type.text)||'':p?p.ty:''; ty=/rush/i.test(ty)&&!/touchdown/i.test(ty)?'Run':/pass (reception|completion)/i.test(ty)?'Pass':/incomplet/i.test(ty)?'Incomplete':ty; }
   else if(!sm) return '';
+  else if((k==='bb'||k==='hk')&&lp&&lp.id&&lp.text&&(S.home.at[x.lg]||0)>sm.t-5000&&!sm.plays.some(p=>p.id===String(lp.id))){ ty=+lp.scoreValue>0&&(k==='hk'||/makes|made/i.test(lp.text))?(k==='hk'?'Goal':'Score'):''; txt=lp.text; }   // the scoreboard has a play the plays feed doesn't yet
   else if(k==='bb'||k==='hk'){ const p=sm.plays.filter(z=>z.txt&&!/^(end of|game end|start of)/i.test(z.txt)).slice(-1)[0]; if(p){ ty=k==='hk'?p.ty:p.made?'Score':p.shot?'Miss':''; txt=`${p.txt}${p.clk?` (${p.qd?p.qd+', ':''}${p.clk})`:''}`; } }
   else if(k==='sc'){ const e=sm.ev.slice().sort((a,b)=>a.seq-b.seq).slice(-1)[0]; if(e){ ty=e.ty; txt=`${e.txt}${e.min?` (${e.min})`:''}`; } }
   else if(k==='bs'){ const p=sm.plays.filter(z=>z.ty==='Play Result'||(z.txt&&!/^pitch \d/i.test(z.txt)&&!/^(start|end)/i.test(z.ty))).slice(-1)[0]; if(p){ ty=`${/top/i.test(p.half)?'Top':'Bottom'} ${AR_ORD(p.inn||1)}`; txt=p.txt; } }
@@ -771,7 +788,8 @@ function renderArena(){
   if(S.league==='arena') navSync();
   const el=$('hist'), ae=document.activeElement; if(S.ar.hold&&Date.now()-S.ar.hold<45000&&ae&&ae.matches('[data-arpl]')) return;
   const any=AR_LG.some(l=>((S.home.ev||{})[l]||[]).length);
-  if(!any){ el.innerHTML=`<div class="ar-wrap ax"><h2 class="ax-hl">${S.ar.t?'No games today':'Loading games…'}</h2>${S.ar.t?'<p class="ax-sub">Nothing on in the sports the Arena covers.</p>':''}</div>`; return; }
+  const s0=String(S.ar.sel||'').split('|'), wait=!S.ar.t&&Date.now()-(S.ar.t0||Date.now())<4000&&!((S.home.ev||{})[s0[0]]||[]).some(g=>g.id===s0[1]);   // first visit: don't show one game and then jump to another as the sports land
+  if(!any||wait){ el.innerHTML=`<div class="ar-wrap ax"><h2 class="ax-hl">${S.ar.t?'No games today':'Loading games…'}</h2>${S.ar.t?'<p class="ax-sub">Nothing on in the sports the Arena covers.</p>':''}</div>`; return; }
   const x=arSel(), top=arTop(x);
   if(!x){ el.innerHTML=`<div class="ar-wrap ax">${top}<h2 class="ax-hl">No games here right now</h2></div>`; return; }
   const g=x.g, k=AR_KIND[x.lg], sm=S.ar.sum[arKey(x)], ev=arDetect(x,sm); if(S.ar.fk!==arKey(x)){ if(S.ar.fk) arReset(); S.ar.fk=arKey(x); }
@@ -780,10 +798,11 @@ function renderArena(){
   const secs=[arPicks(x),k==='sc'?arMinute(x,sm):arSwing(x,sm),arLeadSec(x,sm),arBox(x,sm)].filter(Boolean), tail=arTail(x,sm), V=arVars(g,k);
   const keep={}; el.querySelectorAll('[data-keep]').forEach(n=>keep[n.dataset.keep]=n.scrollLeft); const pk0=el.querySelector('.ax-cols'), pkL=pk0?pk0.scrollLeft:0;
   const fq=ae&&el.contains(ae)?[...ae.attributes].filter(a=>/^data-ar/.test(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join(''):'';
-  el.innerHTML=`<div class="ar-wrap ax" style="${V}">${top}${arPicker(x)}
+  const h=`<div class="ar-wrap ax" style="${V}">${top}${arPicker(x)}
     <div class="ax-g${secs.length?'':' solo'}"><div class="ax-hero"><h2 class="ax-hl">${esc(arHead(x,sm))}</h2><p class="ax-sub">${esc(arSub(x,sm))}</p>
       <section class="ar-fc ax-fc ${k}${(k==='sc'||k==='bs')&&arNight(g)?' night':''}" style="${V}" aria-label="The game"><div class="ax-fr">${fr}${arFiltBar(x,sm)}</div></section>${arLast(x,sm)}${leg}</div>
       ${secs.length?`<div class="ax-side">${secs.join('')}</div>`:''}${tail?`<div class="ax-tail">${tail}</div>`:''}</div></div>`;
+  if(h===S.ar.html&&S.ar.node&&S.ar.node===el.firstElementChild&&!S.ar.center&&!ev) return; el.innerHTML=h; S.ar.html=h; S.ar.node=el.firstElementChild;   // nothing new: leave the page alone
   el.querySelectorAll('[data-keep]').forEach(n=>{ if(keep[n.dataset.keep]) n.scrollLeft=keep[n.dataset.keep]; });
   const pk=el.querySelector('.ax-cols'), on=pk&&pk.querySelector('.ax-c.on');
   if(pk){ pk.scrollLeft=pkL; if(on&&(S.ar.center||on.offsetLeft<pk.scrollLeft||on.offsetLeft+on.offsetWidth>pk.scrollLeft+pk.clientWidth)){ const L=on.offsetLeft-(pk.clientWidth-on.offsetWidth)/2; if(S.ar.center&&!AR_RM()) pk.scrollTo({left:L,behavior:'smooth'}); else pk.scrollLeft=L; } }
@@ -825,5 +844,5 @@ function shots(x,sm){
     L=A.filter((s,i)=>s.k==='g'||i>=A.length-6); }   // every goal, plus the last six tries
   if(L.length) L[L.length-1].l=true; return L.map(s=>Object.assign(s,{x:Math.max(1.5,Math.min(98.5,s.x)),y:Math.max(8,Math.min(92,s.y))}));
 }
-window.__GC_AR={renderArena,loadArena,arParse,lastText,swings,shots};
+window.__GC_AR={renderArena,loadArena,arLand,arAge,arParse,lastText,swings,shots};
 })();

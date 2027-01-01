@@ -92,10 +92,15 @@ async function sbLoad(key){ try{ if(!('caches' in window)) return null; const c=
    feed loading no longer hides that another is still on its saved copy. */
 const SB={fail:new Map(),got:new Map(),okAt:0,n:0,t:null};
 const sbLabel=key=>{ const m=/\/sports\/([a-z]+\/[a-z0-9.-]+)\/scoreboard/i.exec(key), k=m&&Object.keys(LEAGUES).find(x=>LEAGUES[x].path===m[1]); return k?LEAGUES[k].label:m&&/pga/.test(m[1])?'PGA Tour':m&&/ufc/.test(m[1])?'UFC':''; };
+/* Jan 1 2027 (the owner: "a better way to keep live games accurate"): every ESPN feed is rebuilt every 10 s, and each answer says how many
+   seconds are left. Asking just after that gets each update right away; asking on our own clock got it up to 10 s late, and asking more
+   often only brought the same copy back. nextDue = when to ask again: the one rule for the ticker, Home, the Arena and the sport pages. */
+function nextDue(d){ const now=Date.now(); return d&&d.savedAt?now+8000:now+Math.max(3000,Math.min(15000,(d&&d.nextAt||now+12000)-now)); }
 async function getOnce(url,ms){ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),ms);
   // Never serve a cached copy: live scores must be fresh on every poll (phones cache aggressively)
   if(/espn/i.test(url)) url+=(url.includes('?')?'&':'?')+'_='+Date.now();
-  try{ const r=await fetch(url,{signal:ctl.signal,cache:'no-store'}); if(!r.ok){ const e=new Error('HTTP '+r.status); e.http=r.status; throw e; } return await r.json(); }
+  try{ const r=await fetch(url,{signal:ctl.signal,cache:'no-store'}); if(!r.ok){ const e=new Error('HTTP '+r.status); e.http=r.status; throw e; } const j=await r.json(), m=/max-age=(\d+)/.exec(r.headers.get('cache-control')||'');
+    if(m&&j&&typeof j==='object'&&/espn/i.test(url)) Object.defineProperty(j,'nextAt',{value:Date.now()+ +m[1]*1000+600}); return j; }
   finally{ clearTimeout(t); } }
 async function getJSON(url,ms=12000){
   if(!isSB(url)) return getOnce(url,ms);
@@ -114,9 +119,9 @@ async function getJSON(url,ms=12000){
   catch(err){ const o=await sbLoad(url); if(!o) throw err; const j=miss(o,err.message); if(!document.hidden) sbAgain(); return j; }
 }
 let sbDraw=null;
-function sbRedraw(){ clearTimeout(sbDraw); sbDraw=setTimeout(()=>{ if(document.hidden) return; if(LEAGUES[S.league]){ if(!S.busy) loadBoard(); } else if(S.league==='home') loadHome(true); },300); }
+function sbRedraw(){ clearTimeout(sbDraw); sbDraw=setTimeout(()=>{ if(document.hidden) return; if(LEAGUES[S.league]){ if(!S.busy) loadBoard(); } else if(S.league==='home') loadHome(true); else if(S.league==='arena')liveAll(); },300); }
 function sbAgain(){ if(SB.t) return; SB.t=setTimeout(()=>{ SB.t=null; sbRetry(); },[8000,15000][SB.n++]||30000); }
-function sbRetry(){ sbBanner(); if(document.hidden||!SB.fail.size) return; if(LEAGUES[S.league]){ if(S.busy) sbAgain(); else loadBoard(); } else if(S.league==='home') loadHome(true); }
+function sbRetry(){ sbBanner(); if(document.hidden||!SB.fail.size) return; if(LEAGUES[S.league]){ if(S.busy) sbAgain(); else loadBoard(); } else if(S.league==='home') loadHome(true); else if(S.league==='arena')liveAll(); }
 window.addEventListener('online',()=>{ if(SB.fail.size){ SB.n=0; sbRetry(); } });
 window.addEventListener('offline',()=>sbBanner());
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&SB.fail.size){ SB.n=0; sbRetry(); } });
@@ -247,10 +252,10 @@ async function loadBoard(){
   const tok=++S.token; const L=LEAGUES[S.league]; const q=new URLSearchParams(L.params||{});
   if(L.nav==='day'){ if(!S.date) S.date=ymd(new Date()); q.set('dates',S.date); }
   else if(S.week){ q.set('week',S.week); if(S.seasontype) q.set('seasontype',S.seasontype); }
-  S.busy=true; $('upd').textContent='Updating…'; $('upd').classList.add('busy');
+  S.busy=true; S.brdNx=0; $('upd').textContent='Updating…'; $('upd').classList.add('busy');
   try{
     const d=await getJSON(API+L.path+'/scoreboard?'+q).finally(()=>{ S.busy=false; });
-    if(tok!==S.token) return;
+    if(tok!==S.token) return; S.brdNx=nextDue(d);
     if(S.league==='cbb'&&!D1) await d1Load; if(tok!==S.token) return;
     S.events=d1Only(S.league,(d.events||[]).map(norm)).sort((a,b)=>a.date-b.date);
     S.evTok=tok;   // Dec 19 2026: games for this board are in (until then the page says Loading, not "No games")
@@ -271,14 +276,17 @@ function schedule(){
   // a game at (or past) its start time that ESPN still shows as "pre" is about to go live: check often
   const starting=S.events.some(g=>g.state==='pre'&&g.date-now<90000&&now-g.date<3*36e5);
   const nextStart=Math.min(...S.events.filter(g=>g.state==='pre'&&g.date>now).map(g=>g.date-now),Infinity);
-  const ms=S.err?30000:(live||starting)?12000:Math.max(20000,Math.min(120000,nextStart+5000)); S.next=now+ms;
+  const ms=S.err?30000:(live||starting)?(S.brdNx?Math.max(1000,S.brdNx-now):12000):Math.max(20000,Math.min(120000,nextStart+5000)); S.next=now+ms;
   S.timer=setTimeout(loadBoard,ms);
 }
 function sumTTL(g){return g.state==='in'?12000:g.state==='pre'?600000:1800000}
 async function loadSummary(g){
-  const c=S.sum[g.id]; if(c&&Date.now()-c.t<sumTTL(g)) return false;
-  try{ const d=await getJSON(API+LEAGUES[S.league].path+'/summary?event='+g.id,15000); S.sum[g.id]=await parseSum(d,S.league); return true; }catch(e){ return false; }
+  const c=S.sum[g.id]; if(c&&(g.state==='in'&&S.open.has(g.id)&&c.nx?Date.now()<c.nx:Date.now()-c.t<sumTTL(g))) return false;   // an open card's details keep ESPN's pace; the rest every other round
+  try{ const d=await getJSON(API+LEAGUES[S.league].path+'/summary?event='+g.id,15000); const nx=nextDue(d); S.sum[g.id]=await parseSum(d,S.league); S.sum[g.id].nx=nx; return true; }catch(e){ return false; }
 }
+function sumHdr(d){ const hc=d.header&&d.header.competitions&&d.header.competitions[0]; if(!hc) return null; const st=hc.status||{};
+  return {state:st.type&&st.type.state,detail:(st.type&&(st.type.shortDetail||st.type.detail))||'',period:+st.period||0,clock:st.displayClock||'',
+    sc:Object.fromEntries((hc.competitors||[]).map(c=>[String(c.id||(c.team&&c.team.id)),{score:c.score,ls:(c.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue)}]))}; }
 async function parseSum(d,lg){
   lg=lg||S.league;
   const o={t:Date.now()};
@@ -373,9 +381,7 @@ async function parseSum(d,lg){
 
   if(Array.isArray(d.plays)&&d.plays.length) o.last=d.plays[d.plays.length-1].text;
   // Dec 4 2026 live-score upgrade: the summary's header is often a few seconds ahead of the scoreboard feed
-  { const hc=d.header&&d.header.competitions&&d.header.competitions[0];
-    if(hc){ const st=(hc.status||{}); o.hdr={state:st.type&&st.type.state,detail:(st.type&&(st.type.shortDetail||st.type.detail))||'',period:+st.period||0,clock:st.displayClock||'',
-      sc:Object.fromEntries((hc.competitors||[]).map(c=>[String(c.id||(c.team&&c.team.id)),{score:c.score,ls:(c.linescores||[]).map(l=>l.value!=null?l.value:l.displayValue)}]))}; } }
+  { const h=sumHdr(d); if(h) o.hdr=h; }
   // current scoring run (basketball): points in a row by one team, from the play-by-play
   if((lg==='nba'||lg==='cbb')&&Array.isArray(d.plays)){
     const sp=d.plays.filter(x=>x.scoringPlay&&x.team&&x.team.id); let tid=null, pts=0, n=0;
@@ -862,16 +868,17 @@ function actMenu(lg,g){
 }
 /* ---------- live score accuracy + change tracking (Dec 4 2026) ---------- */
 const secLeft=c=>{ const m=/(\d+):(\d+(?:\.\d+)?)/.exec(c||''); if(m) return +m[1]*60+ +m[2]; const x=parseFloat(c); return isNaN(x)?null:x; };
-function progress(st,per,clock,pts){ const sl=secLeft(clock); return [st==='post'?2:st==='in'?1:0,per||0,sl==null?0:-sl,pts||0]; }
+// soccer's clock counts up ("61'", "90'+5'"); every other one counts down
+function progress(st,per,clock,pts){ const up=/^\s*(\d+)'(?:\s*\+\s*(\d+))?/.exec(clock||''), sl=up?-(+up[1]+(+up[2]||0)/100):secLeft(clock); return [st==='post'?2:st==='in'?1:0,per||0,sl==null?0:-sl,pts||0]; }
 const ahead=(a,b)=>{ for(let i=0;i<a.length;i++){ if(a[i]!==b[i]) return a[i]>b[i]; } return false; };
-S.lastSc=S.lastSc||{}; S.chg=S.chg||{};
+S.lastSc=S.lastSc||{}; S.chg=S.chg||{}; S.hd=S.hd||{};   // S.hd: score and clock from the last game summary the Arena or Home loaded
 function liveFix(g){
   if(g.state==='pre') return;
-  const h=S.sum[g.id]&&S.sum[g.id].hdr;
+  const c1=S.sum[g.id], c2=S.hd[g.id], c=c1&&c1.hdr&&(!c2||c1.t>c2.t)?c1:c2, h=c&&c.hdr;
   if(h&&h.state&&g.state!=='post'){
     const hs=h.sc[String(g.home.id)], as=h.sc[String(g.away.id)];
     if(hs&&as){ const tot=(+hs.score||0)+(+as.score||0), cur=(+g.home.score||0)+(+g.away.score||0);
-      if(ahead(progress(h.state,h.period,h.clock,tot),progress(g.state,g.period,g.clock,cur))){
+      if(ahead(progress(h.state,h.period,h.clock,Date.now()-c.t<30000?tot:cur),progress(g.state,g.period,g.clock,cur))){
         g.state=h.state; g.period=h.period; g.clock=h.clock; g.detail=h.detail||g.detail;
         g.home.score=hs.score; g.away.score=as.score; if(hs.ls.length) g.home.ls=hs.ls; if(as.ls.length) g.away.ls=as.ls; g.src='summary'; } } }
   const prev=S.lastSc[g.id], a=+g.away.score||0, hh=+g.home.score||0;
@@ -1549,7 +1556,7 @@ document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
 setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&!S.busy&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); else if(S.league==='mv'&&S.mvLast&&Date.now()-S.mvLast>(S.mvHot?45000:200000)) loadMV(); },15000);
-setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', a=ar&&S.ar.t?Math.round((Date.now()-S.ar.t)/1000):null, tx=!ar?'Player props':S.ar.flight&&a==null?'Loading games…':a==null?'Arena':(S.ar.flight?'Updating…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago')); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',ar&&!!S.ar.flight); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', tx=!ar?'Player props':window.__GC_AR?window.__GC_AR.arAge():'Loading games…'; if(u.textContent!==tx) u.textContent=tx; u.classList.remove('busy'); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   // Dec 4 2026: calmer header - no per-second countdown. A dot pulses while a refresh is running;
   // otherwise "Updated just now / N min ago". Exact time and next refresh are in the tooltip.
   const u=$('upd'), age=Math.round((Date.now()-S.last)/1000), live=S.events.some(g=>g.state==='in');
@@ -3733,28 +3740,41 @@ function sbRecordHTML(){
 /* ---------- Home (Dec 4 2026): today, this week and the big updates across every sport ---------- */
 const HOME_LG=['nfl','cfb','nba','cbb','mlb','cbase','nhl','epl','mls'];
 function inSeason(lg){ const mo=new Date().getMonth()+1; return !({nfl:mo>=3&&mo<=8,cfb:mo>=2&&mo<=7,nba:mo>=7&&mo<=9,cbb:mo>=5&&mo<=10,mlb:mo>=11||mo<=2,cbase:mo<2||mo>6})[lg]; }
-S.home=S.home||{ev:{},news:{},t:0,at:{},tr:{},fl:{}};
+S.home=S.home||{ev:{},news:{},t:0,at:{},tr:{},fl:{},nx:{},rq:{},yd:{}};
 /* Dec 27 2026 (the owner: "some games are behind" in the ticker). Home used to reload every sport together: every 45 s with a game live, 5 min
    without, nothing on screen until the slowest sport answered, and a reload that came due while the phone was in a pocket was skipped and
    never set again. Now each sport keeps its own clock and shows as soon as it lands: 12 s with a game live or about to start (the sport
-   pages' pace; ESPN's own copy is up to 10 s old), 2 min with games still to come, 5 min otherwise. One heartbeat drives it, so it can't die. */
+   pages' pace; ESPN's own copy is up to 10 s old), 2 min with games still to come, 5 min otherwise. One heartbeat drives it, so it can't die.
+   Jan 1 2027: with a game live, the next request goes out when ESPN's next copy is due (nextDue), and the Arena uses these same scores. */
 const homeSoon=g=>g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5;
 function homeEvery(lg){ const ev=S.home.ev[lg]; if(!ev) return 15000; if(ev.some(g=>(g.state==='in'||homeSoon(g))&&cbKeep(lg,g))) return 12000; return ev.some(g=>g.state==='in')?60000:ev.some(g=>g.state==='pre')?120000:300000; }
 function homeAge(){ const L=HOME_LG.filter(l=>S.home.at[l]), hot=L.filter(l=>S.home.ev[l].some(g=>g.state==='in')), a=(hot.length?hot:L).map(l=>S.home.at[l]); if(a.length) S.home.t=Math.min(...a); }   // "Updated" = the oldest live sport on screen
 let homeDrawT=null, homePress=0;   // a redraw between finger down and finger up would swallow the tap
 addEventListener('pointerdown',()=>{ homePress=Date.now(); },true); ['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{ setTimeout(()=>{ homePress=0; },60); },true));
-function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); spFill(); if(S.league==='home'||S.league==='arena') S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); else if(S.league==='arena') renderTicker(); },120); }
-async function homeLg(lg){
-  if(S.home.fl[lg]) return; S.home.fl[lg]=true; S.home.tr[lg]=Date.now();
-  try{ const L=LEAGUES[lg], q=new URLSearchParams(L.params||{}); if(L.nav==='day') q.set('dates',ymd(new Date()));
-    const d=await getJSON(API+L.path+'/scoreboard?'+q,15000); if(lg==='cbb'&&!D1) await d1Load;
-    const at=d.savedAt||Date.now(); if(at>=(S.home.at[lg]||0)){ const ev=d1Only(lg,(d.events||[]).map(norm)); ev.forEach(liveFix); S.home.ev[lg]=ev; S.home.at[lg]=at; if(lg==='nfl'||lg==='cfb') S.home['wk_'+lg]=d.week&&d.week.number; }
-    homeDraw(); }catch(e){}
-  S.home.fl[lg]=false;
+function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); spFill(); if(S.league==='home'||S.league==='arena') S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); else if(S.league==='arena'){ renderTicker(); if(window.__GC_AR) window.__GC_AR.arLand(); } },120); }
+function homeDue(lg,now){ const H=S.home, e=homeEvery(lg); return now>=(e===12000&&H.nx[lg]||(H.tr[lg]||0)+e); }
+function homeLg(lg){ const H=S.home; if(H.fl[lg]) return H.fl[lg].p; const o={t:Date.now()}; H.fl[lg]=o; H.tr[lg]=o.t; o.p=homeLoad(lg,o.t).then(()=>{ if(H.fl[lg]===o) H.fl[lg]=null; }); return o.p; }
+async function homeLoad(lg,t0){
+  const H=S.home;
+  try{ const L=LEAGUES[lg], d0=new Date(), y=new Date(d0); y.setDate(y.getDate()-1);
+    const late=L.nav==='day'&&S.league==='arena'&&d0.getHours()<6, days=L.nav!=='day'?[null]:late?[ymd(y),ymd(d0)]:[ymd(d0)];   // Dec 22 2026: until 6 AM the Arena also asks for yesterday (ESPN refuses a date range), so a game still going past midnight stays
+    const ask=dt=>{ const q=new URLSearchParams(L.params||{}); if(dt) q.set('dates',dt); return getJSON(API+L.path+'/scoreboard?'+q,15000); };
+    const rs=await Promise.all(days.map((dt,i)=>i<days.length-1?ask(dt).catch(()=>null):ask(dt))), d=rs[rs.length-1]; if(lg==='cbb'&&!D1) await d1Load;
+    const ok=rs.filter(Boolean), at=Math.min(...ok.map(r=>r.savedAt||t0)); H.nx[lg]=Math.min(...ok.map(nextDue));
+    if(at>=(H.at[lg]||0)&&t0>=(H.rq[lg]||0)){   // an older copy never replaces a newer one: not a saved one, not an answer that got stuck on the way
+      const seen=new Set(), raw=ok.flatMap(r=>r.events||[]).filter(e=>!seen.has(e.id)&&seen.add(e.id)), ev=d1Only(lg,raw.map(norm)); ev.forEach(liveFix);
+      if(ok.length<rs.length) for(const g of H.ev[lg]||[]) if(g.state==='in'&&!seen.has(g.id)) ev.push(g);   // yesterday's list missed this once: keep its live games
+      H.ev[lg]=ev; H.at[lg]=at; H.rq[lg]=t0; H.yd[lg]=late; if(lg==='nfl'||lg==='cfb') H['wk_'+lg]=d.week&&d.week.number; }
+  }catch(e){ H.nx[lg]=Date.now()+5000; }
+  homeDraw();
 }
-function homeTick(){ if(document.hidden||S.league!=='home'||!S.home.t) return; const now=Date.now(); for(const lg of HOME_LG) if(inSeason(lg)&&now-(S.home.tr[lg]||0)>=homeEvery(lg)) homeLg(lg); }
-setInterval(homeTick,2000);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) homeTick(); }); window.addEventListener('pageshow',homeTick); window.addEventListener('online',homeTick);
+const liveLg=()=>S.league==='home'||S.league==='arena';
+function homeTick(){ if(document.hidden||!liveLg()||!S.home.t) return; const now=Date.now(); for(const lg of HOME_LG) if(inSeason(lg)&&homeDue(lg,now)) homeLg(lg); }
+function liveAll(){ S.home.nx={}; S.home.tr={}; homeTick(); }
+setInterval(homeTick,250);
+/* back from a pocket or a dead spot: requests that were cut off may never answer, so let go of them and ask again */
+function homeWake(){ if(document.hidden) return; const old=Date.now()-3000; for(const l in S.home.fl) if(S.home.fl[l]&&S.home.fl[l].t<old) S.home.fl[l]=null; if(S.ar&&S.ar.req&&S.ar.req.t<old) S.ar.req=null; homeTick(); }
+document.addEventListener('visibilitychange',homeWake); window.addEventListener('pageshow',homeWake); window.addEventListener('online',homeWake);
 async function loadHome(force){
   if(S.homeFlight) return; if(!force&&S.home.t&&Date.now()-S.home.t<12000){ if(S.league==='home') renderHome(); return; }
   S.homeFlight=true; const tok=S.token; if(!S.home.t&&S.league==='home') renderHome();
@@ -3889,11 +3909,10 @@ function renderTicker(){
   if(an){ const b=B().find(b=>b.dataset.tk===an.k&&!!b.closest('.tk-dup')===an.d); box.scrollLeft=b?b.offsetLeft-an.off:at; S.tkPos=box.scrollLeft; }
   tickerRun(); tkWatch();
 }
-function tkFresh(lg){   // this sport's scores again, unless they just came in
-  const now=Date.now(), pg=LEAGUES[S.league]&&S.league===lg, at=pg?+S.last||0:S.home.at[lg]||0; if(now-at<7000||now-(S.tkTry||(S.tkTry={}))[lg]<6000) return; S.tkTry[lg]=now;
-  if(pg){ if(!S.busy){ clearTimeout(S.timer); loadBoard(); } }
-  else if(S.league==='arena'&&new Date().getHours()<6){ S.ar.bAt[lg]=0; loadArena(true); }   // the small hours: the Arena also asks for last night's games
-  else { if(S.league==='arena') S.ar.bAt[lg]=now; homeLg(lg); }
+function tkFresh(lg){   // a game is about to scroll in: get its scores again if ESPN should have a newer copy by now
+  const now=Date.now();
+  if(LEAGUES[S.league]&&S.league===lg){ if(!S.busy&&now>(S.next||0)+1500){ clearTimeout(S.timer); loadBoard(); } }
+  else if(now>=(S.home.nx[lg]||0)&&now-(S.home.tr[lg]||0)>=3000) homeLg(lg);
 }
 function tkWatch(){
   const box=$('ticker'), tr=$('tktrack'); if(!box||box.hidden||document.hidden||!tr) return; const W=box.getBoundingClientRect(); if(!W.width) return;
@@ -4677,7 +4696,10 @@ function nxTodayGames(){
 /* Dec 15 2026: the Arena's code lives in arena.js and loads the first time the Arena opens (it was ~14% of the
    page and only matters on that one page). State, the sport list and colors stay here because Home and Multiview use
    them too. Everything the Arena needs from the Game Center is handed over in window.__GC. */
-S.ar=S.ar||{sum:{},sel:store.get('arsel')||'',f:store.get('arf')||'all',t:0,open:{},bAt:{}};
+S.ar=S.ar||{sum:{},sel:store.get('arsel')||'',f:store.get('arf')||'all',t:0,open:{}};
+async function sumLoad(lg,id,state){   // one game's plays, for the Arena and Home's stories; its score and clock go to liveFix
+  const d=await getJSON(API+LEAGUES[lg].path+'/summary?event='+id,15000), sm=window.__GC_AR.arParse(d,lg); sm.nx=nextDue(d); sm.hdr=sumHdr(d); sm.fin=((sm.hdr&&sm.hdr.state)||state)==='post';
+  if(sm.hdr) S.hd[id]={t:sm.t,hdr:sm.hdr}; S.ar.sum[lg+'|'+id]=sm; const g=(S.home.ev[lg]||[]).find(e=>e.id===id); if(g) liveFix(g); return sm; }
 const AR_LG=['nfl','cfb','nba','cbb','nhl','epl','mls','mlb','cbase'];
 const AR_KIND={nfl:'fb',cfb:'fb',nba:'bb',cbb:'bb',nhl:'hk',epl:'sc',mls:'sc',mlb:'bs',cbase:'bs'};
 const arCol=c=>c&&/^[0-9a-f]{6}$/i.test(c)?'#'+c:'var(--panel2)';
@@ -4707,7 +4729,7 @@ function loadProps(force){ return propsLoad().then(()=>window.__GC_PROPS.loadPro
 function arenaLoad(){
   if(window.__GC_AR) return Promise.resolve();
   if(!AR_JS) AR_JS=new Promise((res,rej)=>{
-    window.__GC={cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,gameElapsed,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock};
+    window.__GC={cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,gameElapsed,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock,homeLg,homeDue,sumLoad};
     const s=document.createElement('script'); s.src='arena.js?v='+encodeURIComponent(BUILD);
     s.onload=()=>window.__GC_AR?res():rej(new Error('arena.js loaded without the Arena'));
     s.onerror=()=>rej(new Error('arena.js could not load')); document.head.appendChild(s);
@@ -4949,15 +4971,15 @@ function fpHTML(B){
   <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3" style="--n:${Math.min(3,B.sec.length+(B.next?1:0))}">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
   ${rows('Also playing',B.live)}${rows('Up next',B.pre)}${rows('Finals',B.post)}${B.sport?`<button class="nx-btn fp-full" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button>`:''}`;
 }
-/* ESPN's game summary carries the wave, the plays and the shots: the lead story every 15 s while live, each other live game about every 90 s (2 minutes when
+/* ESPN's game summary carries the wave, the plays and the shots: the lead story as soon as ESPN has a new copy (about every 10 s) while live, each other live game about every 90 s (2 minutes when
    ESPN has no win chance for that sport), a final once. One request at a time; the scoreboard moves scores, the ball and the newest win %. */
 async function hhTick(){
   const H=S.hh; if(H.busy||document.hidden||S.league!=='home'||!S.home.t||!window.__GC_AR) return;
   const now=Date.now(), xs=nxScope(), P=(k=>k&&xs.find(x=>hhKey(x)===k))(H.lead), age=y=>{ const k=hhKey(y), sm=S.ar.sum[k]; return Math.max(sm?sm.t:0,H.try[k]||0); };
-  let x=null; if(P&&P.g.state!=='pre'&&now-age(P)>=(P.g.state==='in'?15000:6e5)) x=P;
+  let x=null; if(P&&P.g.state!=='pre'&&(P.g.state==='in'?now>=Math.max((S.ar.sum[hhKey(P)]||{}).nx||0,(H.try[hhKey(P)]||0)+8000):now-age(P)>=6e5)) x=P;
   if(!x) x=(H.shown||[]).map(k=>xs.find(y=>hhKey(y)===k)).filter(Boolean).sort((p,q)=>age(p)-age(q)).find(y=>{ const sm=S.ar.sum[hhKey(y)]; return y.g.state==='post'?!(sm&&sm.fin)&&now-age(y)>=6e4:now-age(y)>=(sm&&(sm.wp||[]).length<2?12e4:9e4); });
-  if(!x) return; const k=hhKey(x), fin=x.g.state==='post'; H.busy=true; H.try[k]=now;
-  try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+x.g.id,15000); S.ar.sum[k]=window.__GC_AR.arParse(d,x.lg); S.ar.sum[k].fin=fin; homeDraw(); }catch(e){} H.busy=false;
+  if(!x) return; const k=hhKey(x); H.busy=true; H.try[k]=now;
+  try{ await sumLoad(x.lg,x.g.id,x.g.state); homeDraw(); }catch(e){} H.busy=false;
 }
 setInterval(hhTick,1000);
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-bdt]'); if(!t) return; S.bd.tab=t.dataset.bdt; S.hxReset=true; renderHome(); hhTick(); });
