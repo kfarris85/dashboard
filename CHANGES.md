@@ -1,3 +1,12 @@
+# War Room and Streak Board navigation (Jan 1, 2027)
+
+BUILD `2027-01-01-nv2`, `gc-v1303`; War Room `mr-v30`; Streak Board `sb-v152`. The owner asked for the same pass on the other two sites and how they connect.
+
+- **War Room:** its own address had no way to the other sites; it now has the three-site switch (`.sites`, hidden inside the dashboard, and no Streak Board with odds off). Games that aren't over link to that game's **Player streaks**. Back from a game opened in its list is the browser's own Back (`hop`), so the phone's Back no longer reopens the game you just left.
+- **Streak Board:** games link to **War Room** as well as the Game Center card. Back closes the game pop-up. Back returns to your place on the page before (`pgY`), a link opens at the top (`goTop`), and tapping the page you're on goes to its top. Value, Tools and Record light up Menu. Tools and Record no longer open with their title under the header. A finished game says it has no props instead of blaming the filters.
+- **War Room cards** fit the smallest phones (320 px); long team names and five bars ran off the edge.
+- **All three:** links between the sites open in the same tab; they were a mix.
+
 # Home opens War Room; front page wallpaper (Jan 1, 2027)
 
 BUILD `2027-01-01-hw1`, `gc-v1302`; wallpaper `wp2`, `wp-v2`. The owner asked for both.

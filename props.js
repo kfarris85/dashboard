@@ -36,7 +36,7 @@ function detail(all){
   const hasP=sorted.some(r=>r.proj!=null), hasT=sorted.some(r=>r.tp!=null);
   return `<div class="pp-det"><div class="pp-tw"><table class="pp-t"><thead><tr><th>Prop</th><th>L10</th><th>Streak</th><th>Chance</th><th>Price</th>${hasP?'<th>Proj</th>':''}${hasT?'<th>Test</th>':''}</tr></thead><tbody>${
     sorted.map(r=>`<tr><td><b>${esc(r.label)}</b><br>${ou(r)}</td><td>${pct(r.r10)}</td><td>${r.streak||'—'}</td><td>${pct(r.chance)}</td><td>${r.book?`${am(r.price)}<br><span>${esc(r.book)}</span>`:'<span>no line</span>'}</td>${hasP?`<td>${r.proj==null?'—':(+r.proj).toFixed(1)}</td>`:''}${hasT?`<td>${pct(r.tp)}</td>`:''}</tr>`).join('')
-  }</tbody></table></div><div class="pp-act"><button type="button" class="nx-btn" data-player="${esc([x.lg,x.pid,x.n,''].join('|'))}">Player card</button><a class="nx-btn" href="${SB_URL}?q=${encodeURIComponent(x.n)}#board" target="_blank" rel="noopener">Streak Board ↗</a></div></div>`;
+  }</tbody></table></div><div class="pp-act"><button type="button" class="nx-btn" data-player="${esc([x.lg,x.pid,x.n,''].join('|'))}">Player card</button><a class="nx-btn" href="${SB_URL}?q=${encodeURIComponent(x.n)}#board">Streak Board ›</a></div></div>`;
 }
 function renderProps(){
   const el=$('hist'); if(!el||S.league!=='props') return;

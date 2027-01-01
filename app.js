@@ -1241,7 +1241,7 @@ function sbPropsHTML(g){
   const rows=d.games[S.league+'|'+g.id]; if(!rows||!rows.length) return '';
   const am=v=>v==null?'':(v>0?'+':'')+Math.round(v);
   const li=rows.slice(0,3).map(r=>`<li><b>${esc(r.name)}</b> <span>${esc(r.team)}</span><br><span class="sl">${esc(r.mk)} <b>${r.side==='over'?'o':'u'}${r.line}</b> · hit ${Math.round(r.r10*100)}% L10 · ${r.streak} straight${r.model===1?' · ✓ model':''} · ${r.book&&r.price!=null?`${esc(r.book)} ${am(r.price)}`:r.book?`${esc(r.book)} line`:`fair ${am(r.fair)} (est. line)`}</span></li>`).join('');
-  return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}?game=${encodeURIComponent(S.league+'|'+g.id)}#board" target="_blank" rel="noopener">All props for this game on the Streak Board ↗</a></div>`;
+  return `<div><h4>Streak props · this game</h4><ul class="sbl">${li}</ul><a class="sb-more" href="${SB_URL}?game=${encodeURIComponent(S.league+'|'+g.id)}#board">All props for this game on the Streak Board ›</a></div>`;
 }
 /* Dec 14 2026 (the owner): Fox Sports as a second source for pre-game team stats (data/fox_stats.json, built on GitHub
    by scripts/fox_stats.py from Fox's public game pages). Shown next to ESPN's season numbers with a check mark
@@ -1965,7 +1965,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.player){ const [lg,id,name,img]=t.dataset.player.split('|'); openPlayer({lg,id,name,img}); }
   else if(t.dataset.pname){ // Dec 19 2026: the Props tab is gone: the player card when ESPN gave an id, else a Streak Board search
     const n=t.dataset.pname, id=t.dataset.pid, lg=t.dataset.plg||S.league;
-    if(id&&LEAGUES[lg]) openPlayer({lg,id:String(id),name:n,img:''}); else window.open(SB_URL+'?q='+encodeURIComponent(n)+'#board','_blank','noopener'); }
+    if(id&&LEAGUES[lg]) openPlayer({lg,id:String(id),name:n,img:''}); else location.assign(SB_URL+'?q='+encodeURIComponent(n)+'#board'); }
   else if(t.dataset.pteam){ const [lg,tm]=t.dataset.pteam.split('|'); $('sres').hidden=true;
     if(S.league!==lg){ S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); setQuery(tm); loadBoard(); }
     else setQuery(tm);
@@ -3742,7 +3742,7 @@ function sbRecordHTML(){
   const all=Object.values(by).reduce((a,b)=>({h:a.h+b.h,n:a.n+b.n}),{h:0,n:0}), pc=(h,n)=>n?Math.round(100*h/n)+'%':'—';
   if(!all.n) return '';
   const lgs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([lg,b])=>`<span class="pill">${esc(HLG[lg]||lg)} ${b.h}–${b.n-b.h} · ${pc(b.h,b.n)}</span>`).join('');
-  return `<div class="panel sbrec"><div class="hm-h"><h3>\u{1F525} Streak Board record</h3><a class="muted" href="${SB_URL}#record" target="_blank" rel="noopener">Full record ↗</a></div>
+  return `<div class="panel sbrec"><div class="hm-h"><h3>\u{1F525} Streak Board record</h3><a class="muted" href="${SB_URL}#record">Full record ›</a></div>
     <p class="sub">Its top 25 props each morning on a Kalshi line, graded at the final. New record since Dec 23.</p>
     <div class="sbrec-n"><b>${all.h}–${all.n-all.h}</b><span>${pc(all.h,all.n)} hit</span></div>
     <div class="sbrec-l">${lgs}</div></div>`;
