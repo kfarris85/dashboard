@@ -7,7 +7,7 @@ games, or a data file that has gone stale.
 ESPN blocks browser requests from GitHub's servers, so ESPN calls are fetched here and handed to the page
 (same as the Streak Board's track_snapshot.py). Prints one line per check; exit 1 if any check failed.
 """
-import re, sys, json, time, urllib.request, datetime as dt
+import re, sys, csv, io, json, time, urllib.request, urllib.error, datetime as dt
 from playwright.sync_api import sync_playwright
 
 GC = sys.argv[1] if len(sys.argv) > 1 else "https://kfarris85.github.io/dashboard/"
@@ -228,6 +228,80 @@ try:   # college football's Thursday picks used opening lines through the 2026 b
     check(not stale, "college football picks use current lines" + (f" - {len(stale)} look stale: {'; '.join(stale[:3])}" if stale else ""))
 except Exception as e:
     check(False, f"college football lines could not be checked: {e}")
+
+# Jan 1 2027, fourth audit: three things the owner would have found first (short NHL records, traded players, morning-only NBA ranks)
+WRD = WR.split("?")[0].rsplit("/", 1)[0] + "/data/"
+SITE = "https://site.api.espn.com/apis/"
+
+
+def standings(path):
+    """{team id: (wins, losses, overtime losses or ties)} from ESPN's official standings."""
+    out = {}
+    def walk(n):
+        for e in (n.get("standings") or {}).get("entries") or []:
+            v = {x.get("name"): x.get("value") for x in e["stats"]}
+            out[str(e["team"]["id"])] = tuple(int(v.get(k) or 0) for k in ("wins", "losses")) + (int(v.get("otLosses") or v.get("ties") or 0),)
+        for c in n.get("children") or []: walk(c)
+    walk(jget(f"{SITE}v2/sports/{path}/standings"))
+    return out
+
+
+def wrong_records(teams, official, skip):
+    """War Room teams whose record isn't ESPN's. skip: ids of teams with a final newer than the War Room build."""
+    bad = []
+    for i, t in teams.items():
+        r = tuple(map(int, t["form"]["rec"]["all"].split("-"))); r += (0,) * (3 - len(r))
+        if i in official and i not in skip and r != official[i]: bad.append(f"{t['abbr']} {t['form']['rec']['all']} (ESPN {'-'.join(map(str, official[i]))})")
+    return bad
+
+
+for lg, path in (("nfl", "football/nfl"), ("nba", "basketball/nba"), ("nhl", "hockey/nhl")):
+    if not in_season(lg) or (lg == "nfl" and NOW.month == 2) or (lg in ("nba", "nhl") and NOW.month in (5, 6)): continue     # playoffs: standings stop
+    try:
+        W = jget(WRD + lg + ".json"); skip = set(); built = dt.datetime.fromisoformat(W["updated"])
+        thru = W["through"] if lg != "nfl" else str((built - dt.timedelta(hours=18)).date())      # the NFL file says "week 17"; its source can post a final hours late
+        day = dt.date.fromisoformat(thru)
+        while day <= NOW.date():
+            for e in jget(f"{SITE}site/v2/sports/{path}/scoreboard?dates={day:%Y%m%d}").get("events") or []:
+                t0 = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
+                if e["status"]["type"].get("completed") and ((t0 - dt.timedelta(hours=6)).strftime("%Y-%m-%d") > thru or t0 > built - dt.timedelta(hours=3.5)):
+                    skip |= {str(c["team"]["id"]) for c in e["competitions"][0]["competitors"]}
+            day += dt.timedelta(days=1)
+        off = wrong_records(W["teams"], standings(path), skip); n = len(W["teams"]) - len(skip)
+        check(not off, f"War Room {lg.upper()} records match ESPN's standings ({n} teams)" + (f" - {len(off)} wrong: {'; '.join(off[:5])}" if off else ""))
+    except Exception as e:
+        check(False, f"War Room {lg.upper()} records could not be checked: {e}")
+
+try:   # players shown on a team they left. Read straight from ESPN's rosters here, so a broken moved.json is caught too
+    sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__))); import rosters as RO
+    MV = jget(GCD + "moved.json"); old = [lg for lg in ("nfl", "nba", "nhl", "mlb") if (age_h((MV.get(lg) or {}).get("updated")) or 99) > 8]
+    check(not old, "team-change list is fresh for every league" + (f" - stale: {', '.join(old)}" if old else ""))
+    SP = jget(SBD + "streaks.json")["players"]; stale = []; seen = 0
+    for lg in ("nfl", "nba", "nhl"):
+        if not in_season(lg): continue
+        W = jget(WRD + lg + ".json")["teams"]; ab = {t["abbr"]: i for i, t in W.items()}; on = {}
+        for t, ids in RO.rosters(lg).items():
+            for p in ids: on.setdefault(p, set()).add(t)
+        shown = [(p, i, x["n"], "War Room") for i, t in W.items() for x in t.get("players") or [] for p in [str(x["id"])]]
+        shown += [(k.split("|")[1], ab.get(x["tm"]), x["n"], "Streak Board") for k, x in SP.items() if k.startswith(lg + "|")]
+        if lg in ("nfl", "nba"): shown += [(p, x["t"], x["n"], "fantasy file") for p, x in jget(GCD + f"fantasy_{lg}.json")["players"].items()]
+        for p, t, n, where in shown:
+            seen += 1; first = ((MV.get(lg) or {}).get("players") or {}).get(p, {}).get("at")
+            if t and p in on and t not in on[p] and not (first and age_h(first) < 30):      # a day's grace: the fantasy file is rebuilt each morning
+                stale.append(f"{n} ({where})")
+    check(not stale, f"players are on their current teams ({seen} checked)" + (f" - {len(stale)} on an old team: {', '.join(stale[:6])}" if stale else ""))
+except Exception as e:
+    check(False, f"player teams could not be checked: {e}")
+
+try:   # the NBA ranks page must use the day's full ratings file once there is one, with the same numbers
+    N = jget(GCD + "nba_ranks.json"); f = N["file"].replace("_early", ""); full = None
+    try: full = {r["team"]: float(r["power_now"]) for r in csv.DictReader(io.StringIO(get(GC.split("?")[0].rsplit("/", 1)[0] + "/" + f).decode("utf-8")))}
+    except urllib.error.HTTPError as e:
+        if e.code != 404: raise
+    diff = [t for t, v in (full or {}).items() if abs(N["teams"][t]["powerNow"] - v) > .06]; late = full and "_early" in N["file"] and (age_h(N.get("updated")) or 0) > 2
+    check(not diff and not late, f"NBA power ranks use {N['file'].split('/')[-1]}" + (f" - {len(diff)} teams differ from the day's full file" if diff else ""))
+except Exception as e:
+    check(False, f"NBA power ranks could not be checked: {e}")
 
 with sync_playwright() as p:
     b = p.chromium.launch()

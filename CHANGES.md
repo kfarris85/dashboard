@@ -1,3 +1,11 @@
+# Team changes come from ESPN's rosters; three new nightly checks; ESPN outages contained (Jan 1, 2027)
+
+The owner asked for these after the fourth audit.
+
+- **Team changes:** new `scripts/rosters.py` compares every NFL, NBA, NHL and MLB roster with the newest box scores and writes `data/moved.json`. It matches on ESPN's player ids, not names. It replaces the injury-list rule from earlier today, which was copied in three places and only knew players on that list: it had 3 NFL moves, the rosters have 16. The Streak Board, War Room and `fantasy_build.py` read the file, and an entry stops counting once the player's newest box score is for the new team. Runs in Live Lines (at most every 3 hours) and Player Splits. If ESPN is down, the last list stays.
+- **Nightly checks** (`page_test.py`): War Room's NFL, NBA and NHL records against ESPN's standings; players on War Room, the Streak Board and the fantasy file against ESPN's rosters (a day's grace after a trade); NBA power ranks against the day's full ratings file. Each one failed when the old bug was put back.
+- **War Room:** each ESPN address now switches off on its own after three failed requests in a row. Before, one failed coach lookup stopped NHL results, team colors and injuries too.
+
 # Traded players, NHL records and retries (Jan 1, 2027)
 
 Fourth audit: all three repos, the CSVs and the Season Tracker's Summary tab.

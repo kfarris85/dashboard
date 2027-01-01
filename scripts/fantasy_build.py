@@ -105,19 +105,10 @@ def season_games(lg, games):
     if lg == "mlb" and not gs: gs = games          # winter: show last season
     return gs
 
-def traded(lg, P, names):
-    """{player id: new team id}. Jan 1 2027: a box score keeps a man on his old team until he plays for the new one (Anthony Davis read
-    Washington after the trade to Golden State). The injury list knows first: its only entry for that name is on another team and newer
-    than his last game. Football needs the same position too (two Justin Jeffersons). Same rule as the Streak Board and War Room."""
-    feed, box, out = {}, {}, {}
-    for v in (((jload(os.path.join(D, "injuries.json"), {}) or {}).get(lg) or {}).get("players") or {}).values(): feed.setdefault(v.get("name"), []).append(v)
-    for aid in P: box.setdefault(names.get(aid), []).append(aid)
-    for name, f in feed.items():
-        q = box.get(name) or []
-        if len(f) != 1 or len(q) != 1: continue
-        v, e = f[0], P[q[0]]; last = dt.datetime.strptime(e["d"], "%Y%m%d").replace(hour=12, tzinfo=dt.timezone.utc).timestamp()
-        if v.get("teamId") and str(v["teamId"]) != e["t"] and (v.get("since") or 0) > last and (lg != "nfl" or pos_nfl(v.get("pos")) == e["p"]): out[q[0]] = str(v["teamId"])
-    return out
+def traded(lg, P):
+    """{player id: new team id} from data/moved.json (scripts/rosters.py), for players whose newest box score is still the old team's."""
+    M = ((jload(os.path.join(D, "moved.json"), {}) or {}).get(lg) or {}).get("players") or {}
+    return {p: m["to"] for p, m in M.items() if p in P and P[p]["t"] == m["from"]}
 
 def build(lg):
     cache = jload(os.path.join(D, f"{lg}_box_cache.json"), {}) or {}
@@ -143,7 +134,7 @@ def build(lg):
                 e["U"].append(c["use"](r, p))
                 pos_tot[p] = pos_tot.get(p, 0.0) + fp
             for p, v in pos_tot.items(): allowed.setdefault((opp, p), []).append(v)
-    for aid, t in traded(lg, P, names).items(): log(lg, "moved:", names.get(aid), P[aid]["t"], "->", t); P[aid]["t"] = t
+    for aid, t in traded(lg, P).items(): log(lg, "moved:", names.get(aid), P[aid]["t"], "->", t); P[aid]["t"] = t
     players = {}
     for aid, e in P.items():
         G = e["G"]

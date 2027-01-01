@@ -40,13 +40,15 @@ jobs:
           LG: ${{ github.event.inputs.league }}
           MAXN: ${{ github.event.inputs.max_new }}
         run: python3 -I scripts/player_splits.py . ${LG:+--league $LG} --max-new ${MAXN:-600} || echo "SPLITS_FAILED=1" >> "$GITHUB_ENV"
+      - name: Who changed teams (ESPN rosters against the box scores just read)
+        run: python3 -I scripts/rosters.py . || echo "a roster read failed - that league keeps its last list"
       - name: Build the player card's Yahoo projection files (data/fantasy_nfl|nba|mlb.json)
         run: python3 -I scripts/fantasy_build.py . || echo "SPLITS_FAILED=1" >> "$GITHUB_ENV"
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/*_dvp.json data/*_played.json data/*_box_cache.json data/fantasy_*.json 2>/dev/null || true
+          git add data/*_dvp.json data/*_played.json data/*_box_cache.json data/fantasy_*.json data/moved.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Player splits ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do
