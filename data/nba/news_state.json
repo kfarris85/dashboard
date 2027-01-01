@@ -13,16 +13,16 @@
   "NO|Michael Porter Jr.": "Out",
   "NO|Zion Williamson": "Out",
   "NO|Saddiq Bey": "Day-To-Day",
-  "NY|Landry Shamet": "Out",
-  "NY|OG Anunoby": "Out",
-  "NY|Miles McBride": "Out",
-  "NY|Mohamed Diawara": "Out",
-  "NY|Tyler Nickel": "Day-To-Day",
   "OKC|Chet Holmgren": "Out",
   "OKC|Ajay Mitchell": "Out",
   "OKC|Jalen Williams": "Out",
   "OKC|Thomas Sorber": "Out",
   "OKC|Cason Wallace": "Out",
+  "NY|Landry Shamet": "Out",
+  "NY|OG Anunoby": "Out",
+  "NY|Miles McBride": "Out",
+  "NY|Mohamed Diawara": "Out",
+  "NY|Tyler Nickel": "Day-To-Day",
   "PHX|Dejounte Murray": "Day-To-Day",
   "PHX|Koa Peat": "Out",
   "PHX|Dillon Brooks": "Out",
@@ -159,9 +159,10 @@
   "BOS|Mitchell Robinson": "2",
   "BOS|Jayson Tatum": "2",
   "UTAH|Ace Bailey": "26",
-  "PHX|Dejounte Murray": "21"
+  "PHX|Dejounte Murray": "21",
+  "SAC|Domantas Sabonis": "23"
  },
- "last_trigger": 1798763654,
+ "last_trigger": 1798765455,
  "triggers": [
   {
    "at": "17:19",
@@ -180,9 +181,12 @@
    "why": [
     "NO Michael Porter Jr. (31 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "19:04",
+   "why": [
+    "PHX Dejounte Murray (24 mpg): not listed -> Day-To-Day"
+   ]
   }
- ],
- "pending": [
-  "PHX Dejounte Murray (24 mpg): not listed -> Day-To-Day"
  ]
 }
