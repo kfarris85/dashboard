@@ -673,8 +673,11 @@ def main():
     if FAKE:
         G, fake = fake_playoffs(G); left = left.iloc[:0]
     post = left.empty
-    if AUTO and RUN == 'sat' and post != (NOW.hour < 15):      # regular season: Saturday evening; playoffs: Saturday morning, before the first game
-        log(f"the Saturday {'morning run is for the playoffs' if NOW.hour < 15 else 'evening run is for the regular season'}: nothing to do"); return
+    # Saturday evening in the regular season, Saturday morning in the playoffs. Jan 1 2027: also the morning in a regular-season week with a
+    # Saturday game (mid-December on): those kicked off before the evening update, so they never got one.
+    satgames = not post and any(k.date() == TODAY and k > NOW for k in (kickoff_dt(g) for _, g in left[left.week == left.week.min()].iterrows()))
+    if AUTO and RUN == 'sat' and not (satgames if NOW.hour < 15 and not post else post == (NOW.hour < 15)):
+        log(f"the Saturday {'morning run is for the playoffs and weeks with a Saturday game' if NOW.hour < 15 else 'evening run is for the regular season'}: nothing to do"); return
     if post:
         week, G = playoff_round(G); left = G[(G.season == SEASON) & (G.week == week)]
         if week is None:

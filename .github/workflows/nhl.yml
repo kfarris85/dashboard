@@ -10,8 +10,15 @@ on:
   # GitHub's own schedule ran these 7-9 hours late on Dec 7-8 2026, so it is no longer used here.
     # clock: '17 15 * 1-6,10-12 *'   # 9:17 AM CT (weekend/holiday matinees start at noon)
     # clock: '47 19 * 1-6,10-12 *'   # 1:47 PM CT (fastRhockey data updates ~7 AM CT; most games start 6 PM CT+)
+    # clock: '17 3 * 1-6,10-12 *'    # 9:17 PM CT (Jan 1 2027): tomorrow's early picks at tonight's line (data/nhl/eve/)
     # clock: '17 22 * 1-6,10-12 *'   # 4:17 PM CT backup / late-line refresh for games not started yet
   workflow_dispatch:
+    inputs:
+      run:
+        description: 'auto, day (today''s picks), or eve (tomorrow''s early picks; auto does this after 8 PM CT)'
+        type: choice
+        options: [auto, day, eve]
+        default: auto
 
 permissions:
   contents: write
@@ -55,7 +62,9 @@ jobs:
       - name: Run model
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-        run: python3 -I scripts/nhl_daily.py . "$RUNNER_TEMP/nhl"
+        run: |
+          run="${{ inputs.run }}"; flag=""; [ "$run" = eve ] && flag="--eve"; [ "$run" = day ] && flag="--day"
+          python3 -I scripts/nhl_daily.py . "$RUNNER_TEMP/nhl" $flag
       - name: Commit and push
         if: always()
         run: |

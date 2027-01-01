@@ -648,6 +648,24 @@ def totals(sbt, picks):
 EVE = '--eve' in sys.argv or ('--day' not in sys.argv and AUTO_RUN and NOW.hour >= 17)   # 5:41 PM and 8:41 PM runs
 
 
+def early_picks(D):
+    """Jan 1 2027 (the owner): tomorrow's picks from the live (upgraded) model for the site to show tonight -> data/cbb/eve/<date>.csv.
+    Separate from the locked test below, and never graded: the 8 AM picks replace them. A problem here doesn't stop the test."""
+    try:
+        import learn
+        sbt, pt = scoreboard(D); _, p1 = scoreboard(TODAY); _, p2 = scoreboard(Y1)
+        d1_only(sbt, pt)
+        res = model_run(sbt, pt, p1, p2, day=D, upgraded=learn.use(REPO, 'cbb') != 'old')
+        rows = [p for p in res[0] if num(p['Vegas Win % (pick)']) is not None] if res else []
+        log(f'early picks for {D}: {len(rows)} of {len(res[0]) if res else 0} games have a line')
+        if not rows or SHADOW:
+            return
+        totals(sbt, rows)
+        write_csv(os.path.join(OUT, 'eve', f'{D}.csv'), rows, list(rows[0].keys()))
+    except Exception as e:
+        warnings.append(f'early picks for {D} not saved: {e}')
+
+
 def eve():
     """5:41 PM and 8:41 PM CT (Dec 12 2026 timing check: openers post ~3-5 PM CT and a third of the move toward the
     model is gone by 8 PM, so the first run goes right after they post; the 8:41 run adds only games whose line came
@@ -663,6 +681,7 @@ def eve():
             old = list(csv.DictReader(open(path)))
         except Exception:
             old = []
+    early_picks(D)
     if AUTO_RUN and old and NOW.hour < 19:
         return log(f'night-before log for {D} already saved - nothing to do')
     captured = NOW.strftime('%Y-%m-%d %H:%M')

@@ -107,7 +107,7 @@ def capture(log):
     jobs = []
     for lg in PATH:
         # Dec 13 2026: every pick, not just ★/✓, so the blend test (model vs ESPN vs market) has a real sample
-        games = [g for g in (P.get(lg) or {}).get('games', []) if g.get('pick') and g.get('date') in keep]
+        games = [g for g in (P.get(lg) or {}).get('games', []) if g.get('pick') and not g.get('early') and g.get('date') in keep]
         if not games:
             continue
         evs = None

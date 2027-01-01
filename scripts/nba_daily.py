@@ -1,7 +1,7 @@
 """NBA daily model on GitHub Actions (built Dec 4, 2026 to replace the Claude scheduled task
 "Daily NBA Model Briefing" once its shadow runs match).
 
-usage: python3 -I scripts/nba_daily.py <repo dir> <hoopr-nba-data dir> [--shadow] [--run am|pm]
+usage: python3 -I scripts/nba_daily.py <repo dir> <hoopr-nba-data dir> [--shadow] [--run am|pm|late|eve]
 
   1. model scripts from Drive ("scripts v2"), every file listed in MANIFEST.sha256 checked
   2. build_data.py on the hoopR NBA data (sparse clone made by the workflow)
@@ -30,9 +30,11 @@ HOOPR = os.path.abspath(sys.argv[2])
 SHADOW = '--shadow' in sys.argv
 CT, ET = ZoneInfo('America/Chicago'), ZoneInfo('America/New_York')
 NOW = datetime.now(CT)
-TODAY = NOW.date()
+RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('am' if NOW.hour < 12 else 'eve' if NOW.hour >= 20 else 'late' if NOW.hour >= 17 else 'pm')
+# 'eve' (Jan 1 2027, the owner): 9:07 PM CT, TOMORROW's games against tonight's line -> data/nba/eve/<date>.csv. The site shows them as early
+# picks until the real ones replace them. Never graded as picks; the line test is data/nba/clv_eve/. The 10 AM run refreshes the evening games.
+TODAY = NOW.date() + timedelta(days=1 if RUN == 'eve' else 0)      # the day being priced
 Y1 = TODAY - timedelta(days=1)
-RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('am' if NOW.hour < 12 else 'late' if NOW.hour >= 17 else 'pm')
 # 'late' (Dec 12 2026, 5:47 PM CT): re-prices tonight's games that haven't tipped with the newest injury news and official
 # report (data/nba/late/<date>.json). Since Jan 1 2027 (the owner) that run also LOCKS the graded picks for games that haven't tipped; the 3 PM
 # version is kept in data/nba/three_pm/. A news-triggered re-price (--force) is still display only.
@@ -161,7 +163,7 @@ def official_report(data):
     t = datetime.now(ET).replace(second=0, microsecond=0)
     t -= timedelta(minutes=t.minute % 15)
     for _ in range(4 * 14):
-        if t.date() != TODAY:
+        if t.date() != NOW.astimezone(ET).date():      # the evening reports already list tomorrow's games
             break
         url = f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{t:%Y-%m-%d}_{t:%I}_{t:%M}{t:%p}.pdf"
         b = get(url, binary=True)
@@ -627,6 +629,19 @@ def grade_all():
         res = grade_clv(L, str(d), rows, finals[d], key='clv_am', prefix='NBA AM CLV Results')
         write_csv(os.path.join(OUT, 'clv_am', f'results_{d}.csv'), res, CLV_RES)
         log(f'morning-line CLV graded {d}: {len(res)} rows')
+    for k in range(1, 6):      # night-before line test (Jan 1 2027), graded the same way in its own ledger
+        d = TODAY - timedelta(days=k)
+        p = os.path.join(OUT, 'clv_eve', f'picks_{d}.csv')
+        if not os.path.exists(p) or os.path.exists(os.path.join(OUT, 'clv_eve', f'results_{d}.csv')):
+            continue
+        rows = list(csv.DictReader(open(p)))
+        if d not in finals:
+            finals[d] = finals_for(d)[0]
+        if not rows or not all(str(r['game_key']) in finals[d] for r in rows):
+            continue
+        res = grade_clv(L, str(d), rows, finals[d], key='clv_eve', prefix='NBA Night-before CLV Results')
+        write_csv(os.path.join(OUT, 'clv_eve', f'results_{d}.csv'), res, CLV_RES)
+        log(f'night-before CLV graded {d}: {len(res)} rows')
     os.makedirs(OUT, exist_ok=True)
     json.dump(L, open(os.path.join(OUT, 'record.json'), 'w'), ensure_ascii=False, indent=1)
     try:
@@ -635,6 +650,18 @@ def grade_all():
     except Exception as e:
         warnings.append(f'Season Tracker not updated: {e}')
     return L
+
+
+def save_eve(sheet):
+    """Early picks: games with a Vegas price only. Shown on the site until the real pick is saved; never graded as a pick."""
+    rows = [s for s in sheet if num(s['Vegas Win % (pick)']) is not None]
+    log(f'early picks for {TODAY}: {len(rows)} of {len(sheet)} games have a line: ' + ', '.join(f"{s['Away']}@{s['Home']} {s['Probable Winner']} {s['Win %']}%" for s in rows))
+    if SHADOW or not rows:
+        return
+    p = os.path.join(OUT, 'eve', f'{TODAY}.csv')
+    new = {str(s['Game ID']) for s in rows}
+    old = [r for r in csv.DictReader(open(p)) if r['Game ID'] not in new] if os.path.exists(p) else []
+    write_csv(p, old + rows, list(rows[0].keys()))
 
 
 def lock_late(sheet, now=None):
@@ -702,7 +729,7 @@ def main():
     data, out = os.path.join(TMP, 'data'), os.path.join(TMP, 'out')
     os.makedirs(data); os.makedirs(out)
     L = None
-    if not SHADOW and RUN != 'late':
+    if not SHADOW and RUN not in ('late', 'eve'):
         try:
             L = grade_all()
         except Exception as e:
@@ -727,6 +754,8 @@ def main():
     def in_slate(r):
         if r['status'] != 'STATUS_SCHEDULED' or types.get(r['game_id']) == 1:
             return False
+        if RUN == 'eve':
+            return True
         h = int(r['tip_ct'][11:13])
         return h < 16 if RUN == 'am' else h >= 16
     slate = [r for r in rows if in_slate(r)]
@@ -766,7 +795,7 @@ def main():
     run(*args)
     upgraded = json.load(open(os.path.join(out, 'model_info.json'))).get('model') == 'upgraded'
     new_out = out; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import learn
-    if RUN != 'late':       # Dec 31 2026: strength from each team's last lineup, for the opening-line paper test (nba_open.py). Never stops the picks.
+    if RUN not in ('late', 'eve'):       # Dec 31 2026: strength from each team's last lineup, for the opening-line paper test (nba_open.py). Never stops the picks.
         try:
             run(sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nba_open.py'), sd, data, os.path.join(REPO, 'data', 'watch'),
                 os.path.join(data if SHADOW else OUT, 'open.json'), str(TODAY))
@@ -801,12 +830,21 @@ def main():
                                            # market and stayed 40-43% even with that bias removed. Formula Total still shows.
     if RUN == 'late':
         return late_update(sheet, late_path)
+    if RUN == 'eve':
+        save_eve(sheet)
+        pe = os.path.join(OUT, 'clv_eve', f'picks_{TODAY}.csv')
+        if not SHADOW and not os.path.exists(pe):      # the first price of the night is the test; a second run doesn't change it
+            cr = clv_rows(sheet, NOW.strftime('%Y-%m-%d %H:%M'), 'eve')
+            if cr:
+                write_csv(pe, cr, CLV_COLS)
+        return log('notes: ' + ' | '.join(notes))
     if morning:
         captured = datetime.fromtimestamp(os.path.getmtime(os.path.join(data, 'sb_today.json')), CT).strftime('%Y-%m-%d %H:%M')
         am = clv_rows(sheet, captured, 'am')
         write_csv(am_path, am, CLV_COLS)
         log(f'morning-line log: {len(am)} games saved to data/nba/clv_am/picks_{TODAY}.csv')
         ids = {r['game_id'] for r in slate}
+        save_eve([x for x in sheet if str(x['Game ID']) not in ids])   # Jan 1 2027: tonight's games show these until the 3 PM picks
         sheet = [x for x in sheet if str(x['Game ID']) in ids]   # publish only this run's (early) games
         if not sheet:
             return log('no early games to publish - morning log only')

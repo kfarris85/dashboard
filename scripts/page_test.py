@@ -161,7 +161,7 @@ try:
         if not in_season(lg) or ct.hour < hr: continue
         n_espn = espn_games(lg)
         if not n_espn: continue
-        have = [g for g in (P.get(lg) or {}).get("games") or [] if str(g.get("date"))[:10] == today]
+        have = [g for g in (P.get(lg) or {}).get("games") or [] if str(g.get("date"))[:10] == today and not g.get("early")]
         check(len(have) > 0, f"{lg.upper()} has picks for today ({len(have)} picks, ESPN lists {n_espn} games)")
     for lg, days in (("nfl", 5), ("cfb", 8)):
         if not in_season(lg): continue

@@ -107,11 +107,15 @@ class Live:
             if run == 'sat':
                 r['Changed vs Wed'] = self.changed(W.get((self.clean(p['Away']), self.clean(p['Home']))), p)
             rows.append(r)
-        cols = PICK_COLS[:15] + (['Changed vs Wed'] if run == 'sat' else []) + PICK_COLS[15:]
         path = os.path.join(self.D, 'picks', f'{self.w.SEASON}_wk{week:02d}_{run}.csv')
+        if run == 'sat':      # Jan 1 2027: a second Saturday run keeps the morning's rows for games that have kicked off since
+            new = {(self.clean(r['Away']), self.clean(r['Home'])) for r in rows}
+            kept = [r for r in (self.read(path) if os.path.exists(path) else []) if (self.clean(r['Away']), self.clean(r['Home'])) not in new]
+            saved, rows = rows, kept + rows
+        cols = PICK_COLS[:15] + (['Changed vs Wed'] if run == 'sat' else []) + PICK_COLS[15:]
         self.write(path, rows, cols)
         self.w.log(f'saved {os.path.relpath(path, self.D)} ({len(rows)} games)')
-        return rows
+        return saved if run == 'sat' else rows
 
     def changed(self, wed, sat):
         if not wed:
@@ -266,6 +270,8 @@ class Live:
                          'side': H if home else A, 'side_spread_at_pick': f'{ss:g}', 'side_ml_at_pick': '' if sml in (None, '') else f'{float(sml):g}',
                          'side_novig_at_pick': '' if nv is None else f'{nv:.1f}', 'model_edge': f'{(ps - po) + ss:.1f}'})
         path = os.path.join(self.D, 'clv', f'picks_{self.ptag(run)}.csv')
+        if run == 'sat' and os.path.exists(path):
+            new = {r['game_key'] for r in rows}; rows = [r for r in self.read(path) if r['game_key'] not in new] + rows
         self.write(path, rows, CLV_COLS)
         self.w.log(f'CLV log: {len(rows)} games -> {os.path.relpath(path, self.D)}')
         return rows

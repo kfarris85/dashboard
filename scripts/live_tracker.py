@@ -172,6 +172,7 @@ def update_pick_seen():
     cutoff = (NOW - dt.timedelta(days=10)).strftime("%Y-%m-%d"); n = 0
     for lg, b in P.items():
         for pk in (b or {}).get("games", []) or []:
+            if pk.get("early"): continue      # the clock starts when the real pick is saved
             k = pick_key(lg, pk)
             if k not in seen: seen[k] = TS; n += 1
     seen = {k: v for k, v in seen.items() if k.split("|")[-1] >= cutoff}

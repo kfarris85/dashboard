@@ -23,7 +23,11 @@ import nhl_lineup
 LOG = []
 
 REPO, DATA = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-CT = ZoneInfo('America/Chicago'); NOW = datetime.now(CT); TODAY = NOW.date(); Y1 = TODAY - timedelta(days=1)
+CT = ZoneInfo('America/Chicago'); NOW = datetime.now(CT)
+# --eve (Jan 1 2027, the owner): 9:17 PM CT, TOMORROW's games at tonight's line -> data/nhl/eve/<date>.json. Shown as early picks until the
+# morning run replaces them; never graded or logged.
+EVE = '--eve' in sys.argv or ('--day' not in sys.argv and NOW.hour >= 20)
+TODAY = NOW.date() + timedelta(days=1 if EVE else 0); Y1 = TODAY - timedelta(days=1)
 SEASON = TODAY.year + 1 if TODAY.month >= 8 else TODAY.year
 LABEL = f'{SEASON - 1}-{str(SEASON)[2:]}'
 OUT = os.path.join(REPO, 'data', 'nhl')
@@ -220,25 +224,46 @@ def tracker(rows):
     log(f'Season Tracker: {len(new)} NHL rows added')
 
 
+def game(p):
+    """one saved pick in the dashboard's picks format"""
+    v = num(p['Vegas Win % (pick)'])
+    return {'id': p['Game ID'], 'date': p['Date'], 'away': p['Away'], 'home': p['Home'], 'pick': p['Probable Winner'],
+            'win': int(float(p['Win %'])), 'conf': p['Confidence'], 'best': p['Best Pick'] == '★',
+            'vegas': None if v is None else int(v), 'line': p['Puck Line'], 'spreadPick': p['Puck Line Pick'],
+            'cover': int(float(p['Cover %'])), 'agrees': v is None or v >= 50,
+            'proj': [num(p['Proj Away']), num(p['Proj Home'])], 'fTotal': num(p['Model Total']),
+            'total': num(p['Market Total']), 'lean': p['Total Lean'], 'why': p['Why']}
+
+
 def block():
-    games = []
-    for d in (Y1, TODAY):
-        for p in read_csv(os.path.join(OUT, 'picks', f'{d}.csv')):
-            v = num(p['Vegas Win % (pick)'])
-            games.append({'id': p['Game ID'], 'date': p['Date'], 'away': p['Away'], 'home': p['Home'], 'pick': p['Probable Winner'],
-                          'win': int(float(p['Win %'])), 'conf': p['Confidence'], 'best': p['Best Pick'] == '★',
-                          'vegas': None if v is None else int(v), 'line': p['Puck Line'], 'spreadPick': p['Puck Line Pick'],
-                          'cover': int(float(p['Cover %'])), 'agrees': v is None or v >= 50,
-                          'proj': [num(p['Proj Away']), num(p['Proj Home'])], 'fTotal': num(p['Model Total']),
-                          'total': num(p['Market Total']), 'lean': p['Total Lean'], 'why': p['Why']})
+    games = [game(p) for d in (Y1, TODAY) for p in read_csv(os.path.join(OUT, 'picks', f'{d}.csv'))]
     b = {'sheet': f'{LABEL} NHL Picks ({TODAY:%b %d})', 'url': '', 'games': games, 'updated': NOW.isoformat(timespec='seconds')}
     json.dump(b, open(os.path.join(OUT, 'block.json'), 'w'), ensure_ascii=False, indent=0)
+
+
+def eve(P):
+    games = [g for g in games_from(get(f'{SB}?dates={TODAY:%Y%m%d}')) if g['season_type'] in (2, 3) and g['state'] == 'pre' and None not in (g['hml'], g['aml'])]
+    log(f'early picks for {TODAY}: {len(games)} games with a line')
+    if not games:
+        return
+    G = M.load(DATA, range(SEASON - 2, SEASON + 1)); last = G.date.max().date()
+    if (TODAY - last).days > 3:
+        problems.append(f'NHL data looks stale (latest final {last})')
+    G = M.attach_xg(G, M.load_xg(DATA, range(SEASON - 1, SEASON + 1)))
+    R = M.fit(G, pd.Timestamp(TODAY), dict(P)); rank = {t: i + 1 for i, (t, _) in enumerate(sorted(M.power(R).items(), key=lambda x: -x[1]))}
+    tired = {t for g in games_from(get(f'{SB}?dates={Y1:%Y%m%d}')) if g['season_type'] in (2, 3) for t in (g['home'], g['away'])}      # plays tonight, final or not
+    rows = [r for r in (price(R, g, rank, tired) for g in games) if r]
+    os.makedirs(os.path.join(OUT, 'eve'), exist_ok=True)
+    json.dump([game({k: str(v) for k, v in r.items()}) for r in rows], open(os.path.join(OUT, 'eve', f'{TODAY}.json'), 'w'), ensure_ascii=False, indent=0)
+    log(', '.join(f"{r['Away']}@{r['Home']} {r['Probable Winner']} {r['Win %']}%" for r in rows))
 
 
 def main():
     if 7 <= TODAY.month <= 9:
         return log('offseason')
     P = json.load(open(os.path.join(OUT, 'params.json')))
+    if EVE:
+        return eve(P)
     # 1. grade yesterday (and the day before, in case a late game wasn't final last run)
     graded = []
     for d in (Y1 - timedelta(days=1), Y1):

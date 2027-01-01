@@ -10,6 +10,7 @@ on:
     # clock: '47 15 * 1 1'         # Mondays in January 9:47 AM CT: re-price a playoff game still to come this week (Jan 1 2027; the
     #                                title game is a Monday and its picks are from Thursday). Live: saves only the _upd picks file, and
     #                                does nothing when every picked game has started. The Thursday picks stay the graded ones.
+    # clock: '25 13 * 1,8-12 6'    # Saturdays 7:25 AM CT (Jan 1 2027): this week's games not started yet at Saturday's lines. Same _upd file: shown, never graded.
     # live: '36 13 * 1,8-12 4' (Thu 7:36 AM CT) and '37 1 * 1,8-12 1' (Sun 7:37 PM CT), the Claude tasks' times
   workflow_dispatch:
     inputs:
@@ -51,7 +52,7 @@ jobs:
           MODE_INPUT: ${{ inputs.mode }}
         run: |
           M="${MODE_INPUT:-$MODE}"; A=""
-          if [ -z "$MODE_INPUT" ] && [ "${RUN_INPUT:-auto}" = auto ] && [ "$(TZ=America/Chicago date +%u)" = 1 ]; then M=live; RUN_INPUT=reprice; fi
+          if [ -z "$MODE_INPUT" ] && [ "${RUN_INPUT:-auto}" = auto ] && { [ "$(TZ=America/Chicago date +%u)" = 1 ] || [ "$(TZ=America/Chicago date +%u)" = 6 ]; }; then M=live; RUN_INPUT=reprice; fi
           echo "MODE_RUN=$M" >> "$GITHUB_ENV"; echo "RUN_RUN=$RUN_INPUT" >> "$GITHUB_ENV"
           [ "$M" = live ] && A="--live"; [ "$M" = test ] && A="--test"
           if [ -n "$RUN_INPUT" ] && [ "$RUN_INPUT" != auto ]; then A="$A --run $RUN_INPUT"; fi

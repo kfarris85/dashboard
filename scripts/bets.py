@@ -56,6 +56,8 @@ def find(now, picks, lines, kal, have):
         K = (kal.get('games') or {}).get(lg) or []
         L = [(k.split('|')[1], g) for k, g in lines.items() if k.startswith(lg + '|') and g.get('state') == 'pre' and when(g['date']) > now] if K else []
         for p in (b or {}).get('games') or [] if K else []:
+            if p.get('early'):      # the night-before price isn't the pick yet
+                continue
             try:
                 w = float(p['win'])
             except (KeyError, TypeError, ValueError):

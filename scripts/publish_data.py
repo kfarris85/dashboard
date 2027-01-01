@@ -404,6 +404,29 @@ def LBL_NBA():
     return f'{y - 1}-{str(y)[2:]}'
 
 
+def nba_game(r):
+    gid = str(r['Game ID']).strip()
+    hs = num(r.get('Home Spread'))
+    line = None
+    if hs is not None:
+        line = f"{r['Home']} {hs:g}" if hs <= 0 else f"{r['Away']} -{hs:g}"
+        line = line.replace(' 0', ' PK') if hs == 0 else line
+    conf = r.get('Confidence', '')
+    g = {'id': gid, 'date': r.get('Date'), 'away': r['Away'], 'home': r['Home'], 'pick': r['Probable Winner'],
+         'win': num(r['Win %']), 'conf': conf.replace('★', '').strip(), 'best': '★' in (r.get('Best Pick', '') + conf),
+         'vegas': num(r.get('Vegas Win % (pick)'))}
+    put(g, 'kalshi', num(r.get('Kalshi Win % (pick)')))
+    put(g, 'line', line)
+    put(g, 'spreadPick', txt(r.get('Spread Pick'))); put(g, 'cover', num(r.get('Cover %')))
+    g['agrees'] = not str(r.get('Disagrees with Vegas', '')).strip().lower().startswith(('y', 'true', '✓', 'disagree'))
+    pa, ph = num(r.get('Proj Away')), num(r.get('Proj Home'))
+    if pa is not None and ph is not None:
+        g['proj'] = [pa, ph]
+    put(g, 'fTotal', num(r.get('Formula Total'))); put(g, 'total', num(r.get('Market Total'))); put(g, 'lean', txt(r.get('Total Lean')))
+    put(g, 'why', txt(r.get('Why')))
+    return g
+
+
 def pk_nba():
     if not (NOW.month >= 10 or NOW.month <= 6):
         picks['nba'] = {'sheet': '', 'url': '', 'games': []}; return
@@ -427,25 +450,7 @@ def pk_nba():
             gid = str(r.get('Game ID', '')).strip()
             if not gid:
                 continue
-            hs = num(r.get('Home Spread'))
-            line = None
-            if hs is not None:
-                line = f"{r['Home']} {hs:g}" if hs <= 0 else f"{r['Away']} -{hs:g}"
-                line = line.replace(' 0', ' PK') if hs == 0 else line
-            conf = r.get('Confidence', '')
-            g = {'id': gid, 'date': r.get('Date'), 'away': r['Away'], 'home': r['Home'], 'pick': r['Probable Winner'],
-                 'win': num(r['Win %']), 'conf': conf.replace('★', '').strip(), 'best': '★' in (r.get('Best Pick', '') + conf),
-                 'vegas': num(r.get('Vegas Win % (pick)'))}
-            put(g, 'kalshi', num(r.get('Kalshi Win % (pick)')))
-            put(g, 'line', line)
-            put(g, 'spreadPick', txt(r.get('Spread Pick'))); put(g, 'cover', num(r.get('Cover %')))
-            g['agrees'] = not str(r.get('Disagrees with Vegas', '')).strip().lower().startswith(('y', 'true', '✓', 'disagree'))
-            pa, ph = num(r.get('Proj Away')), num(r.get('Proj Home'))
-            if pa is not None and ph is not None:
-                g['proj'] = [pa, ph]
-            put(g, 'fTotal', num(r.get('Formula Total'))); put(g, 'total', num(r.get('Market Total'))); put(g, 'lean', txt(r.get('Total Lean')))
-            put(g, 'why', txt(r.get('Why')))
-            byid[gid] = g
+            byid[gid] = nba_game(r)
     if repo:
         name = repo[-1][1]; url = 'https://github.com/kfarris85/dashboard/tree/main/data/nba/picks'
     else:
@@ -608,6 +613,14 @@ def cbb():
                 v[f] = i + 1
         ranks['teams'] = T; ranks['n'] = len(T)
     picks['cbb'] = block
+    eve = [p for dd in (TODAY, TODAY + timedelta(days=1)) for p in [os.path.join(repo_cbb, 'eve', f'{dd}.csv')] if os.path.exists(p)]
+    if eve:      # the same converter on tonight's early picks; a problem there never blocks the real ones
+        try:
+            o2 = os.path.join(d, 'out_eve'); os.makedirs(o2)
+            run(sys.executable, '-I', os.path.join(d, 'dashboard_json.py'), o2, title, url, pdate.isoformat(), power_path, *eve)
+            EARLY['cbb'] = json.load(open(os.path.join(o2, 'cbb_block.json')))['games']
+        except Exception as e:
+            notes.append(f'cbb early picks skipped: {e}')
     emit('cbb_ranks.json', ranks, lambda o, n: o.get('teams') == n.get('teams'))
 
 
@@ -812,6 +825,33 @@ def cfb_ranks():
          lambda o, n: o.get('teams') == n['teams'])
 
 
+# ================= early picks (Jan 1 2027) =================
+# Tomorrow's games priced the night before (data/<league>/eve/<date>: NBA 9:07 PM CT, hockey 9:17, college basketball 5:41 and 8:41), plus
+# tonight's NBA games from the 10 AM run. They fill in only where the real pick isn't saved yet and carry 'early': true: no ★, never graded,
+# and the jobs that log picks (bets.py, bpi_watch.py, live_tracker.py, value_log) skip them.
+EARLY = {}
+
+
+def add_early():
+    days = (TODAY, TODAY + timedelta(days=1))
+    for lg in ('nba', 'nhl'):
+        EARLY[lg] = []
+        for dd in days:
+            p = os.path.join(DATA, lg, 'eve', f"{dd}.{'csv' if lg == 'nba' else 'json'}")
+            if os.path.exists(p):
+                EARLY[lg] += [nba_game(r) for r in csv.DictReader(open(p, encoding='utf-8'))] if lg == 'nba' else json.load(open(p))
+    for lg, games in EARLY.items():
+        b = new_picks['leagues'].get(lg)
+        if not b or not isinstance(b.get('games'), list):
+            continue
+        have = {str(g.get('id')) for g in b['games'] if not g.get('early')}
+        new = [dict(g, early=True, best=False) for g in games if str(g['id']) not in have and g.get('date') in [str(x) for x in days]
+               and all(g.get(k) not in (None, '') for k in ('date', 'away', 'home', 'pick', 'win'))]
+        b['games'] = [g for g in b['games'] if not g.get('early')] + new
+        if new:
+            log(f'{lg}: {len(new)} early picks')
+
+
 # ================= run =================
 step('history', history)
 for name, fn in (('NFL picks', pk_nfl), ('NBA picks', pk_nba), ('CFB picks', pk_cfb), ('MLB picks', pk_mlb), ('CBB', cbb)):
@@ -845,6 +885,8 @@ for _lg in ('epl', 'mls'):
         new_picks['leagues'][_lg] = {k: _b[k] for k in ('sheet', 'url', 'games')}
     elif existing['leagues'].get(_lg):
         new_picks['leagues'][_lg] = existing['leagues'][_lg]
+
+step('early picks', add_early)
 
 if SHADOW:  # side-by-side report against what the Claude task published
     for lg in new_picks['leagues']:
@@ -929,7 +971,10 @@ def market_layer():
         fl = ML.follow(lg, block.get('games', []))
         if fl:
             log(f'{lg}: {fl} picks follow the Vegas favorite')
-        ML.log_values(vlog, lg, block.get('games', []), TODAY.isoformat(), stamp())
+        for g in block.get('games', []):
+            if g.get('early') and (g.get('value') or {}).get('kind') != 'alert':      # the college line alert is made for the night-before number
+                g['best'] = False; g.pop('value', None)
+        ML.log_values(vlog, lg, [g for g in block.get('games', []) if not g.get('early')], TODAY.isoformat(), stamp())
     stars = sum(g.get('best', False) for b in new_picks['leagues'].values() for g in b.get('games', []))
     log(f'market layer: weights {json.dumps({k: v.get("w_use") for k, v in ev.get("leagues", {}).items()})}; '
         f'rules {json.dumps(ev.get("rules", {}))}; {stars} value ★ on the board, {len(vlog) - n0} newly logged')

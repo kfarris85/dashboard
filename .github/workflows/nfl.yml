@@ -15,7 +15,7 @@ on:
     # live (Dec 20, 2026): the Claude tasks' old times (Sep-Jan only)
     # clock: '36 13 * 1-2,9-12 3' # Wed 7:36 AM CT
     # clock: '37 0 * 1,9-12 0'    # Sat 6:37 PM CT (Sunday 00:37 UTC), regular season only
-    # clock: '37 15 * 1-2 6'      # Sat 9:37 AM CT, playoffs only (they have Saturday games). The script skips the one that doesn't apply
+    # clock: '37 15 * 1-2,12 6'   # Sat 9:37 AM CT, playoffs and regular-season weeks with a Saturday game. The script skips the one that doesn't apply
   workflow_dispatch:
     inputs:
       run:
