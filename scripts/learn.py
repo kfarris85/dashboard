@@ -25,12 +25,13 @@ SW_N, SW_T = 150, 3.0
 # that already won on past games it wasn't tuned on carries that evidence: PAST = (average gain a game, standard error). It moves up when past
 # and live together reach PA_T, with PA_N live games that also lean its way. Once only: after any switch, live games alone decide.
 PA_N, PA_T = 60, 2.5
-PAST = {'nfl': ('new', .114, .0487), 'epl': ('new', .0099, .0041), 'mls': ('new', .0064, .00304)}
+PAST = {'nfl': ('new', .114, .0487), 'epl': ('new', .0099, .0041), 'mls': ('new', .0064, .00304),
+        'nhl_lineup': ('new', .0013, .0007)}      # knowing only the last game's 18 and the starter; side by side since Jan 1 2027, emails when ready
 TU_N, TU_T, TU_LO, TU_HI = 300, 3.0, .85, 1.25
 DR_N, DR_T = 60, 3.0
-NAME = {'cbb': 'College hoops', 'nba': 'NBA', 'nhl': 'NHL', 'nfl': 'NFL', 'cfb': 'College football', 'epl': 'Premier League', 'mls': 'MLS'}
+NAME = {'cbb': 'College hoops', 'nba': 'NBA', 'nhl': 'NHL', 'nhl_lineup': 'NHL lineups', 'nfl': 'NFL', 'cfb': 'College football', 'epl': 'Premier League', 'mls': 'MLS'}
 AUTO = {'cbb', 'nba', 'nhl', 'nfl'}          # switched by cbb_daily.py, nba_daily.py, nhl_daily.py, nfl_weekly.py through use()
-START = {'cbb': 'new', 'nba': 'new', 'nhl': 'new', 'cfb': 'new', 'epl': 'old', 'mls': 'old', 'nfl': 'new'}      # NFL: the owner moved it to the upgraded model Dec 31 2026
+START = {'cbb': 'new', 'nba': 'new', 'nhl': 'new', 'nhl_lineup': 'old', 'cfb': 'new', 'epl': 'old', 'mls': 'old', 'nfl': 'new'}      # NFL: the owner moved it to the upgraded model Dec 31 2026
 SINCE = '2026-12-23'
 
 

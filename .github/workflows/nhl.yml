@@ -43,7 +43,15 @@ jobs:
               "https://raw.githubusercontent.com/sportsdataverse/fastRhockey-nhl-data/main/nhl/pbp/parquet/play_by_play_$y.parquet" \
               || { echo "play-by-play $y not downloaded"; rm -f "nhl/pbp/parquet/play_by_play_$y.parquet"; }
           done
-          ls -la nhl/pbp/parquet
+          # box scores for the lineup side-by-side (Jan 1 2027, ~0.5 MB a season)
+          for k in skater_box goalie_box; do
+            mkdir -p "nhl/$k/parquet"
+            for y in $((Y-3)) $((Y-2)) $((Y-1)) $Y; do
+              curl -sfL --retry 3 -o "nhl/$k/parquet/${k}_$y.parquet" "https://raw.githubusercontent.com/sportsdataverse/fastRhockey-nhl-data/main/nhl/$k/parquet/${k}_$y.parquet" \
+                || { echo "$k $y not downloaded"; rm -f "nhl/$k/parquet/${k}_$y.parquet"; }
+            done
+          done
+          ls -la nhl/pbp/parquet nhl/skater_box/parquet
       - name: Run model
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

@@ -33,7 +33,8 @@ TODAY = NOW.date()
 Y1 = TODAY - timedelta(days=1)
 RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('am' if NOW.hour < 12 else 'late' if NOW.hour >= 17 else 'pm')
 # 'late' (Dec 12 2026, 5:47 PM CT): re-prices tonight's games that haven't tipped with the newest injury news and official
-# report, for display only (data/nba/late/<date>.json). The 3 PM picks stay the graded picks.
+# report (data/nba/late/<date>.json). Since Jan 1 2027 (the owner) that run also LOCKS the graded picks for games that haven't tipped; the 3 PM
+# version is kept in data/nba/three_pm/. A news-triggered re-price (--force) is still display only.
 SEASON = TODAY.year + 1 if TODAY.month >= 8 else TODAY.year
 LABEL = f'{SEASON - 1}-{str(SEASON)[2:]}'
 SUFFIX = ' early' if RUN == 'am' else ''
@@ -635,8 +636,30 @@ def grade_all():
     return L
 
 
+def lock_late(sheet, now=None):
+    """Jan 1 2027 (the owner): the 5:47 PM price is the graded pick for every game that hasn't tipped and has a Vegas price.
+    Replaces those rows in data/nba/picks/<date>.csv and the line log data/nba/clv/picks_<date>.csv. -> the game ids locked."""
+    import shutil
+    now = now or datetime.now(CT); pf, cf = os.path.join(OUT, 'picks', f'{TODAY}.csv'), os.path.join(OUT, 'clv', f'picks_{TODAY}.csv')
+    if not os.path.exists(pf):
+        return []
+    old = list(csv.DictReader(open(pf))); ids = {r['Game ID'] for r in old}
+    tip = lambda s: datetime.strptime(f"{s['Date']} {s['Tip (CT)']}", '%Y-%m-%d %I:%M %p').replace(tzinfo=CT)
+    new = {str(s['Game ID']): s for s in sheet if str(s['Game ID']) in ids and num(s['Vegas Win % (pick)']) is not None and tip(s) > now}
+    if not new:
+        return []
+    keep = os.path.join(OUT, 'three_pm', f'{TODAY}.csv'); os.makedirs(os.path.dirname(keep), exist_ok=True)
+    if not os.path.exists(keep):
+        shutil.copy(pf, keep)
+    write_csv(pf, [new.get(r['Game ID'], r) for r in old], list(old[0].keys()))
+    if os.path.exists(cf):
+        c = {str(x['game_key']): x for x in clv_rows(list(new.values()), now.strftime('%Y-%m-%d %H:%M'), 'late')}
+        write_csv(cf, [c.get(str(x['game_key']), x) for x in csv.DictReader(open(cf))], CLV_COLS)
+    return sorted(new)
+
+
 def late_update(sheet, path):
-    """Display-only re-price: what changed since the 3 PM picks (late scratches, the newest official report)."""
+    """What changed since the saved picks (late scratches, the newest official report). The 5:47 PM run then locks it in, see lock_late."""
     old = {r['Game ID']: r for r in picks_for(TODAY) or []}
     games, flips = {}, []
     for s in sheet:
@@ -656,9 +679,12 @@ def late_update(sheet, path):
     if SHADOW:
         return log(f'[late] {len(games)} games re-priced; flips: {flips or "none"}')
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    locked = [] if FORCE else lock_late(sheet)
+    for k in games:
+        games[k]['locked'] = k in locked
     json.dump({'date': str(TODAY), 'updated': upd, 'by': 'news' if FORCE else 'clock', 'notes': notes, 'games': games}, open(path, 'w'), indent=1)
     big = [g for g in games.values() if g['moved'] is not None and abs(g['moved']) >= 5]
-    log(f'late update: {len(games)} games re-priced, {len(big)} moved 5+ pts, {len(flips)} flipped')
+    log(f'late update: {len(locked)} picks locked, {len(games)} games re-priced, {len(big)} moved 5+ pts, {len(flips)} flipped')
 
 
 def main():

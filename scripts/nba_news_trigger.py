@@ -9,7 +9,7 @@ haven't tipped yet with the statuses it saw last time (data/nba/news_state.json)
 (20+ minutes a game over his last 10 games, from data/nba_box_cache.json) changed status - ruled out,
 upgraded, or dropped off the list - it starts the NBA Model workflow with run=late and force=true.
 
-That run is DISPLAY ONLY (data/nba/late/<date>.json, same as the 5:47 PM run): the 3 PM picks stay the graded
+That run is DISPLAY ONLY (data/nba/late/<date>.json, like the 5:47 PM run but it locks nothing): the saved picks stay the graded
 picks and the CLV log is untouched. At most one re-price every 20 minutes; changes that arrive in between are
 picked up by the next one. Statistical model only - not betting advice.
 """

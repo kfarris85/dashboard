@@ -227,7 +227,7 @@ function grade(g,p){
 function resText(r,state){ if(!r) return ''; if(state==='post') return r==='win'?'W':r==='loss'?'L':'P'; return r==='win'?'ahead':r==='loss'?'behind':'even'; }
 
 /* ---------- data loads ---------- */
-// NBA late update (Dec 12 2026): the 5:47 PM CT re-price with the newest injury news. Display only; 3 PM picks stay graded.
+// NBA late update (Dec 12 2026): the 5:47 PM CT re-price with the newest injury news. Since Jan 1 2027 that run locks the graded pick; a news re-price stays display only.
 function loadNbaLate(){
   if(S.league!=='nba'||(S.nbaLateAt&&Date.now()-S.nbaLateAt<5*60e3)) return; S.nbaLateAt=Date.now();
   const d=new Date(), iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -238,7 +238,7 @@ function lateHTML(g,p){
   const L=S.nbaLate.games[g.id]; if(!L||!L.was) return '';
   const flip=L.was.winner!==L.winner; if(!flip&&!(Math.abs(L.moved||0)>=2)) return '';
   const hm=String(S.nbaLate.updated||'').slice(11,16).split(':'), t=hm.length===2?`${(+hm[0]%12)||12}:${hm[1]} ${+hm[0]>=12?'PM':'AM'}`:'', why=String(L.why||'').split(';').slice(0,2).join(';');
-  return `<div class="late-upd${flip?' flip':''}"><b>Update ${esc(t)}:</b> ${esc(L.winner)} ${Math.round(L.win)}% <span class="muted">(3 PM: ${esc(L.was.winner)} ${Math.round(L.was.win)}%)${why?' · '+esc(why):''} · display only, the 3 PM pick is graded</span></div>`;
+  return `<div class="late-upd${flip?' flip':''}"><b>Update ${esc(t)}:</b> ${esc(L.winner)} ${Math.round(L.win)}% <span class="muted">(was ${esc(L.was.winner)} ${Math.round(L.was.win)}%)${why?' · '+esc(why):''} · ${L.locked?'this is the pick that gets graded':'display only, the saved pick is graded'}</span></div>`;
 }
 async function loadBoard(){
   loadKalshi();   // refreshes at most every 3 min

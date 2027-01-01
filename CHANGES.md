@@ -1,3 +1,9 @@
+# NHL lineups side by side, NBA picks lock at 5:47 PM (Jan 1, 2027)
+
+- The owner asked whether NBA and NHL could do better, and said yes to both of these.
+- **NHL:** `scripts/nhl_lineup.py` adjusts the live win chance for who's out (ESPN injuries) and the probable goalie. Logged beside the live model in `data/watch/next_nhl_lineup.csv` and shown on Best bets > Being tested. It feeds no pick. learn.py emails when it has earned the job.
+- **NBA:** the 5:47 PM run now replaces the saved pick, spread, total and line log for games that haven't tipped (`lock_late` in nba_daily.py), so those are the numbers that get graded. Games before then keep the 3 PM pick. The 3 PM file is copied to `data/nba/three_pm/`. News-triggered re-prices lock nothing. The clock also runs it at 5:47 during daylight saving time now; it used to slip to 6:47.
+
 # Best model records on Home (Dec 31, 2026)
 
 - The owner picked mockup C with A behind the tap: a strip under the date with the three best records by winners picked, and the full standings when it's tapped (`mrData`, `mrHTML` in app.js, `.mr-*` in app.css).

@@ -16,6 +16,7 @@ COLS = ['id', 'date', 'away', 'home', 'logged', 'new', 'old', 'line', 'result', 
 INFO = {'cbb': dict(live=1, name='College hoops', unit='pts', past=[9.01, 9.25, 8.87], games=29210, span='2021–22 to now'),
         'nba': dict(live=1, name='NBA', unit='pts', past=[10.57, 10.69, 10.41], games=4923, span='2022–23 to 2025–26'),
         'nhl': dict(live=1, name='NHL', unit='ll', past=[.6688, .6715, .6647], games=3231, span='2024–25 to now'),
+        'nhl_lineup': dict(name='NHL with tonight’s lineups', unit='ll', past=[.6699, .6706, .6672], games=2544, span='2024–25 to now, knowing the real lineup; .6714 on the last game’s lineup alone'),
         'epl': dict(name='Premier League', unit='ll', past=[.9733, .9841, .9616], games=2060, span='2021–22 to now'),
         'mls': dict(name='MLS', unit='ll', past=[1.0404, 1.0475, 1.0245], games=3082, span='2021 to 2026')}
 
@@ -159,12 +160,12 @@ def log_games(repo, lg, rows, now):
     write(f, sorted(have.values(), key=lambda r: (r['date'], str(r['id']))), COLS)
 
 
-def published(lg):
+def published(lg, src=None):
     """Grade from data/<lg>/results/<date>.csv: 'AWAY 81–HOME 74'."""
     def go(repo, W, now, rows):
         import re
         for d in {r['date'] for r in rows.values() if not r.get('result')}:
-            for q in read(os.path.join(repo, 'data', lg, 'results', d + '.csv')):
+            for q in read(os.path.join(repo, 'data', src or lg, 'results', d + '.csv')):
                 r = rows.get(q['Game ID']); m = re.match(r'^\S+ (\d+)[–-]\S+ (\d+)$', q.get('Final', '').strip())
                 if r and m:
                     a, h = int(m.group(1)), int(m.group(2)); r['result'] = (h - a) if INFO[lg]['unit'] == 'pts' else ('H' if h > a else 'A')
@@ -261,7 +262,7 @@ def summary(W):
 
 def run(repo, W, now, problems):
     import traceback
-    for lg, fn in (('cbb', published('cbb')), ('nba', published('nba')), ('nhl', published('nhl')), ('epl', soccer('epl')), ('mls', soccer('mls'))):
+    for lg, fn in (('cbb', published('cbb')), ('nba', published('nba')), ('nhl', published('nhl')), ('nhl_lineup', published('nhl_lineup', 'nhl')), ('epl', soccer('epl')), ('mls', soccer('mls'))):
         f = os.path.join(W, f'next_{lg}.csv'); rows = {r['id']: r for r in read(f)}; n = len(rows)
         try:
             fn(repo, W, now, rows)

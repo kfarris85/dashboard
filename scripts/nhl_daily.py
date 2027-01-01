@@ -18,6 +18,7 @@ import math
 import nhl_model as M
 import next_models as NX
 import learn
+import nhl_lineup
 LOG = []
 
 REPO, DATA = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -83,9 +84,11 @@ def games_from(sb):
             if v is None:
                 v = (((o.get('moneyline') or {}).get(side) or {}).get('close') or {}).get('odds')
             return num(v)
+        def goalie(x):      # ESPN's probable starter
+            return next((((p.get('athlete') or {}).get('displayName')) for p in x.get('probables') or []), None)
         out.append(dict(id=str(e['id']), start=pd.Timestamp(e['date']).tz_convert(CT), state=st.get('state'), season_type=(e.get('season') or {}).get('type'),
                         home=h['team']['abbreviation'], away=a['team']['abbreviation'], hs=num(h.get('score')), as_=num(a.get('score')),
-                        hml=ml('home'), aml=ml('away'), total=num(o.get('overUnder')), details=o.get('details') or ''))
+                        hg=goalie(h), ag=goalie(a), hml=ml('home'), aml=ml('away'), total=num(o.get('overUnder')), details=o.get('details') or ''))
     return out
 
 
@@ -280,6 +283,11 @@ def main():
                 problems.append(f"model total looks wrong: {r['Away']}@{r['Home']} {r['Model Total']}")
         write_csv(pf, rows, COLS)
         NX.log_games(REPO, 'nhl', LOG, NOW)
+        try:       # Jan 1 2027: the same win chance adjusted for who's playing, side by side only (scripts/nhl_lineup.py)
+            by = {g['id']: g for g in todo}; live = [dict(r, new=r['old'] if learn.use(REPO, 'nhl') == 'old' else r['new'], hg=by[r['id']]['hg'], ag=by[r['id']]['ag']) for r in LOG]
+            NX.log_games(REPO, 'nhl_lineup', nhl_lineup.log_tonight(DATA, SEASON, live, get, ESPN2NHL, log), NOW)
+        except Exception as e:
+            problems.append(f'lineup side-by-side skipped, picks are fine: {type(e).__name__}: {e}')
         json.dump({'asof': str(TODAY), 'through': str(last), 'teams': {t: {'rank': rank[t], 'net': round(v, 2)} for t, v in pw.items()}},
                   open(os.path.join(OUT, 'power.json'), 'w'), indent=0)
         best = [r for r in rows if r['Best Pick']]

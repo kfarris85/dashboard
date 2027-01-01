@@ -147,7 +147,7 @@ Your live models and dashboard compared against this playbook. ✓ = already mat
 | NFL key numbers | Price off the margin distribution (3 and 7) | Cover % uses a smooth normal curve | Test |
 | NFL rest / travel | Bye edge mostly gone | Tested and rejected Oct 2026 | ✓ |
 | NBA back-to-back | About 1 to 2 pts, mostly priced in | Rest days are a model input | ✓ |
-| NBA availability | Re-price off the expected lineup | Model uses the game-day injury report; 5:47 PM display re-price for late scratches | ✓ |
+| NBA availability | Re-price off the expected lineup | Model uses the game-day injury report; 5:47 PM re-price for late scratches, which locks the graded pick since Jan 1 2027 | ✓ |
 | MLB starters | SIERA / xFIP / xERA over ERA | FIP blended with RA9 | Test xFIP or SIERA |
 | MLB bullpen | Rate by xFIP + recent usage | Tested Oct 22, rejected (overfit) | ✓ |
 | MLB weather / park | Wind and temperature for totals | Not in the model | Open (totals only) |
@@ -286,6 +286,12 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 ## Section 10. Self-learning (Dec 24, 2026)
 
 scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Since Dec 31 2026 a benched model with a lead on past games it wasn't tuned on (PAST in learn.py) moves up after 60 live games once past and live together reach t 2.5; that works once, then live games alone decide. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.
+
+## NHL lineups (Jan 1 2027)
+
+- Rating every skater and starter from box scores and comparing tonight's team with its usual one. Walk-forward 2021-22 to Dec 2026, 7,630 games: log loss .0021 better knowing the real lineup (t 2.8, all 6 seasons, winners 59.3% to 60.2%), .0013 better on the last game's 18 plus the real starter (t 1.8, 3 of 6 seasons clearly). Does not add to the Vegas price.
+- Goalies alone still do nothing; they help a little beside the skaters. Runs side by side only (`nhl_lineup.py`, `next_nhl_lineup.csv`). Switch it on when learn.py emails that it is ready and the owner says yes.
+- NBA lock moved from 3 PM to 5:47 PM the same day: favorites at tip went 109-55 against 106-58 at 3 PM this season. The 3 PM version is kept in `data/nba/three_pm/` to check that it helps.
 
 ## Score formulas (Dec 31 2026)
 
