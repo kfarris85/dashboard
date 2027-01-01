@@ -1,7 +1,7 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2027-01-01T03:56:52-06:00",
+"updated": "2027-01-01T05:40:19-06:00",
 "games": [
 {
 "id": "401879182",
@@ -18,11 +18,11 @@
 ],
 "conf": "Lean",
 "best": false,
-"vegas": 51.1,
+"vegas": 52.0,
 "mkt3": [
-21.2,
-27.7,
-51.1
+20.7,
+27.2,
+52.0
 ],
 "agrees": true,
 "proj": [
@@ -268,8 +268,8 @@
 "best": false,
 "vegas": 56.5,
 "mkt3": [
-21.2,
-22.2,
+20.8,
+22.7,
 56.5
 ],
 "agrees": true,
