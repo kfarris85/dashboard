@@ -23,6 +23,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import logcells      # Season Tracker numbers go in as numbers, not text
 
 REPO = os.path.abspath(sys.argv[1])
 HOOPR = os.path.abspath(sys.argv[2])
@@ -559,9 +560,9 @@ def tracker_upsert(results_by_day, clv_rows_):
         r = S.get(f'{base}/values/Log!A{first}:W{last}'); r.raise_for_status()
         if r.json().get('values'):
             raise RuntimeError(f'Season Tracker rows {first}–{last} are not empty — not writing over them')
-        S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': appends}).raise_for_status()
+        S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': logcells.rows(appends)}).raise_for_status()
     if updates:
-        S.post(f'{base}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': updates}).raise_for_status()
+        S.post(f'{base}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': logcells.data(updates)}).raise_for_status()
     return len(appends), len(updates)
 
 

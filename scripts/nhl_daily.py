@@ -12,6 +12,7 @@ Statistical model only - not betting advice.
 import sys, os, csv, json, time, urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import logcells      # Season Tracker numbers go in as numbers, not text
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as pd
 import math
@@ -157,6 +158,8 @@ def grade(day):
         g = fin.get(p['Game ID'])
         if not g or g['hs'] is None:
             continue
+        if (g['away'], g['home']) == (p['Home'], p['Away']):      # ESPN can swap the sides of a neutral-site game after the pick
+            g = dict(g, hs=g['as_'], as_=g['hs'])
         hw = g['hs'] > g['as_']; pick_home = p['Probable Winner'] == p['Home']
         side, n = p['Puck Line Pick'].rsplit(' ', 1); n = float(n)
         m = (g['hs'] - g['as_']) if side == p['Home'] else (g['as_'] - g['hs'])
@@ -212,7 +215,7 @@ def tracker(rows):
     r = S.get(f'{base}/values/Log!A{first}:V{first + len(new) - 1}'); r.raise_for_status()
     if r.json().get('values'):
         raise RuntimeError('Season Tracker rows after the last key are not empty - not writing')
-    r = S.put(f'{base}/values/Log!A{first}:V{first + len(new) - 1}', params={'valueInputOption': 'RAW'}, json={'values': new})
+    r = S.put(f'{base}/values/Log!A{first}:V{first + len(new) - 1}', params={'valueInputOption': 'RAW'}, json={'values': logcells.rows(new)})
     r.raise_for_status()
     log(f'Season Tracker: {len(new)} NHL rows added')
 

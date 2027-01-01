@@ -699,6 +699,18 @@ def nfl_power_check(teams):
 
 
 # ================= STEP 2c: NBA ranks =================
+def cup_final(asof):
+    """[{winner: 'w', loser: 'l'}] for the NBA Cup final if it has been played: the only game on its date between Dec 9 and 20."""
+    y = asof.year if asof.month >= 7 else asof.year - 1; out = []
+    for d in range(9, 21):
+        p = os.path.join(DATA, 'nba', 'results', f'{y}-12-{d:02d}.csv')
+        r = list(csv.DictReader(open(p, encoding='utf-8'))) if os.path.exists(p) else []
+        m = re.match(r'^(\S+) (\d+)–(\S+) (\d+)$', r[0]['Final']) if len(r) == 1 else None
+        if m and date(y, 12, d) < asof:
+            a, h = (m[1], int(m[2])), (m[3], int(m[4])); w, l = (a, h) if a[1] > h[1] else (h, a); out.append({w[0]: 'w', l[0]: 'l'})
+    return out if len(out) == 1 else []
+
+
 def nba_ranks():
     if not (NOW.month >= 10 or NOW.month <= 6):
         return log('nba_ranks: offseason')
@@ -723,6 +735,10 @@ def nba_ranks():
     teams = {r['team']: {'rank': int(float(r['rank'])), 'power': fl(r['power']), 'powerNow': fl(r['power_now']), 'nowRank': now_rank[r['team']],
                          'form': fl(r.get('U')), 'w': iv(r.get('w')), 'l': iv(r.get('l')), 'pdiff': fl(r.get('pdiff')), 'rankChg': iv(r.get('rank_chg'))}
              for r in rows}
+    for gm in cup_final(asof):     # Jan 1 2027: the NBA leaves the Cup final out of the standings (Boston read 26-8, officially 25-8)
+        for side, k in gm.items():
+            if side in teams and teams[side].get(k):
+                teams[side][k] -= 1
     if len(teams) != 30:
         raise RuntimeError(f'expected 30 NBA teams, got {len(teams)}')
     top = min(teams.values(), key=lambda t: t['rank'])

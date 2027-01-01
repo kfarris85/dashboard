@@ -75,11 +75,21 @@ def find(now, picks, lines, kal, have):
     return out
 
 
+NFL = dict(ARI='Cardinals', ATL='Falcons', BAL='Ravens', BUF='Bills', CAR='Panthers', CHI='Bears', CIN='Bengals', CLE='Browns', DAL='Cowboys', DEN='Broncos', DET='Lions', GB='Packers', HOU='Texans', IND='Colts',
+           JAX='Jaguars', KC='Chiefs', LV='Raiders', LAC='Chargers', LA='Rams', LAR='Rams', MIA='Dolphins', MIN='Vikings', NE='Patriots', NO='Saints', NYG='Giants', NYJ='Jets', PHI='Eagles', PIT='Steelers', SF='49ers',
+           SEA='Seahawks', TB='Buccaneers', TEN='Titans', WAS='Commanders', WSH='Commanders')
+
+
+def nfl(lg, n):
+    """Jan 1 2027: picks.json names NFL teams by nickname, history.json by abbreviation, so NFL bets never settled."""
+    return NFL.get(n, n) if lg == 'nfl' else n
+
+
 def settle(bets, rows):
     R = {}
     for r in rows:
         if r.get('result') in ('✓', '✗'):
-            l = str(r.get('lg') or '').lower(); R[(HL.get(l, l), r['date'], r['away'], r['home'])] = r
+            l = str(r.get('lg') or '').lower(); R[(HL.get(l, l), r['date'], nfl(l, r['away']), nfl(l, r['home']))] = dict(r, pick=nfl(l, r['pick']))
     for b in bets:
         r = None if 'ret' in b else R.get((b['lg'], b['date'], b['away'], b['home']))
         if r:
@@ -125,7 +135,7 @@ def test():
     assert not find(now, P(72), G, K, set()) and not find(now, P(81), G, K, set()) and not find(now, P(75), G, K, {'nfl|1'})
     assert not find(now, P(75), g(1, HOU, PHI, st='in'), K, set()) and not find(when('2026-12-25T00:20Z'), P(75), G, K, set())
     r = find(now, P(50, 'Rams', 'Seahawks', 'Rams'), g(2, LA, SEA), K, set()); assert r and r[0]['price'] == 45, r
-    settle(b, [dict(lg='NFL', date='2026-12-24', away='Texans', home='Eagles', pick='Eagles', result='✗')]); assert b[0]['won'] and b[0]['ret'] == .389, b
+    settle(b, [dict(lg='NFL', date='2026-12-24', away='HOU', home='PHI', pick='PHI', result='✗')]); assert b[0]['won'] and b[0]['ret'] == .389, b
     settle(r, [dict(lg='NFL', date='2026-12-24', away='Rams', home='Seahawks', pick='Seahawks', result='✓')]); assert r[0]['ret'] == -1
     print('bets tests ok')
 

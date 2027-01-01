@@ -179,6 +179,42 @@ try:   # CFP: after Selection Day the bracket must be the official field, not th
 except Exception as e:
     check(False, f"cfp_bracket.json could not be checked: {e}")
 
+try:   # Jan 1 2027 audit: saved grades against today's official finals (late corrections, swapped sides), and every saved result in the history
+    import csv, io, re
+    H = {r["key"]: r for r in jget(GCD + "history.json").get("rows") or []}; off, lost, seen = [], [], 0
+    for lg, K, q in (("nba", "NBA", ""), ("cbb", "NCAAB", "groups=50&limit=500&"), ("nhl", "NHL", "")):
+        if not in_season(lg): continue
+        sport = {"nba": "basketball/nba", "cbb": "basketball/mens-college-basketball", "nhl": "hockey/nhl"}[lg]
+        for back in range(2, 9):
+            day = NOW - dt.timedelta(hours=6, days=back)
+            try: rows = list(csv.DictReader(io.StringIO(urllib.request.urlopen(urllib.request.Request(GCD + f"{lg}/results/{day:%Y-%m-%d}.csv", headers={"User-Agent": "page-test"}), timeout=30).read().decode("utf-8-sig"))))
+            except Exception: continue
+            fin = {}
+            for e in jget(f"https://site.api.espn.com/apis/site/v2/sports/{sport}/scoreboard?{q}dates={day:%Y%m%d}").get("events") or []:
+                if e["status"]["type"].get("completed"): fin[str(e["id"])] = {c["team"].get("abbreviation"): int(float(c.get("score") or 0)) for c in e["competitions"][0]["competitors"]}
+            for r in rows:
+                m = re.match(r"^(\S+) (\d+)–(\S+) (\d+)$", r.get("Final") or ""); seen += 1
+                if m and r["Game ID"] in fin and fin[r["Game ID"]] != {m[1]: int(m[2]), m[3]: int(m[4])}: off.append(f"{lg} {r['Date']} {r['Final']} (ESPN {fin[r['Game ID']]})")
+                if f"{K}|{r['Game ID']}" not in H: lost.append(f"{K}|{r['Game ID']}")
+    check(not off, f"{seen} saved results from the last week match ESPN's finals" + (f" - {len(off)} differ: {'; '.join(off[:4])}" if off else ""))
+    check(not lost, "every saved result is in the history" + (f" - {len(lost)} missing, e.g. {lost[0]}" if lost else ""))
+except Exception as e:
+    check(False, f"saved results could not be checked: {e}")
+try:   # college football's Thursday picks used opening lines through the 2026 bowls: compare each with the line that morning
+    LN = jget(GCD + "lines.json").get("games") or {}; stale = []
+    thu = NOW.replace(hour=13, minute=45, second=0, microsecond=0) - dt.timedelta(days=(NOW.weekday() - 3) % 7)
+    if thu > NOW: thu -= dt.timedelta(days=7)
+    for g in (P.get("cfb") or {}).get("games") or []:
+        m = re.match(r"^(\S+) ([-+]?\d+(?:\.\d+)?)$", str(g.get("line") or ""))
+        t = next((x for k, x in LN.items() if k.startswith("cfb|") and g["away"] in (x.get("an") or []) and g["home"] in (x.get("hn") or [])), None)
+        s = [x for x in (t or {}).get("s") or [] if x[0] <= thu.timestamp() and x[1] is not None]
+        if not m or not s or g["date"] < today: continue
+        mine = float(m[2]) * (1 if m[1] in t["hn"] else -1); near = min(abs(mine - s[-1][1]), abs(mine - t["s"][-1][1] if t["s"][-1][1] is not None else 99))
+        if near >= 3: stale.append(f"{g['away']} @ {g['home']}: site {g['line']}, home line then {s[-1][1]:+g}")
+    check(not stale, "college football picks use current lines" + (f" - {len(stale)} look stale: {'; '.join(stale[:3])}" if stale else ""))
+except Exception as e:
+    check(False, f"college football lines could not be checked: {e}")
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     # --- Game Center ---

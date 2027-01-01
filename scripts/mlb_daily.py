@@ -19,6 +19,7 @@ import sys, os, re, csv, json, time, glob, hashlib, subprocess, tempfile, unicod
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import logcells      # Season Tracker numbers go in as numbers, not text
 
 REPO, HIST = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
@@ -401,9 +402,9 @@ def tracker_upsert(graded, clv_done):
         r = S().get(f'{base}/values/Log!A{a}:W{z}'); r.raise_for_status()
         if r.json().get('values'):
             raise RuntimeError(f'Season Tracker rows {a}-{z} are not empty - not writing over them')
-        S().put(f'{base}/values/Log!A{a}:V{z}', params={'valueInputOption': 'RAW'}, json={'values': new}).raise_for_status()
+        S().put(f'{base}/values/Log!A{a}:V{z}', params={'valueInputOption': 'RAW'}, json={'values': logcells.rows(new)}).raise_for_status()
     if upd:
-        S().post(f'{base}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': upd}).raise_for_status()
+        S().post(f'{base}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': logcells.data(upd)}).raise_for_status()
     return len(new), len(upd)
 
 

@@ -15,6 +15,7 @@ import os, sys, re, io, csv, json, glob, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import logcells      # Season Tracker numbers go in as numbers, not text
 
 SHADOW = '--shadow' in sys.argv
 NOW = dt.datetime.now(ZoneInfo('America/Chicago'))
@@ -269,9 +270,9 @@ def upsert(rows):
         r = S.get(f'{base}/values/Log!A{first}:W{last}'); r.raise_for_status()
         if r.json().get('values'):
             raise RuntimeError(f'Log rows {first}–{last} are not empty — not writing over them')
-        S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': [[str(x) for x in v] for v in appends]}).raise_for_status()
+        S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': logcells.rows([[str(x) for x in v] for v in appends])}).raise_for_status()
     if updates:
-        S.post(f'{base}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': updates}).raise_for_status()
+        S.post(f'{base}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': logcells.data(updates)}).raise_for_status()
     return appends, updates, diffs
 
 

@@ -27,6 +27,7 @@ env: GOOGLE_SA_JSON, GH_TOKEN (for emails), DASH_URL
 import sys, os, re, io, csv, json, math, time, hashlib, subprocess, tempfile, urllib.request, urllib.parse
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import logcells      # Season Tracker numbers go in as numbers, not text
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import totals_model as TM   # Dec 12 2026: pace x efficiency game totals
 import market_layer as ML   # Dec 12 2026: ★ = value pick (model-vs-line gap rule from data/model_eval.json)
@@ -542,7 +543,7 @@ def repair_shifted(log_rows):
             fixes.append({'range': f'Log!A{i + 1}:W{i + 1}', 'values': [[str(x) for x in new] + ['']]})
     if fixes:
         r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values:batchUpdate',
-                   json={'valueInputOption': 'RAW', 'data': fixes})
+                   json={'valueInputOption': 'RAW', 'data': logcells.data(fixes)})
         r.raise_for_status()
         notes.append(f'Season Tracker: repaired {len(fixes)} row(s) shifted one column right (rows '
                      f"{fixes[0]['range'].split('!A')[1].split(':')[0]}–{fixes[-1]['range'].split('!A')[1].split(':')[0]})")
@@ -566,7 +567,7 @@ def write_new_rows(first, values):
     r = S.get(f'{base}/values/Log!A{first}:W{last}'); r.raise_for_status()
     if r.json().get('values'):
         raise RuntimeError(f'Season Tracker rows {first}–{last} are not empty — not writing over them')
-    r = S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': values})
+    r = S.put(f'{base}/values/Log!A{first}:V{last}', params={'valueInputOption': 'RAW'}, json={'values': logcells.rows(values)})
     if r.status_code == 403:
         raise RuntimeError('Season Tracker is shared as Viewer — share it with the bot as Editor so graded games reach the History tab')
     r.raise_for_status()
@@ -611,7 +612,7 @@ def tracker_upsert(results_by_day, clv_by_day):
     if appends:
         write_new_rows(len(log_rows) + 1, appends)
     if updates:
-        r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': updates})
+        r = S.post(f'https://sheets.googleapis.com/v4/spreadsheets/{TRACKER}/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': logcells.data(updates)})
         if r.status_code == 403:
             raise RuntimeError('Season Tracker is shared as Viewer — share it with the bot as Editor')
         r.raise_for_status()
