@@ -3,6 +3,7 @@
 Needs snaps.csv and finals.csv from: kalshi_vs_book.py build <repo> <out dir>   (fetch history first, see that file)
     python3 -I scripts/research/kalshi_morning.py tune <repo> <out dir>     Dec 5-17 only
     python3 -I scripts/research/kalshi_morning.py held <repo> <out dir> <cell=form:weight> ...   Dec 18-29, one look
+Tuned settings used Dec 31: cbb-sp=0,K,0 cbb-tot=0,A,0 nba-sp=0,A,.4 nba-tot=.3,K,.3 (B book, K Kalshi, A average; weights are the model share).
 Everything is taken from the last saved version at or before the minute the picks were logged (hoops about 8:11 AM CT, NBA about 3:07 PM CT)."""
 import csv, datetime as dt, glob, json, os, re, sys
 from zoneinfo import ZoneInfo

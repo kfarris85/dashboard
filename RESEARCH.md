@@ -12,24 +12,23 @@ Read PLAYBOOK.md sections 6 to 10 first: they list what has already been tested.
 - **A lead is not an edge.** It goes to a live paper test next, then needs the normal bar (150+ graded, 95%) on new games.
 - **Same data, many tries:** the more ideas tested on one season set, the less a pass on it means. The test count below is part of every verdict.
 
-Tests run: 125 | Leads: 0
+Tests run: 260 | Leads: 0
 
 ## Queue (best first; the task adds, drops and reorders)
 
 1. WAITING ON GAMES (see Test plans), nothing to build: (a) college hoops openers, December on; (b) Kalshi leads, the book follows, games from Dec 30. Hours since posting: the early-lines log, once it has 300+ graded.
-2. Player props: price the combos (Pts+Reb+Ast and the like) from Kalshi's own single-stat ladders and bet the combo when it is off by more than the cost. Data: scripts/research/kalshi_prop_ladders.py (see Data notes). Prices through Dec 29 have been looked at once, so tune on those and hold out Dec 30 on.
+2. (Needs the Streak Board repo; see Waiting on the owner) Player props: price the combos (Pts+Reb+Ast and the like) from Kalshi's own single-stat ladders and bet the combo when it is off by more than the cost. Data: scripts/research/kalshi_prop_ladders.py (see Data notes). Prices through Dec 29 have been looked at once, so tune on those and hold out Dec 30 on.
 3. Player props by stat: is any market priced worse than the others? Mostly answered Dec 30: no stat made money buying overs at 70+ cents on the held-out days beyond a handful of bets. NBA Pts+Reb+Ast (-6.9%) and points (-5.4%) lost the most, found after the fact. Try again only on games from Dec 30 on.
-4. Kalshi's early price as the baseline: does blending the live hoops and NBA models with Kalshi's morning line, not the book's, cut the miss? From the Dec 29 finding that the book moves to Kalshi. Same data.
-5. How fast lines react to news (NBA scratches, NHL starting goalies, quarterbacks). Partly answered Dec 29: after a gap of 4+ cents the book was unmoved an hour later about half the time. Left to do: tie the gaps to injury reports.
-6. Resting orders on Kalshi: how often they fill, and whether the filled ones lose more (Section 7 assumed every order filled). A rough version can be run on the prop ladders: place the order at one save, call it filled if a later save's ask is at or under it. The Dec 30 test says why it matters: at the midpoint with no fee, 50 cents and up is about +0.3 to +0.7% (z under 1), so all of the loss is spread and fee.
-7. Kalshi against itself: before the game, does the winner price disagree with Kalshi's own spread price by more than both fees, and which side is right? Data: Kalshi snapshots (Data notes). Source: [Polymarket NBA study, 2026](https://arxiv.org/html/2605.00864v1): 290 such gaps in 173 games, but only 11 before tip-off, most too thin to fill $100, and costs left out. Expect few.
-8. NFL and college football key numbers: cover chance from the real margin spread, not a smooth curve.
-9. First-half and team-total markets: is there free line history to test against?
-10. College football openers: only games 7+ points off, by week and conference.
-11. MLB totals: late wind and temperature changes after the opener (before Opening Day).
-12. MLB starters on SIERA or xFIP (before Opening Day).
-13. Why college hoops totals 6+ points off the line move away from the model (14 toward, 29 away, Dec 2-23): what is the market seeing? Then the past-closing-totals ratings beside the live totals model.
-14. NHL totals: starting goalies and back-to-backs together.
+4. How fast lines react to news (NBA scratches, NHL starting goalies, quarterbacks). Partly answered Dec 29: after a gap of 4+ cents the book was unmoved an hour later about half the time. Left to do: tie the gaps to injury reports.
+5. Resting orders on Kalshi: how often they fill, and whether the filled ones lose more (Section 7 assumed every order filled). A rough version can be run on the prop ladders: place the order at one save, call it filled if a later save's ask is at or under it. The Dec 30 test says why it matters: at the midpoint with no fee, 50 cents and up is about +0.3 to +0.7% (z under 1), so all of the loss is spread and fee.
+6. NEXT, needs only this repo: Kalshi against itself: before the game, does the winner price disagree with Kalshi's own spread price by more than both fees, and which side is right? Data: Kalshi snapshots (Data notes). Source: [Polymarket NBA study, 2026](https://arxiv.org/html/2605.00864v1): 290 such gaps in 173 games, but only 11 before tip-off, most too thin to fill $100, and costs left out. Expect few.
+7. NFL and college football key numbers: cover chance from the real margin spread, not a smooth curve.
+8. First-half and team-total markets: is there free line history to test against?
+9. College football openers: only games 7+ points off, by week and conference.
+10. MLB totals: late wind and temperature changes after the opener (before Opening Day).
+11. MLB starters on SIERA or xFIP (before Opening Day).
+12. Why college hoops totals 6+ points off the line move away from the model (14 toward, 29 away, Dec 2-23): what is the market seeing? Then the past-closing-totals ratings beside the live totals model.
+13. NHL totals: starting goalies and back-to-backs together.
 
 ## Data notes
 
@@ -45,16 +44,12 @@ Tests run: 125 | Leads: 0
 
 ## Test plans
 
-**Written Dec 31, 2026, before the held-out run: Kalshi's price at pick time as the anchor.** Does mixing the live hoops and NBA models with Kalshi's line, not the book's, cut the miss? Spreads and totals, games in the pick logs.
-- Price: none bet. Both lines are the last saved ones at or before the minute the picks were logged (hoops about 8:11 AM, NBA about 3:07 PM). An accuracy test.
-- Tuned Dec 5-17 (360 hoops, 66 NBA games): share given to the model, 0 to 100% by tens, on the book line, Kalshi's, or the average of the two. Picked by smallest miss. Book mix: 0% model except NBA totals 30%. Kalshi mix: hoops spread Kalshi alone, hoops total the average alone, NBA spread 40% model with the average, NBA total 30% model with Kalshi.
-- Held out Dec 18-29, one look (Dec 30 on is left alone for the "book follows" plan). Near-start prices on these games were seen Dec 29; these earlier prices were not.
-- Pass ("closer to the line"): smaller miss than the same mix on the book line, all four markets pooled, t 3+, smaller in both halves and in 3 of 4 markets. Beating the live model alone doesn't count, since any mix with a line does that.
-
 **Written Dec 29, 2026, for new games only: Kalshi leads, the book follows.** Found after the fact in the Dec 29 test, so it only counts on games from Dec 30, 2026 on. Leagues: NBA, college hoops, NFL, college football.
 - Bet: the first time Kalshi's spread or total is 4+ cents off the book line, 15+ minutes before the start, back Kalshi's side at the book's number in the NEXT saved version, at -110. One bet per market per game. Run with "follow" in scripts/research/kalshi_vs_book.py.
 - One look at the record, on or after Apr 7, 2027 (about 25 bets a day in December). Same pass mark as the bar. Line movement can be read any time.
 - Doubts: on Dec 5-28 the line moved about 0.95 points its way after the bet, worth roughly 53% winners, barely over the 52.4% break-even, so clearing z 3 is unlikely. The book line comes from one free feed that may lag the real one. No book is legal in Texas.
+
+**Dec 31, 2026 (done, plan as written is in commit "test plan, Kalshi's morning price as the anchor"):** live hoops and NBA models mixed with Kalshi's pick-time line against the same mix on the book line, tuned Dec 5-17, held out Dec 18-29. No bets; an accuracy test.
 
 **Dec 30, 2026 (done, plan as written is in commit "test plan, Kalshi player props by price"):** buy the dear side of any Kalshi prop rung at the last ask before the start, tuned Dec 12-20 (over, 70 cents and up picked), held out Dec 21-29.
 
@@ -68,6 +63,7 @@ Tests run: 125 | Leads: 0
 
 | Date | Idea | Tuned on / held out | Result after costs | Tests so far | Verdict |
 | --- | --- | --- | --- | --- | --- |
+| Dec 31 | Kalshi's line at pick time, not the book's, as the anchor for the live hoops and NBA models, spreads and totals | Dec 5-17 / Dec 18-29 | No bets, accuracy only: 429 games, 858 numbers. Miss: live model 12.190, mixed with the book **11.958**, mixed with Kalshi **11.949** (gain 0.008, t 0.6). Better in both halves (+0.009, +0.008) but only 2 of 4 markets: hoops totals +0.042 (t 2.6), NBA spreads +0.073 (t 1.1), hoops spreads -0.038 (t -1.5), NBA totals -0.011. Hoops tuning gave the model no weight at all: the line alone was best (spread miss held out: live 10.29, morning book 9.81, last book 9.81). The morning lines are 0.3 to 0.5 points apart and equally far from the last book line. At this rate t 3 needs about 10,000 games | 260 (1 planned + 124 mix settings, 10 cuts and checks) | No edge, and not closer to the line. Kalshi and the book are interchangeable by pick time |
 | Dec 30 | Kalshi player props by price: buy the dear side at the ask, every rung of the ladder, NBA, NFL, NHL | Dec 12-20 / Dec 21-29 | **3,013-729 on overs at 70+ cents, -3.6%, z -3.1** (won 80.5%, paid 82.5 cents); -4.8% with Coinbase's 2 cents. Tuning +0.3%, the best of 15; no under version was above -1.4%. Down in both halves (-5.8%, -1.9%), NBA -3.2%, NFL -5.6%, NHL 11 bets. All days, per dollar at Kalshi's fee: 1-19 cents -14 to -19%, 20-49 -8%, 50-79 -3%, 80+ -1.5%. At the midpoint with no fee every group is within noise of zero, so the prices are fair and the loss is the cost. Overs did better in the first half, unders in the second: luck. Miss on 7,786 main lines (log loss): Streak Board model .701, morning price .676, last price .672 (model against last price t 7.8) | 125 (1 planned + 15 tuning, 40 price bands, 26 cuts, 3 miss checks) | No edge. Cheap props lose far more per dollar |
 | Dec 29 | Kalshi against the book line: back the book's side on Kalshi, 4+ cents apart, spreads and totals, NBA, hoops, NFL, CFB | Dec 5-17 / Dec 18-28 | **145-154, -6.5%, z -1.2**; tuning -2.1%, every gap size lost. Down in both parts (-5.9% before Dec 23, -9.2% after) and in all four leagues. Kalshi's closing price beat the price paid by 0.2c, -2.5c after costs (t -10). **The book moves to Kalshi, not the reverse:** gap 1.7 points, the book closed 1.5 of it, Kalshi 0.1. An hour out they are equally good: spread miss book 10.01, Kalshi 10.04 (t -1.6); totals 13.28, 13.26 (t 0.7) | 40 (1 planned + 16 gap sizes, cuts and miss checks) | No edge. The reverse goes to a test on new games |
 | Dec 28 | College hoops: live model at the opening spread, 3+ off | Feb-Apr 2025 / 2025-26 and 2026-27 to date | As planned: 747-648 (53.5%), +2.2%, z 0.9 (2025-26 +2.1%, 2026-27 +2.5%). With 22 reversed lines out: **727-646 (52.9%), +1.1%, z 0.4**. Line moved its way 64% of the time, 0.4 pts on average. Same bets at the close -2.7%. Miss: model 9.29, opener 9.10, close 9.04. Small conferences 266-207 (z 1.7), power 287-281. November 429-434; December on 298-212 (+11.6%, z 2.7, both seasons up), found after the fact | 23 (1 planned + 15 cuts) | No edge as planned; December on goes to a test on new games |
@@ -79,5 +75,6 @@ Tests run: 125 | Leads: 0
 
 ## Waiting on the owner
 
+- Dec 31: this run's GitHub access covered only the dashboard repo and had no way to add another, so the Streak Board repo was not read. The player-prop ideas (queue 2, 3, and the prop part of 5) need it: attach kfarris85/streak-board to the daily research task, or they stay parked.
 - Not urgent (Dec 28): add the reversed-line check to the live hoops model, which reads the same feed. Only 1-2 games this season, so the effect today is close to nothing; it matters most each November.
 - Dec 29: seven reversed lines are graded in the hoops closing-line log this season (for example 22.5 at the pick, -22.5 at the close, logged as a 45-point win). They lift the average line gain from 0.07 to 0.16 points over 1,049 graded games. Proposed fix: skip any close that contradicts the moneyline or Kalshi's winner price, or that flips sign by 7+ points, and leave those seven rows out. The share of picks that beat the close barely changes.
