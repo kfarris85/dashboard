@@ -1,0 +1,13 @@
+Game ID,Date,Tip (CT),Away,Home,Neutral,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Home Spread,Line,Vegas Win % (pick),Best Pick,Spread Pick,Cover %,Model Total,Market Total,Total Lean,Agrees w/ Vegas,Away Rank,Home Rank,Why
+401924865,2027-01-01,1:00 PM,SPU,QUIN,,65.2,69.1,QUIN,64.3,Lean,,,-3.5,QUIN -3.5,62.8,,QUIN -3.5,51.6,133.9,130.5,,Yes,,,Model power #298 SPU vs #281 QUIN; projected margin 3.9 to QUIN
+401924849,2027-01-01,1:00 PM,NIA,SHU,,77.7,84.2,SHU,72.8,Lean,,,-5.5,SHU -5.5,69.6,,SHU -5.5,53.7,159.4,153.5,,Yes,,,Model power #341 NIA vs #297 SHU; projected margin 6.5 to SHU
+401924783,2027-01-01,1:00 PM,MRMK,MAN,,71.2,66.2,MRMK,67.9,Lean,,,4.5,MRMK -4.5,66.3,,MRMK -4.5,51.8,134.6,133.5,,Yes,,,Model power #189 MRMK vs #311 MAN; projected margin 5.0 to MRMK
+401924034,2027-01-01,1:00 PM,UNCA,UPST,,71.8,71.3,UNCA,51.6,Toss-up,,,-1.5,UPST -1.5,44.4,,UNCA +1.5,57.1,142.2,143.5,,No,,,Model power #295 UNCA vs #336 UPST; projected margin 0.4 to UNCA; disagrees with Vegas — lower confidence
+401924032,2027-01-01,1:00 PM,GWEB,WIN,,77.1,86.5,WIN,81.0,Strong,,,-5.5,WIN -5.5,69.6,,WIN -5.5,64.2,159.5,157.5,,Yes,,,Model power #350 GWEB vs #276 WIN; projected margin 9.4 to WIN
+401920284,2027-01-01,1:00 PM,CAN,MRST,,57.4,71.8,MRST,91.1,Strong,,,-12.5,MRST -12.5,87.9,★,MRST -12.5,57.0,130.5,131.5,,Yes,,,Model power #362 CAN vs #271 MRST; projected margin 14.4 to MRST
+401921197,2027-01-01,2:00 PM,IONA,SIE,,75.2,84.4,SIE,80.6,Strong,,,-8.5,SIE -8.5,78.7,★,SIE -8.5,52.7,159.0,165.5,Under,Yes,,,Model power #231 IONA vs #132 SIE; projected margin 9.2 to SIE
+401924033,2027-01-01,3:00 PM,PRES,RAD,,72.0,75.7,RAD,63.4,Lean,,,-1.5,RAD -1.5,55.6,,RAD -1.5,58.0,143.4,139.5,,Yes,,,Model power #219 PRES vs #210 RAD; projected margin 3.7 to RAD
+401922526,2027-01-01,3:00 PM,DRKE,MUR,,68.3,84.9,MUR,94.0,Strong,,,-15.5,MUR -15.5,92.6,★,MUR -15.5,54.1,150.7,153.5,,Yes,,,Model power #150 DRKE vs #46 MUR; projected margin 16.6 to MUR
+401924031,2027-01-01,4:00 PM,CHSO,LONG,,78.2,84.1,LONG,71.1,Lean,,,-2.5,LONG -2.5,59.2,,LONG -2.5,62.7,159.7,161.5,,Yes,,,Model power #289 CHSO vs #237 LONG; projected margin 6.0 to LONG
+401922527,2027-01-01,4:00 PM,UIC,BEL,,68.5,68.9,BEL,51.4,Toss-up,,,1.5,UIC -1.5,44.4,,BEL +1.5,57.0,134.3,136.5,,No,,,Model power #117 UIC vs #148 BEL; projected margin 0.4 to BEL; disagrees with Vegas — lower confidence
+401924768,2027-01-01,6:00 PM,FAIR,RID,,74.5,66.4,FAIR,77.7,Strong,,,9.5,FAIR -9.5,81.3,★,RID +9.5,55.1,138.1,138.5,,Yes,,,Model power #253 FAIR vs #358 RID; projected margin 8.1 to FAIR
