@@ -4587,7 +4587,7 @@ function nxMenuHTML(){
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season')).join('');
   const sbh=document.documentElement.classList.contains('sbh');
   return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
-    +(NOODDS?'':`<div class="nx-sw"><button type="button" data-l="home"${S.league!=='war'?' class="on"':''}>Game Center</button><button type="button" data-l="war"${S.league==='war'?' class="on"':''}>War Room</button></div>`)   /* Dec 19 2026 (the owner): War Room replaces Streak Board here */
+    +(NOODDS?'':`<div class="nx-sw"><button type="button" data-l="home"${S.league!=='war'?' class="on"':''}>Game Center</button><button type="button" data-l="war"${S.league==='war'?' class="on"':''}>War Room</button><a href="${SB_URL}">Streak Board</a></div>`)   /* Jan 1 2027 (the owner): Streak Board is back next to War Room */
     +it('home',ic('home'),'Home','')
     +it('mv',ic('mv'),'Multiview','',mvN?`<span class="nx-n">${mvN}</span>`:'')
     +it('arena',ic('arena'),'Arena','',arN?`<span class="nx-n lv" title="${arN} live">${arN}</span>`:'')

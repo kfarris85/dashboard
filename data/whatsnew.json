@@ -1,4 +1,5 @@
 {"items":[
+{"id": 23, "d": "2027-01-01", "on": "Game Center", "t": "Streak Board in the menu", "x": "Open the menu and tap Streak Board, next to War Room at the top."},
 {"id": 22, "d": "2027-01-01", "on": "Game Center, War Room, Streak Board", "t": "Faster live scores everywhere", "x": "Multiview, War Room and the Streak Board now refresh right when ESPN does, player stats included.", "go": "#/mv"},
 {"id": 21, "d": "2027-01-01", "on": "Game Center", "t": "Faster live scores", "x": "Scores, plays and the ticker now refresh right when ESPN does. The Arena shows how many seconds old its score is.", "go": "#/arena"},
 {"id": 20, "d": "2026-12-31", "on": "Game Center", "t": "Best model records on Home", "x": "The three sports the model picks best, right under the date. Tap the strip for every sport’s record, its last 10 and how it compares with taking the favorite.", "go": "#/home"},
