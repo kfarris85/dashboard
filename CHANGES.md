@@ -1,3 +1,10 @@
+# NBA opening-line paper test (Dec 31, 2026)
+
+- The owner asked for an early-line test in every sport. Only the NBA held up, mostly October to December, and he said yes to tracking it on paper.
+- **Rule, fixed before any game it's graded on:** the model is 2 to under 4 points off the first line posted, using each team's last game's lineup, and neither team is on a back-to-back. Past: 215-160 in October-December, 409-355 from January on (2018-22 and 2024-26, opening lines).
+- `scripts/nba_open.py` writes the ratings to `data/nba/open.json` during the daily NBA run. `early_lines.py` logs each new NBA line to `data/early/nba_rule.csv` and grades it. `watch.py` shows two rows on Best bets > Being tested.
+- No star, pick, email or alert comes from it.
+
 # Model logic fixes (Dec 31, 2026)
 
 - The owner asked for a logic check of every model and a backtest of known score formulas (points for/against averages, additive, multiplicative, Pythagorean with log5, Elo with margin, opponent-adjusted offense/defense). None beat the live models on held-out seasons and none added to the Vegas line. He said yes to three fixes:

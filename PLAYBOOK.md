@@ -302,4 +302,6 @@ scripts/learn.py decides by itself between two models that price the same games:
 - data/early/log.csv keeps the first price of every game. Never edit it, and never re-price a logged game: that is what makes it a fair test.
 - CLV is points moved toward the model's side after the first price. Read it before the record: it settles in weeks, the record takes a season.
 - A 7+ gap in the NFL or NBA, 8+ in college football or 12+ % in the NHL is tagged as news and sorted last.
+- **All sports at opening lines (Dec 31 2026).** Each season bet only on what earlier seasons taught: NBA 53.6% (+2.3%, line moved our way 66%), NFL 53.6% but 47% in 2025, NHL +1.0%, MLB even, hoops 47.8%, college football 46.6%. Premier League lost 8% on a simpler test. Only the NBA held up, mostly in October-December (2+ gaps 58%; January on 52.8%).
+- **NBA opener paper test.** Fixed Dec 31 2026: 2 to under 4 points off the first line, ratings from each team's last lineup, no back-to-backs. Don't change the cutoffs while it runs. It came from about 50 splits, so expect less than the past record. NBA lines give up about a third of the move in the first 2 hours.
 - No stars from this board until a league clears the normal star bar at the first price.
