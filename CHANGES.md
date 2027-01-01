@@ -1,3 +1,9 @@
+# Soccer picks follow the Vegas favorite (Jan 1, 2027)
+
+The owner's OK. When the soccer model picks against the market, the pick becomes the team with the better market chance to win, draw aside (`market_layer.follow_soccer`, games from Jan 1 on). Cards say "Follows Vegas" and keep the model's own team and %. `data/soccer/` still holds and grades the model's own side, so it is judged on what it said. The draw % now comes from the same place as the win %, so the three chances add to 100. UFC still doesn't follow. The early-line tests (Early Lines, Sunday NCAA openers) are untouched.
+
+The Weekly NCAA Results Report task (Claude) now asks ESPN for one date at a time and reads the new moneyline spot.
+
 # Second data audit: soccer, UFC, golf, baseball, the test logs, the sims and every page (Jan 1, 2027)
 
 The owner asked for another pass. This one covered what the first didn't: soccer, UFC and golf grading, the side-by-side logs, the sims and brackets, defense ranks, fantasy averages, streaks, and the text of 133 page views in a phone-size browser.

@@ -341,7 +341,9 @@ def live():
                 if r['Game ID'] not in {g['id'] for g in games}:
                     old.append({'id': r['Game ID'], 'date': r['Date'], 'away': r['Away'], 'home': r['Home'], 'pick': r['Pick'],
                                 'win': num(r['Win %']), 'draw': num(r['Draw %']), 'probs': [num(r['Away %']), num(r['Draw %']), num(r['Home %'])],
-                                'conf': '', 'best': False, 'vegas': num(r['Vegas %']), 'proj': [num(r['xG Away']), num(r['xG Home'])],
+                                'conf': '', 'best': False, 'vegas': num(r['Vegas %']),
+                                'mkt3': None if num(r['Vegas Draw %']) is None else [num(r['Vegas Away %']), num(r['Vegas Draw %']), num(r['Vegas Home %'])],      # the pick still follows Vegas once the match has started
+                                'proj': [num(r['xG Away']), num(r['xG Home'])],
                                 'fTotal': num(r['Model Total']), 'total': num(r['Market Total']), 'lean': r['Total Lean'], 'why': ''})
     block = {'sheet': f"{CFG['label']} model (GitHub)", 'url': '', 'updated': NOW.isoformat(timespec='seconds'),
              'games': sorted(old + games, key=lambda g: (g['date'], g['id']))}

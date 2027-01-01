@@ -126,6 +126,9 @@ def apply(lg, games, ev):
         if v is not None and 0 < v < 100 and g.get('pm') is not None:
             g['mkt'] = v
             g['win'] = anchor(g['pm'], v, w)
+            m3 = g.get('mkt3')
+            if lg in SOCCER and m3 and _num(g.get('draw')) is not None:      # the draw moves with the win %, so home + draw + away stay at 100
+                g.setdefault('drawPm', _num(g['draw'])); g['draw'] = round(m3[1] + w * (g['drawPm'] - m3[1]), 1)
         g['best'] = False
         g.pop('value', None); g.pop('gap', None)
         gap, side = gap_of(lg, g)
@@ -144,7 +147,9 @@ def apply(lg, games, ev):
 
 # Dec 24 2026 (the owner): when the model picks against the Vegas favorite, the pick is the favorite. Picks against Vegas went 121-134.
 # From FOLLOW_START on; the model's files (data/<league>/picks, results, CLV) and the Season Tracker keep the model's own side, so it is still
-# graded and tuned on what it said. Soccer (three-way) and UFC are left alone.
+# graded and tuned on what it said. Soccer joined Jan 1 2027 (the owner): there the favorite is the team with the better chance to win,
+# draw aside (follow_soccer). UFC is left alone.
+SOCCER, SOCCER_START = ('epl', 'mls'), '2027-01-01'
 FOLLOW_START, FOLLOW = '2026-12-25', {'nfl', 'cfb', 'nba', 'cbb', 'nhl', 'mlb'}
 
 
@@ -166,8 +171,27 @@ def swap(r, keys):
     return True
 
 
+def follow_soccer(games):
+    """mkt3 / probs = [away, draw, home] %, the market's and the model's."""
+    n = 0
+    for g in games:
+        m, p = g.get('mkt3'), g.get('probs')
+        if g.get('followed') or str(g.get('date') or '') < SOCCER_START or not m or not p or g.get('pick') not in (g.get('away'), g.get('home')) or m[0] == m[2]:
+            continue
+        i = 0 if m[0] > m[2] else 2; fav = g['away'] if i == 0 else g['home']
+        if g['pick'] == fav:
+            continue
+        g['modelPick'], g['modelWin'], g['followed'], g['pick'] = g['pick'], g.get('pm'), True, fav
+        g['win'] = round(100 - g['win'] - g['draw'], 1); g['pm'], g['vegas'], g['mkt'], g['agrees'], g['bestOld'] = p[i], m[i], m[i], True, False; g.pop('pmRaw', None)
+        g['conf'] = 'Draw likely' if g['draw'] > g['win'] else 'Strong' if g['win'] >= 60 else 'Lean' if g['win'] >= 45 else 'Toss-up'
+        g['why'] = f"Vegas favors {fav}, so that's the pick. The model leaned {g['modelPick']}: {g.get('why') or ''}".strip(); n += 1
+    return n
+
+
 def follow(lg, games):
     """picks.json: after apply(). Returns how many picks moved to the favorite."""
+    if lg in SOCCER:
+        return follow_soccer(games)
     n = 0
     for g in games:
         if lg not in FOLLOW or g.get('followed') or str(g.get('date') or '') < FOLLOW_START or not against(g.get('vegas')):
@@ -255,4 +279,9 @@ if __name__ == '__main__' and '--test' in sys.argv:
     h = {'lg': 'NFL', 'date': '2026-12-25', 'away': 'LAR', 'home': 'SEA', 'pick': 'LAR', 'win': 52, 'vegas': 37, 'result': '✗'}
     assert follow_history([h], {'NFL': 'nfl'}) == 1 and h['pick'] == 'SEA' and h['result'] == '✓' and h['vegas'] == 63
     assert shown('Rams', 'Rams', 'Seahawks', 52, 37)[:2] == ('Seahawks', '63') and shown('Rams', 'Rams', 'Seahawks', 52, 60)[:2] == ('Rams', 52)
+    s = {'date': '2027-01-02', 'away': 'HUL', 'home': 'SUN', 'pick': 'HUL', 'win': 37.2, 'draw': 33.0, 'probs': [37.2, 33.0, 29.8], 'mkt3': [24.2, 29.0, 46.7], 'vegas': 24.2, 'why': 'x'}
+    t = dict(s, pick='SUN', win=29.8, vegas=46.7); u = dict(s, mkt3=None, vegas=None); o = dict(s, date='2026-12-30')
+    apply('epl', [s, t, u, o], {}); assert follow('epl', [s, t, u, o]) == 1 and follow('epl', [s]) == 0
+    assert (s['pick'], s['modelPick'], s['modelWin'], s['vegas'], s['pm'], s['draw']) == ('SUN', 'HUL', 37.2, 46.7, 29.8, 29.0) and abs(s['win'] - 46.7) < .2, s
+    assert t['pick'] == 'SUN' and u['pick'] == o['pick'] == 'HUL' and u['draw'] == 33.0
     print('market_layer tests ok')
