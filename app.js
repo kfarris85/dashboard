@@ -2887,9 +2887,9 @@ async function loadStatus(){
 function stAge(t){ if(!t) return 'no timestamp'; const h=(Date.now()-t)/36e5; return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?h.toFixed(h<10?1:0)+' h ago':Math.round(h/24)+' days ago'; }
 function stFileLevel(f){ if(f.lg&&!stInSeason(f.lg)) return 'off'; if(f.err) return f.err==='missing'?'warn':'bad'; if(!f.t) return 'warn'; if(f.quiet) return 'ok'; const h=(Date.now()-(f.since||f.t))/36e5; return h<=f.maxH?'ok':h<=f.maxH*2?'warn':'bad'; }
 // longest normal gap between runs (hours, Central time) - past it the job is overdue. Off-season jobs and hand-run tools aren't timed.
-const ST_MAXH={'Live Lines & Alerts':1,'Dashboard Data Publish':13,'Dashboard Clock':7,'Streak Board Clock':7,'NBA Model':26,'NHL Model':26,'College Basketball Model':26,'College Baseball Model':26,
+const ST_MAXH={'Live Lines & Alerts':1,'Dashboard Data Publish':13,'Dashboard Clock':7,'Streak Board Clock':7,'NBA Model':26,'NHL Model':26,'College Basketball Model':26,'College Baseball Model':26,'MLB Model':26,
   'Player Splits':26,'Season Sim & Ratings':26,'Defensive Splits Publish':14,'Kalshi lines':10,'Board export':10,'Track record':26,'Second Opinion + Bowl Watch':26};
-const ST_LG={'NBA Model':'nba','NHL Model':'nhl','College Basketball Model':'cbb','College Baseball Model':'cbase'};
+const ST_LG={'NBA Model':'nba','NHL Model':'nhl','College Basketball Model':'cbb','College Baseball Model':'cbase','MLB Model':'mlb'};
 function stOverdue(r){ const mx=ST_MAXH[r.name]; if(!mx||!r.t||r.manual||(ST_LG[r.name]&&!stInSeason(ST_LG[r.name]))) return false;
   const h=(Date.now()-r.t)/36e5; return r.status==='completed'?h>mx:h>mx+1; }   // a Clock run lasts ~6 h, then hands off
 function stRunLevel(r){ if(r.none||r.manual) return 'ok'; if(stOverdue(r)) return 'warn'; if(r.status!=='completed') return 'ok'; return r.concl==='success'?'ok':r.concl==='cancelled'||r.concl==='skipped'?'warn':'bad'; }

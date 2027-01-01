@@ -1,3 +1,13 @@
+# MLB model on GitHub (Dec 31, 2026)
+
+- The MLB model was still a Claude scheduled task, and it had been off since the World Series, so nothing was set for 2027. It now runs as the workflow "MLB Model" (`scripts/mlb_daily.py`): 9:38 AM Central daily, March to November, with a safety run at 11:08 AM that does nothing if picks are saved. Spring training is skipped.
+- Same model code, downloaded from Drive and checksum-checked every run. History is four Retrosheet seasons (2023-26 for 2027), cached between runs; this season comes from MLB's stats API in 2-day pitching windows.
+- Starters come from MLB and are checked against ESPN's list. A mismatch is written on the pick. If a club hasn't named one, the longest-rested arm who started in the last 9 days is used and labeled "projected".
+- Saves `data/mlb/` picks, power, results, clv and record.json, and fills the Season Tracker. `pk_mlb` in publish_data.py reads those first, with ESPN ids (doubleheaders) and projected scores.
+- Checked by replay (run it by hand with a date; it saves nothing): Oct 27 matched the old task's saved sheet (MIL 51.9%, 4.6-4.0, total 8.8). Full slates on Apr 4, Jul 5 and Aug 15 priced all 45 games and went 21-24, too few to mean anything.
+- Not carried over: the daily PDF and workbook, and the web search for injury news (the model never used injuries).
+- Page Test, Email alerts and System status now cover it. BUILD 2026-12-31-mlb1.
+
 # New game cards on every sport page (Dec 29, 2026)
 
 - The owner: the War Room look was good but "the model info seems to be getting lost". He picked "B1" from the mockups. The closed card (`nxRowCard`) now has two team-color bands with the projected score big, War Room's area bars beside them, then the winner and the over/under side by side, then line, weather and Coinbase price. Quarterback changes, players out and playoff stakes sit at the bottom. Live: score, live win chance, points left to the total. Final: each pick marked right or wrong.

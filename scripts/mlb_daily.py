@@ -99,7 +99,7 @@ def write_csv(path, R, cols):
 def run(*cmd):
     log('$', ' '.join(os.path.basename(str(c)) if os.sep in str(c) else str(c) for c in cmd))
     r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True)
-    log('\n'.join((r.stdout + r.stderr).strip().splitlines()[-14:]))
+    log('\n'.join([x for x in (r.stdout + r.stderr).strip().splitlines() if 'FutureWarning' not in x and 'warnings.warn' not in x][-14:]))
     if r.returncode:
         raise RuntimeError(f'{[os.path.basename(str(c)) for c in cmd if str(c).endswith((".py", ".sh"))][0]} failed: {(r.stdout + r.stderr).strip()[-400:]}')
 

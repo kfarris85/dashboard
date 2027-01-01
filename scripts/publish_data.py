@@ -527,18 +527,27 @@ def pk_mlb():
         picks['mlb'] = {'sheet': '', 'url': '', 'games': []}; return
     files = [f for f in ls('1hcBhJsNAe0mm3QOCxSduk8gXFksoeefs') if f['mimeType'].endswith('spreadsheet')
              and re.search(r'(MLB|World Series) Picks \(', f['name'])]
-    want = sorted([f for f in files if title_date(f['name'], TODAY.year) in (TODAY, YDAY)], key=lambda f: f['createdTime'])
+    # From the 2027 season the model runs on GitHub ("MLB Model") and saves data/mlb/picks/<date>.csv; a day with no file falls back to Drive.
+    repo = [(d, p) for d in (YDAY, TODAY) for p in [os.path.join(DATA, 'mlb', 'picks', f'{d}.csv')] if os.path.exists(p)]
+    want = sorted([f for f in files if title_date(f['name'], TODAY.year) in {TODAY, YDAY} - {d for d, _ in repo}], key=lambda f: f['createdTime'])
     games = {}
-    for f in want:
-        for r in sheet_rows(f['id']):
+    for rows_of in [(lambda f=f: sheet_rows(f['id'])) for f in want] + [(lambda p=p: list(csv.DictReader(open(p, encoding='utf-8')))) for _, p in repo]:
+        for r in rows_of():
             conf = r.get('Confidence', '')
             g = {'date': r.get('Date'), 'away': r['Away'], 'home': r['Home'], 'pick': r['Probable Winner'], 'win': num(r['Win %']),
                  'conf': conf.replace('★', '').strip(), 'best': '★' in (r.get('Best Pick', '') + conf), 'vegas': num(r.get('Vegas Win % (pick)')),
                  'agrees': True}
+            if r.get('Game ID'):        # ESPN's id: keeps both games of a doubleheader apart
+                g['id'] = str(r['Game ID'])
+            pa, ph = num(r.get('Proj Away')), num(r.get('Proj Home'))
+            if pa is not None and ph is not None:
+                g['proj'] = [pa, ph]
             put(g, 'fTotal', num(r.get('Formula Total'))); put(g, 'total', num(r.get('Market Total'))); put(g, 'lean', txt(r.get('Total Lean')))
             put(g, 'why', txt(r.get('Why')))
-            games[(g['date'], g['away'], g['home'])] = g
-    picks['mlb'] = {'sheet': want[-1]['name'] if want else '', 'url': want[-1]['webViewLink'] if want else '',
+            games[g.get('id') or (g['date'], g['away'], g['home'])] = g
+    last = repo[-1][0] if repo else None
+    picks['mlb'] = {'sheet': f'{last.year} MLB Picks ({last:%b} {last.day:02d})' if last else want[-1]['name'] if want else '',
+                    'url': 'https://github.com/kfarris85/dashboard/tree/main/data/mlb/picks' if last else want[-1]['webViewLink'] if want else '',
                     'games': [g for g in games.values() if keep_date(g)]}
 
 

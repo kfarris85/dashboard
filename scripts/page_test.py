@@ -126,6 +126,8 @@ def espn_games(lg):
     url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard" + ("?" + (q or "") + "dates=" + today if q is not None else "")
     try:
         evs = json.loads(get(url)).get("events", [])
+        if lg == "mlb":   # spring training and the All-Star Game get no picks
+            evs = [e for e in evs if (e.get("season") or {}).get("type") != 1 and not {c["team"].get("abbreviation") for c in e["competitions"][0]["competitors"]} & {"AL", "NL"}]
         if lg == "cbb":   # Dec 27 2026: the page leaves out games against non-D1 schools, so don't count them here either
             d1 = {str(t) for t in jget(GCD + "cbb_d1.json").get("teams") or []}
             if len(d1) > 300:
@@ -139,7 +141,7 @@ def espn_games(lg):
 # Each problem the owner found first (CFB scores missing, a stale CFP field) now has a check.
 try:
     P = jget(GCD + "picks.json").get("leagues") or {}
-    TEAM = ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls", "cbase")
+    TEAM = ("nfl", "cfb", "nba", "cbb", "nhl", "epl", "mls", "cbase", "mlb")
     noproj = [(lg, g.get("away"), g.get("home")) for lg in TEAM for g in (P.get(lg) or {}).get("games") or []
               if not (isinstance(g.get("proj"), list) and len(g["proj"]) == 2 and all(isinstance(x, (int, float)) and x >= 0 for x in g["proj"]))]
     check(not noproj, "every team-sport pick has a projected score" + (f" - {len(noproj)} missing, e.g. {noproj[0]}" if noproj else ""))
@@ -154,7 +156,7 @@ try:
     check(len(far) <= 2, "model win % within 30 pts of the market (more usually means a side or data mix-up)" + (f" - {len(far)} far apart, e.g. {far[0]}" if far else ""))
     # freshness: daily models must have picks for today (Central) once their run is done; weekly ones within their cycle
     ct = NOW - dt.timedelta(hours=6); today = ct.strftime("%Y-%m-%d")
-    DAILY = {"nba": 17, "cbb": 12, "nhl": 16, "cbase": 11}          # CT hour after which today's picks should be up
+    DAILY = {"nba": 17, "cbb": 12, "nhl": 16, "cbase": 11, "mlb": 12}          # CT hour after which today's picks should be up
     for lg, hr in DAILY.items():
         if not in_season(lg) or ct.hour < hr: continue
         n_espn = espn_games(lg)
