@@ -18,10 +18,10 @@ game_id,date,away,home,logged,model_home_margin,live_home_margin,line,gap,side,s
 401874299,2026-12-30,Miami,Utah,2026-12-24 09:10,-2.5,-2.9,-1.0,1.5,Miami,-1.0,,1.0,17.0,✗,Darian Mensah,Devon Dampier
 401874427,2026-12-30,Louisville,Auburn,2026-12-24 09:10,-2.2,0.3,7.5,9.7,Louisville,7.5,1,14.5,44.0,✗,Lincoln Kienholz,Byrum Brown
 401874428,2026-12-30,Penn State,Kentucky,2026-12-24 09:10,-1.8,-1.1,3.0,4.8,Penn State,3.0,1,2.5,-7.0,✓,Rocco Becht,Kenny Minchey
-401874396,2026-12-31,SMU,UCLA,2026-12-25 09:10,1.4,3.4,4.5,3.1,SMU,4.5,1,,,,Kevin Jennings,Ty Dieffenbach
-401874429,2026-12-31,Florida,Nebraska,2026-12-25 09:10,-2.7,-2.2,-3.0,0.3,Nebraska,3.0,,,,,Aaron Philo,Anthony Colandrea
-401874430,2026-12-31,USC,Ole Miss,2026-12-25 09:10,1.7,1.5,-1.0,2.7,Ole Miss,1.0,,,,,Jayden Maiava,Trinidad Chambliss
-401874431,2026-12-31,Baylor,Missouri,2026-12-25 09:10,3.3,4.7,3.0,0.3,Missouri,-3.0,,,,,DJ Lagway,Austin Simmons
+401874396,2026-12-31,SMU,UCLA,2026-12-25 09:10,1.4,3.4,4.5,3.1,SMU,4.5,1,10.5,30.0,✗,Kevin Jennings,Ty Dieffenbach
+401874429,2026-12-31,Florida,Nebraska,2026-12-25 09:10,-2.7,-2.2,-3.0,0.3,Nebraska,3.0,,-1.0,4.0,✓,Aaron Philo,Anthony Colandrea
+401874430,2026-12-31,USC,Ole Miss,2026-12-25 09:10,1.7,1.5,-1.0,2.7,Ole Miss,1.0,,7.5,11.0,✓,Jayden Maiava,Trinidad Chambliss
+401874431,2026-12-31,Baylor,Missouri,2026-12-25 09:10,3.3,4.7,3.0,0.3,Missouri,-3.0,,3.5,3.0,P,DJ Lagway,Austin Simmons
 401874320,2027-01-01,Iowa,Notre Dame,2026-12-26 09:10,11.2,8.8,10.0,1.2,Notre Dame,-10.0,,,,,Hank Brown,CJ Carr
 401874321,2027-01-01,Texas,Wake Forest,2026-12-26 09:10,-4.3,-3.5,-3.0,1.3,Texas,-3.0,,,,,Arch Manning,Gio Lopez
 401874342,2027-01-01,BYU,Georgia,2026-12-26 09:10,14.3,20.1,17.5,3.2,BYU,17.5,1,,,,Bear Bachmeier,Gunner Stockton

@@ -15,7 +15,7 @@ game_id,gameday,away,home,logged,model_home_margin,line,gap,side,side_spread,dog
 2026_16_TB_ATL,2026-12-27,TB,ATL,2026-12-23 06:13,-2.07,-3.0,0.9,ATL,3.0,,-3.0,-17.0,✗,Baker Mayfield,Daniel Jones
 2026_16_TEN_LV,2026-12-27,TEN,LV,2026-12-23 06:13,1.31,2.5,1.2,TEN,2.5,,2.5,6.0,✗,Cam Ward,Fernando Mendoza
 2026_16_NYG_DET,2026-12-28,NYG,DET,2026-12-23 06:13,10.49,5.5,5.0,DET,-5.5,,7.0,7.0,✓,J.J. McCarthy,Jared Goff
-2026_17_BAL_CIN,2026-12-31,BAL,CIN,2026-12-30 09:10,8.15,10.5,2.3,BAL,10.5,,,,,Jacoby Brissett,Joe Burrow
+2026_17_BAL_CIN,2026-12-31,BAL,CIN,2026-12-30 09:10,8.15,10.5,2.3,BAL,10.5,,10.5,7.0,✓,Jacoby Brissett,Joe Burrow
 2026_17_KC_LAC,2027-01-02,KC,LAC,2026-12-30 09:10,-6.5,-7.5,1.0,LAC,7.5,,,,,Patrick Mahomes,Justin Herbert
 2026_17_WAS_JAX,2027-01-02,WAS,JAX,2026-12-30 09:10,8.92,6.5,2.4,JAX,-6.5,,,,,Jayden Daniels,Trevor Lawrence
 2026_17_BUF_MIA,2027-01-03,BUF,MIA,2026-12-30 09:10,-17.37,-17.5,0.1,MIA,17.5,,,,,Josh Allen,Kyle McCord
