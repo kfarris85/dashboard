@@ -1,3 +1,7 @@
+# Failure emails and publish-after-model now work (Jan 1, 2027)
+
+Third audit. GitHub never starts a `workflow_run` job for a run started with the job token, and the Clock starts nearly every job. So "Email alerts" missed every automatic failure (about 15 since Dec 24 went out with no email), and new picks waited for the next :07/:37 publish. The 5:47 PM NBA lock reached the site after 6:00 tip-offs. Each Clock now checks finished runs once a minute (`notify.sweep`): it emails failures, closes the issue when the job works again, and on the dashboard starts a publish when one of the models `publish.yml` follows is done. Same change in Streak Board and War Room.
+
 # NBA and college season odds used yesterday's records (Jan 1, 2027)
 
 Third audit. `season_sim.py` runs at 4:41 AM, before the schedule file has last night's finals, so 19 NBA teams were a game behind and college conference odds missed the night's results. `catch_up()` now adds the last three days' finals from ESPN. The NBA Cup final no longer counts in the sim (Boston 25-8, San Antonio 30-6), and canceled college games are no longer played out. New nightly check in `page_test.py`.

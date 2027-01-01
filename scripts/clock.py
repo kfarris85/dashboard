@@ -139,6 +139,20 @@ def deploy_check(now):
     if dispatch("pages.yml", [], now):
         deployed["sha"] = sha
 
+# ---- after a run ends (Jan 1 2027) ----
+# GitHub never starts a "workflow_run" job for a run started with the job token, and the Clock starts nearly everything: a failed job
+# sent no email, and new picks waited up to 30 minutes for the next publish (the 5:47 PM NBA lock went live after 6:00 tip-offs).
+seen = set()
+def after_runs(now):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import notify
+    runs = notify.sweep(seen)
+    if REPO == "kfarris85/dashboard":
+        y = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "publish.yml")).read()
+        first = set(re.findall(r'"([^"]+)"', re.search(r"workflow_run:\s*\n\s*workflows: \[(.*?)\]", y).group(1)))   # the jobs publish.yml follows
+        fin = [r for r in runs if r["name"] in first]
+        if fin and not ran_since("publish.yml", dt.datetime.fromisoformat(fin[-1]["updated_at"].replace("Z", "+00:00"))):
+            print("publish after " + ", ".join(r["name"] for r in fin), flush=True); dispatch("publish.yml", ["-f", "mode=live"], now)
+
 def main():
     start = dt.datetime.fromisoformat(DRY).replace(tzinfo=dt.timezone.utc) if DRY else dt.datetime.now(dt.timezone.utc)
     end = start + dt.timedelta(minutes=MINUTES); fired = set(); fails = 0
@@ -171,6 +185,11 @@ def main():
                 deploy_check(now_slot)
             except Exception as e:   # a deploy check must never stop the Clock
                 print(f"deploy check failed: {e}", flush=True)
+        if not DRY:
+            try:
+                after_runs(now_slot)
+            except Exception as e:   # the follow-up must never stop the Clock
+                print(f"follow-up failed: {e!r}"[:300], flush=True)
         if not DRY and now_slot.minute in (12, 42):
             try:
                 heartbeat(now_slot)
