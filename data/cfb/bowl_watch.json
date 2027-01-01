@@ -1,51 +1,7 @@
 {
- "updated": "2026-12-31T18:33:15-06:00",
+ "updated": "2027-01-01T10:33:12-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874431": {
-   "name": "Kinder's Texas Bowl",
-   "date": "2027-01-01T00:30Z",
-   "away": {
-    "id": "239",
-    "abbr": "BAY",
-    "name": "Baylor Bears"
-   },
-   "home": {
-    "id": "142",
-    "abbr": "MIZ",
-    "name": "Missouri Tigers"
-   },
-   "items": [
-    {
-     "team": "BAY",
-     "kind": "optout",
-     "h": "Baylor's DJ Lagway to transfer portal; OC Jake Spavital to Arkansas, sources say",
-     "d": "2026-12-10",
-     "link": "https://www.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game"
-    },
-    {
-     "team": "MIZ",
-     "kind": "optout",
-     "h": "Sources: Missouri quarterback Austin Simmons, 21, declares for NFL draft",
-     "d": "2026-12-07",
-     "link": "https://www.espn.com/college-football/story/_/id/50717033/missouri-qb-austin-simmons-declares-nfl-draft"
-    },
-    {
-     "team": "MIZ",
-     "kind": "coach",
-     "h": "Sources: Mark Stoops to take over as Missouri DC as Batoon leaves for Stanford",
-     "d": "2026-12-27",
-     "link": "https://www.espn.com/college-football/story/_/id/50893297/mark-stoops-missouri-dc-corey-batoon-stanford"
-    },
-    {
-     "team": "MIZ",
-     "kind": "coach",
-     "h": "Missouri promotes QB coach Garrett Riley to offensive coordinator",
-     "d": "2026-12-23",
-     "link": "https://www.espn.com/college-football/story/_/id/50859146/missouri-promotes-garrett-riley-offensive-coordinator"
-    }
-   ]
-  },
   "401874320": {
    "name": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
    "date": "2027-01-01T17:00Z",
@@ -82,15 +38,7 @@
     "abbr": "UGA",
     "name": "Georgia Bulldogs"
    },
-   "items": [
-    {
-     "team": "UGA",
-     "kind": "coach",
-     "h": "Eastern Michigan hires Georgia assistant Donté Williams as football coach",
-     "d": "2026-12-09",
-     "link": "https://www.espn.com/college-football/story/_/id/50726514/eastern-michigan-hires-georgia-assistant-donte-williams-football-coach"
-    }
-   ]
+   "items": []
   },
   "401874321": {
    "name": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
@@ -126,6 +74,13 @@
      "h": "Wake Forest hires Fresno State's Matt Entz as head coach",
      "d": "2026-12-19",
      "link": "https://www.espn.com/college-football/story/_/id/50823484/wake-forest-hire-fresno-state-matt-entz-next-coach"
+    },
+    {
+     "team": "TEX",
+     "kind": "portal",
+     "h": "Arch Manning sidesteps future talk, says Texas ready for Rose Bowl rain",
+     "d": "2026-12-31",
+     "link": "https://www.espn.com/college-football/story/_/id/50930899/arch-manning-avoids-future-talk-says-texas-ready-rain"
     }
    ]
   },
