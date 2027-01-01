@@ -23,7 +23,7 @@
   "NY|Miles McBride": "Out",
   "NY|Mohamed Diawara": "Out",
   "NY|Tyler Nickel": "Day-To-Day",
-  "PHX|Dejounte Murray": "Day-To-Day",
+  "PHX|Dejounte Murray": "Out",
   "PHX|Koa Peat": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Mark Williams": "Out"
@@ -162,7 +162,7 @@
   "PHX|Dejounte Murray": "21",
   "SAC|Domantas Sabonis": "23"
  },
- "last_trigger": 1798765455,
+ "last_trigger": 1798767253,
  "triggers": [
   {
    "at": "17:19",
@@ -186,6 +186,12 @@
    "at": "19:04",
    "why": [
     "PHX Dejounte Murray (24 mpg): not listed -> Day-To-Day"
+   ]
+  },
+  {
+   "at": "19:34",
+   "why": [
+    "PHX Dejounte Murray (24 mpg): Day-To-Day -> Out"
    ]
   }
  ]
