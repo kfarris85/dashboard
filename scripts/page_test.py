@@ -271,7 +271,7 @@ with sync_playwright() as p:
     # Dec 18 2026: every menu page, not just the main ones (bug sweep found only these five were ever opened)
     VIEWS = (("hist", "Track record"), ("ufc", "UFC"), ("arena", "Arena"), ("props", "Player props"),
              ("stars", "Best bets"), ("mv", "Multiview"), ("lines", "Line moves"),
-             ("odds", "Season odds"), ("ranks", "Power ratings"), ("bracket", "Brackets"),
+             ("odds", "Season odds"), ("ranks", "Power ratings"), ("new", "What's New"), ("bracket", "Brackets"),
              ("status", "Status page"), ("pga", "PGA Tour"))
     for view, name in VIEWS:
         errs.clear()

@@ -16,6 +16,7 @@ Dec 16, 2026, 9:45 PM CT. Live build **2026-12-16-hk1**, service-worker cache **
 2. Test locally before every push.
 3. Bump BUILD and the service-worker cache on every deploy.
 4. Update the PC copy after a deploy, or say it's waiting.
+   Add a line to data/whatsnew.json (next id, newest first) for every new feature the owner can see. Check new pages with the Retro look on too (`mgc_retro`).
 5. Never print or log secrets. CFBD_API_KEY is a repo secret.
 
 ## Where the code lives

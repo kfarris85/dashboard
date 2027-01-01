@@ -1,0 +1,17 @@
+{"items":[
+{"id": 15, "d": "2026-12-31", "on": "Game Center, War Room, Streak Board", "t": "Retro look", "x": "Turns all three sites into a 1970s sticker album in orange soda colors. One tap on, one tap off. It’s in Menu > Tools here, in the Streak Board’s menu, and at the bottom of War Room’s game list. The Arena and the scoreboard ticker stay dark so live games are easy to read.", "sw": "retro"},
+{"id": 14, "d": "2026-12-31", "on": "Game Center", "t": "What’s New", "x": "This page. It lists new features and what each one does. A badge on Menu shows how many you haven’t seen."},
+{"id": 13, "d": "2026-12-30", "on": "War Room", "t": "News tab", "x": "Every matchup, fight and tournament page has one. Stories about that game come first, then each team’s own.", "go": "#/war"},
+{"id": 12, "d": "2026-12-29", "on": "Game Center", "t": "New game cards", "x": "Closed cards show the projected score in team colors, who’s stronger in each area, the winner and the over/under side. Live cards show the win chance, and finals mark each pick right or wrong.", "go": "#/nfl", "odds": 1},
+{"id": 11, "d": "2026-12-28", "on": "Game Center", "t": "Full schedule on team pages", "x": "Tap a team’s name on an open game card to see its whole season, with home and away splits and the record after each game."},
+{"id": 10, "d": "2026-12-27", "on": "Game Center", "t": "The weekly issue", "x": "A magazine on Home that sums up last week’s graded picks. A new one comes out every Sunday.", "go": "#/home", "odds": 1},
+{"id": 9, "d": "2026-12-27", "on": "Game Center", "t": "Home front page", "x": "Home reads like a sports page: the top game leads, then the other games, box scores, standings and news about your teams.", "go": "#/home"},
+{"id": 8, "d": "2026-12-27", "on": "Game Center", "t": "Arena scoreboard and filters", "x": "The scoreboard sits on the field, court or rink. Filter games by Live, Close or My teams, and filter plays by type or player.", "go": "#/arena"},
+{"id": 7, "d": "2026-12-27", "on": "Game Center", "t": "Brackets", "x": "Playoff brackets for the NFL, college football, college basketball, NBA and MLB, one button each.", "go": "#/bracket"},
+{"id": 6, "d": "2026-12-27", "on": "Game Center", "t": "NFL what-if simulator", "x": "Tap winners for the games left and see how each team’s playoff and title odds move. Open Season odds, then NFL, then What if.", "go": "#/odds", "btn": "Season odds"},
+{"id": 5, "d": "2026-12-27", "on": "Game Center", "t": "Power ratings", "x": "Ranks NFL, college football, NBA and college basketball teams with your own models, and shows who’s rising and falling.", "go": "#/ranks"},
+{"id": 4, "d": "2026-12-27", "on": "Game Center, War Room", "t": "Playoff stakes", "x": "NFL cards show how much a game can move a team’s playoff odds, from Low to Very high.", "go": "#/nfl"},
+{"id": 3, "d": "2026-12-27", "on": "Game Center", "t": "Player props", "x": "Every upcoming prop from the Streak Board in one list. Sort by last 10 games, streak, chance or price.", "go": "#/props", "odds": 1},
+{"id": 2, "d": "2026-12-27", "on": "Game Center, War Room, Streak Board", "t": "Keep screen on", "x": "Stops your phone from going to sleep while a site is open. It’s in Menu > Tools."},
+{"id": 1, "d": "2026-12-24", "on": "Game Center", "t": "Weather on the cards", "x": "Outdoor NFL, college football and baseball games show the forecast for the whole game. It turns amber when rain, wind or extreme temperatures matter.", "go": "#/nfl"}
+]}

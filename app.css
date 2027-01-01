@@ -1948,3 +1948,54 @@ html.nx .nx-tl>summary{color:var(--ink);font-weight:600;font-size:14px;scroll-ma
 @media (min-width:900px){.ts-c{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:start}.ts-c>.lc-res{margin-top:0}}
 @media (max-width:420px){.ts-g{grid-template-columns:62px minmax(0,1fr) auto 50px;gap:0 6px}.ts-g.up,.ts-g:not(:has(.ts-w)){grid-template-columns:62px minmax(0,1fr) auto}.ts-d,.ts-w{font-size:12.5px}}
 .xo .tlink::after{content:'';display:inline-block;width:6px;height:6px;margin-left:7px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);vertical-align:.14em}
+
+/* ===== Dec 31 2026: Retro look (orange soda sticker album). On only with html.retro: Menu > Tools > Retro look. The Arena and the LED ticker keep the dark colors. ===== */
+html.retro{--bg:#FFDDA6;--panel:#FFF8EA;--panel2:#FFEBC8;--ink:#3A1B0C;--muted:#74503A;--line:#E3BC85;--accent:#A83708;--accent-soft:#FFDDBB;--good:#0F6660;--good-soft:#CFE9E0;--bad:#B01F2E;--bad-soft:#FBD8CE;--warn:#8A4B00;--warn-soft:#FFE0A3;--purple:#5E3A9E;--purple-soft:#EADDF5;--live:#C01A2C;--home:#1F5688;--away:#7E4E22;--nx-side:#B53F0A;--nx-hi:#FFEBC8;--nx-hiink:#A83708;--nx-feat:#FFF1D2;--nx-featline:#E3BC85;--nx-sky:#1F5688;--nx-on:#FFFFFF;--f-display:"Barlow Semi Condensed","Inter Tight",system-ui,sans-serif;--f-body:"Barlow Semi Condensed","Inter",system-ui,sans-serif;--f-mono:"Barlow Semi Condensed",ui-monospace,monospace;--f-re:Caprasimo,Georgia,serif;color-scheme:light;font-synthesis:none}
+html.retro :is(.top,.bar,#tabs,.nxbb,.nxrail){--bg:#8F2F05;--panel:#9C3506;--panel2:#9C3506;--ink:#FFFFFF;--muted:#FFEBD6;--line:#D4703A;--accent:#FFE08A;--accent-soft:#8F2F05;--good:#C9F2D9;--good-soft:#7E2903;--live:#FFFFFF;--home:#FFE9BF;--nx-hi:#FFFFFF;--nx-hiink:#9C3506;--nx-sky:#FFE08A;--nx-on:#3A1B0C;color:var(--ink)}
+html.retro .top{background:var(--nx-side)}
+html.retro .brand h1,html.retro .nx-card h2,html.retro .nxh .nx-sh h2,html.retro .nx-dayh h3,html.retro .panel>h3,html.retro .wc-s,html.retro .wn h3{font-family:var(--f-re);font-weight:400;letter-spacing:0}
+html.retro .brand h1{font-size:21px}
+html.retro .wc-s{font-size:33px}
+html.retro .wc-l{background:#fff}
+/* stickers: a white edge and a soft shadow */
+html.retro :is(.nr,.nx-card,.panel,.game,.mm-c,.mvr){box-shadow:0 2px 5px rgba(92,42,10,.22)}
+html.retro .nx-card,html.retro .panel{background:#FFF8EA}
+html.retro .nx-heat.h0{color:#FFFFFF;background:#B01F2E}html.retro .nx-heat.h1{color:#FFFFFF;background:#B3470A}html.retro .nx-heat.h2{color:#3A1B0C;background:#F5BE4B}html.retro .nx-heat.h3{color:#FFFFFF;background:#61700F}html.retro .nx-heat.h4{color:#FFFFFF;background:#1E7A4C}html.retro .nx-heat.h5{color:#FFFFFF;background:#0F6660}
+html.retro .nx-n.lv{background:#FFFFFF;color:#B01F2E}
+html.retro .mt-b s,html.retro .ax-sw i{background:#EBCB98}
+html.retro .bp-b tr:not(.w) td,html.retro .bp-b>span{color:#5A3A28}
+html.retro .ppath small.bad{color:#B01F2E}
+html.retro .nx-sw .on{color:#9C3506}
+html.retro #scrim,html.retro .nx-sh-bg{background:rgba(58,27,12,.55)}
+html.retro .bd-t .hx-chip.lv[aria-pressed="false"]{color:var(--live)}
+/* Home and Brackets: same pages, sticker-album lettering on the peach page */
+html.retro.fp main.wrap{--ink:#3A1B0C;--muted:#74503A;--line:#DDB47A;--live:#B01F2E;--rule:#A83708;--f-an:Caprasimo,Georgia,serif;--f-tx:"Barlow Semi Condensed",system-ui,sans-serif}
+html.retro .fp-np{font-family:var(--f-re);color:#A83708}
+html.retro :is(.fp-h1,.fp-h2,.fp-t h3,.fp-b h2,.fp .nx-card .nx-sh h2,.fp-y,.fp-vs b,.bp-p b,.fp .mt-n b){font-weight:400;letter-spacing:0}
+html.retro.fp .nx-card{background:none;box-shadow:none}
+html.retro .fp-l{--ink:#FFFFFF;--muted:#F3E6D8;--line:rgba(255,255,255,.35);color:#FFFFFF;border:6px solid #FFFFFF;box-shadow:0 3px 8px rgba(92,42,10,.35);margin-inline:0}
+html.retro.fp :is(.hx-chip,.nx-seg button)[aria-pressed="true"]{background:#A83708;border-color:#A83708;color:#FFFFFF}
+html.retro .nxh .fp-m[aria-pressed="true"]{background:#A83708;color:#FFFFFF}
+html.retro :is(.nxh .fp-n,.nxh .bp-p){background:#0F6660;border-color:#0F6660;color:#FFFFFF}
+html.retro :is(.fp-n,.bp-p)>span:first-child{color:#FFD36B}
+html.retro :is(.zn-go){background:#A83708;color:#FFFFFF}
+
+html.retro .zn-c>div p{color:#5A3A28}
+html.retro .pp-c small{color:#3A1B0C}
+
+/* What's New */
+.nx-nb{font:700 11px/1 var(--f-body);background:var(--accent);color:var(--nx-on);border-radius:999px;padding:4px 8px;margin-left:auto;white-space:nowrap}
+.nxbb .nx-nb{position:absolute;top:5px;left:calc(50% + 5px);padding:3px 6px}
+.nxrail .nx-nb{position:absolute;top:3px;left:calc(50% + 6px);padding:3px 6px}
+.wn{max-width:760px;margin-top:12px}
+.wn h3{margin:0 0 4px;font:700 20px/1.2 var(--f-display)}
+.wn>p{margin:0 0 4px;color:var(--muted);font-size:14px}
+.wn h4{margin:20px 0 0;padding-bottom:7px;border-bottom:1px solid var(--line);font:600 13.5px/1.2 var(--f-body);color:var(--muted)}
+.wn ul{list-style:none;margin:0;padding:0}
+.wn li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:13px 0 14px;border-bottom:1px solid var(--line)}
+.wn ul:last-child li:last-child{border-bottom:0}
+.wn li b{font-size:16.5px;line-height:1.25}
+.wn li b em{font:700 11px/1 var(--f-body);font-style:normal;background:var(--accent);color:var(--nx-on);border-radius:4px;padding:3px 6px;margin-left:8px;vertical-align:2px}
+.wn li small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.wn li p{grid-column:1/-1;margin:2px 0 0;font-size:15px;line-height:1.45}
+.wn li :is(a,button){min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--nx-sky);font:600 14px/1 var(--f-body);text-decoration:none;cursor:pointer}

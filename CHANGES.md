@@ -1,3 +1,11 @@
+# Retro look switch and What's New (Dec 31, 2026)
+
+- The owner picked "orange soda" from the sticker-album mockups and asked for an on/off switch like the ticker's. **Menu > Tools > Retro look**, off by default. One setting for the dashboard, War Room and Streak Board on each device (`mgc_retro`; `Retro` in each site's code, keep the three alike).
+- It's colors, lettering and sticker edges only: `html.retro` at the end of app.css swaps the color variables. Same layouts and numbers. The header and menus get their own set of variables (white on orange). The Arena and the LED ticker stay dark (`Retro.apply` runs in `render`). ESPN's regular logos are used in place of the dark-background ones (`lgDir`).
+- New styles should use the color variables. A hard-coded color needs an `html.retro` line too.
+- **What's New** (menu, route `#/new`): what each new feature does, from `data/whatsnew.json`, with a badge on Menu until it's opened (`mgc_newseen`). Add an entry there, with the next id, for every feature the owner can see.
+- Still to come: the sticker-album layouts from the mockups. BUILD 2026-12-31-rt1.
+
 # MLB model on GitHub (Dec 31, 2026)
 
 - The MLB model was still a Claude scheduled task, and it had been off since the World Series, so nothing was set for 2027. It now runs as the workflow "MLB Model" (`scripts/mlb_daily.py`): 9:38 AM Central daily, March to November, with a safety run at 11:08 AM that does nothing if picks are saved. Spring training is skipped.
