@@ -2020,3 +2020,7 @@ html.nx .games:has(>.wb){gap:18px 22px}
 .wb-a:focus-visible{outline:2px solid var(--nx-sky);outline-offset:4px;border-radius:10px}@media(hover:hover){.wb-a:hover .wb-b{filter:brightness(1.1)}}
 @media(prefers-reduced-motion:reduce){.wb-s{transition:none}}
 html.retro .wb-b{height:56px;gap:0;border:2px solid #F6EBCB;border-radius:12px;overflow:hidden;background:#F6EBCB}html.retro .wb-s{border-radius:0}html.retro .wb-s+.wb-s{box-shadow:-2px 0 0 #F6EBCB}html.retro .wb-s em{font-family:var(--f-re);font-weight:400;letter-spacing:0}
+
+/* ===== Jan 1 2027: easier to get around. Pages start clear of the header, all five filters fit on a phone */
+html.nx #hist>.panel:first-child,html.nx #hist>.nx-card:first-child{margin-top:14px}
+@media(max-width:480px){.fchip .fw{display:none}html.nx #filters{gap:6px}html.nx #filters .fchip{padding-inline:11px}}

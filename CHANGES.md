@@ -1,3 +1,15 @@
+# Easier to get around (Jan 1, 2027)
+
+BUILD `2027-01-01-nv1`, `gc-v1301`; War Room `mr-v29`; Streak Board `sb-v151`. The owner asked for a pass over the UI and navigation.
+
+- **Header names the page** (`PG_T`, `pgTitle()`); it said Model Game Center everywhere. The tab title follows. Tapping it still goes Home.
+- **Back closes the menu or Sports sheet** (`ovPush()` / `ovDrop()`): they add a history entry marked `ov`, which a page picked from them reuses. Streak Board's drawer does the same.
+- **Tapping the page you're on** goes to its top; in War Room, to its game list (`sameTap()`).
+- **Sport pages:** games first; the record, line value and early-model notes moved under them. All five filters fit on a phone.
+- **Phone bar:** Menu lights up on pages that only the menu has. **Phone menu:** Tools sit above the sports and start open.
+- **PGA:** the header no longer sticks on Loading, an event with no field yet says so, and dates use Eastern time (they showed a day early).
+- **War Room:** a long bowl name no longer squeezes out the TV channel. **Streak Board:** War Room is in the site switch.
+
 # War Room works the same inside the PC copy (Jan 1, 2027)
 
 BUILD `2027-01-01-pk2`, `gc-v1300`; War Room `mr-v28`. The PC copy is a file, so the browser keeps it and War Room apart: War Room's Back went to its own list, weather and the Coinbase price were missing, and the details link opened a dashboard inside the dashboard. They now trade messages (`warTell()` here, `PX` / `toDash()` in War Room). The live site still uses `warSkin()`. An older PC copy behaves as it did.

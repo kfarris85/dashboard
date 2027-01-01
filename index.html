@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@700;900&family=PT+Serif:wght@400;700&family=UnifrakturMaguntia&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <script>/* Dark only since Dec 22 2026. mgc_theme is still written because War Room (same site) reads it. */document.documentElement.classList.add('nx');try{localStorage.setItem('mgc_theme','dark');if(localStorage.getItem('mgc_retro')==='1')document.documentElement.classList.add('retro');if(localStorage.getItem('mgc_noodds')==='1')document.documentElement.classList.add('noodds');}catch(e){}</script>
-<script>/* Dec 15 2026: the page is index.html + app.css + app.js (+ arena.js when the Arena opens). Bump BUILD and every ?v= below together. */const BUILD='2027-01-01-pk2';</script>
-<link rel="stylesheet" href="app.css?v=2027-01-01-pk2">
+<script>/* Dec 15 2026: the page is index.html + app.css + app.js (+ arena.js when the Arena opens). Bump BUILD and every ?v= below together. */const BUILD='2027-01-01-nv1';</script>
+<link rel="stylesheet" href="app.css?v=2027-01-01-nv1">
 </head>
 <body>
 <div class="top">
@@ -41,8 +41,8 @@
       <div class="filters" id="filters">
         <button class="fchip" data-f="all" aria-pressed="true" type="button">All</button>
         <button class="fchip" data-f="live" aria-pressed="false" type="button">Live</button>
-        <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Value picks</button>
-        <button class="fchip" data-f="bp" aria-pressed="false" type="button">✓ Best picks</button>
+        <button class="fchip" data-f="best" aria-pressed="false" type="button">★ Value<span class="fw"> picks</span></button>
+        <button class="fchip" data-f="bp" aria-pressed="false" type="button">✓ Best<span class="fw"> picks</span></button>
         <button class="fchip" data-f="fav" aria-pressed="false" type="button" hidden>⭐ My teams</button>
       </div>
     </div>
@@ -52,16 +52,16 @@
 <main class="wrap">
   <section class="sres" id="sres" hidden></section>
   <section id="alerts"></section>
-  <section class="strip" id="summary"></section>
   <div id="err"></div>
   <section class="games" id="games"></section>
+  <section class="strip" id="summary"></section>
   <div class="note foot" id="note"></div>
   <section class="hist" id="hist" hidden></section>
 </main>
 
 <!-- Dec 4 2026: history.js / picks.js (Nov 5 snapshots) no longer load. They blocked first paint and
      data/picks.json + data/history.json replace them. If picks.json fails the board now says so. -->
-<script src="app.js?v=2027-01-01-pk2"></script>
+<script src="app.js?v=2027-01-01-nv1"></script>
 <script>
 window.__MO_CFG={
   keys:['data-gk','data-pg','data-id','data-mvid','data-mvopen','data-mvhopen','data-hgo','data-nxtile','data-tkjump','data-arena','data-arsel','data-ardr'],

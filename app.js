@@ -507,6 +507,7 @@ function navSync(){
   if(S.navLock||S.league==='team') return; const r=navRoute(), st=history.state||{};
   if(location.hash===r){ if(!st.r){ try{ history.replaceState({r,d:0},'',r); }catch(e){} } S.navInit=true; navBackBtn(); return; }   // Jan 1 2027: navInit was left off here, so the first move off a page opened by its address replaced it and Back skipped it
   const same=st.r&&st.r.split('/')[1]===r.split('/')[1];
+  if(st.ov){ navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); history.replaceState({r,d:same?st.d||0:(st.d||0)+1},'',r); }catch(e){} window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); S.navInit=true; navBackBtn(); return; }   // picked from the menu: its own entry becomes the new page
   try{ if(!S.navInit||same) history.replaceState({r,d:st.d||0},'',r);
     else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); } }catch(e){}   // Dec 15 2026 (the owner): a new page opens at its top
   S.navInit=true; navBackBtn();
@@ -571,7 +572,7 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['cbscope',cbScopeHTML(evs)],['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])));
+  patchGames([['cbscope',cbScopeHTML(evs)],['moved',movedHTML()],['pnote',pendingNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])).concat([['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)]]));   // Jan 1 2027: games first, the notes about the model under them
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 // Jan 1 2027: the times come from the jobs' own UTC clock (cbb.yml, nba.yml, nhl.yml, mlb.yml, cbase.yml) plus the next publish run, so they stay right when the clocks change.
@@ -1505,7 +1506,19 @@ function curLabel(){
   return {home:'\u{1F3E0} Home',ufc:'\u{1F94A} UFC',pga:'⛳ PGA Tour',mv:'\u25A6 Multiview',arena:'\u25B6 Arena',props:'\u{1F3AF} Player props',stars:'\u2605 Today',lines:'\u2696 Line check',team:'Team',status:'\u{1F9EA} System status',odds:'\u{1F4C8} Season odds',ranks:'Power ratings',new:'What’s New',bracket:'\u{1F3C6} Brackets',hist:'\u{1F4CA} Track record'}[S.league]||'Menu';
 }
 function setCurLbl(){ const el=$('curlbl'); if(el) el.innerHTML=curLabel(); }
-function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; const sc=$('scrim'); if(sc) sc.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); }
+function setMenu(open){ const m=$('tabs'), b=$('menubtn'); if(!m||!b) return; m.hidden=!open; const sc=$('scrim'); if(sc) sc.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.setAttribute('aria-label',open?'Close menu':'Open menu'); if(open) ovPush(); else ovDrop(); }
+/* Jan 1 2027: the phone's Back button closes an open menu or the Sports sheet instead of leaving the page. Opening one adds a history entry marked ov; picking a
+   page from it reuses that entry (navSync), and closing it any other way takes the entry back out. */
+const ovOn=()=>!$('tabs').hidden||!!S.spOn;
+function ovPush(){ const st=history.state||{}; if(!st.ov) try{ history.pushState({...st,ov:1},''); }catch(e){} }
+function ovDrop(){ setTimeout(()=>{ if((history.state||{}).ov&&!ovOn()&&!S.ovPop){ S.ovPop=true; history.back(); } },0); }
+const ovClean=()=>{ const st=history.state; if(st&&st.ov&&!ovOn()){ const {ov,...r}=st; try{ history.replaceState(r,''); }catch(e){} } };
+window.addEventListener('popstate',e=>{ if(S.ovPop){ S.ovPop=false; e.stopImmediatePropagation(); if(S.ovTop){ S.ovTop=false; [0,80].forEach(t=>setTimeout(()=>window.scrollTo(0,0),t)); } return; }
+  if(ovOn()){ e.stopImmediatePropagation(); setMenu(false); nxSportSheet(false); return; } ovClean(); },true);
+ovClean();
+const toTop=()=>{ try{ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }catch(e){ window.scrollTo(0,0); } };
+/* A tap on the page you're already on goes to its top; in War Room, back to its game list */
+function sameTap(){ if(S.league==='war'&&S.warSub){ S.warFrom=null; goWar(''); window.scrollTo(0,0); } else if((history.state||{}).ov) S.ovTop=true; else toTop(); }
 /* Dec 13 2026: desktop sidebar hide / pin (button at the top of the menu, or the [ key) */
 if(store.get('sbh')==='1') document.documentElement.classList.add('sbh');
 function sbhToggle(){ const on=!document.documentElement.classList.contains('sbh'); document.documentElement.classList.toggle('sbh',on); store.set('sbh',on?'1':'0'); setMenu(false); const m=$('tabs'); if(m) m.innerHTML=nxMenuHTML(); }
@@ -1522,7 +1535,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySele
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-l],[data-f],[data-cbs],[data-more],[data-hl]'); if(!t) return;
   if(t.dataset.hl){ S.hLg=t.dataset.hl; renderHistory(); return; }
-  if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league) return; S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  if(t.dataset.l){ setMenu(false); if(t.dataset.l===S.league){ sameTap(); return; } S.league=t.dataset.l; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
   else if(t.dataset.cbs){ store.set('cbscope',t.dataset.cbs); render(); }
   else if(t.dataset.f){ S.filter=t.dataset.f; render(); }
   else if(t.dataset.more){ const id=t.dataset.more; const closing=S.open.has(id)&&!t.dataset.dtabGo;
@@ -1546,7 +1559,7 @@ document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
 setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&!S.busy&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); },15000);
-setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', tx=!ar?'Player props':window.__GC_AR?window.__GC_AR.arAge():'Loading games…'; if(u.textContent!==tx) u.textContent=tx; u.classList.remove('busy'); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mv.some(x=>(S.mvEv[x.lg+'|'+x.id]||{}).state==='in')?' · live':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', tx=!ar?'Player props':window.__GC_AR?window.__GC_AR.arAge():'Loading games…'; if(u.textContent!==tx) u.textContent=tx; u.classList.remove('busy'); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='pga'){ const D=S.pga&&(S.pga.events||[])[0]; $('upd').textContent=S.pgErr?'Couldn’t update':S.pga?(((D||{}).status||{}).type||{}).state==='in'?'Live · updates every 45 sec':'Up to date':'Loading…'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mv.some(x=>(S.mvEv[x.lg+'|'+x.id]||{}).state==='in')?' · live':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   // Dec 4 2026: calmer header - no per-second countdown. A dot pulses while a refresh is running;
   // otherwise "Updated just now / N min ago". Exact time and next refresh are in the tooltip.
   const u=$('upd'), age=Math.round((Date.now()-S.last)/1000), live=S.events.some(g=>g.state==='in');
@@ -4415,7 +4428,7 @@ function renderPGA2(){
   if(!Dj){ el.innerHTML=`<div class="empty" style="margin-top:14px">${S.pgErr?esc(S.pgErr):'Loading the PGA Tour leaderboard…'}</div>`; return; }
   const ev=(Dj.events||[])[0];
   if(!ev){ const cal=((Dj.leagues||[])[0]||{}).calendar||[], nx=cal.filter(c=>new Date(c.endDate)>new Date()).slice(0,4);
-    el.innerHTML=`<section class="nx-card pg2-none"><h2>No PGA Tour event this week</h2>${nx.length?`<div class="pg2-cal">${nx.map(c=>`<div><b>${esc(c.label)}</b><span>${new Date(c.startDate).toLocaleDateString([], {month:'short',day:'numeric'})} – ${new Date(c.endDate).toLocaleDateString([], {month:'short',day:'numeric'})}</span></div>`).join('')}</div>`:''}</section>`; return; }
+    el.innerHTML=`<section class="nx-card pg2-none"><h2>No PGA Tour event this week</h2>${nx.length?`<div class="pg2-cal">${nx.map(c=>`<div><b>${esc(c.label)}</b><span>${new Date(c.startDate).toLocaleDateString([], {timeZone:'America/New_York',month:'short',day:'numeric'})} – ${new Date(c.endDate).toLocaleDateString([], {timeZone:'America/New_York',month:'short',day:'numeric'})}</span></div>`).join('')}</div>`:''}</section>`; return; }
   const D=pg2Prep(ev), t=D.status.type||{}, live=D.state==='in', fin=D.state==='post';
   const OD=S.pgOdds&&String(S.pgOdds.event_id)===String(ev.id)?S.pgOdds:null;
   pg2FeedUpd(D);
@@ -4425,8 +4438,9 @@ function renderPGA2(){
   const lead=D.rows[0], ties=D.rows.filter(r=>r.tot===lead.tot&&!r.mc).length;
   const tv=[...new Set(((D.c.broadcasts)||[]).flatMap(b=>b.names||[]))].join(', ');
   const d1=new Date(ev.date), d2=new Date(ev.endDate||ev.date);
-  const hd=`<section class="pg2-hd"><div class="pg2-ht"><span class="pg2-tag">${esc(fin?'Final':PG_RD[D.per]||('Round '+D.per))}</span>${live?'<span class="pg2-lv">Live</span>':''}<h2>${esc(ev.name)}</h2><p>${d1.toLocaleDateString([], {month:'short',day:'numeric'})} – ${d2.toLocaleDateString([], {month:'short',day:'numeric'})}${tv?` · ${esc(tv)}`:''} · ${D.rows.length} players${S.pgErr?` · <span class="muted">${esc(S.pgErr)}</span>`:''}</p></div>
+  const hd=`<section class="pg2-hd"><div class="pg2-ht"><span class="pg2-tag">${esc(fin?'Final':D.state==='pre'?'Up next':PG_RD[D.per]||('Round '+D.per))}</span>${live?'<span class="pg2-lv">Live</span>':''}<h2>${esc(ev.name)}</h2><p>${d1.toLocaleDateString([], {timeZone:'America/New_York',month:'short',day:'numeric'})} – ${d2.toLocaleDateString([], {timeZone:'America/New_York',month:'short',day:'numeric'})}${tv?` · ${esc(tv)}`:''} ${D.rows.length?` · ${D.rows.length} players`:''}${S.pgErr?` · <span class="muted">${esc(S.pgErr)}</span>`:''}</p></div>
     ${lead?`<div class="pg2-lc"><span class="k">${fin?'Winner':ties>1?`Leaders (${ties} tied)`:'Leader'}</span><div class="pg2-ln">${lead.flag?`<img src="${esc(lead.flag)}" alt="" loading="lazy">`:''}<b>${esc(lead.name)}</b></div><div class="pg2-ls"><b class="mono ${lead.tot<0?'under':''}">${parTxt(lead.tot)}</b><span>${lead.thru?`Today ${parTxt(lead.today)} · ${lead.thru>=18?'finished':(18-lead.thru)+' to play'}`:fin?'':'not started'}</span></div></div>`:''}</section>`;
+  if(!D.rows.length){ el.innerHTML=`<div class="pg2">${hd}<div class="empty">The field isn’t posted yet. Play starts ${d1.toLocaleDateString([], {timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'})}; the leaderboard shows up here once ESPN lists the players.</div></div>`; return; }
   const pins=D.rows.filter(r=>S.pgPin.has(r.id));
   const head=`<div class="pg2-row pg2-head"><span class="pg2-pos">Pos</span><span class="pg2-mv"></span><span class="pg2-nm">Player</span><span class="pg2-tot">Total</span><span class="pg2-td">Today</span>${OD?'<span class="pg2-od">Win</span>':''}<span class="pg2-rd mono"><i>R1</i><i>R2</i><i>R3</i><i>R4</i></span></div>`;
   let body=''; D.rows.forEach((r,i)=>{ if(i>0&&r.mc&&!D.rows[i-1].mc) body+=`<div class="pg2-cut mc"><span>Missed the cut</span></div>`; body+=pg2Row(r,D,OD); if(i===cutAt) body+=`<div class="pg2-cut"><span>Projected cut · ${parTxt(D.cutScore)} (top ${cutN} & ties)</span></div>`; });
@@ -4585,7 +4599,7 @@ function nxMenuHTML(){
   const tag=t=>`<span class="nx-tag">${t}</span>`, ic=k=>`<span class="nx-ic">${NXI[k]}</span>`, blank='<span class="nx-ic"></span>';
   const mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in'&&cbKeep(l,g)).length,0);
   const lg=NX_LG.map(k=>it(k,tag(HLG[k]||k.toUpperCase()),esc(LEAGUES[k].label),inSeason(k)?'':'Off-season')).join('');
-  const sbh=document.documentElement.classList.contains('sbh');
+  const sbh=document.documentElement.classList.contains('sbh'), ph=window.innerWidth<1000;   // Jan 1 2027: on a phone Tools sit above the sports, which have their own button in the bar
   return `<button type="button" class="nx-sbh" data-sbh="1" aria-label="${sbh?'Pin the menu open':'Hide the menu'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sbh?'M6 5 L13 12 L6 19 M13 5 L20 12 L13 19':'M18 5 L11 12 L18 19 M11 5 L4 12 L11 19'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${sbh?'Pin menu':'Hide menu'}<kbd>[</kbd></button>`
     +(NOODDS?'':`<div class="nx-sw"><button type="button" data-l="home"${S.league!=='war'?' class="on"':''}>Game Center</button><button type="button" data-l="war"${S.league==='war'?' class="on"':''}>War Room</button><a href="${SB_URL}">Streak Board</a></div>`)   /* Jan 1 2027 (the owner): Streak Board is back next to War Room */
     +it('home',ic('home'),'Home','')
@@ -4594,15 +4608,15 @@ function nxMenuHTML(){
     +(NOODDS?'':it('props',ic('props'),'Player props',''))   /* Dec 27 2026 (the owner): replaces Fantasy */
     +it('bracket',ic('bracket'),'Brackets','')
     +it('new',ic('star'),'What’s New','',wnBadge())
-    +`<div class="mgrp">Sports</div>`+lg+it('ufc',tag('UFC'),'UFC','')+it('pga',tag('PGA'),'PGA Tour','')
-    +nxTools(it,blank);
+    +(ph?nxTools(it,blank):'')+`<div class="mgrp">Sports</div>`+lg+it('ufc',tag('UFC'),'UFC','')+it('pga',tag('PGA'),'PGA Tour','')
+    +(ph?'':nxTools(it,blank));
 }
 /* Dec 27 2026 (the owner: "make the tools a collapsible submenu"): everything under Tools folds, switches included. It remembers whether
    you left it open, and opens by itself while you're on one of its pages. The dot is System status, so a problem shows when it's folded. */
 const NX_TL=['stars','lines','odds','ranks','hist','status'];
 function nxTools(it,blank){
   const dot=`<span class="nx-dot ${S.stWorst==='bad'?'bad':S.stWorst==='warn'?'warn':''}" title="System status"></span>`, sw=(d,on,l,v)=>`<button type="button" class="nx-tg" data-${d}="1" aria-pressed="${on}"><span>${l}</span><span class="ms">${v}</span></button>`;
-  const open=store.get('nxtl')==='1'||(NX_TL.includes(S.league)&&S.nxTlShut!==S.league);
+  const open=(store.get('nxtl')||(window.innerWidth<1000?'1':''))==='1'||(NX_TL.includes(S.league)&&S.nxTlShut!==S.league);
   return `<details class="nx-rs nx-tl"${open?' open':''}><summary>Tools${dot}<span class="nx-chev">${NXI.chev}</span></summary>`
     +(NOODDS?'':it('stars',blank,'Today’s best','')+it('lines',blank,'Line check',''))+it('odds',blank,'Season odds','')+it('ranks',blank,'Power ratings','')+(NOODDS?'':it('hist',blank,'Track record',''))+it('status',blank,'System status','',dot)
     +sw('retro',Retro.on(),'Retro look',Retro.label())+sw('ledtk',!!S.ledTk,'Scoreboard ticker',S.ledTk?'On':'Off')+(Awake.can?sw('awake',Awake.on(),'Keep screen on',Awake.label()):'')+sw('noodds',!NOODDS,'Betting odds &amp; picks',NOODDS?'Off':'On')+`</details>`;
@@ -4615,7 +4629,14 @@ document.addEventListener('click',e=>{
   if(t.dataset.nxmenu){ setMenu($('tabs').hidden); return; }
 });
 /* league tabs across the header + phone tab bar */
+/* Jan 1 2027: the header names the page you're on (it said Model Game Center everywhere). The small line under it hides when it would only repeat the name. */
+const PG_T={home:'Model Game Center',mv:'Multiview',arena:'Arena',props:'Player props',bracket:'Brackets',war:'War Room',new:'What’s New',stars:'Today’s best',lines:'Line check',odds:'Season odds',ranks:'Power ratings',hist:'Track record',status:'System status',ufc:'UFC',pga:'PGA Tour'};
+function pgTitle(){ const h=document.querySelector('.brand h1'), u=$('upd'); if(!h) return; const t=S.league==='team'?(S.team&&S.team.name)||'Team':PG_T[S.league]||(LEAGUES[S.league]||{}).label||PG_T.home;
+  if(h.textContent!==t){ h.textContent=t; h.title=S.league==='home'?'':'Go to Home'; document.title=S.league==='home'?'Model Game Center':t+' · Game Center'; }
+  const k=s=>s.toLowerCase().replace(/[’']/g,''), dup=k(u.textContent)===k(t); if(u.hidden!==dup) u.hidden=dup; }
+new MutationObserver(pgTitle).observe($('upd'),{childList:true,characterData:true,subtree:true});
 function nxChrome(){
+  pgTitle();
   if(LEAGUES[S.league]) store.set('nxlast',S.league);
   let strip=$('nxlg'); if(!strip){ const mrow=document.querySelector('.bar .mrow'); if(!mrow) return; strip=document.createElement('nav'); strip.id='nxlg'; strip.className='nxlg'; strip.setAttribute('aria-label','Sports'); mrow.before(strip); }
   const lv=lg=>(S.home&&S.home.ev&&(S.home.ev[lg]||[]).some(g=>g.state==='in'))||(S.league===lg&&S.events.some(g=>g.state==='in'));
@@ -4625,11 +4646,11 @@ function nxChrome(){
   let bb=$('nxbb'); if(!bb){ bb=document.createElement('nav'); bb.id='nxbb'; bb.className='nxbb'; bb.setAttribute('aria-label','Main'); document.body.appendChild(bb); }
   const last=nxLastLg(), mvN=S.mv?S.mv.length:0, arN=AR_LG.reduce((n,l)=>n+((S.home&&S.home.ev&&S.home.ev[l])||[]).filter(g=>g.state==='in'&&cbKeep(l,g)).length,0);   // Dec 13: Arena in the phone bar
   const bh=`<button type="button" data-l="home" aria-current="${S.league==='home'}">${NXI.home}Home</button>`
-    +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||S.league==='ufc'||S.league==='pga'}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (the owner): always "Sports" with a trophy */
+    +`<button type="button" data-nxsport="1" aria-haspopup="dialog" aria-current="${!!LEAGUES[S.league]||['ufc','pga','team'].includes(S.league)}">${NXI.trophy}Sports</button>`   /* Dec 15 2026 (the owner): always "Sports" with a trophy */
     +`<button type="button" data-l="arena" aria-current="${S.league==='arena'}">${NXI.arena}Arena${arN?`<span class="nx-n lv">${arN}</span>`:''}</button>`
     +(NOODDS?'':`<button type="button" data-l="war" aria-current="${S.league==='war'}">${NXI.war}War Room</button>`)   /* Dec 27 2026 (the owner): Home, Sports, Arena, War Room, Brackets, Menu */
     +`<button type="button" data-l="bracket" aria-current="${S.league==='bracket'}">${NXI.bracket}Brackets</button>`
-    +`<button type="button" data-nxmenu="1" aria-current="false">${NXI.menu}Menu${wnDot()}</button>`;
+    +`<button type="button" data-nxmenu="1" aria-current="${!LEAGUES[S.league]&&!['home','ufc','pga','arena','war','bracket','team'].includes(S.league)}">${NXI.menu}Menu${wnDot()}</button>`;
   if(bb.__h!==bh){ bb.innerHTML=bh; bb.__h=bh; }
   // Dec 27 2026: desktop with the menu hidden keeps this slim rail on screen, however far down the page is
   let rl=$('nxrail'); if(!rl){ rl=document.createElement('nav'); rl.id='nxrail'; rl.className='nxrail'; rl.setAttribute('aria-label','Main'); document.body.appendChild(rl); }
@@ -5455,7 +5476,7 @@ setInterval(()=>{ if(spOpen()&&!document.hidden) spTick(); },3000);
 /* Dec 13 2026: the sport button in the phone tab bar opens a sport picker (the league tabs across the top are gone) */
 function nxSportSheet(open){
   let sh=$('nxsheet');
-  S.spOn=!!open; if(!open){ if(sh){ sh.classList.remove('on'); setTimeout(()=>{ if(sh&&!sh.classList.contains('on')) sh.hidden=true; },200); } return; }
+  S.spOn=!!open; if(open) ovPush(); else ovDrop(); if(!open){ if(sh){ sh.classList.remove('on'); setTimeout(()=>{ if(sh&&!sh.classList.contains('on')) sh.hidden=true; },200); } return; }
   if(!sh){ sh=document.createElement('div'); sh.id='nxsheet'; sh.className='nx-sheet'; document.body.appendChild(sh); }
   const row=(l,tag,name,sub)=>`<button type="button" class="nx-sp${S.league===l?' on':''}" data-l="${l}"><span class="nx-tag">${tag}</span><span class="m"><b>${esc(name)}</b><span${sub==null?` data-spn="${l}"`:''}>${sub==null?spCount(l):esc(sub)}</span></span></button>`;
   const lgs=NX_LG.map(l=>row(l,esc(HLG[l]||l.toUpperCase()),LEAGUES[l].label,inSeason(l)?null:'Off-season')).join('');
