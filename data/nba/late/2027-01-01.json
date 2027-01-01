@@ -1,0 +1,90 @@
+{
+ "date": "2027-01-01",
+ "updated": "2027-01-01 17:04",
+ "by": "news",
+ "notes": [
+  "official report 06:00PM ET"
+ ],
+ "games": {
+  "401910236": {
+   "winner": "DET",
+   "win": 73.0,
+   "proj": [
+    103,
+    110
+   ],
+   "spread_pick": "DET -6.5",
+   "why": "DET lineup +2.0 pts; DET rated higher by past lines +1.6; home court +2.0; ORL on back-to-back; Paolo Banchero (ORL) out; Goga Bitadze (ORL) out; Franz Wagner (ORL) out; Cade Cunningham (DET) out",
+   "was": {
+    "winner": "DET",
+    "win": 73.0
+   },
+   "moved": 0.0,
+   "locked": false
+  },
+  "401910237": {
+   "winner": "TOR",
+   "win": 80.0,
+   "proj": [
+    104,
+    114
+   ],
+   "spread_pick": "TOR -9.5",
+   "why": "TOR lineup +0.7 pts; TOR team form +1.2; TOR rated higher by past lines +4.3; home court +2.0; LAC on back-to-back; Darius Garland (LAC) out; Baba Miller (LAC) out; Jordan Miller (LAC) out; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Jakob Poeltl (TOR) out",
+   "was": {
+    "winner": "TOR",
+    "win": 79.0
+   },
+   "moved": 1.0,
+   "locked": false
+  },
+  "401910238": {
+   "winner": "PHI",
+   "win": 81.0,
+   "proj": [
+    120,
+    109
+   ],
+   "spread_pick": "MIL +11.5",
+   "why": "PHI lineup +3.1 pts; PHI team form +1.5; PHI rated higher by past lines +6.3; home court +2.0; MIL on back-to-back; VJ Edgecombe (PHI) 50% to play; Jaime Jaquez Jr. (MIL) out; Kyle Kuzma (MIL) out; Ryan Rollins (MIL) out",
+   "was": {
+    "winner": "PHI",
+    "win": 81.0
+   },
+   "moved": 0.0,
+   "locked": false
+  },
+  "401910239": {
+   "winner": "HOU",
+   "win": 83.0,
+   "proj": [
+    104,
+    116
+   ],
+   "spread_pick": "DAL +13.5",
+   "why": "HOU lineup +4.3 pts; DAL team form +0.3; HOU rated higher by past lines +5.6; home court +2.0; Kyrie Irving (DAL) out; P.J. Washington (DAL) out; Cooper Flagg (DAL) 15% to play; Daniel Gafford (DAL) 15% to play; Caleb Martin (DAL) 15% to play; Tari Eason (HOU) 50% to play; Marcus Smart (HOU) 50% to play",
+   "was": {
+    "winner": "HOU",
+    "win": 83.0
+   },
+   "moved": 0.0,
+   "locked": false
+  },
+  "401910240": {
+   "winner": "BOS",
+   "win": 75.0,
+   "proj": [
+    116,
+    108
+   ],
+   "spread_pick": "UTAH +8.5",
+   "why": "BOS lineup +6.4 pts; BOS team form +1.7; BOS rated higher by past lines +2.2; home court +2.0; Mitchell Robinson (BOS) out; Jayson Tatum (BOS) out; Ace Bailey (UTAH) out; Jaxson Hayes (UTAH) out; Jusuf Nurkic (UTAH) out; Darryn Peterson (UTAH) out",
+   "was": {
+    "winner": "BOS",
+    "win": 75.0
+   },
+   "moved": 0.0,
+   "locked": false
+  }
+ }
+}
