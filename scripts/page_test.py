@@ -337,14 +337,13 @@ with sync_playwright() as p:
             print(f"skip {lg.upper()} card count: ESPN could not be reached from the test runner")
         else:
             check(cards > 0 or n == 0, f"{lg.upper()} page shows {cards} game cards (ESPN lists {n})")
-            if cards and lg != "mlb":   # Dec 19 2026: Matchup view (the default) draws War Room cards from war-room/data/cards.json
-                wc = pg.locator("article.game.wc").count()
-                check(wc >= 0.5 * cards, f"{lg.upper()} page shows {wc} Matchup cards of {cards} (ratings come from War Room)")
+            if cards and lg != "mlb":   # Dec 19 2026: Matchup view (the default) draws War Room cards from war-room/data/cards.json. Jan 1 2027: win bars; the ones that link to War Room need that file
+                wc = pg.locator("article.game.wb a.wb-a").count()
+                check(wc >= 0.5 * cards, f"{lg.upper()} page shows {wc} win bars of {cards} that open War Room")
         if cards:   # open the first card's details: the panel most of the page's code runs in
             errs.clear()
-            # Dec 20 2026: one tap on a row (List or Matchup) opens the game card
-            first = pg.locator("article.game").first
-            first.locator("[data-more]").first.click()
+            # Jan 1 2027: a tap on a win bar opens War Room, so the details card is opened the way the ticker and alerts do
+            pg.evaluate("()=>{ const e=document.createElement('button'); e.dataset.more=document.querySelector('article.game').dataset.id; e.hidden=true; document.body.append(e); e.click(); e.remove(); }")
             pg.wait_for_timeout(2500)
             check(not errs, f"{lg.upper()} game details open without errors" + (f": {errs[0]}" if errs else ""))
     # Dec 27 2026: Home's back page, with ESPN's real standings and news
@@ -356,12 +355,12 @@ with sync_playwright() as p:
     # Dec 31 2026: the three best model records under the date, and the standings behind the tap
     mr = pg.evaluate("()=>{ const q=s=>document.querySelector(s), b=q('.mr-s'); if(!b) return {n:0}; b.click(); const p=q('.mr-p'), o={n:document.querySelectorAll('.mr-s>span').length,rows:document.querySelectorAll('.mr-p li').length,open:!p.hidden,txt:q('.mr-s').innerText.replace(/\\s+/g,' '),bad:/NaN|undefined|\\[object/.test(p.innerText)}; q('.mr-s').click(); o.closed=q('.mr-p').hidden; return o; }")
     check(not errs and mr["n"] and mr["rows"] >= mr["n"] and mr["open"] and mr["closed"] and not mr["bad"], f"Home best records: {mr}")
-    # Dec 29 2026: the closed cards show the pick and an over/under side, with nothing cut off
+    # Dec 29 2026: the closed cards show the pick, with nothing cut off
     for lg in ("nfl", "cfb", "nba", "nhl", "cbb"):
         errs.clear()
         r = pg.evaluate("""async l=>{ const w=t=>new Promise(r=>setTimeout(r,t)); const e=document.createElement('button'); e.dataset.l=l; e.hidden=true; document.body.append(e); e.click(); e.remove();
-          for(let i=0;i<60&&!document.querySelector('.wc');i++) await w(250); await w(2500); const c=[...document.querySelectorAll('.wc')];
-          return {n:c.length,picks:document.querySelectorAll('.wc-ks').length,ou:c.filter(x=>/(Over|Under) \\d/.test(x.innerText)).length,bad:c.filter(x=>/NaN|undefined|\\[object/.test(x.innerText)).length,cut:[...document.querySelectorAll('.wc-k b,.wc-i b')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent).slice(0,3)}; }""", lg)
+          for(let i=0;i<60&&!document.querySelector('.wb');i++) await w(250); await w(2500); const c=[...document.querySelectorAll('.wb')];
+          return {n:c.length,picks:c.filter(x=>/%|Picked/.test(x.innerText)).length,bad:c.filter(x=>/NaN|undefined|\\[object/.test(x.innerText)).length,cut:[...document.querySelectorAll('.wb-ab,.wb-s em,.wb-n')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent).slice(0,3)}; }""", lg)
         check(not errs and not r["bad"] and not r["cut"], f"{lg.upper()} cards: {r}" + (f": {errs[0]}" if errs else ""))
     errs.clear()
     pg.evaluate("()=>{ const b=document.querySelector('.brand h1'); if(b) b.click(); }")   # back to Home for the checks below

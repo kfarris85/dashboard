@@ -1,9 +1,11 @@
-# The pick with its record; Pick sheet in War Room (Jan 1, 2027)
+# Win bars on the game pages; the pick's record and Pick sheet in War Room (Jan 1, 2027)
 
-The owner picked C and D from the pick mockups. BUILD `2027-01-01-pk1`, `gc-v1299`; War Room `mr-v27`.
+BUILD `2027-01-01-pk1`, `gc-v1299`; War Room `mr-v27`. The owner picked the pick box and Pick sheet from mockups, then found Game Center and War Room too alike and picked "Win bars".
 
-- **Game cards** (`nxRowCard()`): the pick sits in the team's color with its win % and, beside it, how teams at that % have done (`pkRec()`), then spread, over/under and model score. It replaces the projected-score line, the To win and Over/under boxes and the Top edge tile. `pkAlone()` says when the model likes the other team.
-- **The record** is new in `model_eval.json` (`shown`, by league). It uses the % the cards print (the model blended with Vegas), not the model's own % that the `cal` bands grade. Every graded game counts under today's follow-Vegas rule, so early picks against Vegas count as the favorite. Leaving them out had the NFL 50s at 22 of 26 instead of 27 of 39. Soccer and UFC have no record line.
+- **Game Center** (`nxRowCard()`): one bar per game, split by chance to win (ESPN's live % while it's on; soccer has a draw part). The line above has time, TV and one note: spread and total, "Model alone", the live chance, or how the pick did. The old card's code and styles are gone.
+- **A tap opens War Room** (`warFrom()` / `warBack()`): Back returns to the same day, filter and spot. Games War Room doesn't cover open the details card, as do the ticker, alerts and Home. War Room's page links to that card too.
+- **Handed to War Room** in `mgc_wrx` (localStorage, good for 30 minutes): weather and the Coinbase price.
+- **The record** is new in `model_eval.json` (`shown`, by league) and is drawn by War Room. It uses the % the sites print (the model blended with Vegas), not the model's own % that the `cal` bands grade. Every graded game counts under today's follow-Vegas rule, so early picks against Vegas count as the favorite. Leaving them out had the NFL 50s at 22 of 26 instead of 27 of 39. No soccer or UFC.
 - **War Room** reads `picks.json` directly, so its win % and model score match the dashboard's (they could be up to 6 hours behind). New view `#/sheet/<date>`. A long TV listing no longer makes the page wider than a phone.
 
 # Live desktop wallpaper (Jan 1, 2027)

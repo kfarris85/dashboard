@@ -505,7 +505,7 @@ function navRoute(){ return '#/'+S.league+(S.league==='arena'&&S.ar&&S.ar.sel?'/
 function navBackBtn(){ const b=$('navback'); if(!b) return; const d=(history.state&&history.state.d)||0; b.hidden=!d; document.documentElement.classList.toggle('navb',!!d); }
 function navSync(){
   if(S.navLock||S.league==='team') return; const r=navRoute(), st=history.state||{};
-  if(location.hash===r){ if(!st.r){ try{ history.replaceState({r,d:0},'',r); }catch(e){} } navBackBtn(); return; }
+  if(location.hash===r){ if(!st.r){ try{ history.replaceState({r,d:0},'',r); }catch(e){} } S.navInit=true; navBackBtn(); return; }   // Jan 1 2027: navInit was left off here, so the first move off a page opened by its address replaced it and Back skipped it
   const same=st.r&&st.r.split('/')[1]===r.split('/')[1];
   try{ if(!S.navInit||same) history.replaceState({r,d:st.d||0},'',r);
     else { navScr()[location.hash]=window.scrollY; try{ sessionStorage.setItem('mgc_navscroll',JSON.stringify(S.navScroll)); }catch(e){} history.pushState({r,d:(st.d||0)+1},'',r); window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0)); } }catch(e){}   // Dec 15 2026 (the owner): a new page opens at its top
@@ -525,7 +525,7 @@ window.addEventListener('popstate',()=>{
   S.navLock=true; setMenu(false);
   if(r.lg==='arena'&&r.sub&&S.ar){ S.ar.sel=r.sub; store.set('arsel',r.sub); }
   if(r.lg==='war') S.warSub=r.sub||'';
-  if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); render(); openView(); }
+  if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); warBack(r.lg); render(); openView(); }
   else if(r.lg==='arena'){ renderArena(); loadArena(true); }
   else if(r.lg==='war') renderWar();
   S.navLock=false; navBackBtn();
@@ -3949,10 +3949,10 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-tkjump]')
 
 // Tap a game on Home: open that sport on the game's day with the card expanded
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-hgo]'); if(!t) return; const [lg,id,d]=t.dataset.hgo.split('|');
-  S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null;
+  const t=e.target.closest('[data-hgo]'); if(!t) return; const [lg,id,d]=t.dataset.hgo.split('|'); openGame(lg,id,d); });
+function openGame(lg,id,d){ S.league=lg; store.set('league',lg); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null;
   S.date=LEAGUES[lg].nav==='day'?d:null; S.open=new Set([id]); S.pendingScroll=id; render(); openView();
-});
+}
 // Home: folded sections stay open across refreshes once opened
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('hm-fold')){ S.homeFold=S.homeFold||{}; S.homeFold[d.dataset.fold]=d.open; if(d.open&&/This week/.test(d.dataset.fold||'')) loadHistJson(); } },true);
 // The title goes Home from anywhere
@@ -5348,9 +5348,10 @@ function warFit(){ const f=$('wrframe'); if(!f||S.league!=='war') return; const 
 window.addEventListener('resize',()=>{ if(S.league==='war') warFit(); });
 function warSkin(){   // Dec 22 2026: War Room's embed=1 mode now hides its title and theme button and reads mgc_theme itself; this only wires links and the address bar
   const f=$('wrframe'); let d=null; try{ d=f&&f.contentDocument; }catch(e){} if(!d||!d.body||d.__mgc) return; d.__mgc=1;
-  d.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; let u; try{ u=new URL(a.getAttribute('href'),d.baseURI); }catch(_){ return; }
+  d.addEventListener('click',e=>{ const q=S.warFrom; if(q&&e.target.closest&&e.target.closest('[data-back]')&&String(S.warSub||'').startsWith(q.lg+'/'+q.id)){ e.preventDefault(); e.stopPropagation(); history.back(); return; }   // opened from a game bar: Back returns to that page
+    const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; let u; try{ u=new URL(a.getAttribute('href'),d.baseURI); }catch(_){ return; }
     if(u.origin!==location.origin||!/^\/dashboard\/?/.test(u.pathname)) return; e.preventDefault();
-    if(u.searchParams.get('lg')&&u.searchParams.get('g')) location.href=u.href; else goHome(); },true);
+    const ql=u.searchParams.get('lg'), qg=u.searchParams.get('g'); if(ql&&qg&&LEAGUES[ql]) openGame(ql,qg,u.searchParams.get('d')); else goHome(); },true);
   try{ const w=f.contentWindow; w.addEventListener('hashchange',()=>{ S.warSub=S.warLoaded=(w.location.hash||'').replace(/^#\/?/,''); if(S.league==='war'){ try{ history.replaceState(history.state,'',navRoute()); }catch(_){} } }); }catch(_){}
 }
 function renderWar(){
@@ -5359,15 +5360,14 @@ function renderWar(){
   if(!f||!el.contains(f)){ S.warLoaded=want;
     el.innerHTML=`<div class="wr-wrap"><iframe id="wrframe" class="wr-frame" title="War Room" src="${WR_URL}?from=dash&amp;embed=1${want?'#/'+esc(want):''}" allow="fullscreen"></iframe></div>`;
     f=$('wrframe'); f.addEventListener('load',()=>{ warSkin(); warFit(); }); }
-  else if(want!==S.warLoaded){ S.warLoaded=want; try{ f.contentWindow.location.hash=want?'#/'+want:'#/'; }catch(e){ f.src=WR_URL+'?from=dash&embed=1'+(want?'#/'+want:''); } }
+  else if(want!==S.warLoaded){ S.warLoaded=want; try{ const L=f.contentWindow.location; L.replace(L.pathname+L.search+(want?'#/'+want:'#/')); }catch(e){ f.src=WR_URL+'?from=dash&embed=1'+(want?'#/'+want:''); } }
   else warSkin();
   requestAnimationFrame(warFit); setTimeout(warFit,350);
 }
 function goWar(sub){ setMenu(false); S.warSub=sub||''; if(S.league==='war'){ renderWar(); navSync(); return; }
   S.league='war'; store.set('league','war'); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.open.clear(); render(); openView(); window.scrollTo(0,0); }
-document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#/war"]'); if(!a) return; e.preventDefault(); e.stopPropagation(); goWar(a.getAttribute('href').replace(/^#\/war\/?/,'')); },true);
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#/war"]'); if(!a) return; e.preventDefault(); e.stopPropagation(); S.warFrom=null; if(a.dataset.wg) warFrom(a.dataset.wg); goWar(a.getAttribute('href').replace(/^#\/war\/?/,'')); },true);
 const wrAmt=(v,D)=>Math.abs(v).toFixed(D.edge==='points'?1:2);   // goals and MLB runs are small numbers
-const wrOrd=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 if(S.nxView==='match'&&LEAGUES[S.league]) setTimeout(wrLoad,0);
 /* team colors that read on the dark cards and never look alike (same rules as War Room) */
 const wrLin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4, wrGam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;
@@ -5383,19 +5383,9 @@ function wrColors(lg,g,E){ const key=lg+'|'+g.id; if(wrCol[key]) return wrCol[ke
   let best=null; cs(g.home,E.H).forEach((h,i)=>cs(g.away,E.A).forEach((a,j)=>{ const p=fit(a), q=fit(h), d=dist(p,q), s=Math.min(d,24)-(i*5+j*3); if(!best||s>best.s) best={s,d,a:p,h:q}; }));
   if(best.d<15){ const x=wrLab(best.a); x[0]=.88; x[1]*=.35; x[2]*=.35; best.a=wrHex(x); if(dist(best.a,best.h)<15){ const y=wrLab(best.h); y[0]=.64; best.h=wrHex(y); } }
   return wrCol[key]=`--wa:#${best.a};--wh:#${best.h}`; }
-/* Playoff stakes (Dec 27 2026): the NFL card's tag. season_sim.json "root" has each game's odds with a home win, then with an away win;
-   the tag is the biggest single swing for any team, the sentence leads with a team that is playing when it moves 5 points or more. */
-function stakesOf(id){ if(!S.xLoaded&&!S.stkBusy){ S.stkBusy=true; loadExtras().then(()=>{ S.stkBusy=false; if(S.league==='nfl') render(); }).catch(()=>{ S.stkBusy=false; }); }
-  const x=((S.sim&&S.sim.root&&S.sim.root.games)||[]).find(q=>q.id===String(id)); return x&&x.stakes?x:null; }
-function stakesHTML(g){ if(S.league!=='nfl'||g.state==='post') return ''; const x=stakesOf(g.id); if(!x) return '';
-  const lab={playoff:'playoffs',divWin:'division',seed1:'#1 seed'}, ab=t=>({LA:'LAR',WAS:'WSH'})[t]||t, P=v=>v>=99.95?'100%':v>99?'>99%':v>0&&v<1?'<1%':Math.round(v)+'%';
-  const L=Object.entries(x.fx).flatMap(([t,m])=>Object.entries(m).map(([k,v])=>({t,k,v,d:Math.abs(v[0]-v[1]),own:t===x.home||t===x.away}))).sort((a,b)=>b.d-a.d), f=L.find(q=>q.own&&q.d>=5)||L.find(q=>q.d>=5); let say='';
-  if(f){ const i=f.t===x.away?1:0; say=f.own?`: <b>${ab(f.t)}</b> ${lab[f.k]} ${P(f.v[i])} with a win, ${P(f.v[1-i])} with a loss`:`: <b>${ab(f.t)}</b> ${lab[f.k]} ${P(f.v[0])} if ${ab(x.home)} wins, ${P(f.v[1])} if ${ab(x.away)} does`; }
-  return `<span class="wc-stk s${x.stakes[0]}">Playoff stakes <b>${esc(x.stakes)}</b>${say}</span>`; }
-/* Dec 29 2026 (the owner picked "B1" from the card mockups; "the model info seems to be getting lost"): the closed card. Two team-color bands with
-   the projected (then real) score, War Room's area bars beside them, the winner and the over/under side by side, then line, weather and price.
-   The over/under side is the model's total against the total the pick was made at, the same numbers history.json grades; most sports' sides
-   don't beat the vig, so the record sits right under it. */
+/* Jan 1 2027 (the owner: "the game center cards and war room are very similar looking"; he picked "Win bars" from three mockups): the closed card is one bar,
+   split by each team's chance to win, with the percent before the game and the score after. A tap opens War Room's page for the game; sports and teams
+   War Room doesn't cover open the card's own details. Spread, total, stakes, weather and price in full are on War Room's page. */
 const wcWhite=h=>{ const l=[0,2,4].map(i=>wrLin(parseInt(h.substr(i,2),16)/255)); return 1.05/(.2126*l[0]+.7152*l[1]+.0722*l[2]+.05); };
 const wcBd={};
 function wcBand(lg,g){ const key=lg+'|'+g.id; if(wcBd[key]) return wcBd[key];
@@ -5407,81 +5397,43 @@ function wcBand(lg,g){ const key=lg+'|'+g.id; if(wcBd[key]) return wcBd[key];
   return wcBd[key]=`--ba:#${best.a};--bh:#${best.h}`; }
 const wcDec=lg=>!['nfl','cfb','nba','cbb'].includes(lg);
 function wcPair(lg,a,h){ a=+a; h=+h; const f=d=>[a.toFixed(d),h.toFixed(d)]; if(wcDec(lg)) return f(1); const r=f(0); return r[0]===r[1]&&Math.abs(a-h)>=.1?f(1):r; }
-function wcRec(lg){ const H=S.histJson; if(!H) return ''; if(S.wcRc&&S.wcRc.H===H&&S.wcRc[lg]!=null) return S.wcRc[lg]; if(!S.wcRc||S.wcRc.H!==H) S.wcRc={H};
-  const k={cfb:'NCAA',cbb:'NCAAB'}[lg]||lg.toUpperCase(), R=H.rows.filter(r=>r.lg===k), last=R.reduce((m,r)=>r.date>m.date?r:m,{date:''}).season; let w=0,l=0;
-  for(const r of R){ if(r.season!==last||[r.fTotal,r.mTotal,r.aTotal].some(v=>v==null||v===''||isNaN(+v))) continue; const f=+r.fTotal,m=+r.mTotal,a=+r.aTotal; if(f===m||a===m) continue; (f>m)===(a>m)?w++:l++; }
-  return S.wcRc[lg]=w+l<20?'':`${{cfb:'College',cbb:'College'}[lg]||k} totals: ${w}–${l}`; }
 function wcOU(p){ const n=v=>v==null||v===''||isNaN(+v)?null:+v, f=n(p&&p._ft0)!=null?n(p._ft0):n(p&&p.fTotal), t=n(p&&p.total); return f==null||t==null?null:{f,t,side:f>t?'Over':f<t?'Under':''}; }
-/* Quarterback changes and who is out, from the model's own notes on the pick */
-function wcNote(g,p){ if(!p||g.state==='post') return ''; const w=String(p.why||''), L=[]; let m;
-  if(m=/QB FLAG:\s*(.*?(?<![A-Z])\.)(?=\s|$)/.exec(w)) L.push(m[1].replace(/\s*\([^)]*\)/g,'').replace(/;.*$/,'.'));
-  else if(m=/(?:^|\.\s+)([^.;]*\bstarts? .*? instead of [^.(;]*)/.exec(w)) L.push(m[1].trim()+'.');
-  const o={}; for(const x of w.matchAll(/(?:^|;)\s*([^;()]+?) \((\w+)\) out\b/g)) (o[x[2]]=o[x[2]]||[]).push(x[1].replace(/^\S+\s+/,''));
-  const T=Object.entries(o).map(([t,n])=>`${t} ${n.slice(0,4).join(', ')}${n.length>4?` +${n.length-4} more`:''}`); if(T.length) L.push('Out: '+T.join('; ')+'.');
-  return L.map(esc).join(' '); }
 const wcAb=t=>esc(t.abbr||t.short||'');
 /* the model's own side: split = it likes the other team and the pick follows Vegas */
 function pkAlone(g,p){ const sd=sideOf(p.pick,g), n=v=>v==null||v===''||isNaN(+v)?null:+v; if(!sd) return null; const nm=k=>g[k].short||g[k].name||g[k].abbr;
   if(p.followed&&p.modelPick){ const m=sideOf(p.modelPick,g); return m?{split:m!==sd,n:nm(m),w:n(p.modelWin)}:null; }
   const v=n(p.vegas); return {split:false,vs:v!=null&&p.draw==null&&Math.round(v)<50?Math.round(100-v):null,n:nm(sd==='home'?'away':'home')}; }
-/* how teams shown at this win % have done (model_eval.json 'shown', the same rows War Room reads). Up to 80 games: a square each. More: one bar. */
-function pkRec(lg,w){ const e=S.evalJson&&S.evalJson.leagues&&S.evalJson.leagues[lg], L=e&&e.shown; if(!L||w==null) return ''; const b=Math.min(90,Math.floor(Math.round(w)/10)*10); if(b<50) return '';
-  const z=L.find(x=>x.b===b)||{w:0,n:0}, nm={cfb:'College football',cbb:'College basketball'}[lg]||lg.toUpperCase(), at=b===90?'at 90% or more':`at ${b} to ${b+9}%`;
-  if(z.n<10) return `<span class="d">${z.n?`Only ${z.n}`:'No'} graded ${nm} game${z.n===1?'':'s'} ${at} so far</span>`;
-  const art=z.n<=80?`<span class="wc-sq${z.n>32?' s':''}" aria-hidden="true">${'<i class="w"></i>'.repeat(z.w)}${'<i></i>'.repeat(z.n-z.w)}</span>`:`<span class="wc-rb" aria-hidden="true"><i style="width:${(100*z.w/z.n).toFixed(1)}%"></i></span>`;
-  return `${art}<span class="d">${nm} teams ${at} have won <em>${z.w.toLocaleString()} of ${z.n.toLocaleString()}</em> this season</span>`; }
 function wcLine(lg,g,p){ const r=linesFor(lg,g.id,g.away,g.home), last=r&&r.s?r.s.map(x=>x[1]).filter(v=>v!=null).pop():null, pl=p?parseLine(p.line,g):null, q=pl==null?null:-pl, e=g.state==='pre'?homeSpreadFrom((g.odds||{}).details,g):null;
   const h=[g.state==='pre'?e:q,g.state==='pre'?last:null,q,last].find(v=>v!=null); return {h:h==null?null:h,o:r&&r.o?r.o[0]:null}; }
 const wcSp=(g,h)=>!h?'Even':h<0?`${wcAb(g.home)} ${h}`:`${wcAb(g.away)} ${-h}`;
 function nxRowCard(g){
-  const lg=S.league, p=findPick(g), pre=g.state==='pre', live=g.state==='in', post=g.state==='post', E=wrEdges(lg,g);
-  const as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), r=p&&!pre?grade(g,p):{}, W=LEAGUES[lg].wx;
-  const pj=p&&Array.isArray(p.proj)&&p.proj[0]!=null&&p.proj[1]!=null?wcPair(lg,p.proj[0],p.proj[1]):null, M=p?modelMargin(g,p):null, dg=wcDec(lg)?1:0;
-  const by=m=>{ const v=Math.abs(m).toFixed(dg); return +v?`${m>0?wcAb(g.home):wcAb(g.away)} by ${v}`:'even'; }, mg=sc?hs-as:0, sby=mg===0?'Tied':`${mg>0?wcAb(g.home):wcAb(g.away)} by ${Math.abs(mg)}`;
-  const st=live?`<span class="nr-st lv">${esc(liveClock(g))}</span><span class="nr-sub">live</span>`:post?`<span class="nr-st">${esc(g.detail||'Final')}</span><span class="nr-sub">${esc(nxTime(g.date))}</span>`:`<span class="nr-st">${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</span>`;
-  const row=(t,k,i,v,m)=>`<span class="wc-t ${k}"><span class="wc-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:esc((t.abbr||'').slice(0,4))}</span><span class="wc-n"><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}${esc(t.short||t.name||t.abbr||'')}${isFav(lg,t)?'<em>★</em>':''}</b><small>${[esc(t.record||''),m&&m[0]?'power '+wrOrd(m[0]):''].filter(Boolean).join(', ')}</small></span><span class="wc-s">${v}</span></span>`;
-  const sv=(t,i)=>sc?esc(t.score):'';
-  const bars=!E?'':`<span class="wc-b" aria-hidden="true">${E.u.map(u=>{ const z=Math.max(6,100*Math.abs(u.d)/E.max).toFixed(0); return `<span><u>${u.d<0?`<s style="height:${z}%"></s>`:''}</u><u>${u.d>=0?`<s style="height:${z}%"></s>`:''}</u>${esc(u.ab)}</span>`; }).join('')}</span>`;
-  const cap=pre&&!pj&&!NOODDS&&!(p&&p.pick)?'No model pick yet':'';
-  const go=wrHas(lg,g)?`<a class="wc-go" href="${wrHref(lg,g)}" aria-label="Full matchup, ${wcAb(g.away)} at ${wcAb(g.home)}">Full matchup</a>`:'';
-  /* Jan 1 2027 (the owner picked "C" from the pick mockups): the pick in the team's color with its record beside it, then spread, total and model score */
-  const mark=x=>x==='win'?' ✓':x==='loss'?' ✗':'', col=x=>x==='win'?'good':x==='loss'?'bad':'', T=[], P=[], put=Q=>(lab,main,s1,s2,c)=>Q.push(`<span class="wc-i"><small>${lab}</small><b class="${c||''}">${main}</b><span>${s1||''}</span><span class="d">${s2||''}</span></span>`), tile=put(T), pt=put(P);
-  let picks='';
-  if(p&&p.pick&&!NOODDS){ const ml=nxML(g,p), sd=ml?ml.sd:null, pc=ml?ml.m:p.win!=null?+p.win:null, nm=sd?g[sd].short||g[sd].name||ml.ab:p.pick, al=pkAlone(g,p); let big=pc!=null?Math.round(pc)+'%':'', un='to win', say, c='';
-    if(pre) say=!al?'':al.vs!=null?`Model’s own pick. Vegas has ${esc(al.n)} at ${al.vs}%`:al.split?`Model alone: ${esc(al.n)}${al.w!=null?` ${Math.round(al.w)}%`:''}`:p.vegas!=null&&p.vegas!==''?'Vegas and the model agree':'From the model. No Vegas line yet';
-    else if(live){ const sm=S.sum[g.id], lp=((g.situation||{}).lastPlay||{}).probability; let h=lp&&lp.homeWinPercentage!=null?+lp.homeWinPercentage:sm&&sm.wp&&sm.wp.length?sm.wp[sm.wp.length-1]:null; if(h!=null&&h<=1) h*=100;
-      const st=r.su==='win'?`Ahead by ${Math.abs(mg)}`:r.su==='loss'?`Behind by ${Math.abs(mg)}`:'Tied'; c=col(r.su);
-      if(h!=null&&sd&&lg!=='epl'&&lg!=='mls'){ say=`${st}. Was ${big} before it started`; big=Math.round(sd==='home'?h:100-h)+'%'; un='to win now'; } else { un='before it started'; say=st; } }
-    else { c=col(r.su); un=r.su==='win'?'✓ Right':r.su==='loss'?'✗ Wrong':'to win'; say=!sc?'':mg===0?'Ended tied':`${esc(nm)} ${r.su==='win'?'won':'lost'} by ${Math.abs(mg)}`; }
-    if(p.draw!=null&&pre) say+=`. Draw ${Math.round(p.draw)}%`;
-    picks=`<span class="wc-ks wc-v"><span class="wc-vp${sd?' '+sd[0]:''}"><small>${esc(nm)}</small><b>${big}</b><small>${un}</small></span><span class="wc-vr"><b class="${c}">${say}</b>${pkRec(lg,pc)}</span></span>`; }
-  /* spread, total, model score */
-  if(!NOODDS){ const L=wcLine(lg,g,p), sp=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):'', star=p&&p.best&&p.value&&p.value.kind==='alert';
-    if(star&&sp&&!post) pt('Line pick','★ '+esc(nxAbbrPick(p.value.side||p.spreadPick,g)),L.h!=null&&pre?`Line ${wcSp(g,L.h)}`:sc?sby+' now':'',live?(r.ats==='win'?'Covering':r.ats==='loss'?'Not covering':''):p.cover?`${Math.round(p.cover)}% to cover`:'','acc');
-    else if(post&&sp&&r.ats) pt('Spread pick',sp+mark(r.ats),sby==='Tied'?'Tied':`Final ${sby}`,M!=null?`Model ${by(M)}`:'',col(r.ats));
-    /* Dec 31 2026 (the owner: the card said CIN -10.5, the Arena BAL +10.5): this spot is the saved spread pick, as in the Arena; the market's line sits under it */
-    else if(sp){ const q=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(p.spreadPick), sd=q?sideOf(q[1],g):null, cv=sd&&sc?(sd==='home'?mg:-mg)+ +q[2]:null, cs=p.cover?`${Math.round(p.cover)}% to cover`:'';
-      pt('Spread pick',sp,cv==null?cs:cv>0?`Covering by ${+cv.toFixed(1)}`:cv<0?`Short by ${+(-cv).toFixed(1)}`:'Right on the line',L.h==null?'':`Line ${wcSp(g,L.h)}`,cv>0?'good':cv<0?'bad':''); }
-    else if(L.h!=null) pt('Line',wcSp(g,L.h),sc?`${sby}${live?' now':''}`:M!=null?`Model ${by(M)}`:'',pre&&L.o!=null&&L.o!==L.h?`Was ${wcSp(g,L.o)}`:sc&&M!=null?`Model ${by(M)}`:'');
-    const o=p?wcOU(p):null;
-    if(o){ const n=v=>+v.toFixed(dg?2:1), tot=sc?as+hs:null, rec=wcRec(lg), res=post&&o.side&&tot!=null?(tot===o.t?'push':(tot>o.t)===(o.side==='Over')?'win':'loss'):''; const wf=p._wx?+p.fTotal:null, flip=o.side&&wf!=null&&(o.side==='Over'?wf<=o.t:wf>=o.t), f=wf!=null&&!flip?wf:o.f; let a1=`Model ${n(f)}`, a2=rec, w='';
-      if(pre){ const nw=(g.odds||{}).overUnder!=null&&g.odds.overUnder!==''?+g.odds.overUnder:null;
-        if(o.side&&nw!=null&&nw!==o.t){ const past=o.side==='Over'?nw>=f:nw<=f; a1+=`, now ${nw}`; if(past){ a1=`Now ${nw}, past the model’s ${n(f)}`; w='mut'; } }
-        else if(flip){ a1=`Model ${n(o.f)}, ${n(wf)} with the wind`; w='mut'; } }
-      else if(live&&tot!=null){ a1=`${tot} so far`; a2=tot>o.t?'Already over':`${Math.floor(o.t-tot)+1} more goes over`; }
-      else if(post&&tot!=null) a1=`Model ${n(o.f)}, ${tot} scored`;
-      pt('Over/under',o.side?`${o.side} ${o.t}${mark(res)}`:`${o.t}`,o.side?a1:'Model has the same total',a2,col(res)||w); } }
-  if(pj) pt('Model score',`${pj[0]}–${pj[1]}`,`${wcAb(g.away)}–${wcAb(g.home)}`,M!=null&&pre?by(M):'');
-  /* weather, price, situation */
-  if(live&&(lg==='nfl'||lg==='cfb')){ const s=g.situation||{}, d=String(s.shortDownDistanceText||s.downDistanceText||'').replace(/\s+at .*$/,''), who=s.possession&&(String(s.possession)===String(g.home.id)?g.home:String(s.possession)===String(g.away.id)?g.away:null); if(d) tile('Situation',esc(d),[who?wcAb(who)+' ball':'',s.possessionText?esc(s.possessionText):''].filter(Boolean).join(', '),s.isRedZone?'Red zone':''); }
-  const w=S.wx[g.id];
-  if(W&&!post){ if(g.indoor) tile('Weather','Indoors','',''); else if(w){ const wet=/Storm|Ice|Snow|Rain/.exec(wxWet(w)), sky=wet?wet[0].toLowerCase():String(w.sky||'').toLowerCase(), sh=sky&&sky.length<=6, gu=w.gust>w.wind+5?`gusts ${w.gust}`:'';
-    tile('Weather',`${w.temp}°${sh?' '+esc(sky):''}`,sh?`Wind ${w.wind} mph`:esc(sky.charAt(0).toUpperCase()+sky.slice(1)),sh?(wet?`${w.rain}% chance`:gu&&gu.charAt(0).toUpperCase()+gu.slice(1)):`Wind ${w.wind}${gu?', '+gu:' mph'}`,wxWarn(g)?'acc':''); } }
-  const kb=kalBuy(g,p); if(kb){ const ml=nxML(g,p); tile('Coinbase',kbC(kb.c),ml?`${esc(ml.ab)} to win`:'',kb.e>0?`Edge ${kbE(kb.e)}`:'No edge'); }
-  if(post&&p){ const o=wcOU(p), tt=o&&o.side&&sc&&as+hs!==o.t?((as+hs>o.t)===(o.side==='Over')?'win':'loss'):'', R=[r.su,r.ats,tt].filter(x=>x==='win'||x==='loss'); if(R.length) tile('Our picks',`${R.filter(x=>x==='win').length} of ${R.length}`,'This game',''); }
-  const nt=[wcNote(g,p),!post&&W&&!g.indoor&&w&&w.wetAt&&wxWarn(g)&&wxWet(w)?esc(wxWet(w))+'.':''].filter(Boolean).join(' '), stk=stakesHTML(g);
-  return `<article class="game nx-row wc s-${g.state}" data-id="${g.id}" style="${wcBand(lg,g)}${E?';'+wrColors(lg,g,E):''}"><button class="wc-main" type="button" data-more="${g.id}" aria-expanded="false"><span class="wc-h">${st}${g.note?`<span class="wc-ev">${esc(g.note)}</span>`:''}<span class="wc-tv">${esc(g.tv||'')}</span></span><span class="wc-m n${E?E.u.length:0}"><span class="wc-ts">${row(g.away,'a',0,sv(g.away,0),E&&E.A)}${row(g.home,'h',1,sv(g.home,1),E&&E.H)}</span>${bars}</span></button>${picks||P.length||T.length||nt||stk?`<div class="wc-d" data-more="${g.id}">${picks}${P.length?`<span class="wc-is">${P.join('')}</span>`:''}${T.length?`<span class="wc-is${T.length===1?' one':''}">${T.slice(0,3).join('')}</span>`:''}${nt||stk?`<span class="wc-f">${nt?`<span class="wc-hu">${nt}</span>`:''}${stk}</span>`:''}</div>`:''}${cap||go?`<div class="wc-p">${cap?`<span>${cap}</span>`:''}${go}</div>`:''}</article>`; }
-card=function(g){ return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: one tap on a row opens the card
+  const lg=S.league, p=NOODDS?null:findPick(g), pre=g.state==='pre', live=g.state==='in', post=g.state==='post', n=v=>v==null||v===''||isNaN(+v)?null:+v;
+  const as=parseFloat(g.away.score), hs=parseFloat(g.home.score), sc=!pre&&!isNaN(as)&&!isNaN(hs), sd=p&&p.pick?sideOf(p.pick,g):null, win=sd?n(p.win)!=null?n(p.win):n(p.pm):null, dr=sd&&pre?n(p.draw):null, nm=t=>esc(t.short||t.name||t.abbr||'');
+  /* each side's share: the pick's % before the game, ESPN's live % while it's on, the pregame split again once it's over */
+  let h=win==null?null:sd==='home'?win:100-win-(n(p.draw)||0), now=null;
+  if(live&&!NOODDS&&lg!=='epl'&&lg!=='mls'){ const sm=S.sum[g.id], lp=((g.situation||{}).lastPlay||{}).probability; now=lp&&n(lp.homeWinPercentage)!=null?+lp.homeWinPercentage:sm&&sm.wp&&sm.wp.length?sm.wp[sm.wp.length-1]:null; if(now!=null&&now<=1) now*=100; if(now!=null) h=now; }
+  const a=h==null?null:now!=null?100-h:sd==='away'?win:100-h-(n(p.draw)||0), lo=sc&&now==null?(as<hs?'away':hs<as?'home':''):a!=null&&Math.round(a)!==Math.round(h)?(a<h?'away':'home'):'';
+  const seg=(t,k,v)=>`<span class="wb-s ${k[0]}${lo===k?' lo':''}" style="flex-grow:${v==null?50:Math.max(1,v).toFixed(1)}"><span class="wb-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:''}</span><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}<span class="wb-ab">${wcAb(t)}</span><span class="wb-nm">${nm(t)}</span>${isFav(lg,t)?'<i class="wb-fv">★</i>':''}</b><em>${sc?esc(t.score):pre&&v!=null?Math.round(v)+'%':''}</em></span>`;
+  /* one note: how the pick did, the live chance, the model's other side, or the spread and total */
+  const sp=()=>{ const L=wcLine(lg,g,p), o=p?wcOU(p):null, star=p&&p.best; return [p&&p.spreadPick?(star?'<i class="wb-st">★</i> ':'')+esc(nxAbbrPick(star&&p.value&&p.value.side||p.spreadPick,g)):L.h!=null&&!NOODDS?wcSp(g,L.h):'',o?`${o.side?o.side[0]+' ':''}${o.t}`:''].filter(Boolean).join(', '); };
+  let nt=''; const al=sd?pkAlone(g,p):null, r=p&&!pre?grade(g,p):{};
+  if(post) nt=sd&&r.su==='win'?`<span class="good">✓ Picked ${nm(g[sd])}</span>`:sd&&r.su==='loss'?`<span class="bad">✗ Picked ${nm(g[sd])}</span>`:'';
+  else if(live&&now!=null){ const q=now>=50?'home':'away', w=Math.round(now>=50?now:100-now); nt=`${wcAb(g[q])} ${w}% now${win!=null?`, was ${Math.round(q===sd?win:100-win)}%`:''}`; }
+  else if(pre&&al&&al.split) nt=`<span class="wb-al">Model alone: ${esc(al.n)}</span>`;
+  else nt=sp()||(pre&&!NOODDS?'No model pick yet':'');
+  const st=live?`<b class="lv">${esc(liveClock(g))}</b>`:post?`<b>${esc(g.detail||'Final')}</b>`:`<b>${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</b>`, war=wrHas(lg,g);
+  const say=`${g.away.short||g.away.name||g.away.abbr} at ${g.home.short||g.home.name||g.home.abbr}. ${war?'Open in War Room':'Show details'}`;
+  const body=`<span class="wb-h"><span class="wb-t">${st}${g.tv&&!post?` ${esc(g.tv)}`:''}</span><span class="wb-n">${nt}</span></span><span class="wb-b">${seg(g.away,'away',a)}${dr?`<span class="wb-s d" style="flex-grow:${dr}"><b>Draw</b><em>${Math.round(dr)}%</em></span>`:''}${seg(g.home,'home',h)}</span>${g.note?`<span class="wb-e">${esc(g.note)}</span>`:''}`;
+  return `<article class="game nx-row wb s-${g.state}" data-id="${g.id}" style="${wcBand(lg,g)}">${war?`<a class="wb-a" href="${wrHref(lg,g)}" data-wg="${g.id}" title="${esc(say)}">${body}</a>`:`<button class="wb-a" type="button" data-more="${g.id}" aria-expanded="false" title="${esc(say)}">${body}</button>`}</article>`; }
+card=function(g){ wrLoad(); return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: an open game shows its details card
+
+/* A tap on a bar: remember the day, week and filter for the way back, and hand War Room the weather and the Coinbase price, which only this site has */
+function warFrom(id){ const lg=S.league, g=S.events.find(x=>x.id===id); if(!g) return; S.warFrom={lg,id,events:S.events,evTok:S.evTok,date:S.date,week:S.week,wkDay:S.wkDay,wkCur:S.wkCur,seasontype:S.seasontype,weekNum:S.weekNum,filter:S.filter};
+  const x={lg,id,at:Date.now()}, w=S.wx[id], p=findPick(g), kb=kalBuy(g,p), ml=kb&&nxML(g,p);
+  if((LEAGUES[lg]||{}).wx&&g.state!=='post') x.wx=g.indoor?'Indoors':w?[`${w.temp}°`,(/Storm|Ice|Snow|Rain/.exec(wxWet(w))||[w.sky||''])[0].toLowerCase(),`wind ${w.wind} mph${w.gust>w.wind+5?`, gusts ${w.gust}`:''}`].filter(Boolean).join(', '):'';
+  if(kb&&ml) x.cb=`${ml.ab} ${kbC(kb.c)}${kb.e>0?`, edge +${kb.e.toFixed(1)}`:', no edge'}`;
+  try{ localStorage.setItem('mgc_wrx',JSON.stringify(x)); }catch(e){} }
+function warBack(lg){ const f=S.warFrom; S.warFrom=null; if(!f||f.lg!==lg) return false; for(const k of ['events','date','week','wkDay','wkCur','seasontype','weekNum','filter']) S[k]=f[k]; S.evTok=S.token; return true; }
 
 /* Dec 28 2026 (the owner: "it used to show how many games for the day and how many live"): the counts came from Home's scores, so the sheet had
    none until Home had been opened, and old ones after that. The sheet now loads the scores itself and keeps them current while it's open. */

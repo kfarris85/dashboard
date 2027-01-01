@@ -1453,57 +1453,7 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .lv-strip b{color:var(--ink)}
 
 /* Dec 19 2026: Matchup view (the War Room card): bars up = away team better, down = home */
-.wc-main{display:block;width:100%;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.wc-h{display:flex;align-items:baseline;gap:8px;min-width:0;padding:11px 14px 10px}
-.wc-h .nr-st{font-size:13.5px;flex:none}.wc-h .nr-sub{flex:none;white-space:nowrap;font-size:12px}
-.wc-tv{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--muted)}
 /* the event name gives way first, then the channels */
-.wc-ev{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--muted)}.wc-ev+.wc-tv{flex:none;max-width:35%}
-.wc-m{display:flex;align-items:stretch;container-type:inline-size}
-.wc-ts{flex:1;min-width:0;display:flex;flex-direction:column;color:#fff}
-.wc-t{flex:1;display:flex;align-items:center;gap:9px;min-width:0;min-height:60px;box-sizing:border-box;padding:7px 12px;background:var(--ba)}
-.wc-t.h{background:var(--bh);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.wc-l{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f4f6fa;color:#1a2333;font:700 10.5px/1 var(--f-body)}
-.wc-l img{width:24px;height:24px;object-fit:contain}
-.wc-n{flex:1;min-width:0}
-.wc-n b{display:block;font:700 16.5px/1.12 var(--f-display);overflow-wrap:break-word}
-.wc-n b i{font:700 12px/1 var(--f-mono);margin-right:5px}
-.wc-n b em{font-style:normal;font-size:12px;margin-left:5px}
-.wc-n small{display:block;font-size:12px;line-height:1.25;margin-top:3px}
-.wc-s{flex:none;font:800 38px/1 var(--f-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.wc-b{flex:none;display:flex;gap:1px;padding:9px 6px 7px;background:var(--bg)}
-.wc-b>span{display:grid;grid-template-rows:1fr 1fr auto;width:26px;font-size:11.5px;line-height:1.5;text-align:center;letter-spacing:-.02em;color:var(--muted)}
-.wc-b u{display:flex;align-items:flex-end;justify-content:center;text-decoration:none;border-bottom:1px solid var(--muted)}
-.wc-b u+u{align-items:flex-start;border:0}
-.wc-b s{width:14px;border-radius:3px 3px 0 0;background:var(--wa);text-decoration:none}
-.wc-b u+u s{border-radius:0 0 3px 3px;background:var(--wh)}
-@container (max-width:370px){.wc-t{gap:7px;padding:7px 9px}.wc-l{width:28px;height:28px}.wc-l img{width:21px;height:21px}.wc-n b{font-size:15px;letter-spacing:-.015em}.wc-s{font-size:32px}.wc-b{gap:0;padding:9px 3px 7px}.wc-b>span{width:24px}.wc-b s{width:12px}}
-.wc-p{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:44px;background:var(--bg);border-top:1px solid var(--line);font-size:13px;color:var(--ink)}
-.wc-go{margin-left:auto;flex:none;display:flex;align-items:center;min-height:44px;font:600 13px/1 var(--f-body);color:var(--nx-sky);text-decoration:none}
-.wc-go:hover{text-decoration:underline}
-.wc-d{cursor:pointer}
-.wc-ks,.wc-is{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line)}
-.wc-ks{background:var(--panel2)}
-.wc-k,.wc-i{min-width:0;padding:11px 6px 12px 14px;font-size:12.5px;line-height:1.4}
-.wc-i{padding:10px 2px 11px 13px;font-size:12px;letter-spacing:-.01em}
-.wc-v{grid-auto-flow:row;grid-template-columns:clamp(112px,34%,150px) minmax(0,1fr);grid-auto-columns:auto}
-.wc-vp{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:12px 8px 12px 14px;background:var(--panel);color:#fff}.wc-vp.a{background:var(--ba)}.wc-vp.h{background:var(--bh)}
-.wc-vp small{font-size:12.5px;line-height:1.2;font-weight:600;overflow-wrap:break-word}.wc-vp b{font:800 42px/.95 var(--f-body);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.wc-vr{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:12px 12px 12px 14px;font-size:12.5px;line-height:1.35}.wc-vr>b{font-size:14px;font-weight:650;line-height:1.3}.wc-vr em{font-style:normal;font-weight:700;color:var(--ink)}
-.wc-is.one .wc-i{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px}.wc-is.one .wc-i b{margin:0}
-.wc-sq{display:flex;flex-wrap:wrap;gap:4px}.wc-sq i{width:12px;height:12px;border-radius:2px;box-sizing:border-box;border:1.5px solid var(--muted)}.wc-sq.s{gap:3px}.wc-sq.s i{width:8px;height:8px}.wc-sq i.w{background:var(--good);border-color:var(--good)}
-.wc-rb{display:block;height:10px;border-radius:3px;background:var(--line);overflow:hidden}.wc-rb i{display:block;height:100%;background:var(--good)}
-.wc-k+.wc-k,.wc-i+.wc-i{border-left:1px solid var(--line)}
-.wc-k small,.wc-i small{display:block;font-size:12.5px;color:var(--muted)}
-.wc-k b,.wc-i b{display:block;margin:4px 0 5px;font:800 22px/1.05 var(--f-body);letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--accent)}
-.wc-i b{margin:3px 0 4px;font-size:16.5px;letter-spacing:-.035em;white-space:nowrap;color:var(--ink)}
-.wc-d b.good{color:var(--good)}.wc-d b.bad{color:var(--bad)}.wc-d b.mut{color:var(--muted)}.wc-i b.acc{color:var(--accent)}
-.wc-k>span,.wc-i>span{display:block;overflow-wrap:break-word}.wc-d .d{color:var(--muted)}
-.wc-k>span:empty,.wc-i>span:empty{display:none}
-.wc-f{display:block;padding:10px 14px 11px;border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--muted)}
-.wc-f b{color:var(--ink);font-weight:600}
-.wc-hu{display:block;color:var(--accent)}
-@media(max-width:380px){.wc-k{padding-left:12px;padding-right:2px}.wc-k b{font-size:20px}.wc-i{padding-left:10px}.wc-i b{font-size:15px}}
 /* three views: the filters scroll up to the switch instead of under it */
 
 /* Dec 19 2026: day buttons beside the week arrows (NFL, college football) */
@@ -1674,7 +1624,6 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 .pp-old{margin:0;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px}
 
 /* Dec 27 2026: playoff stakes line + Power ratings page */
-.wc-stk{display:block;margin-top:4px}.wc-stk.sV>b:first-child{color:var(--accent)}
 .pr-ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 28px;margin:0 0 14px}
 .pr-m h4{margin:6px 0 2px;font-size:14px}.pr-m>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pr-t{display:flex;align-items:center;gap:9px;min-height:44px;min-width:0;border:0;background:none;padding:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;white-space:normal}
@@ -1968,11 +1917,10 @@ html.nx .nx-tl>summary{color:var(--ink);font-weight:600;font-size:14px;scroll-ma
 /* ===== Dec 31 2026: Retro look (1971 black-border trading cards; it was an orange soda sticker album for a few hours). On only with html.retro: Menu > Tools > Retro look.
    Near-black page, black cards with a cream edge, mustard lowercase headings, sunburst panels. Every page, the Arena and the ticker included. ===== */
 html.retro{--bg:#211915;--panel:#0B0908;--panel2:#1B130E;--ink:#F6EBCB;--muted:#CDBE9C;--line:#5A4A3B;--accent:#FFC93C;--accent-soft:#3D2F0F;--good:#6FD3B4;--good-soft:#12362E;--bad:#FF8F78;--bad-soft:#45180F;--warn:#FFC93C;--warn-soft:#3D2F0F;--purple:#B7A6FF;--purple-soft:#2A2148;--live:#FF7A5C;--home:#5CC9BF;--away:#E0A465;--nx-side:#0B0908;--nx-hi:#FFC93C;--nx-hiink:#23170F;--nx-feat:#1B130E;--nx-featline:#5A4A3B;--nx-sky:#5CC9BF;--nx-on:#23170F;--f-display:"Barlow Semi Condensed","Inter Tight",system-ui,sans-serif;--f-body:"Barlow Semi Condensed","Inter",system-ui,sans-serif;--f-mono:"Barlow Semi Condensed",ui-monospace,monospace;--f-re:Caprasimo,Georgia,serif;color-scheme:dark;font-synthesis:none}
-html.retro :is(.brand h1,.nx-card .nx-sh h2,.nx-card>h2,.nxh .nx-sh h2,.nx-dayh h3,.panel>h3,.wc-s,.wn h3){font-family:var(--f-re);font-weight:400;letter-spacing:0}
+html.retro :is(.brand h1,.nx-card .nx-sh h2,.nx-card>h2,.nxh .nx-sh h2,.nx-dayh h3,.panel>h3,.wn h3){font-family:var(--f-re);font-weight:400;letter-spacing:0}
 html.retro :is(.brand h1,.nx-card .nx-sh h2,.nx-card>h2,.nxh .nx-sh h2,.nx-dayh h3,.panel>h3,.wn h3){color:#FFC93C;text-transform:lowercase}
 html.retro .brand h1{font-size:23px}
 html.retro .brand h1+*{color:#FF8A5C}
-html.retro .wc-s{font-size:33px}
 html.retro :is(.nxbb,.nxrail,#tabs) [aria-current]:is([aria-current="true"],[aria-current="page"]){background:#FFC93C;color:#23170F}
 html.retro :is(.nx-card,.panel,.mm-c,.mvr,.game,.pg2-hd,.ufc-c){border:2px solid #F6EBCB;border-radius:12px}
 html.retro .nr{border:2px solid #F6EBCB;border-radius:12px}
@@ -1997,7 +1945,6 @@ html.retro :is(.fp-n,.bp-p)>span:first-child{color:#FF8A5C}
 html.retro .fp-n .fp-h2{color:#FFC93C}
 html.retro .zn-go{background:#FFC93C;color:#23170F}
 /* games are cards: both team colors, then the time and the pick. Before a game the numbers are the model's projected score. */
-html.retro .game.wc{background:#0B0908;border:2px solid #F6EBCB;border-radius:12px;overflow:hidden}
 html.retro .games{gap:14px}
 html.retro .fp-g:has(>.sg){grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px 14px;padding-top:8px}
 .sg-nt{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
@@ -2050,3 +1997,26 @@ html.retro .tick.led{background:#0B0908;border-color:#5A4A3B}html.retro .tick.le
 .wn li small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .wn li p{grid-column:1/-1;margin:2px 0 0;font-size:15px;line-height:1.45}
 .wn li :is(a,button){min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--nx-sky);font:600 14px/1 var(--f-body);text-decoration:none;cursor:pointer}
+
+/* ===== Jan 1 2027: win bars, the closed game card. Two team colors split by chance to win; the lower side is darker */
+html.nx .game.wb{background:none;border:0;box-shadow:none;border-radius:10px;padding:0;overflow:visible}
+html.nx .games:has(>.wb){gap:18px 22px}
+.wb-a{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.wb-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;font-size:13.5px;line-height:1.3;color:var(--muted)}
+.wb-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wb-t b{font-weight:650;color:var(--ink);margin-right:3px}.wb-t b.lv{color:var(--live)}
+.wb-n{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.wb-n .good{color:var(--good)}.wb-n .bad{color:var(--bad)}.wb-al,.wb-st{color:var(--accent);font-style:normal}
+.wb-b{display:flex;gap:3px;height:52px}
+.wb-s{container-type:inline-size;flex:1 1 0;min-width:122px;display:flex;align-items:center;gap:6px;box-sizing:border-box;padding:0 11px;border-radius:3px;color:#fff;background:var(--ba);transition:flex-grow .6s}
+.wb-s.a{border-radius:10px 3px 3px 10px}.wb-s.h{background:var(--bh);border-radius:3px 10px 10px 3px;flex-direction:row-reverse}.wb-s.d{min-width:84px;justify-content:center;gap:6px;padding:0 6px;background:var(--panel2);color:var(--muted)}
+.wb-b:has(.d) .wb-s:not(.d){min-width:104px;padding:0 9px}
+.wb-s.lo{filter:brightness(.7) saturate(.75)}
+.wb-l{display:none;width:32px;height:32px;flex:none;align-items:center;justify-content:center;border-radius:50%;background:#f4f6fa}.wb-l img{width:24px;height:24px;object-fit:contain}.wb-l:empty{display:none!important}
+.wb-s b{flex:1;min-width:0;font:700 15.5px/1.1 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wb-s.h b{text-align:right}.wb-s.d b{flex:none;font-size:13px;font-weight:600}
+.wb-s b i{font:600 12px/1 var(--f-body);margin-right:4px}.wb-s b .wb-fv{margin:0 0 0 4px}.wb-nm{display:none}
+.wb-s em{flex:none;font:800 21px/1 var(--f-body);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.wb-s.d em{font-size:15px}
+@container (min-width:128px){.wb-l{display:flex}}
+@container (min-width:205px){.wb-ab{display:none}.wb-nm{display:inline}}
+.wb-e{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-a:focus-visible{outline:2px solid var(--nx-sky);outline-offset:4px;border-radius:10px}@media(hover:hover){.wb-a:hover .wb-b{filter:brightness(1.1)}}
+@media(prefers-reduced-motion:reduce){.wb-s{transition:none}}
+html.retro .wb-b{height:56px;gap:0;border:2px solid #F6EBCB;border-radius:12px;overflow:hidden;background:#F6EBCB}html.retro .wb-s{border-radius:0}html.retro .wb-s+.wb-s{box-shadow:-2px 0 0 #F6EBCB}html.retro .wb-s em{font-family:var(--f-re);font-weight:400;letter-spacing:0}
