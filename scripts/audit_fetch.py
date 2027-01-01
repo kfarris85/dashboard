@@ -1,42 +1,22 @@
-"""Temporary audit: official scores for every game date, from ESPN. Writes audit/espn.json.gz on the audit branch only."""
-import json,gzip,urllib.request,datetime as dt,concurrent.futures as cf,os,time
+import json,gzip,urllib.request,os,concurrent.futures as cf
 B='https://site.api.espn.com/apis/site/v2/sports/'
 def get(u):
-    for i in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (audit)'}),timeout=60) as r:return json.load(r)
-        except Exception as e:
-            err=str(e);time.sleep(3*(i+1))
-    print('FAIL',u,err);return None
-J=[]
-def days(a,b):
-    a=dt.date.fromisoformat(a);b=dt.date.fromisoformat(b)
-    while a<=b:yield a.strftime('%Y%m%d');a+=dt.timedelta(1)
-for d in days('2026-10-20','2027-01-08'):J.append(('nba',f'basketball/nba/scoreboard?dates={d}'))
-for d in days('2026-10-06','2027-01-08'):J.append(('nhl',f'hockey/nhl/scoreboard?dates={d}'))
-for d in days('2026-11-02','2027-01-08'):J.append(('cbb',f'basketball/mens-college-basketball/scoreboard?groups=50&limit=500&dates={d}'))
-for d in days('2026-08-22','2027-01-25'):
-    for g in (80,81):J.append(('cfb',f'football/college-football/scoreboard?groups={g}&limit=400&dates={d}'))
-for w in range(1,19):J.append(('nfl',f'football/nfl/scoreboard?seasontype=2&week={w}&dates=2026'))
-for d in days('2026-08-14','2027-01-31'):J.append(('epl',f'soccer/eng.1/scoreboard?dates={d}'))
-for d in days('2026-10-01','2026-12-20'):J.append(('mls',f'soccer/usa.1/scoreboard?dates={d}'))
-for d in days('2026-10-01','2026-11-05'):J.append(('mlb',f'baseball/mlb/scoreboard?dates={d}'))
-for d in days('2026-10-01','2027-01-31'):J.append(('ufc',f'mma/ufc/scoreboard?dates={d}'))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (audit)'}),timeout=60) as r:return r.status,r.read()
+    except urllib.error.HTTPError as e:return e.code,b''
+    except Exception as e:return str(e),b''
+for p in ('hockey/nhl','basketball/nba','basketball/mens-college-basketball','football/nfl','football/college-football','baseball/mlb','soccer/eng.1','soccer/usa.1','golf/pga','mma/ufc'):
+    for d in ('20261222-20261228','20261222-20261223'):
+        s,b=get(f'{B}{p}/scoreboard?dates={d}&limit=500');print('RANGE',p,d,s,len(json.loads(b).get('events',[])) if s==200 else b[:80])
 O={}
-def one(j):
-    lg,u=j;r=get(B+u);out=[]
-    for e in (r or {}).get('events',[]):
-        for c in e.get('competitions',[]):
-            k=c.get('competitors',[]);t=(c.get('status') or e.get('status') or {}).get('type',{})
-            X={}
-            for x in k:
-                T=x.get('team') or x.get('athlete') or {}
-                X[x.get('homeAway') or str(x.get('order'))]=dict(id=x.get('id'),ab=T.get('abbreviation'),nm=T.get('displayName'),loc=T.get('location'),sc=x.get('score'),w=x.get('winner'),rec=((x.get('records') or [{}])[0] or {}).get('summary'),rk=(x.get('curatedRank') or {}).get('current'))
-            o=(c.get('odds') or [None])[0] or {}
-            out.append((c['id'],dict(lg=lg,d=c.get('date') or e.get('date'),st=t.get('name'),state=t.get('state'),n=c.get('neutralSite'),t=X,odds=o.get('details'),ou=o.get('overUnder'),per=(c.get('status') or {}).get('period'),name=e.get('name'))))
-    return r is not None,j,out
-with cf.ThreadPoolExecutor(12) as p:
-    for ok,j,out in p.map(one,J):
-        for i,x in out:O[j[0]+':'+i]=x
-import collections;print(collections.Counter(k.split(':')[0] for k in O))
-os.makedirs('audit',exist_ok=True);gzip.open('audit/espn.json.gz','wt').write(json.dumps(O))
+U=[('wr',f'https://kfarris85.github.io/war-room/data/{f}.json') for f in ('cards','nfl','nba','cbb','cfb','nhl','epl','mls','mlb','slate','coaches','results_nhl')]
+U+=[('sb',f'https://kfarris85.github.io/streak-board/data/{f}.json') for f in ('dk','kalshi','streaks','top_props','tp','track')]
+U+=[('gc',f'https://kfarris85.github.io/dashboard/data/{f}') for f in ('picks.json','history.json','lines.json','kalshi.json','bets.json','nba/record.json','nfl/picks/2026_wk17_wed.csv','cfb/picks/2026_wk19_upd.csv','model_eval.json')]+[('gc','https://kfarris85.github.io/dashboard/index.html'),('wr','https://kfarris85.github.io/war-room/index.html'),('sb','https://kfarris85.github.io/streak-board/index.html')]
+for s,u in U:
+    c,b=get(u);print('LIVE',u.split('.io/')[1],c,len(b));O[u.split('.io/')[1]]=b.decode('utf8','replace')
+# closes for NHL etc: injuries + standings
+for k,u in dict(inj_nfl='football/nfl/injuries',inj_nba='basketball/nba/injuries',inj_nhl='hockey/nhl/injuries').items():
+    c,b=get(B+u);O[k]=b.decode();print(k,c,len(b))
+for k,u in dict(st_nfl='https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026',st_nba='https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027',st_nhl='https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings?season=2027',st_epl='https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings?season=2026').items():
+    c,b=get(u);O[k]=b.decode();print(k,c,len(b))
+os.makedirs('audit',exist_ok=True);gzip.open('audit/live.json.gz','wt').write(json.dumps(O))
