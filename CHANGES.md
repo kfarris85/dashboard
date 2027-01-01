@@ -1,3 +1,9 @@
+# Game cards show the spread pick, like the Arena (Dec 31, 2026)
+
+- The owner: the Ravens-Bengals card said CIN -10.5 and the Arena BAL +10.5. Both read the same saved pick; the card was showing the Vegas line, which looked like a pick.
+- The closed card's Line spot is now **Spread pick** (`nxRowCard`): the saved pick, cover % before the game, covering or short by how much live, right or wrong after, with the Vegas line under it. Every sport with spread picks. Games without one still show Line. The opened card has a Spread pick box too (`gcFacts`).
+- He asked which side has the better record. Graded picks in history.json, all sports: model side 1504-1457 (50.8%), taking the favorite every time 1393-1568 (47.0%). NFL alone: 75-68 against 80-63, but they only differ on 85 games (40-45), which is noise. Picks and stars unchanged. BUILD 2026-12-31-sp1.
+
 # Model logic fixes (Dec 31, 2026)
 
 - The owner asked for a logic check of every model and a backtest of known score formulas (points for/against averages, additive, multiplicative, Pythagorean with log5, Elo with margin, opponent-adjusted offense/defense). None beat the live models on held-out seasons and none added to the Vegas line. He said yes to three fixes:

@@ -1049,6 +1049,7 @@ function gcFacts(g,p){
   const o=g.odds||{}, lg=S.league, tiles=[];
   const line=o.details&&o.details!=='EVEN'?o.details:(p&&p.line)||'', tot=p&&p.total!=null?p.total:o.overUnder;
   if(!NOODDS&&(line||tot!=null)) tiles.push(['Line · total',[line||'—',tot!=null&&tot!==''?String(tot):''].filter(Boolean).join(' · ')]);
+  if(!NOODDS&&p&&p.spreadPick){ const r=g.state==='pre'?{}:grade(g,p); tiles.push(['Spread pick',nxAbbrPick(p.spreadPick,g)+(g.state==='post'?(r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''):r.ats==='win'?' · covering':r.ats==='loss'?' · not covering':'')]); }
   if(p&&Array.isArray(p.proj)&&p.proj[0]!=null){ const d=lg==='nhl'||isBB(lg)||(LEAGUES[lg]&&LEAGUES[lg].soccer)?1:0, f=v=>(+v).toFixed(d);
     tiles.push([g.state==='pre'?'Model score':'Model had',`${g.away.abbr||''} ${f(p.proj[0])} – ${g.home.abbr||''} ${f(p.proj[1])}`]); }
   else if(p&&p.fTotal!=null) tiles.push(['Model total',String(p.fTotal)]);
@@ -5427,7 +5428,10 @@ function nxRowCard(g){
   const T=[], tile=(lab,main,s1,s2,c)=>T.push(`<span class="wc-i"><small>${lab}</small><b class="${c||''}">${main}</b><span>${s1||''}</span><span class="d">${s2||''}</span></span>`);
   if(!NOODDS){ const L=wcLine(lg,g,p), sp=p&&p.spreadPick?esc(nxAbbrPick(p.spreadPick,g)):'', star=p&&p.best&&p.value&&p.value.kind==='alert';
     if(star&&sp&&!post) tile('Line pick','★ '+esc(nxAbbrPick(p.value.side||p.spreadPick,g)),L.h!=null&&pre?`Line ${wcSp(g,L.h)}`:sc?sby+' now':'',live?(r.ats==='win'?'Covering':r.ats==='loss'?'Not covering':''):p.cover?`${Math.round(p.cover)}% to cover`:'','acc');
-    else if(post&&sp&&r.ats) tile('Line',sp+mark(r.ats),sby==='Tied'?'Tied':`Final ${sby}`,M!=null?`Model ${by(M)}`:'',col(r.ats));
+    else if(post&&sp&&r.ats) tile('Spread pick',sp+mark(r.ats),sby==='Tied'?'Tied':`Final ${sby}`,M!=null?`Model ${by(M)}`:'',col(r.ats));
+    /* Dec 31 2026 (the owner: the card said CIN -10.5, the Arena BAL +10.5): this spot is the saved spread pick, as in the Arena; the market's line sits under it */
+    else if(sp){ const q=/^(.*\S)\s+([+-]?\d+(?:\.\d+)?)$/.exec(p.spreadPick), sd=q?sideOf(q[1],g):null, cv=sd&&sc?(sd==='home'?mg:-mg)+ +q[2]:null, cs=p.cover?`${Math.round(p.cover)}% to cover`:'';
+      tile('Spread pick',sp,cv==null?cs:cv>0?`Covering by ${+cv.toFixed(1)}`:cv<0?`Short by ${+(-cv).toFixed(1)}`:'Right on the line',L.h==null?'':`Line ${wcSp(g,L.h)}`,cv>0?'good':cv<0?'bad':''); }
     else if(L.h!=null) tile('Line',wcSp(g,L.h),sc?`${sby}${live?' now':''}`:M!=null?`Model ${by(M)}`:'',pre&&L.o!=null&&L.o!==L.h?`Was ${wcSp(g,L.o)}`:sc&&M!=null?`Model ${by(M)}`:''); }
   if(live&&(lg==='nfl'||lg==='cfb')){ const s=g.situation||{}, d=String(s.shortDownDistanceText||s.downDistanceText||'').replace(/\s+at .*$/,''), who=s.possession&&(String(s.possession)===String(g.home.id)?g.home:String(s.possession)===String(g.away.id)?g.away:null); if(d) tile('Situation',esc(d),[who?wcAb(who)+' ball':'',s.possessionText?esc(s.possessionText):''].filter(Boolean).join(', '),s.isRedZone?'Red zone':''); }
   const w=S.wx[g.id];
