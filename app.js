@@ -196,7 +196,8 @@ function wxApply(g,p,lg){
   return p;
 }
 const wxNote=p=>p&&p._wx?` <span class="muted">(weather: wind ${p._wx.wind} mph, formula ${p._wx.raw} → ${p.fTotal})</span>`:'';
-function findPick(g,lg){ return NOODDS?null:wxApply(g,findPick0(g,lg),lg); }
+/* Jan 1 2027: p.early = priced the night before (publish_data.py). Shown until the real pick replaces it; once the game starts it's never shown or graded as the pick */
+function findPick(g,lg){ if(NOODDS) return null; const p=findPick0(g,lg); return p&&p.early&&g.state!=='pre'?null:wxApply(g,p,lg); }
 function findPick0(g,lg){
   const P=picksBlock(lg); if(!P||!P.games) return null;
   for(const p of P.games){
@@ -578,7 +579,7 @@ function render(){
 // Jan 1 2027: the times come from the jobs' own UTC clock (cbb.yml, nba.yml, nhl.yml, mlb.yml, cbase.yml) plus the next publish run, so they stay right when the clocks change.
 const ctOff=()=>{ const d=new Date(), at=z=>new Date(d.toLocaleString('en-US',{timeZone:z})); return Math.round((at('UTC')-at('America/Chicago'))/36e5); };   // 6 in winter, 5 in summer
 const ctAt=u=>{ const m=Math.round((u-ctOff())*60), h=Math.floor(m/60); return `${h%12||12}:${pad(m%60)} ${h<12?'AM':'PM'}`; };
-const PICK_ETA={nba:{u:21+2/3,txt:()=>`around ${ctAt(21+2/3)} CT (games before 4 PM: around ${ctAt(16+2/3)})`},cbb:{u:14+2/3},nhl:{u:15+2/3},mlb:{u:15+1/6},cbase:{u:14+2/3},
+const PICK_ETA={nba:{u:21+2/3,txt:()=>`around ${ctAt(21+2/3)} CT (games before 4 PM: around ${ctAt(16+2/3)}), with early ones the night before`},cbb:{u:14+2/3},nhl:{u:15+2/3},mlb:{u:15+1/6},cbase:{u:14+2/3},
   nfl:{txt:()=>'Wednesday morning, with a Saturday update'},cfb:{txt:()=>'Thursday morning'}};
 function pendingNote(evs){
   if(NOODDS) return '';
@@ -1040,6 +1041,7 @@ function gcCall(g,p){
   if(g.state==='in'){ const sm=S.sum[g.id], w=sm&&sm.wp&&sm.wp.length?sm.wp[sm.wp.length-1]:null, lw=w==null||!sd?null:Math.round(100*(sd==='home'?w:1-w));
     right=`<span class="gc-st ${r.su==='win'?'good':r.su==='loss'?'bad':''}">pick ${r.su==='win'?'ahead':r.su==='loss'?'behind':'tied'}${lw!=null?` · live ${lw}%`:''}</span>`; }
   else if(g.state==='post') right=r.su==='win'?'<span class="gc-st good">✓ Hit</span>':r.su==='loss'?'<span class="gc-st bad">✗ Miss</span>':'';
+  else if(p.early) right='<span class="gc-st">Early pick</span>';
   const sub=p.followed?`Vegas favorite · model leaned ${esc(p.modelPick)}${p.modelWin!=null?` ${Math.round(p.modelWin)}%`:''}`:p.agrees===false?`Model ${mod}% · ${m?m.n:'the market'} favors the other side`:m?`Model ${mod}% · ${m.n} ${m.v}% · ${Math.abs(gap)<3?'agree':gap>0?`model ${gap} pts higher`:`${m.n} ${-gap} pts higher`}`:(mod!==win?`Model ${mod}%`:'');
   const col=t&&/^[0-9a-f]{6}$/i.test(t.color||'')?`#${t.color}`:'var(--accent)';
   return `<div class="gc-call"><div class="gc-h"><span><b>${ab} ${win}%</b>${p.conf?` · ${esc(p.conf)}`:''} ${tag}${ssBadge(S.league)}</span>${right}</div>
@@ -2015,7 +2017,7 @@ async function loadHistory(){
       for(const ev of (data.events||[]).map(norm)){
         if(ev.state!=='post') continue;
         const p=MP[lg].games.find(p=>p.id?p.id===ev.id:(teamIs(p.away,ev.away)&&teamIs(p.home,ev.home)));
-        if(!p) continue;
+        if(!p||p.early) continue;
         const k=hkey(lg,p.date,p.away,p.home); if(have.has(k)) continue;
         const r=grade(ev,p); if(!r.su||r.su==='push') continue;
         have.add(k); S.hRows.push({lg,date:p.date,away:p.away,home:p.home,pick:p.pick,win:+p.win,vegas:p.vegas!=null?+p.vegas:null,best:!!p.best,res:r.su==='win'?'W':'L',ou:r.tot==='win'?'W':r.tot==='loss'?'L':r.tot==='push'?'P':null,ats:r.ats==='win'?'W':r.ats==='loss'?'L':r.ats==='push'?'P':null,src:'live'}); S.hLive++;
@@ -5452,6 +5454,7 @@ function nxRowCard(g){
   else nt=sp()||(pre&&!NOODDS?'No model pick yet':'');
   const st=live?`<b class="lv">${esc(liveClock(g))}</b>`:post?`<b>${esc(g.detail||'Final')}</b>`:`<b>${esc(fmtKick(g.date).replace(/^[A-Za-z]{3}, \d+\/\d+, /,''))}</b>`, war=wrHas(lg,g);
   const say=`${g.away.short||g.away.name||g.away.abbr} at ${g.home.short||g.home.name||g.home.abbr}. ${war?'Open in War Room':'Show details'}`;
+  if(pre&&p&&p.early&&nt) nt='<i class="wb-er">Early</i> '+nt;
   const body=`<span class="wb-h"><span class="wb-t">${st}${g.tv&&!post?` ${esc(g.tv)}`:''}</span><span class="wb-n">${nt}</span></span><span class="wb-b">${seg(g.away,'away',a)}${dr?`<span class="wb-s d" style="flex-grow:${dr}"><b>Draw</b><em>${Math.round(dr)}%</em></span>`:''}${seg(g.home,'home',h)}</span>${g.note?`<span class="wb-e">${esc(g.note)}</span>`:''}`;
   return `<article class="game nx-row wb s-${g.state}" data-id="${g.id}" style="${wcBand(lg,g)}">${war?`<a class="wb-a" href="${wrHref(lg,g)}" data-wg="${g.id}" title="${esc(say)}">${body}</a>`:`<button class="wb-a" type="button" data-more="${g.id}" aria-expanded="false" title="${esc(say)}">${body}</button>`}</article>`; }
 card=function(g){ wrLoad(); return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: an open game shows its details card

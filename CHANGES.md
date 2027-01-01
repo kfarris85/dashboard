@@ -1,3 +1,17 @@
+# Early picks the night before (Jan 1, 2027)
+
+BUILD `2027-01-01-ev1`, `gc-v1304`; War Room `mr-v33`. The owner asked for NBA picks the night before, then for a check of every sport's schedule.
+
+- **NBA:** new `eve` run at 9:07 PM CT (`nba_daily.py --run eve`, auto after 8 PM) prices tomorrow's games that have a line into `data/nba/eve/<date>.csv`. The 10 AM run refreshes the evening games there. The 3 PM and 5:47 PM runs are unchanged. The first night price is logged in `data/nba/clv_eve/` and graded in its own ledger (`record.json` `clv_eve`).
+- **College basketball:** the two night-before runs (5:41 and 8:41 PM CT) also save the live model's picks to `data/cbb/eve/<date>.csv`. The locked line test in `clv_eve/` is untouched.
+- **NHL:** new 9:17 PM CT run (`nhl_daily.py --eve`) saves `data/nhl/eve/<date>.json`. Goalies aren't known yet.
+- **publish_data.py `add_early()`** puts them in `picks.json` with `early: true` only where the real pick isn't saved. No value ★, and `bets.py`, `bpi_watch.py`, `live_tracker.py`, `value_log` and Page Test skip them. `findPick()` and War Room's `applyPicks()` drop an early pick once the game starts, so it's never graded as the pick.
+- **NFL:** Saturday 9:37 AM CT also runs in a regular-season week with a Saturday game; those kicked off before the evening update. The evening run keeps the morning's rows.
+- **College football:** Saturday 7:25 AM CT re-price of the week's games not started (`_upd` file: shown, never graded).
+- **No change needed:** soccer, UFC, golf, MLB (out of season), college baseball (starts in February).
+- Evidence: NBA early vs full picks on the same 140 games 95-45 vs 97-43; college basketball night-before vs morning on 517 games 400-117 vs 402-115. Hockey has no night-before history yet.
+- If a run time changes, update `PKAT`/`PKEV` in War Room's app.js.
+
 # War Room: the same card before a pick posts (Jan 1, 2027)
 
 War Room `mr-v31` (dashboard: notes only). NBA cards looked different because the NBA model posts its main slate around 3 PM Central, and the pick box only drew once a pick existed; tomorrow's NHL and college basketball had the same gap. `vegasBox()` now fills the same box until then: ESPN's moneyline with the book's cut taken out, labeled Vegas, plus the line, total and when the pick is due (`PKAT`, from the workflows' `# clock:` times; update both together). With no line, it shows the season-stats edge. Nothing here is logged or graded, and it is hidden with odds off.
