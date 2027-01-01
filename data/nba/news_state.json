@@ -50,8 +50,7 @@
   "PHI|Kentavious Caldwell-Pope": "Day-To-Day",
   "PHI|VJ Edgecombe": "Day-To-Day",
   "PHI|Ariel Hukporti": "Out",
-  "TOR|Jakob Poeltl": "Day-To-Day",
-  "TOR|Immanuel Quickley": "Day-To-Day",
+  "TOR|Jakob Poeltl": "Out",
   "TOR|Scottie Barnes": "Out",
   "TOR|Trayce Jackson-Davis": "Out",
   "TOR|Kawhi Leonard": "Out",
@@ -196,6 +195,14 @@
   "WSH|Jamir Watkins": "27",
   "CLE|Jarrett Allen": "5"
  },
- "last_trigger": 0,
- "triggers": []
+ "last_trigger": 1798844654,
+ "triggers": [
+  {
+   "at": "17:04",
+   "why": [
+    "TOR Immanuel Quickley (32 mpg): Day-To-Day -> off the list",
+    "TOR Jakob Poeltl (28 mpg): Day-To-Day -> Out"
+   ]
+  }
+ ]
 }
