@@ -1,3 +1,16 @@
+# Data audit: every file, sync and grade checked (Jan 1, 2027)
+
+The owner asked for a deep check of the CSVs, the three repos and every sync, with fixes. About 3,000 graded games were compared with ESPN's finals, every college hoops and NBA closing line with its source, every prop with its box score, and the Season Tracker with the Drive sheets.
+
+- **College football picks used opening lines through the bowls.** The Thursday Claude task read the "Open" column on covers.com (Memphis-Louisiana Tech: LT -2.5 saved, Memphis -10.5 real). 16 bowl picks were 2+ points off. The rest of Week 19 was re-priced, the task now reads ESPN, and the nightly Page Test compares each pick with the line that morning. The bowl picks already graded keep the numbers that were published, so that stretch of the against-the-spread and line-movement record is measured from openers.
+- **Season Tracker:** the jobs wrote numbers as text, which Sheets skips, so the win % ranges covered 1,770 of 3,352 picks. 8,770 cells converted, and `scripts/logcells.py` keeps them numbers. Added rows for college hoops and NHL, one missing game (SLU-SMC, Nov 20), and Week 15 NFL Vegas %, totals and leans.
+- **Results:** four college hoops finals fixed (Princeton beat St. Thomas 77-76 on Nov 28, so that pick is a loss), and 16 November closing lines that were saved with the sign flipped. Ledger is 1,873-505.
+- **Bets:** NFL bets never settled, because picks use nicknames and the history uses abbreviations.
+- **NBA records** no longer count the Cup final (Boston 25-8).
+- **Multiview widget:** opening the dashboard on a device with no games picked wiped the widget's list. An empty list is now sent only when it's cleared on purpose.
+- **War Room:** NHL records and form were missing for all 32 teams (ESPN refuses date ranges now; results are read a day at a time), and neutral-court games counted as home or road for 246 college teams.
+- **New nightly checks (page_test.py):** last week's results against ESPN's finals, every saved result in the history, and stale college football lines.
+
 # NFL playoff picks, and a Monday update for the college title game (Jan 1, 2027)
 
 - The NFL job used to quit after Week 18: no playoff picks, and Week 18 was never graded. Now `playoff_round` in `scripts/nfl_weekly.py` treats each round as a week: 19 Wild Card, 20 Divisional, 21 Conference Championships, 22 Super Bowl (no home edge). Files keep the same names (`2026_wk19_wed.csv`), so the site, tracker and Tuesday report read them as they are.

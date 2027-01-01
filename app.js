@@ -3219,7 +3219,7 @@ document.addEventListener('change',e=>{ if(e.target&&e.target.id==='propStat') p
 /* ---------- Multiview: pin games from any sport into one live page ---------- */
 S.mv=(()=>{ try{ const a=JSON.parse(store.get('mv')||'[]'); const cut=ymd(new Date(Date.now()-36*36e5)); return Array.isArray(a)?a.filter(x=>x&&x.lg&&x.id&&LEAGUES[x.lg]&&x.d>=cut):[]; }catch(e){ return []; } })();
 S.mvEv={};
-function mvSave(){ store.set('mv',JSON.stringify(S.mv)); mvSyncSoon(); }
+function mvSave(){ store.set('mv',JSON.stringify(S.mv)); S.mvDirty=true; mvSyncSoon(); }
 /* Dec 15 2026 (the owner): Multiview -> Android widget. The list (teams, start time, model pick; no scores) is posted to a
    public ntfy.sh topic that only this dashboard and the widget use. Anyone with the topic name could read the game
    list, nothing else. Posted when the list changes, when team names fill in, and every 6 h so ntfy's 12 h cache keeps it. */
@@ -3228,6 +3228,7 @@ function mvGame(x){ return S.mvEv[x.lg+'|'+x.id]||(x.lg===S.league?S.events.find
 function mvSyncSoon(){ clearTimeout(S.mvSyncT); S.mvSyncT=setTimeout(mvSync,1500); }
 async function mvSync(){
   try{
+    if(!S.mv.length&&!S.mvDirty) return;   // Jan 1 2027: a device with nothing picked was wiping the widget's list on every visit
     const games=S.mv.map(x=>{ const g=mvGame(x), L=LEAGUES[x.lg]; const o={lg:x.lg,id:x.id,d:x.d,p:L&&L.path};
       if(g){ const tm=t=>({id:String(t.id||''),ab:t.abbr||t.short||'',nm:t.short||t.name||t.abbr||'',c:t.color||''});
         o.t=+g.date; o.a=tm(g.away); o.h=tm(g.home); const pk=findPick(g,x.lg); if(pk&&pk.pick){ o.pk=pk.pick; o.pw=Math.round(+pk.win)||null; } }
@@ -3235,7 +3236,7 @@ async function mvSync(){
     const body=JSON.stringify({v:1,games}), last=store.get('mvsync')||'', lastAt=+store.get('mvsyncat')||0;
     if(body===last&&Date.now()-lastAt<6*36e5) return;
     const r=await fetch(MV_SYNC,{method:'POST',body:JSON.stringify({v:1,at:Date.now(),games})});
-    if(r.ok){ store.set('mvsync',body); store.set('mvsyncat',String(Date.now())); }
+    if(r.ok){ S.mvDirty=false; store.set('mvsync',body); store.set('mvsyncat',String(Date.now())); }
   }catch(e){}
 }
 setTimeout(mvSyncSoon,8000);
