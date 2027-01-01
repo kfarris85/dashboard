@@ -45,6 +45,12 @@ Tests run: 125 | Leads: 0
 
 ## Test plans
 
+**Written Dec 31, 2026, before the held-out run: Kalshi's price at pick time as the anchor.** Does mixing the live hoops and NBA models with Kalshi's line, not the book's, cut the miss? Spreads and totals, games in the pick logs.
+- Price: none bet. Both lines are the last saved ones at or before the minute the picks were logged (hoops about 8:11 AM, NBA about 3:07 PM). An accuracy test.
+- Tuned Dec 5-17 (360 hoops, 66 NBA games): share given to the model, 0 to 100% by tens, on the book line, Kalshi's, or the average of the two. Picked by smallest miss. Book mix: 0% model except NBA totals 30%. Kalshi mix: hoops spread Kalshi alone, hoops total the average alone, NBA spread 40% model with the average, NBA total 30% model with Kalshi.
+- Held out Dec 18-29, one look (Dec 30 on is left alone for the "book follows" plan). Near-start prices on these games were seen Dec 29; these earlier prices were not.
+- Pass ("closer to the line"): smaller miss than the same mix on the book line, all four markets pooled, t 3+, smaller in both halves and in 3 of 4 markets. Beating the live model alone doesn't count, since any mix with a line does that.
+
 **Written Dec 29, 2026, for new games only: Kalshi leads, the book follows.** Found after the fact in the Dec 29 test, so it only counts on games from Dec 30, 2026 on. Leagues: NBA, college hoops, NFL, college football.
 - Bet: the first time Kalshi's spread or total is 4+ cents off the book line, 15+ minutes before the start, back Kalshi's side at the book's number in the NEXT saved version, at -110. One bet per market per game. Run with "follow" in scripts/research/kalshi_vs_book.py.
 - One look at the record, on or after Apr 7, 2027 (about 25 bets a day in December). Same pass mark as the bar. Line movement can be read any time.
