@@ -5354,14 +5354,22 @@ function warSkin(){   // Dec 22 2026: War Room's embed=1 mode now hides its titl
     const ql=u.searchParams.get('lg'), qg=u.searchParams.get('g'); if(ql&&qg&&LEAGUES[ql]) openGame(ql,qg,u.searchParams.get('d')); else goHome(); },true);
   try{ const w=f.contentWindow; w.addEventListener('hashchange',()=>{ S.warSub=S.warLoaded=(w.location.hash||'').replace(/^#\/?/,''); if(S.league==='war'){ try{ history.replaceState(history.state,'',navRoute()); }catch(_){} } }); }catch(_){}
 }
+/* Jan 1 2027: the PC copy is a file, so it can't reach into War Room the way warSkin() does. The two pages trade messages: this one sends the tapped game with its
+   weather and price; War Room sends Back, the details link and where it is. Only messages from the War Room frame itself count, and every value is checked. */
+function warTell(){ const f=$('wrframe'); if(!f) return; let d=null; try{ d=f.contentDocument; }catch(e){} if(d) return;
+  const q=S.warFrom; try{ f.contentWindow.postMessage({mgc:'hi',x:q&&String(S.warSub||'').startsWith(q.lg+'/'+q.id)?q.x:null},new URL(WR_URL).origin); }catch(e){} }
+window.addEventListener('message',e=>{ const f=$('wrframe'), m=e.data; if(!f||e.source!==f.contentWindow||e.origin!==new URL(WR_URL).origin||!m||S.league!=='war') return;
+  if(m.mgc==='back'){ if(S.warFrom) history.back(); }
+  else if(m.mgc==='open'){ if(Object.hasOwn(LEAGUES,String(m.lg))&&/^\d+$/.test(m.g)) openGame(m.lg,m.g,/^\d{8}$/.test(m.d)?m.d:null); else goHome(); }
+  else if(m.mgc==='at'&&/^(#\/?[\w\/.-]*)?$/.test(m.h)){ S.warSub=S.warLoaded=m.h.replace(/^#\/?/,''); try{ history.replaceState(history.state,'',navRoute()); }catch(_){} } });
 function renderWar(){
   const el=$('hist'); if(!el) return;
   let f=$('wrframe'); const want=S.warSub||'';
   if(!f||!el.contains(f)){ S.warLoaded=want;
     el.innerHTML=`<div class="wr-wrap"><iframe id="wrframe" class="wr-frame" title="War Room" src="${WR_URL}?from=dash&amp;embed=1${want?'#/'+esc(want):''}" allow="fullscreen"></iframe></div>`;
-    f=$('wrframe'); f.addEventListener('load',()=>{ warSkin(); warFit(); }); }
-  else if(want!==S.warLoaded){ S.warLoaded=want; try{ const L=f.contentWindow.location; L.replace(L.pathname+L.search+(want?'#/'+want:'#/')); }catch(e){ f.src=WR_URL+'?from=dash&embed=1'+(want?'#/'+want:''); } }
-  else warSkin();
+    f=$('wrframe'); f.addEventListener('load',()=>{ warSkin(); warFit(); warTell(); }); }
+  else if(want!==S.warLoaded){ S.warLoaded=want; f.contentWindow.location.replace(WR_URL+'?from=dash&embed=1#/'+want); warTell(); }
+  else { warSkin(); warTell(); }
   requestAnimationFrame(warFit); setTimeout(warFit,350);
 }
 function goWar(sub){ setMenu(false); S.warSub=sub||''; if(S.league==='war'){ renderWar(); navSync(); return; }
@@ -5432,7 +5440,7 @@ function warFrom(id){ const lg=S.league, g=S.events.find(x=>x.id===id); if(!g) r
   const x={lg,id,at:Date.now()}, w=S.wx[id], p=findPick(g), kb=kalBuy(g,p), ml=kb&&nxML(g,p);
   if((LEAGUES[lg]||{}).wx&&g.state!=='post') x.wx=g.indoor?'Indoors':w?[`${w.temp}°`,(/Storm|Ice|Snow|Rain/.exec(wxWet(w))||[w.sky||''])[0].toLowerCase(),`wind ${w.wind} mph${w.gust>w.wind+5?`, gusts ${w.gust}`:''}`].filter(Boolean).join(', '):'';
   if(kb&&ml) x.cb=`${ml.ab} ${kbC(kb.c)}${kb.e>0?`, edge +${kb.e.toFixed(1)}`:', no edge'}`;
-  try{ localStorage.setItem('mgc_wrx',JSON.stringify(x)); }catch(e){} }
+  S.warFrom.x=x; try{ localStorage.setItem('mgc_wrx',JSON.stringify(x)); }catch(e){} }
 function warBack(lg){ const f=S.warFrom; S.warFrom=null; if(!f||f.lg!==lg) return false; for(const k of ['events','date','week','wkDay','wkCur','seasontype','weekNum','filter']) S[k]=f[k]; S.evTok=S.token; return true; }
 
 /* Dec 28 2026 (the owner: "it used to show how many games for the day and how many live"): the counts came from Home's scores, so the sheet had

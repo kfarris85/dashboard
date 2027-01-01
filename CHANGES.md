@@ -1,3 +1,9 @@
+# War Room works the same inside the PC copy (Jan 1, 2027)
+
+BUILD `2027-01-01-pk2`, `gc-v1300`; War Room `mr-v28`. The PC copy is a file, so the browser keeps it and War Room apart: War Room's Back went to its own list, weather and the Coinbase price were missing, and the details link opened a dashboard inside the dashboard. They now trade messages (`warTell()` here, `PX` / `toDash()` in War Room). The live site still uses `warSkin()`. An older PC copy behaves as it did.
+
+The PC copy also had no model data: a page opened from disk can't fetch `data/*.json`, so it showed scores and Vegas lines but no win %, picks, records or prices. `bundle_pc.py` now sends those requests to the live site.
+
 # Win bars on the game pages; the pick's record and Pick sheet in War Room (Jan 1, 2027)
 
 BUILD `2027-01-01-pk1`, `gc-v1299`; War Room `mr-v27`. The owner picked the pick box and Pick sheet from mockups, then found Game Center and War Room too alike and picked "Win bars".

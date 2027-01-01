@@ -41,7 +41,12 @@ css_tag = re.search(r'<link rel="stylesheet" href="app\.css\?v=[^"]*">', html)
 js_tag = re.search(r'<script src="app\.js\?v=[^"]*"></script>', html)
 if not css_tag or not js_tag:
     sys.exit('index.html changed: update bundle_pc.py')
-html = html.replace(js_tag.group(0), '<script type="text/plain" id="gc-arena-src">' + arena + '</script>\n<script type="text/plain" id="gc-props-src">' + props + '</script>\n<script type="text/plain" id="gc-whatif-src">' + whatif + '</script>\n<script>' + app + '</script>')
+# Jan 1 2027: a browser won't let a page opened from disk fetch files next to it, so every data/*.json (picks, ratings, prices) failed here and the
+# PC copy had scores but no model. Those requests go to the live site instead, which allows them from anywhere.
+shim = """<script>/* PC copy: data comes from the live site */
+if(location.protocol==='file:'){ const f0=window.fetch.bind(window); window.fetch=(u,o)=>f0(typeof u==='string'&&/^(\\.\\/)?data\\//.test(u)?'https://kfarris85.github.io/dashboard/'+u.replace(/^\\.\\//,''):u,o); }</script>
+"""
+html = html.replace(js_tag.group(0), shim + '<script type="text/plain" id="gc-arena-src">' + arena + '</script>\n<script type="text/plain" id="gc-props-src">' + props + '</script>\n<script type="text/plain" id="gc-whatif-src">' + whatif + '</script>\n<script>' + app + '</script>')
 html = html.replace(css_tag.group(0), '<style>' + css + '</style>')
 out.write_text(html, encoding='utf-8')
 print(f'wrote {out} ({len(html):,} bytes)')
