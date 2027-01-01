@@ -10,6 +10,8 @@ The owner asked for another pass. This one covered what the first didn't: soccer
 - **Saving:** War Room's and Streak Board's save-and-retry loops quit after one failed push (`git rebase --abort` under `bash -e`). One Kalshi update was lost Dec 31.
 - **War Room** win chances could add to 101%.
 - **New nightly checks:** every sport's picks have a Vegas %, and the CFP odds know who is out.
+- **Soccer history:** the 31 matches graded before the fix got their Vegas % from DraftKings' closing price on ESPN (`Vegas Source` = close; later rows are the pick-time price), so soccer counts on the model-vs-market page. In the Premier League side-by-side, 13 graded matches never got a market line because football-data.co.uk posts odds after the score; `next_models.py` now fills them when they arrive.
+- **Sunday NCAA Opening Lines** (Claude task): one ESPN date per request, and the new moneyline spot.
 
 # Data audit: every file, sync and grade checked (Jan 1, 2027)
 

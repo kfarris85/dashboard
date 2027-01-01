@@ -233,8 +233,8 @@ def soccer(lg):
         for i, r in rows.items():
             if not r.get('result') and i in F:
                 a, b = int(F[i]['hg']), int(F[i]['ag']); r['result'] = 'H' if a > b else 'D' if a == b else 'A'
-                if F[i]['v']:
-                    r['line'] = '/'.join(f'{x:.3f}' for x in F[i]['v'])
+            if r.get('result') and not r.get('line_miss') and F.get(i, {}).get('v'):      # Jan 1 2027: football-data posts closing odds days after the score; 13 graded matches never got a line
+                r['line'] = '/'.join(f'{x:.3f}' for x in F[i]['v'])
     return go
 
 

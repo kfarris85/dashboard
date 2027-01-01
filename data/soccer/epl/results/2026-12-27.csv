@@ -1,4 +1,4 @@
-Game ID,Date,Away,Home,Pick,Win %,Vegas %,Best Pick,Final,Result,Draw %,Model Total,Market Total,Actual Total,Total Lean,O/U Result
-401879195,2026-12-27,NFO,MAN,MAN,39.7,,,NFO 0–MAN 2,✓,27.4,2.87,2.5,2,Over,✗
-401878735,2026-12-27,ARS,CRY,ARS,63.5,,,ARS 1–CRY 1,✗,22.9,2.79,2.5,2,Over,✗
-401878736,2026-12-27,CHE,COV,CHE,59.2,,,CHE 3–COV 1,✓,21.2,3.6,2.5,4,Over,✓
+Game ID,Date,Away,Home,Pick,Win %,Vegas %,Best Pick,Final,Result,Draw %,Model Total,Market Total,Actual Total,Total Lean,O/U Result,Vegas Source
+401879195,2026-12-27,NFO,MAN,MAN,39.7,48.8,,NFO 0–MAN 2,✓,27.4,2.87,2.5,2,Over,✗,close (DraftKings)
+401878735,2026-12-27,ARS,CRY,ARS,63.5,66.5,,ARS 1–CRY 1,✗,22.9,2.79,2.5,2,Over,✗,close (DraftKings)
+401878736,2026-12-27,CHE,COV,CHE,59.2,60.6,,CHE 3–COV 1,✓,21.2,3.6,2.5,4,Over,✓,close (DraftKings)

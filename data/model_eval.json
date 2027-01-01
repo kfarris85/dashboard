@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:12:33-06:00",
+ "updated": "2027-01-01T03:41:39-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -880,6 +880,90 @@
      "l": 4,
      "roi": 1.4
     }
+   }
+  },
+  "epl": {
+   "n": 30,
+   "acc_model": 53.3,
+   "acc_market": 63.3,
+   "logloss_model": 0.6777,
+   "logloss_market": 0.6119,
+   "brier_model": 0.2423,
+   "brier_market": 0.2127,
+   "cal": {
+    "n": 30,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 19,
+      "said": 55.7,
+      "won": 47.4
+     },
+     {
+      "band": "60-70",
+      "n": 9,
+      "said": 63.1,
+      "won": 66.7
+     },
+     {
+      "band": "70-80",
+      "n": 2,
+      "said": 73.7,
+      "won": 50.0
+     }
+    ],
+    "why": "needs 300 graded picks, has 30"
+   },
+   "blend_w": -0.5,
+   "blend_ci90": null,
+   "w_use": 0.0,
+   "zones": {
+    "favorite_80": null,
+    "dog_40_50": {
+     "w": 5,
+     "l": 4,
+     "roi": 13.1
+    },
+    "disagrees": {
+     "w": 6,
+     "l": 9,
+     "roi": -15.6
+    }
+   }
+  },
+  "mls": {
+   "n": 1,
+   "acc_model": 100.0,
+   "acc_market": 100.0,
+   "logloss_model": 0.596,
+   "logloss_market": 0.437,
+   "brier_model": 0.2016,
+   "brier_market": 0.1253,
+   "cal": {
+    "n": 1,
+    "min_n": 300,
+    "b": 1.0,
+    "applied": false,
+    "bands": [
+     {
+      "band": "50-60",
+      "n": 1,
+      "said": 55.1,
+      "won": 100.0
+     }
+    ],
+    "why": "needs 300 graded picks, has 1"
+   },
+   "blend_w": -0.5,
+   "blend_ci90": null,
+   "w_use": 0.0,
+   "zones": {
+    "favorite_80": null,
+    "dog_40_50": null,
+    "disagrees": null
    }
   }
  },

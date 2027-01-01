@@ -1,4 +1,4 @@
-Game ID,Date,Away,Home,Pick,Win %,Vegas %,Best Pick,Final,Result,Draw %,Model Total,Market Total,Actual Total,Total Lean,O/U Result
-401879190,2026-12-29,LEE,HUL,HUL,43.1,,,LEE 5–HUL 0,✗,32.7,2.04,2.5,5,Under,✗
-401879186,2026-12-29,BHA,TOT,BHA,46.6,,,BHA 1–TOT 1,✗,28.2,2.6,2.5,2,Over,✗
-401879192,2026-12-29,MNC,EVE,MNC,52.5,,,MNC 0–EVE 0,✗,26.6,2.69,2.5,0,Over,✗
+Game ID,Date,Away,Home,Pick,Win %,Vegas %,Best Pick,Final,Result,Draw %,Model Total,Market Total,Actual Total,Total Lean,O/U Result,Vegas Source
+401879190,2026-12-29,LEE,HUL,HUL,43.1,19.1,,LEE 5–HUL 0,✗,32.7,2.04,2.5,5,Under,✗,close (DraftKings)
+401879186,2026-12-29,BHA,TOT,BHA,46.6,44.2,,BHA 1–TOT 1,✗,28.2,2.6,2.5,2,Over,✗,close (DraftKings)
+401879192,2026-12-29,MNC,EVE,MNC,52.5,60.7,,MNC 0–EVE 0,✗,26.6,2.69,2.5,0,Over,✗,close (DraftKings)
