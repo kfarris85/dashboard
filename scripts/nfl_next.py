@@ -24,8 +24,8 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (nfl model)'}), timeout=180).read()
 
 
-def games():
-    g = pd.read_csv(io.BytesIO(get(GAMES)))
+def games(path=None):
+    g = pd.read_csv(path or io.BytesIO(get(GAMES)))
     g = g[g.game_type == 'REG'].copy()
     for c in ('home_team', 'away_team'):
         g[c] = g[c].replace(FX)
