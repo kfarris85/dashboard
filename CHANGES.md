@@ -1,3 +1,12 @@
+# Live desktop wallpaper (Jan 1, 2027)
+
+The owner asked for a live wallpaper that is easy on the battery and picked the stadium mix from mockups. New folder `wallpaper/` (its own page and service worker, no dashboard code, so no new BUILD).
+
+- **Screen:** scoreboard wall on top; below it the football field (ball spot, first-down line, drive) or the ballpark (runners, batter, count). Between games it shows the next one, or the days left when it is more than six days off.
+- **Which game:** the owner's teams first, then the closest game. It stays on one game and never flips between two of his teams; the other one's score goes on the wall. A final stays up to 3 hours, or 10 minutes if another game is on.
+- **Light on purpose:** no animations; the page redraws only when something changed. One timer. The game on the field is a ~2 KB request (`scoreboard/<id>`) every 10 to 18 seconds, other live games once a minute, the schedule every 2 hours. On battery it asks a quarter as often.
+- **ESPN quirks:** date ranges (`dates=A-B`) now answer 400; a month (`dates=YYYYMM`) works. A moved game stays under its old date, so a live game missing from its day's list is asked for on its own.
+
 # Streak Board grouped by game (Jan 1, 2027)
 
 The owner picked it from mockups. Streak Board only; here just the What's New entry (data, so no new BUILD).
