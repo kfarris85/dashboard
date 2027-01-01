@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T15:14:01+00:00",
+ "updated": "2027-01-01T20:45:54+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -1220,50 +1220,6 @@
   },
   {
    "lg": "cfb",
-   "fox": "44478",
-   "date": "2027-01-01",
-   "slug": "cfp-quarterfinal-rose-bowl-texas-longhorns-vs-wake-forest-demon-deacons-jan-01-2027",
-   "url": "https://www.foxsports.com/college-football/cfp-quarterfinal-rose-bowl-texas-longhorns-vs-wake-forest-demon-deacons-jan-01-2027-game-boxscore-44478",
-   "teams": [
-    "TEX",
-    "WAKE"
-   ],
-   "standing": [],
-   "stats": [
-    [
-     "PTS/G",
-     "30.3",
-     "42.6"
-    ],
-    [
-     "PASS YARDS",
-     "227.1",
-     "294.4"
-    ],
-    [
-     "RUSH YARDS",
-     "128.6",
-     "185.4"
-    ],
-    [
-     "OPP PTS/G",
-     "17.1",
-     "16.7"
-    ],
-    [
-     "OPP PASS YARDS",
-     "204.0",
-     "208.8"
-    ],
-    [
-     "OPP RUSH YARDS",
-     "96.3",
-     "101.5"
-    ]
-   ]
-  },
-  {
-   "lg": "cfb",
    "fox": "44509",
    "date": "2027-01-01",
    "slug": "cfp-quarterfinal-cotton-bowl-iowa-hawkeyes-vs-notre-dame-fighting-irish-jan-01-2027",
@@ -1275,34 +1231,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "28.3",
-     "39.3"
+     "TOTAL YARDS",
+     "233",
+     "445"
+    ],
+    [
+     "TOTAL PLAYS",
+     "48",
+     "67"
+    ],
+    [
+     "YARDS PER PLAY",
+     "4.9",
+     "6.6"
     ],
     [
      "PASS YARDS",
-     "190.5",
-     "266.8"
+     "124",
+     "297"
     ],
     [
-     "RUSH YARDS",
-     "183.1",
-     "186.3"
+     "YARDS PER PASS",
+     "6.2",
+     "8.7"
     ],
     [
-     "OPP PTS/G",
-     "12.7",
-     "13.2"
+     "RUSHING YARDS",
+     "109",
+     "148"
     ],
     [
-     "OPP PASS YARDS",
-     "205.6",
-     "162.8"
+     "RUSH AVG",
+     "3.9",
+     "4.5"
     ],
     [
-     "OPP RUSH YARDS",
-     "86.4",
-     "93.8"
+     "TURNOVERS",
+     "0",
+     "2"
     ]
    ]
   },
@@ -3368,6 +3334,50 @@
   },
   {
    "lg": "cfb",
+   "fox": "44478",
+   "date": "2027-01-02",
+   "slug": "cfp-quarterfinal-rose-bowl-texas-longhorns-vs-wake-forest-demon-deacons-jan-02-2027",
+   "url": "https://www.foxsports.com/college-football/cfp-quarterfinal-rose-bowl-texas-longhorns-vs-wake-forest-demon-deacons-jan-02-2027-game-boxscore-44478",
+   "teams": [
+    "TEX",
+    "WAKE"
+   ],
+   "standing": [],
+   "stats": [
+    [
+     "PTS/G",
+     "30.3",
+     "42.6"
+    ],
+    [
+     "PASS YARDS",
+     "227.1",
+     "294.4"
+    ],
+    [
+     "RUSH YARDS",
+     "128.6",
+     "185.4"
+    ],
+    [
+     "OPP PTS/G",
+     "17.1",
+     "16.7"
+    ],
+    [
+     "OPP PASS YARDS",
+     "204.0",
+     "208.8"
+    ],
+    [
+     "OPP RUSH YARDS",
+     "96.3",
+     "101.5"
+    ]
+   ]
+  },
+  {
+   "lg": "cfb",
    "fox": "44479",
    "date": "2027-01-02",
    "slug": "first-responder-bowl-memphis-tigers-vs-louisiana-tech-bulldogs-jan-02-2027",
@@ -4120,7 +4130,7 @@
     [
      "SV",
      "1014",
-     "937"
+     "944"
     ],
     [
      "A",
@@ -4413,7 +4423,7 @@
     ],
     [
      "SV",
-     "1044",
+     "1061",
      "824"
     ],
     [
