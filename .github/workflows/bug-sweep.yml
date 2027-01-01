@@ -17,7 +17,7 @@ jobs:
       - run: pip install -q google-auth requests
       - env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-        run: python3 -I ${{ inputs.cmd }}
+        run: python3 ${{ inputs.cmd }}
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           git add audit; git commit -qm "audit data" || exit 0; git push origin HEAD:audit-try
