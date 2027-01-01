@@ -1,3 +1,7 @@
+# Golf player stats stopped updating at New Year (Jan 1, 2027)
+
+"Team Stats Sources" failed on Jan 1. `pgastats()` counted only this year and last, so on New Year's Day most of the field fell under its minimum and the file was refused (the old one stayed up). It now uses the newest season with 5+ events, looks back two years, and skips a finished event.
+
 # Soccer picks follow the Vegas favorite (Jan 1, 2027)
 
 The owner's OK. When the soccer model picks against the market, the pick becomes the team with the better market chance to win, draw aside (`market_layer.follow_soccer`, games from Jan 1 on). Cards say "Follows Vegas" and keep the model's own team and %. `data/soccer/` still holds and grades the model's own side, so it is judged on what it said. The draw % now comes from the same place as the win %, so the three chances add to 100. UFC still doesn't follow. The early-line tests (Early Lines, Sunday NCAA openers) are untouched.

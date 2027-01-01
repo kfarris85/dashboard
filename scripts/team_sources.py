@@ -420,12 +420,15 @@ def pgastats():
     if old.get('event_id') == O.get('event_id') and old.get('updated') and \
             (NOW - dt.datetime.fromisoformat(old['updated'])).total_seconds() < 20 * 3600 and os.environ.get('FORCE') != '1':
         print('pga stats: same event, updated in the last 20 hours; skipped'); return
+    if old.get('event_id') == O.get('event_id') and O.get('updated') and (NOW - dt.datetime.fromisoformat(O['updated'])).days >= 3 and os.environ.get('FORCE') != '1':
+        print('pga stats: that event is over and no new field is set; skipped'); return      # Jan 1 2027: kept refetching December's Q-School and failed when the year turned
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-6)))
     keys = {'yardsPerDrive': 'dist', 'driveAccuracyPct': 'fwy', 'greensInRegPct': 'gir', 'puttsGirAvg': 'pgir', 'savePct': 'sand',
             'birdiesPerRound': 'bird', 'scoringAverage': 'avg', 'adjustedScoringAverage': 'adj', 'tournamentsPlayed': 'ev',
             'cutsMade': 'cuts', 'topTenFinishes': 'top10', 'wins': 'wins'}
     def one(aid):
-        for yr in (now.year + 1, now.year, now.year - 1):
+        best = None      # Jan 1 2027: in January a one- or two-event "season" says little, so the last season with 5+ events is used until then
+        for yr in (now.year, now.year - 1, now.year - 2):
             try: j = json.loads(get(f'https://sports.core.api.espn.com/v2/sports/golf/leagues/pga/seasons/{yr}/types/2/athletes/{aid}/statistics', tries=2))
             except Exception: continue
             st = {}
@@ -435,8 +438,10 @@ def pgastats():
                     if k and x.get('value') is not None:
                         st[k] = rnd(x['value'], 3 if k == 'pgir' else 1)
                         if x.get('rank'): st[k + 'Rk'] = x['rank']
-            if st.get('ev'): st['season'] = yr; return aid, st
-        return aid, None
+            if st.get('ev'): st['season'] = yr
+            if (st.get('ev') or 0) >= 5: return aid, st
+            if st.get('ev') and (best is None or st['ev'] > best['ev']): best = st
+        return aid, best
     out = {}
     with ThreadPoolExecutor(6) as ex:
         for aid, st in ex.map(one, ids):
