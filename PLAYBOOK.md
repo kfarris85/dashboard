@@ -153,7 +153,7 @@ Your live models and dashboard compared against this playbook. ✓ = already mat
 | MLB weather / park | Wind and temperature for totals | Not in the model | Open (totals only) |
 | CFB home field | Model's own value | Live model 3.5 FBS; season sim and weekly report were 2.5 | Fixed (Sunday opening-lines task needs your OK) |
 | CFB priors | Last year + returning production + talent | Returning-production and talent priors in params | ✓ |
-| CBB | Adj. efficiency, \~3 pt home court, tempo totals | Efficiency ratings, home court 3.6, pace totals model | ✓ |
+| CBB | Adj. efficiency, \~3 pt home court, tempo totals | Efficiency ratings; home court 4.4 in Nov, 3.4 in Dec, 2.9 from Jan (Dec 31 2026); pace totals model | ✓ |
 | NHL | xG share + GSAx, confirm starter | 0.25 goals + 0.75 xG since Dec 12 (better in all 3 holdout seasons); starting-goalie term tested and dropped (tiny gain even with known starters); MoneyPuck xG tested Dec 14 and rejected (worse in all 3 holdout seasons) | ✓ |
 | Soccer | Dixon-Coles on xG | No model yet (scores tab only) | Open |
 | UFC / PGA | Market as prior / not researched | Not audited | Open |
@@ -285,7 +285,11 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 
 ## Section 10. Self-learning (Dec 24, 2026)
 
-scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.
+scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Since Dec 31 2026 a benched model with a lead on past games it wasn't tuned on (PAST in learn.py) moves up after 60 live games once past and live together reach t 2.5; that works once, then live games alone decide. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.
+
+## Score formulas (Dec 31 2026)
+
+- Tested and rejected as picks or as add-ons: averages, additive, multiplicative, Pythagorean + log5, Elo with margin, opponent-adjusted O/D. Held-out winners trail the live models or tie them, and nothing added to the closing line. Don't retest without a new input.
 
 ## Game totals (Dec 27 2026)
 

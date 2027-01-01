@@ -9,7 +9,7 @@ Each run:
   2. predict.py -> picks + power ratings
   3. double-checks (the ones the Claude task did by hand, done for every game):
      one row per upcoming game; every game's margin and win % recomputed from the power
-     ratings (margin = home off - away off + away def - home def + 3.6, 0 at neutral;
+     ratings (margin = home off - away off + away def - home def + home court, 0 at neutral;
      win % = Phi(margin / 10.7)); every ★ follows the rule (agrees with Vegas, Vegas >= 70,
      model >= 60); 300+ rated teams
   4. saves picks / power / line-movement log to data/cbb/ (a robot login can't create
@@ -225,7 +225,7 @@ def model_run(sbt, pt, p1, p2, day=None, upgraded=True):
         fetch_file(f'https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb/schedules/parquet/mbb_schedule_{y}.parquet',
                    os.path.join(data, f'mbb_schedule_{y}.parquet'))
     out = os.path.join(TMP, 'out' if upgraded else 'out_old')
-    env = {k: v for k, v in os.environ.items() if k != 'CBB_NET'}
+    env = {k: v for k, v in os.environ.items() if k != 'CBB_NET'}; pf, stock = os.path.join(sc, 'params.json'), None
     if upgraded:      # Dec 23 2026: upgraded ratings (scripts/next_models.py). If they can't be built the old model runs and the phone gets a warning.
         try:
             import next_models as NX
@@ -238,16 +238,25 @@ def model_run(sbt, pt, p1, p2, day=None, upgraded=True):
                 net = {t: round(v * k, 3) for t, v in net.items()}; log(f'self-tuned: ratings x{k:g}')
             env['CBB_NET'] = os.path.join(TMP, 'cbb_net.json'); json.dump(net, open(env['CBB_NET'], 'w'))
             log(f'upgraded ratings: {len(net)} teams from {n} games, {nl} with a closing line')
+            stock, pf = pf, os.path.join(TMP, 'params_home.json')      # Dec 31 2026: home court by month (the checked Drive file stays as it is)
+            pp = json.load(open(stock)); pp['HCA'] = NX.cbb_home(day or TODAY); json.dump(pp, open(pf, 'w')); log(f"home court {pp['HCA']} points")
         except Exception as e:
             warnings.append(f'Upgraded ratings unavailable, so today\'s picks use the OLD model: {e}')
-    r = subprocess.run([sys.executable, '-I', os.path.join(sc, 'predict.py'), data, os.path.join(sc, 'params.json'), (day or TODAY).isoformat(),
+    r = subprocess.run([sys.executable, '-I', os.path.join(sc, 'predict.py'), data, pf, (day or TODAY).isoformat(),
                         pt, out, p1, p2], capture_output=True, text=True, env=env)
     log(r.stdout[-800:])
     if r.returncode:
         raise RuntimeError('predict.py failed: ' + r.stderr[-500:])
+    if stock:      # the old model's margins, for the side-by-side, keep its own 3.6 home court
+        o2 = os.path.join(TMP, 'out_stock')
+        q = subprocess.run([sys.executable, '-I', os.path.join(sc, 'predict.py'), data, stock, (day or TODAY).isoformat(), pt, o2, p1, p2],
+                           capture_output=True, text=True, env={k: v for k, v in env.items() if k != 'CBB_NET'})
+        if q.returncode:
+            raise RuntimeError('predict.py (old model) failed: ' + q.stderr[-500:])
+        os.replace(os.path.join(o2, 'old_margins.json'), os.path.join(out, 'old_margins.json'))
     picks = list(csv.DictReader(open(os.path.join(out, 'picks.csv'))))
     power = list(csv.DictReader(open(os.path.join(out, 'power.csv'))))
-    check(picks, power, pre, json.load(open(os.path.join(sc, 'params.json'))))
+    check(picks, power, pre, json.load(open(pf)))
     return picks, power, out
 
 

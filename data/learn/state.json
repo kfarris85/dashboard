@@ -56,16 +56,24 @@
    "need": 150
   },
   "nfl": {
-   "use": "old",
-   "since": "2026-12-23",
+   "use": "new",
+   "since": "2026-12-31 22:00",
    "auto": true,
-   "n": 16,
-   "t": -0.56,
-   "gain": -0.3394,
-   "need": 150
+   "n": 0,
+   "t": 0,
+   "gain": 0,
+   "need": 150,
+   "past_used": true
   }
  },
- "log": [],
+ "log": [
+  {
+   "date": "2026-12-31 22:00",
+   "lg": "nfl",
+   "kind": "switched",
+   "text": "NFL: the upgraded model makes the picks now. It was better in 13 of 14 past seasons, with a miss of 10.01 points a game against 10.12 since 2020."
+  }
+ ],
  "updated": "2026-12-31T16:11-06:00",
  "bar": "150+ games and a clear lead",
  "follow": {

@@ -45,6 +45,12 @@ def novig(h, a):
 
 
 # ---------------------------------------------------------------- college hoops
+def cbb_home(day):
+    """Home court in points for a game on this date (date or 'YYYY-MM-DD'). Dec 31 2026: 3.6 all season was too low in November and too
+    high from January on, in all 9 seasons tested. Only the projection uses this; the ratings are still fit with 3.6, as tested."""
+    m = int(str(day)[5:7]); return 4.4 if m in (10, 11) else 3.4 if m == 12 else 2.9
+
+
 def pq(u):
     return pd.read_parquet(io.BytesIO(urllib.request.urlopen(u, timeout=120).read()))
 

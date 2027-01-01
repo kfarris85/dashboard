@@ -198,7 +198,8 @@ def sim_nba():
                 note="Ratings = your NBA model season power; home court 2.1; game SD 12.5. Ties broken at random. Injuries/rest not projected.")
 
 # ----------------------------------------------------------------- College basketball
-CBB_HCA, CBB_SD, CBB_NEW = 3.6, 10.7, -20.0
+CBB_SD, CBB_NEW = 10.7, -20.0
+cbb_hca = lambda d: {10: 4.4, 11: 4.4, 12: 3.4}.get(int(str(d)[5:7]), 2.9)      # Dec 31 2026: by month, as in next_models.cbb_home
 
 def cbb_schedule():
     y = NOW.year + (1 if NOW.month >= 8 else 0)
@@ -228,7 +229,7 @@ def sim_cbb():
         W = np.tile(w0, (N_SIM, 1))
         if len(left):
             H = np.array([ix[t] for t in left.home_id]); A = np.array([ix[t] for t in left.away_id])
-            mu = np.array([rating(h) - rating(a) for h, a in zip(left.home_id, left.away_id)]) + np.where(left.neutral_site.astype(bool).values, 0, CBB_HCA)
+            mu = np.array([rating(h) - rating(a) for h, a in zip(left.home_id, left.away_id)]) + np.where(left.neutral_site.astype(bool).values, 0, [cbb_hca(d) for d in left.game_date])
             p = 0.5 * (1 + np.vectorize(math.erf)(mu / CBB_SD / math.sqrt(2)))
             hw = RNG.random((N_SIM, len(left))) < p
             np.add.at(W.T, H, hw.T); np.add.at(W.T, A, (~hw).T)
@@ -251,7 +252,7 @@ def sim_cbb():
     d1 = sorted({t["id"] for t in out})      # Dec 24 2026: every team with a conference schedule = Division 1; the site and the picks drop other games
     if len(d1) > 300: jsave(os.path.join(D, "cbb_d1.json"), dict(updated=NOW.isoformat(timespec="seconds"), teams=d1))
     return dict(season=f"{y-1}-{str(y)[2:]}", conferences=confs,
-                note="Conference regular-season title odds (any share of first place; outright shown separately). Ratings = your model's net rating; home court 3.6; game SD 10.7.")
+                note="Conference regular-season title odds (any share of first place; outright shown separately). Ratings = your model's net rating; home court 3.4 points in December, 2.9 from January; game SD 10.7.")
 
 def bracket_cbb(sim):
     R = jload(os.path.join(D, "cbb_ranks.json"))["teams"]

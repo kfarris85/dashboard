@@ -75,6 +75,13 @@ NFL_AB = {'WSH': 'WAS', 'LAR': 'LA'}
 NHL_AB = {'TB': 'TBL', 'SJ': 'SJS', 'LA': 'LAK', 'NJ': 'NJD', 'UTAH': 'UTA'}
 
 
+def ct_month(s):
+    try:
+        return dt.datetime.fromisoformat(str(s).replace('Z', '+00:00')).astimezone(CT).month
+    except ValueError:
+        return 0
+
+
 def project(lg, gid, g, R):
     """-> dict(m = home margin, t = total or None, src, note) or None"""
     if lg == 'nfl' and gid in (R['nfl_games'].get('games') or {}):
@@ -93,7 +100,10 @@ def project(lg, gid, g, R):
         h, a = T['t'].get(ab.get(g['home'], g['home'])), T['t'].get(ab.get(g['away'], g['away']))
     if h is None or a is None:
         return None
-    return dict(m=round(h - a + (0 if g.get('nt') else HOME[lg]), 1), t=None, src='ratings', note='')
+    hc = HOME[lg]
+    if lg == 'cbb':      # Dec 31 2026: by month, like the daily model (next_models.cbb_home)
+        m = ct_month(g.get('date')); hc = 4.4 if m in (10, 11) else 3.4 if m == 12 else 2.9 if m else hc
+    return dict(m=round(h - a + (0 if g.get('nt') else hc), 1), t=None, src='ratings', note='')
 
 
 # ---------------------------------------------------------------- hockey (moneyline)

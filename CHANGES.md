@@ -1,3 +1,11 @@
+# Model logic fixes (Dec 31, 2026)
+
+- The owner asked for a logic check of every model and a backtest of known score formulas (points for/against averages, additive, multiplicative, Pythagorean with log5, Elo with margin, opponent-adjusted offense/defense). None beat the live models on held-out seasons and none added to the Vegas line. He said yes to three fixes:
+- **NFL:** picks now come from the upgraded model (`nfl_next.py`). Better in 13 of 14 past seasons; since 2020 it missed by 10.01 points against 10.12 and had 65.8% of winners against 64.3%. Still no edge on the spread (900-913). The old model is still logged beside it, and `learn.py` goes back to it if it earns that.
+- **Self-learning:** a model on the bench can now bring its past-season evidence (`PAST` in learn.py). It moves up after 60 live games that lean its way, once past and live together reach t 2.5. Once only; after a switch, live games alone decide at the old bar (150 games, t 3). Soccer still only sends an alert.
+- **College hoops home court:** 4.4 points in October and November, 3.4 in December, 2.9 from January (`cbb_home` in next_models.py). It was 3.6 all season. Cuts the miss by 0.017 points a game on 2022-27, better in all 6 seasons. Ratings are still fit with 3.6, as tested, and the old model it's compared with keeps 3.6. Early lines and the title-odds sim use the same numbers.
+- Win chances on the site barely move: they follow the market. Projected scores and the model's own number do change.
+
 # Retro look: the sticker album layouts (Dec 31, 2026)
 
 - The owner said yes to the mockup's layouts. All of it is on only with the Retro look; the regular look is untouched.
