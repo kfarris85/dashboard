@@ -1,55 +1,25 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31 19:05",
+ "updated": "2026-12-31 19:34",
  "by": "news",
  "notes": [
-  "official report 08:00PM ET"
+  "official report 08:30PM ET"
  ],
  "games": {
-  "401910232": {
-   "winner": "LAL",
-   "win": 83.0,
-   "proj": [
-    119,
-    107
-   ],
-   "spread_pick": "LAL -11.5",
-   "why": "LAL lineup +4.4 pts; LAL team form +1.7; LAL rated higher by past lines +5.6; home court +2.0; NO on back-to-back; Walker Kessler (LAL) out; Herbert Jones (NO) out; Michael Porter Jr. (NO) out; Zion Williamson (NO) out",
-   "was": {
-    "winner": "LAL",
-    "win": 83.0
-   },
-   "moved": 0.0
-  },
-  "401910233": {
-   "winner": "OKC",
-   "win": 61.0,
-   "proj": [
-    111,
-    114
-   ],
-   "spread_pick": "OKC -2.5",
-   "why": "OKC lineup +0.8 pts; OKC team form +0.9; MIA rated higher by past lines +0.5; home court +2.0; Chet Holmgren (OKC) out; Ajay Mitchell (OKC) out; Jalen Williams (OKC) out",
-   "was": {
-    "winner": "OKC",
-    "win": 61.0
-   },
-   "moved": 0.0
-  },
   "401910234": {
    "winner": "NY",
-   "win": 55.0,
+   "win": 56.0,
    "proj": [
     108,
     106
    ],
    "spread_pick": "NY -1.5",
-   "why": "NY lineup +2.4 pts; PHX team form +0.4; NY rated higher by past lines +1.5; home court +2.0; OG Anunoby (NY) out; Miles McBride (NY) out; Landry Shamet (NY) out; Dillon Brooks (PHX) out; Mark Williams (PHX) out; Dejounte Murray (PHX) 50% to play",
+   "why": "NY lineup +2.3 pts; PHX team form +0.4; NY rated higher by past lines +1.7; home court +2.0; OG Anunoby (NY) out; Miles McBride (NY) out; Landry Shamet (NY) out; Dillon Brooks (PHX) out; Dejounte Murray (PHX) out; Mark Williams (PHX) out",
    "was": {
     "winner": "NY",
     "win": 51.0
    },
-   "moved": 4.0
+   "moved": 5.0
   }
  }
 }
