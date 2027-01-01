@@ -149,6 +149,25 @@ def nfl_whatif():
     return dict(season=X["season"], updated=NOW.isoformat(timespec="seconds"), teams=teams, div=[dn.index(X["div"][t]) for t in teams], rat=[X["R"][t]["rating"] for t in teams], hfa=NFL_HFA, sd=NFL_SD, games=out, known=known)
 
 # ----------------------------------------------------------------- NBA
+def catch_up(s, path, q=""):
+    """Jan 1 2027: the schedule file posts last night's finals hours after this job runs, so the last three days' finals come from ESPN.
+    Canceled games are dropped (they were being played out in the sims)."""
+    s = s[~s.status_type_description.isin(["Canceled", "Forfeit"])].copy(); gid = s.game_id.astype(str); n = 0
+    for back in (2, 1, 0):
+        d = NOW.date() - dt.timedelta(back)
+        try: ev = json.loads(fetch(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?limit=400&{q}&dates={d:%Y%m%d}", f"{path.split('/')[-1]}_{d:%Y%m%d}.json")).get("events") or []
+        except Exception as e: log("  finals for", d, "not read:", e); continue
+        for e in ev:
+            c = e["competitions"][0]
+            if not c["status"]["type"].get("completed"): continue
+            i = s.index[(gid == str(e["id"])) & ~s.status_type_completed.astype(bool)]
+            if not len(i): continue
+            pts = {str(x["team"]["id"]): float(x.get("score") or 0) for x in c["competitors"]}
+            h, a = str(s.at[i[0], "home_id"]), str(s.at[i[0], "away_id"])
+            if h not in pts or a not in pts or pts[h] == pts[a]: continue
+            s.loc[i, ["home_score", "away_score"]] = [pts[h], pts[a]]; s.loc[i, "status_type_completed"] = True; n += 1
+    log(f"  {path.split('/')[-1]}: {n} finals added from ESPN"); return s
+
 NBA_EAST = set("ATL BOS BKN CHA CHI CLE DET IND MIA MIL NY ORL PHI TOR WSH".split())
 NBA_HCA, NBA_SD = 2.1, 12.5
 
@@ -157,7 +176,9 @@ def sim_nba():
     url = "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/schedules/parquet/nba_schedule_{y}.parquet"
     y = NOW.year + (1 if NOW.month >= 8 else 0)
     s = pd.read_parquet(io.BytesIO(fetch(url.format(y=y), f"nba_schedule_{y}.parquet")))
-    s = s[s.season_type == 2]
+    s = catch_up(s[s.season_type == 2], "basketball/nba")
+    day = s.game_date.astype(str); one = day.map(day.value_counts()) == 1      # the Cup final (the only game on its date, Dec 9-20) isn't in the standings
+    s = s[~(one & (day.str[5:7] == "12") & day.str[8:10].astype(int).between(9, 20))]
     teams = sorted(R.keys()); ix = {t: i for i, t in enumerate(teams)}
     s = s[s.home_abbreviation.isin(ix) & s.away_abbreviation.isin(ix)]
     done = s[s.status_type_completed.astype(bool)]; left = s[~s.status_type_completed.astype(bool)]
@@ -205,7 +226,7 @@ def cbb_schedule():
     y = NOW.year + (1 if NOW.month >= 8 else 0)
     url = f"https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb/schedules/parquet/mbb_schedule_{y}.parquet"
     s = pd.read_parquet(io.BytesIO(fetch(url, f"mbb_schedule_{y}.parquet")))
-    return y, s[s.season_type == 2].copy()
+    return y, catch_up(s[s.season_type == 2], "basketball/mens-college-basketball", "groups=50")
 
 def sim_cbb():
     R = jload(os.path.join(D, "cbb_ranks.json"))["teams"]

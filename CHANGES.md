@@ -1,3 +1,7 @@
+# NBA and college season odds used yesterday's records (Jan 1, 2027)
+
+Third audit. `season_sim.py` runs at 4:41 AM, before the schedule file has last night's finals, so 19 NBA teams were a game behind and college conference odds missed the night's results. `catch_up()` now adds the last three days' finals from ESPN. The NBA Cup final no longer counts in the sim (Boston 25-8, San Antonio 30-6), and canceled college games are no longer played out. New nightly check in `page_test.py`.
+
 # Golf player stats stopped updating at New Year (Jan 1, 2027)
 
 "Team Stats Sources" failed on Jan 1. `pgastats()` counted only this year and last, so on New Year's Day most of the field fell under its minimum and the file was refused (the old one stayed up). It now uses the newest season with 5+ events, looks back two years, and skips a finished event.

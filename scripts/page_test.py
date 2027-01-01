@@ -179,6 +179,12 @@ try:   # Jan 1 2027 audit: ESPN moved its moneylines, and soccer picks ran for t
     if NOW.month == 1 and NOW.day >= 2: check(len(dead) == 4 and C.get("played", 0) >= 4, f"CFP odds know who is out ({', '.join(dead) or 'nobody'})")
 except Exception as e:
     check(False, f"Vegas % and CFP odds could not be checked: {e}")
+try:   # Jan 1 2027: the NBA odds counted the Cup final and ran a day behind
+    N = jget(GCD + "season_sim.json")["nba"]; K = jget(GCD + "nba_ranks.json")["teams"]; tot = N["gamesLeft"] + sum(t["w"] for t in N["teams"])
+    off = [t["team"] for t in N["teams"] if t["team"] in K and abs(t["w"] + t["l"] - K[t["team"]]["w"] - K[t["team"]]["l"]) > 1]
+    check(tot <= 1230 and not off, f"NBA season odds use the official records ({tot} games" + (f"; off: {', '.join(off)}" if off else "") + ")")
+except Exception as e:
+    check(False, f"NBA season odds could not be checked: {e}")
 try:   # CFP: after Selection Day the bracket must be the official field, not the model's projection
     C = jget(GCD + "cfp_bracket.json")
     sel = (NOW.month == 12 and NOW.day >= 8) or NOW.month == 1
