@@ -1,0 +1,74 @@
+name: MLB Model
+
+# Built Dec 31, 2026 to replace the Claude scheduled task "Daily MLB Model Briefing" (off since the 2026 World Series).
+# Live: saves picks, ratings and the line log to data/mlb/, grades past days, keeps data/mlb/record.json and fills the
+# Season Tracker. Model code is downloaded from Drive and checksum-checked every run (never stored here).
+env:
+  MODE: live
+
+on:
+  # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
+    # clock: '38 14 * 3-11 *'   # 9:38 AM CDT, the time the Claude task used (8:38 AM once clocks change in November)
+    # clock: '8 16 * 3-11 *'    # 11:08 AM CDT safety net: does nothing if today's picks are saved
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'shadow (build, write nothing) or live (save picks)'
+        type: choice
+        options: [shadow, live]
+        default: live
+      date:
+        description: 'Replay a past day (YYYY-MM-DD) with what was known that morning. Never saves anything.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mlb
+  cancel-in-progress: false
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet google-auth requests pandas numpy scikit-learn
+      - id: season
+        run: d="${{ inputs.date }}"; echo "y=$([ -n "$d" ] && echo "${d:0:4}" || TZ=America/Chicago date +%Y)" >> "$GITHUB_OUTPUT"
+      - name: Past seasons (Retrosheet), kept between runs
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/mlb_hist/data
+            ~/mlb_hist/dl/reg/data
+            ~/mlb_hist/dl/odds
+          key: mlb-hist-${{ steps.season.outputs.y }}-v1
+      - name: Run model
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          RUN_DATE: ${{ inputs.date }}
+        run: |
+          flag=""; [ "${{ inputs.mode || env.MODE }}" = "shadow" ] && flag="--shadow"
+          [[ "$RUN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && flag="$flag --date $RUN_DATE"
+          python3 -I scripts/mlb_daily.py . "$HOME/mlb_hist" $flag
+      - name: Commit and push
+        if: always() && (inputs.mode || env.MODE) == 'live' && !inputs.date
+        run: |
+          [ -d data/mlb ] || { echo "nothing saved yet"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/mlb
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "MLB model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
