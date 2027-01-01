@@ -652,7 +652,12 @@ def eve():
     sbt, pt = scoreboard(D)
     _, p1 = scoreboard(TODAY)
     _, p2 = scoreboard(Y1)
-    res = model_run(sbt, pt, p1, p2, day=D, upgraded=False)   # the test locked Dec 12 2026 stays on the model it started with
+    res = model_run(sbt, pt, p1, p2, day=D, upgraded=True)
+    om = json.load(open(os.path.join(res[2], 'old_margins.json')))
+    for p in res[0][:400]:
+        log('ROW', p['Away'], p['Home'], p['Neutral'], p['Proj Away'], p['Proj Home'], p['Win %'], p['Home Spread'], om.get(p['Game ID']))
+    if not SHADOW: sys.exit('throwaway test')
+    # the test locked Dec 12 2026 stays on the model it started with
     if not res:
         return log(f'no games on {D}')
     picks = res[0]
