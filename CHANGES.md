@@ -1,3 +1,10 @@
+# Streak Board grouped by game (Jan 1, 2027)
+
+The owner picked it from mockups. Streak Board only; here just the What's New entry (data, so no new BUILD).
+
+- Players sit under a banner in both teams' colors, live games first, best five per game. Boxes show the last 10 games; tap a row for the 15-game chart and price check. **One list** keeps the straight list.
+- Live player stats now cover every game on the screen; they used to stop at the first 75 props in the sort. Still three games at a time at full speed.
+
 # Multiview, Streak Board and War Room on ESPN's timing too; unused code removed (Jan 1, 2027)
 
 The owner asked for the rest of the trio to get this morning's live-score timing.
