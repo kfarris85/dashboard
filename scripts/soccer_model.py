@@ -216,9 +216,12 @@ def market(odds):
     """No-vig home / draw / away from ESPN's 3-way moneyline; total line."""
     if not odds:
         return None, None
-    h = am2p((odds.get('homeTeamOdds') or {}).get('moneyLine'))
-    a = am2p((odds.get('awayTeamOdds') or {}).get('moneyLine'))
-    d = am2p((odds.get('drawOdds') or {}).get('moneyLine'))
+    def ml(side):     # Jan 1 2027: ESPN dropped homeTeamOdds.moneyLine from its scoreboard; the price now sits in moneyline.home.close.odds
+        v = (odds.get('drawOdds' if side == 'draw' else side + 'TeamOdds') or {}).get('moneyLine')
+        if v is None:
+            v = (((odds.get('moneyline') or {}).get(side) or {}).get('close') or {}).get('odds')
+        return 100 / 200 if str(v).upper() in ('EVEN', 'EV') else am2p(v)
+    h, a, d = ml('home'), ml('away'), ml('draw')
     tot = odds.get('overUnder')
     if None in (h, a, d):
         return None, tot

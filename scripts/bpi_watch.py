@@ -18,6 +18,8 @@ Usage: python3 scripts/bpi_watch.py [repo_dir] [--backfill DAYS]
 import sys, os, re, json, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bets import NFL
 
 args = [a for a in sys.argv[1:]]
 REPO = args[0] if args and not args[0].startswith('-') else '.'
@@ -278,8 +280,9 @@ def blend_scores(rows):
 def grade(log):
     H = jload(os.path.join(DATA, 'history.json'), {}).get('rows', [])
     by = {}
+    nick = lambda r, s: NFL.get(r.get(s), r.get(s)) if r.get('lg') == 'NFL' else r.get(s)      # Jan 1 2027: picks say "Lions", history says "DET", so no NFL game was ever graded here
     for r in H:
-        by[(r.get('lg'), r.get('date'), nrm(r.get('away')), nrm(r.get('home')))] = r
+        by[(r.get('lg'), r.get('date'), nrm(nick(r, 'away')), nrm(nick(r, 'home')))] = r
     best_a, best_d, val_a, val_d = [], [], [], []
     per = {}
     for k, row in log.items():

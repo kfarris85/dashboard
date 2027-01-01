@@ -208,7 +208,10 @@ def run(repo, now, get, nhl=True):
             elif lg == 'nhl' and not r['close'] and k in prev:
                 r['close_total'] = '' if prev[k].get('total') is None else prev[k]['total']     # Dec 27 2026: closing totals for totals_watch.py
                 r['close'] = prev[k]['line']                       # ESPN drops the pregame price after puck drop: keep the last one shown
-            if fin and r['close'] != '':
+            if fin and r['close'] == '':      # Jan 1 2027: no closing price was caught: grade the result anyway, with no line move (one hockey game sat open for good)
+                home = r['side'] == r['home']; d = (fin[0] - fin[1]) * (1 if home else -1) + (0 if lg == 'nhl' else num(r['side_num']))
+                r.update(final=f'{int(fin[1])}-{int(fin[0])}', result='P' if d == 0 else '✓' if d > 0 else '✗'); graded += 1
+            elif fin:
                 c, f, home = num(r['close']), num(r['first_line']), r['side'] == r['home']; mv = (c - f if home else f - c) * (1 if lg == 'nhl' else -1)
                 d = (fin[0] - fin[1]) * (1 if home else -1) + (0 if lg == 'nhl' else num(r['side_num']))
                 r.update(clv=round(mv, 1), final=f'{int(fin[1])}-{int(fin[0])}', result='P' if d == 0 else '✓' if d > 0 else '✗'); graded += 1

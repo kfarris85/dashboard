@@ -5061,10 +5061,10 @@ function hbData(lg){
     const f=R[3].games[0]; return {mode:f.w!=null?'final':'live',sub:S.cfp.projected?'Projected field':'Official field',lines:1,rounds:R,teams,champ:f.t[f.w??f.pick],note:S.cfp.projected?'Field is your model’s top 12 for now.':''}; }
   if(lg==='cbb'){ const B=S.bk; if(!B||!B.teams) return null; const teams={}; B.teams.forEach(t=>{ teams[t.id]={name:t.team,abbr:t.team,seed:t.seed,rt:t.rating,logo:ncaa(t.id)}; });
     const tabs=[...B.regions,'Final Four'], reg=tabs.includes(S.hb.reg)?S.hb.reg:tabs[0], ri=B.regions.indexOf(reg);
-    const line=k=>k<0?B.slots:B.modelPicks[k], game=(a,b,win,pj)=>({t:[a,b],proj:[pj,pj],p:Math.round(50*(1+erfJS((teams[a].rt-teams[b].rt)/10.7/Math.SQRT2))),pick:win===a?0:1,w:null});
-    const rd=(k,name)=>{ const src=line(k-1), w=line(k), n=64>>k, per=ri<0?n:n/4, o=ri<0?0:ri*per, out=[]; for(let i=o;i<o+per;i+=2) out.push(game(src[i],src[i+1],w[i/2],k>0)); return {name,games:out}; };
+    const line=k=>k<0?B.slots:B.modelPicks[k], thr=B.through||B.modelPicks, won=(a,b)=>(B.results||[]).find(r=>a in r&&b in r), game=(a,b,win,pj)=>{ const r=won(a,b); return {t:[a,b],proj:[pj,pj],p:Math.round(50*(1+erfJS((teams[a].rt-teams[b].rt)/10.7/Math.SQRT2))),pick:win===a?0:1,w:r?(r.win===a?0:1):null,s:r?[r[a],r[b]]:null,st:r?'Final':''}; };
+    const rd=(k,name)=>{ const src=k?thr[k-1]:B.slots, w=line(k), n=64>>k, per=ri<0?n:n/4, o=ri<0?0:ri*per, out=[]; for(let i=o;i<o+per;i+=2) out.push(game(src[i],src[i+1],w[i/2],k>0)); return {name,games:out}; };
     const rounds=ri<0?[rd(4,'Final Four'),rd(5,'Title game')]:[rd(0,'First round'),rd(1,'Second round'),rd(2,'Sweet 16'),rd(3,'Elite 8')];
-    return {mode:'projected',sub:B.projected?'Your model’s projected field':'Official field',lines:1,tabs,reg,rounds,teams,champ:ri<0?B.modelPicks[5][0]:B.modelPicks[3][ri],champLab:ri<0?'':`${reg} winner`,note:B.projected?'Not the official field, which comes out in March.':''}; }
+    return {mode:'projected',sub:B.projected?'Your model’s projected field':'Official field',lines:1,tabs,reg,rounds,teams,champ:ri<0?thr[5][0]:thr[3][ri],champLab:ri<0?'':`${reg} winner`,note:B.projected?'Not the official field, which comes out in March.':''}; }
   const d=S.hb.d&&S.hb.d[lg]; if(!d) return null;
   return {...d,lines:lg!=='nfl',sub:d.mode==='projected'?'If the season ended today':d.mode==='live'?`${esc(d.season)} playoffs`:`${esc(d.season)} results`};
 }
