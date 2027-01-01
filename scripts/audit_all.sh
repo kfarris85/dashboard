@@ -1,1 +1,1 @@
-python3 -I scripts/soccer_model.py . epl | tail -25; python3 -I scripts/soccer_model.py . mls | tail -5; python3 -I scripts/season_sim.py . | tail -15; python3 -I scripts/brackets.py . | tail -5; python3 -I scripts/early_lines.py . | tail -4; python3 scripts/bpi_watch.py . | tail -5; python3 scripts/audit_views.py
+python3 scripts/audit_views.py

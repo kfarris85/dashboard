@@ -1,11 +1,11 @@
 import json,re,os,sys,time,threading,http.server,functools,urllib.request,subprocess
 from playwright.sync_api import sync_playwright
 os.makedirs('/tmp/site',exist_ok=True)
-subprocess.run('cp -r . /tmp/site/dashboard; cd /tmp/site; git clone -q --depth 1 https://github.com/kfarris85/streak-board',shell=True)
+subprocess.run('cp -r . /tmp/site/dashboard; cd /tmp/site; true',shell=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1',8000),functools.partial(H,directory='/tmp/site')).serve_forever,daemon=True).start()
-B='http://127.0.0.1:8000/';cur=['start'];P=[];T={};os.makedirs('audit/shots',exist_ok=True)
+B='https://kfarris85.github.io/';cur=['start'];P=[];T={};os.makedirs('audit/shots',exist_ok=True)
 def note(k,m):
     l=f'{k} [{cur[0]}] {m}'
     if l not in P:P.append(l);print('PROBLEM',l,flush=True)
@@ -15,6 +15,11 @@ def espn(r):
         except Exception as e:b,s=str(e).encode(),getattr(e,'code',502)
     if s>=400:note('espn',f'{s} {r.request.url[:170]}')
     r.fulfill(status=s,body=b,headers={'access-control-allow-origin':'*','content-type':'application/json'})
+import mimetypes
+def local(r):
+    u=r.request.url.split('?')[0].split('#')[0].replace(B+'dashboard/','') or 'index.html'
+    if os.path.isfile(u):r.fulfill(status=200,body=open(u,'rb').read(),headers={'content-type':mimetypes.guess_type(u)[0] or 'text/plain','access-control-allow-origin':'*'})
+    else:r.fulfill(status=404,body='')
 BAD=re.compile(r'.{0,50}(?:undefined|\bNaN\b|\bnull\b|Invalid Date|Infinity|\[object|�|\$\{).{0,40}')
 def snap(pg,name,shot=True):
     t=pg.evaluate("()=>document.body.innerText");T[name]=t
@@ -27,8 +32,8 @@ with sync_playwright() as p:
     def page():
         pg=b.new_page(viewport={'width':390,'height':860},service_workers='block',timezone_id='America/Chicago')
         pg.on('pageerror',lambda e:note('JS',str(e)[:200]));pg.on('console',lambda m:m.type=='error' and 'status of 404' not in m.text and 'ERR_ABORTED' not in m.text and note('console',m.text[:200]))
-        pg.on('response',lambda r:r.status>=400 and r.url.startswith(B) and note('missing',f'{r.status} {r.url}'))
-        pg.route('https://site.api.espn.com/**',espn);pg.route('https://site.web.api.espn.com/**',espn);pg.route('https://sports.core.api.espn.com/**',espn);pg.route('https://ntfy.sh/**',lambda r:r.fulfill(status=200,body='{}'))
+        pg.on('response',lambda r:r.status>=400 and r.url.startswith(B) and note('missing',f'{r.status} {r.url[:150]}'))
+        pg.route(B+'dashboard/**',local);pg.route('https://site.api.espn.com/**',espn);pg.route('https://site.web.api.espn.com/**',espn);pg.route('https://sports.core.api.espn.com/**',espn);pg.route('https://ntfy.sh/**',lambda r:r.fulfill(status=200,body='{}'))
         return pg
     pg=page();cur[0]='home';pg.goto(B+'dashboard/');pg.wait_for_timeout(12000);snap(pg,'home')
     def op(l):
