@@ -1,7 +1,7 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2027-01-01T05:40:19-06:00",
+"updated": "2027-01-01T12:40:15-06:00",
 "games": [
 {
 "id": "401879182",
@@ -18,11 +18,11 @@
 ],
 "conf": "Lean",
 "best": false,
-"vegas": 52.0,
+"vegas": 51.1,
 "mkt3": [
-20.7,
-27.2,
-52.0
+20.8,
+28.1,
+51.1
 ],
 "agrees": true,
 "proj": [
@@ -49,11 +49,11 @@
 ],
 "conf": "Lean",
 "best": false,
-"vegas": 52.0,
+"vegas": 53.7,
 "mkt3": [
-24.1,
-23.8,
-52.0
+23.2,
+23.2,
+53.7
 ],
 "agrees": true,
 "proj": [
@@ -80,11 +80,11 @@
 ],
 "conf": "Toss-up",
 "best": false,
-"vegas": 41.4,
+"vegas": 43.2,
 "mkt3": [
-32.8,
-25.7,
-41.4
+30.7,
+26.1,
+43.2
 ],
 "agrees": true,
 "proj": [
@@ -92,8 +92,8 @@
 1.57
 ],
 "fTotal": 3.0,
-"total": 3.5,
-"lean": "Under",
+"total": 2.5,
+"lean": "Over",
 "why": "power #8 AVL vs #9 BOU; expected goals 1.4–1.6; draw 27%; home field"
 },
 {
@@ -111,10 +111,10 @@
 ],
 "conf": "Toss-up",
 "best": false,
-"vegas": 24.2,
+"vegas": 23.9,
 "mkt3": [
-24.2,
-29.0,
+23.9,
+29.4,
 46.7
 ],
 "agrees": false,
@@ -204,11 +204,11 @@
 ],
 "conf": "Strong",
 "best": false,
-"vegas": 59.5,
+"vegas": 59.8,
 "mkt3": [
-18.2,
-22.2,
-59.5
+18.1,
+22.1,
+59.8
 ],
 "agrees": true,
 "proj": [
@@ -216,8 +216,8 @@
 2.09
 ],
 "fTotal": 3.1,
-"total": 3.5,
-"lean": "Under",
+"total": 2.5,
+"lean": "Over",
 "why": "power #19 CRY vs #5 BRE; expected goals 1.0–2.1; draw 23%; home field"
 },
 {
@@ -235,11 +235,11 @@
 ],
 "conf": "Strong",
 "best": false,
-"vegas": 81.3,
+"vegas": 83.1,
 "mkt3": [
-6.8,
-11.9,
-81.3
+5.6,
+11.3,
+83.1
 ],
 "agrees": true,
 "proj": [
@@ -266,11 +266,11 @@
 ],
 "conf": "Strong",
 "best": false,
-"vegas": 56.5,
+"vegas": 57.1,
 "mkt3": [
-20.8,
+20.2,
 22.7,
-56.5
+57.1
 ],
 "agrees": true,
 "proj": [
