@@ -37,7 +37,7 @@
   "LAC|Darius Garland": "Out",
   "LAC|Bradley Beal": "Out",
   "LAC|Jordan Miller": "Out",
-  "MIL|Ryan Rollins": "Day-To-Day",
+  "MIL|Ryan Rollins": "Out",
   "MIL|Kyle Kuzma": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
   "MIL|Myles Turner": "Out",
@@ -193,7 +193,9 @@
   "WSH|Moses Moody": "27",
   "WSH|Justin Champagnie": "27",
   "WSH|Jamir Watkins": "27",
-  "CLE|Jarrett Allen": "5"
+  "CLE|Jarrett Allen": "5",
+  "MIA|Pelle Larsson": "14",
+  "NO|Saddiq Bey": "3"
  },
  "last_trigger": 1798844654,
  "triggers": [
@@ -204,5 +206,8 @@
     "TOR Jakob Poeltl (28 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "MIL Ryan Rollins (28 mpg): Day-To-Day -> Out"
  ]
 }
