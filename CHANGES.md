@@ -1,3 +1,10 @@
+# Home opens War Room; front page wallpaper (Jan 1, 2027)
+
+BUILD `2027-01-01-hw1`, `gc-v1302`; wallpaper `wp2`, `wp-v2`. The owner asked for both.
+
+- **Home game taps open War Room**, live games and last night's included (they opened the details card or the Arena). One capture listener above `warFrom()`, for `.nxh` only. Sports War Room doesn't cover (EPL, MLS, UFC) work as before, and the ticker still opens the Arena.
+- **Wallpaper** is now the front page mockup in Home's type and colors, in place of the scoreboard wall, field and ballpark. Same data loading, timing and game choice as before. `head()` is a short copy of `fpHead()` that works from the score by quarter or inning: if the headline words change on Home, change them there too. The "edition" time is when the page last changed.
+
 # Easier to get around (Jan 1, 2027)
 
 BUILD `2027-01-01-nv1`, `gc-v1301`; War Room `mr-v29`; Streak Board `sb-v151`. The owner asked for a pass over the UI and navigation.

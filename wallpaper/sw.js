@@ -1,6 +1,6 @@
 // Wallpaper only: keeps the page and its fonts so it opens when the PC starts before the internet does. Scores are never saved here.
 // Old versions are cleared by name; the dashboard's (gc-*) and War Room's (mr-*) saved copies share this address and are left alone.
-const CACHE='wp-v1';
+const CACHE='wp-v2';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add(new Request('./',{cache:'reload'}))).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(/^wp-v/.test(k)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;

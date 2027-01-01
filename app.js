@@ -5268,7 +5268,7 @@ function nxHomeTop(){
   h+=`<div class="nx-cols">${cols}</div>`;
   return h+`<p class="nx-mu" style="text-align:center;font-size:12px">${NOODDS?'Scores, stats and news from ESPN. Betting odds and picks are off (Menu → Betting odds &amp; picks).':'Statistical model output, not betting advice. Scores and news from ESPN.'}</p>`;
 }
-function renderHome(){ if(S.league==='home') nxChrome();
+function renderHome(){ if(S.league==='home'){ nxChrome(); wrLoad(); }
   const el=$('hist'); if(!el) return;
   renderTicker();
   let top=$('nxh'); if(!top||!el.contains(top)){ el.innerHTML='<div class="nxh" id="nxh"></div>'; top=$('nxh'); }
@@ -5457,8 +5457,12 @@ function nxRowCard(g){
 card=function(g){ wrLoad(); return !S.open.has(g.id)?nxRowCard(g):cardClassic(g); };   // Dec 20 2026: an open game shows its details card
 
 /* A tap on a bar: remember the day, week and filter for the way back, and hand War Room the weather and the Coinbase price, which only this site has */
-function warFrom(id){ const lg=S.league, g=S.events.find(x=>x.id===id); if(!g) return; S.warFrom={lg,id,events:S.events,evTok:S.evTok,date:S.date,week:S.week,wkDay:S.wkDay,wkCur:S.wkCur,seasontype:S.seasontype,weekNum:S.weekNum,filter:S.filter};
-  const x={lg,id,at:Date.now()}, w=S.wx[id], p=findPick(g), kb=kalBuy(g,p), ml=kb&&nxML(g,p);
+/* Jan 1 2027 (the owner): a game tapped on Home opens in War Room too, live ones included. Sports War Room doesn't cover keep the details card or the Arena; the ticker still opens the Arena */
+document.addEventListener('click',e=>{ if(S.league!=='home') return; const t=e.target.closest('.nxh [data-hgo],.nxh [data-arena]'); if(!t) return;
+  const [lg,id]=(t.dataset.hgo||t.dataset.arena).split('|'), x=homeGames().concat((S.hm3.ln&&S.hm3.ln.ev)||[]).find(y=>y.lg===lg&&String(y.g.id)===id); if(!x||!wrHas(lg,x.g)) return;
+  e.preventDefault(); e.stopPropagation(); S.warFrom=null; warFrom(id,lg,x.g); goWar(`${lg}/${id}`); },true);
+function warFrom(id,L,G){ const lg=L||S.league, g=G||S.events.find(x=>x.id===id); if(!g) return; S.warFrom={lg,id,events:S.events,evTok:S.evTok,date:S.date,week:S.week,wkDay:S.wkDay,wkCur:S.wkCur,seasontype:S.seasontype,weekNum:S.weekNum,filter:S.filter};
+  const x={lg,id,at:Date.now()}, w=S.wx[id], p=findPick(g,lg), kb=kalBuy(g,p,lg), ml=kb&&nxML(g,p);
   if((LEAGUES[lg]||{}).wx&&g.state!=='post') x.wx=g.indoor?'Indoors':w?[`${w.temp}°`,(/Storm|Ice|Snow|Rain/.exec(wxWet(w))||[w.sky||''])[0].toLowerCase(),`wind ${w.wind} mph${w.gust>w.wind+5?`, gusts ${w.gust}`:''}`].filter(Boolean).join(', '):'';
   if(kb&&ml) x.cb=`${ml.ab} ${kbC(kb.c)}${kb.e>0?`, edge +${kb.e.toFixed(1)}`:', no edge'}`;
   S.warFrom.x=x; try{ localStorage.setItem('mgc_wrx',JSON.stringify(x)); }catch(e){} }

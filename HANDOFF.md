@@ -30,7 +30,7 @@ Updated Jan 1, 2027. The current build is `BUILD` in index.html and the cache na
 | arena.js (~100 KB) | The Arena. Loads lazily as an IIFE. Gets helpers from `window.__GC` and returns `window.__GC_AR={renderArena,loadArena}`. A new shared helper must be added to the list in `arenaLoad()` in app.js. |
 | props.js (~10 KB) | The Player props page (Dec 27 2026, replaced Fantasy). Lazy IIFE like arena.js: helpers from `window.__GC` (set in `propsLoad()` in app.js), returns `window.__GC_PROPS={renderProps,loadProps}`. |
 | whatif.js | NFL what-if simulator (Season odds > NFL > What if). Lazy IIFE like props.js: `wfLoad()` in app.js, returns `window.__GC_WF={html,load}`. `core()` mirrors scripts/nfl_tiebreak.py. |
-| wallpaper/ | Live desktop wallpaper (Jan 1 2027). Standalone: own page, own `sw.js`, no dashboard code and no Retro look. Bump its `BUILD` (and `CACHE`) when it changes; an open wallpaper checks every 6 hours and reloads itself. `?teams=nfl:2,mlb:18` picks favorites. |
+| wallpaper/ | Live desktop wallpaper (Jan 1 2027). The front page look, in Home's type and colors. Standalone: own page, own `sw.js`, no dashboard code and no Retro look. Bump its `BUILD` (and `CACHE`) when it changes; an open wallpaper checks every 6 hours and reloads itself. `?teams=nfl:2,mlb:18` picks favorites. |
 | sw.js | `const CACHE='gc-vNNNN'`. |
 | CHANGES.md | Newest entry at the top. Add one for every build. |
 | PLAYBOOK.md | Model rules: market baseline, CLV, calibration, Kalshi fees. |
