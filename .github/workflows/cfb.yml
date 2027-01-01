@@ -7,6 +7,9 @@ name: College Football Model
 on:
   # Started by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax):
     # clock: '25 14 * 1,8-12 4'    # Thursday 8:25 AM CT, after the Claude task's ~7:40 AM run
+    # clock: '47 15 * 1 1'         # Mondays in January 9:47 AM CT: re-price a playoff game still to come this week (Jan 1 2027; the
+    #                                title game is a Monday and its picks are from Thursday). Live: saves only the _upd picks file, and
+    #                                does nothing when every picked game has started. The Thursday picks stay the graded ones.
     # live: '36 13 * 1,8-12 4' (Thu 7:36 AM CT) and '37 1 * 1,8-12 1' (Sun 7:37 PM CT), the Claude tasks' times
   workflow_dispatch:
     inputs:
@@ -48,15 +51,17 @@ jobs:
           MODE_INPUT: ${{ inputs.mode }}
         run: |
           M="${MODE_INPUT:-$MODE}"; A=""
+          if [ -z "$MODE_INPUT" ] && [ "${RUN_INPUT:-auto}" = auto ] && [ "$(TZ=America/Chicago date +%u)" = 1 ]; then M=live; RUN_INPUT=reprice; fi
+          echo "MODE_RUN=$M" >> "$GITHUB_ENV"; echo "RUN_RUN=$RUN_INPUT" >> "$GITHUB_ENV"
           [ "$M" = live ] && A="--live"; [ "$M" = test ] && A="--test"
           if [ -n "$RUN_INPUT" ] && [ "$RUN_INPUT" != auto ]; then A="$A --run $RUN_INPUT"; fi
           python3 -I scripts/cfb_weekly.py . $A
       - name: Commit and push (live only)
-        if: (inputs.mode || env.MODE) == 'live'
+        if: env.MODE_RUN == 'live'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/cfb
+          if [ "$RUN_RUN" = reprice ]; then git add data/cfb/picks/*_upd.csv 2>/dev/null || true; else git add data/cfb; fi
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "College football model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

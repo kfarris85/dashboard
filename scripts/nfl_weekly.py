@@ -17,6 +17,10 @@ usage: python3 -I scripts/nfl_weekly.py <repo dir> --run wed|sat [--shadow | --t
      and workbook, the CLV log and record.json under data/nfl/. --test runs the live path into
      _nfl_run/data_nfl (not committed); --grade-week N re-grades week N and the CLV files of that week
      and compares them with the Claude task's Drive Results / CLV Results (test check)
+  8. playoffs (Jan 1, 2027): weeks 19 Wild Card, 20 Divisional, 21 Conference Championships, 22 Super Bowl (no home edge). Same model;
+     ratings stay on regular-season games. --auto (clock runs): the Saturday job runs in the evening in the regular season and in the
+     morning in the playoffs, and a round more than 7 days off waits. --test --fake-playoffs makes a pretend Wild Card round out of
+     the next regular-season games, so the whole path can be tried any week
 Statistical model only - not betting advice.
 """
 import sys, os, re, io, csv, json, time, glob, shutil, subprocess, tempfile, urllib.request, unicodedata, py_compile
@@ -29,6 +33,8 @@ from google.auth.transport.requests import AuthorizedSession
 REPO = os.path.abspath(sys.argv[1])
 SHADOW = '--shadow' in sys.argv
 TEST = '--test' in sys.argv
+AUTO, FAKE = '--auto' in sys.argv, '--fake-playoffs' in sys.argv and '--test' in sys.argv
+ROUND = {19: 'Wild Card', 20: 'Divisional Round', 21: 'Conference Championships', 22: 'Super Bowl'}
 GRADE_WEEK = int(sys.argv[sys.argv.index('--grade-week') + 1]) if '--grade-week' in sys.argv else None
 RUN = sys.argv[sys.argv.index('--run') + 1] if '--run' in sys.argv else ('sat' if datetime.now(ZoneInfo('America/Chicago')).weekday() == 5 else 'wed')
 CT, ET = ZoneInfo('America/Chicago'), ZoneInfo('America/New_York')
@@ -177,6 +183,52 @@ def data():
             raise RuntimeError(f'nflverse {tag}/{name} could not be downloaded')
         open(os.path.join(DATA, name), 'wb').write(b)
     log(f'data: {len(want)} nflverse files')
+
+
+# ---------- playoffs ----------
+def fake_playoffs(G):
+    """--fake-playoffs: week 16 becomes Week 18 (finished), the next 6 unplayed games become the Wild Card round, one at a neutral site."""
+    G = G.copy(); S_ = (G.season == SEASON) & (G.game_type == 'REG'); nxt = G[S_ & G.result.isna() & G.spread_line.notna()].sort_values(['gameday', 'gametime']).index
+    nxt = [i for i in nxt if kickoff_dt(G.loc[i]) > NOW][:6]
+    if len(nxt) < 2:
+        raise RuntimeError('--fake-playoffs needs upcoming games with lines')
+    wk = int(G.loc[nxt[0], 'week']) - 1; G = G[~(S_ & (G.week > wk) & ~G.index.isin(nxt))].copy()
+    G.loc[(G.season == SEASON) & (G.game_type == 'REG') & (G.week == wk), 'week'] = 18; G.loc[nxt, ['week', 'game_type']] = [19, 'WC']; G.loc[nxt[-1], 'location'] = 'Neutral'
+    log(f'fake playoffs: week {wk} stands in for Week 18, {len(nxt)} games for the Wild Card round'); return G, wk
+
+
+def playoff_round(G):
+    """(week, G): the round to pick, or None, and the schedule with this season's playoff games labelled REG so every step treats a
+    round as a week. The file the Drive scripts read gets only the round being picked, so ratings stay on the regular season."""
+    post = (G.season == SEASON) & (G.game_type != 'REG') & (G.week > 18)
+    nxt = G[post & G.result.isna()]; nxt = nxt[[kickoff_dt(g) > NOW for _, g in nxt.iterrows()]] if len(nxt) else nxt
+    week = int(nxt.week.min()) if len(nxt) else None
+    if week is None and not (post & (G.week == 22) & G.result.notna()).any() and not (post & G.result.isna()).any():
+        problems.append('the regular season is over but the schedule feed has no next playoff round yet: no picks made, run this again later')
+    for i in nxt[nxt.week == week].index if week else []:      # the feed normally projects starters; if not, the QB with the most of the last 4 starts
+        for s in ('away', 'home'):
+            if pd.isna(G.loc[i, s + '_qb_name']):
+                q = G[(G.season == SEASON) & G.result.notna() & ((G.away_team == G.loc[i, s + '_team']) | (G.home_team == G.loc[i, s + '_team']))].sort_values('gameday').tail(4)
+                q = [(r.home_qb_id, r.home_qb_name) if r.home_team == G.loc[i, s + '_team'] else (r.away_qb_id, r.away_qb_name) for _, r in q.iterrows()]
+                b = max(q, key=q.count); G.loc[i, [s + '_qb_id', s + '_qb_name']] = list(b); notes.append(f"{G.loc[i, s + '_team']}: no starter in the schedule feed, using {b[1]}")
+    out = G.copy(); G = G.copy(); G.loc[post, 'game_type'] = 'REG'
+    out.loc[post & (out.week == week), 'game_type'] = 'REG'
+    out.to_csv(os.path.join(DATA, 'games.csv'), index=False)
+    first = min((kickoff_dt(g) for _, g in G[post & (G.week == week)].iterrows()), default=None) if week else None
+    if first and AUTO and first - NOW > timedelta(days=7):
+        log(f'{ROUND[week]} starts {first:%b %-d}: picks wait for that week'); week = None
+    return week, G
+
+
+def round_names():
+    """The briefing says "Wild Card", not "Week 19" (patches the downloaded copy only)."""
+    f = os.path.join(SCR, 'report.py'); t = open(f, encoding='utf-8').read(); a = re.search(r'^week = int\(re\.search.*$', t, re.M)
+    if not a:
+        log('report.py: round names not applied (script changed)'); return
+    new = t.replace('Week {week}', '{WKL}').replace(a.group(0), a.group(0) + f'\nWKL = {ROUND!r}.get(week, "Week %d" % week)', 1)
+    try: compile(new, 'report.py', 'exec')
+    except SyntaxError as e: log(f'report.py: round names skipped ({e})'); return
+    open(f, 'w', encoding='utf-8').write(new)
 
 
 # ---------- 3. starting QBs ----------
@@ -368,7 +420,7 @@ def extra_pages(path, week, ft, G, wp_rows, ytd):
         last = [x for x in wp_rows if x[0] == lw]
         t2 = [['Win % range', 'W–L']] + [[l, (lambda xs: f"{sum(1 for x in xs if x[2])}–{sum(1 for x in xs if not x[2])}" if xs else '—')(
             [x for x in last if lo <= x[1] < hi])] for l, lo, hi in bands]
-        els += [Paragraph(f'Last week (Week {lw})', ss['Heading3']), Table(t2, style=ST, colWidths=[110, 70])]
+        els += [Paragraph(f'Last week ({ROUND.get(lw, f'Week {lw}')})', ss['Heading3']), Table(t2, style=ST, colWidths=[110, 70])]
         saved = (ytd or {}).get('saved') or {}
         allw = [sum(1 for x in wp_rows if x[2]), sum(1 for x in wp_rows if not x[2])]
         if saved and saved.get('all') != allw:
@@ -428,7 +480,7 @@ def recalc(xlsx):
 def upgraded(week, by_name):
     """{game id: home margin} from the upgraded model (nfl_next.py), with this run's starting QB changes."""
     import nfl_next as X
-    p = json.load(open(os.path.join(REPO, 'data', 'watch', 'nfl_next_params.json'))); g = X.games()
+    p = json.load(open(os.path.join(REPO, 'data', 'watch', 'nfl_next_params.json'))); g = X.games(os.path.join(DATA, 'games.csv') if week > 18 else None)      # playoffs: this run's schedule, where the round counts as a week
     R = pd.read_parquet(os.path.join(DATA, f'roster_weekly_{SEASON}.parquet')); ids = {(X.FX.get(t, t), n): i for t, n, i in zip(R.team, R.full_name, R.gsis_id)}
     now = (g.season == SEASON) & (g.week == week)
     for t, n in by_name.items():
@@ -591,19 +643,56 @@ def test_compare(L, files, graded, clv_graded):
 summary_lines = []
 
 
+def grade_last(G, week, fake=None):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import nfl_live
+    nfld = os.path.join(ART, 'data_nfl') if TEST else os.path.join(REPO, 'data', 'nfl')
+    if TEST and os.path.isdir(os.path.join(REPO, 'data', 'nfl')) and not os.path.isdir(nfld):
+        shutil.copytree(os.path.join(REPO, 'data', 'nfl'), nfld)
+    if fake:      # the stand-in for Week 18 needs saved picks to grade
+        for r in ('wed', 'sat'):
+            p = os.path.join(nfld, 'picks', f'{SEASON}_wk{fake:02d}_{r}.csv')
+            if os.path.exists(p):
+                shutil.copy(p, p.replace(f'wk{fake:02d}', 'wk18'))
+    L = nfl_live.Live(sys.modules[__name__], nfld, TEST); files = ls(WEEKLY_PICKS); graded, clv = None, []
+    if RUN == 'wed' or GRADE_WEEK:
+        graded = L.grade_week(G, files, week, force=bool(GRADE_WEEK))
+        clv = L.grade_clv(G, force_week=GRADE_WEEK)
+        if GRADE_WEEK:
+            test_compare(L, files, graded, clv)
+    return L, files, graded, clv
+
+
 def main():
     log(f'NFL {RUN} run, {"shadow" if SHADOW else "test" if TEST else "live"}, {NOW:%Y-%m-%d %H:%M} CT, season {SEASON}')
     scripts()
     data()
     G = pd.read_csv(os.path.join(DATA, 'games.csv'))
     reg = G[(G.season == SEASON) & (G.game_type == 'REG')]
-    left = reg[reg.result.isna()]
-    if left.empty:
-        log('regular season is over: nothing to do'); return
-    week = int(left.week.min())
+    left, fake = reg[reg.result.isna()], None
+    if FAKE:
+        G, fake = fake_playoffs(G); left = left.iloc[:0]
+    post = left.empty
+    if AUTO and RUN == 'sat' and post != (NOW.hour < 15):      # regular season: Saturday evening; playoffs: Saturday morning, before the first game
+        log(f"the Saturday {'morning run is for the playoffs' if NOW.hour < 15 else 'evening run is for the regular season'}: nothing to do"); return
+    if post:
+        week, G = playoff_round(G); left = G[(G.season == SEASON) & (G.week == week)]
+        if week is None:
+            if RUN == 'wed' and not SHADOW:      # no round to pick this week: still grade the last one (Week 18's too, if the feed is late)
+                done = G[(G.season == SEASON) & (G.game_type == 'REG') & G.result.notna()]
+                L, files, graded, _ = grade_last(G, int(done.week.max())); rows = L.results_rows(files)
+                if graded:
+                    L.record(rows, winpct_rows(rows, files), L.clv_summary())
+            log('no playoff games to pick')
+            if problems:
+                raise SystemExit('PROBLEMS: ' + '; '.join(problems))
+            return
+        round_names()
+    else:
+        week = int(left.week.min())
     if RUN == 'sat' and all(kickoff_dt(g) <= NOW for _, g in left[left.week == week].iterrows()):
         log('every game this week has kicked off: nothing to update'); return
-    log(f'week {week}')
+    log(f'week {week}' + (f' ({ROUND[week]})' if post else ''))
     by_name, qbnotes = qb_check(G, week)
     run(sys.executable, '-I', os.path.join(SCR, 'teams.py'), DATA, os.path.join(OUT, 'teams.csv'), os.path.join(OUT, 'team_games.csv'),
         f'{SEASON - 2},{SEASON - 1},{SEASON}')
@@ -627,18 +716,7 @@ def main():
     if SHADOW:
         files, res_rows = saved_results()
     else:   # live / test: grade first, so the record and the win % page include last week (the Claude Wednesday task's order)
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import nfl_live
-        nfld = os.path.join(ART, 'data_nfl') if TEST else os.path.join(REPO, 'data', 'nfl')
-        if TEST and os.path.isdir(os.path.join(REPO, 'data', 'nfl')) and not os.path.isdir(nfld):
-            shutil.copytree(os.path.join(REPO, 'data', 'nfl'), nfld)
-        L = nfl_live.Live(sys.modules[__name__], nfld, TEST)
-        files = ls(WEEKLY_PICKS)
-        if RUN == 'wed' or GRADE_WEEK:
-            graded = L.grade_week(G, files, GRADE_WEEK or week - 1, force=bool(GRADE_WEEK))
-            clv_graded = L.grade_clv(G, force_week=GRADE_WEEK)
-            if GRADE_WEEK:
-                test_compare(L, files, graded, clv_graded)
+        L, files, graded, clv_graded = grade_last(G, GRADE_WEEK or week - 1, fake)
         res_rows = L.results_rows(files)
     ytd = record_into_ytd(res_rows, week)
     sfx = '_SatUpdate' if RUN == 'sat' else ''
@@ -651,7 +729,7 @@ def main():
     learned_margins(xlsx, xlsx_rc, G, week, by_name)
     shutil.copy(xlsx_rc, xlsx)
     report_asof = (f"Saturday update · final Friday injury reports · lines as of {NOW:%a %b %-d}" if RUN == 'sat'
-                   else f"Through Week {week - 1} · lines as of {NOW:%a %b %-d}")
+                   else f"Through Week {min(week - 1, 18)} · lines as of {NOW:%a %b %-d}")
     pdf5 = os.path.join(OUT, 'report5.pdf')
     run(sys.executable, '-I', os.path.join(SCR, 'report.py'), xlsx, OUT, pdf5, report_asof)
     ft = formula_totals(G, week)

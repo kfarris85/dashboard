@@ -13,8 +13,9 @@ env:
 on:
   # Started on time by the Dashboard Clock (scripts/clock.py reads the '# clock:' lines, UTC cron syntax).
     # live (Dec 20, 2026): the Claude tasks' old times (Sep-Jan only)
-    # clock: '36 13 * 1,9-12 3'   # Wed 7:36 AM CT
-    # clock: '37 0 * 1,9-12 0'    # Sat 6:37 PM CT (Sunday 00:37 UTC)
+    # clock: '36 13 * 1-2,9-12 3' # Wed 7:36 AM CT
+    # clock: '37 0 * 1,9-12 0'    # Sat 6:37 PM CT (Sunday 00:37 UTC), regular season only
+    # clock: '37 15 * 1-2 6'      # Sat 9:37 AM CT, playoffs only (they have Saturday games). The script skips the one that doesn't apply
   workflow_dispatch:
     inputs:
       run:
@@ -25,7 +26,7 @@ on:
       mode:
         description: 'blank = the MODE setting above; test = live path without committing or messaging'
         type: choice
-        options: ['', shadow, test, live]
+        options: ['', shadow, test, test-playoffs, live]
         default: ''
       grade_week:
         description: 'test check: re-grade this week number and compare with the Claude task (blank = no)'
@@ -60,7 +61,8 @@ jobs:
           R="${RUN_INPUT:-auto}"; M="${MODE_INPUT:-$MODE}"
           ARGS=""
           if [ "$R" != "auto" ]; then ARGS="--run $R"; elif [ "$(TZ=America/Chicago date +%u)" = "6" ] || [ "$(TZ=America/Chicago date +%u)" = "7" ]; then ARGS="--run sat"; else ARGS="--run wed"; fi
-          if [ "$M" = "shadow" ]; then ARGS="$ARGS --shadow"; elif [ "$M" = "test" ]; then ARGS="$ARGS --test"; fi
+          if [ "$R" = "auto" ]; then ARGS="$ARGS --auto"; fi
+          if [ "$M" = "shadow" ]; then ARGS="$ARGS --shadow"; elif [ "$M" = "test" ]; then ARGS="$ARGS --test"; elif [ "$M" = "test-playoffs" ]; then ARGS="$ARGS --test --fake-playoffs"; fi
           if [ -n "$GRADE_INPUT" ]; then ARGS="$ARGS --grade-week $GRADE_INPUT"; fi
           echo "mode $M: $ARGS"
           python3 -I scripts/nfl_weekly.py . $ARGS

@@ -19,6 +19,7 @@ NICK = {'Cardinals': 'ARI', 'Falcons': 'ATL', 'Ravens': 'BAL', 'Bills': 'BUF', '
         'Raiders': 'LV', 'Chargers': 'LAC', 'Rams': 'LA', 'Dolphins': 'MIA', 'Vikings': 'MIN', 'Patriots': 'NE', 'Saints': 'NO', 'Giants': 'NYG',
         'Jets': 'NYJ', 'Eagles': 'PHI', 'Steelers': 'PIT', '49ers': 'SF', 'Seahawks': 'SEA', 'Buccaneers': 'TB', 'Titans': 'TEN', 'Commanders': 'WAS'}
 NAME = {v: k for k, v in NICK.items()}
+POST = {19: 1, 20: 2, 21: 3, 22: 5}      # nflverse playoff week -> ESPN's (4 is the Pro Bowl)
 CLV_FOLDER = '1nNgr2Cusif40YnDW7oR8pHVtMjeJGwC0'
 PICK_COLS = ['Kickoff', 'Away', 'Home', 'Proj Away', 'Proj Home', 'Probable Winner', 'Win %', 'Confidence', 'Moneyline', 'Vegas Win % (pick)',
              'Spread', 'Spread Pick', 'Cover %', 'Model vs Vegas', 'Why', 'Formula Total', 'Market Total', 'Total Lean', 'Date', 'Game ID']
@@ -197,7 +198,7 @@ class Live:
 
     # ---------- CLV ----------
     def espn_lines(self, week):
-        sb = self.w.get(f'{self.w.ESPN}/scoreboard?seasontype=2&week={week}&dates={self.w.SEASON}') or {}
+        sb = self.w.get(f'{self.w.ESPN}/scoreboard?{f'seasontype=3&week={POST[week]}' if week in POST else f'seasontype=2&week={week}'}&dates={self.w.SEASON}') or {}
         out = {}
         for e in sb.get('events') or []:
             c = (e.get('competitions') or [{}])[0]
