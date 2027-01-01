@@ -1,3 +1,7 @@
+# War Room: the same card before a pick posts (Jan 1, 2027)
+
+War Room `mr-v31` (dashboard: notes only). NBA cards looked different because the NBA model posts its main slate around 3 PM Central, and the pick box only drew once a pick existed; tomorrow's NHL and college basketball had the same gap. `vegasBox()` now fills the same box until then: ESPN's moneyline with the book's cut taken out, labeled Vegas, plus the line, total and when the pick is due (`PKAT`, from the workflows' `# clock:` times; update both together). With no line, it shows the season-stats edge. Nothing here is logged or graded, and it is hidden with odds off.
+
 # War Room and Streak Board navigation (Jan 1, 2027)
 
 BUILD `2027-01-01-nv2`, `gc-v1303`; War Room `mr-v30`; Streak Board `sb-v152`. The owner asked for the same pass on the other two sites and how they connect.
