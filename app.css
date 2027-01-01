@@ -1949,7 +1949,7 @@ html.nx .nx-tl>summary{color:var(--ink);font-weight:600;font-size:14px;scroll-ma
 @media (max-width:420px){.ts-g{grid-template-columns:62px minmax(0,1fr) auto 50px;gap:0 6px}.ts-g.up,.ts-g:not(:has(.ts-w)){grid-template-columns:62px minmax(0,1fr) auto}.ts-d,.ts-w{font-size:12.5px}}
 .xo .tlink::after{content:'';display:inline-block;width:6px;height:6px;margin-left:7px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);vertical-align:.14em}
 
-/* ===== Dec 31 2026: Retro look (orange soda sticker album). On only with html.retro: Menu > Tools > Retro look. The Arena and the LED ticker keep the dark colors. ===== */
+/* ===== Dec 31 2026: Retro look (orange soda sticker album). On only with html.retro: Menu > Tools > Retro look. Every page, the Arena and the ticker included. ===== */
 html.retro{--bg:#FFDDA6;--panel:#FFF8EA;--panel2:#FFEBC8;--ink:#3A1B0C;--muted:#74503A;--line:#E3BC85;--accent:#A83708;--accent-soft:#FFDDBB;--good:#0F6660;--good-soft:#CFE9E0;--bad:#B01F2E;--bad-soft:#FBD8CE;--warn:#8A4B00;--warn-soft:#FFE0A3;--purple:#5E3A9E;--purple-soft:#EADDF5;--live:#C01A2C;--home:#1F5688;--away:#7E4E22;--nx-side:#B53F0A;--nx-hi:#FFEBC8;--nx-hiink:#A83708;--nx-feat:#FFF1D2;--nx-featline:#E3BC85;--nx-sky:#1F5688;--nx-on:#FFFFFF;--f-display:"Barlow Semi Condensed","Inter Tight",system-ui,sans-serif;--f-body:"Barlow Semi Condensed","Inter",system-ui,sans-serif;--f-mono:"Barlow Semi Condensed",ui-monospace,monospace;--f-re:Caprasimo,Georgia,serif;color-scheme:light;font-synthesis:none}
 html.retro :is(.top,.bar,#tabs,.nxbb,.nxrail){--bg:#8F2F05;--panel:#9C3506;--panel2:#9C3506;--ink:#FFFFFF;--muted:#FFEBD6;--line:#D4703A;--accent:#FFE08A;--accent-soft:#8F2F05;--good:#C9F2D9;--good-soft:#7E2903;--live:#FFFFFF;--home:#FFE9BF;--nx-hi:#FFFFFF;--nx-hiink:#9C3506;--nx-sky:#FFE08A;--nx-on:#3A1B0C;color:var(--ink)}
 html.retro .top{background:var(--nx-side)}
@@ -2010,6 +2010,40 @@ html.retro .fp-g:has(>.sg){grid-template-columns:repeat(auto-fill,minmax(150px,1
 .sg.pre .sg-t{gap:1px;padding-block:3px}
 .sg.pre .fp-m{background:none}
 @media(prefers-reduced-motion:no-preference){.sg,html.retro .game.wc{transition:transform .15s}.sg:not(.pre):hover,html.retro .game.wc:hover{transform:none}}
+
+/* the Arena: peach page; the board and field sit in a chocolate frame with a white sticker edge. Team colors come from arHues (darkened for this page) and arHuesNavy (on the board). */
+html.retro .ax{--am:#A83708;--st:#C98A4B;--sel:#A83708}
+html.retro .ax .ax-tabs button span{color:#B01F2E}
+html.retro .ax-sw i{background:#D9A868}html.retro .ax-sw i::after{background:#FFFFFF}html.retro .ax-sw[aria-pressed="true"] i::after{background:#FFFFFF}
+html.retro .ax :is(.ax-gm button,.ax-fg button,.ax-sel.on,.ax-bt button,.ar-tog button):is([aria-pressed="true"],[aria-expanded="true"],.on),html.retro .ax .ax-sel.on{color:#FFFFFF}
+html.retro .ax-gm button:not([aria-pressed="true"]):hover,html.retro .ax-bt button:not([aria-expanded="true"]):hover{background:#FFEBC8}
+html.retro .ax .ax-c,html.retro .ax .ax-c.lv span{color:#5A3A28}html.retro .ax .ax-c b{color:#3A1B0C}html.retro .ax .ax-c b.lo{color:#74503A}html.retro .ax .ax-c.on :is(b,b.lo){color:#A83708}html.retro .ax .ax-c.on span{color:#3A1B0C}html.retro .ax .ax-c span i{color:#FFFFFF}
+html.retro :is(.ax-msg,.ax-sub,.ax-n,.ax-last,.zn-cv+div p){color:#5A3A28}
+html.retro .ax :is(h1,h2,.ax-h h3,.ax-hl){font-weight:400;letter-spacing:0}
+html.retro .ax-rows em.good{color:#0F6660}html.retro .ax-rows em.bad{color:#B01F2E}
+html.retro .ax-w polyline{stroke:#3A1B0C}html.retro .ax-w .m,html.retro .ax-mn .b0{stroke:#A9763F}html.retro .ax-w i{background:#FFFFFF;box-shadow:0 0 0 2px #3A1B0C}html.retro .ax-w span{text-shadow:0 0 4px #FFDDA6,0 0 4px #FFDDA6}
+html.retro .ax-in .ar-dcf{background:#2F7D43}
+html.retro .ax-fr{--ink:#FFFFFF;--muted:#EBD3B2;--line:#5C3520;--am:#FFD36B;--st:#7A4A22;--sel:#8F3A0C;--accent:#FFD36B;--panel:#2B170E;--panel2:#3A2114;--bg:#1E0F08;--live:#FF9A8C;--good:#8FE0B4;--bad:#FFA598;color:#FFFFFF;background:#2B170E;border-color:#FFFFFF;box-shadow:0 3px 8px rgba(92,42,10,.4)}
+html.retro .ax-f{background:#2B170E}html.retro .ax-sel:not(.on){background:#3A2114}html.retro .ax-sel :is(option,optgroup){background:#2B170E}html.retro .ax-fg button:not([aria-pressed="true"]):hover{background:#3A2114}
+html.retro .ar-bd{background:#24120A}html.retro .bd-s{background:color-mix(in srgb,var(--tca) 72%,#24120A)}html.retro .bd-s.h{background:color-mix(in srgb,var(--tch) 72%,#24120A)}
+html.retro :is(.bd-p,.ax .ar-bw.hk .bd-p){background:#140904}html.retro .bd-w,html.retro .ar-bd .ar-ls thead th{border-color:#7A4A22}html.retro .ar-bd .ar-ls thead th,html.retro .bd-p .ar-sub{color:#EBD3B2}html.retro .bd-c>b{color:#FFD36B;font-family:var(--f-re);font-weight:400}html.retro .bd-t em{color:#F6EBDD}html.retro .bd-n>b{font-family:var(--f-re);font-weight:400;letter-spacing:0}html.retro .bd-n.lo>b{color:#DCC3A8}
+html.retro .ar-bw.fb{background:radial-gradient(circle,#4A2A18 1.9px,transparent 2.3px) 0 0/10px 9px #2B170E}html.retro .ax .ar-bw.fb .ar-3d{background:linear-gradient(transparent 22px,#2B170E 22px)}
+html.retro .ar-turf .t0{fill:#2F7D43}html.retro .ar-turf .t1{fill:#2A7039}html.retro .ar-turf .ln{stroke:#CFE6CF}html.retro .ar-turf .ln.mid{stroke:#FFFFFF}html.retro .ar-turf .sd{stroke:#FFFFFF}
+html.retro .ax-none{background:rgba(43,23,14,.95)}html.retro .ax .ar-pre{background:rgba(43,23,14,.93)}html.retro .ax .ax-fr .ax-none button{color:#FFD36B}
+html.retro .ax-mf b{color:#FFFFFF}
+html.retro .ax .ar-bw.fb .ar-bd{box-shadow:0 0 0 4px #7A4A22}html.retro .ar-zone .zbg{fill:#24120A}html.retro .ax :is(.ar-leg i,.ar-leg .c){box-shadow:0 0 0 1px rgba(58,27,12,.45)}
+/* plays */
+html.retro .ar-p>b{background:#F3DDB8;color:#3A1B0C}html.retro .ar-p>b.up{color:#FFFFFF;background:#1E7A4C}html.retro .ar-p>b.dn{color:#FFFFFF;background:#B01F2E}html.retro .ar-p>b.td{color:#FFFFFF;background:#0F6660}html.retro .ar-p>b.to{color:#FFFFFF;background:#6B3FA0}html.retro .ar-p>b.yc{color:#3A1B0C}
+html.retro .ar-p.new{background:rgba(168,55,8,.08)}html.retro .ar-h em.hot{color:#A83708}html.retro .ar-dcr.td .ar-dcres b{color:#0F6660}html.retro .ar-dcr.to .ar-dcres b{color:#6B3FA0}
+html.retro .ar-rzb{background:#B01F2E;color:#FFFFFF}html.retro .ar-rzbar b{color:#B01F2E}
+html.retro .ax-in .ar-leg i.c.f{background:var(--ink)}
+/* golf */
+html.retro :is(.under,.pg2 .under,.pg2-sc.bir){color:#B01F2E}html.retro .pg2-sc.eag{color:#8A4B00;border-color:#C98A00;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #C98A00}html.retro .pg2-sc.bog{color:#1F5688;border-color:#2F7FC1}html.retro .pg2-sc.dbl{color:#1D3FAE;border-color:#1D4ED8}
+html.retro .pg2-rl{color:#A83708}html.retro .pg2-cut span{color:#8A4B00;border-color:#C98A00}html.retro :is(.pg2-strip,.pg2-leg) i.eag{background:#D99A00}
+/* the weekly issue reader */
+html.retro #znr{background:#2B170E}html.retro .zn-nv i{background:#7A4A22}html.retro .zn-nv i.on{background:#FFD36B}html.retro .zn-nv button{border-color:#C98A4B}html.retro .zn-nv button:last-child{background:#FFD36B;border-color:#FFD36B;color:#2B170E}
+/* the scores ticker: the same scoreboard in brown */
+html.retro .tick.led{background:#24120A;border-color:#5C2A10}html.retro .tick.led .tk-sep{background:#5C3520}html.retro .tk-i.lt:hover{background:#3A2114}html.retro .lt-lg{color:#D9BC98}html.retro .lt-st span:not(.lt-lg){color:#EBD3B2}html.retro .tk-i.lt .lt-st b.lv,html.retro .lt-dot.bad~x{color:#FF8A78}html.retro .tk-i.lt .lt-st b{color:#FFD36B}html.retro .tk-i.lt .lt-st b.lv{color:#FF8A78}
 
 /* What's New */
 .nx-nb{font:700 11px/1 var(--f-body);background:var(--accent);color:var(--nx-on);border-radius:999px;padding:4px 8px;margin-left:auto;white-space:nowrap}

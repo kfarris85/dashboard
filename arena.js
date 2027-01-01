@@ -47,8 +47,11 @@ function arBright(c){   // same hue, lifted until it reads 5 to 1 on the page's 
   const out=()=>{ const C=(1-Math.abs(2*l-1))*s, X=C*(1-Math.abs(h%2-1)), m=l-C/2, i=Math.floor(h)%6; return [[C,X,0],[X,C,0],[0,C,X],[0,X,C],[X,0,C],[C,0,X]][i].map(n=>(n+m)*255); };
   while(l<.95&&(arRL(out())+.05)/(.0051+.05)<5) l+=.02; return arHex(out());
 }
-function arHues(g){ const p=arPair(g), a=arBright(p.a); let h=arBright(p.h); if(arFar(a,h)<105) h=arFar(a,'#E8EDF5')<140?'#F5B544':'#E8EDF5'; return {a,h}; }
-function arMarks(g,k){ const p=arPair(g), H=arHues(g);
+function arDeep(c){ let v=arRGB(c); for(let i=0;i<60&&.82/(arRL(v)+.05)<4.9;i++) v=v.map(n=>n*.95); return arHex(v); }   // Retro look: the same hue, darkened until it reads 5 to 1 on the peach page
+function arHues(g){ if(!document.documentElement.classList.contains('retro')) return arHuesNavy(g);
+  const p=arPair(g), ok=c=>/^[0-9a-f]{6}$/i.test(c||''), a=arDeep(p.a); let h=arDeep(p.h); if(arFar(a,h)<105&&ok(g.home.alt)) h=arDeep('#'+g.home.alt); if(arFar(a,h)<105) h=arFar(a,'#A83708')<150?'#0F6660':'#A83708'; return {a,h}; }
+function arHuesNavy(g){ const p=arPair(g), a=arBright(p.a); let h=arBright(p.h); if(arFar(a,h)<105) h=arFar(a,'#E8EDF5')<140?'#F5B544':'#E8EDF5'; return {a,h}; }
+function arMarks(g,k){ const p=arPair(g), H=arHuesNavy(g);
   if(k==='sc'||k==='bs') return Object.fromEntries(['a','h'].map(s=>[s,arFar(H[s],'#2E7D32')<170?'#F8FAFC':H[s]]));
   const dk=c=>{ let v=arRGB(c); while(arRL(v)>.42) v=v.map(n=>n*.92); return arHex(v); }; return {a:dk(p.a),h:dk(p.h)}; }
 const arVars=(g,k)=>{ const p=arPair(g), H=arHues(g), m=arMarks(g,k); return `--tca:${p.a};--tch:${p.h};--hia:${H.a};--hih:${H.h};--ca:${m.a};--ch:${m.h}`; };

@@ -5,6 +5,14 @@
 - `scripts/nba_open.py` writes the ratings to `data/nba/open.json` during the daily NBA run. `early_lines.py` logs each new NBA line to `data/early/nba_rule.csv` and grades it. `watch.py` shows two rows on Best bets > Being tested.
 - No star, pick, email or alert comes from it.
 
+# Retro look: the Arena and every other page (Dec 31, 2026)
+
+- The owner asked for the Arena and whatever was left. The Retro look now covers every page, the Arena and the scores ticker included. The regular look is unchanged.
+- **Arena:** peach page; the scoreboard and field sit in a chocolate frame with a white sticker edge, and football gets green turf. Team colors on the page are darkened to read on peach (`arDeep` in `arHues`); the ones on the field and court are the same as before (`arHuesNavy`).
+- **Ticker:** same scoreboard, brown instead of black.
+- **Also fixed on the light page:** golf scores and the cut line, the Model vs Vegas race and golf lead charts (darker line colors), and the frame around the weekly issue.
+- CSS is in the `html.retro` block in app.css. BUILD 2026-12-31-rt3.
+
 # Game cards show the spread pick, like the Arena (Dec 31, 2026)
 
 - The owner: the Ravens-Bengals card said CIN -10.5 and the Arena BAL +10.5. Both read the same saved pick; the card was showing the Vegas line, which looked like a pick.
@@ -38,7 +46,7 @@
 # Retro look switch and What's New (Dec 31, 2026)
 
 - The owner picked "orange soda" from the sticker-album mockups and asked for an on/off switch like the ticker's. **Menu > Tools > Retro look**, off by default. One setting for the dashboard, War Room and Streak Board on each device (`mgc_retro`; `Retro` in each site's code, keep the three alike).
-- It's colors, lettering and sticker edges only: `html.retro` at the end of app.css swaps the color variables. Same layouts and numbers. The header and menus get their own set of variables (white on orange). The Arena and the LED ticker stay dark (`Retro.apply` runs in `render`). ESPN's regular logos are used in place of the dark-background ones (`lgDir`).
+- It's colors, lettering and sticker edges only: `html.retro` at the end of app.css swaps the color variables. Same layouts and numbers. The header and menus get their own set of variables (white on orange). The Arena and the LED ticker stayed dark at first; they have the look too since rt3 (`Retro.apply` runs in `render`). ESPN's regular logos are used in place of the dark-background ones (`lgDir`).
 - New styles should use the color variables. A hard-coded color needs an `html.retro` line too.
 - **What's New** (menu, route `#/new`): what each new feature does, from `data/whatsnew.json`, with a badge on Menu until it's opened (`mgc_newseen`). Add an entry there, with the next id, for every feature the owner can see.
 - BUILD 2026-12-31-rt1.
