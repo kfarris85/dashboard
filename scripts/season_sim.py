@@ -254,6 +254,17 @@ def sim_cbb():
     return dict(season=f"{y-1}-{str(y)[2:]}", conferences=confs,
                 note="Conference regular-season title odds (any share of first place; outright shown separately). Ratings = your model's net rating; home court 3.4 points in December, 2.9 from January; game SD 10.7.")
 
+def finals(path, ids, d0, d1, q):
+    """Jan 1 2027: finished games between teams in a bracket, {frozenset of two ids: {"win": id, id: score}}. ESPN takes one date per request."""
+    out, ids, d = {}, set(map(str, ids)), d0
+    while d <= min(d1, NOW.date()):
+        for e in json.loads(fetch(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?limit=400&{q}&dates={d:%Y%m%d}", f"{path.split('/')[-1]}_{d:%Y%m%d}.json")).get("events") or []:
+            c = e["competitions"][0]; k = [(str(x["team"]["id"]), x) for x in c["competitors"]]
+            w = next((i for i, x in k if x.get("winner")), None)
+            if c["status"]["type"].get("completed") and w and {i for i, _ in k} <= ids: out[frozenset(i for i, _ in k)] = dict({i: int(x.get("score") or 0) for i, x in k}, win=w)
+        d += dt.timedelta(1)
+    return out
+
 def bracket_cbb(sim):
     R = jload(os.path.join(D, "cbb_ranks.json"))["teams"]
     field = jload(os.path.join(D, "cbb_bracket_field.json"))
@@ -281,26 +292,31 @@ def bracket_cbb(sim):
         by = {t["seed"]: t for t in teams if t["region"] == reg}
         slots += [by[s] for s in order]
     ids = [t["id"] for t in slots]; rat = np.array([R.get(t, {"rating": CBB_NEW})["rating"] for t in ids], float)
+    R0 = {} if projected else finals("basketball/mens-college-basketball", ids, dt.date(NOW.year, 3, 15), dt.date(NOW.year, 4, 12), "groups=100")   # real results so far
+    at_ = {t: i for i, t in enumerate(ids)}; real = {(at_[x], at_[y]): at_[v["win"]] for k, v in R0.items() for x in k for y in k if x != y}
     alive = np.tile(np.arange(64), (N_SIM, 1)); reach = np.zeros((6, 64))
     for rnd in range(6):
         a, b = alive[:, 0::2], alive[:, 1::2]
         p = 0.5 * (1 + np.vectorize(math.erf)((rat[a] - rat[b]) / CBB_SD / math.sqrt(2)))
+        for (x, y), w in real.items(): p = np.where((a == x) & (b == y), float(w == x), p)
         win = np.where(RNG.random(p.shape) < p, a, b)
         for r in range(win.shape[1]): reach[rnd] += np.bincount(win[:, r], minlength=64)
         alive = win
     reach /= N_SIM
     # model bracket: higher-rated team advances each game
-    pick = list(range(64)); rounds = []
+    pick = list(range(64)); rounds, through = [], []
     for rnd in range(6):
         nxt = [pick[i] if rat[pick[i]] >= rat[pick[i + 1]] else pick[i + 1] for i in range(0, len(pick), 2)]
-        rounds.append([ids[i] for i in nxt]); pick = nxt
+        rounds.append([ids[i] for i in nxt])
+        pick = [real.get((pick[i], pick[i + 1]), nxt[i // 2]) for i in range(0, len(pick), 2)]      # a finished game sends the real winner on
+        through.append([ids[i] for i in pick])
     name = {}
     for c in sim["conferences"]:
         for t in c["teams"]: name[t["id"]] = t["team"]
     rows = [dict(id=ids[i], team=name.get(ids[i], R.get(ids[i], {}).get("team", ids[i])), seed=slots[i]["seed"], region=slots[i]["region"],
                  rating=round(float(rat[i]), 1), r32=round(100 * reach[0, i], 1), s16=round(100 * reach[1, i], 1), e8=round(100 * reach[2, i], 1),
                  f4=round(100 * reach[3, i], 1), final=round(100 * reach[4, i], 1), champ=round(100 * reach[5, i], 1)) for i in range(64)]
-    return dict(projected=projected, regions=regions, slots=ids, teams=rows, modelPicks=rounds,
+    return dict(projected=projected, regions=regions, slots=ids, teams=rows, modelPicks=rounds, through=through, results=[dict(v) for v in R0.values()],
                 note=("Projected field: best team per conference by title odds + best at-larges by rating, S-curve seeded (no First Four). "
                       "Replaced by the real bracket once data/cbb_bracket_field.json is added." if projected else "Official field.") +
                      " Neutral courts, game SD 10.7. Statistical estimate, not betting advice.")
@@ -321,7 +337,12 @@ def cfp_bracket():
     else:
         seeds = {int(x["seed"]): str(x["id"]) for x in field["teams"]}
     rat = {s_: R.get(t, {"rating": 0.0})["rating"] for s_, t in seeds.items()}
+    done = {}      # Jan 1 2027: finished games count as played (until then the odds kept giving knocked-out teams a chance)
+    if not projected:
+        y = NOW.year if NOW.month >= 7 else NOW.year - 1; num = {t: s_ for s_, t in seeds.items()}
+        for k, v in finals("football/college-football", seeds.values(), dt.date(y, 12, 15), dt.date(y + 1, 1, 31), "groups=80").items(): done[frozenset(num[t] for t in k)] = num[v["win"]]
     def p_win(a, b, home_a=False):
+        if frozenset((a, b)) in done: return float(done[frozenset((a, b))] == a)
         mu = rat[a] - rat[b] + (CFB_HFA if home_a else 0.0)
         return 0.5 * (1 + math.erf(mu / CFB_SD / math.sqrt(2)))
     reach = {s_: [0, 0, 0, 0] for s_ in seeds}   # QF, SF, final, title
@@ -349,10 +370,10 @@ def cfp_bracket():
                          bye=s_ <= 4, qf=round(100 * reach[s_][0] / N_SIM, 1), sf=round(100 * reach[s_][1] / N_SIM, 1),
                          final=round(100 * reach[s_][2] / N_SIM, 1), champ=round(100 * reach[s_][3] / N_SIM, 1)))
     ids = lambda xs: [seeds[x] for x in xs]
-    return dict(projected=projected, teams=rows, model=dict(firstRound=ids([fr[5], fr[6], fr[7], fr[8]]), quarterWin=ids(sf), final=ids(fin), champ=seeds[champ]),
+    return dict(projected=projected, played=len(done), teams=rows, model=dict(firstRound=ids([fr[5], fr[6], fr[7], fr[8]]), quarterWin=ids(sf), final=ids(fin), champ=seeds[champ]),
                 note=("Projected field: your model's top 12 by rating (the committee also guarantees the top 5 conference champions). "
                       "Replaced by the real bracket once data/cfp_bracket_field.json is added." if projected else "Official CFP field.") +
-                     " First round at the higher seed (home edge 3.5), later rounds neutral, game SD 15.25. Statistical estimate, not betting advice.")
+                     " First round at the higher seed (home edge 3.5), later rounds neutral, game SD 15.25." + (f" Includes {len(done)} finished playoff games." if done else "") + " Statistical estimate, not betting advice.")
 
 # ----------------------------------------------------------------- ratings history
 RANK_FILES = {"nfl": ("nfl_ranks.json", "rating", "power"), "nba": ("nba_ranks.json", "power", "rank"),

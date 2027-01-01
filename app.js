@@ -572,9 +572,11 @@ function render(){
   patchGames([['cbscope',cbScopeHTML(evs)],['moved',movedHTML()],['pnote',pendingNote(evs)],['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])));
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
-const PICK_ETA={nba:{t:16.5,txt:'after the 3:07 PM model run — usually on the board by about 4:15–4:45 PM'},
-  cbb:{t:11,txt:'around 9:30–10:30 AM'},nhl:{t:15,txt:'around 2–3 PM'},mlb:{t:11.5,txt:'late morning'},cbase:{t:10,txt:'around 9 AM'},
-  nfl:{t:null,txt:'Wednesday morning, with a Saturday update'},cfb:{t:null,txt:'Thursday morning'}};
+// Jan 1 2027: the times come from the jobs' own UTC clock (cbb.yml, nba.yml, nhl.yml, mlb.yml, cbase.yml) plus the next publish run, so they stay right when the clocks change.
+const ctOff=()=>{ const d=new Date(), at=z=>new Date(d.toLocaleString('en-US',{timeZone:z})); return Math.round((at('UTC')-at('America/Chicago'))/36e5); };   // 6 in winter, 5 in summer
+const ctAt=u=>{ const m=Math.round((u-ctOff())*60), h=Math.floor(m/60); return `${h%12||12}:${pad(m%60)} ${h<12?'AM':'PM'}`; };
+const PICK_ETA={nba:{u:21+2/3,txt:()=>`around ${ctAt(21+2/3)} CT (games before 4 PM: around ${ctAt(16+2/3)})`},cbb:{u:14+2/3},nhl:{u:15+2/3},mlb:{u:15+1/6},cbase:{u:14+2/3},
+  nfl:{txt:()=>'Wednesday morning, with a Saturday update'},cfb:{txt:()=>'Thursday morning'}};
 function pendingNote(evs){
   if(NOODDS) return '';
   const e=PICK_ETA[S.league]; if(!e) return '';
@@ -582,8 +584,8 @@ function pendingNote(evs){
   if(S.dataFail&&S.dataFail.has('data/picks.json')) return `<div class="pnote late"><b>Couldn’t load model picks</b><span>The picks file didn’t download (connection or site problem), so this isn’t the model running late. Retrying every 30 seconds; scores, lines and weather below are still live.</span></div>`;
   if(LEAGUES[S.league]&&LEAGUES[S.league].nav==='day'&&S.date&&S.date!==ymd(new Date())) return '';
   const ct=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})); const h=ct.getHours()+ct.getMinutes()/60;
-  const late=e.t!=null&&h>e.t+1.25;
-  return `<div class="pnote${late?' late':''}"><b>${late?'Model picks are running late':'Model picks aren’t in yet'}</b><span>${late?'They normally post '+esc(e.txt)+'. Check <i>System status</i> in the menu, or ask Claude to run the model.':'They post '+esc(e.txt)+'. Scores, lines and weather below are live now.'}</span></div>`;
+  const late=e.u!=null&&h>e.u-ctOff()+1.25, txt=e.txt?e.txt():`around ${ctAt(e.u)} CT`;
+  return `<div class="pnote${late?' late':''}"><b>${late?'Model picks are running late':'Model picks aren’t in yet'}</b><span>${late?'They normally post '+esc(txt)+'. Check <i>System status</i> in the menu, or ask Claude to run the model.':'They post '+esc(txt)+'. Scores, lines and weather below are live now.'}</span></div>`;
 }
 function trow(t,g,p){
   const won=g.state==='post'&&t.winner===false&&(g.home.winner===true||g.away.winner===true); // a draw greys out neither side
@@ -5061,10 +5063,10 @@ function hbData(lg){
     const f=R[3].games[0]; return {mode:f.w!=null?'final':'live',sub:S.cfp.projected?'Projected field':'Official field',lines:1,rounds:R,teams,champ:f.t[f.w??f.pick],note:S.cfp.projected?'Field is your model’s top 12 for now.':''}; }
   if(lg==='cbb'){ const B=S.bk; if(!B||!B.teams) return null; const teams={}; B.teams.forEach(t=>{ teams[t.id]={name:t.team,abbr:t.team,seed:t.seed,rt:t.rating,logo:ncaa(t.id)}; });
     const tabs=[...B.regions,'Final Four'], reg=tabs.includes(S.hb.reg)?S.hb.reg:tabs[0], ri=B.regions.indexOf(reg);
-    const line=k=>k<0?B.slots:B.modelPicks[k], game=(a,b,win,pj)=>({t:[a,b],proj:[pj,pj],p:Math.round(50*(1+erfJS((teams[a].rt-teams[b].rt)/10.7/Math.SQRT2))),pick:win===a?0:1,w:null});
-    const rd=(k,name)=>{ const src=line(k-1), w=line(k), n=64>>k, per=ri<0?n:n/4, o=ri<0?0:ri*per, out=[]; for(let i=o;i<o+per;i+=2) out.push(game(src[i],src[i+1],w[i/2],k>0)); return {name,games:out}; };
+    const line=k=>k<0?B.slots:B.modelPicks[k], thr=B.through||B.modelPicks, won=(a,b)=>(B.results||[]).find(r=>a in r&&b in r), game=(a,b,win,pj)=>{ const r=won(a,b); return {t:[a,b],proj:[pj,pj],p:Math.round(50*(1+erfJS((teams[a].rt-teams[b].rt)/10.7/Math.SQRT2))),pick:win===a?0:1,w:r?(r.win===a?0:1):null,s:r?[r[a],r[b]]:null,st:r?'Final':''}; };
+    const rd=(k,name)=>{ const src=k?thr[k-1]:B.slots, w=line(k), n=64>>k, per=ri<0?n:n/4, o=ri<0?0:ri*per, out=[]; for(let i=o;i<o+per;i+=2) out.push(game(src[i],src[i+1],w[i/2],k>0)); return {name,games:out}; };
     const rounds=ri<0?[rd(4,'Final Four'),rd(5,'Title game')]:[rd(0,'First round'),rd(1,'Second round'),rd(2,'Sweet 16'),rd(3,'Elite 8')];
-    return {mode:'projected',sub:B.projected?'Your model’s projected field':'Official field',lines:1,tabs,reg,rounds,teams,champ:ri<0?B.modelPicks[5][0]:B.modelPicks[3][ri],champLab:ri<0?'':`${reg} winner`,note:B.projected?'Not the official field, which comes out in March.':''}; }
+    return {mode:'projected',sub:B.projected?'Your model’s projected field':'Official field',lines:1,tabs,reg,rounds,teams,champ:ri<0?thr[5][0]:thr[3][ri],champLab:ri<0?'':`${reg} winner`,note:B.projected?'Not the official field, which comes out in March.':''}; }
   const d=S.hb.d&&S.hb.d[lg]; if(!d) return null;
   return {...d,lines:lg!=='nfl',sub:d.mode==='projected'?'If the season ended today':d.mode==='live'?`${esc(d.season)} playoffs`:`${esc(d.season)} results`};
 }

@@ -1,3 +1,16 @@
+# Second data audit: soccer, UFC, golf, baseball, the test logs, the sims and every page (Jan 1, 2027)
+
+The owner asked for another pass. This one covered what the first didn't: soccer, UFC and golf grading, the side-by-side logs, the sims and brackets, defense ranks, fantasy averages, streaks, and the text of 133 page views in a phone-size browser.
+
+- **Moneylines:** ESPN's scoreboard dropped `homeTeamOdds.moneyLine`; the price is in `moneyline.home.close.odds`. `soccer_model.py` only read the old spot, so all 50 soccer picks had no Vegas % and no Agree/Disagree. Same fix in `nfl_live.py` (the NFL line log had no pick-time moneyline since Dec 23). The Thursday college task's instructions had the old spot too. Any new reader needs both.
+- **CFP odds** replayed finished games, so Tennessee, Indiana, Texas Tech, Boise State and Miami still had title chances. `season_sim.py` now reads the real results (`finals()`), and the March bracket does the same once the field is official (`results` and `through` in cbb_bracket.json).
+- **Second opinion (BPI/FPI):** NFL games were never graded (nicknames vs abbreviations, the same bug the bets had). 46 graded.
+- **Early lines:** a game with no closing price caught stayed open for good (SJ-WPG, Dec 28). It now grades with no line move. FDU-Villanova's final corrected to 59-78.
+- **"Picks aren't in yet"** gave old times (NHL "2-3 PM" when they post about 9:40 AM). The times now come from the jobs' UTC clock, so they follow daylight saving.
+- **Saving:** War Room's and Streak Board's save-and-retry loops quit after one failed push (`git rebase --abort` under `bash -e`). One Kalshi update was lost Dec 31.
+- **War Room** win chances could add to 101%.
+- **New nightly checks:** every sport's picks have a Vegas %, and the CFP odds know who is out.
+
 # Data audit: every file, sync and grade checked (Jan 1, 2027)
 
 The owner asked for a deep check of the CSVs, the three repos and every sync, with fixes. About 3,000 graded games were compared with ESPN's finals, every college hoops and NBA closing line with its source, every prop with its box score, and the Season Tracker with the Drive sheets.

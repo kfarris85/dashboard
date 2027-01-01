@@ -171,6 +171,14 @@ try:
         check(bool(nxt) or not G, f"{lg.upper()} picks cover upcoming games ({len(nxt)} upcoming, sheet: {sh[:40]})")
 except Exception as e:
     check(False, f"pick sanity checks failed to run: {e}")
+try:   # Jan 1 2027 audit: ESPN moved its moneylines, and soccer picks ran for two weeks with no Vegas % on any of them
+    for lg, G in ((lg, [g for g in (b or {}).get("games") or [] if g.get("pick") and today <= str(g.get("date"))[:10] <= str(NOW.date() + dt.timedelta(days=2))[:10]]) for lg, b in P.items()):
+        if len(G) >= 4 and lg != "ufc":
+            n = sum(g.get("vegas") is not None for g in G); check(n >= .4 * len(G), f"{lg.upper()} picks have a Vegas % ({n} of {len(G)})")
+    C = jget(GCD + "cfp_bracket.json"); dead = [t["team"] for t in C.get("teams") or [] if not t["bye"] and t["qf"] == 0]
+    if NOW.month == 1 and NOW.day >= 2: check(len(dead) == 4 and C.get("played", 0) >= 4, f"CFP odds know who is out ({', '.join(dead) or 'nobody'})")
+except Exception as e:
+    check(False, f"Vegas % and CFP odds could not be checked: {e}")
 try:   # CFP: after Selection Day the bracket must be the official field, not the model's projection
     C = jget(GCD + "cfp_bracket.json")
     sel = (NOW.month == 12 and NOW.day >= 8) or NOW.month == 1

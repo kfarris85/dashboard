@@ -208,6 +208,12 @@ class Live:
         self.w.log(f'ESPN scoreboard: odds for {len(out)} games')
         return out
 
+    def ml(self, o, side):     # Jan 1 2027: ESPN's scoreboard dropped homeTeamOdds.moneyLine (by Dec 23); the price is now in moneyline.home.close.odds
+        v = ((o or {}).get(side + 'TeamOdds') or {}).get('moneyLine')
+        if v is None:
+            v = ((((o or {}).get('moneyline') or {}).get(side) or {}).get('close') or {}).get('odds')
+        return 100.0 if str(v).upper() in ('EVEN', 'EV') else self.w.num(str(v).replace('+', '')) if v is not None else None
+
     def home_line(self, o, home):
         d = str((o or {}).get('details') or '').strip()
         if not d:
@@ -242,7 +248,7 @@ class Live:
             hl = self.home_line(o, H) if o else None
             if hl is not None:
                 src = f"ESPN scoreboard ({((o.get('provider') or {}).get('name') or 'ESPN')})"
-                aml, hml = ((o.get('awayTeamOdds') or {}).get('moneyLine'), (o.get('homeTeamOdds') or {}).get('moneyLine'))
+                aml, hml = self.ml(o, 'away'), self.ml(o, 'home')
             else:
                 if n(g.spread_line) is None:
                     continue
