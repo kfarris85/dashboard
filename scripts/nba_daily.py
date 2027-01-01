@@ -709,6 +709,10 @@ def main():
     am_path = os.path.join(OUT, 'clv_am', f'picks_{TODAY}.csv')
     morning = [r for r in rows if r['status'] == 'STATUS_SCHEDULED' and types.get(r['game_id']) != 1] \
         if RUN == 'am' and not SHADOW and not os.path.exists(am_path) else []
+    if SHADOW:
+        run(sys.executable, '-I', os.path.join(sd, 'build_data.py'), os.path.join(HOOPR, 'nba'), data, 2016, SEASON)
+        run(sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nba_open.py'), sd, data, os.path.join(REPO, 'data', 'watch'), os.path.join(data, 'open.json'), str(TODAY))
+        log('OPENJSON ' + open(os.path.join(data, 'open.json')).read().replace('\n', ' '))
     if not slate and not morning:
         return log('no games for this run - nothing more to do')
     priced = morning or slate
