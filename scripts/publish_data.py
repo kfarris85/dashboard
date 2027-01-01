@@ -248,10 +248,11 @@ def history():
         up = datetime.fromisoformat(old['updated']) if old else None
     except Exception:
         pass
-    sync_time = NOW.replace(hour=16, minute=41, second=0, microsecond=0)
-    due = (NOW >= NOW.replace(hour=16, minute=50) and (up is None or up < sync_time)) or up is None or (NOW - up) > timedelta(hours=26)
+    # twice a day: 11 AM, once the NBA and college hoops jobs have graded last night (Jan 1 2027), and after the ~4:51 PM football sync
+    slots = [s for s in (NOW.replace(hour=11, minute=0, second=0, microsecond=0), NOW.replace(hour=16, minute=55, second=0, microsecond=0)) if NOW >= s]
+    due = up is None or (slots and up < slots[-1]) or (NOW - up) > timedelta(hours=26)
     if not (due or FORCE or SHADOW):
-        return log('history: not due (Season Tracker syncs ~4:41 PM CT), skip')
+        return log('history: not due (11 AM and ~5 PM CT), skip')
     vals, start = [], 1
     while True:
         r = S.get(f'https://sheets.googleapis.com/v4/spreadsheets/{SEASON_TRACKER}/values/Log!A{start}:V{start + 1999}')
