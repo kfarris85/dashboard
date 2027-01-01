@@ -1,9 +1,9 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31 17:47",
- "by": "clock",
+ "updated": "2026-12-31 18:04",
+ "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:00PM ET"
  ],
  "games": {
   "401910232": {
@@ -38,18 +38,18 @@
   },
   "401910234": {
    "winner": "NY",
-   "win": 51.0,
+   "win": 55.0,
    "proj": [
-    106,
+    108,
     106
    ],
-   "spread_pick": "NY +1.5",
-   "why": "NY lineup +2.1 pts; PHX team form +0.4; NY rated higher by past lines +0.4; home court +2.0; OG Anunoby (NY) out; Miles McBride (NY) out; Landry Shamet (NY) out; Jalen Brunson (NY) 50% to play; Dillon Brooks (PHX) out; Mark Williams (PHX) out; Vegas favors PHX \u2014 lower confidence",
+   "spread_pick": "NY -1.5",
+   "why": "NY lineup +2.4 pts; PHX team form +0.4; NY rated higher by past lines +1.4; home court +2.0; OG Anunoby (NY) out; Miles McBride (NY) out; Landry Shamet (NY) out; Dillon Brooks (PHX) out; Mark Williams (PHX) out",
    "was": {
     "winner": "NY",
     "win": 51.0
    },
-   "moved": 0.0
+   "moved": 4.0
   }
  }
 }
