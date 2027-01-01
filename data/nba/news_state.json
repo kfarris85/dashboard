@@ -23,6 +23,7 @@
   "OKC|Jalen Williams": "Out",
   "OKC|Thomas Sorber": "Out",
   "OKC|Cason Wallace": "Out",
+  "PHX|Dejounte Murray": "Day-To-Day",
   "PHX|Koa Peat": "Out",
   "PHX|Dillon Brooks": "Out",
   "PHX|Mark Williams": "Out"
@@ -157,7 +158,8 @@
   "PHI|Kentavious Caldwell-Pope": "20",
   "BOS|Mitchell Robinson": "2",
   "BOS|Jayson Tatum": "2",
-  "UTAH|Ace Bailey": "26"
+  "UTAH|Ace Bailey": "26",
+  "PHX|Dejounte Murray": "21"
  },
  "last_trigger": 1798763654,
  "triggers": [
@@ -179,5 +181,8 @@
     "NO Michael Porter Jr. (31 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "PHX Dejounte Murray (24 mpg): not listed -> Day-To-Day"
  ]
 }
