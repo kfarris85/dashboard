@@ -340,6 +340,8 @@ def nfl_game(r, created):
         g['proj'] = [pa, ph]
     put(g, 'why', txt(r.get('Why')))
     put(g, 'fTotal', num(r.get('Formula Total'))); put(g, 'total', num(r.get('Market Total'))); put(g, 'lean', txt(r.get('Total Lean')))
+    if r.get('Total Model') == 'upgraded':
+        g['wxIn'] = True        # Jan 1 2027: the upgraded NFL total already counts the wind, so the page doesn't adjust it again
     return g
 
 

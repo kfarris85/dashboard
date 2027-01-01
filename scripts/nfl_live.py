@@ -22,7 +22,7 @@ NAME = {v: k for k, v in NICK.items()}
 POST = {19: 1, 20: 2, 21: 3, 22: 5}      # nflverse playoff week -> ESPN's (4 is the Pro Bowl)
 CLV_FOLDER = '1nNgr2Cusif40YnDW7oR8pHVtMjeJGwC0'
 PICK_COLS = ['Kickoff', 'Away', 'Home', 'Proj Away', 'Proj Home', 'Probable Winner', 'Win %', 'Confidence', 'Moneyline', 'Vegas Win % (pick)',
-             'Spread', 'Spread Pick', 'Cover %', 'Model vs Vegas', 'Why', 'Formula Total', 'Market Total', 'Total Lean', 'Date', 'Game ID']
+             'Spread', 'Spread Pick', 'Cover %', 'Model vs Vegas', 'Why', 'Formula Total', 'Market Total', 'Total Lean', 'Total Model', 'Date', 'Game ID']
 RES_COLS = ['Kickoff', 'Away', 'Home', 'Final', 'Wed Pick', 'Wed Win %', 'Wed Best Pick', 'Wed Win', 'Wed Spread Pick', 'Wed ATS',
             'Sat Pick', 'Sat Win %', 'Sat Best Pick', 'Sat Win', 'Sat Spread Pick', 'Sat ATS', 'Game ID']
 CLV_COLS = ['league', 'season', 'game_key', 'game_date', 'kickoff_ct', 'away', 'home', 'run', 'captured_at_ct', 'line_source', 'model_pick',

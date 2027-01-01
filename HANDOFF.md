@@ -148,3 +148,5 @@ The computer is often offline. When it is, build the file anyway and tell the ow
 - Team colors come from `arTC()`, which forces readable luminance and separates colors that clash. Basketball and hockey use team colors (`--tca`/`--tch`). Football and soccer keep the theme colors.
 - In the cloud browser, batched PageDown presses sometimes fail with a "different site" error. Send single key presses.
 - The Streak Board shares saved props with the dashboard through localStorage: `sb.my` there, `mgc_watch` here.
+
+**Game totals (Jan 1 2027):** NBA, college basketball and college football come from `scripts/ou_model.py` (college basketball averaged with `totals_model.py`), NFL from `scripts/nfl_totals.py`. The data is `data/<sport>/totals.csv`; the running check is `totals_log.csv` and the Watch List panel. No Over/Under side is published for these four: no formula's sides have won. Cards show a side only when `lean` is set.

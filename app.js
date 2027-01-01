@@ -181,13 +181,14 @@ function picksBlock(lg){return (window.MODEL_PICKS||{})[lg||S.league]||null}
 // windy-game miss 10.20 -> 9.70 pts, all games 10.56 -> 10.44). Temperature showed no real effect; rain isn't in
 // the data, so it's shown but not used. CFB uses the same NFL estimate (not separately tested). Applied to
 // pre-game and live NFL/CFB games from the kickoff-hour forecast; finals keep the saved (pre-weather) lean.
+// Jan 1 2027: NFL totals marked wxIn (the upgraded formula) already count the wind, so they're left alone.
 const WX_PER_MPH=-0.32, WX_KNOT=5;
 function wxApply(g,p,lg){
   lg=lg||S.league;
   if(!p||(lg!=='nfl'&&lg!=='cfb')) return p;
   if(!('_ft0' in p)){ p._ft0=p.fTotal; p._lean0=p.lean; }
   const w=S.wx[g.id], raw=p._ft0;
-  const adj=(w&&!g.indoor&&g.state!=='post'&&raw!=null&&raw!=='')?WX_PER_MPH*Math.max(0,Math.min(w.wind,30)-WX_KNOT):0;
+  const adj=(w&&!p.wxIn&&!g.indoor&&g.state!=='post'&&raw!=null&&raw!=='')?WX_PER_MPH*Math.max(0,Math.min(w.wind,30)-WX_KNOT):0;
   if(Math.abs(adj)>=.5){
     p.fTotal=Math.round((+raw+adj)*10)/10;
     if(p._lean0&&p.total!=null&&p.total!=='') p.lean=p.fTotal>+p.total?'Over':p.fTotal<+p.total?'Under':p._lean0;   // only re-lean if the model publishes a lean (CFB leans are off)
@@ -636,8 +637,8 @@ function valueLimit(p){   // ★ value pick: the worst number where the model is
   const v=p&&p.value, s=v&&sideNum(v.side); if(!s||v.gap==null) return null;
   return {team:s.team,n:s.n,worst:halfUp(s.n-(+v.gap-(v.min!=null?+v.min:5)))};
 }
-function leanLimit(p,lg){ // college total lean (pace model 6+ off the total)
-  if(lg!=='cbb'||!p||p.fTotal==null||p.total==null) return null; const f=+p.fTotal, t=+p.total;
+function leanLimit(p,lg){ // college total lean (games picked before Jan 1 2027; no totals lean is published since)
+  if(lg!=='cbb'||!p||!p.lean||p.fTotal==null||p.total==null) return null; const f=+p.fTotal, t=+p.total;
   if(isNaN(f)||isNaN(t)||Math.abs(f-t)<6) return null;
   return f>t?{over:true,t,worst:halfDn(f-6)}:{over:false,t,worst:halfUp(f+6)};
 }
@@ -1164,7 +1165,7 @@ function infoATSHTML(g,p){
   if(p.spreadPick) rows.push(`<li>Spread side: <b>${esc(p.spreadPick)}</b>${res(r.ats)}</li>`);
   if(p.lean&&p.total){ const m=lineMove(g,p); const mv=g.state!=='post'&&m.total&&Math.abs(m.total.toward)>=2?` <span class="muted">· total moved ${Math.abs(m.total.toward)} ${m.total.toward>0?'toward':'against'} it (${m.total.then} \u2192 ${m.total.now})</span>`:'';
     rows.push(`<li>Total lean: <b>${esc(p.lean)} ${p.total}</b>${p.fTotal!=null?` <span class="muted">· model ${p.fTotal}, testing</span>`:''}${wxNote(p)}${r.totNow!=null&&g.state==='in'?` <span class="muted">(${r.totNow} now)</span>`:''}${res(r.tot)}${mv}</li>`); }
-  return `<div class="ats-info"><h4>Spread &amp; total \u00b7 info only</h4><ul>${rows.join('')}</ul><p class="sub">Not a pick: every model ran about 48\u201350% against the spread (52.4% breaks even). A college total lean shows only when the pace model is 6+ pts off the number \u2014 a testing rule, 151\u2013104 in this season\u2019s backtest. The line-movement note on the card is the better read.</p></div>`;
+  return `<div class="ats-info"><h4>Spread &amp; total \u00b7 info only</h4><ul>${rows.join('')}</ul><p class="sub">Not a pick: every model ran about 48\u201350% against the spread (52.4% breaks even). NBA, NFL and college totals show the model\u2019s number with no over/under side, because those sides haven\u2019t won. The line-movement note on the card is the better read.</p></div>`;
 }
 function modelDetailHTML(g,p){
   const parts=[];
@@ -5428,7 +5429,7 @@ function wcBand(lg,g){ const key=lg+'|'+g.id; if(wcBd[key]) return wcBd[key];
   return wcBd[key]=`--ba:#${best.a};--bh:#${best.h}`; }
 const wcDec=lg=>!['nfl','cfb','nba','cbb'].includes(lg);
 function wcPair(lg,a,h){ a=+a; h=+h; const f=d=>[a.toFixed(d),h.toFixed(d)]; if(wcDec(lg)) return f(1); const r=f(0); return r[0]===r[1]&&Math.abs(a-h)>=.1?f(1):r; }
-function wcOU(p){ const n=v=>v==null||v===''||isNaN(+v)?null:+v, f=n(p&&p._ft0)!=null?n(p._ft0):n(p&&p.fTotal), t=n(p&&p.total); return f==null||t==null?null:{f,t,side:f>t?'Over':f<t?'Under':''}; }
+function wcOU(p){ const n=v=>v==null||v===''||isNaN(+v)?null:+v, f=n(p&&p._ft0)!=null?n(p._ft0):n(p&&p.fTotal), t=n(p&&p.total); return f==null||t==null?null:{f,t,side:!p.lean?'':f>t?'Over':f<t?'Under':''}; }   // Jan 1 2027: a side only where the model publishes one
 const wcAb=t=>esc(t.abbr||t.short||'');
 /* the model's own side: split = it likes the other team and the pick follows Vegas */
 function pkAlone(g,p){ const sd=sideOf(p.pick,g), n=v=>v==null||v===''||isNaN(+v)?null:+v; if(!sd) return null; const nm=k=>g[k].short||g[k].name||g[k].abbr;

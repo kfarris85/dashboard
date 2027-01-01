@@ -310,6 +310,8 @@ def main():
         if '--backfill' not in sys.argv:
             nfl_totals.live(REPO, D, NOW)
         models.append(nfl_totals.summary(D))
+        import ou_model
+        models += ou_model.summary(REPO)
     except Exception:
         traceback.print_exc(); problems.append('nfl_totals')
     try:                       # after nfl_totals.live, so today's forecast and last night's results are in

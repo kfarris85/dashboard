@@ -173,11 +173,19 @@ class Live:
     def price(self, path, info, extra):
         w = self.w
         w.run(sys.executable, '-I', os.path.join(w.SCR, 'picks.py'), w.DATA, w.OUT, path)
-        tot, news, rows = self.totals(extra), self.qb_news(), []
-        for r in read(os.path.join(w.OUT, 'picks.csv')):
+        tot, news, rows, src = self.totals(extra), self.qb_news(), [], read(os.path.join(w.OUT, 'picks.csv')); new = {}
+        try:                 # Jan 1 2027: team-ratings total (ou_model.py); the old average stays as the fallback and is logged beside it
+            import ou_model
+            G = []
+            for r in src:
+                k = (int(r['away_id']), int(r['home_id'])); t = tot(*k)
+                G.append(dict(id=info[k]['event_id'], home_id=k[1], away_id=k[0], home=r['home'], away=r['away'], date=r['game_date'], old=t and t['ft'], line=info[k]['market']))
+            new = ou_model.run(w.REPO, 'cfb', G, datetime.now(w.CT).date(), save=not self.test)
+        except Exception as e: self.notes.append(f'new totals formula failed, old average used: {str(e)[:160]}')
+        for r in src:
             k = (int(r['away_id']), int(r['home_id'])); i = info[k]; t = tot(*k); mt = i['market']
-            d = None if t is None or mt is None else round(t['ft'] - mt, 1)
-            r.update(event_id=i['event_id'], bowl=i['bowl'], formula_total='' if t is None else t['ft'], market_total=g_(mt), total_lean='—' if not d else 'Over' if d > 0 else 'Under')
+            if t is not None and i['event_id'] in new: t = dict(t, ft=new[i['event_id']])
+            r.update(event_id=i['event_id'], bowl=i['bowl'], formula_total='' if t is None else t['ft'], market_total=g_(mt), total_lean='—')      # no leans (Jan 1 2027)
             r['_src'], r['_t'] = i['src'], t
             if i['bowl']: r['why'] = f"[{i['bowl']}] {r['why']}"
             if i['event_id'] in news: r['why'] += f" QB NEWS (ESPN headline, not checked): {news[i['event_id']]}. The ratings may not know."
@@ -359,13 +367,13 @@ class Live:
         els = [Paragraph(f'Pick Record by Win % Range — {self.w.SEASON} saved picks', H), Table(t, style=ST, colWidths=[110, 60, 70, 60, 80, 70]), Spacer(1, 12),
                Paragraph(f"Last week (Week {rec['last']['week']})", ss['Heading3']), Table(t2, style=ST, colWidths=[110, 70]), Spacer(1, 10),
                Paragraph(f"Saved picks from Week {rec['since']} on. A well-calibrated model wins about as often as its win % says; with 30+ picks in a range, a gap below −5 pts means it is overconfident there. Small samples swing a lot.", P),
-               PageBreak(), Paragraph('Projected Totals (season PPG/PA formula)', H)]
+               PageBreak(), Paragraph('Projected Totals (team ratings)', H)]
         t = [['Kickoff', 'Game', 'Away PPG/PA', 'Home PPG/PA', 'Away exp', 'Home exp', 'Formula Total', 'Market', 'Diff', 'Lean']]
         for r in rows:
             f, mt = r['_t'], num(r['market_total'])
             t.append([r['kickoff'], f"{r['away_abbr']} @ {r['home_abbr']}"] + (['—'] * 8 if not f else [f"{f['a'][0]:.1f} / {f['a'][1]:.1f}", f"{f['h'][0]:.1f} / {f['h'][1]:.1f}", f"{f['ae']:.1f}", f"{f['he']:.1f}",
                      f"{f['ft']:.1f}", '—' if mt is None else f'{mt:g}', '—' if mt is None else f"{f['ft'] - mt:+.1f}", r['total_lean']]))
-        els += [Table(t, style=ST, repeatRows=1), Spacer(1, 8), Paragraph('Simple average formula, informational only (FCS games count in the averages). Backtest (Oct 25, 2026): less accurate than the closing total (2026: 12.7 vs 12.1 pts average miss); O/U leans hit 50–52%, break-even 52.4%.', P)]
+        els += [Table(t, style=ST, repeatRows=1), Spacer(1, 8), Paragraph('League average plus each team’s rating, built from past scores and past closing totals. Points for/against are shown for reference. 2026 test, 677 games: average miss 12.7 pts, market 12.2. No Over/Under lean: its sides did not win.', P)]
         SimpleDocTemplate(path, pagesize=landscape(letter), leftMargin=36, rightMargin=36, topMargin=30, bottomMargin=30).build(els)
 
     # ---------- run summary (log only) ----------

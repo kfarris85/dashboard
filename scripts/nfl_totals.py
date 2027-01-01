@@ -241,7 +241,7 @@ def live(repo, W, now, loader=load):
 def summary(W):
     """A row for the "Upgraded models vs the old ones" panel."""
     b = json.load(open(os.path.join(W, 'nfl_totals_params.json')))['backtest']; x = [r for r in read(os.path.join(W, 'nfl_totals.csv')) if r['result']]; a = lambda k: round(sum(float(r[k]) for r in x) / len(x), 2) if x else None
-    return dict(id='nfl_totals', live=0, name='NFL totals (over/under)', unit='pts', past=[b['new'], b['old'], b['line']], past_n=b['games'], span=b['span'], n=len(x), now=[a('new_miss'), a('old_miss'), a('line_miss')])
+    return dict(id='nfl_totals', live=1, name='NFL totals (over/under)', unit='pts', past=[b['new'], b['old'], b['line']], past_n=b['games'], span=b['span'], n=len(x), now=[a('new_miss'), a('old_miss'), a('line_miss')])
 
 
 def backtest(save, cache, repo):

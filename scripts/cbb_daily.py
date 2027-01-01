@@ -620,11 +620,12 @@ def tracker_upsert(results_by_day, clv_by_day):
 
 
 # ================= totals =================
-def totals(sbt, picks):
+def totals(sbt, picks, day=None, save=True):
+    """Model Total. Jan 1 2027: the average of the pace model and the team-ratings total (scripts/ou_model.py), logged beside the pace model alone. No leans."""
     for p in picks:
         p['Total Lean'] = ''
+    ids, pace = {}, {}
     try:
-        ids = {}
         for e in sbt.get('events', []):
             cs = {c.get('homeAway'): (c.get('team') or {}).get('id') for c in (e.get('competitions') or [{}])[0].get('competitors', [])}
             if cs.get('home') and cs.get('away'):
@@ -636,12 +637,19 @@ def totals(sbt, picks):
             t = TM.total(F, *ids[str(p['Game ID'])]) if F and str(p['Game ID']) in ids else None
             if t is None:
                 continue
-            p['Model Total'] = f'{t:.1f}'
-            p['Total Lean'] = TM.lean(t, num(p.get('Market Total')), prm['gap'])
-            n += p['Total Lean'] != ''
-        log(f'totals: pace model on {sum(str(p["Game ID"]) in ids for p in picks)} games, {n} leans (6+ pts off the total)')
-    except Exception as e:   # no leans today rather than no picks
-        warnings.append(f'totals model failed, no total leans today: {e}')
+            p['Model Total'] = f'{t:.1f}'; pace[str(p['Game ID'])] = t; n += 1
+        log(f'totals: pace model on {n} games')
+    except Exception as e:   # the picks still go out
+        warnings.append(f'pace totals failed: {e}')
+    try:
+        import ou_model
+        new = ou_model.run(REPO, 'cbb', [dict(id=p['Game ID'], home_id=ids[str(p['Game ID'])][0], away_id=ids[str(p['Game ID'])][1], home=p['Home'], away=p['Away'], old=round(pace[str(p['Game ID'])], 1), line=p.get('Market Total'))
+                                         for p in picks if str(p['Game ID']) in pace], day or TODAY, save=save)
+        for p in picks:
+            if str(p['Game ID']) in new:
+                p['Model Total'] = f"{new[str(p['Game ID'])]:.1f}"
+    except Exception as e:
+        warnings.append(f'new totals formula failed, pace model used: {e}')
 
 
 # ================= night-before run (Dec 12 2026) =================
@@ -660,7 +668,7 @@ def early_picks(D):
         log(f'early picks for {D}: {len(rows)} of {len(res[0]) if res else 0} games have a line')
         if not rows or SHADOW:
             return
-        totals(sbt, rows)
+        totals(sbt, rows, D, save=False)
         write_csv(os.path.join(OUT, 'eve', f'{D}.csv'), rows, list(rows[0].keys()))
     except Exception as e:
         warnings.append(f'early picks for {D} not saved: {e}')
@@ -763,7 +771,7 @@ def main():
     if res:
         picks, power, out = res
         # Totals (Dec 12 2026): the Drive model's total leaned 684-690 (49.8%), so its leans stay off. Model Total is now the
-        # pace x efficiency total (scripts/totals_model.py); lean only when it is 6+ pts off the market total (testing rule).
+        # pace model averaged with the team-ratings total (Jan 1 2027, scripts/ou_model.py). No leans: no total formula's sides have won.
         totals(sbt, picks)
         cols = list(picks[0].keys()) if picks else []
         write_csv(os.path.join(OUT, 'picks', f'{TODAY}.csv'), picks, cols)

@@ -811,6 +811,18 @@ def main():
     pk = pd.read_csv(os.path.join(out, 'picks.csv'), dtype={'game_id': str})
     up = pd.read_csv(os.path.join(data, 'upcoming.csv'), dtype={'game_id': str})
     ft = formula_totals([(r.game_id, r.away, r.home) for r in pk.itertuples()], os.path.join(data, 'yday.csv'))
+    try:                                 # Jan 1 2027: team-ratings total (scripts/ou_model.py); the old formula stays as the fallback and is logged beside it
+        import ou_model
+        ids = {}
+        for e in json.load(open(os.path.join(data, 'sb_today.json'))).get('events', []):
+            t = {c.get('homeAway'): (c.get('team') or {}).get('id') for c in (e.get('competitions') or [{}])[0].get('competitors', [])}
+            if t.get('home') and t.get('away'):
+                ids[str(e['id'])] = (t['home'], t['away'])
+        mkt = {r.game_id: '' if pd.isna(r.total) else float(r.total) for r in up.itertuples()}
+        ft = dict(ft, **ou_model.run(REPO, 'nba', [dict(id=r.game_id, home_id=ids[r.game_id][0], away_id=ids[r.game_id][1], home=r.home, away=r.away, old=ft.get(r.game_id), line=mkt.get(r.game_id))
+                                                   for r in pk.itertuples() if r.game_id in ids], TODAY, save=not SHADOW and RUN != 'eve'))
+    except Exception as e:
+        notes.append(f'new totals formula failed, old formula used ({str(e)[:160]})')
     fm = lambda x: '' if pd.isna(x) else (f'+{int(x)}' if x > 0 else str(int(x)))
     fs = lambda x: '' if pd.isna(x) else (f'+{x:g}' if x > 0 else f'{x:g}')
     nz = lambda x: '' if pd.isna(x) else x

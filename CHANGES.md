@@ -1,3 +1,16 @@
+# New game totals (Jan 1, 2027)
+
+BUILD `2027-01-01-ou1`, `gc-v1305`; War Room `mr-v34`. The owner asked for a formula that gets the over/under numbers closer.
+
+- **`scripts/ou_model.py` (new):** total = league average + both teams' ratings. Ratings come from opponent-adjusted past scores and the closing totals of those past games, recent games counting more. Tonight's line is never used. `--test` runs its checks.
+- **NBA:** replaces `formula_totals` (kept as the fallback). 2025-26 on, 1,622 games: 14.84 average miss, 15.25 for points scored and allowed, 14.35 market. This season's gain is small (14.07 vs 14.25 on 436 games the site graded).
+- **College basketball:** the average of the new total and the pace model. The new one alone only ties the pace model. 2024-25 and 2025-26, 9,007 games: 13.47 vs 13.52, market 13.24; the weight was picked on the three seasons before.
+- **College football:** replaces the average of points for and against. 2026, 677 games: 12.72 vs 12.84, market 12.23. One season.
+- **NFL:** the upgraded formula (`scripts/nfl_totals.py`, test-only since Dec 26) is now the total shown. 2020-26: 10.53 vs 10.75, market 10.33. It counts wind, so `wxIn` stops `wxApply()` adjusting it again.
+- **No Over/Under side** for these four: no formula's sides beat 52.4%. Cards show a side only where the model publishes a lean (hockey, soccer). Old leans still grade.
+- **Data:** `data/{nba,cbb,cfb}/totals.csv` (every final with ESPN's closing total, kept current by each run) and `totals_log.csv` (new, old and market for each game, graded). The Watch List's upgraded-models panel shows the running score. NBA 2024-26 gaps were filled from the `research-lines` branch.
+- If anything fails, the game keeps its old number and the run says so.
+
 # Early picks the night before (Jan 1, 2027)
 
 BUILD `2027-01-01-ev1`, `gc-v1304`; War Room `mr-v33`. The owner asked for NBA picks the night before, then for a check of every sport's schedule.

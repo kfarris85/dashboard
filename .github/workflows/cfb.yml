@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ "$RUN_RUN" = reprice ]; then git add data/cfb/picks/*_upd.csv 2>/dev/null || true; else git add data/cfb; fi
+          if [ "$RUN_RUN" = reprice ]; then git add data/cfb/picks/*_upd.csv 2>/dev/null || true; git add data/cfb/totals*.csv 2>/dev/null || true; else git add data/cfb; fi
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "College football model ($(TZ=America/Chicago date '+%Y-%m-%d %H:%M') CT) [skip ci]"
           for i in 1 2 3; do

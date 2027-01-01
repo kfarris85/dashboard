@@ -325,6 +325,13 @@ def formula_totals(G, week):
     return res
 
 
+def upgraded_totals():
+    """{game_id: total} for the coming week from scripts/nfl_totals.py."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nfl_totals as NT
+    p = json.load(open(os.path.join(REPO, 'data', 'watch', 'nfl_totals_params.json')))
+    return {r['id']: r['new'] for r in NT.predict(REPO, *NT.load(SEASON - NT.SPAN, SEASON), NOW, p)}
+
+
 def saved_results():
     """Every saved (non-'rebuilt') '<SEASON> Week N Results' sheet -> rows with week number."""
     files = ls(WEEKLY_PICKS)
@@ -432,7 +439,7 @@ def extra_pages(path, week, ft, G, wp_rows, ytd):
                          'model wins about as often as its win % says; with 30+ picks in a range, a gap below −5 pts means the model is '
                          'overconfident there; small samples swing a lot.', P))
     els.append(PageBreak())
-    els.append(Paragraph('Projected Totals (season PPG/PA formula)', H))
+    els.append(Paragraph('Projected Totals (upgraded formula)', H))
     t = [['Kickoff', 'Game', 'Away PPG/PA', 'Home PPG/PA', 'Away exp', 'Home exp', 'Formula Total', 'Market', 'Diff', 'Lean']]
     wk = G[(G.season == SEASON) & (G.week == week) & (G.game_type == 'REG')].sort_values(['gameday', 'gametime'])
     for _, g in wk.iterrows():
@@ -445,8 +452,8 @@ def extra_pages(path, week, ft, G, wp_rows, ytd):
                   '—' if f['diff'] is None else f"{f['diff']:+.1f}", f['lean']])
     els.append(Table(t, style=ST, repeatRows=1))
     els.append(Spacer(1, 8))
-    els.append(Paragraph('Simple average formula, informational only. Backtest (Oct 25, 2026): less accurate than the market\'s closing '
-                         'total (2026 Wks 1–7: 11.6 vs 10.5 pts avg miss; 2025: 10.7 vs 10.4); O/U leans hit 42–50% (break-even 52.4%).', P))
+    els.append(Paragraph('Opponent-adjusted scoring, quarterbacks, pace, injuries and wind. PPG/PA and expected points are season averages, shown for reference, and do not '
+                         'add up to the total. Backtest 2020–26: 10.5 pts average miss, market 10.3. No Over/Under lean: its sides did not win.', P))
     SimpleDocTemplate(path, pagesize=landscape(letter), leftMargin=36, rightMargin=36, topMargin=30, bottomMargin=30).build(els)
 
 
@@ -560,7 +567,7 @@ def picks_from_workbook(xlsx, ft, G, week):
                     'Moneyline': str(d['Moneyline'] or '').replace('\n', ' / '), 'Vegas Win % (pick)': pct(d['Vegas Win % (pick)']),
                     'Spread': d['Spread'], 'Spread Pick': d['Spread Pick'], 'Cover %': pct(d['Cover %']),
                     'Model vs Vegas': d['Model vs Vegas'], 'Why': d['Why'],
-                    'Formula Total': f.get('ft', ''), 'Market Total': f.get('mt', '') if f.get('mt') is not None else '', 'Total Lean': f.get('lean', ''),
+                    'Formula Total': f.get('ft', ''), 'Market Total': f.get('mt', '') if f.get('mt') is not None else '', 'Total Lean': '', 'Total Model': 'upgraded' if f.get('up') else '',
                     '_gid': g.game_id, '_started': pd.notna(g.result) or kickoff_dt(g) <= NOW})
     return out
 
@@ -736,6 +743,16 @@ def main():
     pdf5 = os.path.join(OUT, 'report5.pdf')
     run(sys.executable, '-I', os.path.join(SCR, 'report.py'), xlsx, OUT, pdf5, report_asof)
     ft = formula_totals(G, week)
+    try:                                 # Jan 1 2027: the upgraded total (scripts/nfl_totals.py: ratings, QBs, pace, injuries, wind); the average stays as the fallback
+        new = upgraded_totals()
+        for k, f in ft.items():
+            if f:
+                f['lean'] = '—'          # no total lean: no formula's sides have won
+                if k in new:
+                    f.update(ft=new[k], up=1); f['diff'] = None if f['mt'] is None else round(f['ft'] - f['mt'], 1)
+        log(f"totals: upgraded formula on {sum(1 for f in ft.values() if f and f.get('up'))} of {len(ft)} games")
+    except Exception as e:
+        notes.append(f'upgraded totals failed, points average used ({str(e)[:160]})')
     wp_rows = winpct_rows(res_rows, files)
     extra = os.path.join(OUT, 'extra.pdf')
     extra_pages(extra, week, ft, G, wp_rows, ytd)
@@ -753,7 +770,7 @@ def main():
     if RUN == 'sat':
         picks = [p for p in picks if not p['_started']]
     cols = ['Kickoff', 'Away', 'Home', 'Proj Away', 'Proj Home', 'Probable Winner', 'Win %', 'Confidence', 'Moneyline',
-            'Vegas Win % (pick)', 'Spread', 'Spread Pick', 'Cover %', 'Model vs Vegas', 'Why', 'Formula Total', 'Market Total', 'Total Lean']
+            'Vegas Win % (pick)', 'Spread', 'Spread Pick', 'Cover %', 'Model vs Vegas', 'Why', 'Formula Total', 'Market Total', 'Total Lean', 'Total Model']
     pcsv = os.path.join(OUT, f'picks_{TODAY:%Y-%m-%d}_{RUN}.csv')
     with open(pcsv, 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction='ignore'); w.writeheader(); w.writerows(picks)
