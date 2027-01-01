@@ -1,72 +1,7 @@
 {
- "updated": "2026-12-31T16:33:19-06:00",
+ "updated": "2026-12-31T18:33:15-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874430": {
-   "name": "Las Vegas Bowl Presented by AWM",
-   "date": "2026-12-31T20:45Z",
-   "away": {
-    "id": "30",
-    "abbr": "USC",
-    "name": "USC Trojans"
-   },
-   "home": {
-    "id": "145",
-    "abbr": "MISS",
-    "name": "Ole Miss Rebels"
-   },
-   "items": [
-    {
-     "team": "USC",
-     "kind": "optout",
-     "h": "USC LT Elijah Paige, a potential 1st-round pick, declares for NFL draft",
-     "d": "2026-12-14",
-     "link": "https://www.espn.com/college-football/story/_/id/50783461/usc-lt-paige-potential-1st-round-pick-enter-nfl-draft"
-    },
-    {
-     "team": "MISS",
-     "kind": "coach",
-     "h": "Ole Miss hires Texas Tech OC Mack Leftwich for same role",
-     "d": "2026-12-28",
-     "link": "https://www.espn.com/college-football/story/_/id/50900883/sources-ole-miss-set-hire-texas-tech-mack-leftwich-oc"
-    },
-    {
-     "team": "MISS",
-     "kind": "coach",
-     "h": "Sources: Ex-Giants coach Joe Judge leaves Ole Miss, rejoins Kiffin as LSU's OC",
-     "d": "2026-12-17",
-     "link": "https://www.espn.com/college-football/story/_/id/50798513/sources-ex-giants-hc-joe-judge-rejoins-lane-kiffin-lsu"
-    },
-    {
-     "team": "MISS",
-     "kind": "coach",
-     "h": "Ole Miss hires former California coach Tosh Lupoi as defensive coordinator",
-     "d": "2026-12-15",
-     "link": "https://www.espn.com/college-football/story/_/id/50791432/ole-miss-hires-former-cal-head-coach-tosh-lupoi-dc"
-    },
-    {
-     "team": "USC",
-     "kind": "coach",
-     "h": "USC OC Luke Huard headed to Purdue as co-OC, QB coach",
-     "d": "2026-12-14",
-     "link": "https://www.espn.com/college-football/story/_/id/50782304/sources-usc-oc-huard-headed-purdue-co-oc-qb-coach"
-    },
-    {
-     "team": "USC",
-     "kind": "portal",
-     "h": "Source: USC to attempt to uphold contract with DE Wafle",
-     "d": "2026-12-30",
-     "link": "https://www.espn.com/college-football/story/_/id/50912914/source-usc-attempt-uphold-contract-de-wafle"
-    },
-    {
-     "team": "USC",
-     "kind": "portal",
-     "h": "Sources: USC freshman DE Wafle not with team at Las Vegas Bowl",
-     "d": "2026-12-29",
-     "link": "https://www.espn.com/college-football/story/_/id/50902046/sources-usc-freshman-de-wafle-not-team-las-vegas-bowl"
-    }
-   ]
-  },
   "401874431": {
    "name": "Kinder's Texas Bowl",
    "date": "2027-01-01T00:30Z",
