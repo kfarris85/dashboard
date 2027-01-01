@@ -119,9 +119,9 @@ async function getJSON(url,ms=12000){
   catch(err){ const o=await sbLoad(url); if(!o) throw err; const j=miss(o,err.message); if(!document.hidden) sbAgain(); return j; }
 }
 let sbDraw=null;
-function sbRedraw(){ clearTimeout(sbDraw); sbDraw=setTimeout(()=>{ if(document.hidden) return; if(LEAGUES[S.league]){ if(!S.busy) loadBoard(); } else if(S.league==='home') loadHome(true); else if(S.league==='arena')liveAll(); },300); }
+function sbRedraw(){ clearTimeout(sbDraw); sbDraw=setTimeout(()=>{ if(document.hidden) return; if(LEAGUES[S.league]){ if(!S.busy) loadBoard(); } else if(S.league==='home') loadHome(true); else if(S.league==='arena') liveAll(); else if(S.league==='mv') mvTick(true); },300); }
 function sbAgain(){ if(SB.t) return; SB.t=setTimeout(()=>{ SB.t=null; sbRetry(); },[8000,15000][SB.n++]||30000); }
-function sbRetry(){ sbBanner(); if(document.hidden||!SB.fail.size) return; if(LEAGUES[S.league]){ if(S.busy) sbAgain(); else loadBoard(); } else if(S.league==='home') loadHome(true); else if(S.league==='arena')liveAll(); }
+function sbRetry(){ sbBanner(); if(document.hidden||!SB.fail.size) return; if(LEAGUES[S.league]){ if(S.busy) sbAgain(); else loadBoard(); } else if(S.league==='home') loadHome(true); else if(S.league==='arena') liveAll(); else if(S.league==='mv') mvTick(true); }
 window.addEventListener('online',()=>{ if(SB.fail.size){ SB.n=0; sbRetry(); } });
 window.addEventListener('offline',()=>sbBanner());
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&SB.fail.size){ SB.n=0; sbRetry(); } });
@@ -428,10 +428,6 @@ function wxWet(w){
 }
 const wxSky=w=>w.rain>=50?'':w.sky;
 // one line for the closed cards; colored when it's worth knowing before a bet
-function wxRow(g){
-  const w=S.wx[g.id]; if(!LEAGUES[S.league].wx||g.indoor||!w||g.state==='post') return '';
-  return `<span class="wx-r${wxWarn(g)?' warn':''}">${[wxWet(w),[`${w.temp}°F`,wxSky(w)].filter(Boolean).join(' '),`wind ${w.wind} mph${w.gust>w.wind+5?`, gusts ${w.gust}`:''}`].filter(Boolean).map(esc).join(' · ')}</span>`;
-}
 async function enrich(tok){   // Dec 29 2026: the bowl page holds 47 games, so its cards never got a forecast; games in the next three days do now
   const evs=S.events; const small=evs.length<=16;
   const jobs=[];
@@ -691,12 +687,6 @@ S.fav=(()=>{ try{ return JSON.parse(store.get('fav')||'{}')||{}; }catch(e){ retu
 const isFav=(lg,t)=>!!(t&&t.id&&S.fav[lg+'|'+t.id]);
 function favToggle(lg,id,abbr,name){ const k=lg+'|'+id; if(S.fav[k]) delete S.fav[k]; else S.fav[k]={lg,id,abbr,name}; store.set('fav',JSON.stringify(S.fav)); }
 function favBtns(lg,g){ return [g.away,g.home].filter(t=>t&&t.id).map(t=>`<button class="act-b" type="button" data-fav="${esc(lg)}|${esc(t.id)}|${esc(t.abbr||'')}|${esc(t.short||t.name||'')}">${isFav(lg,t)?'⭐ Following':'☆ Follow'} ${esc(t.abbr||t.short||'')}</button>`).join(''); }
-function favHome(all){
-  if(!Object.keys(S.fav).length) return '';
-  const X=all.filter(x=>isFav(x.lg,x.g.away)||isFav(x.lg,x.g.home)).sort((a,b)=>(a.g.state==='post')-(b.g.state==='post')||a.g.date-b.g.date);
-  if(!X.length) return '';
-  return `<section class="hm-sec"><div class="hm-h"><h3>⭐ Your teams</h3><span class="muted">${X.length} game${X.length===1?'':'s'} on the board</span></div><div class="hm-list">${X.slice(0,6).map(homeRow).join('')}</div></section>`;
-}
 
 /* ---- 1. bet log ---- */
 document.addEventListener('click',e=>{
@@ -1551,12 +1541,12 @@ function step(dir){
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('today').onclick=()=>{S.wkDay=null;S.date=null;S.week=null;S.seasontype=null;S.events=[]; S.evTok=-1;S.open.clear();render();loadBoard();};
 $('refresh').onclick=()=>{ if(S.league==='new'){ loadNew(true); return; } if(S.league==='props'){ loadProps(true); return; } if(S.league==='arena'){ loadArena(true); return; } if(S.league==='home'){ loadData().then(()=>loadHome(true)); return; } if(S.league==='status'){ S.stAt=0; loadStatus(); return; } if(S.league==='team'){ S.teamCtx=null; loadTeam(); return; } if(S.league==='lines'){ loadData().then(renderLines); return; } if(S.league==='odds'||S.league==='bracket'){ S.xLoaded=0; openView(); return; } if(S.league==='ranks'){ S.rHist=null; openView(); return; } if(S.league==='ufc'){ loadUFC(); return; } if(S.league==='hist'){S.hRows=null;loadData().then(loadHistory);return;} if(S.league==='stars'){loadData().then(loadStars);return;} if(S.league==='mv'){loadMV(true);return;} S.sum={};loadBoard();};
-function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='pga'&&(!S.pgLast||Date.now()-S.pgLast>20000)) loadPGA(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); else if(S.league==='mv'&&(!S.mvLast||Date.now()-S.mvLast>15000)) loadMV(); }
+function wake(){ if(document.hidden) return; if(LEAGUES[S.league]&&(!S.last||Date.now()-S.last>20000)) loadBoard(); else if(S.league==='ufc'&&(!S.ufLast||Date.now()-S.ufLast>20000)) loadUFC(); else if(S.league==='pga'&&(!S.pgLast||Date.now()-S.pgLast>20000)) loadPGA(); else if(S.league==='stars'&&(!S.stLast||Date.now()-S.stLast>20000)) loadStars(); }
 document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
-setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&!S.busy&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); else if(S.league==='mv'&&S.mvLast&&Date.now()-S.mvLast>(S.mvHot?45000:200000)) loadMV(); },15000);
-setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', tx=!ar?'Player props':window.__GC_AR?window.__GC_AR.arAge():'Loading games…'; if(u.textContent!==tx) u.textContent=tx; u.classList.remove('busy'); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mvHot?' · live every 20s':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&!S.busy&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); },15000);
+setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', tx=!ar?'Player props':window.__GC_AR?window.__GC_AR.arAge():'Loading games…'; if(u.textContent!==tx) u.textContent=tx; u.classList.remove('busy'); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mv.some(x=>(S.mvEv[x.lg+'|'+x.id]||{}).state==='in')?' · live':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   // Dec 4 2026: calmer header - no per-second countdown. A dot pulses while a refresh is running;
   // otherwise "Updated just now / N min ago". Exact time and next refresh are in the tooltip.
   const u=$('upd'), age=Math.round((Date.now()-S.last)/1000), live=S.events.some(g=>g.state==='in');
@@ -3233,7 +3223,7 @@ function mvSave(){ store.set('mv',JSON.stringify(S.mv)); S.mvDirty=true; mvSyncS
    public ntfy.sh topic that only this dashboard and the widget use. Anyone with the topic name could read the game
    list, nothing else. Posted when the list changes, when team names fill in, and every 6 h so ntfy's 12 h cache keeps it. */
 const MV_SYNC='https://ntfy.sh/mgc-mv-4rjygvdfruerc6';
-function mvGame(x){ return S.mvEv[x.lg+'|'+x.id]||(x.lg===S.league?S.events.find(g=>g.id===x.id):null)||((S.home&&S.home.ev&&S.home.ev[x.lg])||[]).find(g=>g.id===x.id)||null; }
+function mvGame(x){ const c=[[S.mvEv[x.lg+'|'+x.id],g=>g.mvAt||0],[x.lg===S.league?S.events.find(g=>g.id===x.id):null,()=>+S.last||0],[((S.home&&S.home.ev&&S.home.ev[x.lg])||[]).find(g=>g.id===x.id),()=>S.home.at[x.lg]||0]].filter(a=>a[0]); return c.length?c.sort((a,b)=>b[1](b[0])-a[1](a[0]))[0][0]:null; }   // the newest copy: Multiview's own stops when you leave the page
 function mvSyncSoon(){ clearTimeout(S.mvSyncT); S.mvSyncT=setTimeout(mvSync,1500); }
 async function mvSync(){
   try{
@@ -3260,24 +3250,33 @@ document.addEventListener('click',e=>{
   mvSave();
   if(S.league==='mv'){ renderMV(); loadMV(true); } else if(S.league==='home') renderHome(); else { const g=S.events.find(x=>x.id===id); if(g) repaint(id); } $('tabs').innerHTML=menuHTML(); nxChrome(); setCurLbl();
 });
-async function loadMV(force){ setTimeout(mvSyncSoon,4000);
-  if(S.mvFlight&&!force) return; S.mvFlight=true; clearTimeout(S.mvTimer);
-  const groups=[...new Set(S.mv.map(x=>x.lg+'|'+x.d))];
-  await Promise.all(groups.map(async k=>{ const [lg,d]=k.split('|'); const L=LEAGUES[lg]; const q=new URLSearchParams(L.params||{}); q.set('dates',d);
-    try{ const data=await getJSON(API+L.path+'/scoreboard?'+q,20000); for(const ev of (data.events||[]).map(norm)) if(mvHas(lg,ev.id)) S.mvEv[lg+'|'+ev.id]=ev; }catch(e){} }));
-  // a late game can sit on ESPN's next-day scoreboard: look there for anything still missing
-  const miss=[...new Set(S.mv.filter(x=>!S.mvEv[x.lg+'|'+x.id]).map(x=>x.lg+'|'+x.d))];
-  await Promise.all(miss.map(async k=>{ const [lg,d]=k.split('|'); const L=LEAGUES[lg]; const nd=parseYmd(d); nd.setDate(nd.getDate()+1); const q=new URLSearchParams(L.params||{}); q.set('dates',ymd(nd));
-    try{ const data=await getJSON(API+L.path+'/scoreboard?'+q,20000); for(const ev of (data.events||[]).map(norm)) if(mvHas(lg,ev.id)) S.mvEv[lg+'|'+ev.id]=ev; }catch(e){} }));
-  if(S.league==='mv') renderMV();
-  // live games: refresh the play-by-play summary for situation + win probability
-  const live=S.mv.map(x=>[x,S.mvEv[x.lg+'|'+x.id]]).filter(([x,g])=>g&&g.state==='in');
-  await Promise.all(live.map(async([x,g])=>{ try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+g.id,15000); S.sum[g.id]=Object.assign(await parseSum(d,x.lg),{t:Date.now()}); }catch(e){} }));
-  S.mvFlight=false; S.mvLast=Date.now();
-  const soon=Date.now()+15*60000;
-  S.mvHot=S.mv.some(x=>{const g=S.mvEv[x.lg+'|'+x.id]; return g&&(g.state==='in'||(g.state==='pre'&&g.date<soon));});
-  if(S.league==='mv'){ renderMV(); S.mvTimer=setTimeout(()=>{ if(S.league==='mv'&&!document.hidden) loadMV(); }, S.mvHot?20000:120000); }
+/* Jan 1 2027: Multiview keeps ESPN's pace too (nextDue). Each sport and each game's details land on their own, an older copy never replaces a
+   newer one, and the heartbeat can't be stopped by an error or a sleeping phone. */
+const MVG={}, MVS={};   // one entry per scoreboard (sport and day) and per game: nx = next ask, fl = when the request out now was sent (after 6 s it is asked again), got = the newest answer's send time
+async function mvBoard(lg,d){
+  const k=lg+'|'+d, o=MVG[k]||(MVG[k]={nx:0,ok:0}); if(o.fl&&Date.now()-o.fl<6000) return; const t0=o.fl=Date.now(), L=LEAGUES[lg], ask=dt=>{ const q=new URLSearchParams(L.params||{}); q.set('dates',dt); return getJSON(API+L.path+'/scoreboard?'+q,20000); };
+  const take=data=>{ const at=data.savedAt||t0; for(const ev of (data.events||[]).filter(e=>mvHas(lg,e.id)).map(norm)){ const was=S.mvEv[lg+'|'+ev.id]; if(was&&(was.mvAt||0)>at) continue; ev.mvAt=at; liveFix(ev); S.mvEv[lg+'|'+ev.id]=ev; } };
+  try{ const data=await ask(d); take(data); if(t0>=(o.got||0)){ o.got=t0; o.nx=nextDue(data); } if(!data.savedAt) S.mvLast=Date.now();
+    if(S.mv.some(x=>x.lg===lg&&x.d===d&&!(data.events||[]).some(e=>e.id===x.id))){ const nd=parseYmd(d); nd.setDate(nd.getDate()+1); take(await ask(ymd(nd))); }   // a late game can sit on ESPN's next-day scoreboard
+  }catch(e){ o.nx=Math.max(o.nx,Date.now()+5000); }
+  if(o.fl===t0) o.fl=0; mvDraw();
 }
+async function mvSum(x,g){   // play by play: situation and win chance
+  const k=x.lg+'|'+x.id, o=MVS[k]||(MVS[k]={nx:0}); if(o.fl&&Date.now()-o.fl<6000) return; const t0=o.fl=Date.now();
+  try{ const d=await getJSON(API+LEAGUES[x.lg].path+'/summary?event='+g.id,15000), sm=await parseSum(d,x.lg); if(t0<(o.got||0)) return; o.got=t0; o.nx=nextDue(d); sm.nx=o.nx; S.sum[g.id]=sm; const c=S.mvEv[k]; if(c) liveFix(c); }catch(e){ o.nx=Date.now()+5000; }
+  if(o.fl===t0) o.fl=0; mvDraw();
+}
+let mvDrawT=null; function mvDraw(){ if(mvDrawT) return; mvDrawT=setTimeout(()=>{ mvDrawT=null; if(Date.now()-homePress<3000){ mvDraw(); return; } if(S.league==='mv') renderMV(); },150); }
+function mvTick(force){
+  if(document.hidden||S.league!=='mv') return; const now=Date.now(), soon=now+15*60000, by={};
+  for(const x of S.mv){ const g=S.mvEv[x.lg+'|'+x.id], hot=!g||g.state==='in'||(g.state==='pre'&&g.date<soon&&now-g.date<3*36e5); by[x.lg+'|'+x.d]=by[x.lg+'|'+x.d]||hot;
+    if(g&&g.state==='in'&&now>=((MVS[x.lg+'|'+x.id]||{}).nx||0)) mvSum(x,g); }
+  for(const k in by){ const o=MVG[k]; if(!o||force||(by[k]?now>=o.nx:now-(o.ok||0)>=120000)){ const [lg,d]=k.split('|'); (MVG[k]=o||{nx:0}).ok=now; mvBoard(lg,d); } }
+}
+function loadMV(force){ setTimeout(mvSyncSoon,4000); mvTick(force); }
+setInterval(mvTick,500,false);
+function mvWake(){ if(document.hidden) return; const old=Date.now()-3000; for(const m of [MVG,MVS]) for(const k in m){ if(m[k].fl&&m[k].fl<old) m[k].fl=0; } mvTick(); }
+document.addEventListener('visibilitychange',mvWake); window.addEventListener('pageshow',mvWake); window.addEventListener('online',mvWake);
 function mvTile(x){
   const g=S.mvEv[x.lg+'|'+x.id];
   const headLoad=`<div class="g-top"><span class="g-tr"><span class="mv-lg">${esc(HLG[x.lg]||x.lg)}</span><span class="status">Loading…</span></span><button class="mvx" type="button" data-mvx="${x.lg}|${x.id}" aria-label="Remove from Multiview">✕</button></div>`;
@@ -4673,25 +4672,10 @@ function nxScope(){
 }
 const nxTime=d=>d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
 const nxDay=d=>ymd(d)===ymd(new Date())?'':d.toLocaleDateString([], {weekday:'short'})+' ';
-function nxMoveVal(lg,g,p){
-  if(!p||g.state!=='pre'||!S.lines) return null;
-  const r=S.lines[lg+'|'+g.id]; if(!r||!r.s) return null;
-  const v=r.s.map(x=>x[1]).filter(x=>x!=null); if(v.length<2) return null;
-  const a=v[0], b=v[v.length-1]; if(Math.sign(a)!==Math.sign(b)&&Math.abs(a-b)>6) return null;
-  const sp=String(p.spreadPick||'').replace(/\s*[+\-−]?\d+(\.\d+)?\s*$/,'').trim(); const sd=sp?sideOf(sp,g):null; if(!sd) return null;
-  return {d:Math.abs(b-a),to:(sd==='home')===(b-a<0)};
-}
-const nxMatch=g=>`${esc(g.away.short||g.away.abbr||'')} at ${esc(g.home.short||g.home.abbr||'')}`;
-const nxWhen=g=>g.state==='in'?`<span class="nx-live">${esc(liveClock(g))}</span>`:g.state==='post'?esc(g.detail||'Final'):esc(nxDay(g.date)+nxTime(g.date));
-function nxSec(title,sub,body,more){ return body?`<section class="nx-card"><div class="nx-sh"><h2>${title}</h2>${sub?`<span class="s">${sub}</span>`:''}${more||''}</div>${body}</section>`:''; }
 /* Dec 13 2026: Home "Today" grid (the owner approved the mockup). Summary chips, sport tabs, ★ your games (My teams +
    Multiview) first, then tiles by kickoff window colored red -> green by the model's cover %. Tiles show the pick
    before kickoff, score + covering while live, score + ✓/✗ at the final. Tap = open that game's row on its sport page. */
 const NX_RAMP=['#9F1239','#B4441A','#A16207','#65770F','#2F7D32','#22C55E'];
-function nxTodayGames(){
-  const today=ymd(new Date());
-  return homeGames().filter(x=>LEAGUES[x.lg]&&(ymd(x.g.date)===today||x.g.state==='in'));
-}
 
 /* Dec 15 2026: the Arena's code lives in arena.js and loads the first time the Arena opens (it was ~14% of the
    page and only matters on that one page). State, the sport list and colors stay here because Home and Multiview use
@@ -4989,7 +4973,6 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bdt]'); i
    Dec 27 2026 (the owner): My Multiview came off Home; it still has its own tab. */
 const hxWin=g=>{ const a=parseFloat(g.away.score), h=parseFloat(g.home.score); return isNaN(a)||isNaN(h)||a===h?null:h>a?'home':'away'; };
 const hxInt=x=>(x.p&&x.p.best?4:0)+(x.p&&x.p.pick?2:0)+((x.g.away.rank&&x.g.away.rank<=25)||(x.g.home.rank&&x.g.home.rank<=25)?1:0);
-const hxGap=x=>{ const a=parseFloat(x.g.away.score), h=parseFloat(x.g.home.score); return isNaN(a)||isNaN(h)?99:Math.abs(a-h)/(x.lg==='nba'||x.lg==='cbb'?3:1); };
 /* Dec 27 2026: the cards on Home are narrow, so ESPN's "5:50 - 2nd" (cut off at "2n") is written Q2 5:50 */
 function hxClock(lg,g){
   const d=String(g.detail||''), P=lg==='nhl'?'P':lg==='cbb'?'H':'Q', per=t=>/ot/i.test(t)?t.toUpperCase():P+parseInt(t,10); let m;
