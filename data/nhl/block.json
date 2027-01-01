@@ -1,122 +1,7 @@
 {
-"sheet": "2026-27 NHL Picks (Dec 31)",
+"sheet": "2026-27 NHL Picks (Jan 01)",
 "url": "",
 "games": [
-{
-"id": "401893030",
-"date": "2026-12-30",
-"away": "WSH",
-"home": "NYI",
-"pick": "WSH",
-"win": 60,
-"conf": "Solid",
-"best": false,
-"vegas": 57,
-"line": "WSH -1.5",
-"spreadPick": "NYI +1.5",
-"cover": 62,
-"agrees": true,
-"proj": [
-3.59,
-3.03
-],
-"fTotal": 6.62,
-"total": 5.5,
-"lean": "Over",
-"why": "power #25 vs #6; model goals 3.6–3.0; road team"
-},
-{
-"id": "401893031",
-"date": "2026-12-30",
-"away": "BUF",
-"home": "FLA",
-"pick": "FLA",
-"win": 56,
-"conf": "Lean",
-"best": false,
-"vegas": 62,
-"line": "FLA -1.5",
-"spreadPick": "BUF +1.5",
-"cover": 65,
-"agrees": true,
-"proj": [
-3.18,
-3.53
-],
-"fTotal": 6.72,
-"total": 6.5,
-"lean": "Over",
-"why": "power #11 vs #16; model goals 3.2–3.5; home ice"
-},
-{
-"id": "401893032",
-"date": "2026-12-30",
-"away": "EDM",
-"home": "BOS",
-"pick": "EDM",
-"win": 53,
-"conf": "Toss-up",
-"best": false,
-"vegas": 55,
-"line": "EDM -1.5",
-"spreadPick": "BOS +1.5",
-"cover": 67,
-"agrees": true,
-"proj": [
-3.27,
-3.08
-],
-"fTotal": 6.35,
-"total": 6.5,
-"lean": "Under",
-"why": "power #24 vs #12; model goals 3.3–3.1; road team"
-},
-{
-"id": "401893033",
-"date": "2026-12-30",
-"away": "SEA",
-"home": "VAN",
-"pick": "VAN",
-"win": 53,
-"conf": "Toss-up",
-"best": false,
-"vegas": 48,
-"line": "SEA -1.5",
-"spreadPick": "VAN +1.5",
-"cover": 73,
-"agrees": false,
-"proj": [
-2.93,
-3.12
-],
-"fTotal": 6.05,
-"total": 6.5,
-"lean": "Under",
-"why": "power #32 vs #29; model goals 2.9–3.1; home ice; SEA on a back-to-back; Vegas favors SEA — lower confidence"
-},
-{
-"id": "401893034",
-"date": "2026-12-30",
-"away": "TOR",
-"home": "LA",
-"pick": "LA",
-"win": 68,
-"conf": "Strong",
-"best": false,
-"vegas": 58,
-"line": "LA -1.5",
-"spreadPick": "TOR +1.5",
-"cover": 55,
-"agrees": true,
-"proj": [
-2.54,
-3.58
-],
-"fTotal": 6.13,
-"total": 6.5,
-"lean": "Under",
-"why": "power #13 vs #27; model goals 2.5–3.6; home ice; TOR on a back-to-back"
-},
 {
 "id": "401893035",
 "date": "2026-12-31",
@@ -300,7 +185,122 @@
 "total": 6.5,
 "lean": "Under",
 "why": "power #7 vs #25; model goals 2.6–3.4; home ice"
+},
+{
+"id": "401893042",
+"date": "2027-01-01",
+"away": "FLA",
+"home": "NSH",
+"pick": "FLA",
+"win": 51,
+"conf": "Toss-up",
+"best": false,
+"vegas": 53,
+"line": "FLA -1.5",
+"spreadPick": "NSH +1.5",
+"cover": 69,
+"agrees": true,
+"proj": [
+3.3,
+3.26
+],
+"fTotal": 6.55,
+"total": 6.5,
+"lean": "Under",
+"why": "power #15 vs #11; model goals 3.3–3.3; road team"
+},
+{
+"id": "401893043",
+"date": "2027-01-01",
+"away": "BOS",
+"home": "CHI",
+"pick": "BOS",
+"win": 57,
+"conf": "Lean",
+"best": false,
+"vegas": 58,
+"line": "BOS -1.5",
+"spreadPick": "CHI +1.5",
+"cover": 64,
+"agrees": true,
+"proj": [
+3.27,
+2.86
+],
+"fTotal": 6.14,
+"total": 6.5,
+"lean": "Under",
+"why": "power #30 vs #24; model goals 3.3–2.9; road team"
+},
+{
+"id": "401893044",
+"date": "2027-01-01",
+"away": "NJ",
+"home": "ANA",
+"pick": "NJ",
+"win": 60,
+"conf": "Solid",
+"best": false,
+"vegas": 57,
+"line": "NJ -1.5",
+"spreadPick": "ANA +1.5",
+"cover": 62,
+"agrees": true,
+"proj": [
+3.55,
+2.98
+],
+"fTotal": 6.53,
+"total": 6.5,
+"lean": "Under",
+"why": "power #21 vs #4; model goals 3.6–3.0; road team"
+},
+{
+"id": "401893045",
+"date": "2027-01-01",
+"away": "PHI",
+"home": "SJ",
+"pick": "PHI",
+"win": 58,
+"conf": "Lean",
+"best": false,
+"vegas": 48,
+"line": "SJ -1.5",
+"spreadPick": "PHI +1.5",
+"cover": 76,
+"agrees": false,
+"proj": [
+3.24,
+2.82
+],
+"fTotal": 6.06,
+"total": 6.5,
+"lean": "Under",
+"why": "power #28 vs #19; model goals 3.2–2.8; road team; Vegas favors SJ — lower confidence"
+},
+{
+"id": "401893046",
+"date": "2027-01-01",
+"away": "MIN",
+"home": "PIT",
+"pick": "MIN",
+"win": 61,
+"conf": "Solid",
+"best": true,
+"vegas": 66,
+"line": "MIN -1.5",
+"spreadPick": "PIT +1.5",
+"cover": 61,
+"agrees": true,
+"proj": [
+3.44,
+2.84
+],
+"fTotal": 6.29,
+"total": 6.5,
+"lean": "Under",
+"why": "power #18 vs #9; model goals 3.4–2.8; road team; PIT on a back-to-back"
 }
 ],
-"updated": "2026-12-31T16:17:24-06:00"
+"updated": "2027-01-01T09:17:25-06:00"
 }
