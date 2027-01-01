@@ -9,10 +9,10 @@
   "LAL|Walker Kessler": "Out",
   "LAL|Chris Manon": "Day-To-Day",
   "MIA|Tim Hardaway Jr.": "Out",
-  "NO|Herbert Jones": "Day-To-Day",
+  "NO|Herbert Jones": "Out",
+  "NO|Michael Porter Jr.": "Out",
   "NO|Zion Williamson": "Out",
   "NO|Saddiq Bey": "Day-To-Day",
-  "NO|Michael Porter Jr.": "Day-To-Day",
   "NY|Landry Shamet": "Out",
   "NY|OG Anunoby": "Out",
   "NY|Miles McBride": "Out",
@@ -154,9 +154,12 @@
   "WSH|Alex Sarr": "27",
   "DAL|Caleb Martin": "6",
   "DAL|Daniel Gafford": "6",
-  "PHI|Kentavious Caldwell-Pope": "20"
+  "PHI|Kentavious Caldwell-Pope": "20",
+  "BOS|Mitchell Robinson": "2",
+  "BOS|Jayson Tatum": "2",
+  "UTAH|Ace Bailey": "26"
  },
- "last_trigger": 1798761858,
+ "last_trigger": 1798763654,
  "triggers": [
   {
    "at": "17:19",
@@ -168,6 +171,12 @@
    "at": "18:04",
    "why": [
     "NY Jalen Brunson (38 mpg): Day-To-Day -> off the list"
+   ]
+  },
+  {
+   "at": "18:34",
+   "why": [
+    "NO Michael Porter Jr. (31 mpg): Day-To-Day -> Out"
    ]
   }
  ]
