@@ -1,0 +1,6 @@
+Game ID,Date,Start (CT),Away,Home,Proj Away,Proj Home,Probable Winner,Win %,Confidence,Away ML,Home ML,Vegas Win % (pick),Best Pick,Puck Line,Puck Line Pick,Cover %,Model Total,Market Total,Total Lean,Over %,Why
+401893042,2027-01-01,1:00 PM,FLA,NSH,3.3,3.26,FLA,51,Toss-up,-125,105,53,,FLA -1.5,NSH +1.5,69,6.56,6.5,Under,48,power #15 vs #11; model goals 3.3–3.3; road team
+401893043,2027-01-01,2:00 PM,BOS,CHI,3.27,2.87,BOS,57,Lean,-155,130,58,,BOS -1.5,CHI +1.5,64,6.14,6.5,Under,42,power #30 vs #24; model goals 3.3–2.9; road team
+401893044,2027-01-01,3:00 PM,NJ,ANA,3.55,2.99,NJ,60,Solid,-148,124,57,,NJ -1.5,ANA +1.5,62,6.54,6.5,Under,48,power #22 vs #3; model goals 3.6–3.0; road team
+401893045,2027-01-01,3:00 PM,PHI,SJ,3.25,2.83,PHI,57,Lean,-112,-108,50,,PHI -1.5,SJ +1.5,64,6.07,6.5,Under,41,power #28 vs #18; model goals 3.2–2.8; road team
+401893046,2027-01-01,5:00 PM,MIN,PIT,3.42,2.83,MIN,60,Solid,-192,160,63,★,MIN -1.5,PIT +1.5,62,6.25,6.5,Under,43,power #16 vs #9; model goals 3.4–2.8; road team; PIT on a back-to-back
