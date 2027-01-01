@@ -1466,12 +1466,12 @@ const Awake=(()=>{
   }
   return {can,on,label};
 })();
-/* Dec 31 2026 (the owner): Retro look (orange soda sticker album). Off until switched on, remembered on this device, and shared by the dashboard, War Room
+/* Dec 31 2026 (the owner): Retro look (black-border trading cards). Off until switched on, remembered on this device, and shared by the dashboard, War Room
    and Streak Board (same address, so the same 'mgc_retro' setting; `Retro` in each site's code, keep the three alike). Colors are under html.retro in the styles. */
 const Retro=(()=>{
   const K='mgc_retro', H=document.documentElement, tc=document.querySelector('meta[name="theme-color"]'), dark=tc&&tc.content; let mem=null;
   const on=()=>{ if(mem!==null) return mem; try{ return localStorage.getItem(K)==='1'; }catch(e){ return false; } }, label=()=>on()?'On':'Off';
-  function apply(){ const r=on(); H.classList.toggle('retro',r); if(tc) tc.content=r?'#B53F0A':dark;
+  function apply(){ const r=on(); H.classList.toggle('retro',r); if(tc) tc.content=r?'#0B0908':dark;
     if(r&&!document.getElementById('retroFont')){ const l=document.createElement('link'); l.id='retroFont'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&family=Caprasimo&display=swap'; document.head.appendChild(l); }
     document.querySelectorAll('[data-retro]').forEach(b=>{ b.setAttribute('aria-pressed',String(on())); const t=b.querySelector('.ms'); if(t) t.textContent=label(); }); }
   document.addEventListener('click',e=>{ if(!(e.target.closest&&e.target.closest('[data-retro]'))) return; const v=!on(); try{ localStorage.setItem(K,v?'1':'0'); mem=null; }catch(_){ mem=v; } apply(); const y=$('tabs').scrollTop, m=!!e.target.closest('#tabs'); setTimeout(()=>{ render(); if(m){ $('tabs').scrollTop=y; const b=document.querySelector('#tabs [data-retro]'); if(b) b.focus({preventScroll:true}); } },0);   // after this tap is done, or the menu would count it as a tap outside
@@ -2633,7 +2633,7 @@ function liveProjHTML(g,p){
 /* ---------- Model vs Vegas season race (History) ---------- */
 function raceHTML(all){
   const rows=all.filter(r=>r.vegas!=null&&!isNaN(r.vegas)&&r.vegas!==50&&(r.res==='W'||r.res==='L')).sort((a,b)=>a.date.localeCompare(b.date)); if(rows.length<10) return '';
-  const lgs=[...new Set(rows.map(r=>r.lg))]; const cols=Retro.on()?['#A83708','#1F5688','#0F6660','#6B3FA0','#B01F2E','#A8326E','#3A1B0C']:['#F5B544','#5CC8FF','#3DDC97','#C4B5FD','#FF8A8A','#F9A8D4','#E8EDF5'];
+  const lgs=[...new Set(rows.map(r=>r.lg))]; const cols=['#F5B544','#5CC8FF','#3DDC97','#C4B5FD','#FF8A8A','#F9A8D4','#E8EDF5'];
   const series={}, tab=[];
   for(const lg of lgs){ let d=0; const pts=[]; const rs=rows.filter(r=>r.lg===lg); let mw=0, vw=0;
     for(const r of rs){ const mOk=r.res==='W', vOk=r.vegas>50?mOk:!mOk; mw+=mOk; vw+=vOk; d+=(mOk?1:0)-(vOk?1:0); pts.push([r.date,d]); }
@@ -4358,7 +4358,7 @@ function pg2Race(D){
   const series=top.map(r=>{ const pts=[0]; let c=0; for(let n=1;n<=4;n++){ const R=r.rounds[n]; if(!R) break; for(const z of R.holes){ c+=z.r||0; pts.push(c); } } return {r,pts}; });
   const N=Math.max(18,...series.map(s=>s.pts.length-1)), lo=Math.min(0,...series.flatMap(s=>s.pts)), hi=Math.max(2,...series.flatMap(s=>s.pts));
   const W=600,H=220, X=i=>i/N*W, Y=v=>8+(v-lo)/(hi-lo||1)*(H-16);
-  const COL=Retro.on()?['#A83708','#1F5688','#1E7A4C','#A8326E','#6B3FA0','#C05A00','#0F6660','#8E2FA0','#74503A','#8A6A00']:['#F5B544','#5CC8FF','#22C55E','#F472B6','#A78BFA','#FB923C','#2DD4BF','#E879F9','#94A3B8','#FACC15'];
+  const COL=['#F5B544','#5CC8FF','#22C55E','#F472B6','#A78BFA','#FB923C','#2DD4BF','#E879F9','#94A3B8','#FACC15'];
   let grid=''; for(let k=18;k<N;k+=18) grid+=`<line x1="${X(k).toFixed(1)}" y1="0" x2="${X(k).toFixed(1)}" y2="${H}" class="rl"/>`;
   const zero=`<line x1="0" y1="${Y(0).toFixed(1)}" x2="${W}" y2="${Y(0).toFixed(1)}" class="z"/>`;
   const lines=series.map((s,i)=>`<path d="${s.pts.map((v,j)=>(j?'L':'M')+X(j).toFixed(1)+','+Y(v).toFixed(1)).join('')}" style="stroke:${COL[i]}" class="${i===0?'ld':''}"/>`).join('');
@@ -4888,7 +4888,7 @@ function fpLead(P,sport){
   const wh=sw?fpNm(sw.m.ab===g.home.abbr?g.home:g.away):'', big=sw?`${live&&sw.new?'The big play just now':'Key play'}: <b>${esc(sw.m.txt)}</b>. It lifted ${FP_ONE[lg]||AR_KIND[lg]==='sc'?'':'the '}${esc(wh)}${/s$/.test(wh)?'’':'’s'} chances by ${sw.m.d} points.`:'';
   const txt=pre?[line?`Line: <b>${esc(line)}</b>.`:'',g.tv?`On ${esc(g.tv)}.`:'',w?`${esc(w.lab)}.`:''].filter(Boolean).join(' '):[big,now?`<b>${esc(now)}.</b>`:!sw&&last?esc(last):''].filter(Boolean).join(' ');
   const drv=live&&AR_KIND[lg]==='fb'&&hhBall(x)!=null&&sw&&sw.p?`<span class="fp-d" style="--tca:${c.a};--tch:${c.h}"><span class="of-f fb">${ofSurf(x,c)}</span></span>`:'';
-  return `<article class="fp-l" style="${fpFlood(x,c)}"><button class="fp-hb" type="button" ${go}><span class="fp-k"><b>${why}</b><span>${sport?'':esc(HLG[lg]||'')+' · '}${live?`<em>${esc(st)}</em>`:esc(st)}</span></span><span class="fp-h1" role="heading" aria-level="2" style="font-size:min(100px,${Math.min(13.4,165/(len*.5),94/(word*.56)).toFixed(1)}cqw)">${esc(hl)}</span>${fpArt(x,c)}</button>
+  return `<article class="fp-l" style="${fpFlood(x,c)}"><button class="fp-hb" type="button" ${go}><span class="fp-k"><b>${why}</b><span>${sport?'':esc(HLG[lg]||'')+' · '}${live?`<em>${esc(st)}</em>`:esc(st)}</span></span><span class="fp-h1" role="heading" aria-level="2" style="font-size:min(100px,${Math.min(13.4,165/(len*.5),94/(word*.56)).toFixed(1)}cqw)">${esc(hl)}</span><span class="fp-ray">${fpArt(x,c)}</span></button>
     <div class="fp-t${n>1||drv?'':' one'}"><div><h3>${esc(pre?`${fpNm(g.away)} at ${fpNm(g.home)}`:fpLine(g))}</h3>${txt?`<p>${txt}</p>`:''}<p>${fpMine(x)}</p></div>${n>1||drv?`<div>${n>1?`${fpWave(x,v)}<span class="fp-p"><span>${esc(fpNm(g.away))} ${100-hp}%</span><span>${esc(fpNm(g.home))} ${hp}%</span></span>`:''}${drv}</div>`:''}</div></article>`;
 }
 const fpSq=(t,col)=>`<i style="background:${col}"></i>${t.rank&&t.rank<=25?`<small>${t.rank}</small>`:''}${esc(t.abbr||'')} ${esc(t.score||'0')}`;
@@ -4897,11 +4897,12 @@ function fpStory(x,sport){
   const s=sw&&(sw.new||!now)?`${esc(sw.m.txt)}: ${esc(sw.m.ab)} +${sw.m.d}% to win.`:now?esc(now)+'.':esc(last);
   return `<button class="fp-s" type="button" ${go}><span class="fp-h2" role="heading" aria-level="3">${esc(fpHead(x))}</span>${s?`<span>${s}</span>`:''}<span>${fpMine(x)}</span>${v.length>1?fpWave(x,v):''}<span class="fp-sc">${fpSq(g.away,c.a)}${fpSq(g.home,c.h)}<em>${sport?'':esc(HLG[lg]||'')+' '}${esc(g.state==='in'?hxClock(lg,g):g.detail||'Final')}</em></span></button>`;
 }
-/* Dec 31 2026: Retro look only. Home's rows as album stickers: team colors and score once a game starts, an empty dashed slot until then. Same buttons as fpRow. */
+/* Dec 31 2026: Retro look only. Home's rows as trading cards: team colors, the score (the model's projected score until the game starts), time and pick. Same buttons as fpRow. */
 function fpStk(x,sport){
   const {lg,g}=x, pre=g.state==='pre', w=hxWin(g), on=mvHas(lg,g.id), wx=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null, rk=t=>t.rank&&t.rank<=25?`<small>${t.rank}</small> `:'';
   const st=pre?nxDay(g.date)+nxTime(g.date):g.state==='post'?g.detail||'Final':hxClock(lg,g), sub=[fpMine(x),x.p&&x.p.best&&x.p.value&&!NOODDS?'<b class="bad">★ Value</b>':'',wx?esc(wx.lab):''].filter(Boolean).join(' · ');
-  const tm=(t,s)=>`<span class="sg-t ${s}${w&&w!==(s==='a'?'away':'home')?' lo':''}"><span>${rk(t)}${esc(fpNm(t))}</span>${pre?'':`<b>${esc(t.score||'0')}</b>`}</span>`;
+  const P=x.p, pj=pre&&P&&Array.isArray(P.proj)&&P.proj[0]!=null&&P.proj[1]!=null?wcPair(lg,P.proj[0],P.proj[1]):null;
+  const tm=(t,s)=>`<span class="sg-t ${s}${w&&w!==(s==='a'?'away':'home')?' lo':''}"><span>${rk(t)}${esc(fpNm(t))}</span>${pre?(pj?`<b>${esc(String(pj[s==='a'?0:1]))}</b>`:''):`<b>${esc(t.score||'0')}</b>`}</span>`;
   return `<div class="sg ${g.state}" style="${wcBand(lg,g)}"><button type="button" ${pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`}><span class="sg-b">${tm(g.away,'a')}${tm(g.home,'h')}</span><span class="sg-f"><em class="${g.state}">${sport?'':esc(HLG[lg]||'')+' '}${esc(st)}</em>${sub?`<small>${sub}</small>`:''}</span></button><button class="fp-m" type="button" data-mv="${lg}|${g.id}|${ymd(g.date)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} Multiview" title="${on?'Remove from':'Add to'} Multiview">${on?'✓':'+'}</button></div>`;
 }
 function fpRow(x,sport){
@@ -4921,7 +4922,7 @@ function fpHTML(B){
   const AR=window.__GC_AR; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
   S.hh.shown=[...B.sec,...B.live.slice(0,9)].map(hhKey); const d=new Date();
   const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span></button>`).join('')}</div>`;
-  const rows=(t,a)=>a.length?`<section class="fp-b" aria-label="${t}"><h2>${t}</h2><div class="fp-g">${a.map(x=>fpRow(x,B.sport)).join('')}</div></section>`:'';
+  const rows=(t,a)=>a.length?`<section class="fp-b" aria-label="${t}"><h2>${t}</h2>${t==='Up next'&&Retro.on()?'<p class="sg-nt">Scores shown are the model’s projections.</p>':''}<div class="fp-g">${a.map(x=>fpRow(x,B.sport)).join('')}</div></section>`:'';
   return `<section class="fp-top" aria-label="Front page"><div class="fp-np">The Game Center</div><div class="fp-mh"><span>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</span><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${chips}</section>
   <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3" style="--n:${Math.min(3,B.sec.length+(B.next?1:0))}">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
   ${rows('Also playing',B.live)}${rows('Up next',B.pre)}${rows('Finals',B.post)}${B.sport?`<button class="nx-btn fp-full" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button>`:''}`;
@@ -4966,7 +4967,7 @@ if(!store.get('favseed')){ store.set('favseed','1');   // his five, followed onc
   [['nfl','2','BUF','Bills'],['nfl','25','SF','49ers'],['nfl','12','KC','Chiefs'],['nfl','8','DET','Lions'],['mlb','18','HOU','Astros']].forEach(([lg,id,abbr,name])=>{ if(!S.fav[lg+'|'+id]) S.fav[lg+'|'+id]={lg,id,abbr,name}; });
   store.set('fav',JSON.stringify(S.fav)); }
 const NFLN={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',KC:'Chiefs',LA:'Rams',LAC:'Chargers',LV:'Raiders',MIA:'Dolphins',MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',PHI:'Eagles',PIT:'Steelers',SEA:'Seahawks',SF:'49ers',TB:'Buccaneers',TEN:'Titans',WAS:'Commanders'};
-const lgDir=()=>document.documentElement.classList.contains('retro')?'500':'500-dark';   // Retro's pages are light, so they use ESPN's regular logos
+const lgDir=()=>'500-dark';
 const nflLogo=t=>`https://a.espncdn.com/i/teamlogos/nfl/${lgDir()}/${({LA:'lar',WAS:'wsh'})[t]||t.toLowerCase()}.png`;
 const hmPct=v=>v>=99.5&&v<100?'99+%':v>0&&v<1?'under 1%':Math.round(v)+'%';
 function hmLoad(){   // everything here loads once and fills in when it lands

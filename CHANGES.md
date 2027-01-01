@@ -1,3 +1,13 @@
+# Retro look is now black-border trading cards (Dec 31, 2026)
+
+- The owner switched from the orange soda sticker album (A3-4) to mockup **A1, Black border**. Same switch (`mgc_retro`), same pages; the old colors are gone (they're in git before this commit).
+- **Look:** near-black page, black cards with a 2px cream edge, mustard lowercase Caprasimo headings, sunburst panels (CSS `repeating-conic-gradient`).
+- **Home:** the lead's art sits on a sunburst. Also playing, Up next and Finals are cards with both team colors, time and pick (`fpStk`). Before a game the numbers are the model's projected score, and a line under Up next says so.
+- **War Room:** the matchup header is two cards with each logo on a sunburst; Who's stronger has big ranks in team colors around the bar. CSS only.
+- **Streak Board:** each player is a card with the streak as the big number, and a poster on top for the longest streak in the filtered list (games that haven't started only; `.rb`, hidden unless Retro is on).
+- The page is dark again, so the light-page special cases were removed: `arDeep`, the darker chart lines and the regular logos (`lgDir` is always 500-dark).
+- BUILD 2026-12-31-rt4.
+
 # NBA opening-line paper test (Dec 31, 2026)
 
 - The owner asked for an early-line test in every sport. Only the NBA held up, mostly October to December, and he said yes to tracking it on paper.

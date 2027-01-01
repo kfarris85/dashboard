@@ -1739,7 +1739,7 @@ html.fp main.wrap{--ink:#fff;--muted:#A3B0C7;--line:#2A385A;--live:#FF8A95;--rul
 .fp-np{font:400 clamp(38px,9.5vw,64px)/1.05 UnifrakturMaguntia,'Old English Text MT',var(--f-an);text-align:center;white-space:nowrap;margin-bottom:7px}.fp-mh{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--ink);border-bottom:4px double var(--ink);padding:6px 2px;margin-bottom:13px;font-size:14px}
 .fp .hx-chip{border-radius:0;border-color:var(--rule);color:var(--ink)}.fp .hx-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#0A0F1C}.fp .bd-t{margin:0}.fp .bd-t .hx-chip.lv[aria-pressed="false"]{color:var(--live);border-color:var(--live)}
 .fp-w1{display:flex;flex-direction:column;gap:20px;min-width:0}
-.fp-l{container-type:inline-size;min-width:0;margin:0 -16px;padding:14px 16px 20px;background:var(--fl);--live:var(--tint);--accent:var(--tint)}.fp-hb{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+.fp-l{container-type:inline-size;min-width:0;margin:0 -16px;padding:14px 16px 20px;background:var(--fl);--live:var(--tint);--accent:var(--tint)}.fp-ray{display:block}.fp-hb{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
 .fp-k{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.fp-k b{color:var(--accent)}.fp-k em{font-style:normal;font-weight:700;color:var(--live)}
 .fp-h1{display:block;font-family:var(--f-an);font-weight:900;line-height:1.05;letter-spacing:-.015em;padding-bottom:.06em;text-wrap:balance;overflow-wrap:break-word}
 .fp-a{position:relative;display:block;width:100%}.fp-a.flat{aspect-ratio:120/28}.fp-a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1949,101 +1949,74 @@ html.nx .nx-tl>summary{color:var(--ink);font-weight:600;font-size:14px;scroll-ma
 @media (max-width:420px){.ts-g{grid-template-columns:62px minmax(0,1fr) auto 50px;gap:0 6px}.ts-g.up,.ts-g:not(:has(.ts-w)){grid-template-columns:62px minmax(0,1fr) auto}.ts-d,.ts-w{font-size:12.5px}}
 .xo .tlink::after{content:'';display:inline-block;width:6px;height:6px;margin-left:7px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);vertical-align:.14em}
 
-/* ===== Dec 31 2026: Retro look (orange soda sticker album). On only with html.retro: Menu > Tools > Retro look. Every page, the Arena and the ticker included. ===== */
-html.retro{--bg:#FFDDA6;--panel:#FFF8EA;--panel2:#FFEBC8;--ink:#3A1B0C;--muted:#74503A;--line:#E3BC85;--accent:#A83708;--accent-soft:#FFDDBB;--good:#0F6660;--good-soft:#CFE9E0;--bad:#B01F2E;--bad-soft:#FBD8CE;--warn:#8A4B00;--warn-soft:#FFE0A3;--purple:#5E3A9E;--purple-soft:#EADDF5;--live:#C01A2C;--home:#1F5688;--away:#7E4E22;--nx-side:#B53F0A;--nx-hi:#FFEBC8;--nx-hiink:#A83708;--nx-feat:#FFF1D2;--nx-featline:#E3BC85;--nx-sky:#1F5688;--nx-on:#FFFFFF;--f-display:"Barlow Semi Condensed","Inter Tight",system-ui,sans-serif;--f-body:"Barlow Semi Condensed","Inter",system-ui,sans-serif;--f-mono:"Barlow Semi Condensed",ui-monospace,monospace;--f-re:Caprasimo,Georgia,serif;color-scheme:light;font-synthesis:none}
-html.retro :is(.top,.bar,#tabs,.nxbb,.nxrail){--bg:#8F2F05;--panel:#9C3506;--panel2:#9C3506;--ink:#FFFFFF;--muted:#FFEBD6;--line:#D4703A;--accent:#FFE08A;--accent-soft:#8F2F05;--good:#C9F2D9;--good-soft:#7E2903;--live:#FFFFFF;--home:#FFE9BF;--nx-hi:#FFFFFF;--nx-hiink:#9C3506;--nx-sky:#FFE08A;--nx-on:#3A1B0C;color:var(--ink)}
-html.retro .top{background:var(--nx-side)}
-html.retro .brand h1,html.retro .nx-card h2,html.retro .nxh .nx-sh h2,html.retro .nx-dayh h3,html.retro .panel>h3,html.retro .wc-s,html.retro .wn h3{font-family:var(--f-re);font-weight:400;letter-spacing:0}
-html.retro .brand h1{font-size:21px}
+/* ===== Dec 31 2026: Retro look (1971 black-border trading cards; it was an orange soda sticker album for a few hours). On only with html.retro: Menu > Tools > Retro look.
+   Near-black page, black cards with a cream edge, mustard lowercase headings, sunburst panels. Every page, the Arena and the ticker included. ===== */
+html.retro{--bg:#211915;--panel:#0B0908;--panel2:#1B130E;--ink:#F6EBCB;--muted:#CDBE9C;--line:#5A4A3B;--accent:#FFC93C;--accent-soft:#3D2F0F;--good:#6FD3B4;--good-soft:#12362E;--bad:#FF8F78;--bad-soft:#45180F;--warn:#FFC93C;--warn-soft:#3D2F0F;--purple:#B7A6FF;--purple-soft:#2A2148;--live:#FF7A5C;--home:#5CC9BF;--away:#E0A465;--nx-side:#0B0908;--nx-hi:#FFC93C;--nx-hiink:#23170F;--nx-feat:#1B130E;--nx-featline:#5A4A3B;--nx-sky:#5CC9BF;--nx-on:#23170F;--f-display:"Barlow Semi Condensed","Inter Tight",system-ui,sans-serif;--f-body:"Barlow Semi Condensed","Inter",system-ui,sans-serif;--f-mono:"Barlow Semi Condensed",ui-monospace,monospace;--f-re:Caprasimo,Georgia,serif;color-scheme:dark;font-synthesis:none}
+html.retro :is(.brand h1,.nx-card .nx-sh h2,.nx-card>h2,.nxh .nx-sh h2,.nx-dayh h3,.panel>h3,.wc-s,.wn h3){font-family:var(--f-re);font-weight:400;letter-spacing:0}
+html.retro :is(.brand h1,.nx-card .nx-sh h2,.nx-card>h2,.nxh .nx-sh h2,.nx-dayh h3,.panel>h3,.wn h3){color:#FFC93C;text-transform:lowercase}
+html.retro .brand h1{font-size:23px}
+html.retro .brand h1+*{color:#FF8A5C}
 html.retro .wc-s{font-size:33px}
-html.retro .wc-l{background:#fff}
-/* stickers: a white edge and a soft shadow */
-html.retro :is(.nr,.nx-card,.panel,.game,.mm-c,.mvr){box-shadow:0 2px 5px rgba(92,42,10,.22)}
-html.retro .nx-card,html.retro .panel{background:#FFF8EA}
-html.retro .nx-heat.h0{color:#FFFFFF;background:#B01F2E}html.retro .nx-heat.h1{color:#FFFFFF;background:#B3470A}html.retro .nx-heat.h2{color:#3A1B0C;background:#F5BE4B}html.retro .nx-heat.h3{color:#FFFFFF;background:#61700F}html.retro .nx-heat.h4{color:#FFFFFF;background:#1E7A4C}html.retro .nx-heat.h5{color:#FFFFFF;background:#0F6660}
-html.retro .nx-n.lv{background:#FFFFFF;color:#B01F2E}
-html.retro .mt-b s,html.retro .ax-sw i{background:#EBCB98}
-html.retro .bp-b tr:not(.w) td,html.retro .bp-b>span{color:#5A3A28}
-html.retro .ppath small.bad{color:#B01F2E}
-html.retro .nx-sw .on{color:#9C3506}
-html.retro #scrim,html.retro .nx-sh-bg{background:rgba(58,27,12,.55)}
-html.retro .bd-t .hx-chip.lv[aria-pressed="false"]{color:var(--live)}
-/* Home and Brackets: same pages, sticker-album lettering on the peach page */
-html.retro.fp main.wrap{--ink:#3A1B0C;--muted:#74503A;--line:#DDB47A;--live:#B01F2E;--rule:#A83708;--f-an:Caprasimo,Georgia,serif;--f-tx:"Barlow Semi Condensed",system-ui,sans-serif}
-html.retro .fp-np{font-family:var(--f-re);color:#A83708}
-html.retro :is(.fp-h1,.fp-h2,.fp-t h3,.fp-b h2,.fp .nx-card .nx-sh h2,.fp-y,.fp-vs b,.bp-p b,.fp .mt-n b){font-weight:400;letter-spacing:0}
-html.retro.fp .nx-card{background:none;box-shadow:none}
-html.retro .fp-l{--ink:#FFFFFF;--muted:#F3E6D8;--line:rgba(255,255,255,.35);color:#FFFFFF;border:6px solid #FFFFFF;box-shadow:0 3px 8px rgba(92,42,10,.35);margin-inline:0}
-html.retro.fp :is(.hx-chip,.nx-seg button)[aria-pressed="true"]{background:#A83708;border-color:#A83708;color:#FFFFFF}
-html.retro .nxh .fp-m[aria-pressed="true"]{background:#A83708;color:#FFFFFF}
-html.retro :is(.nxh .fp-n,.nxh .bp-p){background:#0F6660;border-color:#0F6660;color:#FFFFFF}
-html.retro :is(.fp-n,.bp-p)>span:first-child{color:#FFD36B}
-html.retro :is(.zn-go){background:#A83708;color:#FFFFFF}
-
-html.retro .zn-c>div p{color:#5A3A28}
-html.retro .pp-c small{color:#3A1B0C}
-
-/* the album: games are stickers, tilted a little; a game that hasn't started is an empty slot on Home */
-html.retro .game.wc{border:5px solid #FFFFFF;border-radius:6px;box-shadow:0 2px 6px rgba(92,42,10,.3);transform:rotate(-.35deg)}
-html.retro .game.wc:nth-of-type(even){transform:rotate(.4deg)}
-html.retro .games{gap:16px}
-html.retro .fp-l{transform:rotate(-.4deg)}
-html.retro .fp-g:has(>.sg){grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 14px;padding-top:8px}
-.sg{position:relative;display:flex;min-width:0;background:#FFFFFF;padding:6px;box-shadow:0 2px 5px rgba(92,42,10,.32);transform:rotate(-1deg)}
-.sg:nth-child(even){transform:rotate(.9deg)}
-.sg:nth-child(3n){transform:rotate(.5deg)}
-.sg>button:first-child{flex:1;min-width:0;display:flex;flex-direction:column;padding:0;border:0;background:none;color:#3A1B0C;font:15px/1.3 var(--f-body);text-align:left;cursor:pointer}
-.sg-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.sg-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:72px;padding:8px 4px;text-align:center;color:#FFFFFF;font-weight:600;font-size:14.5px;line-height:1.1}
-.sg-t>span{max-width:100%;overflow-wrap:anywhere}
+html.retro :is(.nxbb,.nxrail,#tabs) [aria-current]:is([aria-current="true"],[aria-current="page"]){background:#FFC93C;color:#23170F}
+html.retro :is(.nx-card,.panel,.mm-c,.mvr,.game,.pg2-hd,.ufc-c){border:2px solid #F6EBCB;border-radius:12px}
+html.retro .nr{border:2px solid #F6EBCB;border-radius:12px}
+html.retro .nx-heat.h0{color:#FFFFFF;background:#C93420}html.retro .nx-heat.h1{color:#FFFFFF;background:#B3470A}html.retro .nx-heat.h2{color:#23170F;background:#FFC93C}html.retro .nx-heat.h3{color:#FFFFFF;background:#61700F}html.retro .nx-heat.h4{color:#FFFFFF;background:#1B7F79}html.retro .nx-heat.h5{color:#FFFFFF;background:#0B6B4A}
+html.retro .mt-b s{background:#3F3227}
+html.retro .nx-n.lv{background:#C93420;color:#FFFFFF}
+html.retro .nx-sw .on{background:#FFC93C;color:#23170F}
+html.retro #scrim,html.retro .nx-sh-bg{background:rgba(0,0,0,.66)}
+/* Home and Brackets */
+html.retro.fp main.wrap{--ink:#F6EBCB;--muted:#CDBE9C;--line:#5A4A3B;--live:#FF7A5C;--rule:#6B5A49;--f-an:Caprasimo,Georgia,serif;--f-tx:"Barlow Semi Condensed",system-ui,sans-serif}
+html.retro :is(.fp-np,.fp-h1,.fp-h2,.fp-t h3,.fp-b h2,.fp .nx-card .nx-sh h2,.fp-y,.fp-vs b,.bp-p b,.fp .mt-n b){font-weight:400;letter-spacing:0}
+html.retro .fp-np{font-family:var(--f-re);color:#FFC93C;text-transform:lowercase}
+html.retro :is(.fp-h1,.fp-h2,.fp-t h3,.fp-b h2,.fp .nx-card .nx-sh h2){text-transform:lowercase}
+html.retro :is(.fp-h1,.fp-b h2,.fp .nx-card .nx-sh h2){color:#FFC93C}
+html.retro.fp .nx-card{background:none;border:0;border-radius:0}
+html.retro .fp-l{--ink:#F6EBCB;--muted:#CDBE9C;--line:rgba(246,235,203,.3);--accent:#FF8A5C;--live:#FF8A5C;color:#F6EBCB;background:#0B0908;border:2px solid #F6EBCB;border-radius:12px;margin-inline:0;padding:14px}
+html.retro .fp-ray{display:block;padding:18px 14px;border-radius:8px;background:repeating-conic-gradient(from 5deg at 50% 85%,#1F8A84 0 10deg,#2BA59B 10deg 20deg)}
+html.retro :is(.fp-s,.fp-r){--rule:#5A4A3B}
+html.retro.fp :is(.hx-chip,.nx-seg button)[aria-pressed="true"],html.retro .nxh .fp-m[aria-pressed="true"]{background:#FFC93C;border-color:#FFC93C;color:#23170F}
+html.retro :is(.nxh .fp-n,.nxh .bp-p){background:#0B0908;border:2px solid #F6EBCB;border-radius:12px;color:#F6EBCB}
+html.retro :is(.fp-n,.bp-p)>span:first-child{color:#FF8A5C}
+html.retro .fp-n .fp-h2{color:#FFC93C}
+html.retro .zn-go{background:#FFC93C;color:#23170F}
+/* games are cards: both team colors, then the time and the pick. Before a game the numbers are the model's projected score. */
+html.retro .game.wc{background:#0B0908;border:2px solid #F6EBCB;border-radius:12px;overflow:hidden}
+html.retro .games{gap:14px}
+html.retro .fp-g:has(>.sg){grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px 14px;padding-top:8px}
+.sg-nt{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.sg{position:relative;min-width:0;background:#0B0908;border:2px solid #F6EBCB;border-radius:12px;padding:5px}
+.sg>button:first-child{display:grid;grid-template-columns:minmax(0,1fr) 92px;width:100%;padding:0;border:0;background:none;color:#F6EBCB;font:15px/1.3 var(--f-body);text-align:left;cursor:pointer}
+.sg-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:7px;overflow:hidden}
+.sg-t{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:46px;box-sizing:border-box;padding:5px 9px;color:#FFFFFF;font-weight:600;font-size:15px;line-height:1.08}
+.sg-t>span{min-width:0;overflow-wrap:anywhere}
 .sg-t.a{background:var(--ba)}.sg-t.h{background:var(--bh)}
-.sg-t b{font:400 27px/1 Caprasimo,Georgia,serif;font-variant-numeric:lining-nums}
-.sg-f{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:7px 44px 2px 2px}
-.sg-f em{font-style:normal;font-weight:700;font-size:14px}.sg-f em.in{color:#B01F2E}
-.sg-f small{font-size:13px;line-height:1.25;color:#74503A}
-.nxh .sg>.fp-m{position:absolute;right:6px;bottom:6px;border-color:#E3BC85;border-radius:8px;background:#FFFFFF;color:#3A1B0C}
-.sg.pre{background:none;box-shadow:none;transform:none;border:2px dashed #A9763F;padding:4px}
-.sg.pre .sg-b{grid-template-columns:minmax(0,1fr)}
-.sg.pre .sg-t{min-height:0;padding:5px 4px;background:none;color:#3A1B0C;font-size:16px}
-.sg.pre .sg-t.h::before{content:'at';font-weight:500;font-size:13px;color:#74503A}
-.sg.pre .sg-b{margin-block:auto}
-.sg.pre .sg-t{gap:1px;padding-block:3px}
-.sg.pre .fp-m{background:none}
-@media(prefers-reduced-motion:no-preference){.sg,html.retro .game.wc{transition:transform .15s}.sg:not(.pre):hover,html.retro .game.wc:hover{transform:none}}
-
-/* the Arena: peach page; the board and field sit in a chocolate frame with a white sticker edge. Team colors come from arHues (darkened for this page) and arHuesNavy (on the board). */
-html.retro .ax{--am:#A83708;--st:#C98A4B;--sel:#A83708}
-html.retro .ax .ax-tabs button span{color:#B01F2E}
-html.retro .ax-sw i{background:#D9A868}html.retro .ax-sw i::after{background:#FFFFFF}html.retro .ax-sw[aria-pressed="true"] i::after{background:#FFFFFF}
-html.retro .ax :is(.ax-gm button,.ax-fg button,.ax-sel.on,.ax-bt button,.ar-tog button):is([aria-pressed="true"],[aria-expanded="true"],.on),html.retro .ax .ax-sel.on{color:#FFFFFF}
-html.retro .ax-gm button:not([aria-pressed="true"]):hover,html.retro .ax-bt button:not([aria-expanded="true"]):hover{background:#FFEBC8}
-html.retro .ax .ax-c,html.retro .ax .ax-c.lv span{color:#5A3A28}html.retro .ax .ax-c b{color:#3A1B0C}html.retro .ax .ax-c b.lo{color:#74503A}html.retro .ax .ax-c.on :is(b,b.lo){color:#A83708}html.retro .ax .ax-c.on span{color:#3A1B0C}html.retro .ax .ax-c span i{color:#FFFFFF}
-html.retro :is(.ax-msg,.ax-sub,.ax-n,.ax-last,.zn-cv+div p){color:#5A3A28}
-html.retro .ax :is(h1,h2,.ax-h h3,.ax-hl){font-weight:400;letter-spacing:0}
-html.retro .ax-rows em.good{color:#0F6660}html.retro .ax-rows em.bad{color:#B01F2E}
-html.retro .ax-w polyline{stroke:#3A1B0C}html.retro .ax-w .m,html.retro .ax-mn .b0{stroke:#A9763F}html.retro .ax-w i{background:#FFFFFF;box-shadow:0 0 0 2px #3A1B0C}html.retro .ax-w span{text-shadow:0 0 4px #FFDDA6,0 0 4px #FFDDA6}
-html.retro .ax-in .ar-dcf{background:#2F7D43}
-html.retro .ax-fr{--ink:#FFFFFF;--muted:#EBD3B2;--line:#5C3520;--am:#FFD36B;--st:#7A4A22;--sel:#8F3A0C;--accent:#FFD36B;--panel:#2B170E;--panel2:#3A2114;--bg:#1E0F08;--live:#FF9A8C;--good:#8FE0B4;--bad:#FFA598;color:#FFFFFF;background:#2B170E;border-color:#FFFFFF;box-shadow:0 3px 8px rgba(92,42,10,.4)}
-html.retro .ax-f{background:#2B170E}html.retro .ax-sel:not(.on){background:#3A2114}html.retro .ax-sel :is(option,optgroup){background:#2B170E}html.retro .ax-fg button:not([aria-pressed="true"]):hover{background:#3A2114}
-html.retro .ar-bd{background:#24120A}html.retro .bd-s{background:color-mix(in srgb,var(--tca) 72%,#24120A)}html.retro .bd-s.h{background:color-mix(in srgb,var(--tch) 72%,#24120A)}
-html.retro :is(.bd-p,.ax .ar-bw.hk .bd-p){background:#140904}html.retro .bd-w,html.retro .ar-bd .ar-ls thead th{border-color:#7A4A22}html.retro .ar-bd .ar-ls thead th,html.retro .bd-p .ar-sub{color:#EBD3B2}html.retro .bd-c>b{color:#FFD36B;font-family:var(--f-re);font-weight:400}html.retro .bd-t em{color:#F6EBDD}html.retro .bd-n>b{font-family:var(--f-re);font-weight:400;letter-spacing:0}html.retro .bd-n.lo>b{color:#DCC3A8}
-html.retro .ar-bw.fb{background:radial-gradient(circle,#4A2A18 1.9px,transparent 2.3px) 0 0/10px 9px #2B170E}html.retro .ax .ar-bw.fb .ar-3d{background:linear-gradient(transparent 22px,#2B170E 22px)}
-html.retro .ar-turf .t0{fill:#2F7D43}html.retro .ar-turf .t1{fill:#2A7039}html.retro .ar-turf .ln{stroke:#CFE6CF}html.retro .ar-turf .ln.mid{stroke:#FFFFFF}html.retro .ar-turf .sd{stroke:#FFFFFF}
-html.retro .ax-none{background:rgba(43,23,14,.95)}html.retro .ax .ar-pre{background:rgba(43,23,14,.93)}html.retro .ax .ax-fr .ax-none button{color:#FFD36B}
-html.retro .ax-mf b{color:#FFFFFF}
-html.retro .ax .ar-bw.fb .ar-bd{box-shadow:0 0 0 4px #7A4A22}html.retro .ar-zone .zbg{fill:#24120A}html.retro .ax :is(.ar-leg i,.ar-leg .c){box-shadow:0 0 0 1px rgba(58,27,12,.45)}
-/* plays */
-html.retro .ar-p>b{background:#F3DDB8;color:#3A1B0C}html.retro .ar-p>b.up{color:#FFFFFF;background:#1E7A4C}html.retro .ar-p>b.dn{color:#FFFFFF;background:#B01F2E}html.retro .ar-p>b.td{color:#FFFFFF;background:#0F6660}html.retro .ar-p>b.to{color:#FFFFFF;background:#6B3FA0}html.retro .ar-p>b.yc{color:#3A1B0C}
-html.retro .ar-p.new{background:rgba(168,55,8,.08)}html.retro .ar-h em.hot{color:#A83708}html.retro .ar-dcr.td .ar-dcres b{color:#0F6660}html.retro .ar-dcr.to .ar-dcres b{color:#6B3FA0}
-html.retro .ar-rzb{background:#B01F2E;color:#FFFFFF}html.retro .ar-rzbar b{color:#B01F2E}
-html.retro .ax-in .ar-leg i.c.f{background:var(--ink)}
-/* golf */
-html.retro :is(.under,.pg2 .under,.pg2-sc.bir){color:#B01F2E}html.retro .pg2-sc.eag{color:#8A4B00;border-color:#C98A00;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #C98A00}html.retro .pg2-sc.bog{color:#1F5688;border-color:#2F7FC1}html.retro .pg2-sc.dbl{color:#1D3FAE;border-color:#1D4ED8}
-html.retro .pg2-rl{color:#A83708}html.retro .pg2-cut span{color:#8A4B00;border-color:#C98A00}html.retro :is(.pg2-strip,.pg2-leg) i.eag{background:#D99A00}
+.sg-t b{flex:none;font:400 23px/1 Caprasimo,Georgia,serif;font-variant-numeric:lining-nums}
+.sg-f{display:contents}
+.sg-f em{align-self:center;padding:0 5px 0 6px;text-align:right;font-style:normal;font-weight:700;font-size:14px;line-height:1.2;color:#FFC93C}.sg-f em.in{color:#FF8A5C}
+.sg-f small{grid-column:1/-1;min-height:34px;display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;padding:3px 44px 0 5px;font-size:14px;line-height:1.25;color:#CDBE9C}.sg-f small b{color:#F6EBCB}
+.nxh .sg>.fp-m{position:absolute;right:5px;bottom:5px;width:34px;height:32px;min-height:0;border-color:#6B5A49;border-radius:7px;background:#0B0908;color:#F6EBCB}
+/* the Arena: the board and field sit in a cream-edged card */
+html.retro .ax{--am:#FFC93C;--st:#6B5A49;--sel:#FFC93C}
+html.retro .ax :is(.ax-gm button,.ax-fg button,.ax-sel.on,.ax-bt button,.ar-tog button):is([aria-pressed="true"],[aria-expanded="true"],.on),html.retro .ax .ax-sel.on{color:#23170F}
+html.retro .ax-sw i{background:#4A3B2E}html.retro .ax-sw[aria-pressed="true"] i{background:#FFC93C}
+html.retro .ax-gm button:not([aria-pressed="true"]):hover,html.retro .ax-bt button:not([aria-expanded="true"]):hover{background:#3A2A1F}
+html.retro :is(.ax-msg,.ax-sub,.ax-n,.ax-last,.zn-cv+div p,.zn-c>div p){color:#E3D6B4}
+html.retro .ax .ax-c,html.retro .ax .ax-c.lv span{color:#CDBE9C}html.retro .ax .ax-c b{color:#F6EBCB}html.retro .ax .ax-c b.lo{color:#B3A385}html.retro .ax .ax-c.on :is(b,b.lo){color:#FFC93C}html.retro .ax .ax-c span i{color:#FFFFFF}
+html.retro .ax :is(h1,h2,.ax-h h3,.ax-hl){font-weight:400;letter-spacing:0;text-transform:lowercase}html.retro .ax :is(h2,.ax-hl){color:#FFC93C}
+html.retro .ax-w polyline{stroke:#F6EBCB}html.retro .ax-w .m,html.retro .ax-mn .b0{stroke:#6B5A49}html.retro .ax-w span{text-shadow:0 0 4px #211915,0 0 4px #211915}
+html.retro .ax-fr{--ink:#F6EBCB;--muted:#CDBE9C;--line:#5A4A3B;--panel:#0B0908;--panel2:#1B130E;--bg:#0B0908;color:#F6EBCB;background:#0B0908;border:2px solid #F6EBCB;border-radius:12px}
+html.retro .ax-f{background:#0B0908}html.retro .ax-sel:not(.on){background:#1B130E}html.retro .ax-sel :is(option,optgroup){background:#0B0908;color:#F6EBCB}html.retro .ax-fg button:not([aria-pressed="true"]):hover{background:#3A2A1F}
+html.retro .ar-bd{background:#0B0908}html.retro .bd-s{background:color-mix(in srgb,var(--tca) 76%,#0B0908)}html.retro .bd-s.h{background:color-mix(in srgb,var(--tch) 76%,#0B0908)}
+html.retro :is(.bd-p,.ax .ar-bw.hk .bd-p){background:#0B0908}html.retro .bd-w,html.retro .ar-bd .ar-ls thead th{border-color:#5A4A3B}html.retro .ar-bd .ar-ls thead th,html.retro .bd-p .ar-sub{color:#CDBE9C}html.retro .bd-c>b{color:#FFC93C;font-family:var(--f-re);font-weight:400}html.retro .bd-t em{color:#F6EBCB}html.retro .bd-n>b{font-family:var(--f-re);font-weight:400;letter-spacing:0}html.retro .bd-n.lo>b{color:#D8C9A6}
+html.retro .ar-bw.fb{background:repeating-conic-gradient(from 5deg at 50% 85%,#1F8A84 0 10deg,#2BA59B 10deg 20deg)}html.retro .ax .ar-bw.fb .ar-3d{background:none}html.retro .ax .ar-bw.fb .ar-bd{box-shadow:0 0 0 4px #0B0908}
+html.retro .ar-turf .t0{fill:#2F7D43}html.retro .ar-turf .t1{fill:#2A7039}html.retro .ar-turf .ln{stroke:#CFE6CF}html.retro .ar-turf .ln.mid,html.retro .ar-turf .sd{stroke:#FFFFFF}
+html.retro .ax-none,html.retro .ax .ar-pre{background:rgba(11,9,8,.94)}html.retro .ar-zone .zbg{fill:#0B0908}
+html.retro .ar-p>b:not([class]){background:#3A2A1F;color:#F6EBCB}html.retro .ar-p.new{background:rgba(255,201,60,.1)}
 /* the weekly issue reader */
-html.retro #znr{background:#2B170E}html.retro .zn-nv i{background:#7A4A22}html.retro .zn-nv i.on{background:#FFD36B}html.retro .zn-nv button{border-color:#C98A4B}html.retro .zn-nv button:last-child{background:#FFD36B;border-color:#FFD36B;color:#2B170E}
-/* the scores ticker: the same scoreboard in brown */
-html.retro .tick.led{background:#24120A;border-color:#5C2A10}html.retro .tick.led .tk-sep{background:#5C3520}html.retro .tk-i.lt:hover{background:#3A2114}html.retro .lt-lg{color:#D9BC98}html.retro .lt-st span:not(.lt-lg){color:#EBD3B2}html.retro .tk-i.lt .lt-st b.lv,html.retro .lt-dot.bad~x{color:#FF8A78}html.retro .tk-i.lt .lt-st b{color:#FFD36B}html.retro .tk-i.lt .lt-st b.lv{color:#FF8A78}
+html.retro #znr{background:#0B0908}html.retro .zn-nv i{background:#5A4A3B}html.retro .zn-nv i.on{background:#FFC93C}html.retro .zn-nv button{border-color:#F6EBCB}html.retro .zn-nv button:last-child{background:#FFC93C;border-color:#FFC93C;color:#23170F}
+/* the scores ticker */
+html.retro .tick.led{background:#0B0908;border-color:#5A4A3B}html.retro .tick.led .tk-sep{background:#5A4A3B}html.retro .tk-i.lt:hover{background:#1B130E}html.retro .lt-lg{color:#CDBE9C}html.retro .lt-st span:not(.lt-lg){color:#E3D6B4}html.retro .tk-i.lt .lt-st b{color:#FFC93C}html.retro .tk-i.lt .lt-st b.lv{color:#FF8A5C}
 
 /* What's New */
 .nx-nb{font:700 11px/1 var(--f-body);background:var(--accent);color:var(--nx-on);border-radius:999px;padding:4px 8px;margin-left:auto;white-space:nowrap}
