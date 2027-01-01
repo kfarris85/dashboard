@@ -1,3 +1,7 @@
+# NBA power page records (Jan 1, 2027)
+
+`nba_ranks()` adds the games graded since the power file was made, so the records are current each morning instead of after the afternoon run.
+
 # Live scores timed to ESPN's own refresh; Arena and ticker share one set of scores (Jan 1, 2027)
 
 The owner asked for a better way to keep live games accurate.

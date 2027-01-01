@@ -740,6 +740,17 @@ def nba_ranks():
         for side, k in gm.items():
             if side in teams and teams[side].get(k):
                 teams[side][k] -= 1
+    rd = os.path.join(DATA, 'nba', 'results')      # Jan 1 2027: the power file is made before that day's games, so records ran a day behind until the afternoon
+    for n in sorted(os.listdir(rd)) if os.path.isdir(rd) else []:
+        if not re.match(r'^\d{4}-\d\d-\d\d\.csv$', n) or n[:10] < asof.isoformat():
+            continue
+        fin = list(csv.DictReader(open(os.path.join(rd, n), encoding='utf-8')))
+        if len(fin) == 1 and '12-09' <= n[5:10] <= '12-20':
+            continue                               # the Cup final
+        for r in fin:
+            m = re.match(r'^(\S+) (\d+)–(\S+) (\d+)', r['Final'])
+            if m and m[1] in teams and m[3] in teams:
+                hw = int(m[4]) > int(m[2]); teams[m[3]]['w' if hw else 'l'] += 1; teams[m[1]]['l' if hw else 'w'] += 1
     if len(teams) != 30:
         raise RuntimeError(f'expected 30 NBA teams, got {len(teams)}')
     top = min(teams.values(), key=lambda t: t['rank'])
