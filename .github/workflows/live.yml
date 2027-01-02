@@ -42,6 +42,8 @@ jobs:
           python3 -I scripts/live_tracker.py . || echo "LIVE_FAILED=1" >> "$GITHUB_ENV"
       - name: Who changed teams (ESPN rosters, at most every 3 hours)
         if: env.SKIP != '1'
+        timeout-minutes: 2        # an ESPN slowdown here must not use up the job's 10 minutes before the commit step
+        continue-on-error: true
         run: python3 -I scripts/rosters.py . --max-age 3 || echo "a roster read failed - that league keeps its last list"
       - name: Early lines (price every new line from the saved ratings, Dec 26 2026)
         if: env.SKIP != '1'
