@@ -1,3 +1,13 @@
+# UI round 2: easier to read (Jan 2, 2027)
+
+BUILD `2027-01-02-read1`, `gc-v1307`; War Room `mr-v39`; Streak Board `sb-v157`. From the same design review.
+
+- **Color:** dark text on the amber "Read it" button. Ticker team codes use true contrast, 4.5 to 1 (`ledCol()`). War Room tiles pick the better of white or near-black text.
+- **Game counts:** Home says "this week" on NFL and college football and "Top 25" on college hoops. The Sports sheet adds the Top 25 count. War Room says "every school".
+- **Team names:** narrow bars use smaller type, so a ranked underdog's name and rank both fit.
+- **War Room:** site links on game pages and How it works. A loading message replaces the blank screen (`PEND()`).
+- **Streak Board:** text is 12px or larger. A search with no match says so, with Clear search (`noHit()`). Live clocks no longer fade out.
+
 # UI round 1: picks and taps (Jan 2, 2027)
 
 BUILD `2027-01-02-best1`, `gc-v1306`; War Room `mr-v38`; Streak Board `sb-v156`. From a design review of all three sites.

@@ -3888,11 +3888,11 @@ const tkReduced=()=>false; // Dec 4 2026: drift even with Reduce Motion / Remove
 S.ledTk=store.get('ledtk')!=='off';
 function ledCol(t){
   const ok=c=>c&&/^[0-9a-f]{6}$/i.test(c);
-  const lum=c=>{ const n=parseInt(c,16); return (0.2126*(n>>16&255)+0.7152*(n>>8&255)+0.0722*(n&255))/255; };
-  let best=null; for(const c of [t.color,t.alt]) if(ok(c)&&lum(c)>=0.22){ best=c; break; }
-  if(!best){ const c=ok(t.color)?t.color:ok(t.alt)?t.alt:'9aa4b2'; const n=parseInt(c,16), mix=v=>Math.round(v+(255-v)*0.55);
-    best=[mix(n>>16&255),mix(n>>8&255),mix(n&255)].map(v=>v.toString(16).padStart(2,'0')).join(''); }
-  return '#'+best;
+  /* Jan 2 2027: true contrast on the near-black panel (4.5 to 1). His first color if it reads, else the second, else the first one lightened just enough */
+  const lin=v=>{ v/=255; return v<=.04045?v/12.92:((v+.055)/1.055)**2.4; }, rgb=c=>[0,2,4].map(i=>parseInt(c.substr(i,2),16)), reads=a=>(.2126*lin(a[0])+.7152*lin(a[1])+.0722*lin(a[2])+.05)/.0527>=4.5;
+  const L=[t.color,t.alt].filter(ok), hit=L.find(c=>reads(rgb(c))); if(hit) return '#'+hit;
+  let a=rgb(L[0]||'9aa4b2'); for(let k=.05;k<1&&!reads(a);k+=.05) a=rgb(L[0]||'9aa4b2').map(v=>Math.round(v+(255-v)*k));
+  return '#'+a.map(v=>v.toString(16).padStart(2,'0')).join('');
 }
 function ledItemHTML({lg,g,p}){
   const multi=S.league==='home'||S.league==='arena', key=lg+'|'+g.id, sc=`${g.away.score}-${g.home.score}`;
@@ -4842,7 +4842,7 @@ function bdData(xs){
   const pre=(sport?of('pre'):xs.filter(x=>x.g.state==='pre'&&ymd(x.g.date)===today&&hhKey(x)!==lk)).sort((a,b)=>a.g.date-b.g.date||hxInt(b)-hxInt(a));
   const next=pre.find(x=>nxFav(x.lg,x.g))||pre.slice().sort((a,b)=>a.g.date-b.g.date||HH_W[b.lg]*hhRk(b)-HH_W[a.lg]*hhRk(a))[0]||null;
   return {t,sport,lead,sec,next,live:of('in').sort((a,b)=>bdFav(a,b)||fpScore(b)-fpScore(a)),pre:t==='live'?[]:pre.filter(x=>x!==next),post:of('post').sort((a,b)=>bdFav(a,b)||b.g.date-a.g.date),
-    tabs:[['live','Live',live.length],['today','Today',td.length],...lgs.map(l=>[l,HLG[l]||l.toUpperCase(),xs.filter(x=>x.lg===l).length])]};
+    tabs:[['live','Live',live.length],['today','Today',td.length],...lgs.map(l=>[l,HLG[l]||l.toUpperCase(),xs.filter(x=>x.lg===l).length,LEAGUES[l].nav!=='day'?'this week':l==='cbb'&&cbScope()==='top'?'Top 25':''])]};
 }
 const ofX=a=>(Math.max(0,Math.min(100,a))).toFixed(1)+'%';
 function ofSurf(x,c){   // what the lane's field, court, rink or pitch shows
@@ -4983,7 +4983,7 @@ function hmBest(){
 function fpHTML(B){
   const AR=window.__GC_AR; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
   S.hh.shown=[...B.sec,...B.live.slice(0,9)].map(hhKey); const d=new Date();
-  const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span></button>`).join('')}</div>`;
+  const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c,w])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span>${w?`<small>${w}</small>`:''}</button>`).join('')}</div>`;
   const rows=(t,a)=>a.length?`<section class="fp-b" aria-label="${t}"><h2>${t}</h2>${t==='Up next'&&Retro.on()?'<p class="sg-nt">Scores shown are the model’s projections.</p>':''}<div class="fp-g">${a.map(x=>fpRow(x,B.sport)).join('')}</div></section>`:'';
   return `<section class="fp-top" aria-label="Front page"><div class="fp-np">The Game Center</div><div class="fp-mh"><span>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</span><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${mrHTML()}${chips}</section>${B.sport?'':hmBest()}
   <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3" style="--n:${Math.min(3,B.sec.length+(B.next?1:0))}">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
@@ -5486,7 +5486,7 @@ function warBack(lg){ const f=S.warFrom; S.warFrom=null; if(!f||f.lg!==lg) retur
    none until Home had been opened, and old ones after that. The sheet now loads the scores itself and keeps them current while it's open. */
 function spCount(l){ const ev=S.home.ev[l]; if(!ev) return S.home.tr[l]&&!S.home.fl[l]?'Scores not loading':'Checking…';
   const t=ymd(new Date()), z=ev.filter(g=>g.state==='in'||ymd(g.date)===t), lv=z.filter(g=>g.state==='in').length; if(!z.length) return 'No games today';
-  return `${lv?`<em class="nx-live">${lv} live</em> `:''}${z.length} today${z.every(g=>g.state==='post')?', all final':''}`; }
+  return `${lv?`<em class="nx-live">${lv} live</em> `:''}${z.length} today${l==='cbb'?`, ${z.filter(g=>cbKeep('cbb',g)).length} Top 25`:''}${z.every(g=>g.state==='post')?', all final':''}`; }
 const spOpen=()=>{ const s=$('nxsheet'); return s&&!s.hidden&&s.classList.contains('on'); };
 function spFill(){ if(!$('nxsheet')||$('nxsheet').hidden) return; document.querySelectorAll('#nxsheet [data-spn]').forEach(e=>{ const h=spCount(e.dataset.spn); if(e.__h!==h){ e.innerHTML=h; e.__h=h; } }); }
 function spTick(){ const now=Date.now(); for(const l of NX_LG) if(HOME_LG.includes(l)&&inSeason(l)&&now-(S.home.tr[l]||0)>=Math.min(60000,homeEvery(l))) homeLg(l).then(spFill); }

@@ -1020,7 +1020,7 @@ html.nx .nxlg::-webkit-scrollbar{display:none}
   html.nx body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   html.nx #menubtn .hb{display:none}
 }
-.nxbb>*{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--f-body);text-decoration:none;position:relative}
+.nxbb>*{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border:0;background:transparent;color:var(--muted);font:600 12px/1 var(--f-body);text-decoration:none;position:relative}
 .nxbb>*[aria-current="true"]{color:var(--accent)}
 .nxbb svg{width:22px;height:22px}
 .nxbb .nx-n{position:absolute;top:6px;left:calc(50% + 6px);padding:2px 5px;font-size:11px}
@@ -1506,7 +1506,7 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 .hx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 10px;padding:0 16px}
 .hx-chips::-webkit-scrollbar{display:none}
 .hx-chip{flex:none;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13px/1 var(--f-body);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-.hx-chip span{font:600 11.5px/1 var(--f-mono)}
+.hx-chip span{font:600 11.5px/1 var(--f-mono)}.hx-chip small{grid-column:1/-1;font:500 12px/1 var(--f-body);opacity:.8}.hx-chip:has(small){display:inline-grid;grid-template-columns:auto auto;justify-content:center;gap:4px 6px;padding-block:4px}
 .hx-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--nx-on)}
 .hx-seg{margin-bottom:12px}
 .hx-seg button span{font:600 11.5px/1 var(--f-mono);margin-left:5px}
@@ -1699,7 +1699,7 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 .fp .nxh :is(span,b,h2,h3,p,em,small,button,i){font-variant-numeric:lining-nums!important}
 /* Dec 27 2026: Home as an old newspaper on the dashboard's navy, the lead on the leading team's color (html.fp is on only while Home is open) */
 html.fp main.wrap{--ink:#fff;--muted:#A3B0C7;--line:#2A385A;--live:#FF8A95;--rule:#6E80AB;--f-an:'Playfair Display',Georgia,'Times New Roman',serif;--f-tx:'PT Serif',Georgia,'Times New Roman',serif;color:var(--ink);font-family:var(--f-tx);font-variant-numeric:lining-nums}
-.fp .nxh{gap:20px;padding-top:16px;color:var(--ink)}.nxh button{color:var(--ink)}
+.fp .nxh{gap:20px;padding-top:16px;color:var(--ink)}.nxh button{color:var(--ink)}.nxh .zn-go{color:#14110A}
 .fp-np{font:400 clamp(38px,9.5vw,64px)/1.05 UnifrakturMaguntia,'Old English Text MT',var(--f-an);text-align:center;white-space:nowrap;margin-bottom:7px}.fp-mh{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--ink);border-bottom:4px double var(--ink);padding:6px 2px;margin-bottom:13px;font-size:14px}
 /* Dec 31 2026: best model records under the date */
 .fp-mh:has(+.mr-s){border-bottom-width:1px;border-bottom-style:solid;margin-bottom:0}
@@ -2020,7 +2020,7 @@ html.nx .games:has(>.wb){gap:18px 22px}
 .wb-s b{flex:1;min-width:0;font:700 15.5px/1.1 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wb-s.h b{text-align:right}.wb-s.d b{flex:none;font-size:13px;font-weight:600}
 .wb-s b i{font:600 12px/1 var(--f-body);margin-right:4px}.wb-s b .wb-fv{margin:0 0 0 4px}.wb-nm{display:none}
 .wb-s em{flex:none;font:800 21px/1 var(--f-body);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.wb-s.d em{font-size:15px}
-@container (min-width:128px){.wb-l{display:flex}}
+@container (min-width:150px){.wb-l{display:flex}}@container (max-width:149px){.wb-s b{font-size:14px;letter-spacing:-.02em;margin-inline:-4px}.wb-s b i{margin-right:2px}.wb-s em{font-size:18px}}
 @container (min-width:205px){.wb-ab{display:none}.wb-nm{display:inline}}
 .wb-e{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wb-a:focus-visible{outline:2px solid var(--nx-sky);outline-offset:4px;border-radius:10px}@media(hover:hover){.wb-a:hover .wb-b{filter:brightness(1.1)}}
