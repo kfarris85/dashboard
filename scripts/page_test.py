@@ -317,7 +317,7 @@ with sync_playwright() as p:
     pg.wait_for_selector("#nxh section, .hm-sports", timeout=60000)
     pg.wait_for_timeout(6000)
     check(not errs, "Game Center Home loads without errors" + (f": {errs[0]}" if errs else ""))
-    check(pg.locator("#nxh section, .hm-sec").count() > 0, "Home shows its sections")
+    check(pg.locator("#nxh section, .hm-sec").count() > 0 and pg.locator("#nxh .ol-l").count() == 0, "Home shows its sections")   # Jan 2 2027: .ol-l is the loading outline
 
     def open_view(l):
         pg.evaluate("l=>{ const b=document.querySelector('[data-l=\"'+l+'\"]'); if(b) b.click(); }", l)
