@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T08:12:33-06:00",
+ "updated": "2027-01-02T09:19:36-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -883,30 +883,30 @@
    }
   },
   "nhl": {
-   "n": 181,
-   "acc_model": 55.8,
-   "acc_market": 57.5,
-   "logloss_model": 0.6788,
-   "logloss_market": 0.6607,
-   "brier_model": 0.2433,
-   "brier_market": 0.2344,
+   "n": 186,
+   "acc_model": 55.4,
+   "acc_market": 56.5,
+   "logloss_model": 0.6794,
+   "logloss_market": 0.6618,
+   "brier_model": 0.2436,
+   "brier_market": 0.235,
    "cal": {
-    "n": 181,
+    "n": 186,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 99,
+      "n": 102,
       "said": 54.5,
-      "won": 52.5
+      "won": 52.0
      },
      {
       "band": "60-70",
-      "n": 68,
-      "said": 63.6,
-      "won": 57.4
+      "n": 70,
+      "said": 63.5,
+      "won": 57.1
      },
      {
       "band": "70-80",
@@ -915,7 +915,7 @@
       "won": 71.4
      }
     ],
-    "why": "needs 300 graded picks, has 181"
+    "why": "needs 300 graded picks, has 186"
    },
    "blend_w": -0.5,
    "blend_ci90": [
@@ -924,10 +924,10 @@
    ],
    "w_use": 0.0,
    "totals": {
-    "w": 101,
-    "l": 80,
-    "pct": 55.8,
-    "z": 0.92,
+    "w": 104,
+    "l": 82,
+    "pct": 55.9,
+    "z": 0.96,
     "since": "2026-12-05"
    },
    "shown": [
@@ -950,14 +950,14 @@
    "zones": {
     "favorite_80": null,
     "dog_40_50": {
-     "w": 6,
+     "w": 7,
      "l": 9,
-     "roi": -17.4
+     "roi": -9.9
     },
     "disagrees": {
-     "w": 6,
+     "w": 7,
      "l": 9,
-     "roi": -17.4
+     "roi": -9.9
     }
    }
   },
