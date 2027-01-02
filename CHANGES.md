@@ -1,3 +1,12 @@
+# UI round 3: shorter pages, plainer picks (Jan 2, 2027)
+
+BUILD `2027-01-02-round3`, `gc-v1308`; War Room `mr-v40`; Streak Board `sb-v158`. From the same design review.
+
+- **Today's best:** tabs are Likely winners, Good price (★) and Price check, with a line saying what each one means. Games still to play come first. Live, finished and later days fold (`.st-f`). Yesterday is one line. The old names (Best picks, Value picks) changed everywhere on the site; the data fields did not.
+- **Home:** an outline of the page shows while the games load, so nothing jumps (`homeWait()`, `homeOutline()`).
+- **Streak Board:** every control moved into one Filters sheet (`nxTools()`, `nfShow()`). The Slate leads with games that have sportsbook props; the rest are small cards, and finished games and later days fold. College hoops player stats load only when needed (`cbbWant()`), about 0.9 MB less on a normal visit.
+- **War Room:** shorter cards, four per sport on the All tab, finished games folded. Stats, playoff stakes and injuries are on each game's page. A game page compares the moneyline's break-even to the model (`priceBox()`).
+
 # UI round 2: easier to read (Jan 2, 2027)
 
 BUILD `2027-01-02-read1`, `gc-v1307`; War Room `mr-v39`; Streak Board `sb-v157`. From the same design review.

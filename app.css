@@ -2030,3 +2030,12 @@ html.retro .wb-b{height:56px;gap:0;border:2px solid #F6EBCB;border-radius:12px;o
 /* ===== Jan 1 2027: easier to get around. Pages start clear of the header, all five filters fit on a phone */
 html.nx #hist>.panel:first-child,html.nx #hist>.nx-card:first-child{margin-top:14px}
 @media(max-width:480px){.fchip .fw{display:none}html.nx #filters{gap:6px}html.nx #filters .fchip{padding-inline:11px}}
+/* Jan 2 2027, round 3: Today's best folds, one-line recap, Home's loading outline */
+.st-c{display:flex;flex-wrap:wrap;gap:6px}.st-w{margin:10px 0 6px;color:var(--muted);font-size:14px;line-height:1.45;max-width:64ch}.st-w b{color:var(--ink)}
+.st-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 4px}.st-h h2{margin:0;font:700 17px/1.3 var(--f-body)}.st-h span{color:var(--muted);font-size:13px}
+.st-f,details.recap{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:12px;padding:0 14px}.st-f>summary,details.recap>summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none;font-size:15px}.st-f>summary::-webkit-details-marker,details.recap>summary::-webkit-details-marker{display:none}
+.st-f>summary span{flex:1;text-align:right;color:var(--muted);font-size:13.5px}details.recap>summary small{flex:1;min-width:0;color:var(--muted);font-size:13px}
+.st-f>summary::after,details.recap>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 3px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}.st-f[open]>summary::after,details.recap[open]>summary::after{transform:rotate(45deg)}
+.st-f[open]{background:none;padding-bottom:12px}details.recap[open]{padding-bottom:12px}.rc-x,.st-m{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:600 14px var(--f-body);cursor:pointer}.rc-x{margin-top:10px;padding:0 14px}.st-m{display:block;width:100%;margin-top:12px}
+.ol{display:inline-block;max-width:100%;border-radius:5px;background:var(--line);opacity:.55;vertical-align:middle}.hx-chip .ol{max-width:none}.hx-chip>span:has(>.ol){white-space:nowrap}.hx-chip small>.ol{margin-top:2px}.ol-l{display:block;height:90vh;margin-top:20px}.lkw-r .ol{display:block}.lkw-r>span>.ol+.ol{margin-top:6px}.mr-s .ol{display:block;margin:3px auto}#ticker.wt{min-height:63px}
+@media (prefers-reduced-motion:reduce){.st-f>summary::after,details.recap>summary::after{transition:none}}
