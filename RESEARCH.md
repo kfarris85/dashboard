@@ -44,6 +44,11 @@ Tests run: 260 | Leads: 0
 
 ## Test plans
 
+**Written Jan 1, 2027: Kalshi against itself.** Does Kalshi's winner price disagree with its own spread price, and which is right? NBA, college hoops, NFL, college football. The normal link between the two is fitted on Dec 5-20 prices only (no results), by league.
+- Tuned Dec 5-20 (600 games, 8 settings): buying the winner side lost at every gap size (-5 to -11%). Trusting the winner price and buying the spread: -5.2% at 2+ cents, +1.8% at 3+ (259 bets), +6.7% at 4+ (96), +21% at 5+ (25). **Picked: spread, 3+ cents**, the smallest gap that made money.
+- Bet: the first save 15+ minutes before the start with a 3+ cent gap, buy the spread side the winner price favors at Kalshi mid + 1 cent + taker fee (spread asks are not saved). One bet a game. Held out Dec 21-31, one look: scripts/research/kalshi_self.py.
+- Pass: the bar. About 430 games are held out, so 300 bets is out of reach: the best it can earn today is "can't tell yet", then a count on new games. A losing held-out record ends it.
+
 **Written Dec 29, 2026, for new games only: Kalshi leads, the book follows.** Found after the fact in the Dec 29 test, so it only counts on games from Dec 30, 2026 on. Leagues: NBA, college hoops, NFL, college football.
 - Bet: the first time Kalshi's spread or total is 4+ cents off the book line, 15+ minutes before the start, back Kalshi's side at the book's number in the NEXT saved version, at -110. One bet per market per game. Run with "follow" in scripts/research/kalshi_vs_book.py.
 - One look at the record, on or after Apr 7, 2027 (about 25 bets a day in December). Same pass mark as the bar. Line movement can be read any time.
