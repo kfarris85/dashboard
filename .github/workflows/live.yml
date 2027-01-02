@@ -40,6 +40,11 @@ jobs:
         if: env.SKIP != '1'
         run: |
           python3 -I scripts/live_tracker.py . || echo "LIVE_FAILED=1" >> "$GITHUB_ENV"
+      - name: Backup scores from NHL.com and MLB.com (for when ESPN doesn't answer, Jan 2 2027)
+        if: env.SKIP != '1'
+        timeout-minutes: 2
+        continue-on-error: true
+        run: python3 -I scripts/backup_scores.py . || echo "backup scores failed - the last file stays"
       - name: Who changed teams (ESPN rosters, at most every 3 hours)
         if: env.SKIP != '1'
         timeout-minutes: 2        # an ESPN slowdown here must not use up the job's 10 minutes before the commit step
@@ -76,7 +81,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Dec 13 2026: add each path only if it exists. One missing path (data/nba/news_state.json, before its first
           # write) made the whole git add fail, so from 8:04 AM CT nothing was saved: lines, injuries, alerts, job status.
-          for f in data/early/log.csv data/early/board.json data/early/nba_rule.csv data/espn_watch.json data/gh_status.json data/lines_archive data/lines.json data/injuries.json data/moved.json data/pick_seen.json data/kalshi.json data/bets.json data/nba/news_state.json; do
+          for f in data/backup_scores.json data/early/log.csv data/early/board.json data/early/nba_rule.csv data/espn_watch.json data/gh_status.json data/lines_archive data/lines.json data/injuries.json data/moved.json data/pick_seen.json data/kalshi.json data/bets.json data/nba/news_state.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "no change"; exit 0; fi

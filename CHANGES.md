@@ -1,3 +1,11 @@
+# Backup scores and the newest spread (Jan 2, 2027)
+
+BUILD `2027-01-02-backup1`, `gc-v1310`; War Room `mr-v42`; Streak Board `sb-v159`.
+
+- **Backup scores:** `scripts/backup_scores.py` saves the NHL's and MLB's own scores every 15 minutes (Live Lines) to `data/backup_scores.json`, in ESPN's shape with ESPN's ids. If ESPN doesn't answer, all three sites use the newer of that and their saved copy, and say where the scores came from. NFL, NBA, college and soccer have no free official live feed we can use, so they still fall back to the saved copy.
+- **Spreads:** lines on cards, Home, Line check and Game sim come from the line tracker (`lineTx()`), not the line saved with the pick. Memphis @ Louisiana Tech showed 13.5 after it had moved to 17.5. Picks and grades keep the saved line.
+- **Page test:** the stale college football line check counts any line since Thursday.
+
 # Ticker and Arena fixes (Jan 2, 2027)
 
 BUILD `2027-01-02-arena1`, `gc-v1309`. Sixteen fixes from a code review.
