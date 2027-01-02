@@ -6,7 +6,7 @@
    ("BUF 41" for BUFF, "UNT 30" for UNT). Match it to the closer of the two teams, not exact text only. */
 function fbOwnSide(tok,own,opp){ const t=String(tok||'').toUpperCase(), a=String(own&&own.abbr||'').toUpperCase(), b=String(opp&&opp.abbr||'').toUpperCase();
   if(t===a) return true; if(t===b) return false; const cp=(x,y)=>{ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++; return i; }; return cp(t,a)>=cp(t,b); }
-const {cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock,homeLg,homeDue,sumLoad}=window.__GC;
+const {cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock,homeLg,homeDue,sumLoad,pressed,gameOff,hkOT}=window.__GC;
 /* Dec 13 2026: Arena (the owner approved the mockup). Pick a game and watch it on its own surface, refreshed every 12 s
    while live. Football: ball spot, line to gain, red zone, the drive drawn play by play. Basketball: shot chart on a
    full court (each team on the half it shoots at). Hockey: rink with shots and goals. Soccer: pitch with shots,
@@ -68,7 +68,7 @@ arReset(); if(S.ar.gm===undefined) S.ar.gm=store.get('argm')||'';
 const AR_TIGHT={fb:8,bb:6,hk:1,sc:1,bs:2};
 const AR_GM=[['','All'],['live','Live'],['close','Close'],['mine','My teams'],['up','Upsets'],['post','Finals'],['pre','Later today']];
 function arUpset(x){ if(x.g.state==='pre') return false; const w=hxWin(x.g), m=w&&ycModel(x.g,findPick(x.g,x.lg)); return !!m&&(m.sd===w?m.pct:100-m.pct)<50; }
-function arGmOk(x){ const f=S.ar.gm, g=x.g; return !f||(f==='live'?g.state==='in':f==='close'?g.state==='in'&&Math.abs((+g.away.score||0)-(+g.home.score||0))<=AR_TIGHT[AR_KIND[x.lg]]:f==='mine'?nxFav(x.lg,g):f==='up'?arUpset(x):f==='post'?g.state==='post':g.state==='pre'&&ymd(g.date)===ymd(new Date())); }
+function arGmOk(x){ const f=S.ar.gm, g=x.g; return !f||(f==='live'?g.state==='in':f==='close'?g.state==='in'&&Math.abs((+g.away.score||0)-(+g.home.score||0))<=AR_TIGHT[AR_KIND[x.lg]]:f==='mine'?nxFav(x.lg,g):f==='up'?arUpset(x):f==='post'?g.state==='post'&&!gameOff(g):g.state==='pre'&&ymd(g.date)===ymd(new Date())); }
 function arGames(f){
   f=f||S.ar.f; const r={in:0,pre:1,post:2};
   let xs=[]; for(const lg of AR_LG) if(f==='all'||f===lg) xs=xs.concat(arList(lg));
@@ -79,6 +79,7 @@ const arShown=()=>arGames().filter(arGmOk);
 function arSel(){
   const [lg,id]=String(S.ar.sel||'').split('|');
   if(lg&&id){ const g=((S.home.ev||{})[lg]||[]).find(e=>e.id===id); if(g) return {lg,g}; }
+  if(S.ar.def){ const [l,i]=S.ar.def.split('|'), g=((S.home.ev||{})[l]||[]).find(e=>e.id===i); if(g) return {lg:l,g}; }   // nothing picked: the game already on screen stays, even after it ends
   return arShown()[0]||arGames()[0]||arGames('all')[0]||null;
 }
 /* Jan 1 2027: the Arena no longer has its own loop. Scores are the ones the ticker and Home keep (homeLg: each sport lands on its own, and an
@@ -89,16 +90,18 @@ async function loadArena(force){
   await Promise.all(AR_LG.filter(inSeason).filter(lg=>!S.home.ev[lg]||(force&&lg===on)||homeDue(lg,now)||(early&&LEAGUES[lg].nav==='day'&&!S.home.yd[lg])).map(homeLg));
   S.ar.t=Date.now(); if(!S.home.t) S.home.t=S.ar.t; arLand();
 }
-function arLand(){ if(S.league!=='arena') return; arRZ(); renderArena(); arSum(); }
+/* a redraw between finger down and finger up would swallow the tap, so wait for the finger */
+function arSoon(f){ if(S.league!=='arena') return; if(pressed()){ setTimeout(()=>arSoon(f),120); return; } f(); }
+function arLand(){ if(pressed()){ arSoon(arLand); return; } if(S.league!=='arena') return; arRZ(); renderArena(); arSum(); }
 async function arSum(force){
   const x=arSel(); if(!x||x.g.state==='pre') return; const k=arKey(x), c=S.ar.sum[k], now=Date.now(); if(S.ar.req&&S.ar.req.k===k) return;
   if(S.ar.bad&&S.ar.bad.k===k&&now<S.ar.bad.t) return;
   if(c&&!(force&&now-c.t>3000)&&now<(x.g.state==='in'?c.nx:c.fin?c.t+6e5:c.t+15000)) return;   // just ended: again until the plays say final too
   const o={k,t:now}; S.ar.req=o;
   try{ await sumLoad(x.lg,x.g.id,x.g.state); S.ar.err=false; S.ar.bad=null; }catch(e){ S.ar.err=true; S.ar.bad={k,t:Date.now()+4000}; }
-  if(S.ar.req===o) S.ar.req=null; if(S.league==='arena') renderArena();
+  if(S.ar.req===o) S.ar.req=null; arSoon(renderArena);
 }
-setInterval(()=>{ if(S.league==='arena'&&!document.hidden) arSum(); },250);
+setInterval(()=>{ if(S.league!=='arena'||document.hidden) return; if(S.ar.rzEnd&&Date.now()-S.ar.rzEnd>=12000) arLand(); else arSum(); },250);
 function arAge(){   // the header: how old the score on screen really is
   const x=arSel(), now=Date.now(), at=x&&S.home.at[x.lg]; if(!at) return S.ar.t?'Arena':'Loading games…';
   const t=a=>a<2?'just now':a<60?a+' sec ago':Math.floor(a/60)+' min ago', a=Math.max(0,Math.round((now-at)/1000)); if(x.g.state!=='in') return 'Updated '+(a<60?'just now':t(a));
@@ -143,13 +146,16 @@ function arParse(d,lg){
     const plays=(d.plays||[]).map(p=>({id:String(p.id||''),txt:p.text||'',ty:(p.type&&p.type.text)||'',half:(p.period&&p.period.type)||'',inn:q(p),ab:p.atBatId?String(p.atBatId):'',pc:p.pitchCoordinate&&p.pitchCoordinate.x!=null?{x:+p.pitchCoordinate.x,y:+p.pitchCoordinate.y}:null,
       hc:p.hitCoordinate&&p.hitCoordinate.x!=null?{x:+p.hitCoordinate.x,y:+p.hitCoordinate.y}:null,pt:p.pitchType&&(p.pitchType.abbreviation||p.pitchType.text)||'',ptn:p.pitchType&&p.pitchType.text||'',v:p.pitchVelocity,n:p.atBatPitchNumber,
       rc:p.resultCount||null,pid:(((p.participants||[]).find(a=>a.type==='pitcher')||{}).athlete||{}).id||'',outs:p.outs,traj:p.trajectory||'',st:p.summaryType||'',sc:!!p.scoringPlay,as:p.awayScore,hs:p.homeScore}));
-    return Object.assign(base,{plays});
+    const who={}; for(const t of (d.boxscore&&d.boxscore.players)||[]) for(const s of t.statistics||[]) if(s.type==='pitching') for(const q of s.athletes||[]) if(q.athlete) who[String(q.athlete.id)]=q.athlete.shortName||q.athlete.displayName||'';
+    return Object.assign(base,{plays,who});
   }
   return base;
 }
 /* ---------- football ---------- */
 const arNoBar=ty=>/kickoff|punt|field goal|extra point|two-point|timeout|end period|end of|two-minute|coin toss|official/i.test(ty);
-function arKind(p){ const t=p.ty; if(/touchdown/i.test(t)) return 'td'; if(p.to||/interception|fumble/i.test(t)) return 'to'; if(/sack/i.test(t)) return 'sack'; if(/incompletion/i.test(t)) return 'inc'; if(/penalty/i.test(t)) return 'pen'; if(/pass/i.test(t)) return 'pass'; if(/rush/i.test(t)) return 'run'; return 'oth'; }
+const arRetTD=p=>/touchdown/i.test(p.ty)&&(!!p.to||/interception|fumble return/i.test(p.ty));   // the defense took it back: not the offense's touchdown
+function arKind(p){ const t=p.ty; if(/touchdown/i.test(t)) return arRetTD(p)?'to':'td'; if(/fumble/i.test(t)&&/\(own\)/i.test(t)&&!p.to){ const x=p.txt||''; return /sacked/i.test(x)?'sack':/\bpunts?\b|\bkicks?\b/i.test(x)?'oth':/\bpass\b/i.test(x)?'pass':'run'; }   // fell on his own fumble: no turnover
+  if(p.to||/interception|fumble/i.test(t)) return 'to'; if(/sack/i.test(t)) return 'sack'; if(/incompletion/i.test(t)) return 'inc'; if(/penalty/i.test(t)) return 'pen'; if(/pass/i.test(t)) return 'pass'; if(/rush/i.test(t)) return 'run'; return 'oth'; }
 const arPreOv=x=>x.g.state==='pre'?`<div class="ar-pre"><b>${AR_START[AR_KIND[x.lg]]} ${esc(nxDay(x.g.date)+nxTime(x.g.date))}</b><span>This fills in once the game starts.</span></div>`:'';
 /* ---------- marker helpers (SVG) ---------- */
 const arDot=(cx,cy,r,col,filled,extra,title)=>`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" style="fill:${filled?col:'none'};stroke:${filled?'#fff':col}" stroke-width="${filled?r*0.28:r*0.35}" ${extra||''}>${title?`<title>${esc(title)}</title>`:''}</circle>`;
@@ -256,10 +262,10 @@ function arPitchSVG(logo){
 }
 function arSCHTML(x,sm){
   const g=x.g, isHome=tn=>teamIs(tn,g.home)||(!!tn&&(nrm(g.home.full)===nrm(tn))), isAway=tn=>teamIs(tn,g.away)||(!!tn&&(nrm(g.away.full)===nrm(tn))), cor=S.ar.scc==='on';
-  const ev=sm&&sm.k==='sc'?sm.ev.filter(e=>e.x!=null&&e.y!=null&&(cor?/goal|shot|corner/i:/goal|shot/i).test(e.ty)&&!/disallow|cancel/i.test(e.ty)&&arF(isHome(e.tn)?'h':isAway(e.tn)?'a':'x',e.q)):[];
+  const ev=sm&&sm.k==='sc'?sm.ev.filter(e=>e.x!=null&&e.y!=null&&(scS(e)||cor&&/corner/i.test(e.ty))&&arF(isHome(e.tn)?'h':isAway(e.tn)?'a':'x',e.q)):[];
   const lastId=ev.filter(e=>!/corner/i.test(e.ty)).slice(-1).map(e=>e.id)[0];
   const m=ev.map(e=>{ let home=isHome(e.tn); if(!home&&!isAway(e.tn)) return ''; const og=/own goal/i.test(e.ty);   // ESPN files an own goal under the team it counts for
-    const X=home?e.x*10.5:(100-e.x)*10.5, Y=home?e.y*6.8:(100-e.y)*6.8, col=home?'var(--ch)':'var(--ca)', goal=/goal/i.test(e.ty), on=goal||/on target/i.test(e.ty), l=e.id===lastId, t=`<title>${esc(e.txt)}</title>`;
+    const X=home?e.x*10.5:(100-e.x)*10.5, Y=home?e.y*6.8:(100-e.y)*6.8, col=home?'var(--ch)':'var(--ca)', goal=scG(e), on=scOn(e), l=e.id===lastId, t=`<title>${esc(e.txt)}</title>`;
     if(/corner/i.test(e.ty)) return `<path d="M${X.toFixed(1)} ${(Y-9).toFixed(1)} L${(X+8).toFixed(1)} ${(Y+6).toFixed(1)} L${(X-8).toFixed(1)} ${(Y+6).toFixed(1)} Z" style="fill:${col}" opacity=".75">${t}</path>`;
     const z=og?6:arSCZone(+e.x,+e.y), r=z===6?14:z===18?11:8;
     const end=on&&e.x2!=null?(()=>{ const X2=home?e.x2*10.5:(100-e.x2)*10.5, Y2=home?(e.y2??50)*6.8:(100-(e.y2??50))*6.8; return `<line x1="${X.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${X2.toFixed(1)}" y2="${Y2.toFixed(1)}" class="${goal?'sl g':'sl'}"/>`; })():'';
@@ -294,7 +300,7 @@ function arBSHTML(x,sm){
   const balls=si.balls!=null?si.balls:(lp&&lp.rc?lp.rc.balls:null), strikes=si.strikes!=null?si.strikes:(lp&&lp.rc?lp.rc.strikes:null), outs=si.outs!=null?si.outs:(lp?lp.outs:null);
   const dots=(n,max,cls)=>Array.from({length:max},(_,i)=>`<i class="${i<n?cls:''}"></i>`).join('');
   const cnt=g.state==='in'&&balls!=null?`<div class="ar-cnt"><span>B ${dots(balls,4,'b')}</span><span>S ${dots(strikes||0,3,'s')}</span><span>O ${dots(outs||0,3,'o')}</span></div>`:'';
-  return `<div class="ar-bs"><div class="ar-surf bs">${dia}${arPreOv(x)}</div><div class="ar-zone">${zone}${cnt}${pmode?arMix(pg,si):cur.length?`<ol class="ar-pl">${cur.map((p,i)=>`<li><i style="background:${AR_PITCH[arPK(p.ty)]}">${i+1}</i><span>${esc(p.ptn||p.pt||'Pitch')}</span><b class="mono">${p.v?Math.round(p.v):''}</b><em>${esc(p.ty)}</em></li>`).join('')}</ol>`:''}</div></div>
+  return `<div class="ar-bs"><div class="ar-surf bs">${dia}${arPreOv(x)}</div><div class="ar-zone">${zone}${cnt}${pmode?arMix(pg,(sm&&sm.who&&lastP&&sm.who[lastP.pid])||''):cur.length?`<ol class="ar-pl">${cur.map((p,i)=>`<li><i style="background:${AR_PITCH[arPK(p.ty)]}">${i+1}</i><span>${esc(p.ptn||p.pt||'Pitch')}</span><b class="mono">${p.v?Math.round(p.v):''}</b><em>${esc(p.ty)}</em></li>`).join('')}</ol>`:''}</div></div>
     <div class="ar-leg"><span><i class="c" style="background:var(--ca)"></i>${esc(g.away.abbr||'')} hits</span><span><i class="c" style="background:var(--ch)"></i>${esc(g.home.abbr||'')} hits</span><span><i class="c f"></i>Hit</span><span><i class="c o"></i>Out</span><span>Pitches:</span><span><i class="c" style="background:${AR_PITCH.ball}"></i>Ball</span><span><i class="c" style="background:${AR_PITCH.strike}"></i>Strike</span><span><i class="c" style="background:${AR_PITCH.foul}"></i>Foul</span><span><i class="c" style="background:${AR_PITCH.play}"></i>In play</span></div>`;
 }
 /* ---------- shared pieces ---------- */
@@ -302,12 +308,12 @@ function arStatus(x,sm){
   const g=x.g, k=AR_KIND[x.lg]; if(g.state==='pre') return '';
   const si=arSit(x,sm);
   if(k==='fb'){ if(si.downDistanceText) return `${esc(si.downDistanceText)}${si.isRedZone?' <span class="ar-rzb">Red zone</span>':''}`;
-    if(g.state==='post') return 'Final'; const dv=sm&&sm.k==='fb'&&(sm.cur||sm.drives[sm.drives.length-1]); const lp=dv&&dv.plays[dv.plays.length-1];
+    if(g.state==='post') return arCap(gameOff(g)||'final'); const dv=sm&&sm.k==='fb'&&(sm.cur||sm.drives[sm.drives.length-1]); const lp=dv&&dv.plays[dv.plays.length-1];
     return lp&&lp.e&&lp.e.sdd?esc(lp.e.sdd+(lp.e.pt?' at '+lp.e.pt:'')):''; }
   if(k==='bs'&&g.state==='in'){ const r=[si.onFirst&&'1st',si.onSecond&&'2nd',si.onThird&&'3rd'].filter(Boolean);
     const who=[si.batter&&si.batter.athlete&&('AB: '+(si.batter.athlete.shortName||si.batter.athlete.displayName)),si.pitcher&&si.pitcher.athlete&&('P: '+(si.pitcher.athlete.shortName||si.pitcher.athlete.displayName))].filter(Boolean).join(' · ');
     return si.balls!=null?esc(`${si.balls}-${si.strikes} · ${si.outs} out${si.outs===1?'':'s'} · ${r.length?'runners on '+r.join(', '):'bases empty'}`)+(who?`<span class="ar-sub">${esc(who)}</span>`:''):''; }
-  if(g.state==='post') return 'Final';
+  if(g.state==='post') return arCap(gameOff(g)||'final');
   const last=si.lastPlay&&si.lastPlay.text;
   if(last) return `<span class="ar-sub">${esc(last.length>140?last.slice(0,137)+'…':last)}</span>`;
   return '';
@@ -315,7 +321,7 @@ function arStatus(x,sm){
 function arPlayRow(p,cls){
   const k=arKind(p), y=arNoBar(p.ty)?'':k==='inc'?'0':k==='td'?'TD':k==='to'?'TO':(p.sy>0?'+':'')+p.sy;
   const yc=k==='td'?'td':k==='to'?'to':p.sy>0&&!arNoBar(p.ty)?'up':p.sy<0?'dn':'';
-  return `<div class="ar-p ${cls||''}${k==='td'?' sc':''}"><i class="k-${k}"></i><div><div class="ar-pm mono"><span>${esc(p.s&&p.s.dd?p.s.dd:p.ty)}</span><span>${p.q?'Q'+p.q+' ':''}${esc(p.clk)}</span></div><p>${esc(p.txt)}</p></div>${y?`<b class="mono ${yc}">${y}</b>`:''}</div>`;
+  return `<div class="ar-p ${cls||''}${k==='td'||arRetTD(p)?' sc':''}"><i class="k-${k}"></i><div><div class="ar-pm mono"><span>${esc(p.s&&p.s.dd?p.s.dd:p.ty)}</span><span>${p.q?'Q'+p.q+' ':''}${esc(p.clk)}</span></div><p>${esc(p.txt)}</p></div>${y?`<b class="mono ${yc}">${y}</b>`:''}</div>`;
 }
 const arRow=(o)=>`<div class="ar-p ${o.cls||''}"><i style="background:${o.dot||'#94A3B8'}"></i><div><div class="ar-pm mono"><span>${esc(o.l||'')}</span><span>${esc(o.r||'')}</span></div><p>${esc(o.txt||'')}</p></div>${o.b?`<b class="mono ${o.bc||''}">${esc(o.b)}</b>`:''}</div>`;
 function arFeed(x,sm){
@@ -338,7 +344,7 @@ function arFeed(x,sm){
     return `<section class="nx-card ar-feed">${head}${rows.join('')}${more(ps.length)}</section>`; }
   if(k==='sc'){ const ps=sm.ev.slice().sort((a,b)=>a.seq-b.seq);
     const side=tn=>teamIs(tn,g.away)||nrm(g.away.full)===nrm(tn)?'a':teamIs(tn,g.home)||nrm(g.home.full)===nrm(tn)?'h':null;
-    rows=ps.slice(-cap).reverse().map((e,i)=>{ const goal=/goal/i.test(e.ty)&&!/cancel|disallow/i.test(e.ty), card=/card/i.test(e.ty), s=side(e.tn);
+    rows=ps.slice(-cap).reverse().map((e,i)=>{ const goal=scG(e), card=/card/i.test(e.ty), s=side(e.tn);
       return arRow({cls:(i===0?'new ':'')+(goal?'sc':card?'cd':''),dot:s==='a'?hc.a:s==='h'?hc.h:'#94A3B8',l:e.min,r:e.ty,txt:e.txt,b:goal?'GOAL':/red card/i.test(e.ty)?'RED':/yellow/i.test(e.ty)?'YC':'',bc:goal?'td':/red/i.test(e.ty)?'dn':'yc'}); });
     return `<section class="nx-card ar-feed">${head}${rows.join('')}${more(ps.length)}</section>`; }
   if(k==='bs'){ const ps=sm.plays.filter(p=>p.ty==='Play Result'||(p.st==='N'&&p.txt&&!/^pitch \d/i.test(p.txt)&&!/^(start|end) /i.test(p.ty)));
@@ -352,13 +358,15 @@ function arFeed(x,sm){
    All plays; Game leaders (no headshots: a team-colored jersey number instead). */
 const arLeadersOf=d=>(d.leaders||[]).map(t=>({tid:t.team&&String(t.team.id),cats:(t.leaders||[]).map(c=>{ const l=(c.leaders||[])[0]||{}, a=l.athlete||{}; return {k:c.name,lab:c.displayName||c.name,dv:l.displayValue||'',v:l.value,n:a.shortName||a.displayName||'',pos:(a.position&&a.position.abbreviation)||'',jn:a.jersey||''}; })}));
 const arSPOf=d=>(d.scoringPlays||[]).map(p=>({id:String(p.id||''),ty:(p.type&&p.type.text)||'',txt:p.text||'',clk:(p.clock&&p.clock.displayValue)||'',q:p.period&&p.period.number,as:p.awayScore,hs:p.homeScore,tid:p.team&&String(p.team.id)}));
+/* Jan 2 2027: ESPN labels a goal from the spot 'Penalty - Scored', with no 'goal' in it. One test for a goal, a shot and a shot on target, used everywhere. Shootout kicks (period 5) aren't goals. */
+const scX=e=>/disallow|cancel/i.test(e.ty), scG=e=>!scX(e)&&(/goal/i.test(e.ty)||/^penalty - scored/i.test(e.ty)&&e.q!==5), scS=e=>!scX(e)&&(scG(e)||/shot/i.test(e.ty)||/^penalty - (saved|missed)/i.test(e.ty)&&e.q!==5), scOn=e=>scG(e)||scS(e)&&/on target|penalty - saved/i.test(e.ty), scOG=e=>/own goal/i.test(e.ty);
 const AR_ORD=n=>n+(n%100>=11&&n%100<=13?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th');
-const arPerName=(lg,q)=>{ const k=AR_KIND[lg]; if(k==='sc') return q===1?'1st half':q===2?'2nd half':'Extra time'; if(k==='hk') return q<=3?AR_ORD(q)+' period':q===4?'Overtime':'Shootout'; if(k==='bb'&&lg==='cbb') return q<=2?AR_ORD(q)+' half':'Overtime'; return q<=4?AR_ORD(q)+' quarter':'Overtime'; };
-const arPerShort=(lg,q)=>{ const k=AR_KIND[lg]; if(k==='hk') return q<=3?AR_ORD(q):q===4?'OT':'SO'; if(k==='bb'&&lg==='cbb') return q<=2?AR_ORD(q):'OT'; return q<=4?AR_ORD(q):'OT'; };
+const arPerName=(lg,q,g)=>{ const k=AR_KIND[lg]; if(k==='sc') return q===1?'1st half':q===2?'2nd half':'Extra time'; if(k==='hk') return q<=3?AR_ORD(q)+' period':q===4?'Overtime':hkOT(g,q)==='SO'?'Shootout':AR_ORD(q-3)+' overtime'; if(k==='bb'&&lg==='cbb') return q<=2?AR_ORD(q)+' half':'Overtime'; return q<=4?AR_ORD(q)+' quarter':'Overtime'; };
+const arPerShort=(lg,q,g)=>{ const k=AR_KIND[lg]; if(k==='hk') return q<=3?AR_ORD(q):hkOT(g,q); if(k==='bb'&&lg==='cbb') return q<=2?AR_ORD(q):'OT'; return q<=4?AR_ORD(q):'OT'; };
 function arLS(g,lg){
   const A=g.away.ls||[], H=g.home.ls||[], n=Math.max(A.length,H.length); if(!n||g.state==='pre') return '';
   const k=AR_KIND[lg], reg=k==='bs'?9:k==='sc'?2:k==='hk'?3:lg==='cbb'?2:4, cols=Math.max(n,g.state==='in'?reg:n);
-  const lab=i=>k==='bs'?String(i+1):k==='sc'?(i===0?'1H':i===1?'2H':'ET'):i<reg?String(i+1):k==='hk'?(i===reg?'OT':'SO'):(i===reg?'OT':(i-reg+1)+'OT');
+  const lab=i=>k==='bs'?String(i+1):k==='sc'?(i===0?'1H':i===1?'2H':'ET'):i<reg?String(i+1):k==='hk'?hkOT(g,i+1):(i===reg?'OT':(i-reg+1)+'OT');
   const cur=g.state==='in'?n-1:-1;
   const row=t=>`<tr><th>${esc(t.abbr||'')}</th>${Array.from({length:cols},(_,i)=>`<td class="${i===cur?'cur':''}">${(t.ls||[])[i]??''}</td>`).join('')}<td class="tot">${esc(t.score??'')}</td></tr>`;
   const he=k==='bs'&&(g.away.hits!=null||g.home.hits!=null);
@@ -386,7 +394,7 @@ function arBdStrip(x,sm,msg){
   if(k==='fb') return esc(msg||g.tv||'');
   if(k==='bs') return g.state==='in'&&arStatus(x,sm)||esc(g.tv||'');
   if(k==='bb'&&sm&&sm.k==='bb'&&g.state==='in'){ const sc=sm.plays.filter(p=>p.made&&p.val>0); if(sc.length){ const lt=sc[sc.length-1].team; let n=0; for(let i=sc.length-1;i>=0&&sc[i].team===lt;i--) n+=sc[i].val; if(n>=6) return esc(`${lt===String(g.away.id)?g.away.abbr:g.home.abbr} on a ${n}-0 run`); } }
-  if(k==='sc'&&sm&&sm.k==='sc'){ const L=sm.ev.slice().sort((a,b)=>a.seq-b.seq).filter(e=>/goal/i.test(e.ty)&&!/cancel|disallow/i.test(e.ty)).map(e=>{ const m=/own goal/i.test(e.ty)?/own goal by ([^,]+)/i.exec(e.txt):/\.\s+([^.(]+?)\s+\(/.exec(e.txt); return m?m[1].trim().split(' ').slice(-1)[0]+' '+String(e.min||'').replace(/'$/,'')+'’':''; }).filter(Boolean); if(L.length) return esc(L.join(', ')); }
+  if(k==='sc'&&sm&&sm.k==='sc'){ const L=sm.ev.slice().sort((a,b)=>a.seq-b.seq).filter(scG).map(e=>{ const m=/own goal/i.test(e.ty)?/own goal by ([^,]+)/i.exec(e.txt):/\.\s+([^.(]+?)\s+\(/.exec(e.txt); return m?m[1].trim().split(' ').slice(-1)[0]+' '+String(e.min||'').replace(/'$/,'')+'’':''; }).filter(Boolean); if(L.length) return esc(L.join(', ')); }
   return esc(g.tv||'');
 }
 function arBoard(x,sm,msg){
@@ -409,10 +417,10 @@ function arScoring(x,sm){
   if(!sm) return null;
   let L=[];
   if(k==='fb'){ const drOf={}; for(const d of (sm.drives||[]).concat(sm.cur?[sm.cur]:[])) for(const p of d.plays) drOf[p.id]=d;
-    L=(sm.sp||[]).map(p=>{ const d=drOf[p.id]; const ty=/touchdown/i.test(p.ty)?'Touchdown':/field goal/i.test(p.ty)?'Field Goal':/safety/i.test(p.ty)?'Safety':p.ty; return {q:p.q,head:arPerName(x.lg,p.q),ty,when:`${p.clk} - ${arPerShort(x.lg,p.q)}`,as:p.as,hs:p.hs,tid:p.tid,txt:p.txt,sub:d&&d.desc||''}; }); }
-  else if(k==='hk') L=sm.plays.filter(p=>/^goal/i.test(p.ty)).map(p=>({q:p.q,head:arPerName(x.lg,p.q),ty:'Goal'+(p.str&&!/even/i.test(p.str)?' · '+p.str:''),when:`${p.clk} - ${arPerShort(x.lg,p.q)}`,as:p.as,hs:p.hs,tid:p.team,txt:p.txt,sub:''}));
+    L=(sm.sp||[]).map(p=>{ const d=drOf[p.id]; const ty=/touchdown/i.test(p.ty)?'Touchdown':/field goal/i.test(p.ty)?'Field Goal':/safety/i.test(p.ty)?'Safety':p.ty; return {q:p.q,head:arPerName(x.lg,p.q,g),ty,when:`${p.clk} - ${arPerShort(x.lg,p.q,g)}`,as:p.as,hs:p.hs,tid:p.tid,txt:p.txt,sub:d&&d.desc||''}; }); }
+  else if(k==='hk') L=sm.plays.filter(p=>/^goal/i.test(p.ty)).map(p=>({q:p.q,head:arPerName(x.lg,p.q,g),ty:'Goal'+(p.str&&!/even/i.test(p.str)?' · '+p.str:''),when:`${p.clk} - ${arPerShort(x.lg,p.q,g)}`,as:p.as,hs:p.hs,tid:p.team,txt:p.txt,sub:''}));
   else if(k==='sc'){ const side=tn=>teamIs(tn,g.away)||nrm(g.away.full)===nrm(tn)?aid:teamIs(tn,g.home)||nrm(g.home.full)===nrm(tn)?hid:null;
-    let a=0,h=0; L=sm.ev.slice().sort((p,q)=>p.seq-q.seq).filter(e=>/goal/i.test(e.ty)&&!/cancel|disallow/i.test(e.ty)).map(e=>{ let t=side(e.tn); if(t===aid) a++; else if(t===hid) h++; return {q:e.q||1,head:arPerName(x.lg,e.q||1),ty:/own goal/i.test(e.ty)?'Own goal':/penalty/i.test(e.ty)?'Goal · penalty':'Goal',when:e.min,as:a,hs:h,tid:t,txt:e.txt,sub:''}; }); }
+    let a=0,h=0; L=sm.ev.slice().sort((p,q)=>p.seq-q.seq).filter(scG).map(e=>{ let t=side(e.tn); if(t===aid) a++; else if(t===hid) h++; return {q:e.q||1,head:arPerName(x.lg,e.q||1),ty:/own goal/i.test(e.ty)?'Own goal':/penalty/i.test(e.ty)?'Goal · penalty':'Goal',when:e.min,as:a,hs:h,tid:t,txt:e.txt,sub:''}; }); }
   else if(k==='bs') L=sm.plays.filter(p=>p.sc&&(p.ty==='Play Result'||!/^pitch/i.test(p.txt))).map(p=>{ const top=/top/i.test(p.half); return {q:p.inn,head:`${top?'Top':'Bottom'} ${AR_ORD(p.inn||1)}`,ty:/home run/i.test(p.txt)?'Home run':'Run scores',when:`${top?'Top':'Bot'} ${AR_ORD(p.inn||1)}`,as:p.as,hs:p.hs,tid:top?aid:hid,txt:p.txt,sub:''}; });
   else return null;
   return L;
@@ -482,17 +490,23 @@ const arIsHot=(c,v,lg)=>{ let t=AR_HOT[c]; if(t==null||v==null) return false; if
 /* ---------- celebrations, big plays, alerts ---------- */
 function arLastPid(sm){ if(!sm) return ''; if(sm.k==='fb'){ const d=sm.cur||sm.drives[sm.drives.length-1]; const p=d&&d.plays[d.plays.length-1]; return p?p.id:''; }
   const L=sm.k==='sc'?sm.ev:sm.plays; return L&&L.length?L[L.length-1].id:''; }
+/* two more points: the conversion if that side just scored a touchdown, unless the plays already say safety */
+function arTwo(sm,td){ const L=arAllDr(sm).flatMap(d=>d.plays).slice(-4), is=re=>L.some(p=>re.test(p.ty||'')); return is(/safety/i)?false:td||is(/touchdown|two-point|extra point/i); }
+/* the score often lands before the plays do: only a play that is new and matches the board says how the run scored */
+function arHR(g,sm,lp,as,hs){ const re=/home run|homered|grand slam/i, b=(g.situation||{}).lastPlay; if(b&&+b.scoreValue>0&&b.text) return re.test(b.text);
+  const P=sm&&sm.k==='bs'?sm.plays:[], i=P.findIndex(p=>p.id===lp), r=(i>=0?P.slice(i+1):[]).filter(p=>p.sc&&+p.as===as&&+p.hs===hs).slice(-1)[0]; return !!r&&re.test(r.txt); }
 function arDetect(x,sm){
-  const key=arKey(x), g=x.g, k=AR_KIND[x.lg], as=+g.away.score||0, hs=+g.home.score||0, lp=arLastPid(sm), prev=S.ar.seen[key], now=Date.now();
-  S.ar.seen[key]={as,hs,lp:lp||(prev&&prev.lp)||'',t:now};
+  const key=arKey(x), g=x.g, k=AR_KIND[x.lg], as=+g.away.score||0, hs=+g.home.score||0, lp=arLastPid(sm), prev=S.ar.seen[key], now=Date.now(), up=prev&&as+hs>prev.as+prev.hs?(hs-prev.hs>as-prev.as?'h':'a'):'';
+  /* ld = who led last (a tie keeps it); td = the side whose last score was a touchdown, so 2 more is the conversion */
+  S.ar.seen[key]={as,hs,lp:lp||(prev&&prev.lp)||'',t:now,ld:hs>as?'h':as>hs?'a':(prev&&prev.ld)||'',td:up?(up==='h'?hs-prev.hs:as-prev.as)===6?up:'':(prev&&prev.td)||''};
   if(!prev||g.state==='pre'||now-prev.t>120000) return null;
   const ev={};
   const da=as-prev.as, dh=hs-prev.hs;
   if(da>0||dh>0){ const side=dh>da?'h':'a', d=side==='h'?dh:da;
-    if(k==='bb'){ const pm=prev.hs-prev.as, nm=hs-as; if(pm&&nm&&Math.sign(pm)!==Math.sign(nm)) ev.cele={side,txt:'LEAD CHANGE',sm:true}; }
+    if(k==='bb'){ const ld=hs>as?'h':as>hs?'a':''; if(ld&&prev.ld&&ld!==prev.ld) ev.cele={side:ld,txt:'LEAD CHANGE',sm:true}; }
     else { let txt=k==='hk'||k==='sc'?'GOAL':'SCORE';
-      if(k==='fb') txt=d>=6?'TOUCHDOWN':d===3?'FIELD GOAL':d===2?'SAFETY':d===1?'EXTRA POINT':'SCORE';
-      if(k==='bs'){ const r=sm&&sm.plays.filter(p=>p.ty==='Play Result'||p.sc).slice(-1)[0]; txt=r&&/home run|homered/i.test(r.txt)?'HOME RUN':d>1?`${d} RUNS SCORE`:'RUN SCORES'; }
+      if(k==='fb') txt=d>=6?'TOUCHDOWN':d===3?'FIELD GOAL':d===2?(arTwo(sm,prev.td===side)?'2-POINT CONVERSION':'SAFETY'):d===1?'EXTRA POINT':'SCORE';
+      if(k==='bs'){ txt=arHR(g,sm,prev.lp,as,hs)?'HOME RUN':d>1?`${d} RUNS SCORE`:'RUN SCORES'; }
       ev.cele={side,txt,sm:k==='fb'&&d<3}; } }
   if(lp&&prev.lp&&lp!==prev.lp){ ev.np=true;
     if(k==='fb'&&!ev.cele){ const d=sm.cur||sm.drives[sm.drives.length-1], p=d&&d.plays[d.plays.length-1];
@@ -524,15 +538,17 @@ function arRZCands(){
   return c.sort((a,b)=>a.w-b.w);
 }
 function arRZ(){
-  if(!S.ar.rz){ if(S.ar.rzOn){ S.ar.sel=S.ar.rzHome||S.ar.sel; S.ar.rzOn=null; } return; }
-  const cs=arRZCands(), has=kk=>cs.some(c=>arKey(c)===kk);
-  if(S.ar.rzSkip&&!has(S.ar.rzSkip)) S.ar.rzSkip=null;
-  if(S.ar.rzOn){ if(has(S.ar.rzOn)) return; S.ar.sel=S.ar.rzHome||S.ar.sel; S.ar.rzOn=null; }
+  if(!S.ar.rz){ if(S.ar.rzOn) arRZHome(); S.ar.rzPick=false; return; }
+  const cs=arRZCands(), keys=cs.map(arKey), has=kk=>keys.includes(kk);
+  S.ar.rzSkip=(S.ar.rzSkip||[]).filter(has);
+  if(S.ar.rzPick){ S.ar.rzPick=false; S.ar.rzOn=null; S.ar.rzEnd=0; S.ar.rzSkip=keys; }   // he picked a game himself: the chances on now don't pull him off it, the next one can
+  if(S.ar.rzOn){ if(has(S.ar.rzOn)){ S.ar.rzEnd=0; return; } S.ar.rzEnd=S.ar.rzEnd||Date.now(); if(Date.now()-S.ar.rzEnd<12000) return; arRZHome(); }   // stay long enough to see how it ended
   const cur=arSel(); if(cur&&has(arKey(cur))) return;
-  const c=cs.find(z=>arKey(z)!==S.ar.rzSkip); if(!c) return;
-  S.ar.rzHome=cur?arKey(cur):S.ar.sel; S.ar.rzOn=arKey(c); S.ar.sel=arKey(c); arReset();
+  const c=cs.find(z=>!S.ar.rzSkip.includes(arKey(z))); if(!c) return;
+  S.ar.rzHome=cur?arKey(cur):S.ar.sel; S.ar.rzOn=arKey(c); S.ar.rzEnd=0; S.ar.sel=arKey(c); arReset();
   if(S.ar.al) arChime(false);
 }
+function arRZHome(){ S.ar.sel=S.ar.rzHome||S.ar.sel; S.ar.rzOn=null; S.ar.rzEnd=0; }
 function arRZBar(){
   if(!S.ar.rz) return '';
   if(!S.ar.rzOn) return `<div class="ar-rzbar idle"><i></i>Red Zone mode is on. Watching for scoring chances…</div>`;
@@ -540,15 +556,15 @@ function arRZBar(){
   return `<div class="ar-rzbar"><i></i><b>Red Zone</b><span>${g?esc(`${g.away.abbr} @ ${g.home.abbr}`):''}${lg==='mlb'||lg==='cbase'?' · runners in scoring position':''}</span>${hg?`<button type="button" data-arrzback="1">Back to ${esc(hg.away.abbr+' @ '+hg.home.abbr)}</button>`:''}</div>`;
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-arrz],[data-aral],[data-arrzback]'); if(!t) return;
-  if(t.dataset.arrz){ S.ar.rz=!S.ar.rz; store.set('arrz',S.ar.rz?'1':'0'); arRZ(); renderArena(); loadArena(true); return; }
+  if(t.dataset.arrz){ S.ar.rz=!S.ar.rz; S.ar.rzPick=false; S.ar.rzSkip=[]; store.set('arrz',S.ar.rz?'1':'0'); arRZ(); renderArena(); loadArena(true); return; }
   if(t.dataset.aral){ S.ar.al=!S.ar.al; store.set('aral',S.ar.al?'1':'0'); if(S.ar.al) arChime(false); renderArena(); return; }
-  if(t.dataset.arrzback){ S.ar.rzSkip=S.ar.rzOn; S.ar.sel=S.ar.rzHome||S.ar.sel; S.ar.rzOn=null; renderArena(); loadArena(true); }
+  if(t.dataset.arrzback){ arRZHome(); S.ar.rzPick=true; renderArena(); loadArena(true); }
 });
 const arNight=g=>!g.indoor&&(g.date.getHours()>=17||g.date.getHours()<4);
-function arMix(pg,si){
+function arMix(pg,who){
   if(!pg.length) return '';
   const by={}; for(const p of pg){ const n=p.ptn||p.pt||'Pitch'; const o=by[n]||(by[n]={n:0,v:0,vn:0,s:0}); o.n++; if(p.v){ o.v+=+p.v; o.vn++; } if(arPK(p.ty)!=='ball') o.s++; }
-  const L=Object.entries(by).sort((a,b)=>b[1].n-a[1].n), who=si&&si.pitcher&&si.pitcher.athlete?(si.pitcher.athlete.shortName||si.pitcher.athlete.displayName):'';
+  const L=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
   return `<div class="ar-mix"><div class="ar-mixh">${who?esc(who)+' · ':''}${pg.length} pitches · mph</div>${L.map(([n,o])=>`<div class="ar-mixr" title="${Math.round(o.s/o.n*100)}% strikes"><span>${esc(n)}</span><b class="mono">${Math.round(o.n/pg.length*100)}%</b><em class="mono">${o.vn?Math.round(o.v/o.vn):''}</em><i style="width:${Math.round(o.n/pg.length*100)}%"></i></div>`).join('')}</div>`;
 }
 /* Dec 13 2026 (the owner): arrows step through the game picker; ←/→ keys do the same on desktop. */
@@ -566,15 +582,16 @@ function arTop(x){
     <div class="ax-gm" role="group" aria-label="Which games" data-keep="gm"><span>Games</span>${gm.map(([v,l])=>`<button type="button" data-argm="${v}" aria-pressed="${S.ar.gm===v}">${l}</button>`).join('')}</div></div>${arRZBar()}`;
 }
 function arCol1(y,on){
-  const g=y.g, sc=t=>g.state==='pre'?'':` ${esc(t.score)}`, w=g.state==='post'?hxWin(g):null, st=g.state==='in'?(/^(fb|bb|hk)$/.test(AR_KIND[y.lg])?hxClock(y.lg,g):liveClock(g)):g.state==='post'?'Final':nxDay(g.date)+nxTime(g.date), rz=g.state==='in'&&g.situation&&g.situation.isRedZone&&!/half/i.test(g.detail||'');
+  const g=y.g, sc=t=>g.state==='pre'?'':` ${esc(t.score)}`, w=g.state==='post'?hxWin(g):null, st=g.state==='in'?(/^(fb|bb|hk)$/.test(AR_KIND[y.lg])?hxClock(y.lg,g):liveClock(g)):g.state==='post'?arCap(gameOff(g)||'final'):nxDay(g.date)+nxTime(g.date), rz=g.state==='in'&&g.situation&&g.situation.isRedZone&&!/half/i.test(g.detail||'');
   return `<button type="button" class="ax-c${on?' on':''}${g.state==='in'?' lv':''}" data-arsel="${y.lg}|${g.id}" aria-pressed="${on}"><b class="${w==='home'?'lo':''}">${esc(g.away.abbr||g.away.short||'')}${sc(g.away)}</b><b class="${w==='away'?'lo':''}">${esc(g.home.abbr||g.home.short||'')}${sc(g.home)}</b><span>${S.ar.f==='all'?esc(HLG[y.lg]||'')+' ':''}${esc(st)}${rz?' <i title="In the red zone">RZ</i>':''}</span></button>`;
 }
 function arPicker(x){
-  let xs=arShown(); const none=!xs.length, cap=S.ar.all?999:30, extra=xs.length-cap;
+  let xs=arShown(); const none=!xs.length, cap=S.ar.all?999:30;
   if(x&&!xs.some(y=>arKey(y)===arKey(x))) xs=[x].concat(xs);
-  const ix=x?xs.findIndex(y=>arKey(y)===arKey(x)):-1, GM={live:'No live games right now.',close:'No close games right now.',mine:Object.keys(S.fav||{}).length?'None of your teams play today.':'You don’t follow any teams yet. Open a game card and tap ☆ Follow.',up:'No upsets right now.',post:'No finals yet.',pre:'No more games today.'};
+  const ix=x?xs.findIndex(y=>arKey(y)===arKey(x)):-1, vis=xs.slice(0,cap); if(ix>=cap) vis.push(xs[ix]);   // a game that just ended sorts past the cut: keep the one on screen in the list
+  const GM={live:'No live games right now.',close:'No close games right now.',mine:Object.keys(S.fav||{}).length?'None of your teams play today.':'You don’t follow any teams yet. Open a game card and tap ☆ Follow.',up:'No upsets right now.',post:'No finals yet.',pre:'No more games today.'};
   const arw=(d,l,lab)=>`<button type="button" class="ax-arw" data-arstep="${d}" aria-label="${lab}"${(d<0?ix<=0:ix>=xs.length-1)?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${l}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-  return `<div class="ax-pk">${arw(-1,'M15 5 L8 12 L15 19','Previous game')}<nav class="ax-cols" aria-label="Pick a game">${xs.slice(0,cap).map(y=>arCol1(y,!!x&&arKey(y)===arKey(x))).join('')}${extra>0?`<button type="button" class="ax-c mo" data-arall="1">+${extra} more</button>`:''}</nav>${arw(1,'M9 5 L16 12 L9 19','Next game')}</div>${none&&S.ar.gm?`<p class="ax-msg">${GM[S.ar.gm]||'No games match.'}${x?' Still showing this one.':''} <button type="button" data-argm="">Show all games</button></p>`:''}`;
+  return `<div class="ax-pk">${arw(-1,'M15 5 L8 12 L15 19','Previous game')}<nav class="ax-cols" aria-label="Pick a game">${vis.map(y=>arCol1(y,!!x&&arKey(y)===arKey(x))).join('')}${xs.length>vis.length?`<button type="button" class="ax-c mo" data-arall="1">+${xs.length-vis.length} more</button>`:''}</nav>${arw(1,'M9 5 L16 12 L9 19','Next game')}</div>${none&&S.ar.gm?`<p class="ax-msg">${GM[S.ar.gm]||'No games match.'}${x?' Still showing this one.':''} <button type="button" data-argm="">Show all games</button></p>`:''}`;
 }
 /* ---------- the story: a headline and one line under it, written from the score, the plays and the win chance ---------- */
 function arRunOf(sm){ if(!sm||sm.k!=='bb') return null; const sc=sm.plays.filter(p=>p.made&&p.val>0); if(!sc.length) return null; const tid=sc[sc.length-1].team; let n=0; for(let i=sc.length-1;i>=0&&sc[i].team===tid;i--) n+=sc[i].val; return {tid,n}; }
@@ -590,7 +607,7 @@ function arWhen(x){
   if(/half ?time|^half$|^ht$/i.test(d)) return 'at halftime';
   if(k==='bs'){ const m=/(top|bot\w*|mid\w*|end)\s+(\d+)/i.exec(d); return m?(/^top/i.test(m[1])?'in the top of the ':/^bot/i.test(m[1])?'in the bottom of the ':/^mid/i.test(m[1])?'in the middle of the ':'after the ')+AR_ORD(+m[2]):''; }
   if(k==='sc'){ const c=String(g.clock||d), m=/(\d+)/.exec(c); return /\+/.test(c)?'in stoppage time':m?`in the ${AR_ORD(+m[1])} minute`:''; }
-  const per=arPerName(x.lg,P); if(/overtime|shootout/i.test(per)) return `in ${per==='Shootout'?'a shootout':'overtime'}`; if(/end/i.test(d)||/^0?:?0+(\.0)?$/.test(g.clock||'')) return `after the ${per}`;
+  const per=arPerName(x.lg,P,g); if(/overtime|shootout/i.test(per)) return `in ${per==='Shootout'?'a shootout':per==='Overtime'?'overtime':'the '+per}`; if(/end/i.test(d)||/^0?:?0+(\.0)?$/.test(g.clock||'')) return `after the ${per}`;
   return g.clock&&/\d/.test(g.clock)?`with ${g.clock}${/^\d+(\.\d)?$/.test(g.clock)?' seconds':''} left in the ${per}`:`in the ${per}`;
 }
 function arSub(x,sm){
@@ -598,6 +615,7 @@ function arSub(x,sm){
   if(g.state==='pre'){ const t=g.date.tbd?'Start time to be set':`${(nxDay(g.date).trim()&&g.date.toLocaleDateString([], {weekday:'long'}))||'Today'} at ${nxTime(g.date)}`;
     return `${t}${g.tv?` on ${g.tv.split(',')[0]}`:''}.${m?` The model has ${arThe(lg,g[m.sd])} at ${m.pct}%.`:''}`; }
   const R=sm?fpRun(x):null, ch=R&&R.ch>=4?` The lead has changed hands ${R.ch} times.`:'';
+  if(gameOff(g)) return `ESPN lists this game as ${gameOff(g)}.`;
   if(g.state==='post'){ const F=w?`${fpNm(g[w])} ${g[w].score}, ${fpNm(g[w==='home'?'away':'home'])} ${g[w==='home'?'away':'home'].score}.`:'It ended level.'; return F+ch.replace('has changed','changed')+(m?` The model had ${arThe(lg,g[m.sd])} at ${m.pct}%.`:''); }
   const v=hhWp(x), wn=arWhen(x), n=v&&v.length?v[v.length-1]:null, r=arRunOf(sm);
   if(n!=null){ const sd=n>=50?'home':'away', pc=Math.min(99,Math.round(n>=50?n:100-n)), T=arThe(lg,g[sd]);
@@ -612,7 +630,7 @@ function arFiltBar(x,sm){
   const o=(a,v,on,l)=>`<button type="button" data-${a}="${v}" aria-pressed="${!!on}">${esc(l)}</button>`, G=(lab,h,c)=>`<div class="ax-fg${c?' '+c:''}" role="group" aria-label="${lab}"><span>${lab}</span><div>${h}</div></div>`;
   const tb=G('Team',[['both','Both'],['a',g.away.abbr||'Away'],['h',g.home.abbr||'Home']].map(([v,l])=>o('arsf',v,S.ar.sf===v,l)).join(''));
   if(k==='bs') return `<div class="ax-f">${tb}${G('Pitches',o('arzm','ab',S.ar.zm!=='p','This at-bat')+o('arzm','p',S.ar.zm==='p','Pitcher’s game'))}</div>`;
-  const reg=k==='sc'?2:k==='hk'?3:x.lg==='cbb'?2:4, n=Math.min(Math.max(arMaxQ(sm),1),reg+3), lab=q=>k==='sc'?(q===1?'1st':q===2?'2nd':'Extra'):q<=reg?(x.lg==='cbb'?AR_ORD(q):String(q)):k==='hk'?(q===4?'OT':'SO'):q===reg+1?'OT':(q-reg)+'OT';
+  const reg=k==='sc'?2:k==='hk'?3:x.lg==='cbb'?2:4, n=Math.min(Math.max(arMaxQ(sm),1),reg+3), lab=q=>k==='sc'?(q===1?'1st':q===2?'2nd':'Extra'):q<=reg?(x.lg==='cbb'?AR_ORD(q):String(q)):k==='hk'?hkOT(g,q):q===reg+1?'OT':(q-reg)+'OT';
   const pb=G(k==='sc'||x.lg==='cbb'?'Half':k==='hk'?'Period':'Quarter',[0,...Array.from({length:n},(_,i)=>i+1)].map(q=>o('arsp',q,S.ar.sp===q,q?lab(q):'All')).join(''));
   if(k==='sc') return `<div class="ax-f">${tb}${pb}${G('Corners',o('arscc','off',S.ar.scc!=='on','Hide')+o('arscc','on',S.ar.scc==='on','Show'))}</div>`;
   const z=k==='bb'?S.ar.bv==='z':S.ar.hv==='z', vw=G('View',k==='bb'?o('arbv','s',!z,'Shots')+o('arbv','z',z,'Hot zones'):o('arhv','s',!z,'Shots')+o('arhv','z',z,'Danger zones'));
@@ -642,9 +660,9 @@ function arFieldCard(x,sm){
   const pl=plays.filter(p=>p.s&&!arNoBar(p.ty)), n=pl.length, gap=n>1?Math.min(11,68/(n-1)):0, thin=n>13;
   let arc='';
   const bars=pl.map((p,j)=>{ const k=arKind(p), d=dirOf(p.s.team), f=abs(p.s.ytez,p.s.team);
-    let t=k==='td'?(d>0?100:0):k==='inc'?f:f+d*p.sy; t=Math.max(0,Math.min(100,t));
+    let t=k==='td'?(d>0?100:0):arRetTD(p)?(d>0?0:100):k==='inc'?f:f+d*p.sy; t=Math.max(0,Math.min(100,t));
     const lo=Math.min(f,t), w=Math.abs(t-f)/1.2, top=(16+j*gap).toFixed(1)+'%', last=j===n-1, C=AR_PC[k];
-    if(last&&/pass/i.test(p.ty)&&k!=='sack'){ const yy=16+j*gap, tt=Math.max(0,Math.min(100,k==='inc'?f+d*12:t)); arc=`<svg class="ar-arc${k==='inc'?' inc':''}" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${(10+f).toFixed(2)} ${yy.toFixed(2)} Q${(10+(f+tt)/2).toFixed(2)} ${(yy-16).toFixed(2)} ${(10+tt).toFixed(2)} ${yy.toFixed(2)}" pathLength="100"/></svg>`; }
+    if(last&&/pass/i.test(p.ty)&&k!=='sack'&&!arRetTD(p)){ const yy=16+j*gap, tt=Math.max(0,Math.min(100,k==='inc'?f+d*12:t)); arc=`<svg class="ar-arc${k==='inc'?' inc':''}" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${(10+f).toFixed(2)} ${yy.toFixed(2)} Q${(10+(f+tt)/2).toFixed(2)} ${(yy-16).toFixed(2)} ${(10+tt).toFixed(2)} ${yy.toFixed(2)}" pathLength="100"/></svg>`; }
     return `<i class="ar-bar${k==='inc'?' inc':''}${last?' last':''}${thin?' th':''}" style="top:${top};left:${arX(lo)};width:${w.toFixed(3)}%;background:${C}${last?`;transform-origin:${t>=f?'left':'right'} center`:''}"></i><i class="ar-dot${last?' last':''}${thin?' th':''}" style="top:${top};left:${arX(t)};border-color:${C};background:${k==='inc'?'transparent':C}"></i>`; }).join('');
   let ball=null, fd=null, poss=null;
   const pm=/^([A-Za-z&.]+)\s+(\d+)$/.exec(String(si.possessionText||'').trim());
@@ -654,7 +672,7 @@ function arFieldCard(x,sm){
     if(si.distance!=null&&si.down>0) fd=/goal/i.test(si.downDistanceText||si.shortDownDistanceText||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+si.distance);   // Dec 15 2026 (the owner): & Goal = line to gain on the goal line
   } else if(plays.length&&g.state==='in'){ let lp=null; for(let i=plays.length-1;i>=0&&!lp;i--) if(plays[i].e&&!/timeout|end of|end period|two-minute|official|coin toss/i.test(plays[i].ty||'')) lp=plays[i];   // Dec 22 2026: a timeout's spot is bogus (ESPN gave GASO's own 8 as TOL 8): place the ball from the last real play
     const k=lp&&arKind(lp);
-    if(lp&&k!=='td'){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null) fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
+    if(lp&&k!=='td'&&!arRetTD(lp)){ poss=lp.e.team; ball=abs(lp.e.ytez,lp.e.team); if(lp.e.down>0&&lp.e.dist!=null) fd=/goal/i.test(lp.e.sdd||lp.e.dd||'')?(dirOf(poss)>0?100:0):ball+dirOf(poss)*(+lp.e.dist); } }
   // Dec 15 2026 (the owner): ESPN's situation drops down & distance during timeouts, reviews and TV breaks: fall back to the
   // down and distance after the drive's last real play, so the yellow line stays on the field.
   if(fd==null&&ball!=null&&poss&&g.state==='in') for(let i=plays.length-1;i>=0;i--){ if(/timeout|end of|official/i.test(plays[i].ty||'')) continue; const e=plays[i].e; if(!e||!(e.down>0)||e.dist==null) continue;   // timeouts carry no real down: skip them
@@ -692,7 +710,7 @@ function arLast(x,sm){
 /* ---------- sections ---------- */
 const arSec=(t,r,h,c)=>`<section class="ax-s ${c||''}"><div class="ax-h"><h3>${t}</h3>${r?`<span>${r}</span>`:''}</div>${h}</section>`, arEl=window.__GC.gameElapsed;   // lives in app.js: Home ranks games with it
 function arPicks(x){
-  const g=x.g, lg=x.lg, k=AR_KIND[lg], p=findPick(g,lg); if(!p) return '';
+  const g=x.g, lg=x.lg, k=AR_KIND[lg], p=findPick(g,lg); if(!p||gameOff(g)) return '';
   const as=parseFloat(g.away.score)||0, hs=parseFloat(g.home.score)||0, pre=g.state==='pre', fin=g.state==='post', f=arEl(g,lg), R=[], f1=v=>(+v).toFixed(1).replace(/\.0$/,''), pr=Array.isArray(p.proj)&&p.proj[0]!=null&&p.proj[1]!=null?p.proj.map(Number):null, pace=g.state==='in'&&f>=.12&&f<1&&/^(fb|bb|hk)$/.test(k);
   const m=/^(.*?)\s*([+\-−]?\d+(?:\.\d+)?)\s*$/.exec(String(p.spreadPick||''));
   if(m){ const sd=sideOf(m[1],g), n=parseFloat(m[2].replace('−','-')), d=pr?pr[1]-pr[0]:null, md=d==null?'':Math.abs(d)<.5?'Model: even':`Model: ${esc((d>0?g.home:g.away).abbr||'')} by ${k==='hk'||k==='sc'||k==='bs'?f1(Math.abs(d)):Math.round(Math.abs(d))}`, cv=p.cover!=null?`${Math.round(p.cover)}% to cover`:''; let st=pre?cv:'', cl='';
@@ -714,7 +732,7 @@ function arSwing(x,sm){
   (sm.wp||[]).forEach((w,i)=>{ const m=M[w.id]; if(!m||i>=N) return; if(q!=null&&m.q!==q) tk+=`<line x1="${X(i).toFixed(1)}" y1="0" x2="${X(i).toFixed(1)}" y2="${H}" class="pq"/>`; q=m.q; if(m.sc&&k!=='bb') mk+=`<i class="s" style="left:${(X(i)/W*100).toFixed(2)}%;top:${(Y(val(i))/H*100).toFixed(2)}%" title="${esc(m.txt||'')}"></i>`; });
   const b=swings(x,sm,v).sort((p,r)=>r.d-p.d)[0]; if(b) mk+=`<i class="b" style="left:${(X(b.i)/W*100).toFixed(2)}%;top:${(Y(val(b.i))/H*100).toFixed(2)}%"></i>`;
   const lv=Math.min(99,Math.round(val(N-1)));
-  let bt=b?b.txt:''; if(b&&k!=='fb'){ const m=M[b.id]||{}, f=String(m.txt||'').replace(/^\([^)]*\)\s*/,'').replace(/\.\s*$/,''); if(f&&f.length<=120) bt=f+(m.q?`, ${k==='bs'?m.clk.toLowerCase():`${arPerShort(x.lg,m.q)} ${m.clk||''}`.trim()}`:''); }
+  let bt=b?b.txt:''; if(b&&k!=='fb'){ const m=M[b.id]||{}, f=String(m.txt||'').replace(/^\([^)]*\)\s*/,'').replace(/\.\s*$/,''); if(f&&f.length<=120) bt=f+(m.q?`, ${k==='bs'?m.clk.toLowerCase():`${arPerShort(x.lg,m.q,g)} ${m.clk||''}`.trim()}`:''); }
   return arSec('How it’s swinging',`${esc(T.abbr||'')} ${g.state==='post'?(hxWin(g)?'won':'tied'):lv+'%'}`,`<div class="ax-w" style="--l:var(--hi${hm?'h':'a'});--o:var(--hi${hm?'a':'h'})"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Win chance over the game, ${esc(T.abbr||'')} ${lv} percent now"><defs><clipPath id="axT"><rect width="${W}" height="${H/2}"/></clipPath><clipPath id="axB"><rect y="${H/2}" width="${W}" height="${H/2}"/></clipPath></defs>${tk}<path d="M0,${H/2}L${pts.join('L')}L${W},${H/2}Z" clip-path="url(#axT)" class="l"/><path d="M0,${H/2}L${pts.join('L')}L${W},${H/2}Z" clip-path="url(#axB)" class="o"/><line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" class="m"/><polyline points="${pts.join(' ')}"/></svg>${mk}<i class="e" style="top:${(Y(val(N-1))/H*100).toFixed(2)}%"></i><span class="t">${esc(T.abbr||'')}</span><span class="d">${esc(O.abbr||'')}</span></div>${b?`<p class="ax-n">Biggest swing: ${esc(bt)}, worth ${b.d} points to ${esc(b.ab)}.${k!=='bb'?' White dots are scores.':''}</p>`:`<p class="ax-n">No single play has moved it much.</p>`}`,'sw');
 }
 function arMinute(x,sm){   // soccer has no win chance from ESPN: shots and corners every five minutes instead
@@ -723,8 +741,8 @@ function arMinute(x,sm){   // soccer has no win chance from ESPN: shots and corn
   const mins=e=>{ const m=/(\d+)'?\s*(?:\+\s*(\d+))?/.exec(String(e.min||'')); return m?Math.min(+m[1]+(m[2]?+m[2]:0),99):null; };
   const B=20, cnt={a:Array(B).fill(0),h:Array(B).fill(0)}, marks=[];
   for(const e of sm.ev){ const t=side(e.tn), m=mins(e); if(m==null) continue; const b=Math.min(B-1,Math.floor(m/5));
-    if(t&&/shot|attempt|corner|goal/i.test(e.ty)&&!/own goal/i.test(e.ty)) cnt[t][b]++;
-    if(/goal/i.test(e.ty)&&!/cancel|disallow/i.test(e.ty)) marks.push({m,s:t,k:'g'}); else if(/red card/i.test(e.ty)) marks.push({m,s:t,k:'r'}); else if(/yellow/i.test(e.ty)) marks.push({m,s:t,k:'y'}); }
+    if(t&&(scS(e)||/corner/i.test(e.ty))&&!scOG(e)) cnt[t][b]++;
+    if(scG(e)) marks.push({m,s:t,k:'g'}); else if(/red card/i.test(e.ty)) marks.push({m,s:t,k:'r'}); else if(/yellow/i.test(e.ty)) marks.push({m,s:t,k:'y'}); }
   const mx=Math.max(1,...cnt.a,...cnt.h), W=600, mid=78, X=m=>4+m/100*(W-8), bw=(W-8)/B-4;
   let bars=''; for(let i=0;i<B;i++){ const x0=X(i*5), hh=cnt.h[i]/mx*62, ha=cnt.a[i]/mx*62; if(ha) bars+=`<rect x="${x0.toFixed(1)}" y="${(mid-3-ha).toFixed(1)}" width="${bw.toFixed(1)}" height="${ha.toFixed(1)}" style="fill:var(--hia)"/>`; if(hh) bars+=`<rect x="${x0.toFixed(1)}" y="${mid+3}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" style="fill:var(--hih)"/>`; }
   const mk=marks.map(z=>{ const cx=X(z.m).toFixed(1), cy=z.s==='a'?mid-13:mid+13; return z.k==='g'?`<circle cx="${cx}" cy="${cy}" r="9.5" fill="#fff" stroke="#0A0F1C" stroke-width="2"/><text x="${cx}" y="${cy+4.5}" class="g">G</text>`:`<rect x="${cx-4.5}" y="${cy-7}" width="9" height="14" fill="${z.k==='r'?'#EF4444':'#FACC15'}" stroke="#0A0F1C" stroke-width="1.5"/>`; }).join('');
@@ -750,9 +768,9 @@ function arBox(x,sm){
   else if(k==='hk'){ const E=sm.plays, c=(t,re)=>E.filter(p=>p.team===t&&re.test(p.ty)).length, zs=t=>arHKZoneStats(E.filter(p=>p.x!=null&&/^(shot|goal|missed|blocked)/i.test(p.ty)),aid,t).s, za=zs(aid), zh=zs(hid), pp=s=>s.powerPlayOpportunities!=null?`${s.powerPlayGoals||0}-${s.powerPlayOpportunities}`:null, gl=E.filter(p=>/^goal/i.test(p.ty)), lg=gl[gl.length-1];
     row('Shots on goal',c(aid,/^(shot|goal)/i),c(hid,/^(shot|goal)/i)); row('Shot attempts',c(aid,/^(shot|goal|missed|blocked)/i),c(hid,/^(shot|goal|missed|blocked)/i)); row('From the slot',za[0],zh[0]); row('Hits',c(aid,/^hit/i),c(hid,/^hit/i)); row('Power play',pp(a),pp(h)); st('faceoffPercent','Faceoffs won','%'); st('penaltyMinutes','Penalty minutes'); st('takeaways','Takeaways');
     if(lg&&lg.str&&!/even/i.test(lg.str)) note=`<p class="ax-n">Last goal: ${esc(lg.str.toLowerCase())}.</p>`; }
-  else if(k==='sc'){ const side=tn=>teamIs(tn,g.away)||nrm(g.away.full)===nrm(tn)?'a':teamIs(tn,g.home)||nrm(g.home.full)===nrm(tn)?'h':null, c=(s,re)=>sm.ev.filter(e=>side(e.tn)===s&&re.test(e.ty)&&!/cancel|disallow/i.test(e.ty)).length, bx=t=>sm.ev.filter(e=>side(e.tn)===t&&/shot|goal/i.test(e.ty)&&!/own goal|cancel|disallow/i.test(e.ty)&&e.x!=null&&arSCZone(+e.x,+e.y)>0).length;
+  else if(k==='sc'){ const side=tn=>teamIs(tn,g.away)||nrm(g.away.full)===nrm(tn)?'a':teamIs(tn,g.home)||nrm(g.home.full)===nrm(tn)?'h':null, c=(s,re)=>sm.ev.filter(e=>side(e.tn)===s&&(re.test?re.test(e.ty)&&!scX(e):re(e)&&!scOG(e))).length, bx=t=>sm.ev.filter(e=>side(e.tn)===t&&scS(e)&&!scOG(e)&&e.x!=null&&arSCZone(+e.x,+e.y)>0).length;
     const alt=(n,l,re)=>a[n]!=null&&h[n]!=null?st(n,l):row(l,c('a',re),c('h',re));
-    st('possessionPct','Possession','%'); alt('totalShots','Shots',/shot|^goal/i); alt('shotsOnTarget','On target',/on target|^goal/i); row('Shots in the box',bx('a'),bx('h')); alt('wonCorners','Corners',/corner/i); st('accuratePasses','Passes completed'); alt('foulsCommitted','Fouls',/^foul/i); alt('yellowCards','Yellow cards',/yellow/i); alt('redCards','Red cards',/red card/i); }
+    st('possessionPct','Possession','%'); alt('totalShots','Shots',scS); alt('shotsOnTarget','On target',scOn); row('Shots in the box',bx('a'),bx('h')); alt('wonCorners','Corners',/corner/i); st('accuratePasses','Passes completed'); alt('foulsCommitted','Fouls',/^foul/i); alt('yellowCards','Yellow cards',/yellow/i); alt('redCards','Red cards',/red card/i); }
   else if(k==='bs'){ if(a['batting.hits']!=null) st('batting.hits','Hits'); else row('Hits',g.away.hits,g.home.hits); st('batting.extraBaseHits','Extra-base hits'); st('batting.homeRuns','Home runs'); st('batting.walks','Walks'); st('batting.strikeouts','Strikeouts'); st('batting.runnersLeftOnBase','Left on base'); st('pitching.pitches','Pitches thrown'); if(g.away.errors!=null) row('Errors',g.away.errors,g.home.errors); }
   if(!R.length) return '';
   return arSec('The box',`<i class="a">${esc(g.away.abbr||'')}</i> <i class="h">${esc(g.home.abbr||'')}</i>`,`<div class="ax-bx">${R.map(([l,va,vh,na,nh])=>{ const t=na+nh; return `<div><b>${esc(va)}</b><span>${l}</span><b>${esc(vh)}</b><i class="${t?'':'z'}"><u style="width:${(t?Math.max(2,Math.min(98,na/t*100)):50).toFixed(1)}%"></u><s></s></i></div>`; }).join('')}</div>${note}`,'bx');
@@ -769,7 +787,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-arpbp]');
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-arsh],[data-arclu],[data-armf],[data-arclr]'); if(!t) return; const d=t.dataset;
   if(d.arsh) S.ar.sh=d.arsh; if(d.arclu) S.ar.clu=d.arclu==='1'; if(d.armf) S.ar.mf=!S.ar.mf; if(d.arclr) arReset(); renderArena(); });
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-argm]'); if(!t) return; S.ar.gm=t.dataset.argm; store.set('argm',S.ar.gm); S.ar.all=false;
-  const xs=arShown(), x=arSel(); if(xs.length&&!(x&&xs.some(y=>arKey(y)===arKey(x)))){ S.ar.sel=arKey(xs[0]); store.set('arsel',S.ar.sel); S.ar.rzOn=null; S.ar.more=false; arReset(); } S.ar.center=true; renderArena(); loadArena(true); });
+  const xs=arShown(), x=arSel(); if(xs.length&&!(x&&xs.some(y=>arKey(y)===arKey(x)))){ S.ar.sel=arKey(xs[0]); store.set('arsel',S.ar.sel); S.ar.rzOn=null; S.ar.rzPick=true; S.ar.more=false; arReset(); } S.ar.center=true; renderArena(); loadArena(true); });
 /* a phone's player list closes if the page redraws under it: hold redraws while it is open */
 const arPick0=e=>{ if(e.target.matches&&e.target.matches('[data-arpl]')) S.ar.hold=Date.now(); };
 document.addEventListener('pointerdown',arPick0,true); document.addEventListener('focusin',arPick0);
@@ -779,18 +797,20 @@ document.addEventListener('change',e=>{ if(!e.target.matches||!e.target.matches(
 function arStep(d){
   const x=arSel(); if(!x) return; let xs=arShown(); if(!xs.some(y=>arKey(y)===arKey(x))) xs=[x].concat(xs);
   const i=xs.findIndex(y=>arKey(y)===arKey(x)), j=Math.max(0,Math.min(xs.length-1,i+d)); if(j===i) return;
-  const v=arKey(xs[j]); S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; arReset(); S.ar.center=true;
+  const v=arKey(xs[j]); S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; S.ar.rzPick=true; arReset(); S.ar.center=true;
   if(j>=(S.ar.all?999:30)) S.ar.all=true; renderArena(); loadArena(true);
 }
 function renderArena(){
   if(S.league==='arena') navSync();
   const el=$('hist'), ae=document.activeElement; if(S.ar.hold&&Date.now()-S.ar.hold<45000&&ae&&ae.matches('[data-arpl]')) return;
+  if(!el.querySelector('.ar-wrap')) S.ar.def='';   // just came in: start from the best game now
   const any=AR_LG.some(l=>((S.home.ev||{})[l]||[]).length);
   const s0=String(S.ar.sel||'').split('|'), wait=!S.ar.t&&Date.now()-(S.ar.t0||Date.now())<4000&&!((S.home.ev||{})[s0[0]]||[]).some(g=>g.id===s0[1]);   // first visit: don't show one game and then jump to another as the sports land
-  if(!any||wait){ el.innerHTML=`<div class="ar-wrap ax"><h2 class="ax-hl">${S.ar.t?'No games today':'Loading games…'}</h2>${S.ar.t?'<p class="ax-sub">Nothing on in the sports the Arena covers.</p>':''}</div>`; return; }
+  if(!any||wait){ const miss=AR_LG.filter(l=>inSeason(l)&&!S.home.at[l]).length, [hl,sub]=!S.ar.t?['Loading games…','']:miss?['Scores didn’t load','Couldn’t reach ESPN, usually a weak signal. Trying again on its own.']:['No games today','Nothing on in the sports the Arena covers.'];   // a dead signal isn't "no games"
+    el.innerHTML=`<div class="ar-wrap ax"><h2 class="ax-hl">${hl}</h2>${sub?`<p class="ax-sub">${sub}</p>`:''}</div>`; return; }
   const x=arSel(), top=arTop(x);
   if(!x){ el.innerHTML=`<div class="ar-wrap ax">${top}<h2 class="ax-hl">No games here right now</h2></div>`; return; }
-  const g=x.g, k=AR_KIND[x.lg], sm=S.ar.sum[arKey(x)], ev=arDetect(x,sm); if(S.ar.fk!==arKey(x)){ if(S.ar.fk) arReset(); S.ar.fk=arKey(x); }
+  S.ar.def=arKey(x); const g=x.g, k=AR_KIND[x.lg], sm=S.ar.sum[arKey(x)], ev=arDetect(x,sm); if(S.ar.fk!==arKey(x)){ if(S.ar.fk) arReset(); S.ar.fk=arKey(x); }
   let fr, leg; if(k==='fb'){ const f=arFieldCard(x,sm); fr=f.fr; leg=f.leg; }
   else { const b=k==='bb'?arBBHTML(x,sm):k==='hk'?arHKHTML(x,sm):k==='sc'?arSCHTML(x,sm):arBSHTML(x,sm), i=b.indexOf('<div class="ar-leg">'); fr=`<div class="ar-bw ${k}">${arBoard(x,sm)}${b.slice(0,i)}</div>`; leg=g.state==='pre'?'':b.slice(i); }
   const secs=[arPicks(x),k==='sc'?arMinute(x,sm):arSwing(x,sm),arLeadSec(x,sm),arBox(x,sm)].filter(Boolean), tail=arTail(x,sm), V=arVars(g,k);
@@ -803,7 +823,8 @@ function renderArena(){
   if(h===S.ar.html&&S.ar.node&&S.ar.node===el.firstElementChild&&!S.ar.center&&!ev) return; el.innerHTML=h; S.ar.html=h; S.ar.node=el.firstElementChild;   // nothing new: leave the page alone
   el.querySelectorAll('[data-keep]').forEach(n=>{ if(keep[n.dataset.keep]) n.scrollLeft=keep[n.dataset.keep]; });
   const pk=el.querySelector('.ax-cols'), on=pk&&pk.querySelector('.ax-c.on');
-  if(pk){ pk.scrollLeft=pkL; if(on&&(S.ar.center||on.offsetLeft<pk.scrollLeft||on.offsetLeft+on.offsetWidth>pk.scrollLeft+pk.clientWidth)){ const L=on.offsetLeft-(pk.clientWidth-on.offsetWidth)/2; if(S.ar.center&&!AR_RM()) pk.scrollTo({left:L,behavior:'smooth'}); else pk.scrollLeft=L; } }
+  if(pk){ pk.scrollLeft=pkL; const nw=!pk0||S.ar.pkSel!==arKey(x); S.ar.pkSel=arKey(x);   // only a new pick moves the list: it used to snap back while he was swiping it
+    if(on&&(S.ar.center||nw&&(on.offsetLeft<pk.scrollLeft||on.offsetLeft+on.offsetWidth>pk.scrollLeft+pk.clientWidth))){ const L=on.offsetLeft-(pk.clientWidth-on.offsetWidth)/2; if(S.ar.center&&!AR_RM()) pk.scrollTo({left:L,behavior:'smooth'}); else pk.scrollLeft=L; } }
   S.ar.center=false; if(fq){ const n=el.querySelector(fq); if(n) n.focus({preventScroll:true}); }
   arFX(x,ev);
 }
@@ -812,8 +833,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-arsel],[data-armore],[data-arf],[data-arall]'); if(!t) return;
   if(t.dataset.armore){ S.ar.more=true; renderArena(); return; }
   if(t.dataset.arall){ S.ar.all=true; renderArena(); return; }
-  if(t.dataset.arf){ S.ar.f=t.dataset.arf; store.set('arf',S.ar.f); S.ar.all=false; const xs=arShown().concat(arGames()); const cur=arSel(); if(S.ar.f!=='all'&&(!cur||cur.lg!==S.ar.f)&&xs[0]){ S.ar.sel=arKey(xs[0]); store.set('arsel',S.ar.sel); } renderArena(); loadArena(true); return; }
-  const v=t.dataset.arsel||t.dataset.arena; S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; arReset();
+  if(t.dataset.arf){ S.ar.f=t.dataset.arf; store.set('arf',S.ar.f); S.ar.all=false; const xs=arShown().concat(arGames()); const cur=arSel(); if(S.ar.f!=='all'&&(!cur||cur.lg!==S.ar.f)&&xs[0]){ S.ar.sel=arKey(xs[0]); store.set('arsel',S.ar.sel); S.ar.rzOn=null; S.ar.rzPick=true; } renderArena(); loadArena(true); return; }
+  const v=t.dataset.arsel||t.dataset.arena; S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; S.ar.rzPick=true; arReset();
   if(t.dataset.arsel){ renderArena(); loadArena(true); return; }
   const lg=v.split('|')[0]; if(S.ar.f!=='all'&&S.ar.f!==lg){ S.ar.f=lg; store.set('arf',lg); }
   setMenu(false); S.league='arena'; store.set('league','arena'); S.token++; clearTimeout(S.timer); S.events=[]; S.open.clear(); render(); openView(); window.scrollTo(0,0);
@@ -830,7 +851,7 @@ function swings(x,sm,v,from){
   return pick.sort((a,b)=>a.i-b.i).map(o=>{ const id=sm.wp[o.i].id, m=M[id], p=F[id], T=o.dd>0?g.home:g.away; let t='';
     if(p){ const y=Math.abs(p.sy), ty=p.ty||''; t=/touchdown/i.test(ty)||/touchdown/i.test(p.txt)&&p.sc?(y?`${y}-yard touchdown`:'Touchdown'):/intercept/i.test(ty)?'Interception':/fumble/i.test(ty)&&p.to?'Lost fumble':/field goal/i.test(ty)?(/good/i.test(ty)?`${y||''}-yard field goal`.replace(/^-/,''):'Missed field goal'):/sack/i.test(ty)?'Sack':/incomplet/i.test(ty)?'Incomplete pass':/penalty/i.test(ty)?'Penalty':/pass/i.test(ty)?`${y}-yard pass`:/rush/i.test(ty)?`${y}-yard run`:/punt/i.test(ty)?'Punt':/kickoff/i.test(ty)?'Kickoff return':ty; }
     if(!t){ t=String(m.txt||'').replace(/^\([^)]*\)\s*/,''); if(t.length>44) t=t.slice(0,42).replace(/\s\S*$/,'')+'…'; }
-    const per=m.q?(sm.k==='bs'?m.clk:`${arPerShort(x.lg,m.q)} ${m.clk||''}`).trim():''; return {i:o.i,id,txt:t+(per?`, ${per}`:''),ab:T.abbr||'',d:Math.round(Math.abs(o.dd))}; });
+    const per=m.q?(sm.k==='bs'?m.clk:`${arPerShort(x.lg,m.q,g)} ${m.clk||''}`).trim():''; return {i:o.i,id,txt:t+(per?`, ${per}`:''),ab:T.abbr||'',d:Math.round(Math.abs(o.dd))}; });
 }
 /* the latest shots for Home's lanes, in % of the court, rink or pitch; the away team goes right in every sport. k: g = scored, o = on target, m = missed */
 function shots(x,sm){
@@ -838,7 +859,7 @@ function shots(x,sm){
   if(sm.k==='bb') L=sm.plays.filter(p=>p.shot&&p.x!=null&&!arFT(p)&&p.team).slice(-10).map(p=>{ const aw=p.team===aid; return {x:aw?100-p.y/.94:p.y/.94,y:aw?100-p.x*2:p.x*2,h:!aw,k:p.made?'g':'m'}; });
   else if(sm.k==='hk'||sm.k==='sc'){ const isH=tn=>teamIs(tn,g.home)||(!!tn&&nrm(g.home.full)===nrm(tn));
     const A=sm.k==='hk'?sm.plays.filter(p=>p.x!=null&&/^(shot|goal|missed)/i.test(p.ty)).map(p=>{ const {away,X,Y}=arHKNorm(p,aid); return {x:(X+100)/2,y:(42.5-Y)/.85,h:!away,k:/^goal/i.test(p.ty)?'g':/^shot/i.test(p.ty)?'o':'m'}; })
-      :sm.ev.slice().sort((a,b)=>a.seq-b.seq).filter(e=>e.x!=null&&e.y!=null&&/goal|shot/i.test(e.ty)&&!/disallow|cancel/i.test(e.ty)).map(e=>{ const h=isH(e.tn); return {x:h?100-e.x:+e.x,y:h?100-e.y:+e.y,h,k:/goal/i.test(e.ty)?'g':/on target/i.test(e.ty)?'o':'m'}; });
+      :sm.ev.slice().sort((a,b)=>a.seq-b.seq).filter(e=>e.x!=null&&e.y!=null&&scS(e)).map(e=>{ const h=isH(e.tn); return {x:h?100-e.x:+e.x,y:h?100-e.y:+e.y,h,k:scG(e)?'g':scOn(e)?'o':'m'}; });
     L=A.filter((s,i)=>s.k==='g'||i>=A.length-6); }   // every goal, plus the last six tries
   if(L.length) L[L.length-1].l=true; return L.map(s=>Object.assign(s,{x:Math.max(1.5,Math.min(98.5,s.x)),y:Math.max(8,Math.min(92,s.y))}));
 }

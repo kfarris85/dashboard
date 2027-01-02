@@ -1,3 +1,18 @@
+# Ticker and Arena fixes (Jan 2, 2027)
+
+BUILD `2027-01-02-arena1`, `gc-v1309`. Sixteen fixes from a code review.
+
+- **Scores:** points taken off the board come down on the second ESPN answer that says so, even while the plays feed runs (`liveFix()`).
+- **Red Zone mode:** a game you pick yourself stays put (`S.ar.rzPick`); a new chance can still jump. It stays 12 seconds after a chance ends, so the touchdown shows (`S.ar.rzEnd`).
+- **Game list:** swiping no longer snaps back. The game on screen stays after it goes final (`S.ar.def`) and stays in the list.
+- **No signal:** says the scores didn't load instead of "No games today".
+- **Soccer:** goals from the spot count everywhere (`scG()`, `scS()`, `scOn()`).
+- **Football:** recovering your own fumble is not a turnover, a two-point conversion is not a safety (`arTwo()`), and a pick-six or fumble return is drawn the other way (`arRetTD()`).
+- **Basketball:** lead changes that pass through a tie alert.
+- **Baseball:** HOME RUN needs a new play that matches the score (`arHR()`). The pitch mix names the pitcher who threw the pitches.
+- **Labels:** postponed games say so (`gameOff()`). NHL playoff overtimes are 2OT, 3OT (`hkOT()`).
+- **Taps:** the plays feed and the ticker wait for your finger to lift (`pressed()`).
+
 # UI round 3: shorter pages, plainer picks (Jan 2, 2027)
 
 BUILD `2027-01-02-round3`, `gc-v1308`; War Room `mr-v40`; Streak Board `sb-v158`. From the same design review.

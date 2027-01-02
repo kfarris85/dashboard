@@ -528,7 +528,7 @@ window.addEventListener('popstate',()=>{
   if(teamPop()) return;
   const r=navParse(location.hash); if(!r||!NAV_OK(r.lg)) return;
   S.navLock=true; setMenu(false);
-  if(r.lg==='arena'&&r.sub&&S.ar){ S.ar.sel=r.sub; store.set('arsel',r.sub); }
+  if(r.lg==='arena'&&r.sub&&S.ar){ if(S.ar.sel!==r.sub){ S.ar.rzOn=null; S.ar.rzPick=true; } S.ar.sel=r.sub; store.set('arsel',r.sub); }
   if(r.lg==='war') S.warSub=r.sub||'';
   if(r.lg!==S.league){ S.league=r.lg; store.set('league',S.league); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.date=null; S.week=null; S.wkDay=null; S.seasontype=null; S.weekNum=null; S.open.clear(); warBack(r.lg); render(); openView(); }
   else if(r.lg==='arena'){ renderArena(); loadArena(true); }
@@ -868,7 +868,7 @@ function progress(st,per,clock,pts){ const up=/^\s*(\d+)'(?:\s*\+\s*(\d+))?/.exe
 const ahead=(a,b)=>{ for(let i=0;i<a.length;i++){ if(a[i]!==b[i]) return a[i]>b[i]; } return false; };
 S.lastSc=S.lastSc||{}; S.chg=S.chg||{}; S.hd=S.hd||{};   // S.hd: score and clock from the last game summary the Arena or Home loaded
 function liveFix(g){
-  if(g.state==='pre') return;
+  if(g.state==='pre') return; const again=g.lfx; g.lfx=true;   // again: the plays feed or a redraw going over an answer already handled
   const c1=S.sum[g.id], c2=S.hd[g.id], c=c1&&c1.hdr&&(!c2||c1.t>c2.t)?c1:c2, h=c&&c.hdr;
   if(h&&h.state&&g.state!=='post'){
     const hs=h.sc[String(g.home.id)], as=h.sc[String(g.away.id)];
@@ -877,17 +877,20 @@ function liveFix(g){
         g.state=h.state; g.period=h.period; g.clock=h.clock; g.detail=h.detail||g.detail;
         g.home.score=hs.score; g.away.score=as.score; if(hs.ls.length) g.home.ls=hs.ls; if(as.ls.length) g.away.ls=as.ls; g.src='summary'; } } }
   const prev=S.lastSc[g.id], a=+g.away.score||0, hh=+g.home.score||0;
+  if(again&&prev&&prev.held&&a===prev.a&&hh===prev.h) return;   // Jan 2 2027: still held. This pass used to clear the mark, so points taken off the board stayed up all game
   if(prev&&g.state==='in'&&a+hh<prev.a+prev.h&&!prev.held){   // a one-poll dip is usually a stale feed copy: hold the higher score once
     prev.held=true; g.away.score=String(prev.a); g.home.score=String(prev.h); return; }
   if(prev&&(a!==prev.a||hh!==prev.h)&&g.state==='in'){
     if(a>prev.a) S.chg[g.id]={side:'away',d:a-prev.a,t:Date.now()}; else if(hh>prev.h) S.chg[g.id]={side:'home',d:hh-prev.h,t:Date.now()}; }
   S.lastSc[g.id]={a,h:hh};
 }
+const gameOff=g=>g.state==='post'&&(/postpon|cancel|suspend/i.exec(g.detail||'')||[''])[0].toLowerCase().replace(/^postpon$/,'postponed').replace(/^cancel$/,'canceled').replace(/^suspend$/,'suspended');   // ESPN files these as finished, usually 0-0
+const hkOT=(g,q)=>q<=4?'OT':g&&g.stype===3?(q-3)+'OT':'SO';   // no shootouts in the NHL playoffs: period 5 is a second overtime
 function perLabel(g){
   const lg=S.league, p=g.period; if(!p) return '';
   if(lg==='cbb') return p<=2?'H'+p:(p===3?'OT':(p-2)+'OT');
   if(lg==='nba'||lg==='nfl'||lg==='cfb') return p<=4?'Q'+p:(p===5?'OT':(p-4)+'OT');
-  if(lg==='nhl') return p<=3?'P'+p:(p===4?'OT':'SO');
+  if(lg==='nhl') return p<=3?'P'+p:hkOT(g,p);
   return '';
 }
 function liveClock(g){
@@ -899,7 +902,7 @@ function ageTxt(){ const t=S.last?Math.round((Date.now()-S.last)/1000):null; ret
 function lineScoreHTML(g){
   const A=g.away.ls||[], H=g.home.ls||[]; const n=Math.max(A.length,H.length); if(!n||g.state==='pre') return '';
   const lg=S.league, reg=(LEAGUES[lg]&&LEAGUES[lg].reg)||(lg==='cbb'?2:isBB(lg)?9:4), cols=g.state==='in'?Math.max(n,reg):n;
-  const lab=i=>isBB(lg)?String(i+1):(LEAGUES[lg]&&LEAGUES[lg].soccer)?(i<2?(i?'2H':'1H'):(i<4?'ET':'PK')):lg==='nhl'&&i>=3?(i===3?'OT':'SO'):i<reg?String(i+1):(i===reg?'OT':(i-reg+1)+'OT');
+  const lab=i=>isBB(lg)?String(i+1):(LEAGUES[lg]&&LEAGUES[lg].soccer)?(i<2?(i?'2H':'1H'):(i<4?'ET':'PK')):lg==='nhl'&&i>=3?hkOT(g,i+1):i<reg?String(i+1):(i===reg?'OT':(i-reg+1)+'OT');
   const cur=g.state==='in'?n-1:-1;
   const cell=(v,i)=>`<td class="${i===cur?'cur':''}">${v==null||v===''?'':esc(v)}</td>`;
   const row=t=>`<tr><th>${esc(t.abbr||'')}</th>${Array.from({length:cols},(_,i)=>cell((t.ls||[])[i],i)).join('')}<td class="tot">${esc(t.score??'')}</td></tr>`;
@@ -3769,6 +3772,7 @@ function homeEvery(lg){ const ev=S.home.ev[lg]; if(!ev) return 15000; if(ev.some
 function homeAge(){ const L=HOME_LG.filter(l=>S.home.at[l]), hot=L.filter(l=>S.home.ev[l].some(g=>g.state==='in')), a=(hot.length?hot:L).map(l=>S.home.at[l]); if(a.length) S.home.t=Math.min(...a); }   // "Updated" = the oldest live sport on screen
 let homeDrawT=null, homePress=0;   // a redraw between finger down and finger up would swallow the tap
 addEventListener('pointerdown',()=>{ homePress=Date.now(); },true); ['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{ setTimeout(()=>{ homePress=0; },60); },true));
+const pressed=()=>Date.now()-homePress<3000;
 function homeDraw(){ if(homeDrawT) return; homeDrawT=setTimeout(()=>{ homeDrawT=null; if(Date.now()-homePress<3000){ homeDraw(); return; } homeAge(); spFill(); if(S.league==='home'||S.league==='arena') S.last=new Date(S.home.t||Date.now()); if(S.league==='home') renderHome(); else if(S.league==='arena'){ renderTicker(); if(window.__GC_AR) window.__GC_AR.arLand(); } },120); }
 function homeDue(lg,now){ const H=S.home, e=homeEvery(lg); return now>=(e===12000&&H.nx[lg]||(H.tr[lg]||0)+e); }
 function homeLg(lg){ const H=S.home; if(H.fl[lg]) return H.fl[lg].p; const o={t:Date.now()}; H.fl[lg]=o; H.tr[lg]=o.t; o.p=homeLoad(lg,o.t).then(()=>{ if(H.fl[lg]===o) H.fl[lg]=null; }); return o.p; }
@@ -3940,7 +3944,7 @@ function tkWatch(){
     if(r.right>W.left+24&&r.left<W.right-24&&sc){ if(S.tkSeen[k]!=null&&S.tkSeen[k]!==sc){ b.classList.remove('chg'); void b.offsetWidth; b.classList.add('chg'); setTimeout(()=>b.classList.remove('chg'),2600); } S.tkSeen[k]=sc; } }
   S.tkWas=true;
 }
-setInterval(()=>{ if(S.league==='arena'&&!document.hidden) renderTicker(); else tkWatch(); },500);
+setInterval(()=>{ if(S.league==='arena'&&!document.hidden&&!pressed()) renderTicker(); else tkWatch(); },500);
 /* gentle drift via scrollLeft, so a finger can still swipe it; pauses on touch/hover and for 5s after */
 function tickerRun(){
   if(S.tkRaf||tkReduced()) return; let last=performance.now();
@@ -4743,7 +4747,7 @@ function loadProps(force){ return propsLoad().then(()=>window.__GC_PROPS.loadPro
 function arenaLoad(){
   if(window.__GC_AR) return Promise.resolve();
   if(!AR_JS) AR_JS=new Promise((res,rej)=>{
-    window.__GC={cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,gameElapsed,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock,homeLg,homeDue,sumLoad};
+    window.__GC={cbKeep,d1Only,S,store,ymd,inSeason,LEAGUES,getJSON,API,norm,esc,nxDay,nxTime,teamIs,nrm,findPick,nxML,sideOf,nxHeat,nxAbbrPick,nxHeatW,liveClock,HLG,ledCol,navSync,$,setMenu,render,openView,AR_LG,AR_KIND,arCol,gameElapsed,BUILD,NOODDS,fpHead,fpRun,fpNm,FP_ONE,hhWp,hxWin,ycModel,nxFav,hxClock,homeLg,homeDue,sumLoad,pressed,gameOff,hkOT};
     const s=document.createElement('script'); s.src='arena.js?v='+encodeURIComponent(BUILD);
     s.onload=()=>window.__GC_AR?res():rej(new Error('arena.js loaded without the Arena'));
     s.onerror=()=>rej(new Error('arena.js could not load')); document.head.appendChild(s);
@@ -4758,7 +4762,7 @@ function renderArena(){
 function loadArena(force){ return arenaLoad().then(()=>window.__GC_AR.loadArena(force)).catch(()=>{}); }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-arena]'); if(!t) return;
-  const v=t.dataset.arena; S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; S.ar.sf='both'; S.ar.sp=0;
+  const v=t.dataset.arena; S.ar.sel=v; store.set('arsel',v); S.ar.more=false; S.ar.rzOn=null; S.ar.rzPick=true; S.ar.sf='both'; S.ar.sp=0;
   const lg=v.split('|')[0]; if(S.ar.f!=='all'&&S.ar.f!==lg){ S.ar.f=lg; store.set('arf',lg); }
   setMenu(false); S.league='arena'; store.set('league','arena'); S.token++; clearTimeout(S.timer); S.events=[]; S.evTok=-1; S.open.clear(); render(); openView(); window.scrollTo(0,0);
 });
@@ -4869,6 +4873,7 @@ const fpNm=t=>t.short||t.name||t.abbr||'', FP_ONE={cfb:1,cbb:1,cbase:1};   // "T
 function fpHead(x){
   const {lg,g,p}=x, u=HH_U[AR_KIND[lg]], A=fpNm(g.away), H=fpNm(g.home), v=(a,b)=>FP_ONE[lg]?b:a, w=hxWin(g), a=+g.away.score||0, h=+g.home.score||0, el=gameElapsed(g,lg), pickOf=L=>L[(+g.id||0)%L.length];
   if(g.state==='pre') return g.neutral?`${A}, ${H} meet`:`${A} ${v('visit','visits')} ${H}`;
+  const off=gameOff(g); if(off) return `${A}, ${H} ${off}`;
   if(!w){ if(g.state==='post') return `${A}, ${H} finish level`; if(!a&&!h) return el<.12?`${A}, ${H} underway`:`${A}, ${H} still scoreless`;
     const R=fpRun(x), sd=R.hole.home>=2*u&&R.hole.home>R.hole.away?'home':R.hole.away>=2*u?'away':null; return sd?`${fpNm(g[sd])} ${v('climb','climbs')} all the way back`:el>=.75?`${A}, ${H} all square late`:`${A}, ${H} all tied up`; }
   const W=fpNm(g[w]), o=w==='home'?'away':'home', T=fpNm(g[o]), gap=Math.abs(a-h)/u, zero=!(w==='home'?a:h), R=fpRun(x), hole=R.hole[w]/u;
