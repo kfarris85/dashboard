@@ -9,8 +9,7 @@ Every game is priced by two models before it starts (data/watch/next_<league>.cs
 2. TUNE    College hoops: are the projected margins too big or too small overall? A stretch on the team ratings, fit on the
            older 70% of games since the last change, is kept only if it also wins on the newest 30%.
 3. DRIFT   Has the live model got much worse against the line over its last 60 games than before? Alert only.
-The bar is high because it's checked every day: SW_N games and a t score of SW_T, or PA_N games when past seasons already back the
-model on the bench (see PAST). With no real difference between two models
+The bar is high because it's checked every day: SW_N games and a t score of SW_T. With no real difference between two models
 that fires in about 1 season in 50. After any change the count starts over.
 4. RULE    Since Dec 25 2026 a pick against Vegas becomes the Vegas favorite (market_layer.follow). If the model's own side starts
            winning those games (60+ of them, t score 2+), an alert suggests turning the rule off.
@@ -21,12 +20,8 @@ import csv, glob, json, math, os, sys, datetime as dt
 from zoneinfo import ZoneInfo
 
 SW_N, SW_T = 150, 3.0
-# Dec 31 2026: 150 games and t 3 alone needed about 11 NFL seasons to promote a model that was better in 13 of 14. So a model on the bench
-# that already won on past games it wasn't tuned on carries that evidence: PAST = (average gain a game, standard error). It moves up when past
-# and live together reach PA_T, with PA_N live games that also lean its way. Once only: after any switch, live games alone decide.
-PA_N, PA_T = 60, 2.5
-PAST = {'nfl': ('new', .114, .0487), 'epl': ('new', .0099, .0041), 'mls': ('new', .0064, .00304),
-        'nhl_lineup': ('new', .0013, .0007)}      # knowing only the last game's 18 and the starter; side by side since Jan 1 2027, emails when ready
+# Jan 2 2027: the head start from past seasons (PAST, added Dec 31) is gone. The NFL changes were chosen by their 2020-26 results and those same
+# seasons were then counted as proof. Only games both models priced before kickoff count now.
 TU_N, TU_T, TU_LO, TU_HI = 300, 3.0, .85, 1.25
 DR_N, DR_T = 60, 3.0
 NAME = {'cbb': 'College hoops', 'nba': 'NBA', 'nhl': 'NHL', 'nhl_lineup': 'NHL lineups', 'nfl': 'NFL', 'cfb': 'College football', 'epl': 'Premier League', 'mls': 'MLS'}
@@ -64,14 +59,6 @@ def tstat(d):
     return m / (s / math.sqrt(n)) if s else 0.0
 
 
-def pooled(d, past):
-    """t score of past and live games together, each weighted by how sure it is"""
-    n = len(d); m = sum(d) / n; v = sum((x - m) ** 2 for x in d) / (n - 1) / n; g, se = past
-    if not v:
-        return 0.0
-    return (g / se ** 2 + m / v) / math.sqrt(1 / se ** 2 + 1 / v)
-
-
 def num(v):
     try:
         x = float(v); return x if math.isfinite(x) else None
@@ -79,21 +66,29 @@ def num(v):
         return None
 
 
+def pregame(v, day):
+    """Was this margin saved before kickoff? Entries without a kickoff time (before Jan 2 2027) must be from an earlier day."""
+    return v['logged'] < v['kick'] if v.get('kick') else v['logged'][:10] < day
+
+
 def nfl_games(repo):
     """the upgraded model's log (watch.py) next to the current model's margin (both.json; the saved Wednesday picks before that existed)"""
-    old, out = {}, []
+    old, both, out = {}, {}, []
     for f in sorted(glob.glob(os.path.join(repo, 'data', 'nfl', 'picks', '*_wed.csv'))):
         for r in csv.DictReader(open(f, encoding='utf-8')):
             h, a = num(r.get('Proj Home')), num(r.get('Proj Away'))
             if h is not None and a is not None:
                 old[r.get('Game ID')] = h - a
     try:
-        old.update({k: v['old'] for k, v in json.load(open(os.path.join(repo, 'data', 'nfl', 'both.json'))).items()})
+        both = json.load(open(os.path.join(repo, 'data', 'nfl', 'both.json')))
     except Exception:
         pass
     f = os.path.join(repo, 'data', 'watch', 'nfl_next.csv')
     for r in csv.DictReader(open(f, encoding='utf-8')) if os.path.exists(f) else []:
         n, l, y, o = num(r.get('model_home_margin')), num(r.get('line')), num(r.get('home_margin')), old.get(r['game_id'])
+        v = both.get(r['game_id'])
+        if v and pregame(v, r['gameday']):        # Jan 2 2027: five Week 16 margins were saved after kickoff; those keep the Wednesday number
+            o = v['old']
         if None not in (n, y, o):
             out.append(dict(date=r['gameday'], logged=r['logged'], new=abs(n - y), old=abs(o - y), line=None if l is None else abs(l - y), pred=n, y=y))
     return sorted(out, key=lambda r: (r['date'], r['logged']))
@@ -144,18 +139,15 @@ def step(lg, m, G, stamp):
     out = []; new_run = [g for g in G if g['logged'] >= m['since']]; live = m['use']; other = 'old' if live == 'new' else 'new'
     d = [g[live] - g[other] for g in new_run]; t = tstat(d); n = len(d); unit = 'pts' if lg in ('cbb', 'nba', 'cfb', 'nfl') else 'log loss'
     gain = sum(d) / n if n else 0          # above 0: the model on the bench is doing better
-    past = PAST.get(lg); past = past[1:] if past and past[0] == other and not m.get('past_used') else None
-    pt = pooled(d, past) if past and n >= PA_N else 0.0; by_past = bool(past and n >= PA_N and gain > 0 and pt >= PA_T)
-    m.update(n=n, t=round(t, 2), gain=round(gain, 4), need=PA_N if past else SW_N)
-    if (n >= SW_N and t >= SW_T) or by_past:
+    m.pop('past_used', None); m.update(n=n, t=round(t, 2), gain=round(gain, 4), need=SW_N)
+    if n >= SW_N and t >= SW_T:
         why = f'{NAME[lg]}: the {"upgraded" if other == "new" else "old"} model missed by {gain:.2f} less than the live one over {n} games' if unit == 'pts' else \
               f'{NAME[lg]}: the {"upgraded" if other == "new" else "old"} model had the better win chances over {n} games'
-        why += ', on top of its lead on past seasons' if by_past else ''
         if lg in AUTO:
-            m.update(use=other, since=stamp, stretch_since=stamp, n=0, t=0, gain=0, need=SW_N, past_used=True); out.append(('switched', why + '. Picks now come from it.'))
+            m.update(use=other, since=stamp, stretch_since=stamp, n=0, t=0, gain=0, need=SW_N); out.append(('switched', why + '. Picks now come from it.'))
         elif not m.get('asked'):
             m['asked'] = stamp; out.append(('ready', why + '. Tell Claude to switch it.'))
-    elif m.get('asked') and t < 1 and pt < 1.5:
+    elif m.get('asked') and t < 1:
         m.pop('asked')
     if lg == 'cbb' and m['use'] == 'new' and not out:
         cur = float(m.get('stretch') or 1); k, note = tune([g for g in G if g['logged'] >= m.get('stretch_since', m['since'])], cur); m['tune_note'] = note
@@ -194,7 +186,7 @@ def main(repo):
         print(lg, m)
     for kind, text in rule(st, repo, stamp):
         changes.append(dict(date=stamp, lg='all', kind=kind, text=text))
-    st['log'] = (changes + st.get('log', []))[:40]; st.update(updated=now.isoformat(timespec='minutes'), bar=f'{SW_N}+ games and a clear lead ({PA_N}+ when past seasons already back it)')
+    st['log'] = (changes + st.get('log', []))[:40]; st.update(updated=now.isoformat(timespec='minutes'), bar=f'{SW_N}+ games and a clear lead')
     d = os.path.join(repo, 'data', 'learn'); os.makedirs(d, exist_ok=True)
     json.dump(st, open(os.path.join(d, 'state.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if changes:
@@ -233,20 +225,10 @@ def test():
     print(f'equal models switched {sum(same)}/200 | worse model rolled back {sum(worse)}/40 | better model promoted {sum(better)}/40')
     print(f'margins 20% too small: average stretch x{sum(tight) / 30:.2f} | margins right: average x{sum(flat) / 60:.2f}, changed in {sum(f != 1 for f in flat)}/60')
     assert sum(same) <= 12 and sum(worse) >= 34 and sum(better) >= 25 and sum(tight) / 30 > 1.08 and abs(sum(flat) / 60 - 1) < .02 and max(abs(f - 1) for f in flat) < .15
-    # past evidence (made-up scale: PAST is per-point gains): a better model moves up sooner, a worse one that looked good before is rolled back
-    def past_play(edge, g, se, lg='nfl'):
-        keep = PAST.get(lg); PAST[lg] = ('new', g, se)
-        try:
-            m, got = play(season(1200, edge), lg, 'old')
-        finally:
-            PAST[lg] = keep
-        return m, got
-    good = [past_play(-3, .45, .18) for _ in range(40)]; bad = [past_play(4, .45, .18) for _ in range(40)]; nope = [past_play(0, 0, .18) for _ in range(100)]
-    up = sum(m['use'] == 'new' for m, _ in good); stuck = sum(m['use'] == 'new' for m, _ in bad); none = sum(got.count('switched') > 0 for _, got in nope); flips = max(got.count('switched') for _, got in good + bad + nope)
-    print(f'with past evidence: better model promoted {up}/40 | worse one left in charge {stuck}/40 | no past lead, equal models switched {none}/100 | most switches in a season {flips}')
-    assert up >= 34 and stuck <= 6 and none <= 8 and flips <= 3
     m, got = play(season(1200, -3), 'cfb', 'old'); assert m['use'] == 'old' and got.count('ready') >= 1 and 'switched' not in got
     assert use('/nowhere', 'cbb') == 'new' and use('/nowhere', 'epl') == 'old' and use('/nowhere', 'nfl') == 'new' and stretch('/nowhere') == 1
+    assert pregame(dict(logged='2026-12-23 07:36'), '2026-12-24') and not pregame(dict(logged='2026-12-26 18:38'), '2026-12-24')
+    assert pregame(dict(logged='2027-01-09 09:37', kick='2027-01-09 15:30'), '2027-01-09') and not pregame(dict(logged='2027-01-09 15:30', kick='2027-01-09 15:30'), '2027-01-09')
     print('learn tests ok')
 
 

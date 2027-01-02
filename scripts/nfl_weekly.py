@@ -503,9 +503,13 @@ def learned_margins(xlsx, xlsx_rc, G, week, by_name, use=None):
     margin goes into the workbook, and win %, spread pick, stars and the PDF all follow from it. Projected totals don't change."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import learn, nfl_live
     from openpyxl import load_workbook
-    use = use or learn.use(REPO, 'nfl'); ids = {}
+    use = use or learn.use(REPO, 'nfl'); ids, kick = {}, {}
     for _, g in G[(G.season == SEASON) & (G.week == week) & (G.game_type == 'REG')].iterrows():
         ids[(nfl_live.NAME.get(g.away_team), nfl_live.NAME.get(g.home_team))] = g.game_id
+        try:
+            kick[g.game_id] = datetime.strptime(f'{g.gameday} {g.gametime}', '%Y-%m-%d %H:%M').replace(tzinfo=ET).astimezone(CT).strftime('%Y-%m-%d %H:%M')
+        except ValueError:
+            pass       # no kickoff time yet
     calc = load_workbook(xlsx_rc, data_only=True)['Matchups']; col = {c.value: c.column for c in calc[7] if c.value}; rows = {}
     for r in range(8, calc.max_row + 1):
         if not calc.cell(r, 2).value:
@@ -522,7 +526,9 @@ def learned_margins(xlsx, xlsx_rc, G, week, by_name, use=None):
         except Exception:
             both = {}
         for k, (_, h, a) in rows.items():
-            both.setdefault(k, dict(old=round(h - a, 2), logged=NOW.strftime('%Y-%m-%d %H:%M')))
+            at = datetime.now(CT).strftime('%Y-%m-%d %H:%M')
+            if k not in both and (k not in kick or at < kick[k]):       # Jan 2 2027: never after kickoff
+                both[k] = dict(old=round(h - a, 2), logged=at, **({'kick': kick[k]} if k in kick else {}))
         json.dump(both, open(f, 'w'), indent=0)
     if use != 'new':
         return

@@ -286,7 +286,7 @@ NHL and soccer use log loss (error in the win chance). The Premier League gain v
 
 ## Section 10. Self-learning (Dec 24, 2026)
 
-scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Since Dec 31 2026 a benched model with a lead on past games it wasn't tuned on (PAST in learn.py) moves up after 60 live games once past and live together reach t 2.5; that works once, then live games alone decide. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.
+scripts/learn.py decides by itself between two models that price the same games: 150+ games and t 3+ to change over, checked daily. To test an idea, log it as `new` beside the live model as `old` in data/watch/next_<league>.csv; the same bar then decides. Never let a rule learn from the games it is judged on, and restart its count after any change. Past seasons give no head start (Jan 2 2027): the NFL changes had been chosen on the same 2020-26 games that were counted as proof. A number saved after kickoff never counts. Don't lower the bar: at t 1.645 with daily checks, a change with no value passes far more often than 5% of the time.
 
 ## NHL lineups (Jan 1 2027)
 
