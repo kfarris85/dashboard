@@ -1,0 +1,9 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NCAAB,2026-27,401924865,2027-01-01,1:00 PM,SPU,QUIN,eve,2026-12-31 17:41,ESPN scoreboard,QUIN,62.3,,SPU,3.5,,,0.1,hoopR-mbb-raw pickcenter,4.5,167,35.8,-1.0,,✗,SPU 60–QUIN 61,✓
+NCAAB,2026-27,401924849,2027-01-01,1:00 PM,NIA,SHU,eve,2026-12-31 17:41,ESPN scoreboard,SHU,71.2,,SHU,-4.5,,,1.5,hoopR-mbb-raw pickcenter,-6.5,-253,68.6,2.0,,✓,NIA 72–SHU 89,✓
+NCAAB,2026-27,401924783,2027-01-01,1:00 PM,MRMK,MAN,eve,2026-12-31 17:41,ESPN scoreboard,MRMK,57.9,,MAN,3.5,,,1.4,hoopR-mbb-raw pickcenter,4.5,154,37.7,-1.0,,✗,MRMK 72–MAN 68,✗
+NCAAB,2026-27,401920284,2027-01-01,1:00 PM,CAN,MRST,eve,2026-12-31 17:41,ESPN scoreboard,MRST,89.9,★,MRST,-11.5,,,2.1,hoopR-mbb-raw pickcenter,-13.5,-970,87.7,2.0,,✓,CAN 54–MRST 82,✓
+NCAAB,2026-27,401921197,2027-01-01,2:00 PM,IONA,SIE,eve,2026-12-31 17:41,ESPN scoreboard,SIE,79.6,★,SIE,-8.5,,,0.4,hoopR-mbb-raw pickcenter,-7.5,-353,74.8,-1.0,,✗,IONA 71–SIE 84,✓
+NCAAB,2026-27,401922526,2027-01-01,3:00 PM,DRKE,MUR,eve,2026-12-31 17:41,ESPN scoreboard,MUR,94.3,★,MUR,-16.5,,,0.4,hoopR-mbb-raw pickcenter,-15.5,-1620,91.3,-1.0,,✗,DRKE 67–MUR 88,✓
+NCAAB,2026-27,401922527,2027-01-01,4:00 PM,UIC,BEL,eve,2026-12-31 17:41,ESPN scoreboard,BEL,61.6,,BEL,1.5,,,4.6,hoopR-mbb-raw pickcenter,1.5,101,47.5,0.0,,=,UIC 66–BEL 78,✓
+NCAAB,2026-27,401924768,2027-01-01,6:00 PM,FAIR,RID,eve,2026-12-31 17:41,ESPN scoreboard,FAIR,71.7,★,RID,9.5,,,3.4,hoopR-mbb-raw pickcenter,9.5,351,21.3,0.0,,=,FAIR 87–RID 67,✗

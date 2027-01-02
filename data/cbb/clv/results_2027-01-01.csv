@@ -1,0 +1,13 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NCAAB,2026-27,401924865,2027-01-01,1:00 PM,SPU,QUIN,am,2027-01-01 08:11,ESPN scoreboard,QUIN,64.3,,QUIN,-3.5,,,0.4,hoopR-mbb-raw pickcenter,-4.5,-204,64.2,1.0,,✓,SPU 60–QUIN 61,✗
+NCAAB,2026-27,401924849,2027-01-01,1:00 PM,NIA,SHU,am,2027-01-01 08:11,ESPN scoreboard,SHU,72.8,,SHU,-5.5,,,1.0,hoopR-mbb-raw pickcenter,-6.5,-253,68.6,1.0,,✓,NIA 72–SHU 89,✓
+NCAAB,2026-27,401924783,2027-01-01,1:00 PM,MRMK,MAN,am,2027-01-01 08:11,ESPN scoreboard,MRMK,67.9,,MRMK,-4.5,,,0.5,hoopR-mbb-raw pickcenter,-4.5,-187,62.3,0.0,,=,MRMK 72–MAN 68,✗
+NCAAB,2026-27,401924034,2027-01-01,1:00 PM,UNCA,UPST,am,2027-01-01 08:11,ESPN scoreboard,UNCA,51.6,,UNCA,1.5,,,2.0,hoopR-mbb-raw pickcenter,-1.5,-113,50.6,3.0,,✓,UNCA 68–UPST 76,✗
+NCAAB,2026-27,401924032,2027-01-01,1:00 PM,GWEB,WIN,am,2027-01-01 08:11,ESPN scoreboard,WIN,81.0,,WIN,-5.5,,,3.9,hoopR-mbb-raw pickcenter,-5.5,-245,68.1,0.0,,=,GWEB 72–WIN 90,✓
+NCAAB,2026-27,401920284,2027-01-01,1:00 PM,CAN,MRST,am,2027-01-01 08:11,ESPN scoreboard,MRST,91.1,★,MRST,-12.5,,,1.9,hoopR-mbb-raw pickcenter,-13.5,-970,87.7,1.0,,✓,CAN 54–MRST 82,✓
+NCAAB,2026-27,401921197,2027-01-01,2:00 PM,IONA,SIE,am,2027-01-01 08:11,ESPN scoreboard,SIE,80.6,★,SIE,-8.5,,,0.7,hoopR-mbb-raw pickcenter,-7.5,-353,74.8,-1.0,,✗,IONA 71–SIE 84,✓
+NCAAB,2026-27,401924033,2027-01-01,3:00 PM,PRES,RAD,am,2027-01-01 08:11,ESPN scoreboard,RAD,63.4,,RAD,-1.5,,,2.2,hoopR-mbb-raw pickcenter,-1.5,-120,52.1,0.0,,=,PRES 69–RAD 77,✓
+NCAAB,2026-27,401922526,2027-01-01,3:00 PM,DRKE,MUR,am,2027-01-01 08:11,ESPN scoreboard,MUR,94.0,★,MUR,-15.5,,,1.1,hoopR-mbb-raw pickcenter,-15.5,-1620,91.3,0.0,,=,DRKE 67–MUR 88,✓
+NCAAB,2026-27,401924031,2027-01-01,4:00 PM,CHSO,LONG,am,2027-01-01 08:11,ESPN scoreboard,LONG,71.1,,LONG,-2.5,,,3.4,hoopR-mbb-raw pickcenter,-4.5,-201,63.9,2.0,,✓,CHSO 75–LONG 71,✗
+NCAAB,2026-27,401922527,2027-01-01,4:00 PM,UIC,BEL,am,2027-01-01 08:11,ESPN scoreboard,BEL,51.4,,BEL,1.5,,,1.9,hoopR-mbb-raw pickcenter,1.5,101,47.5,0.0,,=,UIC 66–BEL 78,✓
+NCAAB,2026-27,401924768,2027-01-01,6:00 PM,FAIR,RID,am,2027-01-01 08:11,ESPN scoreboard,FAIR,77.7,★,RID,9.5,,,1.4,hoopR-mbb-raw pickcenter,9.5,351,21.3,0.0,,=,FAIR 87–RID 67,✗
