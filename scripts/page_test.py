@@ -410,7 +410,7 @@ with sync_playwright() as p:
             pg.evaluate("()=>{ const b=document.querySelector('[data-stm=opp]'); if(b) b.click(); }")
             pg.wait_for_timeout(5000)
             t = pg.evaluate("()=>{ const e=document.getElementById('bets'); return e?e.innerText.replace(/\\s+/g,' '):''; }")
-            check(not errs and "Track record" in t and "NaN" not in t and "undefined" not in t, "Best bets shows Worth a bet" + (f": {errs[0]}" if errs else f": {t[:150]}"))
+            check(not errs and "Record so far" in t and "NaN" not in t and "undefined" not in t, "Best bets shows Worth a bet" + (f": {errs[0]}" if errs else f": {t[:150]}"))
         if view == "bracket":   # Dec 27 2026: one page, five sports, the bracket that used to be on Home
             for w in ("nfl", "cfb", "cbb", "nba", "mlb"):
                 errs.clear()
