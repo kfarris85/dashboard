@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:45:16+00:00",
+ "updated": "2027-01-02T20:45:07+00:00",
  "source": "foxsports.com game pages (pre-game team stats panel)",
  "games": [
   {
@@ -667,8 +667,8 @@
     "UCF"
    ],
    "standing": [
-    "16TH BIG 12",
-    "15TH BIG 12"
+    "13TH BIG 12",
+    "12TH BIG 12"
    ],
    "stats": [
     [
@@ -835,7 +835,7 @@
     "UVA"
    ],
    "standing": [
-    "9TH ACC",
+    "10TH ACC",
     "1ST ACC"
    ],
    "stats": [
@@ -920,7 +920,7 @@
    ],
    "standing": [
     "3RD BIG TEN",
-    "13TH BIG TEN"
+    "12TH BIG TEN"
    ],
    "stats": [
     [
@@ -962,7 +962,7 @@
    ],
    "standing": [
     "4TH BIG TEN",
-    "12TH BIG TEN"
+    "11TH BIG TEN"
    ],
    "stats": [
     [
@@ -1004,7 +1004,7 @@
    ],
    "standing": [
     "2ND BIG TEN",
-    "8TH BIG TEN"
+    "9TH BIG TEN"
    ],
    "stats": [
     [
@@ -1087,8 +1087,8 @@
     "ASU"
    ],
    "standing": [
-    "8TH BIG 12",
-    "7TH BIG 12"
+    "9TH BIG 12",
+    "8TH BIG 12"
    ],
    "stats": [
     [
@@ -1843,7 +1843,7 @@
     "OKST"
    ],
    "standing": [
-    "13TH BIG 12",
+    "11TH BIG 12",
     "10TH BIG 12"
    ],
    "stats": [
@@ -1969,8 +1969,8 @@
     "HOU"
    ],
    "standing": [
-    "4TH BIG 12",
-    "1ST BIG 12"
+    "6TH BIG 12",
+    "4TH BIG 12"
    ],
    "stats": [
     [
@@ -2313,34 +2313,44 @@
    "standing": [],
    "stats": [
     [
-     "PTS/G",
-     "23.8",
-     "25.9"
+     "TOTAL YARDS",
+     "171",
+     "188"
+    ],
+    [
+     "TOTAL PLAYS",
+     "49",
+     "60"
+    ],
+    [
+     "YARDS PER PLAY",
+     "3.5",
+     "3.1"
     ],
     [
      "PASS YARDS",
-     "223.8",
-     "176.9"
+     "76",
+     "98"
     ],
     [
-     "RUSH YARDS",
-     "124.6",
-     "164.8"
+     "YARDS PER PASS",
+     "3.3",
+     "4.1"
     ],
     [
-     "OPP PTS/G",
-     "19.0",
-     "15.5"
+     "RUSHING YARDS",
+     "95",
+     "90"
     ],
     [
-     "OPP PASS YARDS",
-     "181.6",
-     "173.9"
+     "RUSH AVG",
+     "3.7",
+     "2.5"
     ],
     [
-     "OPP RUSH YARDS",
-     "112.8",
-     "91.1"
+     "TURNOVERS",
+     "2",
+     "3"
     ]
    ]
   },
@@ -5302,7 +5312,7 @@
     [
      "SV",
      "1007",
-     "1014"
+     "1033"
     ],
     [
      "A",
