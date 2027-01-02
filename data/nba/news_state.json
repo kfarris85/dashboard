@@ -30,7 +30,7 @@
   "DET|John Collins": "Out",
   "DET|Taurean Prince": "Out",
   "DET|Cade Cunningham": "Out",
-  "HOU|Marcus Smart": "Day-To-Day",
+  "HOU|Marcus Smart": "Out",
   "HOU|Julian Phillips": "Day-To-Day",
   "LAC|Baba Miller": "Out",
   "LAC|Darius Garland": "Out",
@@ -222,5 +222,8 @@
     "PHI VJ Edgecombe (33 mpg): Day-To-Day -> Out"
    ]
   }
+ ],
+ "pending": [
+  "HOU Marcus Smart (23 mpg): Day-To-Day -> Out"
  ]
 }
