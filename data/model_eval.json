@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:39:49-06:00",
+ "updated": "2027-01-02T05:41:30-06:00",
  "break_even": 52.38,
  "how": "Graded games only. Market = the no-vig Vegas % for the pick at pick time. Blend w = weight on the model that predicts best when mixed with the market (0 = market alone is best). ATS z > 1.645 = better than break-even with 95% confidence. A gap rule gives a ★ only with n >= 150, ATS z >= 1.645 and the line moving toward the model 55%+ of the time; with past seasons added it must still clear z >= 1.645.",
  "leagues": {
@@ -1020,24 +1020,24 @@
    }
   },
   "epl": {
-   "n": 30,
-   "acc_model": 53.3,
-   "acc_market": 63.3,
-   "logloss_model": 0.6777,
-   "logloss_market": 0.6119,
-   "brier_model": 0.2423,
-   "brier_market": 0.2127,
+   "n": 31,
+   "acc_model": 54.8,
+   "acc_market": 64.5,
+   "logloss_model": 0.6788,
+   "logloss_market": 0.6138,
+   "brier_model": 0.2429,
+   "brier_market": 0.2135,
    "cal": {
-    "n": 30,
+    "n": 31,
     "min_n": 300,
     "b": 1.0,
     "applied": false,
     "bands": [
      {
       "band": "50-60",
-      "n": 19,
-      "said": 55.7,
-      "won": 47.4
+      "n": 20,
+      "said": 55.5,
+      "won": 45.0
      },
      {
       "band": "60-70",
@@ -1052,7 +1052,7 @@
       "won": 50.0
      }
     ],
-    "why": "needs 300 graded picks, has 30"
+    "why": "needs 300 graded picks, has 31"
    },
    "blend_w": -0.5,
    "blend_ci90": null,
