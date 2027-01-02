@@ -1,7 +1,7 @@
 {
 "sheet": "Premier League model (GitHub)",
 "url": "",
-"updated": "2027-01-01T12:40:15-06:00",
+"updated": "2027-01-02T05:40:19-06:00",
 "games": [
 {
 "id": "401879182",
@@ -16,7 +16,7 @@
 30.3,
 49.1
 ],
-"conf": "Lean",
+"conf": "",
 "best": false,
 "vegas": 51.1,
 "mkt3": [
@@ -24,15 +24,14 @@
 28.1,
 51.1
 ],
-"agrees": true,
 "proj": [
 0.82,
 1.4
 ],
-"fTotal": 2.2,
+"fTotal": 2.23,
 "total": 2.5,
 "lean": "Under",
-"why": "power #15 EVE vs #6 LEE; expected goals 0.8–1.4; draw 30%; home field"
+"why": ""
 },
 {
 "id": "401878728",
@@ -49,16 +48,16 @@
 ],
 "conf": "Lean",
 "best": false,
-"vegas": 53.7,
+"vegas": 55.3,
 "mkt3": [
-23.2,
-23.2,
-53.7
+21.6,
+23.1,
+55.3
 ],
 "agrees": true,
 "proj": [
 1.1,
-1.99
+1.98
 ],
 "fTotal": 3.1,
 "total": 3.5,
@@ -71,20 +70,20 @@
 "away": "AVL",
 "home": "BOU",
 "pick": "BOU",
-"win": 40.2,
+"win": 40.3,
 "draw": 27.1,
 "probs": [
-32.7,
+32.6,
 27.1,
-40.2
+40.3
 ],
 "conf": "Toss-up",
 "best": false,
-"vegas": 43.2,
+"vegas": 44.5,
 "mkt3": [
-30.7,
-26.1,
-43.2
+29.0,
+26.6,
+44.5
 ],
 "agrees": true,
 "proj": [
@@ -102,29 +101,29 @@
 "away": "HUL",
 "home": "SUN",
 "pick": "HUL",
-"win": 37.2,
+"win": 37.1,
 "draw": 33.0,
 "probs": [
-37.2,
+37.1,
 33.0,
-29.8
+29.9
 ],
 "conf": "Toss-up",
 "best": false,
-"vegas": 23.9,
+"vegas": 23.1,
 "mkt3": [
-23.9,
-29.4,
-46.7
+23.1,
+30.6,
+46.3
 ],
 "agrees": false,
 "proj": [
-1.13,
+1.12,
 0.98
 ],
 "fTotal": 2.1,
-"total": 2.5,
-"lean": "Under",
+"total": 1.5,
+"lean": "Over",
 "why": "power #11 HUL vs #17 SUN; expected goals 1.1–1.0; draw 33%; home field"
 },
 {
@@ -136,17 +135,17 @@
 "win": 45.6,
 "draw": 29.9,
 "probs": [
-24.6,
+24.5,
 29.9,
 45.6
 ],
 "conf": "Lean",
 "best": false,
-"vegas": 50.9,
+"vegas": 50.1,
 "mkt3": [
-22.7,
-26.4,
-50.9
+22.2,
+27.7,
+50.1
 ],
 "agrees": true,
 "proj": [
@@ -173,16 +172,16 @@
 ],
 "conf": "Strong",
 "best": false,
-"vegas": 77.3,
+"vegas": 76.3,
 "mkt3": [
 9.1,
-13.6,
-77.3
+14.7,
+76.3
 ],
 "agrees": true,
 "proj": [
 0.89,
-3.05
+3.04
 ],
 "fTotal": 3.9,
 "total": 3.5,
@@ -204,11 +203,11 @@
 ],
 "conf": "Strong",
 "best": false,
-"vegas": 59.8,
+"vegas": 61.3,
 "mkt3": [
-18.1,
-22.1,
-59.8
+16.6,
+22.2,
+61.3
 ],
 "agrees": true,
 "proj": [
@@ -218,7 +217,7 @@
 "fTotal": 3.1,
 "total": 2.5,
 "lean": "Over",
-"why": "power #19 CRY vs #5 BRE; expected goals 1.0–2.1; draw 23%; home field"
+"why": "power #19 CRY vs #6 BRE; expected goals 1.0–2.1; draw 23%; home field"
 },
 {
 "id": "401879185",
@@ -235,11 +234,11 @@
 ],
 "conf": "Strong",
 "best": false,
-"vegas": 83.1,
+"vegas": 83.0,
 "mkt3": [
-5.6,
-11.3,
-83.1
+5.0,
+12.0,
+83.0
 ],
 "agrees": true,
 "proj": [
@@ -257,20 +256,20 @@
 "away": "TOT",
 "home": "MNC",
 "pick": "MNC",
-"win": 62.6,
+"win": 62.7,
 "draw": 22.9,
 "probs": [
 14.5,
 22.9,
-62.6
+62.7
 ],
 "conf": "Strong",
 "best": false,
-"vegas": 57.1,
+"vegas": 56.2,
 "mkt3": [
-20.2,
-22.7,
-57.1
+20.6,
+23.2,
+56.2
 ],
 "agrees": true,
 "proj": [
@@ -288,20 +287,20 @@
 "away": "NEW",
 "home": "CHE",
 "pick": "CHE",
-"win": 45.3,
-"draw": 24.9,
+"win": 45.4,
+"draw": 25.0,
 "probs": [
-29.8,
-24.9,
-45.3
+29.7,
+25.0,
+45.4
 ],
 "conf": "Lean",
 "best": false,
-"vegas": 54.0,
+"vegas": 53.2,
 "mkt3": [
-22.7,
-23.3,
-54.0
+22.8,
+24.0,
+53.2
 ],
 "agrees": true,
 "proj": [
@@ -319,12 +318,12 @@
 "away": "LIV",
 "home": "SUN",
 "pick": "LIV",
-"win": 49.5,
+"win": 49.4,
 "draw": 28.2,
 "probs": [
-49.5,
+49.4,
 28.2,
-22.3
+22.4
 ],
 "conf": "Lean",
 "best": false,
@@ -339,7 +338,7 @@
 1.57,
 0.99
 ],
-"fTotal": 2.6,
+"fTotal": 2.5,
 "total": 2.5,
 "lean": "Over",
 "why": "power #4 LIV vs #17 SUN; expected goals 1.6–1.0; draw 28%; home field"
@@ -368,7 +367,7 @@
 "agrees": true,
 "proj": [
 1.1,
-1.22
+1.21
 ],
 "fTotal": 2.3,
 "total": 2.5,
@@ -381,27 +380,27 @@
 "away": "AVL",
 "home": "EVE",
 "pick": "AVL",
-"win": 39.6,
-"draw": 29.1,
+"win": 40.3,
+"draw": 28.8,
 "probs": [
-39.6,
-29.1,
-31.4
+40.3,
+28.8,
+30.9
 ],
 "conf": "Toss-up",
 "best": false,
-"vegas": 39.3,
+"vegas": 42.2,
 "mkt3": [
-39.3,
-27.0,
-33.7
+42.2,
+26.7,
+31.1
 ],
 "agrees": true,
 "proj": [
-1.4,
+1.44,
 1.23
 ],
-"fTotal": 2.6,
+"fTotal": 2.7,
 "total": 2.5,
 "lean": "Over",
 "why": "power #8 AVL vs #15 EVE; expected goals 1.4–1.2; draw 29%; home field"
@@ -429,7 +428,7 @@
 ],
 "agrees": true,
 "proj": [
-1.04,
+1.03,
 1.66
 ],
 "fTotal": 2.7,
@@ -466,7 +465,7 @@
 "fTotal": 2.6,
 "total": 2.5,
 "lean": "Over",
-"why": "power #5 BRE vs #1 ARS; expected goals 0.9–1.7; draw 26%; home field"
+"why": "power #6 BRE vs #1 ARS; expected goals 0.9–1.7; draw 26%; home field"
 },
 {
 "id": "401879171",
@@ -474,30 +473,30 @@
 "away": "MNC",
 "home": "LEE",
 "pick": "MNC",
-"win": 40.4,
-"draw": 29.4,
+"win": 39.7,
+"draw": 29.2,
 "probs": [
-40.4,
-29.4,
-30.2
+39.7,
+29.2,
+31.1
 ],
 "conf": "Toss-up",
 "best": false,
-"vegas": 44.7,
+"vegas": 43.1,
 "mkt3": [
-44.7,
-26.0,
-29.3
+43.1,
+26.3,
+30.6
 ],
 "agrees": true,
 "proj": [
-1.39,
-1.17
+1.4,
+1.21
 ],
 "fTotal": 2.6,
 "total": 2.5,
 "lean": "Over",
-"why": "power #2 MNC vs #6 LEE; expected goals 1.4–1.2; draw 29%; home field"
+"why": "power #2 MNC vs #5 LEE; expected goals 1.4–1.2; draw 29%; home field"
 },
 {
 "id": "401879172",
@@ -505,20 +504,20 @@
 "away": "COV",
 "home": "IPS",
 "pick": "IPS",
-"win": 39.1,
+"win": 39.2,
 "draw": 25.9,
 "probs": [
 34.9,
 25.9,
-39.1
+39.2
 ],
 "conf": "Toss-up",
 "best": false,
-"vegas": 44.7,
+"vegas": 42.8,
 "mkt3": [
-28.9,
-26.4,
-44.7
+30.4,
+26.9,
+42.8
 ],
 "agrees": true,
 "proj": [
@@ -539,7 +538,7 @@
 "win": 35.8,
 "draw": 30.8,
 "probs": [
-33.4,
+33.3,
 30.8,
 35.8
 ],
@@ -567,10 +566,10 @@
 "away": "CHE",
 "home": "CRY",
 "pick": "CHE",
-"win": 48.4,
+"win": 48.3,
 "draw": 24.8,
 "probs": [
-48.4,
+48.3,
 24.8,
 26.8
 ],
@@ -584,10 +583,10 @@
 ],
 "agrees": true,
 "proj": [
-1.89,
+1.88,
 1.37
 ],
-"fTotal": 3.3,
+"fTotal": 3.2,
 "total": 2.5,
 "lean": "Over",
 "why": "power #7 CHE vs #19 CRY; expected goals 1.9–1.4; draw 25%; home field"
@@ -601,7 +600,7 @@
 "win": 38.6,
 "draw": 25.8,
 "probs": [
-35.6,
+35.5,
 25.8,
 38.6
 ],
@@ -615,7 +614,7 @@
 ],
 "agrees": true,
 "proj": [
-1.58,
+1.57,
 1.65
 ],
 "fTotal": 3.2,
