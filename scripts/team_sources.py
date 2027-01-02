@@ -105,7 +105,9 @@ TV_ALIAS = {
     'Texas A&M Commerce': 'East Texas A&M', 'Cal St. Fullerton': 'Cal State Fullerton', 'Cal St. Northridge': 'Cal State Northridge',
     'Cal St. Bakersfield': 'Cal State Bakersfield', 'Penn': 'Pennsylvania', 'FIU': 'Florida International', 'Charleston': 'Charleston',
     'College of Charleston': 'Charleston', 'Southern Miss': 'Southern Miss', 'Kansas City': 'Kansas City', 'Central Connecticut': 'Central Connecticut',
-    'Saint Mary\'s': "Saint Mary's", 'Mount St. Mary\'s': "Mount St. Mary's", 'St. Thomas': 'St. Thomas-Minnesota', 'Utah Tech': 'Utah Tech',
+    'Saint Mary\'s': "Saint Mary's", 'Mount St. Mary\'s': "Mount St. Mary's", 'St. Thomas': 'St. Thomas-Minnesota',
+    'St. Thomas-Minnesota': 'St. Thomas', 'New Orleans': 'LSU New Orleans',   # Jan 2 2027: ESPN's names now; both were missing from cbbd.json
+    'Utah Tech': 'Utah Tech',
     'UMass Lowell': 'UMass Lowell', 'Maryland Eastern Shore': 'Maryland Eastern Shore', 'Little Rock': 'Little Rock', 'UNC Greensboro': 'UNC Greensboro',
 }
 
