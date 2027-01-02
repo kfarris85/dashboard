@@ -221,9 +221,9 @@ try:   # college football's Thursday picks used opening lines through the 2026 b
     for g in (P.get("cfb") or {}).get("games") or []:
         m = re.match(r"^(\S+) ([-+]?\d+(?:\.\d+)?)$", str(g.get("line") or ""))
         t = next((x for k, x in LN.items() if k.startswith("cfb|") and g["away"] in (x.get("an") or []) and g["home"] in (x.get("hn") or [])), None)
-        s = [x for x in (t or {}).get("s") or [] if x[0] <= thu.timestamp() and x[1] is not None]
+        a = [x for x in (t or {}).get("s") or [] if x[1] is not None]; s = [x for x in a if x[0] <= thu.timestamp()]
         if not m or not s or g["date"] < today: continue
-        mine = float(m[2]) * (1 if m[1] in t["hn"] else -1); near = min(abs(mine - s[-1][1]), abs(mine - t["s"][-1][1] if t["s"][-1][1] is not None else 99))
+        mine = float(m[2]) * (1 if m[1] in t["hn"] else -1); near = min(abs(mine - x[1]) for x in a[a.index(s[-1]):])   # any line since Thursday: Saturday's re-pricing falls in between (Jan 2 2027)
         if near >= 3: stale.append(f"{g['away']} @ {g['home']}: site {g['line']}, home line then {s[-1][1]:+g}")
     check(not stale, "college football picks use current lines" + (f" - {len(stale)} look stale: {'; '.join(stale[:3])}" if stale else ""))
 except Exception as e:

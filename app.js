@@ -85,6 +85,14 @@ async function sbSave(key,j){ try{ if(!('caches' in window)) return; const c=awa
   await c.put(key,new Response(JSON.stringify({t:Date.now(),j}),{headers:{'Content-Type':'application/json'}})); }catch(e){} }
 async function sbLoad(key){ try{ if(!('caches' in window)) return null; const c=await caches.open(SB_CACHE), r=await c.match(key); if(!r) return null;
   const o=await r.json(); return o&&o.j&&Date.now()-o.t<36*36e5?o:null; }catch(e){ return null; } }
+/* Jan 2 2027: a second source. data/backup_scores.json has the NHL's and MLB's own scores every 15 minutes in ESPN's shape (scripts/backup_scores.py).
+   When ESPN fails, the newer of that and this device's saved copy is used. */
+const BK={at:0,p:null};
+async function bkLoad(key){ const m=/\/(hockey\/nhl|baseball\/mlb)\/scoreboard(?:\?(.*))?$/.exec(key); if(!m) return null;
+  if(!BK.p||Date.now()-BK.at>6e4){ BK.at=Date.now(); BK.p=getOnce('data/backup_scores.json',6000).catch(()=>{ BK.at=0; return null; }); }
+  const B=((await BK.p)||{})[m[1].split('/')[1]], ev=B&&(B.days||{})[new URLSearchParams(m[2]||'').get('dates')||ymd(new Date())], t=B?Date.parse(B.updated):NaN;
+  return ev&&Date.now()-t<3*36e5?{t,src:B.src,j:{events:ev}}:null; }
+async function sbBest(key){ const [a,b]=await Promise.all([sbLoad(key),bkLoad(key)]); return a&&b?(b.t>a.t?b:a):a||b; }
 /* Dec 19 2026 (the owner: "why is ESPN not responding"): ESPN was up. One missed request out of seven or so put the warning up, and
    nothing retried for up to 2 min. Now a miss is retried once on the spot; if that fails too, the saved copy is used, the page
    keeps trying on its own (8 s, 15 s, then every 30 s, plus right away when the phone wakes or its signal returns), and the
@@ -112,11 +120,11 @@ async function getJSON(url,ms=12000){
     if(early){ SB.got.set(url,{j,at:Date.now()}); sbRedraw(); }
     return j; })();
   live.then(()=>{ done=true; },()=>{ done=true; });
-  const miss=(o,why)=>{ if(!document.hidden){ SB.fail.set(url,{t:o.t,at:Date.now(),why}); sbBanner(); } o.j.savedAt=o.t; return o.j; };   // a page in the background loses its requests; that says nothing about ESPN
+  const miss=(o,why)=>{ if(!document.hidden){ SB.fail.set(url,{t:o.t,at:Date.now(),why,src:o.src}); sbBanner(); } o.j.savedAt=o.t; return o.j; };   // a page in the background loses its requests; that says nothing about ESPN
   // Dec 19 2026: a stalled signal kept the page empty for 12 s. After 4 s the saved scores go up and the live ones replace them when they land.
-  const wait=new Promise(r=>setTimeout(r,4000)).then(()=>done?null:sbLoad(url)).then(o=>{ if(!o||done) return live; early=true; live.catch(()=>sbAgain()); return miss(o,'slow'); });
+  const wait=new Promise(r=>setTimeout(r,4000)).then(()=>done?null:sbBest(url)).then(o=>{ if(!o||done) return live; early=true; live.catch(()=>sbAgain()); return miss(o,'slow'); });
   try{ return await Promise.race([live,wait]); }
-  catch(err){ const o=await sbLoad(url); if(!o) throw err; const j=miss(o,err.message); if(!document.hidden) sbAgain(); return j; }
+  catch(err){ const o=await sbBest(url); if(!o) throw err; const j=miss(o,err.message); if(!document.hidden) sbAgain(); return j; }
 }
 let sbDraw=null;
 function sbRedraw(){ clearTimeout(sbDraw); sbDraw=setTimeout(()=>{ if(document.hidden) return; if(LEAGUES[S.league]){ if(!S.busy) loadBoard(); } else if(S.league==='home') loadHome(true); else if(S.league==='arena') liveAll(); else if(S.league==='mv') mvTick(true); },300); }
@@ -132,6 +140,7 @@ function sbBanner(){ try{ for(const [k,f] of SB.fail) if(Date.now()-f.at>18e4) S
   const names=[...new Set(F.map(([k])=>sbLabel(k)).filter(Boolean))], list=names.length>2?names.length+' sports’':names.join(' and ');
   if(!el){ el=document.createElement('div'); el.id='sbBackup'; el.className='sb-backup'; el.setAttribute('role','status'); const main=document.querySelector('main')||document.body; main.insertBefore(el,main.firstChild); }
   const tx=navigator.onLine===false?`You’re offline. These scores were saved ${ago} ago and will refresh when your signal is back.`
+    :F.some(([,f])=>f.src)?(B=>`ESPN didn’t answer. ${[...new Set(B.map(([k])=>sbLabel(k)))].join(' and ')} scores are from ${[...new Set(B.map(([,f])=>f.src))].join(' and ')}, ${Math.max(1,Math.round((Date.now()-Math.min(...B.map(([,f])=>f.t)))/6e4))} min ago.${B.length<F.length?' The other scores are saved ones.':''} Trying ESPN again.`)(F.filter(([,f])=>f.src))
     :F.every(([,f])=>f.why==='slow')?`Slow signal. These scores were saved ${ago} ago; live ones are still loading.`
     :Date.now()-SB.okAt<6e4&&list?`${list} scores didn’t load just now, so you’re seeing the copy from ${ago} ago. Trying again.`
     :`Couldn’t reach ESPN just now, usually a weak signal. These scores were saved ${ago} ago. Trying again.`;
@@ -1055,7 +1064,7 @@ function gcCall(g,p){
 }
 function gcFacts(g,p){
   const o=g.odds||{}, lg=S.league, tiles=[];
-  const line=o.details&&o.details!=='EVEN'?o.details:(p&&p.line)||'', tot=p&&p.total!=null?p.total:o.overUnder;
+  const line=o.details&&o.details!=='EVEN'?o.details:lineTx(lg,g,p), tot=p&&p.total!=null?p.total:o.overUnder;
   if(!NOODDS&&(line||tot!=null)) tiles.push(['Line · total',[line||'—',tot!=null&&tot!==''?String(tot):''].filter(Boolean).join(' · ')]);
   if(!NOODDS&&p&&p.spreadPick){ const r=g.state==='pre'?{}:grade(g,p); tiles.push(['Spread side',nxAbbrPick(p.spreadPick,g)+(g.state==='post'?(r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''):r.ats==='win'?' · covering':r.ats==='loss'?' · not covering':p.best?'':' · not a bet')]); }
   if(p&&Array.isArray(p.proj)&&p.proj[0]!=null){ const d=lg==='nhl'||isBB(lg)||(LEAGUES[lg]&&LEAGUES[lg].soccer)?1:0, f=v=>(+v).toFixed(d);
@@ -2292,7 +2301,7 @@ function lcGames(){
   const isoDay=d=>{ const x=new Date(d); return isNaN(x)?'':x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()); };
   const have=new Set();
   for(const lg of Object.keys(LEAGUES)){ const B=MP[lg]; if(!B||!B.games) continue;
-    B.games.forEach((p,i)=>{ if(String(p.date).replace(/-/g,'')<today) return; out.push({lg,i,p,key:lg+'|'+(p.id||i)}); have.add(lg+'|'+nrm(p.away)+'|'+nrm(p.home)); }); }
+    B.games.forEach((p,i)=>{ if(String(p.date).replace(/-/g,'')<today) return; if(p.line) p={...p,line:lineTx(lg,{...lcFakeG(p),id:p.id},p,p.date+'T18:00:00')}; out.push({lg,i,p,key:lg+'|'+(p.id||i)}); have.add(lg+'|'+nrm(p.away)+'|'+nrm(p.home)); }); }
   const L=S.lines||{};
   for(const k in L){ const r=L[k], lg=k.split('|')[0]; if(!LEAGUES[lg]||r.state==='post'||r.state==='in') continue;
     const day=isoDay(r.date); if(!day||day.replace(/-/g,'')<today||new Date(r.date)<now) continue;
@@ -3542,7 +3551,7 @@ function modelLine(g,p){
   if(LEAGUES[S.league]&&LEAGUES[S.league].soccer) return null;   // Dec 16 2026: soccer is priced 3-way (home/draw/away), no point spread
   const M=modelMargin(g,p); if(M==null) return null;
   const away=(p&&p.away)||g.away.abbr||g.away.short||'', home=(p&&p.home)||g.home.abbr||g.home.short||'';
-  let mk=parseLine(p&&p.line,g); if(mk==null) mk=parseLine((g.odds||{}).details,g);
+  let mk=parseLine(p&&lineTx(S.league,g,p),g); if(mk==null) mk=parseLine((g.odds||{}).details,g);
   return {M,market:mk,txt:fmtSpread(M,away,home),mtxt:mk==null?null:fmtSpread(mk,away,home),
           diff:mk==null?null:M-mk,away,home};
 }
@@ -4284,7 +4293,7 @@ function renderStars(){
           <div class="model"><div class="m-head"><span class="m-tag">Model</span>${p.best?`<span class="star">\u2605 Good price${p.value?': '+esc(p.value.side):''}</span>`:''}${p.bestOld?'<span class="bp-tag">✓ Likely winner</span>':''}</div>
             <div class="mgrid">
               <span class="mk">Pick</span><span class="mval"><b>${esc(p.pick)}</b> ${p.win}%${p.conf?` <span class="muted">· ${esc(p.conf)} confidence</span>`:''}</span><span></span>
-              ${p.line?`<span class="mk">Line</span><span class="mval">${esc(p.line)}</span><span></span>`:''}
+              ${p.line?`<span class="mk">Line</span><span class="mval">${esc(lineTx(lg,lcFakeG(p),p,p.date+'T18:00:00'))}</span><span></span>`:''}
               ${p.vegas!=null?`<span class="mk">Vegas</span><span class="mval">${p.vegas}% on pick</span><span></span>`:''}
             </div>
             ${p.why?`<details class="why-d" style="margin-top:4px"><summary>Model's reasoning</summary><p class="why">${esc(p.why)}</p></details>`:''}
@@ -4928,7 +4937,7 @@ function fpFlood(x,c){
 function fpLead(P,sport){
   const {x,why}=P, {lg,g,p}=x, c=hhCol(g), pre=g.state==='pre', live=g.state==='in', v=pre?[]:hhWp(x), n=v.length, sw=fpSwing(x), hl=fpHead(x), len=hl.length, word=Math.max(...hl.split(' ').map(s=>s.length));
   const go=pre||!AR_LG.includes(lg)?`data-hgo="${lg}|${g.id}|${ymd(g.date)}"`:`data-arena="${lg}|${g.id}"`, hp=n>1?Math.max(1,Math.min(99,Math.round(v[n-1]))):null, now=fpNow(x), last=fpLast(x), w=g.state!=='post'&&S.wx[g.id]?wxWarn(g,lg):null;
-  const st=live?hxClock(lg,g):pre?nxDay(g.date)+nxTime(g.date):g.detail||'Final', line=!NOODDS&&p&&p.line?`${p.line}${p.total?`, total ${p.total}`:''}`:'';
+  const st=live?hxClock(lg,g):pre?nxDay(g.date)+nxTime(g.date):g.detail||'Final', ln=!NOODDS&&p&&p.line?lineTx(lg,g,p):'', line=ln?`${ln}${p.total?`, total ${p.total}`:''}`:'';
   const wh=sw?fpNm(sw.m.ab===g.home.abbr?g.home:g.away):'', big=sw?`${live&&sw.new?'The big play just now':'Key play'}: <b>${esc(sw.m.txt)}</b>. It lifted ${FP_ONE[lg]||AR_KIND[lg]==='sc'?'':'the '}${esc(wh)}${/s$/.test(wh)?'’':'’s'} chances by ${sw.m.d} points.`:'';
   const txt=pre?[line?`Line: <b>${esc(line)}</b>.`:'',g.tv?`On ${esc(g.tv)}.`:'',w?`${esc(w.lab)}.`:''].filter(Boolean).join(' '):[big,now?`<b>${esc(now)}.</b>`:!sw&&last?esc(last):''].filter(Boolean).join(' ');
   const drv=live&&AR_KIND[lg]==='fb'&&hhBall(x)!=null&&sw&&sw.p?`<span class="fp-d" style="--tca:${c.a};--tch:${c.h}"><span class="of-f fb">${ofSurf(x,c)}</span></span>`:'';
@@ -4959,7 +4968,7 @@ function fpRow(x,sport){
 function fpNext(x){   // the black box: your team's next game today, or the next one to start
   const {lg,g,p}=x, R=lg==='nfl'&&S.sim&&S.sim.root, q=R&&(R.games||[]).find(y=>y.id===g.id), lab={playoff:'playoff',divWin:'division',seed1:'#1 seed'}, two=isFav(lg,g.away)&&isFav(lg,g.home);
   const st=q?[['home',q.home,0],['away',q.away,1]].filter(z=>isFav(lg,g[z[0]])&&q.fx[z[1]]).map(([,t,i])=>{ const [k,v]=Object.entries(q.fx[t]).sort((a,b)=>Math.abs(b[1][0]-b[1][1])-Math.abs(a[1][0]-a[1][1]))[0]; return `${NFLN[t]||t} ${lab[k]} odds: ${hmPct(v[i])} with a win, ${hmPct(v[1-i])} with a loss.`; }):[];
-  const line=!NOODDS&&p&&p.line?`Line: ${p.line}${p.total?`, total ${p.total}`:''}.`:'', mine=fpMine(x);
+  const line=!NOODDS&&p&&p.line?`Line: ${lineTx(lg,g,p)}${p.total?`, total ${p.total}`:''}.`:'', mine=fpMine(x);
   return `<button class="fp-n" type="button" data-hgo="${lg}|${g.id}|${ymd(g.date)}"><span>${two?'Your teams meet':nxFav(lg,g)?'Your team, next up':'Next up'}, ${esc(nxDay(g.date)+nxTime(g.date))}${g.tv?`, ${esc(g.tv)}`:''}</span><span class="fp-h2" role="heading" aria-level="3">${esc(fpHead(x))}</span><span>${st.map(esc).join(' ')||esc(line)}${mine?` ${mine}`:''}</span></button>`;
 }
 /* Dec 31 2026 (the owner, mockup C with A): the three best records by winners picked, under the date on Home. Tap for every sport's standing. Only sports
@@ -5314,13 +5323,13 @@ function nxLCInit(g,p){
 }
 function nxLCResult(g,p){
   const lg=S.league, sd=LC_SD[lg]; if(!sd||!p) return '';
-  const L=nxLCInit(g,p), be=lcBreak(L.odds), M=modelMargin(g,p), mk=parseLine(p.line,g);
+  const L=nxLCInit(g,p), be=lcBreak(L.odds), M=modelMargin(g,p), ln=lineTx(lg,g,p), mk=parseLine(ln,g);
   const nm=s=>esc(g[s].short||g[s].abbr||''), out=[];
   const row=(lab,x)=>`<div class="nt-r"><span>${lab}</span><b>${lcPct(x)}</b></div>${lcBar(x,be)}`;
   const sp=parseFloat(L.spread);
   if(!isNaN(sp)&&M!=null){ const mT=L.side==='home'?M:-M, kT=mk==null?null:(L.side==='home'?mk:-mk);
     const pm=normCdf((mT+sp)/sd.m), pk=kT==null?null:normCdf((kT+sp)/sd.m);
-    out.push(`<div class="nt-blk"><h5>${nm(L.side)} ${sp>0?'+':''}${sp}</h5>${row('Model: covers',pm)}${be!=null?`<div class="nt-v">${lcVerdict(pm,be)}</div>`:''}${pk!=null?row(`At the market line (${esc(p.line)})`,pk):''}</div>`); }
+    out.push(`<div class="nt-blk"><h5>${nm(L.side)} ${sp>0?'+':''}${sp}</h5>${row('Model: covers',pm)}${be!=null?`<div class="nt-v">${lcVerdict(pm,be)}</div>`:''}${pk!=null?row(`At the market line (${esc(ln)})`,pk):''}</div>`); }
   const tt=parseFloat(L.total);
   if(!isNaN(tt)&&p.fTotal!=null){ const f=+p.fTotal, mt=p.total!=null&&p.total!==''?+p.total:null, dir=L.ou==='under'?'Under':'Over', fl=x=>x==null?null:(dir==='Over'?x:1-x);
     const po=normCdf((f-tt)/sd.t), pko=mt==null?null:normCdf((mt-tt)/sd.t);
@@ -5337,13 +5346,13 @@ function nxLCHTML(g,p){
 }
 function nxSimHTML(g,p){
   const lg=S.league; if(!LC_SD[lg]) return '';
-  const adj=+S.nxSimAdj[g.id]||0, G={lg,p:{...p,away:g.away.short||p.away,home:g.home.short||p.home}};
+  const adj=+S.nxSimAdj[g.id]||0, ln=lineTx(lg,g,p), G={lg,p:{...p,line:ln,away:g.away.short||p.away,home:g.home.short||p.home}};
   const R=gsRun(G,adj,1); if(!R) return '<p class="nt-n">This pick has no projected score, so it can’t be simulated.</p>';
   const pc=x=>(100*x/R.N).toFixed(1)+'%', q=f=>R.totals[Math.min(R.N-1,Math.floor(f*R.N))], top=[...R.scores.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3);
   const A=esc(g.away.abbr||g.away.short), H=esc(g.home.abbr||g.home.short), unit=lg==='mlb'?'runs':'pts', mlb=lg==='mlb';
   return `<div class="nt-big"><div><span>${A} win</span><b>${pc(R.N-R.hw)}</b></div><div><span>${H} win</span><b>${pc(R.hw)}</b></div></div>
   ${gsHist(R,G)}
-  <div class="nt-tbl">${R.mk!=null?`<div><span>${esc(p.line)} covers</span><b>${pc(R.mk<0?R.N-R.cover-R.push:R.cover)}</b></div>`:''}${R.mt!=null?`<div><span>Over ${R.mt}</span><b>${pc(R.over)}</b></div>`:''}<div><span>Overtime${mlb?' (extras)':''}</span><b>${pc(R.ot)}</b></div><div><span>Middle 80% of totals</span><b>${q(0.1)}–${q(0.9)} ${unit}</b></div>${top.map(([k,n])=>{const [a,h]=k.split('-'); return `<div><span>${A} ${a} – ${H} ${h}</span><b>${pc(n)}</b></div>`;}).join('')}</div>
+  <div class="nt-tbl">${R.mk!=null?`<div><span>${esc(ln)} covers</span><b>${pc(R.mk<0?R.N-R.cover-R.push:R.cover)}</b></div>`:''}${R.mt!=null?`<div><span>Over ${R.mt}</span><b>${pc(R.over)}</b></div>`:''}<div><span>Overtime${mlb?' (extras)':''}</span><b>${pc(R.ot)}</b></div><div><span>Middle 80% of totals</span><b>${q(0.1)}–${q(0.9)} ${unit}</b></div>${top.map(([k,n])=>{const [a,h]=k.split('-'); return `<div><span>${A} ${a} – ${H} ${h}</span><b>${pc(n)}</b></div>`;}).join('')}</div>
   <label class="nt-sl"><span>What-if: <b>${adj?`${adj>0?H:A} +${Math.abs(adj)} ${unit}`:'none'}</b></span><input type="range" min="${mlb?-3:-10}" max="${mlb?3:10}" step="${mlb?0.25:0.5}" value="${adj}" data-nxsim="${g.id}" aria-label="Shift the projected margin"></label>
   <p class="nt-n">${R.N.toLocaleString()} games from the model’s projection (${esc(R.M>=0?H:A)} by ${Math.abs(R.M).toFixed(1)}, total ${R.T.toFixed(1)}). Slide to add points to one side, e.g. a star ruled out. Injuries aren’t simulated.${g.state==='in'?' Uses the pregame projection, not the live score.':''}</p>`;
 }
@@ -5457,8 +5466,13 @@ const wcAb=t=>esc(t.abbr||t.short||'');
 function pkAlone(g,p){ const sd=sideOf(p.pick,g), n=v=>v==null||v===''||isNaN(+v)?null:+v; if(!sd) return null; const nm=k=>g[k].short||g[k].name||g[k].abbr;
   if(p.followed&&p.modelPick){ const m=sideOf(p.modelPick,g); return m?{split:m!==sd,n:nm(m),w:n(p.modelWin)}:null; }
   const v=n(p.vegas); return {split:false,vs:v!=null&&p.draw==null&&Math.round(v)<50?Math.round(100-v):null,n:nm(sd==='home'?'away':'home')}; }
+/* Jan 2 2027: the line to show is the newest one the tracker has (every 15 minutes, and it stops moving at kickoff), not the one saved with the
+   pick, which for college football can be hours older. The pick, its spread side and its grade keep the saved line. */
+function lineTx(lg,g,p,when){ const r=linesFor(lg,g.id,g.away,g.home), day=r&&(when||g.date); if(!r||!r.s||day&&Math.abs(new Date(r.date)-new Date(day))>36*36e5) return p&&p.line||'';
+  const h=r.s.map(x=>x[1]).filter(v=>v!=null).pop(); if(h==null) return p&&p.line||'';
+  const sw=g.home&&teamIs(r.home,g.away)&&!teamIs(r.home,g.home)?-h:h; return !sw?'PK':sw<0?`${g.home.abbr||r.home} ${sw}`:`${g.away.abbr||r.away} ${-sw}`; }
 function wcLine(lg,g,p){ const r=linesFor(lg,g.id,g.away,g.home), last=r&&r.s?r.s.map(x=>x[1]).filter(v=>v!=null).pop():null, pl=p?parseLine(p.line,g):null, q=pl==null?null:-pl, e=g.state==='pre'?homeSpreadFrom((g.odds||{}).details,g):null;
-  const h=[g.state==='pre'?e:q,g.state==='pre'?last:null,q,last].find(v=>v!=null); return {h:h==null?null:h,o:r&&r.o?r.o[0]:null}; }
+  const h=[e,last,q].find(v=>v!=null); return {h:h==null?null:h,o:r&&r.o?r.o[0]:null}; }
 const wcSp=(g,h)=>!h?'Even':h<0?`${wcAb(g.home)} ${h}`:`${wcAb(g.away)} ${-h}`;
 function nxRowCard(g){
   const lg=S.league, p=NOODDS?null:findPick(g), pre=g.state==='pre', live=g.state==='in', post=g.state==='post', n=v=>v==null||v===''||isNaN(+v)?null:+v;
