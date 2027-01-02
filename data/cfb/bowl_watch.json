@@ -1,22 +1,7 @@
 {
- "updated": "2027-01-01T16:33:15-06:00",
+ "updated": "2027-01-01T18:33:28-06:00",
  "how": "ESPN team news from the last 30 days, headlines about opt-outs, the transfer portal, coaching changes and injuries. Headlines only: read the story before trusting it.",
  "games": {
-  "401874342": {
-   "name": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
-   "date": "2027-01-01T21:00Z",
-   "away": {
-    "id": "252",
-    "abbr": "BYU",
-    "name": "BYU Cougars"
-   },
-   "home": {
-    "id": "61",
-    "abbr": "UGA",
-    "name": "Georgia Bulldogs"
-   },
-   "items": []
-  },
   "401874432": {
    "name": "Ethos Citrus Bowl",
    "date": "2027-01-02T17:00Z",
@@ -160,9 +145,9 @@
     "name": "TBD"
    },
    "home": {
-    "id": "-1",
-    "abbr": "TBD",
-    "name": "TBD"
+    "id": "61",
+    "abbr": "UGA",
+    "name": "Georgia Bulldogs"
    },
    "items": []
   },
