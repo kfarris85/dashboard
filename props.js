@@ -7,9 +7,9 @@
 'use strict';
 const G=window.__GC; const {S,store,esc,$,LEAGUES,ymd,HLG,SB_URL}=G;
 const ORDER=['nfl','nba','nhl','mlb','cfb','cbb'];
-const SORTS=[['hit','Hit rate'],['streak','Streak'],['chance','Chance'],['time','Game time']];
-const P=S.pp=S.pp||{d:null,log:{},t:0,err:false,lg:store.get('pplg')||'all',sort:store.get('ppsort')||'hit',mk:'',q:'',est:store.get('ppest')==='1',open:null,shown:25,timer:null,busy:false};
-if(!SORTS.some(x=>x[0]===P.sort)) P.sort='hit';
+const SORTS=[['chance','Chance'],['hit','Hit rate'],['streak','Streak'],['time','Game time']];   // Jan 2 2027: chance leads; 10 for 10 lately isn't a 100% bet
+const P=S.pp=S.pp||{d:null,log:{},t:0,err:false,lg:store.get('pplg')||'all',sort:store.get('ppsort')||'chance',mk:'',q:'',est:store.get('ppest')==='1',open:null,shown:25,timer:null,busy:false};
+if(!SORTS.some(x=>x[0]===P.sort)) P.sort='chance';
 const pct=v=>v==null?'—':Math.round(v*100)+'%';
 const am=v=>v==null?'—':(v>0?'+':'')+Math.round(v);
 const lab=lg=>HLG[lg]||String(lg).toUpperCase();
@@ -29,7 +29,7 @@ function rows(){
   }
   return out;
 }
-const CMP={hit:(a,b)=>b.r10-a.r10||b.streak-a.streak||a.t-b.t,streak:(a,b)=>b.streak-a.streak||b.r10-a.r10||a.t-b.t,chance:(a,b)=>b.chance-a.chance||b.r10-a.r10,time:(a,b)=>a.t-b.t||b.r10-a.r10||b.streak-a.streak};
+const CMP={hit:(a,b)=>b.r10-a.r10||b.streak-a.streak||a.t-b.t,streak:(a,b)=>b.streak-a.streak||b.r10-a.r10||a.t-b.t,chance:(a,b)=>(b.price!=null)-(a.price!=null)||b.chance-a.chance||b.r10-a.r10,time:(a,b)=>a.t-b.t||b.r10-a.r10||b.streak-a.streak};
 const ou=x=>(x.side==='over'?'Over ':'Under ')+x.line;
 function detail(all){
   const x=all[0], sorted=all.slice().sort((a,b)=>(!!b.book-!!a.book)||b.r10-a.r10);
@@ -60,7 +60,7 @@ function renderProps(){
       <label>Sort by<select data-ppsel="sort">${SORTS.map(([k,t])=>`<option value="${k}"${k===P.sort?' selected':''}>${t}</option>`).join('')}</select></label></div>
       <div class="pp-chips">${btn(!P.est,'data-ppest="0"','Kalshi &amp; DraftKings lines')}${btn(P.est,'data-ppest="1"','Include estimated lines')}</div>`;
     h+=top.length?`<div class="nx-card pp-list">${top.slice(0,P.shown).map(r=>{ const o=P.open===r.k;
-      return `<div class="pp-r"><button type="button" class="pp-main" data-ppopen="${esc(r.k)}" aria-expanded="${o}"><span class="pp-nm"><b>${esc(r.n)}</b><span>${esc(lab(r.lg))} · ${esc(r.a)} @ ${esc(r.h)} · ${esc(when(r.t))}</span><span class="pp-p">${ou(r)} ${esc(r.label)}${r.book?` <em>${am(r.price)} ${esc(r.book)}</em>`:' <em>est. line</em>'}</span></span><span class="pp-n"><b class="${r.r10>=.7?'g':''}">${pct(r.r10)}</b><span>L10${r.streak>1?` · ${r.streak} straight`:''}</span><span>${pct(r.chance)} chance</span></span></button>${o?detail(all.filter(x=>x.k===r.k&&(P.est||x.book))):''}</div>`; }).join('')}</div>${top.length>P.shown?`<button type="button" class="nx-btn pp-more" data-ppmore="1">Show more (${top.length-P.shown} left)</button>`:''}`
+      return `<div class="pp-r"><button type="button" class="pp-main" data-ppopen="${esc(r.k)}" aria-expanded="${o}"><span class="pp-nm"><b>${esc(r.n)}</b><span>${esc(lab(r.lg))} · ${esc(r.a)} @ ${esc(r.h)} · ${esc(when(r.t))}</span><span class="pp-p">${ou(r)} ${esc(r.label)}${r.book?` <em>${am(r.price)} ${esc(r.book)}</em>`:' <em>est. line</em>'}</span></span><span class="pp-n"><b>${pct(r.chance)}</b><span>chance</span><span>L10 ${pct(r.r10)}${r.streak>1?` · ${r.streak} straight`:''}</span></span></button>${o?detail(all.filter(x=>x.k===r.k&&(P.est||x.book))):''}</div>`; }).join('')}</div>${top.length>P.shown?`<button type="button" class="nx-btn pp-more" data-ppmore="1">Show more (${top.length-P.shown} left)</button>`:''}`
       :`<div class="nx-empty">${all.length?'No props match. Clear the search or pick another stat.':'No upcoming props right now. New lines post through the day.'}</div>`;
     h+=`<p class="nx-mu pp-foot"><b>L10</b> = how often he cleared this line in his last 10. <b>Chance</b> leans on the betting price when there is one, so it isn’t an edge by itself. <b>Test</b> = the new projection’s chance, still being graded; it hasn’t beaten Kalshi’s price. Kalshi prices include the Coinbase fee. Stats only, not betting advice.</p>`;
   }

@@ -247,6 +247,8 @@ function lateHTML(g,p){
   const hm=String(S.nbaLate.updated||'').slice(11,16).split(':'), t=hm.length===2?`${(+hm[0]%12)||12}:${hm[1]} ${+hm[0]>=12?'PM':'AM'}`:'', why=String(L.why||'').split(';').slice(0,2).join(';');
   return `<div class="late-upd${flip?' flip':''}"><b>Update ${esc(t)}:</b> ${esc(L.winner)} ${Math.round(L.win)}% <span class="muted">(was ${esc(L.was.winner)} ${Math.round(L.was.win)}%)${why?' · '+esc(why):''} · ${L.locked?'this is the pick that gets graded':'display only, the saved pick is graded'}</span></div>`;
 }
+const errHTML=t=>`<div class="err" role="status"><span>${esc(t)}</span><button type="button" data-again="1">Try again</button></div>`;
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-again]'); if(!t) return; t.disabled=true; t.textContent='Trying…'; if(S.league==='home') loadHome(true); else loadBoard(); });
 async function loadBoard(){
   loadKalshi();   // refreshes at most every 3 min
   loadNbaLate();
@@ -268,7 +270,7 @@ async function loadBoard(){
     if(S.pendingScroll) wkShow(S.pendingScroll);
     S.err=null; S.last=new Date(d.savedAt||Date.now());   // a saved copy keeps its own age, so the header doesn't say "just now"
     snapTake(); loadRest(tok);
-  }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now ('+(e.name==='AbortError'?'timed out':e.message)+'). '+(PROXY?'Check your internet connection. Retrying automatically.':'Close this tab and open the dashboard with "Start Dashboard.bat" in the same folder.'); }
+  }catch(e){ if(tok!==S.token) return; S.err='Can’t reach ESPN right now. Check your signal. Trying again every 30 seconds.'; }
   render(); schedule(); enrich(tok);
   // arrived from Home: scroll to the game that was tapped (its card opens expanded)
   if(S.pendingScroll&&tok===S.token){ const el=document.querySelector('[data-id="'+S.pendingScroll+'"]'); if(el){ el.scrollIntoView({block:'start'}); S.pendingScroll=null; } }
@@ -499,7 +501,7 @@ function matchGame(g,q){
   return hay.some(h=>h&&String(h).toLowerCase().includes(q));
 }
 function visible(g){ if(S.q&&!matchGame(g,S.q)) return false; const p=findPick(g);
-  if(S.league==='cbb'&&!S.q&&(S.filter==='all'||S.filter==='live')&&cbScope()==='top'&&!S.open.has(g.id)&&!cbKeep('cbb',g)&&S.events.some(x=>cbKeep('cbb',x))) return false;
+  if(S.league==='cbb'&&!S.q&&cbScope()==='top'&&!S.open.has(g.id)&&!cbKeep('cbb',g)&&S.events.some(x=>cbKeep('cbb',x))) return false;
   switch(S.filter){case 'live':return g.state==='in';case 'top':return (g.away.rank>0&&g.away.rank<=25)||(g.home.rank>0&&g.home.rank<=25);case 'best':return !!(p&&p.best);case 'bp':return !!(p&&p.bestOld);case 'fav':return isFav(S.league,g.away)||isFav(S.league,g.home);case 'dis':return !!(p&&(p.agrees===false||p.followed));case 'picked':return !!p;default:return true;} }
 /* Dec 14 2026: page history (see NAV_OK above) */
 function navScr(){ if(!S.navScroll){ try{ S.navScroll=JSON.parse(sessionStorage.getItem('mgc_navscroll')||'{}'); }catch(e){ S.navScroll={}; } } return S.navScroll; }
@@ -551,7 +553,7 @@ function render(){
   const L=LEAGUES[S.league];
   $('navlbl').title=''; $('navlbl').textContent=L.nav==='day'?parseYmd(S.date||ymd(new Date())).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):(S.weekNum!=null?'Week '+S.weekNum:'This week');
   document.querySelectorAll('.fchip[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
-  $('err').innerHTML=S.err?`<div class="err">${esc(S.err)}</div>`:'';
+  $('err').innerHTML=S.err?errHTML(S.err):'';
   // summary
   const evs=S.events; const live=evs.filter(g=>g.state==='in').length; const rec={su:[0,0],ats:[0,0],tot:[0,0]}; let picked=0,best=0,bestW=0,bestDone=0;
   for(const g of evs){const p=findPick(g); if(!p) continue; picked++; if(p.best) best++;
@@ -574,7 +576,7 @@ function render(){
   renderAlerts();
   // Dec 4 2026: patch the board instead of rebuilding it, so a refresh only touches cards that changed
   // (taps mid-refresh no longer land on a card that's being thrown away).
-  patchGames([['cbscope',cbScopeHTML(evs)],['moved',movedHTML()],['pnote',pendingNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])).concat([['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)]]));   // Jan 1 2027: games first, the notes about the model under them
+  patchGames([['cbscope',cbScopeHTML(evs)],['moved',movedHTML()],['pnote',pendingNote(evs)],['cfpstrip',cfpStrip()]].concat(shown.length?(listV?nxDayParts(shown):shown.map(g=>['g'+g.id,card(g)])):(S.league==='cbase'&&!evs.length&&S.evTok>=0?[['cbtop',cbaseTop()]]:[]).concat([['empty',`<div class="empty">${evs.length?S.league==='cbb'&&cbScope()==='top'&&S.filter!=='all'&&evs.some(g=>cbKeep('cbb',g))?'No Top 25 games match this filter. Tap All D1 to check the rest.':'No games match this filter.':S.err?'Waiting for ESPN…':(S.evTok==null||S.evTok<0)?'Loading games…':`No ${esc(L.label)} games on this ${L.nav==='day'?'date':'week'}. Use the arrows to look ahead or back.`}</div>`]])).concat([['lvstrip',lvStrip(evs)],['ssnote',ssNote(evs)]]));   // Jan 1 2027: games first, the notes about the model under them
 }
 // Dec 4 2026: when today's games have no model picks yet, say when they usually land instead of looking broken.
 // Jan 1 2027: the times come from the jobs' own UTC clock (cbb.yml, nba.yml, nhl.yml, mlb.yml, cbase.yml) plus the next publish run, so they stay right when the clocks change.
@@ -1052,7 +1054,7 @@ function gcFacts(g,p){
   const o=g.odds||{}, lg=S.league, tiles=[];
   const line=o.details&&o.details!=='EVEN'?o.details:(p&&p.line)||'', tot=p&&p.total!=null?p.total:o.overUnder;
   if(!NOODDS&&(line||tot!=null)) tiles.push(['Line · total',[line||'—',tot!=null&&tot!==''?String(tot):''].filter(Boolean).join(' · ')]);
-  if(!NOODDS&&p&&p.spreadPick){ const r=g.state==='pre'?{}:grade(g,p); tiles.push(['Spread pick',nxAbbrPick(p.spreadPick,g)+(g.state==='post'?(r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''):r.ats==='win'?' · covering':r.ats==='loss'?' · not covering':'')]); }
+  if(!NOODDS&&p&&p.spreadPick){ const r=g.state==='pre'?{}:grade(g,p); tiles.push(['Spread side',nxAbbrPick(p.spreadPick,g)+(g.state==='post'?(r.ats==='win'?' ✓':r.ats==='loss'?' ✗':''):r.ats==='win'?' · covering':r.ats==='loss'?' · not covering':p.best?'':' · not a bet')]); }
   if(p&&Array.isArray(p.proj)&&p.proj[0]!=null){ const d=lg==='nhl'||isBB(lg)||(LEAGUES[lg]&&LEAGUES[lg].soccer)?1:0, f=v=>(+v).toFixed(d);
     tiles.push([g.state==='pre'?'Model score':'Model had',`${g.away.abbr||''} ${f(p.proj[0])} – ${g.home.abbr||''} ${f(p.proj[1])}`]); }
   else if(p&&p.fTotal!=null) tiles.push(['Model total',String(p.fTotal)]);
@@ -1562,7 +1564,7 @@ document.addEventListener('visibilitychange',wake);
 window.addEventListener('focus',wake);
 window.addEventListener('pageshow',e=>{ if(e.persisted) wake(); });
 setInterval(()=>{ if(document.hidden) return; if(LEAGUES[S.league]&&!S.busy&&S.last&&Date.now()-S.last>(S.events.some(g=>g.state==='in'||(g.state==='pre'&&g.date-Date.now()<90000&&Date.now()-g.date<3*36e5))?45000:150000)) loadBoard(); else if(S.league==='stars'&&S.stLast&&Date.now()-S.stLast>150000) loadStars(); },15000);
-setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', tx=!ar?'Player props':window.__GC_AR?window.__GC_AR.arAge():'Loading games…'; if(u.textContent!==tx) u.textContent=tx; u.classList.remove('busy'); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='pga'){ const D=S.pga&&(S.pga.events||[])[0]; $('upd').textContent=S.pgErr?'Couldn’t update':S.pga?(((D||{}).status||{}).type||{}).state==='in'?'Live · updates every 45 sec':'Up to date':'Loading…'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mv.some(x=>(S.mvEv[x.lg+'|'+x.id]||{}).state==='in')?' · live':''):'Multiview'; return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+setInterval(()=>{ if(S.league==='war'){ const u=$('upd'); if(u.textContent!=='War Room') u.textContent='War Room'; u.classList.remove('live','busy'); return; } if(S.league==='home'){ const u=$('upd'); const a=S.home.t?Math.round((Date.now()-S.home.t)/1000):null; const tx=homeDown()?'No connection to ESPN':S.homeFlight?'Updating…':a==null?'Loading…':'Updated '+(a<60?'just now':Math.floor(a/60)+' min ago'); if(u.textContent!==tx) u.textContent=tx; u.classList.toggle('busy',!!S.homeFlight); u.classList.remove('live'); return; } if(S.league==='arena'||S.league==='props'){ const u=$('upd'), ar=S.league==='arena', tx=!ar?'Player props':window.__GC_AR?window.__GC_AR.arAge():'Loading games…'; if(u.textContent!==tx) u.textContent=tx; u.classList.remove('busy'); u.classList.remove('live'); return; }   /* Dec 22 2026: the Arena and Fantasy (now Player props) had no header line, so it stayed on Loading… */ if(S.league==='status'){ $('upd').textContent=S.stAt?'Checked '+new Date(S.stAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'System status'; return; } if(S.league==='team'){ $('upd').textContent=S.league==='team'&&S.team?S.team.name:'Matchup'; return; }  if(S.league==='ranks'){ $('upd').textContent='Power ratings'; return; } if(S.league==='odds'||S.league==='bracket'){ $('upd').textContent=S.simUpd?'Simulated '+S.simUpd:'Season odds'; return; } if(S.league==='lines'){ $('upd').textContent=S.dataUpdated?'Picks updated '+S.dataUpdated:'Line check'; return; } if(S.league==='ufc'){ $('upd').textContent=S.ufBusy?'Loading fights…':(S.ufLast?'Updated '+new Date(S.ufLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'UFC'); return; } if(S.league==='hist'){ $('upd').textContent=S.hBusy?'Grading recent picks…':(S.dataUpdated?'Data updated '+S.dataUpdated:'Pick history'); return; } if(S.league==='stars'){ $('upd').textContent=S.stBusy?'Loading scores…':'★ Best Picks'; return; } if(S.league==='pga'){ const D=S.pga&&(S.pga.events||[])[0]; $('upd').textContent=S.pgErr?'Couldn’t update':S.pga?(((D||{}).status||{}).type||{}).state==='in'?'Live · updates every 45 sec':'Up to date':'Loading…'; return; } if(S.league==='mv'){ $('upd').textContent=S.mvLast?'Updated '+new Date(S.mvLast).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+(S.mv.some(x=>(S.mvEv[x.lg+'|'+x.id]||{}).state==='in')?' · live':''):'Multiview'; return; } if(S.err&&!S.busy&&LEAGUES[S.league]){ const u=$('upd'); u.textContent='No connection to ESPN'; u.classList.remove('live','busy'); return; } if(!S.last) return; const s=Math.max(0,Math.round((S.next-Date.now())/1000));
   // Dec 4 2026: calmer header - no per-second countdown. A dot pulses while a refresh is running;
   // otherwise "Updated just now / N min ago". Exact time and next refresh are in the tooltip.
   const u=$('upd'), age=Math.round((Date.now()-S.last)/1000), live=S.events.some(g=>g.state==='in');
@@ -3783,6 +3785,7 @@ async function homeLoad(lg,t0){
   }catch(e){ H.nx[lg]=Date.now()+5000; }
   homeDraw();
 }
+const homeMiss=()=>S.home.t&&!S.homeFlight?HOME_LG.filter(l=>inSeason(l)&&!S.home.at[l]):[], homeDown=()=>homeMiss().length>0&&!Object.keys(S.home.at).length;   // sports that never loaded: a dead signal isn't "No games today"
 const liveLg=()=>S.league==='home'||S.league==='arena';
 function homeTick(){ if(document.hidden||!liveLg()||!S.home.t) return; const now=Date.now(); for(const lg of HOME_LG) if(inSeason(lg)&&homeDue(lg,now)) homeLg(lg); }
 function liveAll(){ S.home.nx={}; S.home.tr={}; homeTick(); }
@@ -3975,14 +3978,16 @@ document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.c
 document.addEventListener('click',e=>{ if(!e.target.closest('.brand h1')) return; if(S.league==='home') return; goHome(); });
 
 S.stMode=['best','opp'].includes(store.get('stMode'))?store.get('stMode'):'value';
-document.addEventListener('click',e=>{ const t=e.target.closest('[data-stm]'); if(!t) return; S.stMode=t.dataset.stm; store.set('stMode',S.stMode); S.stars=null;
+/* Jan 2 2027: the picks for the next 3 days on each tab. The page opens on the first tab that has some; a tab he taps stays, even at 0 */
+function stList(m){ const MP=window.MODEL_PICKS||{}, a=new Date(); a.setHours(0,0,0,0); const b=new Date(a); b.setDate(b.getDate()+3);
+  return Object.keys(LEAGUES).flatMap(lg=>((MP[lg]||{}).games||[]).filter(p=>{ if(!(m==='best'?p.bestOld:p.best)||!p.date) return false; const d=new Date(p.date+'T12:00:00'); return d>=a&&d<=b; }).map(p=>({lg,p}))); }
+function stAuto(){ if(!S.stTap&&S.stMode==='value'&&!stList('value').length&&stList('best').length){ S.stMode='best'; S.stars=null; } }
+function stChips(){ const n=m=>{ const k=stList(m).length; return ` <span class="st-n">${k}</span>`; }, b=(m,t)=>`<button class="fchip" type="button" data-stm="${m}" aria-pressed="${S.stMode===m}">${t}</button>`;
+  return `<div class="hchips st-c" style="margin-bottom:8px">${b('value','★ Value<span class="fw"> picks</span>'+n('value'))}${b('best','✓ Best<span class="fw"> picks</span>'+n('best'))}${b('opp','🎯 Best bets')}</div>`; }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-stm]'); if(!t) return; S.stMode=t.dataset.stm; S.stTap=true; store.set('stMode',S.stMode); S.stars=null;
   if(!t.dataset.l&&S.league==='stars'){ renderStars(); loadStars(); } },true);
 async function loadStars(){
-  const MP=window.MODEL_PICKS||{}; const today=new Date(); today.setHours(0,0,0,0);
-  const lim=new Date(today); lim.setDate(lim.getDate()+3);
-  const list=[];
-  for(const lg of Object.keys(LEAGUES)){ const P=MP[lg]; if(!P||!P.games) continue;
-    for(const p of P.games){ if(!(S.stMode==='best'?p.bestOld:p.best)||!p.date) continue; const d=new Date(p.date+'T12:00:00'); if(d<today||d>lim) continue; list.push({lg,p}); } }
+  stAuto(); const list=stList(S.stMode);
   if(S.stFlight) return;
   const first=!S.stEv||!S.stars; S.stars=list; if(!S.stEv) S.stEv={}; renderStars();
   const tasks=[...new Set(list.map(x=>x.lg+'|'+x.p.date.replace(/-/g,'')))]; if(!tasks.length){ S.stLast=Date.now(); return; }
@@ -4186,9 +4191,9 @@ function betsHTML(){
   L.sort((a,b)=>b.k.e-a.k.e);
   const J=S.bets, B=(J&&J.bets)||[], d=B.filter(b=>b.ret!=null), w=d.filter(b=>b.won).length, r=d.reduce((a,b)=>a+b.ret,0)*10, M=v=>(v<0?'−$':'+$')+Math.abs(v).toFixed(2);
   const row=o=>`<button class="hm-row" type="button" data-hgo="${o.lg}|${o.g.id}|${ymd(o.g.date)}"><span class="hm-lg">${esc(HLG[o.lg]||o.lg)}</span><span class="hm-m"><b>${esc(o.p.pick)} at ${kbC(o.k.c)}</b><span class="muted">${esc(o.g.away.abbr||'')} @ ${esc(o.g.home.abbr||'')} · ${o.g.date.toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})} · pick ${Math.round(o.p.win)}%, needs ${Math.round(o.k.need)}%</span></span><span>${kbE(o.k.e)}</span></button>`;
-  return `<div class="panel" id="bets"><h3 style="margin:0 0 4px">💵 Worth a bet</h3><p class="sub" style="margin:0 0 8px">Picks whose win % beats the Coinbase price plus the ${CB_FEE}¢ fee. ${priced?`${L.length} of ${priced} priced picks clear it right now.`:'No prices on upcoming picks yet.'}${big?` ${big} left out: a gap of 8+ is usually news the model hasn’t seen.`:''}</p>
+  return `<div class="panel" id="bets"><h3 style="margin:0 0 4px">💵 Worth a bet</h3><p style="margin:0 0 6px"><b>Record so far:</b> ${!J?'loading…':d.length?`${w}–${d.length-w}, <b class="${r>=0?'good':'bad'}">${M(r)}</b> if you’d put $10 on each (${r>=0?'+':'−'}${Math.abs(r/d.length*10).toFixed(1)}%)`:'none finished yet'}</p><p class="sub" style="margin:0 0 8px">Picks whose win % beats the Coinbase price plus the ${CB_FEE}¢ fee. ${priced?`${L.length} of ${priced} priced picks clear it right now.`:'No prices on upcoming picks yet.'}${big?` ${big} left out: a gap of 8+ is usually news the model hasn’t seen.`:''}</p>
     ${L.length?`<div class="hm-list">${L.slice(0,12).map(row).join('')}</div>`:priced?'<p class="muted" style="margin:0">Nothing today. Skipping is the right play when the price is already fair.</p>':''}
-    <p class="sub" style="margin:8px 0 0"><b>Track record:</b> ${d.length?`${w}–${d.length-w}, <b class="${r>=0?'good':'bad'}">${M(r)}</b> if you’d put $10 on each (${r>=0?'+':'−'}${Math.abs(r/d.length*10).toFixed(1)}%)`:'none finished yet'}${B.length>d.length?` · ${B.length-d.length} waiting on a result`:''}. ${d.length<100?'Too few to prove anything until about 100. ':''}Paper record since ${J&&J.since?esc(J.since.slice(5)):'12-24'}, at the first price that cleared.</p></div>`;
+    <p class="sub" style="margin:8px 0 0">${B.length>d.length?`${B.length-d.length} waiting on a result. `:''}${d.length<100?'Too few to prove anything until about 100. ':''}Paper record since ${J&&J.since?esc(J.since.slice(5)):'12-24'}, at the first price that cleared.</p></div>`;
 }
 /* Dec 26 2026: early lines. scripts/early_lines.py prices every game within 15 min of its line posting (data/early/board.json). */
 function loadEL(){ if(S.elAt&&Date.now()-S.elAt<5*60e3) return; S.elAt=Date.now(); fetch('data/early/board.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ S.elB=j; boRerender(); } }).catch(()=>{}); }
@@ -4216,7 +4221,7 @@ function earlyLinesHTML(){
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-ellg],[data-elall]'); if(!t) return; if(t.dataset.ellg){ S.elLg=t.dataset.ellg; S.elAll=false; } else S.elAll=!S.elAll; boRerender(); });
 function renderOpp(){
   const el=$('hist'); if(!el) return;
-  const chips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="false">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="false">✓ Best picks</button><button class="fchip" type="button" data-stm="opp" aria-pressed="true">🎯 Best bets</button></div>`;
+  const chips=stChips();
   if(!S.home.t){ loadHome(); el.innerHTML=chips+'<div class="panel"><p class="muted">Loading today’s games and prices…</p></div>'; return; }
   if(!S.histJson){ loadHistJson(); el.innerHTML=chips+'<div class="panel"><p class="muted">Loading the model’s track record…</p></div>'; return; }
   const all=boOpps()||[], pos=all.filter(o=>o.ev>0&&o.edge>0), rest=all.filter(o=>!(o.ev>0&&o.edge>0)).sort((a,b)=>(b.w/100-b.nv)-(a.w/100-a.nv));
@@ -4225,7 +4230,7 @@ function renderOpp(){
   loadSit(); loadWatch(); el.innerHTML=chips+earlyLinesHTML()+betsHTML()+watchHTML()+earlyHTML()+`<div class="panel"><h3 style="margin:0 0 4px">🎯 Moneyline check</h3>${oppIntro()}</div>`+body+sitTestHTML()+close;
 }
 function renderStars(){
-  if(S.stMode==='opp') return renderOpp();
+  stAuto(); if(S.stMode==='opp') return renderOpp();
   const el=$('hist'); const list=S.stars||[];
   const rows=list.map(({lg,p})=>{
     const ev=Object.values(S.stEv||{}).find(e=>e&&(p.id?e.id===p.id:(teamIs(p.away,e.away)&&teamIs(p.home,e.home))));
@@ -4244,8 +4249,7 @@ function renderStars(){
     }
   }
   const BM=S.stMode==='best';
-  const modeChips=`<div class="hchips" style="margin-bottom:8px"><button class="fchip" type="button" data-stm="value" aria-pressed="${!BM}">★ Value picks</button><button class="fchip" type="button" data-stm="best" aria-pressed="${BM}">✓ Best picks</button><button class="fchip" type="button" data-stm="opp" aria-pressed="false">🎯 Best bets</button></div>`;
-  const tiles=modeChips+`<div class="strip">${stripHTML(BM
+  const tiles=stChips()+`<div class="strip">${stripHTML(BM
     ?[[rows.length,'✓ best picks · next 3 days','good'],[liveCount||null,'live','live'],[bestFinished?`${bestWon}\u2013${bestFinished-bestWon}`:null,'straight up',bestFinished?(bestWon*2>bestFinished?'good':'bad'):'']]
     :[[rows.length,'\u2605 value picks · next 3 days','star'],[liveCount||null,'live','live'],[atsDone?`${atsWon}\u2013${atsDone-atsWon}`:null,'against the spread',atsDone?(atsWon*2>atsDone?'good':atsWon*2<atsDone?'bad':''):'']])}</div>`;
 
@@ -4970,12 +4974,18 @@ function mrHTML(){
   <p>This season, sports with ${MR_MIN}+ graded picks. “vs Vegas” is points better or worse than just taking the favorite in the same games.</p><button type="button" class="nx-btn" data-l="hist">Full track record →</button></div>`;
 }
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-mr]')) return; S.mrOpen=!S.mrOpen; renderHome(); const b=document.querySelector('.mr-s'); if(b) b.focus({preventScroll:true}); });
+/* Jan 2 2027: the model's three likeliest winners still to play today, up top on Home. The ★ line says so when nothing clears the value bar */
+function hmBest(){
+  if(NOODDS) return ''; const t=ymd(new Date()), pre=homeGames().filter(x=>x.g.state==='pre'&&ymd(x.g.date)===t).map(x=>({x,m:nxML(x.g,x.p)})).filter(q=>q.m);
+  if(!pre.length) return ''; const star=q=>q.x.p.best?1:0, L=pre.sort((a,b)=>star(b)-star(a)||b.m.m-a.m.m).slice(0,3), v=pre.filter(star).length;
+  return `<section class="fp-b lkw" aria-label="Likeliest winners today"><div class="lkw-h"><h2>Likeliest winners today</h2><button class="lkw-all" type="button" data-l="stars" data-stm="${v?'value':'best'}">See all</button></div>${L.map(({x,m})=>`<button class="lkw-r" type="button" data-hgo="${x.lg}|${x.g.id}|${ymd(x.g.date)}"><span><b>${x.p.best?'★ ':''}${esc(fpNm(x.g[m.sd]))}</b><small>${esc(HLG[x.lg]||x.lg)}, ${m.sd==='home'?'vs':'at'} ${esc(fpNm(x.g[m.sd==='home'?'away':'home']))}, ${esc(nxTime(x.g.date))}</small></span><strong>${Math.round(m.m)}%</strong></button>`).join('')}<p>${v?`${v} ★ value pick${v===1?'':'s'} today.`:'No ★ value picks today.'} Likely to win isn’t the same as a good price.</p></section>`;
+}
 function fpHTML(B){
   const AR=window.__GC_AR; if(!AR) arenaLoad().then(()=>{ if(S.league==='home') renderHome(); }).catch(()=>{});
   S.hh.shown=[...B.sec,...B.live.slice(0,9)].map(hhKey); const d=new Date();
   const chips=`<div class="hx-chips bd-t" id="hxchips" role="group" aria-label="Games to show">${B.tabs.map(([k,l,c])=>`<button type="button" class="hx-chip${k==='live'&&c?' lv':''}" data-bdt="${k}" aria-pressed="${B.t===k}"${c?'':' disabled'}>${esc(l)} <span>${c}</span></button>`).join('')}</div>`;
   const rows=(t,a)=>a.length?`<section class="fp-b" aria-label="${t}"><h2>${t}</h2>${t==='Up next'&&Retro.on()?'<p class="sg-nt">Scores shown are the model’s projections.</p>':''}<div class="fp-g">${a.map(x=>fpRow(x,B.sport)).join('')}</div></section>`:'';
-  return `<section class="fp-top" aria-label="Front page"><div class="fp-np">The Game Center</div><div class="fp-mh"><span>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</span><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${mrHTML()}${chips}</section>
+  return `<section class="fp-top" aria-label="Front page"><div class="fp-np">The Game Center</div><div class="fp-mh"><span>${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</span><span>${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} edition</span></div>${mrHTML()}${chips}</section>${B.sport?'':hmBest()}
   <div class="fp-w1">${B.lead?fpLead(B.lead,B.sport):''}${B.sec.length||B.next?`<div class="fp-3" style="--n:${Math.min(3,B.sec.length+(B.next?1:0))}">${B.sec.map(x=>fpStory(x,B.sport)).join('')}${B.next?fpNext(B.next):''}</div>`:''}</div>
   ${rows('Also playing',B.live)}${rows('Up next',B.pre)}${rows('Finals',B.post)}${B.sport?`<button class="nx-btn fp-full" type="button" data-l="${B.t}">Full ${esc(HLG[B.t]||'')} page →</button>`:''}`;
 }
@@ -5201,8 +5211,8 @@ function bpDesk(){
   const T=live(homeGames().filter(x=>ymd(x.g.date)===ymd(new Date()))), all=H.map(r=>({lg:lgOf(r),ok:r.result==='✓',date:r.date})), s=rec(all), w7=rec(all.filter(x=>x.date>=iso(wk)));
   if(!s.n) return ''; const line=(l,r)=>r.n?`<tr><td>${l}</td><td>${r.w}–${r.l}</td><td>${pc(r)}</td></tr>`:'';
   const by=HOME_LG.map(l=>[l,rec(all.filter(x=>x.lg===l))]).filter(q=>q[1].n>=20);
-  const pre=homeGames().filter(x=>x.g.state==='pre'&&ymd(x.g.date)===ymd(new Date())).map(x=>({x,m:nxML(x.g,x.p)})).filter(q=>q.m), val=pre.filter(q=>q.x.p.best&&q.x.p.value)[0], gap=pre.filter(q=>q.m.d>=3).sort((a,b)=>b.m.d-a.m.d)[0], top=val||gap||pre.sort((a,b)=>b.m.m-a.m.m)[0];
-  const pick=top?`<button class="bp-p" type="button" data-hgo="${top.x.lg}|${top.x.g.id}|${ymd(top.x.g.date)}"><span>${val?'Value pick':gap?'Where your model disagrees most':'Surest pick left today'}, ${esc(nxTime(top.x.g.date))}</span><b>${esc(fpNm(top.x.g[top.m.sd]))}</b><span>${Math.round(top.m.m)}% to win${top.m.v!=null?`; the market says ${Math.round(top.m.v)}%`:''}. ${esc(fpNm(top.x.g.away))} at ${esc(fpNm(top.x.g.home))}.</span></button>`:'';
+  const pre=homeGames().filter(x=>x.g.state==='pre'&&ymd(x.g.date)===ymd(new Date())).map(x=>({x,m:nxML(x.g,x.p)})).filter(q=>q.m), val=pre.filter(q=>q.x.p.best&&q.x.p.value)[0], gap=pre.filter(q=>q.m.d>=3).sort((a,b)=>b.m.d-a.m.d)[0], top=val||gap;   // the surest picks are up top now (hmBest)
+  const pick=top?`<button class="bp-p" type="button" data-hgo="${top.x.lg}|${top.x.g.id}|${ymd(top.x.g.date)}"><span>${val?'Value pick':'Where your model disagrees most'}, ${esc(nxTime(top.x.g.date))}</span><b>${esc(fpNm(top.x.g[top.m.sd]))}</b><span>${Math.round(top.m.m)}% to win${top.m.v!=null?`; the market says ${Math.round(top.m.v)}%`:''}. ${esc(fpNm(top.x.g.away))} at ${esc(fpNm(top.x.g.home))}.</span></button>`:'';
   return `<section class="nx-card bp-d" aria-label="The picks desk"><div class="nx-sh"><h2>The picks desk</h2><button class="go" type="button" data-l="hist">Track record</button></div>${pick}<table class="bp-t"><thead><tr><th>Picks to win</th><th>W–L</th><th>Right</th></tr></thead><tbody>${line('Today so far',rec(T))}${line('Yesterday',rec(Y))}${line('Last 7 days',w7)}${line('<b>This season</b>',s)}${by.map(([l,r])=>line(HLG[l],r)).join('')}</tbody></table><p class="hx-note">Winners only, no point spread. Most picks are favorites, so a high rate here isn’t the same as beating the odds.</p></section>`;
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-bpall],[data-bpst],[data-bpdiv]'); if(!t) return; if(t.dataset.bpall) S.bp.all=!S.bp.all; else if(t.dataset.bpdiv) S.bp.div=!S.bp.div; else { S.bp.lg=t.dataset.bpst; S.bp.div=false; store.set('stlg',S.bp.lg); } renderHome(); });
@@ -5265,7 +5275,7 @@ function nxHomeTop(){
   hmLoad();
   const xs=nxScope();
   hxWx(xs); const B=xs.length?bdData(xs):null; S.hh.shown=[]; S.hh.lead=B&&B.lead?hhKey(B.lead.x):'';
-  let h=B?fpHTML(B):mrHTML()+`<div class="nx-empty">${S.home.t?'No games today.':'Loading today’s games…'}</div>`;
+  let h=B?fpHTML(B):mrHTML()+(homeMiss().length?errHTML(homeDown()?'Can’t reach ESPN right now. Check your signal. Trying again on its own.':'Some sports didn’t load. Trying again on its own.'):`<div class="nx-empty">${S.home.t&&!S.homeFlight?'No games today.':'Loading today’s games…'}</div>`);
   let cols=hmTeams()+hmNight()+`<div class="bp"><div>${bpBox()}${bpDesk()}</div><div>${bpStand()}${bpWire()}</div></div>`;
   h+=znCard();
   h+=`<div class="nx-cols">${cols}</div>`;
@@ -5447,7 +5457,7 @@ function nxRowCard(g){
   const a=h==null?null:now!=null?100-h:sd==='away'?win:100-h-(n(p.draw)||0), lo=sc&&now==null?(as<hs?'away':hs<as?'home':''):a!=null&&Math.round(a)!==Math.round(h)?(a<h?'away':'home'):'';
   const seg=(t,k,v)=>`<span class="wb-s ${k[0]}${lo===k?' lo':''}" style="flex-grow:${v==null?50:Math.max(1,v).toFixed(1)}"><span class="wb-l">${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:''}</span><b>${t.rank&&t.rank<=25?`<i>${t.rank}</i>`:''}<span class="wb-ab">${wcAb(t)}</span><span class="wb-nm">${nm(t)}</span>${isFav(lg,t)?'<i class="wb-fv">★</i>':''}</b><em>${sc?esc(t.score):pre&&v!=null?Math.round(v)+'%':''}</em></span>`;
   /* one note: how the pick did, the live chance, the model's other side, or the spread and total */
-  const sp=()=>{ const L=wcLine(lg,g,p), o=p?wcOU(p):null, star=p&&p.best; return [p&&p.spreadPick?(star?'<i class="wb-st">★</i> ':'')+esc(nxAbbrPick(star&&p.value&&p.value.side||p.spreadPick,g)):L.h!=null&&!NOODDS?wcSp(g,L.h):'',o?`${o.side?o.side[0]+' ':''}${o.t}`:''].filter(Boolean).join(', '); };
+  const sp=()=>{ const L=wcLine(lg,g,p), o=p?wcOU(p):null, star=p&&p.best; return [p&&p.spreadPick?(star?'<i class="wb-st">★</i> ':'Leans ')+esc(nxAbbrPick(star&&p.value&&p.value.side||p.spreadPick,g)):L.h!=null&&!NOODDS?'Line '+wcSp(g,L.h):'',o?`${o.side?o.side[0]+' ':''}${o.t}`:''].filter(Boolean).join(', '); };
   let nt=''; const al=sd?pkAlone(g,p):null, r=p&&!pre?grade(g,p):{};
   if(post) nt=sd&&r.su==='win'?`<span class="good">✓ Picked ${nm(g[sd])}</span>`:sd&&r.su==='loss'?`<span class="bad">✗ Picked ${nm(g[sd])}</span>`:'';
   else if(live&&now!=null){ const q=now>=50?'home':'away', w=Math.round(now>=50?now:100-now); nt=`${wcAb(g[q])} ${w}% now${win!=null?`, was ${Math.round(q===sd?win:100-win)}%`:''}`; }

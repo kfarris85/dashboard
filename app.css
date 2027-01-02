@@ -28,7 +28,7 @@ a{color:var(--home)}
 .row2{flex-wrap:nowrap!important;min-width:0}
 .row2 .filters{flex:1;min-width:0;margin-inline:0 calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-inline:0 16px}
 .row2 .nav{flex:none}
-@media (max-width:560px){ .nav .lbl{min-width:0!important;font-size:15px!important;padding-inline:2px} .nav button{width:30px!important} #today{display:none} }
+@media (max-width:560px){ .nav .lbl{min-width:0!important;font-size:15px!important;padding-inline:2px} .nav button{width:44px!important} #today{display:none} }
 .brand h1 span{color:var(--accent)}
 .upd{font:500 12px/1.2 var(--f-mono);color:var(--muted);display:flex;align-items:center;gap:8px}
 .upd button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:4px 10px;font:600 12px var(--f-body)}
@@ -84,7 +84,7 @@ a{color:var(--home)}
 #tabs .mgrp em{font:500 11px/1 var(--f-body,system-ui);text-transform:none;letter-spacing:0;font-style:normal;opacity:.8}
 
 .nav{display:flex;align-items:center;gap:6px}
-.nav button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;width:34px;height:30px;font-weight:700}
+.nav button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;width:44px;height:44px;font-weight:700}
 .nav .lbl{font:700 17px/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;min-width:120px;text-align:center}
 .fchip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--muted)}
 .fchip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
@@ -105,6 +105,12 @@ a{color:var(--home)}
 .sp.star b{color:var(--accent)}
 .sp.good{border-color:var(--good);background:var(--good-soft)} .sp.bad{border-color:var(--bad);background:var(--bad-soft)}
 .err{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-weight:600}
+.err:has(button){display:flex;align-items:center;justify-content:space-between;gap:12px}.err button{flex:none;min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.err button:disabled{opacity:.6}
+/* Jan 2 2027: the three likeliest winners on Home */
+.st-n{font:600 11.5px/1 var(--f-mono);margin-left:3px}.lkw{margin-bottom:18px}.lkw-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nxh .lkw-all{flex:none;min-height:44px;min-width:44px;margin-block:-8px;padding:0;border:0;background:none;color:var(--accent);font:700 15px/1 var(--f-tx);cursor:pointer}
+.nxh .lkw-r{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-family:var(--f-tx);text-align:left;cursor:pointer}
+.lkw-r>span{display:flex;flex-direction:column;gap:3px;min-width:0}.lkw-r b{font:700 18px/1.2 var(--f-tx)}.lkw-r small{font-size:14px;line-height:1.3;color:var(--muted)}.lkw-r strong{flex:none;font:900 26px/1 var(--f-an)}.lkw>p{margin:9px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}html.retro .lkw-r strong{font-weight:400}
 
 /* cards */
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding-bottom:40px;align-items:start}
@@ -963,7 +969,7 @@ html.nx .brand h1{text-transform:none;font:800 18px/1.1 var(--f-display);letter-
 html.nx .brand h1 span{color:inherit}
 html.nx .upd button,html.nx #qbtn{border-radius:10px;min-height:36px;background:var(--panel);border-color:var(--line)}
 html.nx .tile,html.nx .game,html.nx .panel,html.nx .hm-sec,html.nx .empty{border-radius:14px}
-html.nx .fchip{min-height:32px}
+html.nx .fchip{min-height:44px;min-width:44px}
 html.nx .fchip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 html.nx #menubtn{border-radius:10px;font:600 14px/1 var(--f-body);text-transform:none;letter-spacing:0}
 html.nx #menubtn[aria-expanded="true"]{background:var(--nx-hi);color:var(--ink);border-color:var(--line)}
@@ -985,7 +991,7 @@ html.nx #tabs .mgrp{font:600 11px/1 var(--f-body)!important;letter-spacing:.1em!
 .nx-n.lv{background:rgba(255,77,94,.14);color:#FF6B78}
 .nx-sw{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 2px 10px}
 .nx-sw>*{flex:1;text-align:center;padding:8px 0;border-radius:7px;font:600 12.5px/1 var(--f-body);color:var(--muted);text-decoration:none}
-.nx-sw>*{flex:1 1 auto;white-space:nowrap}
+.nx-sw>*{flex:1 1 auto;white-space:nowrap;min-height:44px;display:flex;align-items:center;justify-content:center}
 @media(min-width:760px){.nx-sw>*{font-size:11.5px}}
 .nx-sw .on{background:var(--nx-hi);color:var(--ink)}
 .nx-rs{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
@@ -1031,7 +1037,7 @@ html.nx .nxlg::-webkit-scrollbar{display:none}
 
 .nx-sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .nx-sh .s{font-size:13px;color:var(--muted)}
-.nx-sh .go{margin-left:auto;font:600 13px/1 var(--f-body);color:var(--nx-sky);background:none;border:0;cursor:pointer;min-height:32px}
+.nx-sh .go{margin-left:auto;font:600 13px/1 var(--f-body);color:var(--nx-sky);background:none;border:0;cursor:pointer;min-height:44px;min-width:44px;margin-block:-6px}
 
 html.nx #menubtn{display:none}
 
@@ -1093,7 +1099,7 @@ html.nx .empty{border-radius:16px}
   html.nx .tick:not(.led){display:none!important}
   html.nx .top .wrap{padding-block:8px 0;gap:4px}
   html.nx .brand h1{font-size:17px}
-  html.nx .upd button,html.nx #qbtn{min-height:40px;min-width:40px}
+  html.nx .upd button,html.nx #qbtn{min-height:44px;min-width:44px}
   html.nx .bar .wrap{gap:4px;padding-block:2px 6px}
   html.nx .nxlg button{padding:10px 10px;font-size:13px}
   html.nx .strip{padding-block:8px 6px}
@@ -1459,7 +1465,7 @@ html.noodds .fchip[data-f="best"],html.noodds .fchip[data-f="bp"]{display:none!i
 /* Dec 19 2026: day buttons beside the week arrows (NFL, college football) */
 #wkdays{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 12px 2px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
 #wkdays::-webkit-scrollbar{display:none}
-#wkdays button{flex:none;min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font:600 12.5px/1 var(--f-body);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#wkdays button{flex:none;min-height:44px;min-width:44px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font:600 12.5px/1 var(--f-body);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 #wkdays button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 #wkdays i{width:6px;height:6px;border-radius:50%;background:var(--live)}
 @media(max-width:560px){#navbox .lbl{white-space:nowrap}#wkdays button{padding:0 10px}}
@@ -1676,7 +1682,7 @@ button.hx-end{cursor:pointer;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.of-b{transition:none}}
 
 /* Dec 27 2026: the board's tabs and every sport's surface */
-.bd-t{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0}.bd-t .hx-chip{min-height:40px}.bd-t .hx-chip:disabled{opacity:.5;cursor:default}.bd-t .hx-chip.lv[aria-pressed="false"]{color:#FF7A86;border-color:color-mix(in srgb,var(--live) 45%,var(--line))}
+.bd-t{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0}.bd-t .hx-chip{min-height:44px}.bd-t .hx-chip:disabled{opacity:.5;cursor:default}.bd-t .hx-chip.lv[aria-pressed="false"]{color:#FF7A86;border-color:color-mix(in srgb,var(--live) 45%,var(--line))}
 .of-f.bb{background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.85) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(0deg,#B07A47 0 9px,#A97341 9px 18px)}
 .of-f.hk{background:linear-gradient(90deg,transparent 5%,#D62828 5% calc(5% + 2px),transparent calc(5% + 2px) 37%,#1D4ED8 37% calc(37% + 4px),transparent calc(37% + 4px) calc(50% - 1.5px),#D62828 calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px) calc(63% - 4px),#1D4ED8 calc(63% - 4px) 63%,transparent 63% calc(95% - 2px),#D62828 calc(95% - 2px) 95%,transparent 95%),#DCE7F1}
 .of-f.sc{background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.8) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(90deg,#2E7D4A 0 8.333%,#348A54 8.333% 16.666%)}
