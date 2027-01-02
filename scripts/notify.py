@@ -22,29 +22,36 @@ def find(title):
     return next((i for i in call('GET', '/issues?state=open&per_page=100') if i['title'] == title and 'pull_request' not in i), None)
 
 
-def email(title, body, repeat_h=12):
-    """Never raises: an alert problem must not stop the job that sent it."""
+def _send(title, body, repeat_h=12):
+    """Opens or adds to the issue. True = sent, False = already emailed lately. Raises when GitHub fails, so sweep() can try again."""
     if not REPO or not TOK:
         print('email (not sent):', title, '|', body); return False
     owner = REPO.split('/')[0]; body = f'@{owner} {body}'
-    try:
-        i = find(title)
-        if not i:
-            call('POST', '/issues', dict(title=title, body=body, assignees=[owner]))
-        elif (dt.datetime.now(dt.timezone.utc) - when(i['updated_at'])).total_seconds() >= repeat_h * 3600:
-            call('POST', f"/issues/{i['number']}/comments", dict(body=body))
-        else:
-            print('already emailed in the last', repeat_h, 'hours:', title); return False
-        print('emailed:', title); return True
+    i = find(title)
+    if not i:
+        call('POST', '/issues', dict(title=title, body=body, assignees=[owner]))
+    elif (dt.datetime.now(dt.timezone.utc) - when(i['updated_at'])).total_seconds() >= repeat_h * 3600:
+        call('POST', f"/issues/{i['number']}/comments", dict(body=body))
+    else:
+        print('already emailed in the last', repeat_h, 'hours:', title); return False
+    print('emailed:', title); return True
+
+
+def _close(title, why):
+    i = find(title) if REPO and TOK else None
+    if i:
+        call('PATCH', f"/issues/{i['number']}", dict(state='closed')); print('closed:', title, '-', why)
+
+
+def email(title, body, repeat_h=12):
+    """Never raises: an alert problem must not stop the job that sent it."""
+    try: return _send(title, body, repeat_h)
     except Exception as e:
         print('email failed:', repr(e)[:200]); return False
 
 
 def clear(title, why):
-    try:
-        i = find(title) if REPO and TOK else None
-        if i:
-            call('PATCH', f"/issues/{i['number']}", dict(state='closed')); print('closed:', title, '-', why)
+    try: _close(title, why)
     except Exception as e:
         print('close failed:', repr(e)[:200])
 
@@ -67,25 +74,38 @@ def from_run():
         print('nothing to send:', e['RUN_NAME'], e['RUN_CONCL'])
 
 
-def sweep(done, first=12):
+PENDING = {}   # job name -> (verdict, run): alerts GitHub has not accepted yet
+
+
+def sweep(done, first=12, back=180):
     """Jan 1 2027: GitHub never starts a "workflow_run" job for a run the Clock started, so "Email alerts" missed every automatic failure.
-    Each Clock calls this once a minute instead. `done` is the set of run ids already seen (empty on the first call, which looks back `first` minutes).
-    Emails the failures, closes an issue when its job works again, and returns the runs that just finished."""
+    Each Clock calls this once a minute instead. `done` is the set of run ids already seen (empty on the first call).
+    Emails the failures, closes an issue when its job works again, and returns the runs that just finished.
+    Jan 2 2027: an alert GitHub refused is tried again every minute until it goes through. The first call returns only the runs of the last
+    `first` minutes, but looks for failures `back` minutes back: a Clock that died can take over 30 minutes to be replaced."""
     runs = [r for r in call('GET', '/actions/runs?status=completed&per_page=60')['workflow_runs'] if r['id'] not in done]
-    new = not done; done.update(r['id'] for r in runs)
-    if new: runs = [r for r in runs if (dt.datetime.now(dt.timezone.utc) - when(r['updated_at'])).total_seconds() <= first * 60]
-    owner = REPO.split('/')[0]; last = {}
+    new = not done; done.update(r['id'] for r in runs); now = dt.datetime.now(dt.timezone.utc)
+    within = lambda r, m: not new or (now - when(r['updated_at'])).total_seconds() <= m * 60
+    owner = REPO.split('/')[0]
     runs = sorted((r for r in runs if r['triggering_actor']['login'] != owner), key=lambda r: r['updated_at'])      # the owner's own runs still start "Email alerts"
     for r in runs:
-        v = verdict(r['conclusion'], r['run_started_at'], r['updated_at'], r['triggering_actor']['login'], owner)
-        if v: last[r['name']] = (v, r)
-    titles = {i['title'] for i in call('GET', '/issues?state=open&per_page=100')} if last else set()
-    for name, (v, r) in last.items():
-        if v == 'bad':
-            email(f'{name} failed', f"**{name}** {'ran out of time' if r['conclusion'] == 'cancelled' else 'failed'}. The site keeps its last good data for this job.\n\nRun: {r['html_url']}\n\nThis closes by itself when the job works again.")
-        elif f'{name} failed' in titles:
-            clear(f'{name} failed', 'latest run worked')
-    return runs
+        v = verdict(r['conclusion'], r['run_started_at'], r['updated_at'], r['triggering_actor']['login'], owner) if within(r, back) else ''
+        if v: PENDING[r['name']] = (v, r)
+    if PENDING:
+        try:
+            titles = {i['title'] for i in call('GET', '/issues?state=open&per_page=100')}
+            # on the first call, a failure the last Clock already emailed is not sent again, even if its issue was closed since
+            sent = [i.get('body') or '' for i in call('GET', '/issues?state=all&sort=updated&per_page=50')] if new else []
+            for name, (v, r) in list(PENDING.items()):
+                try:
+                    if v == 'bad' and not any(f"Run: {r['html_url']}\n" in b for b in sent):
+                        _send(f'{name} failed', f"**{name}** {'ran out of time' if r['conclusion'] == 'cancelled' else 'failed'}. The site keeps its last good data for this job.\n\nRun: {r['html_url']}\n\nThis closes by itself when the job works again.")
+                    elif v == 'good' and f'{name} failed' in titles:
+                        _close(f'{name} failed', 'latest run worked')
+                    del PENDING[name]
+                except Exception as e: print('alert failed, trying again next minute:', name, repr(e)[:200], flush=True)
+        except Exception as e: print('issues unreadable, trying again next minute:', repr(e)[:200], flush=True)
+    return [r for r in runs if within(r, first)]
 
 
 if __name__ == '__main__':
