@@ -1,9 +1,9 @@
 {
  "date": "2027-01-01",
- "updated": "2027-01-01 17:47",
- "by": "clock",
+ "updated": "2027-01-01 18:04",
+ "by": "news",
  "notes": [
-  "official report 06:45PM ET"
+  "official report 07:00PM ET"
  ],
  "games": {
   "401910236": {
@@ -20,7 +20,7 @@
     "win": 73.0
    },
    "moved": 0.0,
-   "locked": true
+   "locked": false
   },
   "401910237": {
    "winner": "TOR",
@@ -33,10 +33,10 @@
    "why": "TOR lineup +0.7 pts; TOR team form +1.2; TOR rated higher by past lines +4.3; home court +2.0; LAC on back-to-back; Darius Garland (LAC) out; Baba Miller (LAC) out; Jordan Miller (LAC) out; Scottie Barnes (TOR) out; Kawhi Leonard (TOR) out; Jakob Poeltl (TOR) out",
    "was": {
     "winner": "TOR",
-    "win": 79.0
+    "win": 80.0
    },
-   "moved": 1.0,
-   "locked": true
+   "moved": 0.0,
+   "locked": false
   },
   "401910238": {
    "winner": "PHI",
@@ -52,7 +52,7 @@
     "win": 81.0
    },
    "moved": 0.0,
-   "locked": true
+   "locked": false
   },
   "401910239": {
    "winner": "HOU",
@@ -68,7 +68,7 @@
     "win": 83.0
    },
    "moved": 0.0,
-   "locked": true
+   "locked": false
   },
   "401910240": {
    "winner": "BOS",
@@ -84,7 +84,7 @@
     "win": 75.0
    },
    "moved": 0.0,
-   "locked": true
+   "locked": false
   }
  }
 }
