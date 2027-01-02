@@ -1,0 +1,16 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge
+NFL,2026,2026_17_WAS_JAX,2027-01-02,3:30 PM,WAS,JAX,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Jaguars,72.0,★,JAX,-6.5,-307,72.5,2.4
+NFL,2026,2026_17_KC_LAC,2027-01-02,7:00 PM,KC,LAC,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Chiefs,66.0,★,LAC,7,299,24.1,0.5
+NFL,2026,2026_17_NO_ATL,2027-01-03,12:00 PM,NO,ATL,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Falcons,60.0,,ATL,2.5,111,45.5,6.6
+NFL,2026,2026_17_SEA_CAR,2027-01-03,12:00 PM,SEA,CAR,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Seahawks,56.0,,CAR,3.5,166,36.1,1.0
+NFL,2026,2026_17_IND_CLE,2027-01-03,12:00 PM,IND,CLE,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Browns,54.0,★,IND,6.5,238,28.4,4.7
+NFL,2026,2026_17_NYG_DAL,2027-01-03,12:00 PM,NYG,DAL,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Cowboys,65.0,,DAL,-3,-158,58.8,3.1
+NFL,2026,2026_17_BUF_MIA,2027-01-03,12:00 PM,BUF,MIA,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Bills,87.0,★,BUF,-15.5,-1600,90.5,1.9
+NFL,2026,2026_17_MIN_NYJ,2027-01-03,12:00 PM,MIN,NYJ,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Vikings,61.0,,MIN,-3.5,-184,62.2,0.8
+NFL,2026,2026_17_LA_TB,2027-01-03,12:00 PM,LA,TB,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Rams,57.0,,TB,3.5,159,37.1,0.8
+NFL,2026,2026_17_PIT_TEN,2027-01-03,12:00 PM,PIT,TEN,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Steelers,50.0,,TEN,2.5,125,42.8,2.4
+NFL,2026,2026_17_LV_ARI,2027-01-03,3:05 PM,LV,ARI,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Raiders,54.0,,ARI,4.5,195,32.6,2.9
+NFL,2026,2026_17_DET_CHI,2027-01-03,3:25 PM,DET,CHI,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Bears,57.0,,DET,6,200,32.0,3.3
+NFL,2026,2026_17_PHI_SF,2027-01-03,3:25 PM,PHI,SF,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),49ers,82.0,★,PHI,15.5,870,9.9,1.3
+NFL,2026,2026_17_DEN_NE,2027-01-03,7:20 PM,DEN,NE,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Broncos,60.0,,DEN,-2.5,-148,57.3,1.6
+NFL,2026,2026_17_HOU_GB,2027-01-04,7:15 PM,HOU,GB,Sat,2027-01-02 09:38,ESPN scoreboard (DraftKings),Packers,57.0,,HOU,3.5,147,38.9,0.7
