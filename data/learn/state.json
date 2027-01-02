@@ -4,11 +4,11 @@
    "use": "new",
    "since": "2026-12-23",
    "auto": true,
-   "n": 159,
-   "t": -2.44,
-   "gain": -0.5522,
+   "n": 171,
+   "t": -2.37,
+   "gain": -0.5035,
    "need": 150,
-   "tune_note": "159 of 300 games"
+   "tune_note": "171 of 300 games"
   },
   "nba": {
    "use": "new",
@@ -32,18 +32,18 @@
    "use": "new",
    "since": "2026-12-23",
    "auto": false,
-   "n": 23,
-   "t": -0.4,
-   "gain": -0.187,
+   "n": 25,
+   "t": -0.81,
+   "gain": -0.364,
    "need": 150
   },
   "epl": {
    "use": "old",
    "since": "2026-12-23",
    "auto": false,
-   "n": 20,
-   "t": 0.47,
-   "gain": 0.0238,
+   "n": 21,
+   "t": 0.49,
+   "gain": 0.0236,
    "need": 60
   },
   "mls": {
@@ -83,7 +83,7 @@
    "text": "NFL: the upgraded model makes the picks now. It was better in 13 of 14 past seasons, with a miss of 10.01 points a game against 10.12 since 2020."
   }
  ],
- "updated": "2027-01-01T16:10-06:00",
+ "updated": "2027-01-02T09:10-06:00",
  "bar": "150+ games and a clear lead (60+ when past seasons already back it)",
  "follow": {
   "n": 17,
