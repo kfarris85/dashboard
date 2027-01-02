@@ -15,6 +15,24 @@
   "WSH|Moses Moody": "Out",
   "WSH|Justin Champagnie": "Out",
   "WSH|Jamir Watkins": "Out",
+  "DET|Ugonna Onyenso": "Day-To-Day",
+  "DET|John Collins": "Out",
+  "DET|Taurean Prince": "Out",
+  "DET|Cade Cunningham": "Out",
+  "LAC|Baba Miller": "Out",
+  "LAC|Darius Garland": "Out",
+  "LAC|Bradley Beal": "Out",
+  "LAC|Jordan Miller": "Out",
+  "ORL|Franz Wagner": "Out",
+  "ORL|Noah Penda": "Out",
+  "ORL|Jonathan Isaac": "Out",
+  "ORL|Paolo Banchero": "Out",
+  "ORL|Goga Bitadze": "Out",
+  "ORL|Izaiyah Nelson": "Out",
+  "TOR|Jakob Poeltl": "Out",
+  "TOR|Scottie Barnes": "Out",
+  "TOR|Trayce Jackson-Davis": "Out",
+  "TOR|Kawhi Leonard": "Out",
   "BOS|Devin Carter": "Out",
   "BOS|Mitchell Robinson": "Out",
   "BOS|Jayson Tatum": "Out",
@@ -26,33 +44,15 @@
   "DAL|Dereck Lively II": "Out",
   "DAL|P.J. Washington": "Out",
   "DAL|Jett Howard": "Out",
-  "DET|Ugonna Onyenso": "Day-To-Day",
-  "DET|John Collins": "Out",
-  "DET|Taurean Prince": "Out",
-  "DET|Cade Cunningham": "Out",
   "HOU|Marcus Smart": "Out",
   "HOU|Julian Phillips": "Day-To-Day",
-  "LAC|Baba Miller": "Out",
-  "LAC|Darius Garland": "Out",
-  "LAC|Bradley Beal": "Out",
-  "LAC|Jordan Miller": "Out",
   "MIL|Ryan Rollins": "Out",
   "MIL|Kyle Kuzma": "Out",
   "MIL|Jaime Jaquez Jr.": "Out",
   "MIL|Myles Turner": "Out",
-  "ORL|Franz Wagner": "Out",
-  "ORL|Noah Penda": "Out",
-  "ORL|Jonathan Isaac": "Out",
-  "ORL|Paolo Banchero": "Out",
-  "ORL|Goga Bitadze": "Out",
-  "ORL|Izaiyah Nelson": "Out",
   "PHI|Kentavious Caldwell-Pope": "Out",
   "PHI|VJ Edgecombe": "Out",
   "PHI|Ariel Hukporti": "Out",
-  "TOR|Jakob Poeltl": "Out",
-  "TOR|Scottie Barnes": "Out",
-  "TOR|Trayce Jackson-Davis": "Out",
-  "TOR|Kawhi Leonard": "Out",
   "UTAH|Josh Green": "Out",
   "UTAH|Ace Bailey": "Out",
   "UTAH|Jaxson Hayes": "Out",
@@ -196,7 +196,7 @@
   "MIA|Pelle Larsson": "14",
   "NO|Saddiq Bey": "3"
  },
- "last_trigger": 1798848256,
+ "last_trigger": 1798850068,
  "triggers": [
   {
    "at": "17:04",
@@ -221,9 +221,12 @@
     "PHI Kentavious Caldwell-Pope (21 mpg): Day-To-Day -> Out",
     "PHI VJ Edgecombe (33 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "18:34",
+   "why": [
+    "HOU Marcus Smart (23 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "HOU Marcus Smart (23 mpg): Day-To-Day -> Out"
  ]
 }
