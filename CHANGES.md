@@ -1,3 +1,10 @@
+# Self-learning audit fixes (Jan 2, 2027)
+
+- **learn.py:** past seasons no longer give a benched model a head start (`PAST` is gone), because the NFL changes were chosen on the same 2020-26 games counted as proof. Every league needs 150+ live games at t 3+. NFL old-model margins saved after kickoff (five in Week 16) no longer count, and `nfl_weekly.py` no longer saves them; `both.json` now keeps the kickoff time.
+- **Streak Board:** the tuner no longer learns who sat from the game's own box score (teammate-out bump off). NBA points, threes, PRA, P+R and P+A lost their TEST number. A change needs 99.7% confidence over 10+ days, on games since that market last changed.
+- **War Room:** after an update, weights are re-tested only on games played since.
+- To undo: revert the Jan 2 commits in each repo.
+
 # New game totals (Jan 1, 2027)
 
 BUILD `2027-01-01-ou1`, `gc-v1305`; War Room `mr-v34`. The owner asked for a formula that gets the over/under numbers closer.
