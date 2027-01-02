@@ -68,15 +68,16 @@
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
  "all": [
-  325,
-  166
+  330,
+  167
  ],
  "best": [
-  158,
-  45
+  162,
+  46
  ],
  "bands": {
   "50-59": [
@@ -90,33 +91,33 @@
    9617.0
   ],
   "70-79": [
-   86,
+   88,
    38,
-   9202.0
+   9350.0
   ],
   "80+": [
-   63,
-   10,
-   6161.0
+   66,
+   11,
+   6487.0
   ]
  },
  "last": {
-  "label": "Dec 31",
+  "label": "Jan 01",
   "all": [
-   7,
-   2
+   5,
+   1
   ],
   "best": [
    4,
-   0
+   1
   ],
   "bands": {
    "50-59": [
-    1,
-    2
+    0,
+    0
    ],
    "60-69": [
-    1,
+    0,
     0
    ],
    "70-79": [
@@ -125,7 +126,7 @@
    ],
    "80+": [
     3,
-    0
+    1
    ]
   }
  },
@@ -203,16 +204,17 @@
    "NBA CLV Results (2026-12-29) data.csv",
    "NBA CLV Results (2026-12-30) data.csv",
    "NBA CLV Results (2026-12-31 early) data.csv",
-   "NBA CLV Results (2026-12-31) data.csv"
+   "NBA CLV Results (2026-12-31) data.csv",
+   "NBA CLV Results (2027-01-01) data.csv"
   ],
-  "n": 450,
+  "n": 456,
   "beat": 107,
-  "lost": 89,
-  "flat": 254,
-  "sum_clv_pts": 35.0,
+  "lost": 91,
+  "flat": 258,
+  "sum_clv_pts": 33.0,
   "side": [
-   229,
-   221
+   232,
+   224
   ],
   "edge2": {
    "n": 132,
@@ -227,14 +229,14 @@
   }
  },
  "clv_am": {
-  "n": 140,
-  "beat": 47,
+  "n": 146,
+  "beat": 50,
   "lost": 41,
-  "flat": 52,
-  "sum_clv_pts": 24.0,
+  "flat": 55,
+  "sum_clv_pts": 28.0,
   "side": [
-   69,
-   71
+   72,
+   74
   ],
   "files": [
    "NBA AM CLV Results (2026-12-12) data.csv",
@@ -254,16 +256,17 @@
    "NBA AM CLV Results (2026-12-28) data.csv",
    "NBA AM CLV Results (2026-12-29) data.csv",
    "NBA AM CLV Results (2026-12-30) data.csv",
-   "NBA AM CLV Results (2026-12-31) data.csv"
+   "NBA AM CLV Results (2026-12-31) data.csv",
+   "NBA AM CLV Results (2027-01-01) data.csv"
   ],
   "edge2": {
-   "n": 16,
-   "beat": 8,
+   "n": 17,
+   "beat": 9,
    "lost": 6,
    "flat": 2,
-   "sum_clv_pts": 8.0,
+   "sum_clv_pts": 10.0,
    "side": [
-    9,
+    10,
     7
    ]
   }

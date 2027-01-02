@@ -1,0 +1,7 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge,close_source,side_spread_close,side_ml_close,side_novig_close,clv_pts,clv_prob,beat_close,final,side_result
+NBA,2026-27,401910235,2027-01-01,4:00 PM,SA,WSH,am,2027-01-01 10:07,ESPN scoreboard,SA,84,★,WSH,12.5,+498,16.1,0.5,hoopR-nba-raw pickcenter (DraftKings),12.5,424,18.3,0.0,2.2,=,SA 120–WSH 101,✗
+NBA,2026-27,401910236,2027-01-01,6:30 PM,ORL,DET,am,2027-01-01 10:07,ESPN scoreboard,DET,72,★,ORL,7.5,+220,30.0,0.5,hoopR-nba-raw pickcenter (DraftKings),6.5,212,30.8,1.0,0.8,✓,ORL 104–DET 119,✗
+NBA,2026-27,401910237,2027-01-01,6:30 PM,LAC,TOR,am,2027-01-01 10:07,ESPN scoreboard,TOR,77,★,LAC,9.5,+319,22.9,0.5,hoopR-nba-raw pickcenter (DraftKings),9.5,310,23.4,0.0,0.5,=,LAC 95–TOR 130,✗
+NBA,2026-27,401910238,2027-01-01,7:00 PM,PHI,MIL,am,2027-01-01 10:07,ESPN scoreboard,PHI,83,★,MIL,13.5,+503,15.9,2.5,hoopR-nba-raw pickcenter (DraftKings),11.5,402,19.1,2.0,3.2,✓,PHI 113–MIL 101,✓
+NBA,2026-27,401910239,2027-01-01,7:30 PM,DAL,HOU,am,2027-01-01 10:07,ESPN scoreboard,HOU,83,★,DAL,13.5,+531,15.2,1.5,hoopR-nba-raw pickcenter (DraftKings),13.5,530,15.2,0.0,0.0,=,DAL 114–HOU 104,✓
+NBA,2026-27,401910240,2027-01-01,8:30 PM,BOS,UTAH,am,2027-01-01 10:07,ESPN scoreboard,BOS,77,★,BOS,-8.5,-348,74.6,0.5,hoopR-nba-raw pickcenter (DraftKings),-9.5,-369,75.6,1.0,1.0,✓,BOS 121–UTAH 107,✓

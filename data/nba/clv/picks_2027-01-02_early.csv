@@ -1,0 +1,2 @@
+league,season,game_key,game_date,kickoff_ct,away,home,run,captured_at_ct,line_source,model_pick,model_win_pct,best_pick,side,side_spread_at_pick,side_ml_at_pick,side_novig_at_pick,model_edge
+NBA,2026-27,401910241,2027-01-02,12:00 PM,CLE,CHA,early,2027-01-02 10:07,ESPN scoreboard,CLE,59,,CLE,-1.5,-123,52.9,1.5
