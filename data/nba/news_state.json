@@ -18,10 +18,10 @@
   "BOS|Devin Carter": "Out",
   "BOS|Mitchell Robinson": "Out",
   "BOS|Jayson Tatum": "Out",
+  "DAL|Caleb Martin": "Out",
+  "DAL|Daniel Gafford": "Out",
+  "DAL|Cooper Flagg": "Out",
   "DAL|Tobi Lawal": "Out",
-  "DAL|Cooper Flagg": "Day-To-Day",
-  "DAL|Caleb Martin": "Day-To-Day",
-  "DAL|Daniel Gafford": "Day-To-Day",
   "DAL|Kyrie Irving": "Out",
   "DAL|Dereck Lively II": "Out",
   "DAL|P.J. Washington": "Out",
@@ -31,7 +31,6 @@
   "DET|Taurean Prince": "Out",
   "DET|Cade Cunningham": "Out",
   "HOU|Marcus Smart": "Day-To-Day",
-  "HOU|Tari Eason": "Day-To-Day",
   "HOU|Julian Phillips": "Day-To-Day",
   "LAC|Baba Miller": "Out",
   "LAC|Darius Garland": "Out",
@@ -47,8 +46,8 @@
   "ORL|Paolo Banchero": "Out",
   "ORL|Goga Bitadze": "Out",
   "ORL|Izaiyah Nelson": "Out",
-  "PHI|VJ Edgecombe": "Out",
   "PHI|Kentavious Caldwell-Pope": "Out",
+  "PHI|VJ Edgecombe": "Out",
   "PHI|Ariel Hukporti": "Out",
   "TOR|Jakob Poeltl": "Out",
   "TOR|Scottie Barnes": "Out",
@@ -197,7 +196,7 @@
   "MIA|Pelle Larsson": "14",
   "NO|Saddiq Bey": "3"
  },
- "last_trigger": 1798846467,
+ "last_trigger": 1798848256,
  "triggers": [
   {
    "at": "17:04",
@@ -211,10 +210,17 @@
    "why": [
     "MIL Ryan Rollins (28 mpg): Day-To-Day -> Out"
    ]
+  },
+  {
+   "at": "18:04",
+   "why": [
+    "DAL Caleb Martin (26 mpg): Day-To-Day -> Out",
+    "DAL Cooper Flagg (38 mpg): Day-To-Day -> Out",
+    "DAL Daniel Gafford (30 mpg): Day-To-Day -> Out",
+    "HOU Tari Eason (26 mpg): Day-To-Day -> off the list",
+    "PHI Kentavious Caldwell-Pope (21 mpg): Day-To-Day -> Out",
+    "PHI VJ Edgecombe (33 mpg): Day-To-Day -> Out"
+   ]
   }
- ],
- "pending": [
-  "PHI Kentavious Caldwell-Pope (21 mpg): Day-To-Day -> Out",
-  "PHI VJ Edgecombe (33 mpg): Day-To-Day -> Out"
  ]
 }
