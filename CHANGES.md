@@ -1,3 +1,15 @@
+# UI round 1: picks and taps (Jan 2, 2027)
+
+BUILD `2027-01-02-best1`, `gc-v1306`; War Room `mr-v38`; Streak Board `sb-v156`. From a design review of all three sites.
+
+- **Home:** "Likeliest winners today" (`hmBest()`) under the records: up to 3 picks still to play, ★ value picks first. It replaces "Surest pick left today" in the picks desk. College hoops counts Top 25 games and My teams, like the rest of Home.
+- **Today's best:** opens on the first tab with picks (`stAuto()`); a tapped tab stays. Tabs show their counts.
+- **Spread wording:** "Spread side ... not a bet" on the cards and in War Room; the bars say "Leans" (model) or "Line" (Vegas).
+- **Records:** Worth a bet leads with its record. The Streak Board chip shows units, fees in, not a win %. Player props lead with the chance and sort by it, priced props first.
+- **No signal:** plain message with Try again. Home no longer says "No games today" when ESPN can't be reached.
+- **Buttons:** 44px on arrows, days, filters, sort, site links.
+- **College hoops:** Top 25 applies to every filter.
+
 # Self-learning audit fixes (Jan 2, 2027)
 
 - **learn.py:** past seasons no longer give a benched model a head start (`PAST` is gone), because the NFL changes were chosen on the same 2020-26 games counted as proof. Every league needs 150+ live games at t 3+. NFL old-model margins saved after kickoff (five in Week 16) no longer count, and `nfl_weekly.py` no longer saves them; `both.json` now keeps the kickoff time.
