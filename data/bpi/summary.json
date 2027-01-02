@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T18:33:25-06:00",
+ "updated": "2027-01-02T10:33:10-06:00",
  "how": "ESPN pregame win % (BPI/FPI) captured before each game. Best picks: agree = ESPN has the same favorite (graded straight up). Value picks: agree = ESPN gives the value side a better chance than the market (graded against the spread, 52.4% breaks even).",
- "logged": 892,
+ "logged": 1031,
  "best": {
   "agree": {
    "w": 389,
